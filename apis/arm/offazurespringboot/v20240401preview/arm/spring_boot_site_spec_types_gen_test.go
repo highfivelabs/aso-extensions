@@ -185,13 +185,11 @@ func SpringbootsitesPropertiesGenerator() *rapid.Generator[SpringbootsitesProper
 	}
 
 	ptrString := rapid.Ptr(rapid.String(), true)
-	provisioningState := rapid.Ptr(rapid.SampledFrom([]SpringbootsitesProperties_ProvisioningState{SpringbootsitesProperties_ProvisioningState_Accepted, SpringbootsitesProperties_ProvisioningState_Canceled, SpringbootsitesProperties_ProvisioningState_Deleting, SpringbootsitesProperties_ProvisioningState_Failed, SpringbootsitesProperties_ProvisioningState_Provisioning, SpringbootsitesProperties_ProvisioningState_Succeeded, SpringbootsitesProperties_ProvisioningState_Unknown}), true)
 
 	springbootsitesPropertiesGenerator = rapid.Custom(func(t *rapid.T) SpringbootsitesProperties {
 		var result SpringbootsitesProperties
 		result.MasterSiteId = ptrString.Draw(t, "MasterSiteId")
 		result.MigrateProjectId = ptrString.Draw(t, "MigrateProjectId")
-		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
 		return result
 	})
 

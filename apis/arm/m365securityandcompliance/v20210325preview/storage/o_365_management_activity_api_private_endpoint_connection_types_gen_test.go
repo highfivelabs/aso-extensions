@@ -238,7 +238,6 @@ func O365ManagementActivityAPIPrivateEndpointConnection_SpecGenerator() *rapid.G
 	genString := rapid.String()
 	operatorSpec := rapid.Ptr(O365ManagementActivityAPIPrivateEndpointConnectionOperatorSpecGenerator(), true)
 	privateLinkServiceConnectionState := rapid.Ptr(PrivateLinkServiceConnectionStateGenerator(), true)
-	provisioningState := rapid.Ptr(rapid.String(), true)
 
 	o365ManagementActivityAPIPrivateEndpointConnection_SpecGenerator = rapid.Custom(func(t *rapid.T) O365ManagementActivityAPIPrivateEndpointConnection_Spec {
 		var result O365ManagementActivityAPIPrivateEndpointConnection_Spec
@@ -246,7 +245,6 @@ func O365ManagementActivityAPIPrivateEndpointConnection_SpecGenerator() *rapid.G
 		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
 		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
 		result.PrivateLinkServiceConnectionState = privateLinkServiceConnectionState.Draw(t, "PrivateLinkServiceConnectionState")
-		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
 		return result
 	})
 

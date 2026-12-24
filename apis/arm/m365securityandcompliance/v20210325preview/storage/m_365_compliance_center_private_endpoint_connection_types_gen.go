@@ -186,7 +186,6 @@ type M365ComplianceCenterPrivateEndpointConnection_Spec struct {
 	Owner                             *genruntime.KnownResourceReference `group:"m365securityandcompliance.azure.hfl.dev" json:"owner,omitempty" kind:"PrivateLinkServicesForM365ComplianceCenter"`
 	PrivateLinkServiceConnectionState *PrivateLinkServiceConnectionState `json:"privateLinkServiceConnectionState,omitempty"`
 	PropertyBag                       genruntime.PropertyBag             `json:"$propertyBag,omitempty"`
-	ProvisioningState                 *string                            `json:"provisioningState,omitempty"`
 }
 
 var _ genruntime.ConvertibleSpec = &M365ComplianceCenterPrivateEndpointConnection_Spec{}

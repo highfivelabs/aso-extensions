@@ -295,12 +295,12 @@ func SpringbootserversPropertiesGenerator() *rapid.Generator[SpringbootserversPr
 	}
 
 	ptrInt := rapid.Ptr(rapid.Int(), true)
-	ptrString := rapid.Ptr(rapid.String(), true)
 	errors := rapid.SliceOf(ErrorGenerator())
 	fqdnAndIpAddressList := rapid.SliceOf(rapid.String())
 	labels := rapid.MapOf(
 		rapid.String(),
 		rapid.String())
+	server := rapid.Ptr(rapid.String(), true)
 
 	springbootserversPropertiesGenerator = rapid.Custom(func(t *rapid.T) SpringbootserversProperties {
 		var result SpringbootserversProperties
@@ -308,8 +308,7 @@ func SpringbootserversPropertiesGenerator() *rapid.Generator[SpringbootserversPr
 		result.FqdnAndIpAddressList = fqdnAndIpAddressList.Draw(t, "FqdnAndIpAddressList")
 		result.Labels = labels.Draw(t, "Labels")
 		result.Port = ptrInt.Draw(t, "Port")
-		result.ProvisioningState = ptrString.Draw(t, "ProvisioningState")
-		result.Server = ptrString.Draw(t, "Server")
+		result.Server = server.Draw(t, "Server")
 		result.SpringBootApps = ptrInt.Draw(t, "SpringBootApps")
 		result.TotalApps = ptrInt.Draw(t, "TotalApps")
 		return result

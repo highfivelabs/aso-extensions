@@ -201,11 +201,45 @@ spec:
                     type: object
                   customProperties:
                     properties:
-                      instanceType:
-                        description: 'InstanceType: Gets or sets the instance type.'
-                        type: string
-                    required:
-                    - instanceType
+                      vMwareMigrateAgentModelCustomProperties:
+                        description: 'VMwareMigrateAgentModelCustomProperties: Mutually
+                          exclusive with all other properties'
+                        properties:
+                          fabricFriendlyName:
+                            description: 'FabricFriendlyName: Gets or sets the friendly
+                              name of the,of the MigrateAgent fabric.'
+                            type: string
+                          instanceType:
+                            description: 'InstanceType: Gets or sets the instance
+                              type.'
+                            enum:
+                            - VMwareMigrateAgentModelCustomProperties
+                            type: string
+                          vmwareSiteReference:
+                            description: 'VmwareSiteReference: Gets or sets the master
+                              Site Id of the Migrate Agent.'
+                            properties:
+                              armId:
+                                description: |-
+                                  ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                  The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                  ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                type: string
+                              group:
+                                description: Group is the Kubernetes group of the
+                                  resource.
+                                type: string
+                              kind:
+                                description: Kind is the Kubernetes kind of the resource.
+                                type: string
+                              name:
+                                description: Name is the Kubernetes name of the resource.
+                                type: string
+                            type: object
+                        required:
+                        - instanceType
+                        type: object
                     type: object
                   machineId:
                     description: 'MachineId: Gets or sets the machine Id where MigrateAgent
@@ -314,9 +348,23 @@ spec:
                     type: string
                   customProperties:
                     properties:
-                      instanceType:
-                        description: 'InstanceType: Gets or sets the instance type.'
-                        type: string
+                      vMwareMigrateAgentModelCustomProperties:
+                        description: 'VMwareMigrateAgentModelCustomProperties: Mutually
+                          exclusive with all other properties'
+                        properties:
+                          fabricFriendlyName:
+                            description: 'FabricFriendlyName: Gets or sets the friendly
+                              name of the,of the MigrateAgent fabric.'
+                            type: string
+                          instanceType:
+                            description: 'InstanceType: Gets or sets the instance
+                              type.'
+                            type: string
+                          vmwareSiteId:
+                            description: 'VmwareSiteId: Gets or sets the master Site
+                              Id of the Migrate Agent.'
+                            type: string
+                        type: object
                     type: object
                   healthErrors:
                     description: 'HealthErrors: Gets or sets the list of health errors.'
