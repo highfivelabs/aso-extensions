@@ -251,6 +251,14 @@ func (a *ARM) AddResource(id string) {
 	a.resources[strings.ToLower(id)] = &resource{"id": id, "name": lastSegment(id), "type": typeOf(id)}
 }
 
+// RemoveResource takes a resource out of the store, for tests (one that Azure
+// let expire, or somebody deleted there).
+func (a *ARM) RemoveResource(id string) {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	delete(a.resources, strings.ToLower(id))
+}
+
 // SetProvisioningState sets a stored resource's provisioningState, for tests
 // (a resource Azure is still making, or failed to make).
 func (a *ARM) SetProvisioningState(id, state string) {

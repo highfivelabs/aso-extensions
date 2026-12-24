@@ -50,11 +50,12 @@ import (
 // refusing deletion while it holds a gateway, client VPN profiles, the hour
 // a real gateway takes, and the error codes (this fake's own).
 var (
-	vpnGatewayType = regexp.MustCompile(`(?i)^/subscriptions/[^/]+/resourcegroups/[^/]+/providers/microsoft\.network/vpngateways/[^/]+$`)
-	vpnGatewayKid  = regexp.MustCompile(`(?i)^/subscriptions/[^/]+/resourcegroups/[^/]+/providers/microsoft\.network/vpngateways/[^/]+/(vpnconnections|natrules)/[^/]+$`)
-	vpnSiteType    = regexp.MustCompile(`(?i)^/subscriptions/[^/]+/resourcegroups/[^/]+/providers/microsoft\.network/vpnsites/[^/]+$`)
-	vpnServerType  = regexp.MustCompile(`(?i)^/subscriptions/[^/]+/resourcegroups/[^/]+/providers/microsoft\.network/vpnserverconfigurations/[^/]+$`)
-	p2sGatewayType = regexp.MustCompile(`(?i)^/subscriptions/[^/]+/resourcegroups/[^/]+/providers/microsoft\.network/p2svpngateways/[^/]+$`)
+	vpnServerConfig = regexp.MustCompile(`(?i)^/subscriptions/[^/]+/resourcegroups/[^/]+/providers/microsoft\.network/vpnserverconfigurations/[^/]+$`)
+	vpnGatewayType  = regexp.MustCompile(`(?i)^/subscriptions/[^/]+/resourcegroups/[^/]+/providers/microsoft\.network/vpngateways/[^/]+$`)
+	vpnGatewayKid   = regexp.MustCompile(`(?i)^/subscriptions/[^/]+/resourcegroups/[^/]+/providers/microsoft\.network/vpngateways/[^/]+/(vpnconnections|natrules)/[^/]+$`)
+	vpnSiteType     = regexp.MustCompile(`(?i)^/subscriptions/[^/]+/resourcegroups/[^/]+/providers/microsoft\.network/vpnsites/[^/]+$`)
+	vpnServerType   = regexp.MustCompile(`(?i)^/subscriptions/[^/]+/resourcegroups/[^/]+/providers/microsoft\.network/vpnserverconfigurations/[^/]+$`)
+	p2sGatewayType  = regexp.MustCompile(`(?i)^/subscriptions/[^/]+/resourcegroups/[^/]+/providers/microsoft\.network/p2svpngateways/[^/]+$`)
 )
 
 // checkVPNGateway refuses a Virtual WAN VPN resource the rules above do not

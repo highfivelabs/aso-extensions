@@ -90,11 +90,12 @@ var (
 // the JSON name of the list; the children's type segment is the same name
 // unless childSegment says otherwise.
 var erChildLists = map[*regexp.Regexp][]string{
-	erCircuit:      {"peerings", "authorizations"},
-	erPeering:      {"connections"},
-	erGateway:      {"expressRouteConnections"},
-	vwanHub:        {"virtualHubRouteTableV2s"},
-	vpnGatewayType: {"connections", "natRules"},
+	erCircuit:       {"peerings", "authorizations"},
+	erPeering:       {"connections"},
+	erGateway:       {"expressRouteConnections"},
+	vwanHub:         {"virtualHubRouteTableV2s"},
+	vpnGatewayType:  {"connections", "natRules"},
+	vpnServerConfig: {"configurationPolicyGroups"},
 }
 
 // childSegment is the type segment of the children a list of a parent names,

@@ -18,8 +18,10 @@ import (
 // A kind whose PUT only creates (patch 0080, docs/plan.md f137) and whose
 // resource is in Azure already, with no poller to follow it, as after a
 // restart of the manager while Azure was making it: nothing is sent and the
-// object is not Ready until Azure has made it. One that Azure failed to make
-// is sent again.
+// object is not Ready until Azure has made it. A new object whose resource
+// Azure failed to make before sends it. Once an object has made its resource,
+// no PUT follows, whatever Azure says of the resource later: failed,
+// cancelled, or gone, which the Ready condition reports.
 func TestCreatedOnceWaitsForAzure(t *testing.T) {
 	ctx := context.Background()
 	ns := namespace(t, "created-once")
@@ -62,5 +64,31 @@ func TestCreatedOnceWaitsForAzure(t *testing.T) {
 	time.Sleep(time.Second)
 	if n := requests("PUT", id); n != 1 {
 		t.Fatalf("%d PUTs of an address Azure failed to make, want 1", n)
+	}
+
+	// operatorSpec may change, which makes a new generation to reconcile.
+	again := func() {
+		t.Helper()
+		if err := change(t, failed, func(a *edgeorder.Address) {
+			if a.Spec.OperatorSpec == nil {
+				a.Spec.OperatorSpec = &edgeorder.AddressOperatorSpec{}
+			} else {
+				a.Spec.OperatorSpec = nil
+			}
+		}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, state := range []string{"Failed", "Cancelled"} {
+		armFake.SetProvisioningState(id, state)
+		again()
+		eventually(t, timeout, "an address made once and now "+state, readyReason(failed, metav1.ConditionFalse, "Failed", "is "+state))
+	}
+	armFake.RemoveResource(id)
+	again()
+	eventually(t, timeout, "an address made once and now gone", readyReason(failed, metav1.ConditionFalse, "AzureResourceNotFound", "no longer has"))
+	time.Sleep(time.Second)
+	if n := requests("PUT", id); n != 1 {
+		t.Fatalf("%d PUTs of an address made once, want 1", n)
 	}
 }
