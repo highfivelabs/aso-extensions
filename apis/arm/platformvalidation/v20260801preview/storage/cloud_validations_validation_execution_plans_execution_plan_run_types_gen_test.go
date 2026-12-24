@@ -354,7 +354,7 @@ func ExecutionPlanRunProperties_STATUSGenerator() *rapid.Generator[ExecutionPlan
 	ptrString := rapid.Ptr(rapid.String(), true)
 	error := rapid.Ptr(ErrorDetail_STATUSGenerator(), true)
 	testRunIds := rapid.SliceOf(rapid.String())
-	testRunSummary := rapid.Ptr(TestRunSummary_STATUSGenerator(), true)
+	testRunSummary := rapid.Ptr(GeneratorOfTestRunSummary_STATUS(), true)
 
 	executionPlanRunProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) ExecutionPlanRunProperties_STATUS {
 		var result ExecutionPlanRunProperties_STATUS
@@ -386,7 +386,7 @@ func TestRunSummary_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T
 
 // RunJSONSerializationTestForTestRunSummary_STATUS runs a test to see if a specific instance of TestRunSummary_STATUS round trips to JSON and back losslessly
 func RunJSONSerializationTestForTestRunSummary_STATUS(t *rapid.T) {
-	subject := TestRunSummary_STATUSGenerator().Draw(t, "subject")
+	subject := GeneratorOfTestRunSummary_STATUS().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
@@ -411,11 +411,11 @@ func RunJSONSerializationTestForTestRunSummary_STATUS(t *rapid.T) {
 }
 
 // Generator of TestRunSummary_STATUS instances for property testing - lazily instantiated by
-// TestRunSummary_STATUSGenerator()
+// GeneratorOfTestRunSummary_STATUS()
 var testRunSummary_STATUSGenerator *rapid.Generator[TestRunSummary_STATUS]
 
-// TestRunSummary_STATUSGenerator returns a generator of TestRunSummary_STATUS instances for property testing.
-func TestRunSummary_STATUSGenerator() *rapid.Generator[TestRunSummary_STATUS] {
+// GeneratorOfTestRunSummary_STATUS returns a generator of TestRunSummary_STATUS instances for property testing.
+func GeneratorOfTestRunSummary_STATUS() *rapid.Generator[TestRunSummary_STATUS] {
 	if testRunSummary_STATUSGenerator != nil {
 		return testRunSummary_STATUSGenerator
 	}
