@@ -143,7 +143,15 @@ func TestVPNGateway(t *testing.T) {
 			}},
 		},
 	}
-	children := []client.Object{rule, conn, cfg, p2s}
+	group := &network.VpnServerConfigurationsConfigurationPolicyGroup{
+		ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "staff"},
+		Spec: network.VpnServerConfigurationsConfigurationPolicyGroup_Spec{
+			Owner:     owner("users"),
+			IsDefault: ptr(true),
+			Priority:  ptr(0),
+		},
+	}
+	children := []client.Object{rule, conn, cfg, group, p2s}
 	for _, o := range children {
 		if err := k8s.Create(ctx, o); err != nil {
 			t.Fatal(err)
@@ -155,6 +163,7 @@ func TestVPNGateway(t *testing.T) {
 	ruleID := gwID + "/natRules/egress"
 	connID := gwID + "/vpnConnections/branch"
 	cfgID := nw + "vpnServerConfigurations/users"
+	groupID := cfgID + "/configurationPolicyGroups/staff"
 	p2sID := nw + "p2svpnGateways/users"
 	expectResource(t, connID, func(r map[string]any) error {
 		links, _ := properties(r)["vpnLinkConnections"].([]any)
@@ -199,6 +208,23 @@ func TestVPNGateway(t *testing.T) {
 		t.Fatal("the gateway's PUT removed its connection or NAT rule")
 	}
 
+	// So is a server configuration, with its policy group.
+	if err := change(t, cfg, func(cfg *network.VpnServerConfiguration) {
+		cfg.Spec.Tags = map[string]string{"team": "network"}
+	}); err != nil {
+		t.Fatal(err)
+	}
+	expectResource(t, cfgID, func(r map[string]any) error {
+		tags, _ := r["tags"].(map[string]any)
+		if tags["team"] != "network" {
+			return fmt.Errorf("resource: %v", r)
+		}
+		return nil
+	})
+	if !armFake.HasResource(groupID) {
+		t.Fatal("the server configuration's PUT removed its policy group")
+	}
+
 	// A hub has one site-to-site VPN gateway.
 	second := &network.VpnGateway{
 		ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "again"},
@@ -212,13 +238,13 @@ func TestVPNGateway(t *testing.T) {
 	}
 	eventually(t, timeout, "the second VPN gateway on the Ready condition", notReadyWith(second, "already has the VPN gateway"))
 
-	for _, o := range []client.Object{second, p2s, cfg, conn, rule, gw, site, hub, wan} {
+	for _, o := range []client.Object{second, p2s, group, cfg, conn, rule, gw, site, hub, wan} {
 		if err := k8s.Delete(ctx, o); err != nil {
 			t.Fatal(err)
 		}
 		eventually(t, timeout, fmt.Sprintf("%T %s gone", o, o.GetName()), gone(o))
 	}
-	for _, id := range []string{p2sID, cfgID, connID, ruleID, gwID, siteID, hubID} {
+	for _, id := range []string{p2sID, groupID, cfgID, connID, ruleID, gwID, siteID, hubID} {
 		if armFake.HasResource(id) {
 			t.Fatalf("%s is still in Resource Manager", id)
 		}

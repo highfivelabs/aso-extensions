@@ -1149,6 +1149,8 @@ func init() {
 	f["edgeorder.azure.hfl.dev/OrderItem"] = conformanceFixture{once: true}
 	// A Data Box job is made by one PUT and updated by none (f140).
 	f["databox.azure.hfl.dev/Job"] = conformanceFixture{once: true}
+	// Making a Service Bus migration starts it (f150).
+	f["servicebus.azure.hfl.dev/NamespacesMigrationConfiguration"] = conformanceFixture{once: true}
 	// Making a reservation or a savings plan buys it (f149).
 	f["billingbenefits.azure.hfl.dev/ReservationOrderAlias"] = conformanceFixture{once: true}
 	f["billingbenefits.azure.hfl.dev/SavingsPlanOrderAlias"] = conformanceFixture{once: true}

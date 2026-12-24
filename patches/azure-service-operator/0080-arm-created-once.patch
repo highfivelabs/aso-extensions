@@ -1,27 +1,42 @@
 diff --git a/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go b/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
+index b9033b1..0047f3f 100644
 --- a/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
 +++ b/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
-@@ -422,6 +422,28 @@
+@@ -422,6 +422,42 @@ func (r *azureDeploymentReconcilerInstance) BeginCreateOrUpdateResource(
  	if err != nil {
  		return ctrl.Result{}, err
  	}
-+	// Modified by High Five Labs: a kind whose PUT only creates is not sent
-+	// again once it is in Azure; the rest of a successful reconcile runs as
-+	// after a PUT.
-+	if once, ok := r.Extension.(extensions.CreatedOnce); ok && once.CreatedOnce() {
++	// Modified by High Five Labs: a kind that is created once is sent once in
++	// the life of its object; the rest of a successful reconcile runs as after
++	// a PUT.
++	createdOnce := isCreatedOnce(r.Extension)
++	if createdOnce {
 +		found, state, stateErr := r.provisioningState(ctx, armResource)
++		_, sent := r.Obj.GetAnnotations()[CreatedOnceAnnotation]
 +		switch {
 +		case stateErr != nil:
 +			return ctrl.Result{}, r.MakeReadyConditionImpactingErrorFromError(stateErr)
-+		case !found, strings.EqualFold(state, "Failed"), strings.EqualFold(state, "Canceled"):
-+			// Not made yet: sent below.
++		case !found && sent:
++			return ctrl.Result{}, conditions.NewReadyConditionImpactingError(
++				eris.Errorf("Azure no longer has %q, and it is not made again: a resource of this kind is made once. "+
++					"To make another, delete this object and create it again", armResource.GetID()),
++				conditions.ConditionSeverityError, conditions.ReasonAzureResourceNotFound)
++		case found && endedWithoutSuccess(state) && sent:
++			return ctrl.Result{}, conditions.NewReadyConditionImpactingError(
++				eris.Errorf("the provisioningState of %q is %s, and it is not sent again: a resource of this kind is made once. "+
++					"To make another, delete this object and create it again", armResource.GetID(), state),
++				conditions.ConditionSeverityError, conditions.ReasonFailed)
++		case !found, endedWithoutSuccess(state):
++			// This object has not made one yet: sent below.
 +		case state == "", strings.EqualFold(state, "Succeeded"):
-+			r.Log.V(Status).Info("Azure has the resource and its PUT only creates; not sending it", "id", armResource.GetID())
++			r.Log.V(Status).Info("Azure has the resource and it is made once; not sending it", "id", armResource.GetID())
++			genruntime.AddAnnotation(r.Obj, CreatedOnceAnnotation, "true")
 +			return ctrl.Result{}, r.handleCreateOrUpdateSuccess(ctx, ManageResource, reconcilePolicies)
 +		default:
 +			// Azure is still making it, and the poller that followed that is
 +			// gone (a restart, a failed poll): look again later.
 +			r.Log.V(Status).Info("Azure is making the resource; waiting", "id", armResource.GetID(), "state", state)
++			genruntime.AddAnnotation(r.Obj, CreatedOnceAnnotation, "true")
 +			conditions.SetConditionReasonAware(r.Obj, r.PositiveConditions.Ready.Reconciling(r.Obj.GetGeneration()))
 +			return ctrl.Result{Requeue: true}, nil
 +		}
@@ -30,10 +45,46 @@ diff --git a/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.g
  	// Modified by High Five Labs: with a Differ, the resource is read first
  	// and no PUT is sent when Azure already holds what it would send (an
  	// adoption, a resync, a change of operatorSpec only). The rest of a
-@@ -506,6 +528,24 @@
+@@ -468,6 +504,11 @@ func (r *azureDeploymentReconcilerInstance) BeginCreateOrUpdateResource(
+ 		return ctrl.Result{}, r.handleCreateOrUpdateFailed(err)
  	}
- 	sum := sha256.Sum256(raw)
+ 
++	// Modified by High Five Labs: Azure has accepted it, whatever comes of it.
++	if createdOnce {
++		genruntime.AddAnnotation(r.Obj, CreatedOnceAnnotation, "true")
++	}
++
+ 	r.Log.V(Status).Info("Successfully sent resource to Azure", "id", armResource.GetID())
+ 	r.Recorder.Eventf(r.Obj, v1.EventTypeNormal, string(CreateOrUpdateActionBeginCreation), "Successfully sent resource to Azure with ID %q", armResource.GetID())
+ 
+@@ -508,6 +549,50 @@ func bodyHash(armResource genruntime.ARMResource) (string, error) {
  	return hex.EncodeToString(sum[:]), nil
+ }
+ 
++// CreatedOnceAnnotation is on an object of a kind that is created once from
++// when Azure has accepted its PUT, or was found to have the resource.
++// Modified by High Five Labs: new.
++const CreatedOnceAnnotation = "krm.hfl.dev/created-once"
++
++// isCreatedOnce is whether a kind's extension says that it is created once.
++// Modified by High Five Labs: new.
++func isCreatedOnce(extension any) bool {
++	once, ok := extension.(extensions.CreatedOnce)
++	return ok && once.CreatedOnce()
++}
++
++// endedWithoutSuccess is whether a provisioningState says that Azure is done
++// with a resource it did not make, or undid: Failed and Canceled, as every
++// service has them, and the other names of the kinds that are created once
++// (Cancelled, CancellationFailed, Unlinked, UnlinkFailed).
++// Modified by High Five Labs: new.
++func endedWithoutSuccess(state string) bool {
++	switch s := strings.ToLower(state); s {
++	case "canceled", "cancelled", "unlinked":
++		return true
++	default:
++		return strings.HasSuffix(s, "failed")
++	}
 +}
 +
 +// provisioningState is whether Azure has the resource, and the
@@ -52,14 +103,17 @@ diff --git a/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.g
 +		return false, "", eris.Wrapf(err, "reading %q", armResource.GetID())
 +	}
 +	return true, live.Properties.ProvisioningState, nil
- }
- 
++}
++
  // liveDiff reads the resource and compares it with armResource's body
+ // through the Differ. found is false when Azure has no such resource.
+ // Modified by High Five Labs: new.
 diff --git a/v2/pkg/genruntime/extensions/created_once.go b/v2/pkg/genruntime/extensions/created_once.go
 new file mode 100644
+index 0000000..bf53b6c
 --- /dev/null
 +++ b/v2/pkg/genruntime/extensions/created_once.go
-@@ -0,0 +1,16 @@
+@@ -0,0 +1,17 @@
 +/*
 + * Copyright (c) Microsoft Corporation.
 + * Licensed under the MIT license.
@@ -69,10 +123,11 @@ new file mode 100644
 +
 +package extensions
 +
-+// CreatedOnce is implemented by resources whose PUT creates them and cannot update them. The reconciler looks for the
-+// resource before each PUT, and sends none when Azure has it: the reconcile then ends as one whose PUT succeeded, or
-+// waits while Azure is still making the resource. One that Azure failed to make is sent again.
++// CreatedOnce is implemented by resources that are made once: another PUT is refused, or orders, starts or records
++// something again. The reconciler sends the PUT once in the life of the Kubernetes object. After that it only reads the
++// resource: the reconcile ends as one whose PUT succeeded, waits while Azure is still making the resource, or reports on
++// the Ready condition that Azure failed to make it, cancelled it or no longer has it.
 +type CreatedOnce interface {
-+	// CreatedOnce is whether Azure refuses a PUT of the resource once it exists.
++	// CreatedOnce is whether the PUT is sent once.
 +	CreatedOnce() bool
 +}

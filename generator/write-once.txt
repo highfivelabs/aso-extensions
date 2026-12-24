@@ -16,3 +16,5 @@ Microsoft.DBforPostgreSQL/flexibleServers/migrations
 # Making a reservation or a savings plan buys it, and another PUT could buy again (docs/plan.md f149).
 Microsoft.BillingBenefits/reservationOrderAliases
 Microsoft.BillingBenefits/savingsPlanOrderAliases
+# Making a Service Bus migration starts it, and another PUT could start one again (docs/plan.md f150).
+Microsoft.ServiceBus/namespaces/migrationConfigurations
