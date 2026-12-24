@@ -232,21 +232,20 @@ func (command *VirtualMachinesRunCommand_Spec) ConvertSpecTo(destination genrunt
 
 // Storage version of v20220301.VirtualMachinesRunCommand_STATUS
 type VirtualMachinesRunCommand_STATUS struct {
-	AsyncExecution      *bool                                        `json:"asyncExecution,omitempty"`
-	Conditions          []conditions.Condition                       `json:"conditions,omitempty"`
-	Id                  *string                                      `json:"id,omitempty"`
-	InstanceView        *VirtualMachineRunCommandInstanceView_STATUS `json:"instanceView,omitempty"`
-	Location            *string                                      `json:"location,omitempty"`
-	Name                *string                                      `json:"name,omitempty"`
-	Parameters          []RunCommandInputParameter_STATUS            `json:"parameters,omitempty"`
-	PropertyBag         genruntime.PropertyBag                       `json:"$propertyBag,omitempty"`
-	ProtectedParameters []RunCommandInputParameter_STATUS            `json:"protectedParameters,omitempty"`
-	ProvisioningState   *string                                      `json:"provisioningState,omitempty"`
-	RunAsUser           *string                                      `json:"runAsUser,omitempty"`
-	Source              *VirtualMachineRunCommandScriptSource_STATUS `json:"source,omitempty"`
-	Tags                map[string]string                            `json:"tags,omitempty"`
-	TimeoutInSeconds    *int                                         `json:"timeoutInSeconds,omitempty"`
-	Type                *string                                      `json:"type,omitempty"`
+	AsyncExecution    *bool                                        `json:"asyncExecution,omitempty"`
+	Conditions        []conditions.Condition                       `json:"conditions,omitempty"`
+	Id                *string                                      `json:"id,omitempty"`
+	InstanceView      *VirtualMachineRunCommandInstanceView_STATUS `json:"instanceView,omitempty"`
+	Location          *string                                      `json:"location,omitempty"`
+	Name              *string                                      `json:"name,omitempty"`
+	Parameters        []RunCommandInputParameter_STATUS            `json:"parameters,omitempty"`
+	PropertyBag       genruntime.PropertyBag                       `json:"$propertyBag,omitempty"`
+	ProvisioningState *string                                      `json:"provisioningState,omitempty"`
+	RunAsUser         *string                                      `json:"runAsUser,omitempty"`
+	Source            *VirtualMachineRunCommandScriptSource_STATUS `json:"source,omitempty"`
+	Tags              map[string]string                            `json:"tags,omitempty"`
+	TimeoutInSeconds  *int                                         `json:"timeoutInSeconds,omitempty"`
+	Type              *string                                      `json:"type,omitempty"`
 }
 
 var _ genruntime.ConvertibleStatus = &VirtualMachinesRunCommand_STATUS{}
@@ -272,9 +271,10 @@ func (command *VirtualMachinesRunCommand_STATUS) ConvertStatusTo(destination gen
 // Storage version of v20220301.RunCommandInputParameter
 // Describes the properties of a run command parameter.
 type RunCommandInputParameter struct {
-	Name        *string                `json:"name,omitempty"`
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Value       *string                `json:"value,omitempty"`
+	Name            *string                     `json:"name,omitempty"`
+	PropertyBag     genruntime.PropertyBag      `json:"$propertyBag,omitempty"`
+	Value           *string                     `json:"value,omitempty" optionalSecretPair:"Value"`
+	ValueFromSecret *genruntime.SecretReference `json:"valueFromSecret,omitempty" optionalSecretPair:"Value"`
 }
 
 // AssignProperties_From_RunCommandInputParameter populates our RunCommandInputParameter from the provided source RunCommandInputParameter
@@ -287,6 +287,14 @@ func (parameter *RunCommandInputParameter) AssignProperties_From_RunCommandInput
 
 	// Value
 	parameter.Value = genruntime.ClonePointerToString(source.Value)
+
+	// ValueFromSecret
+	if source.ValueFromSecret != nil {
+		valueFromSecret := source.ValueFromSecret.Copy()
+		parameter.ValueFromSecret = &valueFromSecret
+	} else {
+		parameter.ValueFromSecret = nil
+	}
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
@@ -319,6 +327,14 @@ func (parameter *RunCommandInputParameter) AssignProperties_To_RunCommandInputPa
 	// Value
 	destination.Value = genruntime.ClonePointerToString(parameter.Value)
 
+	// ValueFromSecret
+	if parameter.ValueFromSecret != nil {
+		valueFromSecret := parameter.ValueFromSecret.Copy()
+		destination.ValueFromSecret = &valueFromSecret
+	} else {
+		destination.ValueFromSecret = nil
+	}
+
 	// Update the property bag
 	if len(propertyBag) > 0 {
 		destination.PropertyBag = propertyBag
@@ -344,7 +360,6 @@ func (parameter *RunCommandInputParameter) AssignProperties_To_RunCommandInputPa
 type RunCommandInputParameter_STATUS struct {
 	Name        *string                `json:"name,omitempty"`
 	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Value       *string                `json:"value,omitempty"`
 }
 
 // AssignProperties_From_RunCommandInputParameter_STATUS populates our RunCommandInputParameter_STATUS from the provided source RunCommandInputParameter_STATUS
@@ -354,9 +369,6 @@ func (parameter *RunCommandInputParameter_STATUS) AssignProperties_From_RunComma
 
 	// Name
 	parameter.Name = genruntime.ClonePointerToString(source.Name)
-
-	// Value
-	parameter.Value = genruntime.ClonePointerToString(source.Value)
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
@@ -385,9 +397,6 @@ func (parameter *RunCommandInputParameter_STATUS) AssignProperties_To_RunCommand
 
 	// Name
 	destination.Name = genruntime.ClonePointerToString(parameter.Name)
-
-	// Value
-	destination.Value = genruntime.ClonePointerToString(parameter.Value)
 
 	// Update the property bag
 	if len(propertyBag) > 0 {

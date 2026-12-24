@@ -391,7 +391,7 @@ Not affiliated with or endorsed by Microsoft.
 <!-- coverage:start -->
 ![Azure coverage by attributes and by resources: official, ours beyond official, uncovered](docs/coverage/bars/_total.svg)
 
-Of the 32,589 writable attributes of the 2,424 ARM resources in the Azure REST API specs, ASO v2 covers 16.6% and our kinds cover a further 55.8%; 27.6% are in neither. Blue is ASO, green is what only we cover, grey is what neither does. Each field counts once: a definition used in several places (a subnet is in its virtual network's body and is its own resource) is counted by the definition and field, 32,589 attributes in all, where counting every path gives 43,369 ([how](docs/coverage/README.md#distinct-attributes)). The total hides what matters, so the resources are in four categories, by how much a platform team needs them (foundation: management groups, subscriptions, policy, RBAC, networking, Key Vault, identities, Log Analytics, up to a managed AKS cluster; security-adjacent: Defender, Sentinel, WAF, DDoS; application; other), and the services in three tiers ([`priority.csv`](docs/coverage/priority.csv)). The gaps in the first two, ranked, are the work queue: [`foundation.md`](docs/coverage/foundation.md).
+Of the 32,589 writable attributes of the 2,424 ARM resources in the Azure REST API specs, ASO v2 covers 16.6% and our kinds cover a further 55.8%; 27.7% are in neither. Blue is ASO, green is what only we cover, grey is what neither does. Each field counts once: a definition used in several places (a subnet is in its virtual network's body and is its own resource) is counted by the definition and field, 32,589 attributes in all, where counting every path gives 43,369 ([how](docs/coverage/README.md#distinct-attributes)). The total hides what matters, so the resources are in four categories, by how much a platform team needs them (foundation: management groups, subscriptions, policy, RBAC, networking, Key Vault, identities, Log Analytics, up to a managed AKS cluster; security-adjacent: Defender, Sentinel, WAF, DDoS; application; other), and the services in three tiers ([`priority.csv`](docs/coverage/priority.csv)). The gaps in the first two, ranked, are the work queue: [`foundation.md`](docs/coverage/foundation.md).
 
 The purple bar is Terraform's `azurerm` provider beside them, an estimate: the share of the same attributes that a writable attribute of a mapped Terraform resource matches by the lenient rule (L2, 8.2% overall), with the strict rule (L1, 7.2%) as its tick; the method and its error are in the catalog's ["Method and error"](https://github.com/highfivelabs/krm-packages/blob/13064af34996c47f1a5498bb17aca16194c4574e/docs/terraform-leverage.md#method-and-error), the data in [`inputs/terraform/`](docs/coverage/inputs/terraform/), pinned at krm-packages `13064af34996`. `azapi` is not a bar: it takes any ARM type with a free-form body, so it covers everything by construction and no attribute as a typed schema.
 
@@ -402,13 +402,13 @@ The purple bar is Terraform's `azurerm` provider beside them, an estimate: the s
 | platform-foundation | 18 | 246 | 47.3% | 46.2% | 6.5% | ~18.7% |
 | security-adjacent | 7 | 93 | 9.0% | 83.8% | 7.2% | ~11.1% |
 | application | 35 | 823 | 38.3% | 46.0% | 15.7% | ~11.3% |
-| other | 230 | 1,262 | 0.6% | 61.0% | 38.4% | ~3.9% |
+| other | 230 | 1,262 | 0.6% | 60.9% | 38.5% | ~3.9% |
 
 ![Coverage by tier](docs/coverage/bars/_tiers.svg)
 
 | Tier | Services | Official | Ours beyond | Uncovered | Terraform (estimate) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | 17 | 45.4% | 44.4% | 10.2% | ~13.8% |
+| 1 | 17 | 45.4% | 44.1% | 10.5% | ~13.8% |
 | 2 | 18 | 32.6% | 55.4% | 12.0% | ~8.2% |
 | 3 | 245 | 6.7% | 58.1% | 35.2% | ~6.6% |
 
@@ -424,7 +424,7 @@ By service, tier first and then attributes covered (every tier 1 and 2 service, 
 | 1 | `Microsoft.Consumption` | platform-foundation | ![Microsoft.Consumption](docs/coverage/bars/Microsoft.Consumption.svg) | 0.0% | 100.0% | 0.0% | 26 | 26 | ~92.3% |
 | 1 | `Microsoft.CostManagement` | platform-foundation | ![Microsoft.CostManagement](docs/coverage/bars/Microsoft.CostManagement.svg) | 0.0% | 99.2% | 0.8% | 127 | 127 | ~27.6% |
 | 1 | `Microsoft.Insights` | platform-foundation | ![Microsoft.Insights](docs/coverage/bars/Microsoft.Insights.svg) | 73.5% | 17.6% | 8.8% | 544 | 552 | ~33.3% |
-| 1 | `Microsoft.Network` | platform-foundation | ![Microsoft.Network](docs/coverage/bars/Microsoft.Network.svg) | 45.4% | 45.7% | 8.9% | 2101 | 5326 | ~9.0% |
+| 1 | `Microsoft.Network` | platform-foundation | ![Microsoft.Network](docs/coverage/bars/Microsoft.Network.svg) | 45.4% | 45.1% | 9.6% | 2101 | 5326 | ~9.0% |
 | 1 | `Microsoft.KeyVault` | platform-foundation | ![Microsoft.KeyVault](docs/coverage/bars/Microsoft.KeyVault.svg) | 43.0% | 49.0% | 8.0% | 100 | 107 | ~20.2% |
 | 1 | `Microsoft.ManagedIdentity` | platform-foundation | ![Microsoft.ManagedIdentity](docs/coverage/bars/Microsoft.ManagedIdentity.svg) | 83.3% | 16.7% | 0.0% | 6 | 6 | ~100.0% |
 | 1 | `Microsoft.OperationalInsights` | platform-foundation | ![Microsoft.OperationalInsights](docs/coverage/bars/Microsoft.OperationalInsights.svg) | 16.4% | 68.9% | 14.8% | 122 | 122 | ~18.0% |

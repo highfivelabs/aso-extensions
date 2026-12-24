@@ -979,7 +979,7 @@ type AdditionalUnattendContent struct {
 	// Content: Specifies the XML formatted content that is added to the unattend.xml file for the specified path and
 	// component. The XML must be less than 4KB and must include the root element for the setting or feature that is being
 	// inserted.
-	Content *string `json:"content,omitempty"`
+	Content *string `json:"content,omitempty" optionalSecretPair:"Content"`
 
 	// PassName: The pass name. Currently, the only allowable value is OobeSystem.
 	PassName *PassNames `json:"passName,omitempty"`

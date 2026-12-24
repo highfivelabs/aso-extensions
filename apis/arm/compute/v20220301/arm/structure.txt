@@ -5,7 +5,7 @@ VirtualMachinesRunCommand_STATUS: Object (6 properties)
 ├── Id: *string
 ├── Location: *string
 ├── Name: *string
-├── Properties: *Object (8 properties)
+├── Properties: *Object (7 properties)
 │   ├── AsyncExecution: *bool
 │   ├── InstanceView: *Object (8 properties)
 │   │   ├── EndTime: *string
@@ -31,12 +31,8 @@ VirtualMachinesRunCommand_STATUS: Object (6 properties)
 │   │       │   └── "Warning"
 │   │       ├── Message: *string
 │   │       └── Time: *string
-│   ├── Parameters: Object (2 properties)[]
-│   │   ├── Name: *string
-│   │   └── Value: *string
-│   ├── ProtectedParameters: Object (2 properties)[]
-│   │   ├── Name: *string
-│   │   └── Value: *string
+│   ├── Parameters: Object (1 property)[]
+│   │   └── Name: *string
 │   ├── ProvisioningState: *string
 │   ├── RunAsUser: *string
 │   ├── Source: *Object (2 properties)

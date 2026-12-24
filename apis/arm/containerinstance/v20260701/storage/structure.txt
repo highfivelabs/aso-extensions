@@ -120,7 +120,7 @@ ContainerGroupProfile: Resource
 │   │   ├── ExtensionType: *string
 │   │   ├── Name: *string
 │   │   ├── PropertyBag: genruntime.PropertyBag
-│   │   ├── ProtectedSettings: *v1.JSON
+│   │   ├── ProtectedSettings: *genruntime.SecretMapReference
 │   │   ├── Settings: *v1.JSON
 │   │   └── Version: *string
 │   ├── ImageRegistryCredentials: Object (7 properties)[]
@@ -347,11 +347,10 @@ ContainerGroupProfile: Resource
     │   ├── KeyVersion: *string
     │   ├── PropertyBag: genruntime.PropertyBag
     │   └── VaultBaseUrl: *string
-    ├── Extensions: Object (6 properties)[]
+    ├── Extensions: Object (5 properties)[]
     │   ├── ExtensionType: *string
     │   ├── Name: *string
     │   ├── PropertyBag: genruntime.PropertyBag
-    │   ├── ProtectedSettings: *v1.JSON
     │   ├── Settings: *v1.JSON
     │   └── Version: *string
     ├── Id: *string

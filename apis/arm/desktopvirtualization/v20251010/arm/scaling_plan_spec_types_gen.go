@@ -71,7 +71,7 @@ type ScalingPlanProperties struct {
 	HostPoolType *ScalingPlanProperties_HostPoolType `json:"hostPoolType,omitempty"`
 
 	// Schedules: List of ScalingPlanPooledSchedule definitions.
-	Schedules []ScalingSchedule `json:"schedules,omitempty"`
+	Schedules []ScalingSchedule `conversion:"noarmconversion" json:"schedules,omitempty"`
 
 	// TimeZone: Timezone of the scaling plan.
 	TimeZone *string `json:"timeZone,omitempty"`

@@ -1279,6 +1279,25 @@ spec:
                                 component. The XML must be less than 4KB and must include the root element for the setting or feature that is being
                                 inserted.
                               type: string
+                            contentFromSecret:
+                              description: |-
+                                ContentFromSecret: Specifies the XML formatted content that is added to the unattend.xml file for the specified path and
+                                component. The XML must be less than 4KB and must include the root element for the setting or feature that is being
+                                inserted.
+                              properties:
+                                key:
+                                  description: Key is the key in the Kubernetes secret
+                                    being referenced
+                                  type: string
+                                name:
+                                  description: |-
+                                    Name is the name of the Kubernetes secret being referenced.
+                                    The secret must be in the same namespace as the resource
+                                  type: string
+                              required:
+                              - key
+                              - name
+                              type: object
                             passName:
                               description: 'PassName: The pass name. Currently, the
                                 only allowable value is OobeSystem.'
@@ -3835,12 +3854,6 @@ spec:
                               description: 'ComponentName: The component name. Currently,
                                 the only allowable value is Microsoft-Windows-Shell-Setup.'
                               type: string
-                            content:
-                              description: |-
-                                Content: Specifies the XML formatted content that is added to the unattend.xml file for the specified path and
-                                component. The XML must be less than 4KB and must include the root element for the setting or feature that is being
-                                inserted.
-                              type: string
                             passName:
                               description: 'PassName: The pass name. Currently, the
                                 only allowable value is OobeSystem.'
@@ -4134,11 +4147,6 @@ spec:
                       description: 'PropertiesType: Specifies the type of the extension;
                         an example is "CustomScriptExtension".'
                       type: string
-                    protectedSettings:
-                      description: |-
-                        ProtectedSettings: The extension can contain either protectedSettings or protectedSettingsFromKeyVault or no protected
-                        settings at all.
-                      x-kubernetes-preserve-unknown-fields: true
                     protectedSettingsFromKeyVault:
                       description: |-
                         ProtectedSettingsFromKeyVault: The extensions protected settings that are passed by reference, and consumed from key

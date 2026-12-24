@@ -427,9 +427,8 @@ RestorePointCollectionsRestorePoint: Resource
     │   │   │       ├── CertificateUrl: *string
     │   │   │       └── PropertyBag: genruntime.PropertyBag
     │   │   └── WindowsConfiguration: *Object (8 properties)
-    │   │       ├── AdditionalUnattendContent: Object (5 properties)[]
+    │   │       ├── AdditionalUnattendContent: Object (4 properties)[]
     │   │       │   ├── ComponentName: *string
-    │   │       │   ├── Content: *string
     │   │       │   ├── PassName: *string
     │   │       │   ├── PropertyBag: genruntime.PropertyBag
     │   │       │   └── SettingName: *string
@@ -784,9 +783,10 @@ VirtualMachine: Resource
 │   │   │       ├── CertificateUrl: *string
 │   │   │       └── PropertyBag: genruntime.PropertyBag
 │   │   └── WindowsConfiguration: *Object (7 properties)
-│   │       ├── AdditionalUnattendContent: Object (5 properties)[]
+│   │       ├── AdditionalUnattendContent: Object (6 properties)[]
 │   │       │   ├── ComponentName: *string
 │   │       │   ├── Content: *string
+│   │       │   ├── ContentFromSecret: *genruntime.SecretReference
 │   │       │   ├── PassName: *string
 │   │       │   ├── PropertyBag: genruntime.PropertyBag
 │   │       │   └── SettingName: *string
@@ -1322,9 +1322,8 @@ VirtualMachine: Resource
     │   │       ├── CertificateUrl: *string
     │   │       └── PropertyBag: genruntime.PropertyBag
     │   └── WindowsConfiguration: *Object (8 properties)
-    │       ├── AdditionalUnattendContent: Object (5 properties)[]
+    │       ├── AdditionalUnattendContent: Object (4 properties)[]
     │       │   ├── ComponentName: *string
-    │       │   ├── Content: *string
     │       │   ├── PassName: *string
     │       │   ├── PropertyBag: genruntime.PropertyBag
     │       │   └── SettingName: *string
@@ -1366,7 +1365,7 @@ VirtualMachine: Resource
     ├── ProximityPlacementGroup: *Object (2 properties)
     │   ├── Id: *string
     │   └── PropertyBag: genruntime.PropertyBag
-    ├── Resources: Object (20 properties)[]
+    ├── Resources: Object (19 properties)[]
     │   ├── AutoUpgradeMinorVersion: *bool
     │   ├── EnableAutomaticUpgrade: *bool
     │   ├── ForceUpdateTag: *string
@@ -1394,7 +1393,6 @@ VirtualMachine: Resource
     │   ├── Name: *string
     │   ├── PropertiesType: *string
     │   ├── PropertyBag: genruntime.PropertyBag
-    │   ├── ProtectedSettings: *v1.JSON
     │   ├── ProtectedSettingsFromKeyVault: *Object (3 properties)
     │   │   ├── PropertyBag: genruntime.PropertyBag
     │   │   ├── SecretUrl: *string

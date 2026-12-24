@@ -274,7 +274,6 @@ type VirtualMachineRunCommandProperties_STATUS struct {
 	OutputBlobManagedIdentity       *RunCommandManagedIdentity_STATUS            `json:"outputBlobManagedIdentity,omitempty"`
 	Parameters                      []RunCommandInputParameter_STATUS            `json:"parameters,omitempty"`
 	PropertyBag                     genruntime.PropertyBag                       `json:"$propertyBag,omitempty"`
-	ProtectedParameters             []RunCommandInputParameter_STATUS            `json:"protectedParameters,omitempty"`
 	ProvisioningState               *string                                      `json:"provisioningState,omitempty"`
 	RunAsUser                       *string                                      `json:"runAsUser,omitempty"`
 	Source                          *VirtualMachineRunCommandScriptSource_STATUS `json:"source,omitempty"`

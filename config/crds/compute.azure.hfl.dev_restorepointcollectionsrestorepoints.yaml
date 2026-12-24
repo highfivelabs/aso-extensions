@@ -1070,12 +1070,6 @@ spec:
                                   description: 'ComponentName: The component name.
                                     Currently, the only allowable value is Microsoft-Windows-Shell-Setup.'
                                   type: string
-                                content:
-                                  description: |-
-                                    Content: Specifies the XML formatted content that is added to the unattend.xml file for the specified path and
-                                    component. The XML must be less than 4KB and must include the root element for the setting or feature that is being
-                                    inserted.
-                                  type: string
                                 passName:
                                   description: 'PassName: The pass name. Currently,
                                     the only allowable value is OobeSystem.'

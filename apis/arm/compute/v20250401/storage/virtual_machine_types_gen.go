@@ -870,7 +870,6 @@ type VirtualMachineExtension_STATUS struct {
 	Name                          *string                                     `json:"name,omitempty"`
 	PropertiesType                *string                                     `json:"properties_type,omitempty"`
 	PropertyBag                   genruntime.PropertyBag                      `json:"$propertyBag,omitempty"`
-	ProtectedSettings             *v1.JSON                                    `json:"protectedSettings,omitempty"`
 	ProtectedSettingsFromKeyVault *KeyVaultSecretReference_STATUS             `json:"protectedSettingsFromKeyVault,omitempty"`
 	ProvisionAfterExtensions      []string                                    `json:"provisionAfterExtensions,omitempty"`
 	ProvisioningState             *string                                     `json:"provisioningState,omitempty"`
@@ -1821,11 +1820,12 @@ type WindowsConfiguration_STATUS struct {
 // Specifies additional XML formatted information that can be included in the Unattend.xml file, which is used by Windows
 // Setup. Contents are defined by setting name, component name, and the pass in which the content is applied.
 type AdditionalUnattendContent struct {
-	ComponentName *string                `json:"componentName,omitempty"`
-	Content       *string                `json:"content,omitempty"`
-	PassName      *string                `json:"passName,omitempty"`
-	PropertyBag   genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	SettingName   *string                `json:"settingName,omitempty"`
+	ComponentName     *string                     `json:"componentName,omitempty"`
+	Content           *string                     `json:"content,omitempty" optionalSecretPair:"Content"`
+	ContentFromSecret *genruntime.SecretReference `json:"contentFromSecret,omitempty" optionalSecretPair:"Content"`
+	PassName          *string                     `json:"passName,omitempty"`
+	PropertyBag       genruntime.PropertyBag      `json:"$propertyBag,omitempty"`
+	SettingName       *string                     `json:"settingName,omitempty"`
 }
 
 // Storage version of v20250401.AdditionalUnattendContent_STATUS
@@ -1833,7 +1833,6 @@ type AdditionalUnattendContent struct {
 // Setup. Contents are defined by setting name, component name, and the pass in which the content is applied.
 type AdditionalUnattendContent_STATUS struct {
 	ComponentName *string                `json:"componentName,omitempty"`
-	Content       *string                `json:"content,omitempty"`
 	PassName      *string                `json:"passName,omitempty"`
 	PropertyBag   genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 	SettingName   *string                `json:"settingName,omitempty"`

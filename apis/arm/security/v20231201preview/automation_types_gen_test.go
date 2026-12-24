@@ -642,14 +642,13 @@ func AutomationActionLogicApp_STATUSGenerator() *rapid.Generator[AutomationActio
 		return automationActionLogicApp_STATUSGenerator
 	}
 
-	ptrString := rapid.Ptr(rapid.String(), true)
 	actionType := rapid.Ptr(rapid.SampledFrom([]AutomationActionLogicApp_ActionType_STATUS{AutomationActionLogicApp_ActionType_STATUS_LogicApp}), true)
+	logicAppResourceId := rapid.Ptr(rapid.String(), true)
 
 	automationActionLogicApp_STATUSGenerator = rapid.Custom(func(t *rapid.T) AutomationActionLogicApp_STATUS {
 		var result AutomationActionLogicApp_STATUS
 		result.ActionType = actionType.Draw(t, "ActionType")
-		result.LogicAppResourceId = ptrString.Draw(t, "LogicAppResourceId")
-		result.Uri = ptrString.Draw(t, "Uri")
+		result.LogicAppResourceId = logicAppResourceId.Draw(t, "LogicAppResourceId")
 		return result
 	})
 

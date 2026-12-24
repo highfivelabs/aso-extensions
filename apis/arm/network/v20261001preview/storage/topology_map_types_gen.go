@@ -255,9 +255,8 @@ type TopologyMapOperatorSpec struct {
 // Storage version of v20261001preview.TopologyMapProperties
 // Class representing the Topology Map properties.
 type TopologyMapProperties struct {
-	CatchAllSiteName *string                 `json:"catchAllSiteName,omitempty"`
-	PropertyBag      genruntime.PropertyBag  `json:"$propertyBag,omitempty"`
-	Sites            []TopologyMapInlineSite `json:"sites,omitempty"`
+	CatchAllSiteName *string                `json:"catchAllSiteName,omitempty"`
+	PropertyBag      genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 }
 
 // Storage version of v20261001preview.TopologyMapProperties_STATUS
@@ -267,14 +266,6 @@ type TopologyMapProperties_STATUS struct {
 	PropertyBag       genruntime.PropertyBag         `json:"$propertyBag,omitempty"`
 	ProvisioningState *string                        `json:"provisioningState,omitempty"`
 	Sites             []TopologyMapInlineSite_STATUS `json:"sites,omitempty"`
-}
-
-// Storage version of v20261001preview.TopologyMapInlineSite
-// A Site embedded in a Topology Map.
-type TopologyMapInlineSite struct {
-	Name        *string                `json:"name,omitempty"`
-	Properties  *SiteProperties        `json:"properties,omitempty"`
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 }
 
 // Storage version of v20261001preview.TopologyMapInlineSite_STATUS

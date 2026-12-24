@@ -387,7 +387,7 @@ type DeploymentExtensionSpecProperties struct {
 	ExtensionType *string `json:"extensionType,omitempty"`
 
 	// ProtectedSettings: Protected settings for the extension.
-	ProtectedSettings *v1.JSON `json:"protectedSettings,omitempty"`
+	ProtectedSettings map[string]string `json:"protectedSettings,omitempty"`
 
 	// Settings: Settings for the extension.
 	Settings *v1.JSON `json:"settings,omitempty"`

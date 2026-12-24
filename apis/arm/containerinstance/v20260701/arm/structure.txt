@@ -125,9 +125,8 @@ ContainerGroupProfile_STATUS: Object (8 properties)
 │   │   └── VaultBaseUrl: *string
 │   ├── Extensions: Object (2 properties)[]
 │   │   ├── Name: *string
-│   │   └── Properties: *Object (4 properties)
+│   │   └── Properties: *Object (3 properties)
 │   │       ├── ExtensionType: *string
-│   │       ├── ProtectedSettings: *v1.JSON
 │   │       ├── Settings: *v1.JSON
 │   │       └── Version: *string
 │   ├── ImageRegistryCredentials: Object (5 properties)[]
@@ -366,7 +365,7 @@ ContainerGroupProfile_Spec: Object (5 properties)
 │   │   ├── Name: *string
 │   │   └── Properties: *Object (4 properties)
 │   │       ├── ExtensionType: *string
-│   │       ├── ProtectedSettings: *v1.JSON
+│   │       ├── ProtectedSettings: map[string]string
 │   │       ├── Settings: *v1.JSON
 │   │       └── Version: *string
 │   ├── ImageRegistryCredentials: Object (6 properties)[]

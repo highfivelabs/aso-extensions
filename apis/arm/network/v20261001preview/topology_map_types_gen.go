@@ -920,9 +920,6 @@ func (operator *TopologyMapOperatorSpec) AssignProperties_To_TopologyMapOperator
 type TopologyMapProperties struct {
 	// CatchAllSiteName: The Name of the CatchAll site. There is only one CatchAll site in a TopologyMap
 	CatchAllSiteName *string `json:"catchAllSiteName,omitempty"`
-
-	// Sites: The list of Sites in the Topology Map.
-	Sites []TopologyMapInlineSite `json:"sites,omitempty"`
 }
 
 var _ genruntime.ARMTransformer = &TopologyMapProperties{}
@@ -940,14 +937,7 @@ func (properties *TopologyMapProperties) ConvertToARM(resolved genruntime.Conver
 		result.CatchAllSiteName = &catchAllSiteName
 	}
 
-	// Set property "Sites":
-	for _, item := range properties.Sites {
-		item_ARM, err := item.ConvertToARM(resolved)
-		if err != nil {
-			return nil, err
-		}
-		result.Sites = append(result.Sites, *item_ARM.(*arm.TopologyMapInlineSite))
-	}
+	// no assignment for property "Sites"
 	return result, nil
 }
 
@@ -969,16 +959,6 @@ func (properties *TopologyMapProperties) PopulateFromARM(owner genruntime.Arbitr
 		properties.CatchAllSiteName = &catchAllSiteName
 	}
 
-	// Set property "Sites":
-	for _, item := range typedInput.Sites {
-		var item1 TopologyMapInlineSite
-		err := item1.PopulateFromARM(owner, item)
-		if err != nil {
-			return err
-		}
-		properties.Sites = append(properties.Sites, item1)
-	}
-
 	// No error
 	return nil
 }
@@ -988,22 +968,6 @@ func (properties *TopologyMapProperties) AssignProperties_From_TopologyMapProper
 
 	// CatchAllSiteName
 	properties.CatchAllSiteName = genruntime.ClonePointerToString(source.CatchAllSiteName)
-
-	// Sites
-	if source.Sites != nil {
-		siteList := make([]TopologyMapInlineSite, len(source.Sites))
-		for siteIndex, siteItem := range source.Sites {
-			var site TopologyMapInlineSite
-			err := site.AssignProperties_From_TopologyMapInlineSite(&siteItem)
-			if err != nil {
-				return eris.Wrap(err, "calling AssignProperties_From_TopologyMapInlineSite() to populate field Sites")
-			}
-			siteList[siteIndex] = site
-		}
-		properties.Sites = siteList
-	} else {
-		properties.Sites = nil
-	}
 
 	// No error
 	return nil
@@ -1016,22 +980,6 @@ func (properties *TopologyMapProperties) AssignProperties_To_TopologyMapProperti
 
 	// CatchAllSiteName
 	destination.CatchAllSiteName = genruntime.ClonePointerToString(properties.CatchAllSiteName)
-
-	// Sites
-	if properties.Sites != nil {
-		siteList := make([]storage.TopologyMapInlineSite, len(properties.Sites))
-		for siteIndex, siteItem := range properties.Sites {
-			var site storage.TopologyMapInlineSite
-			err := siteItem.AssignProperties_To_TopologyMapInlineSite(&site)
-			if err != nil {
-				return eris.Wrap(err, "calling AssignProperties_To_TopologyMapInlineSite() to populate field Sites")
-			}
-			siteList[siteIndex] = site
-		}
-		destination.Sites = siteList
-	} else {
-		destination.Sites = nil
-	}
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
@@ -1049,22 +997,6 @@ func (properties *TopologyMapProperties) Initialize_From_TopologyMapProperties_S
 
 	// CatchAllSiteName
 	properties.CatchAllSiteName = genruntime.ClonePointerToString(source.CatchAllSiteName)
-
-	// Sites
-	if source.Sites != nil {
-		siteList := make([]TopologyMapInlineSite, len(source.Sites))
-		for siteIndex, siteItem := range source.Sites {
-			var site TopologyMapInlineSite
-			err := site.Initialize_From_TopologyMapInlineSite_STATUS(&siteItem)
-			if err != nil {
-				return eris.Wrap(err, "calling Initialize_From_TopologyMapInlineSite_STATUS() to populate field Sites")
-			}
-			siteList[siteIndex] = site
-		}
-		properties.Sites = siteList
-	} else {
-		properties.Sites = nil
-	}
 
 	// No error
 	return nil
@@ -1196,151 +1128,6 @@ func (properties *TopologyMapProperties_STATUS) AssignProperties_To_TopologyMapP
 		destination.PropertyBag = propertyBag
 	} else {
 		destination.PropertyBag = nil
-	}
-
-	// No error
-	return nil
-}
-
-// A Site embedded in a Topology Map.
-type TopologyMapInlineSite struct {
-	// +kubebuilder:validation:Required
-	// Name: The name of the Site.
-	Name *string `json:"name,omitempty"`
-
-	// Properties: The properties of the Site.
-	Properties *SiteProperties `json:"properties,omitempty"`
-}
-
-var _ genruntime.ARMTransformer = &TopologyMapInlineSite{}
-
-// ConvertToARM converts from a Kubernetes CRD object to an ARM object
-func (site *TopologyMapInlineSite) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
-	if site == nil {
-		return nil, nil
-	}
-	result := &arm.TopologyMapInlineSite{}
-
-	// Set property "Name":
-	if site.Name != nil {
-		name := *site.Name
-		result.Name = &name
-	}
-
-	// Set property "Properties":
-	if site.Properties != nil {
-		properties_ARM, err := site.Properties.ConvertToARM(resolved)
-		if err != nil {
-			return nil, err
-		}
-		properties := *properties_ARM.(*arm.SiteProperties)
-		result.Properties = &properties
-	}
-	return result, nil
-}
-
-// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
-func (site *TopologyMapInlineSite) NewEmptyARMValue() genruntime.ARMResourceStatus {
-	return &arm.TopologyMapInlineSite{}
-}
-
-// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
-func (site *TopologyMapInlineSite) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
-	typedInput, ok := armInput.(arm.TopologyMapInlineSite)
-	if !ok {
-		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.TopologyMapInlineSite, got %T", armInput)
-	}
-
-	// Set property "Name":
-	if typedInput.Name != nil {
-		name := *typedInput.Name
-		site.Name = &name
-	}
-
-	// Set property "Properties":
-	if typedInput.Properties != nil {
-		var properties1 SiteProperties
-		err := properties1.PopulateFromARM(owner, *typedInput.Properties)
-		if err != nil {
-			return err
-		}
-		properties := properties1
-		site.Properties = &properties
-	}
-
-	// No error
-	return nil
-}
-
-// AssignProperties_From_TopologyMapInlineSite populates our TopologyMapInlineSite from the provided source TopologyMapInlineSite
-func (site *TopologyMapInlineSite) AssignProperties_From_TopologyMapInlineSite(source *storage.TopologyMapInlineSite) error {
-
-	// Name
-	site.Name = genruntime.ClonePointerToString(source.Name)
-
-	// Properties
-	if source.Properties != nil {
-		var property SiteProperties
-		err := property.AssignProperties_From_SiteProperties(source.Properties)
-		if err != nil {
-			return eris.Wrap(err, "calling AssignProperties_From_SiteProperties() to populate field Properties")
-		}
-		site.Properties = &property
-	} else {
-		site.Properties = nil
-	}
-
-	// No error
-	return nil
-}
-
-// AssignProperties_To_TopologyMapInlineSite populates the provided destination TopologyMapInlineSite from our TopologyMapInlineSite
-func (site *TopologyMapInlineSite) AssignProperties_To_TopologyMapInlineSite(destination *storage.TopologyMapInlineSite) error {
-	// Create a new property bag
-	propertyBag := genruntime.NewPropertyBag()
-
-	// Name
-	destination.Name = genruntime.ClonePointerToString(site.Name)
-
-	// Properties
-	if site.Properties != nil {
-		var property storage.SiteProperties
-		err := site.Properties.AssignProperties_To_SiteProperties(&property)
-		if err != nil {
-			return eris.Wrap(err, "calling AssignProperties_To_SiteProperties() to populate field Properties")
-		}
-		destination.Properties = &property
-	} else {
-		destination.Properties = nil
-	}
-
-	// Update the property bag
-	if len(propertyBag) > 0 {
-		destination.PropertyBag = propertyBag
-	} else {
-		destination.PropertyBag = nil
-	}
-
-	// No error
-	return nil
-}
-
-// Initialize_From_TopologyMapInlineSite_STATUS populates our TopologyMapInlineSite from the provided source TopologyMapInlineSite_STATUS
-func (site *TopologyMapInlineSite) Initialize_From_TopologyMapInlineSite_STATUS(source *TopologyMapInlineSite_STATUS) error {
-
-	// Name
-	site.Name = genruntime.ClonePointerToString(source.Name)
-
-	// Properties
-	if source.Properties != nil {
-		var property SiteProperties
-		err := property.Initialize_From_SiteProperties_STATUS(source.Properties)
-		if err != nil {
-			return eris.Wrap(err, "calling Initialize_From_SiteProperties_STATUS() to populate field Properties")
-		}
-		site.Properties = &property
-	} else {
-		site.Properties = nil
 	}
 
 	// No error

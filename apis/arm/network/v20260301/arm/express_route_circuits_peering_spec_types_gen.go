@@ -36,7 +36,7 @@ type ExpressRouteCircuitPeeringPropertiesFormat struct {
 	AzureASN *int `json:"azureASN,omitempty"`
 
 	// Connections: The list of circuit connections associated with Azure Private Peering for this circuit.
-	Connections []ExpressRouteCircuitConnection `json:"connections,omitempty"`
+	Connections []ExpressRouteCircuitConnection `conversion:"noarmconversion" json:"connections,omitempty"`
 
 	// GatewayManagerEtag: The GatewayManager Etag.
 	GatewayManagerEtag *string `json:"gatewayManagerEtag,omitempty"`

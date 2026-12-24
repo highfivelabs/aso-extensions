@@ -361,23 +361,22 @@ type ContainerGroupProfileOperatorSpec struct {
 // Storage version of v20260701.DeploymentExtensionSpec
 // Extension sidecars to be added to the deployment.
 type DeploymentExtensionSpec struct {
-	ExtensionType     *string                `json:"extensionType,omitempty"`
-	Name              *string                `json:"name,omitempty"`
-	PropertyBag       genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	ProtectedSettings *v1.JSON               `json:"protectedSettings,omitempty"`
-	Settings          *v1.JSON               `json:"settings,omitempty"`
-	Version           *string                `json:"version,omitempty"`
+	ExtensionType     *string                        `json:"extensionType,omitempty"`
+	Name              *string                        `json:"name,omitempty"`
+	PropertyBag       genruntime.PropertyBag         `json:"$propertyBag,omitempty"`
+	ProtectedSettings *genruntime.SecretMapReference `json:"protectedSettings,omitempty"`
+	Settings          *v1.JSON                       `json:"settings,omitempty"`
+	Version           *string                        `json:"version,omitempty"`
 }
 
 // Storage version of v20260701.DeploymentExtensionSpec_STATUS
 // Extension sidecars to be added to the deployment.
 type DeploymentExtensionSpec_STATUS struct {
-	ExtensionType     *string                `json:"extensionType,omitempty"`
-	Name              *string                `json:"name,omitempty"`
-	PropertyBag       genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	ProtectedSettings *v1.JSON               `json:"protectedSettings,omitempty"`
-	Settings          *v1.JSON               `json:"settings,omitempty"`
-	Version           *string                `json:"version,omitempty"`
+	ExtensionType *string                `json:"extensionType,omitempty"`
+	Name          *string                `json:"name,omitempty"`
+	PropertyBag   genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	Settings      *v1.JSON               `json:"settings,omitempty"`
+	Version       *string                `json:"version,omitempty"`
 }
 
 // Storage version of v20260701.EncryptionProperties

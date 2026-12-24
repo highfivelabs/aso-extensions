@@ -779,125 +779,6 @@ func AddRelatedPropertyGeneratorsForPrivateTrafficManagerProfile_Spec(gens map[s
 	gens["Properties"] = gen.PtrOf(ProfilePropertiesGenerator())
 }
 
-func Test_ProfileEndpoint_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ProfileEndpoint to ProfileEndpoint via AssignProperties_To_ProfileEndpoint & AssignProperties_From_ProfileEndpoint returns original",
-		prop.ForAll(RunPropertyAssignmentTestForProfileEndpoint, ProfileEndpointGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
-
-// RunPropertyAssignmentTestForProfileEndpoint tests if a specific instance of ProfileEndpoint can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForProfileEndpoint(subject ProfileEndpoint) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ProfileEndpoint
-	err := copied.AssignProperties_To_ProfileEndpoint(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ProfileEndpoint
-	err = actual.AssignProperties_From_ProfileEndpoint(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
-func Test_ProfileEndpoint_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ProfileEndpoint via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForProfileEndpoint, ProfileEndpointGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
-}
-
-// RunJSONSerializationTestForProfileEndpoint runs a test to see if a specific instance of ProfileEndpoint round trips to JSON and back losslessly
-func RunJSONSerializationTestForProfileEndpoint(subject ProfileEndpoint) string {
-	// Serialize to JSON
-	bin, err := json.Marshal(subject)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Deserialize back into memory
-	var actual ProfileEndpoint
-	err = json.Unmarshal(bin, &actual)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for outcome
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
-// Generator of ProfileEndpoint instances for property testing - lazily instantiated by ProfileEndpointGenerator()
-var profileEndpointGenerator gopter.Gen
-
-// ProfileEndpointGenerator returns a generator of ProfileEndpoint instances for property testing.
-func ProfileEndpointGenerator() gopter.Gen {
-	if profileEndpointGenerator != nil {
-		return profileEndpointGenerator
-	}
-
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForProfileEndpoint(generators)
-	profileEndpointGenerator = gen.Struct(reflect.TypeOf(ProfileEndpoint{}), generators)
-
-	return profileEndpointGenerator
-}
-
-// AddIndependentPropertyGeneratorsForProfileEndpoint is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForProfileEndpoint(gens map[string]gopter.Gen) {
-	gens["AlwaysServe"] = gen.PtrOf(gen.OneConstOf(AlwaysServe_Disabled, AlwaysServe_Enabled))
-	gens["EndpointStatus"] = gen.PtrOf(gen.OneConstOf(AdministrativeStatus_Disabled, AdministrativeStatus_Enabled))
-	gens["Kind"] = gen.PtrOf(gen.OneConstOf(EndpointsKind_Endpoint))
-	gens["MonitoringTarget"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Priority"] = gen.PtrOf(gen.Int())
-	gens["Target"] = gen.PtrOf(gen.AlphaString())
-	gens["Weight"] = gen.PtrOf(gen.Int())
-}
-
 func Test_ProfileEndpoint_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1154,7 +1035,6 @@ func AddIndependentPropertyGeneratorsForProfileProperties(gens map[string]gopter
 // AddRelatedPropertyGeneratorsForProfileProperties is a factory method for creating gopter generators
 func AddRelatedPropertyGeneratorsForProfileProperties(gens map[string]gopter.Gen) {
 	gens["DnsConfig"] = gen.PtrOf(DnsConfigGenerator())
-	gens["Endpoints"] = gen.SliceOf(ProfileEndpointGenerator())
 }
 
 func Test_ProfileProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {

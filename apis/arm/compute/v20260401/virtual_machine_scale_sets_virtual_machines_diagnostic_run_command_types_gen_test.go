@@ -287,7 +287,6 @@ func AddRelatedPropertyGeneratorsForVirtualMachineRunCommandProperties_STATUS(ge
 	gens["InstanceView"] = gen.PtrOf(VirtualMachineRunCommandInstanceView_STATUSGenerator())
 	gens["OutputBlobManagedIdentity"] = gen.PtrOf(RunCommandManagedIdentity_STATUSGenerator())
 	gens["Parameters"] = gen.SliceOf(RunCommandInputParameter_STATUSGenerator())
-	gens["ProtectedParameters"] = gen.SliceOf(RunCommandInputParameter_STATUSGenerator())
 	gens["Source"] = gen.PtrOf(VirtualMachineRunCommandScriptSource_STATUSGenerator())
 }
 

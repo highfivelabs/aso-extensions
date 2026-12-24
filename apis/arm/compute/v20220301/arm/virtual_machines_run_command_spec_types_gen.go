@@ -71,7 +71,7 @@ type RunCommandInputParameter struct {
 	Name *string `json:"name,omitempty"`
 
 	// Value: The run command parameter value.
-	Value *string `json:"value,omitempty"`
+	Value *string `json:"value,omitempty" optionalSecretPair:"Value"`
 }
 
 // Describes the script sources for run command.

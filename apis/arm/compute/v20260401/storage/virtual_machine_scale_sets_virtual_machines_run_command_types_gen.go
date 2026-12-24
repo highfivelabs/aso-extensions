@@ -238,7 +238,6 @@ type VirtualMachineScaleSetsVirtualMachinesRunCommand_STATUS struct {
 	OutputBlobManagedIdentity       *RunCommandManagedIdentity_STATUS            `json:"outputBlobManagedIdentity,omitempty"`
 	Parameters                      []RunCommandInputParameter_STATUS            `json:"parameters,omitempty"`
 	PropertyBag                     genruntime.PropertyBag                       `json:"$propertyBag,omitempty"`
-	ProtectedParameters             []RunCommandInputParameter_STATUS            `json:"protectedParameters,omitempty"`
 	ProvisioningState               *string                                      `json:"provisioningState,omitempty"`
 	RunAsUser                       *string                                      `json:"runAsUser,omitempty"`
 	Source                          *VirtualMachineRunCommandScriptSource_STATUS `json:"source,omitempty"`
@@ -272,9 +271,10 @@ func (command *VirtualMachineScaleSetsVirtualMachinesRunCommand_STATUS) ConvertS
 // Storage version of v20260401.RunCommandInputParameter
 // Describes the properties of a run command parameter.
 type RunCommandInputParameter struct {
-	Name        *string                `json:"name,omitempty"`
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Value       *string                `json:"value,omitempty"`
+	Name            *string                     `json:"name,omitempty"`
+	PropertyBag     genruntime.PropertyBag      `json:"$propertyBag,omitempty"`
+	Value           *string                     `json:"value,omitempty" optionalSecretPair:"Value"`
+	ValueFromSecret *genruntime.SecretReference `json:"valueFromSecret,omitempty" optionalSecretPair:"Value"`
 }
 
 // Storage version of v20260401.RunCommandInputParameter_STATUS
@@ -282,7 +282,6 @@ type RunCommandInputParameter struct {
 type RunCommandInputParameter_STATUS struct {
 	Name        *string                `json:"name,omitempty"`
 	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Value       *string                `json:"value,omitempty"`
 }
 
 // Storage version of v20260401.RunCommandManagedIdentity

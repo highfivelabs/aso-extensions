@@ -43,7 +43,7 @@ type ServiceEndpointPolicyPropertiesFormat struct {
 	ServiceAlias *string `json:"serviceAlias,omitempty"`
 
 	// ServiceEndpointPolicyDefinitions: A collection of service endpoint policy definitions of the service endpoint policy.
-	ServiceEndpointPolicyDefinitions []ServiceEndpointPolicyDefinition `json:"serviceEndpointPolicyDefinitions,omitempty"`
+	ServiceEndpointPolicyDefinitions []ServiceEndpointPolicyDefinition `conversion:"noarmconversion" json:"serviceEndpointPolicyDefinitions,omitempty"`
 }
 
 // Service Endpoint policy definitions.

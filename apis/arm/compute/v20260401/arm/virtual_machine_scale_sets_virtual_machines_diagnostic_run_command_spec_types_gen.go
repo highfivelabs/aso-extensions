@@ -96,7 +96,7 @@ type RunCommandInputParameter struct {
 	Name *string `json:"name,omitempty"`
 
 	// Value: The run command parameter value.
-	Value *string `json:"value,omitempty"`
+	Value *string `json:"value,omitempty" optionalSecretPair:"Value"`
 }
 
 // Contains clientId or objectId (use only one, not both) of a user-assigned managed identity that has access to storage

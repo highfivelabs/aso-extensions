@@ -15,24 +15,12 @@ PrivateTrafficManagerProfile: Resource
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── OriginalVersion: string
 │   ├── Owner: *genruntime.KnownResourceReference
-│   ├── Properties: *Object (7 properties)
+│   ├── Properties: *Object (6 properties)
 │   │   ├── CustomTopologyMapMode: *string
 │   │   ├── DnsConfig: *Object (3 properties)
 │   │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   │   ├── RecordType: *string
 │   │   │   └── Ttl: *int
-│   │   ├── Endpoints: Object (11 properties)[]
-│   │   │   ├── AlwaysServe: *string
-│   │   │   ├── EndpointStatus: *string
-│   │   │   ├── HealthPolicyReference: *genruntime.ResourceReference
-│   │   │   ├── Kind: *string
-│   │   │   ├── MonitoringTarget: *string
-│   │   │   ├── Name: *string
-│   │   │   ├── Priority: *int
-│   │   │   ├── PropertyBag: genruntime.PropertyBag
-│   │   │   ├── Target: *string
-│   │   │   ├── VirtualNetworkReferences: genruntime.ResourceReference[]
-│   │   │   └── Weight: *int
 │   │   ├── ProfileStatus: *string
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   ├── TopologyMapReference: *genruntime.ResourceReference
@@ -240,16 +228,9 @@ TopologyMap: Resource
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── OriginalVersion: string
 │   ├── Owner: *genruntime.KnownResourceReference
-│   ├── Properties: *Object (3 properties)
+│   ├── Properties: *Object (2 properties)
 │   │   ├── CatchAllSiteName: *string
-│   │   ├── PropertyBag: genruntime.PropertyBag
-│   │   └── Sites: Object (3 properties)[]
-│   │       ├── Name: *string
-│   │       ├── Properties: *Object (3 properties)
-│   │       │   ├── ProbingGatewayReferences: genruntime.ResourceReference[]
-│   │       │   ├── PropertyBag: genruntime.PropertyBag
-│   │       │   └── VirtualNetworkReferences: genruntime.ResourceReference[]
-│   │       └── PropertyBag: genruntime.PropertyBag
+│   │   └── PropertyBag: genruntime.PropertyBag
 │   ├── PropertyBag: genruntime.PropertyBag
 │   └── Tags: map[string]string
 └── Status: Object (9 properties)

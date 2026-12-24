@@ -514,7 +514,15 @@ spec:
                     protectedSettings:
                       description: 'ProtectedSettings: Protected settings for the
                         extension.'
-                      x-kubernetes-preserve-unknown-fields: true
+                      properties:
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes secret being referenced.
+                            The secret must be in the same namespace as the resource
+                          type: string
+                      required:
+                      - name
+                      type: object
                     settings:
                       description: 'Settings: Settings for the extension.'
                       x-kubernetes-preserve-unknown-fields: true
@@ -1530,10 +1538,6 @@ spec:
                     name:
                       description: 'Name: Name of the extension.'
                       type: string
-                    protectedSettings:
-                      description: 'ProtectedSettings: Protected settings for the
-                        extension.'
-                      x-kubernetes-preserve-unknown-fields: true
                     settings:
                       description: 'Settings: Settings for the extension.'
                       x-kubernetes-preserve-unknown-fields: true

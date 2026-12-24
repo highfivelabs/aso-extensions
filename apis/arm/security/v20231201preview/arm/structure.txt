@@ -15,11 +15,10 @@ Automation_STATUS: Object (9 properties)
 │   │   │   ├── EventHubResourceId: *string
 │   │   │   ├── IsTrustedServiceEnabled: *bool
 │   │   │   └── SasPolicyName: *string
-│   │   ├── LogicApp: *Object (3 properties)
+│   │   ├── LogicApp: *Object (2 properties)
 │   │   │   ├── ActionType: Enum (1 value)
 │   │   │   │   └── "LogicApp"
-│   │   │   ├── LogicAppResourceId: *string
-│   │   │   └── Uri: *string
+│   │   │   └── LogicAppResourceId: *string
 │   │   └── Workspace: *Object (2 properties)
 │   │       ├── ActionType: Enum (1 value)
 │   │       │   └── "Workspace"

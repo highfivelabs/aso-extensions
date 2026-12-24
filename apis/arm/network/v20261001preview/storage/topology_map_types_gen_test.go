@@ -83,86 +83,6 @@ func AddRelatedPropertyGeneratorsForTopologyMap(gens map[string]gopter.Gen) {
 	gens["Status"] = TopologyMap_STATUSGenerator()
 }
 
-func Test_TopologyMapInlineSite_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TopologyMapInlineSite via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTopologyMapInlineSite, TopologyMapInlineSiteGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
-}
-
-// RunJSONSerializationTestForTopologyMapInlineSite runs a test to see if a specific instance of TopologyMapInlineSite round trips to JSON and back losslessly
-func RunJSONSerializationTestForTopologyMapInlineSite(subject TopologyMapInlineSite) string {
-	// Serialize to JSON
-	bin, err := json.Marshal(subject)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Deserialize back into memory
-	var actual TopologyMapInlineSite
-	err = json.Unmarshal(bin, &actual)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for outcome
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
-// Generator of TopologyMapInlineSite instances for property testing - lazily instantiated by
-// TopologyMapInlineSiteGenerator()
-var topologyMapInlineSiteGenerator gopter.Gen
-
-// TopologyMapInlineSiteGenerator returns a generator of TopologyMapInlineSite instances for property testing.
-// We first initialize topologyMapInlineSiteGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func TopologyMapInlineSiteGenerator() gopter.Gen {
-	if topologyMapInlineSiteGenerator != nil {
-		return topologyMapInlineSiteGenerator
-	}
-
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTopologyMapInlineSite(generators)
-	topologyMapInlineSiteGenerator = gen.Struct(reflect.TypeOf(TopologyMapInlineSite{}), generators)
-
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTopologyMapInlineSite(generators)
-	AddRelatedPropertyGeneratorsForTopologyMapInlineSite(generators)
-	topologyMapInlineSiteGenerator = gen.Struct(reflect.TypeOf(TopologyMapInlineSite{}), generators)
-
-	return topologyMapInlineSiteGenerator
-}
-
-// AddIndependentPropertyGeneratorsForTopologyMapInlineSite is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForTopologyMapInlineSite(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForTopologyMapInlineSite is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForTopologyMapInlineSite(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(SitePropertiesGenerator())
-}
-
 func Test_TopologyMapInlineSite_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 	t.Parallel()
 
@@ -352,9 +272,6 @@ func RunJSONSerializationTestForTopologyMapProperties(subject TopologyMapPropert
 var topologyMapPropertiesGenerator gopter.Gen
 
 // TopologyMapPropertiesGenerator returns a generator of TopologyMapProperties instances for property testing.
-// We first initialize topologyMapPropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
 func TopologyMapPropertiesGenerator() gopter.Gen {
 	if topologyMapPropertiesGenerator != nil {
 		return topologyMapPropertiesGenerator
@@ -364,23 +281,12 @@ func TopologyMapPropertiesGenerator() gopter.Gen {
 	AddIndependentPropertyGeneratorsForTopologyMapProperties(generators)
 	topologyMapPropertiesGenerator = gen.Struct(reflect.TypeOf(TopologyMapProperties{}), generators)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTopologyMapProperties(generators)
-	AddRelatedPropertyGeneratorsForTopologyMapProperties(generators)
-	topologyMapPropertiesGenerator = gen.Struct(reflect.TypeOf(TopologyMapProperties{}), generators)
-
 	return topologyMapPropertiesGenerator
 }
 
 // AddIndependentPropertyGeneratorsForTopologyMapProperties is a factory method for creating gopter generators
 func AddIndependentPropertyGeneratorsForTopologyMapProperties(gens map[string]gopter.Gen) {
 	gens["CatchAllSiteName"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForTopologyMapProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForTopologyMapProperties(gens map[string]gopter.Gen) {
-	gens["Sites"] = gen.SliceOf(TopologyMapInlineSiteGenerator())
 }
 
 func Test_TopologyMapProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {

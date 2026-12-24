@@ -264,7 +264,6 @@ type PrivateTrafficManagerProfileOperatorSpec struct {
 type ProfileProperties struct {
 	CustomTopologyMapMode *string                `json:"customTopologyMapMode,omitempty"`
 	DnsConfig             *DnsConfig             `json:"dnsConfig,omitempty"`
-	Endpoints             []ProfileEndpoint      `json:"endpoints,omitempty"`
 	ProfileStatus         *string                `json:"profileStatus,omitempty"`
 	PropertyBag           genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 
@@ -403,24 +402,6 @@ type DnsConfig_STATUS struct {
 	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 	RecordType  *string                `json:"recordType,omitempty"`
 	Ttl         *int                   `json:"ttl,omitempty"`
-}
-
-// Storage version of v20261001preview.ProfileEndpoint
-// Class representing an inline endpoint within a Traffic Manager profile.
-type ProfileEndpoint struct {
-	AlwaysServe    *string `json:"alwaysServe,omitempty"`
-	EndpointStatus *string `json:"endpointStatus,omitempty"`
-
-	// HealthPolicyReference: The health policy associated with this endpoint.
-	HealthPolicyReference    *genruntime.ResourceReference  `armReference:"HealthPolicyId" json:"healthPolicyReference,omitempty"`
-	Kind                     *string                        `json:"kind,omitempty"`
-	MonitoringTarget         *string                        `json:"monitoringTarget,omitempty"`
-	Name                     *string                        `json:"name,omitempty"`
-	Priority                 *int                           `json:"priority,omitempty"`
-	PropertyBag              genruntime.PropertyBag         `json:"$propertyBag,omitempty"`
-	Target                   *string                        `json:"target,omitempty"`
-	VirtualNetworkReferences []genruntime.ResourceReference `armReference:"VirtualNetworkIds" json:"virtualNetworkReferences,omitempty"`
-	Weight                   *int                           `json:"weight,omitempty"`
 }
 
 // Storage version of v20261001preview.ProfileEndpoint_STATUS

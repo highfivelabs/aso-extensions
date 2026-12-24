@@ -2783,7 +2783,10 @@ type AutomationActionLogicApp struct {
 
 	// +kubebuilder:validation:Pattern="^[a-zA-Z][a-zA-Z0-9+-.]*:[^\\s]*$"
 	// Uri: The Logic App trigger URI endpoint (it will not be included in any response).
-	Uri *string `json:"uri,omitempty"`
+	Uri *string `json:"uri,omitempty" optionalSecretPair:"Uri"`
+
+	// UriFromSecret: The Logic App trigger URI endpoint (it will not be included in any response).
+	UriFromSecret *genruntime.SecretReference `json:"uriFromSecret,omitempty" optionalSecretPair:"Uri"`
 }
 
 var _ genruntime.ARMTransformer = &AutomationActionLogicApp{}
@@ -2819,6 +2822,14 @@ func (logicApp *AutomationActionLogicApp) ConvertToARM(resolved genruntime.Conve
 		uri := *logicApp.Uri
 		result.Uri = &uri
 	}
+	if logicApp.UriFromSecret != nil {
+		uriSecret, err := resolved.ResolvedSecrets.Lookup(*logicApp.UriFromSecret)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property Uri")
+		}
+		uri := uriSecret
+		result.Uri = &uri
+	}
 	return result, nil
 }
 
@@ -2849,6 +2860,8 @@ func (logicApp *AutomationActionLogicApp) PopulateFromARM(owner genruntime.Arbit
 		logicApp.Uri = &uri
 	}
 
+	// no assignment for property "UriFromSecret"
+
 	// No error
 	return nil
 }
@@ -2875,6 +2888,14 @@ func (logicApp *AutomationActionLogicApp) AssignProperties_From_AutomationAction
 
 	// Uri
 	logicApp.Uri = genruntime.ClonePointerToString(source.Uri)
+
+	// UriFromSecret
+	if source.UriFromSecret != nil {
+		uriFromSecret := source.UriFromSecret.Copy()
+		logicApp.UriFromSecret = &uriFromSecret
+	} else {
+		logicApp.UriFromSecret = nil
+	}
 
 	// No error
 	return nil
@@ -2903,6 +2924,14 @@ func (logicApp *AutomationActionLogicApp) AssignProperties_To_AutomationActionLo
 
 	// Uri
 	destination.Uri = genruntime.ClonePointerToString(logicApp.Uri)
+
+	// UriFromSecret
+	if logicApp.UriFromSecret != nil {
+		uriFromSecret := logicApp.UriFromSecret.Copy()
+		destination.UriFromSecret = &uriFromSecret
+	} else {
+		destination.UriFromSecret = nil
+	}
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
@@ -2934,9 +2963,6 @@ func (logicApp *AutomationActionLogicApp) Initialize_From_AutomationActionLogicA
 		logicApp.LogicAppResourceReference = nil
 	}
 
-	// Uri
-	logicApp.Uri = genruntime.ClonePointerToString(source.Uri)
-
 	// No error
 	return nil
 }
@@ -2948,9 +2974,6 @@ type AutomationActionLogicApp_STATUS struct {
 	// LogicAppResourceId: The triggered Logic App Azure Resource ID. This can also reside on other subscriptions, given that
 	// you have permissions to trigger the Logic App
 	LogicAppResourceId *string `json:"logicAppResourceId,omitempty"`
-
-	// Uri: The Logic App trigger URI endpoint (it will not be included in any response).
-	Uri *string `json:"uri,omitempty"`
 }
 
 var _ genruntime.FromARMConverter = &AutomationActionLogicApp_STATUS{}
@@ -2980,12 +3003,6 @@ func (logicApp *AutomationActionLogicApp_STATUS) PopulateFromARM(owner genruntim
 		logicApp.LogicAppResourceId = &logicAppResourceId
 	}
 
-	// Set property "Uri":
-	if typedInput.Uri != nil {
-		uri := *typedInput.Uri
-		logicApp.Uri = &uri
-	}
-
 	// No error
 	return nil
 }
@@ -3004,9 +3021,6 @@ func (logicApp *AutomationActionLogicApp_STATUS) AssignProperties_From_Automatio
 
 	// LogicAppResourceId
 	logicApp.LogicAppResourceId = genruntime.ClonePointerToString(source.LogicAppResourceId)
-
-	// Uri
-	logicApp.Uri = genruntime.ClonePointerToString(source.Uri)
 
 	// No error
 	return nil
@@ -3027,9 +3041,6 @@ func (logicApp *AutomationActionLogicApp_STATUS) AssignProperties_To_AutomationA
 
 	// LogicAppResourceId
 	destination.LogicAppResourceId = genruntime.ClonePointerToString(logicApp.LogicAppResourceId)
-
-	// Uri
-	destination.Uri = genruntime.ClonePointerToString(logicApp.Uri)
 
 	// Update the property bag
 	if len(propertyBag) > 0 {

@@ -108,15 +108,17 @@ VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand: Resource
 │   │   │   └── PropertyBag: genruntime.PropertyBag
 │   │   ├── OutputBlobUri: *string
 │   │   ├── OutputBlobUriFromSecret: *genruntime.SecretReference
-│   │   ├── Parameters: Object (3 properties)[]
+│   │   ├── Parameters: Object (4 properties)[]
 │   │   │   ├── Name: *string
 │   │   │   ├── PropertyBag: genruntime.PropertyBag
-│   │   │   └── Value: *string
+│   │   │   ├── Value: *string
+│   │   │   └── ValueFromSecret: *genruntime.SecretReference
 │   │   ├── PropertyBag: genruntime.PropertyBag
-│   │   ├── ProtectedParameters: Object (3 properties)[]
+│   │   ├── ProtectedParameters: Object (4 properties)[]
 │   │   │   ├── Name: *string
 │   │   │   ├── PropertyBag: genruntime.PropertyBag
-│   │   │   └── Value: *string
+│   │   │   ├── Value: *string
+│   │   │   └── ValueFromSecret: *genruntime.SecretReference
 │   │   ├── RunAsPassword: *string
 │   │   ├── RunAsPasswordFromSecret: *genruntime.SecretReference
 │   │   ├── RunAsUser: *string
@@ -141,7 +143,7 @@ VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand: Resource
     ├── Id: *string
     ├── Location: *string
     ├── Name: *string
-    ├── Properties: *Object (12 properties)
+    ├── Properties: *Object (11 properties)
     │   ├── AsyncExecution: *bool
     │   ├── ErrorBlobManagedIdentity: *Object (3 properties)
     │   │   ├── ClientId: *string
@@ -167,15 +169,10 @@ VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand: Resource
     │   │   ├── ClientId: *string
     │   │   ├── ObjectId: *string
     │   │   └── PropertyBag: genruntime.PropertyBag
-    │   ├── Parameters: Object (3 properties)[]
+    │   ├── Parameters: Object (2 properties)[]
     │   │   ├── Name: *string
-    │   │   ├── PropertyBag: genruntime.PropertyBag
-    │   │   └── Value: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
     │   ├── PropertyBag: genruntime.PropertyBag
-    │   ├── ProtectedParameters: Object (3 properties)[]
-    │   │   ├── Name: *string
-    │   │   ├── PropertyBag: genruntime.PropertyBag
-    │   │   └── Value: *string
     │   ├── ProvisioningState: *string
     │   ├── RunAsUser: *string
     │   ├── Source: *Object (6 properties)
@@ -316,15 +313,17 @@ VirtualMachineScaleSetsVirtualMachinesRunCommand: Resource
 │   ├── OutputBlobUri: *string
 │   ├── OutputBlobUriFromSecret: *genruntime.SecretReference
 │   ├── Owner: *genruntime.KnownResourceReference
-│   ├── Parameters: Object (3 properties)[]
+│   ├── Parameters: Object (4 properties)[]
 │   │   ├── Name: *string
 │   │   ├── PropertyBag: genruntime.PropertyBag
-│   │   └── Value: *string
+│   │   ├── Value: *string
+│   │   └── ValueFromSecret: *genruntime.SecretReference
 │   ├── PropertyBag: genruntime.PropertyBag
-│   ├── ProtectedParameters: Object (3 properties)[]
+│   ├── ProtectedParameters: Object (4 properties)[]
 │   │   ├── Name: *string
 │   │   ├── PropertyBag: genruntime.PropertyBag
-│   │   └── Value: *string
+│   │   ├── Value: *string
+│   │   └── ValueFromSecret: *genruntime.SecretReference
 │   ├── RunAsPassword: *string
 │   ├── RunAsPasswordFromSecret: *genruntime.SecretReference
 │   ├── RunAsUser: *string
@@ -343,7 +342,7 @@ VirtualMachineScaleSetsVirtualMachinesRunCommand: Resource
 │   ├── Tags: map[string]string
 │   ├── TimeoutInSeconds: *int
 │   └── TreatFailureAsDeploymentFailure: *bool
-└── Status: Object (19 properties)
+└── Status: Object (18 properties)
     ├── AsyncExecution: *bool
     ├── Conditions: conditions.Condition[]
     ├── ErrorBlobManagedIdentity: *Object (3 properties)
@@ -373,15 +372,10 @@ VirtualMachineScaleSetsVirtualMachinesRunCommand: Resource
     │   ├── ClientId: *string
     │   ├── ObjectId: *string
     │   └── PropertyBag: genruntime.PropertyBag
-    ├── Parameters: Object (3 properties)[]
+    ├── Parameters: Object (2 properties)[]
     │   ├── Name: *string
-    │   ├── PropertyBag: genruntime.PropertyBag
-    │   └── Value: *string
+    │   └── PropertyBag: genruntime.PropertyBag
     ├── PropertyBag: genruntime.PropertyBag
-    ├── ProtectedParameters: Object (3 properties)[]
-    │   ├── Name: *string
-    │   ├── PropertyBag: genruntime.PropertyBag
-    │   └── Value: *string
     ├── ProvisioningState: *string
     ├── RunAsUser: *string
     ├── Source: *Object (6 properties)
@@ -432,15 +426,17 @@ VirtualMachinesDiagnosticRunCommand: Resource
 │   │   │   └── PropertyBag: genruntime.PropertyBag
 │   │   ├── OutputBlobUri: *string
 │   │   ├── OutputBlobUriFromSecret: *genruntime.SecretReference
-│   │   ├── Parameters: Object (3 properties)[]
+│   │   ├── Parameters: Object (4 properties)[]
 │   │   │   ├── Name: *string
 │   │   │   ├── PropertyBag: genruntime.PropertyBag
-│   │   │   └── Value: *string
+│   │   │   ├── Value: *string
+│   │   │   └── ValueFromSecret: *genruntime.SecretReference
 │   │   ├── PropertyBag: genruntime.PropertyBag
-│   │   ├── ProtectedParameters: Object (3 properties)[]
+│   │   ├── ProtectedParameters: Object (4 properties)[]
 │   │   │   ├── Name: *string
 │   │   │   ├── PropertyBag: genruntime.PropertyBag
-│   │   │   └── Value: *string
+│   │   │   ├── Value: *string
+│   │   │   └── ValueFromSecret: *genruntime.SecretReference
 │   │   ├── RunAsPassword: *string
 │   │   ├── RunAsPasswordFromSecret: *genruntime.SecretReference
 │   │   ├── RunAsUser: *string
@@ -465,7 +461,7 @@ VirtualMachinesDiagnosticRunCommand: Resource
     ├── Id: *string
     ├── Location: *string
     ├── Name: *string
-    ├── Properties: *Object (12 properties)
+    ├── Properties: *Object (11 properties)
     │   ├── AsyncExecution: *bool
     │   ├── ErrorBlobManagedIdentity: *Object (3 properties)
     │   │   ├── ClientId: *string
@@ -491,15 +487,10 @@ VirtualMachinesDiagnosticRunCommand: Resource
     │   │   ├── ClientId: *string
     │   │   ├── ObjectId: *string
     │   │   └── PropertyBag: genruntime.PropertyBag
-    │   ├── Parameters: Object (3 properties)[]
+    │   ├── Parameters: Object (2 properties)[]
     │   │   ├── Name: *string
-    │   │   ├── PropertyBag: genruntime.PropertyBag
-    │   │   └── Value: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
     │   ├── PropertyBag: genruntime.PropertyBag
-    │   ├── ProtectedParameters: Object (3 properties)[]
-    │   │   ├── Name: *string
-    │   │   ├── PropertyBag: genruntime.PropertyBag
-    │   │   └── Value: *string
     │   ├── ProvisioningState: *string
     │   ├── RunAsUser: *string
     │   ├── Source: *Object (6 properties)

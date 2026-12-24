@@ -40,7 +40,7 @@ type TopologyMapProperties struct {
 	CatchAllSiteName *string `json:"catchAllSiteName,omitempty"`
 
 	// Sites: The list of Sites in the Topology Map.
-	Sites []TopologyMapInlineSite `json:"sites,omitempty"`
+	Sites []TopologyMapInlineSite `conversion:"noarmconversion" json:"sites,omitempty"`
 }
 
 // A Site embedded in a Topology Map.

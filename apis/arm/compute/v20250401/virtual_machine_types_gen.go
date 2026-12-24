@@ -8950,10 +8950,6 @@ type VirtualMachineExtension_STATUS struct {
 	// PropertiesType: Specifies the type of the extension; an example is "CustomScriptExtension".
 	PropertiesType *string `json:"properties_type,omitempty"`
 
-	// ProtectedSettings: The extension can contain either protectedSettings or protectedSettingsFromKeyVault or no protected
-	// settings at all.
-	ProtectedSettings *v1.JSON `json:"protectedSettings,omitempty"`
-
 	// ProtectedSettingsFromKeyVault: The extensions protected settings that are passed by reference, and consumed from key
 	// vault
 	ProtectedSettingsFromKeyVault *KeyVaultSecretReference_STATUS `json:"protectedSettingsFromKeyVault,omitempty"`
@@ -9068,15 +9064,6 @@ func (extension *VirtualMachineExtension_STATUS) PopulateFromARM(owner genruntim
 		if typedInput.Properties.Type != nil {
 			propertiesType := *typedInput.Properties.Type
 			extension.PropertiesType = &propertiesType
-		}
-	}
-
-	// Set property "ProtectedSettings":
-	// copying flattened property:
-	if typedInput.Properties != nil {
-		if typedInput.Properties.ProtectedSettings != nil {
-			protectedSettings := *typedInput.Properties.ProtectedSettings.DeepCopy()
-			extension.ProtectedSettings = &protectedSettings
 		}
 	}
 
@@ -9222,14 +9209,6 @@ func (extension *VirtualMachineExtension_STATUS) AssignProperties_From_VirtualMa
 	// PropertiesType
 	extension.PropertiesType = genruntime.ClonePointerToString(source.PropertiesType)
 
-	// ProtectedSettings
-	if source.ProtectedSettings != nil {
-		protectedSetting := *source.ProtectedSettings.DeepCopy()
-		extension.ProtectedSettings = &protectedSetting
-	} else {
-		extension.ProtectedSettings = nil
-	}
-
 	// ProtectedSettingsFromKeyVault
 	if source.ProtectedSettingsFromKeyVault != nil {
 		var protectedSettingsFromKeyVault KeyVaultSecretReference_STATUS
@@ -9339,14 +9318,6 @@ func (extension *VirtualMachineExtension_STATUS) AssignProperties_To_VirtualMach
 
 	// PropertiesType
 	destination.PropertiesType = genruntime.ClonePointerToString(extension.PropertiesType)
-
-	// ProtectedSettings
-	if extension.ProtectedSettings != nil {
-		protectedSetting := *extension.ProtectedSettings.DeepCopy()
-		destination.ProtectedSettings = &protectedSetting
-	} else {
-		destination.ProtectedSettings = nil
-	}
 
 	// ProtectedSettingsFromKeyVault
 	if extension.ProtectedSettingsFromKeyVault != nil {
@@ -20638,7 +20609,12 @@ type AdditionalUnattendContent struct {
 	// Content: Specifies the XML formatted content that is added to the unattend.xml file for the specified path and
 	// component. The XML must be less than 4KB and must include the root element for the setting or feature that is being
 	// inserted.
-	Content *string `json:"content,omitempty"`
+	Content *string `json:"content,omitempty" optionalSecretPair:"Content"`
+
+	// ContentFromSecret: Specifies the XML formatted content that is added to the unattend.xml file for the specified path and
+	// component. The XML must be less than 4KB and must include the root element for the setting or feature that is being
+	// inserted.
+	ContentFromSecret *genruntime.SecretReference `json:"contentFromSecret,omitempty" optionalSecretPair:"Content"`
 
 	// PassName: The pass name. Currently, the only allowable value is OobeSystem.
 	PassName *PassNames `json:"passName,omitempty"`
@@ -20668,6 +20644,14 @@ func (content *AdditionalUnattendContent) ConvertToARM(resolved genruntime.Conve
 	// Set property "Content":
 	if content.Content != nil {
 		content1 := *content.Content
+		result.Content = &content1
+	}
+	if content.ContentFromSecret != nil {
+		contentSecret, err := resolved.ResolvedSecrets.Lookup(*content.ContentFromSecret)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property Content")
+		}
+		content1 := contentSecret
 		result.Content = &content1
 	}
 
@@ -20715,6 +20699,8 @@ func (content *AdditionalUnattendContent) PopulateFromARM(owner genruntime.Arbit
 		content.Content = &content1
 	}
 
+	// no assignment for property "ContentFromSecret"
+
 	// Set property "PassName":
 	if typedInput.PassName != nil {
 		var temp string
@@ -20749,6 +20735,14 @@ func (content *AdditionalUnattendContent) AssignProperties_From_AdditionalUnatte
 
 	// Content
 	content.Content = genruntime.ClonePointerToString(source.Content)
+
+	// ContentFromSecret
+	if source.ContentFromSecret != nil {
+		contentFromSecret := source.ContentFromSecret.Copy()
+		content.ContentFromSecret = &contentFromSecret
+	} else {
+		content.ContentFromSecret = nil
+	}
 
 	// PassName
 	if source.PassName != nil {
@@ -20788,6 +20782,14 @@ func (content *AdditionalUnattendContent) AssignProperties_To_AdditionalUnattend
 	// Content
 	destination.Content = genruntime.ClonePointerToString(content.Content)
 
+	// ContentFromSecret
+	if content.ContentFromSecret != nil {
+		contentFromSecret := content.ContentFromSecret.Copy()
+		destination.ContentFromSecret = &contentFromSecret
+	} else {
+		destination.ContentFromSecret = nil
+	}
+
 	// PassName
 	if content.PassName != nil {
 		passName := string(*content.PassName)
@@ -20826,9 +20828,6 @@ func (content *AdditionalUnattendContent) Initialize_From_AdditionalUnattendCont
 		content.ComponentName = nil
 	}
 
-	// Content
-	content.Content = genruntime.ClonePointerToString(source.Content)
-
 	// PassName
 	if source.PassName != nil {
 		passName := genruntime.ToEnum(string(*source.PassName), passNames_Values)
@@ -20854,11 +20853,6 @@ func (content *AdditionalUnattendContent) Initialize_From_AdditionalUnattendCont
 type AdditionalUnattendContent_STATUS struct {
 	// ComponentName: The component name. Currently, the only allowable value is Microsoft-Windows-Shell-Setup.
 	ComponentName *ComponentNames_STATUS `json:"componentName,omitempty"`
-
-	// Content: Specifies the XML formatted content that is added to the unattend.xml file for the specified path and
-	// component. The XML must be less than 4KB and must include the root element for the setting or feature that is being
-	// inserted.
-	Content *string `json:"content,omitempty"`
 
 	// PassName: The pass name. Currently, the only allowable value is OobeSystem.
 	PassName *PassNames_STATUS `json:"passName,omitempty"`
@@ -20888,12 +20882,6 @@ func (content *AdditionalUnattendContent_STATUS) PopulateFromARM(owner genruntim
 		temp = string(*typedInput.ComponentName)
 		componentName := ComponentNames_STATUS(temp)
 		content.ComponentName = &componentName
-	}
-
-	// Set property "Content":
-	if typedInput.Content != nil {
-		content1 := *typedInput.Content
-		content.Content = &content1
 	}
 
 	// Set property "PassName":
@@ -20927,9 +20915,6 @@ func (content *AdditionalUnattendContent_STATUS) AssignProperties_From_Additiona
 	} else {
 		content.ComponentName = nil
 	}
-
-	// Content
-	content.Content = genruntime.ClonePointerToString(source.Content)
 
 	// PassName
 	if source.PassName != nil {
@@ -20965,9 +20950,6 @@ func (content *AdditionalUnattendContent_STATUS) AssignProperties_To_AdditionalU
 	} else {
 		destination.ComponentName = nil
 	}
-
-	// Content
-	destination.Content = genruntime.ClonePointerToString(content.Content)
 
 	// PassName
 	if content.PassName != nil {

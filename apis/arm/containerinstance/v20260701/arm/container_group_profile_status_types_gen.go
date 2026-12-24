@@ -430,9 +430,6 @@ type DeploymentExtensionSpecProperties_STATUS struct {
 	// ExtensionType: Type of extension to be added.
 	ExtensionType *string `json:"extensionType,omitempty"`
 
-	// ProtectedSettings: Protected settings for the extension.
-	ProtectedSettings *v1.JSON `json:"protectedSettings,omitempty"`
-
 	// Settings: Settings for the extension.
 	Settings *v1.JSON `json:"settings,omitempty"`
 

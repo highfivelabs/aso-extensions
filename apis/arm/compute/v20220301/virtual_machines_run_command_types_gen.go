@@ -917,22 +917,6 @@ func (command *VirtualMachinesRunCommand_Spec) Initialize_From_VirtualMachinesRu
 		command.Parameters = nil
 	}
 
-	// ProtectedParameters
-	if source.ProtectedParameters != nil {
-		protectedParameterList := make([]RunCommandInputParameter, len(source.ProtectedParameters))
-		for protectedParameterIndex, protectedParameterItem := range source.ProtectedParameters {
-			var protectedParameter RunCommandInputParameter
-			err := protectedParameter.Initialize_From_RunCommandInputParameter_STATUS(&protectedParameterItem)
-			if err != nil {
-				return eris.Wrap(err, "calling Initialize_From_RunCommandInputParameter_STATUS() to populate field ProtectedParameters")
-			}
-			protectedParameterList[protectedParameterIndex] = protectedParameter
-		}
-		command.ProtectedParameters = protectedParameterList
-	} else {
-		command.ProtectedParameters = nil
-	}
-
 	// RunAsUser
 	command.RunAsUser = genruntime.ClonePointerToString(source.RunAsUser)
 
@@ -990,9 +974,6 @@ type VirtualMachinesRunCommand_STATUS struct {
 
 	// Parameters: The parameters used by the script.
 	Parameters []RunCommandInputParameter_STATUS `json:"parameters,omitempty"`
-
-	// ProtectedParameters: The parameters used by the script.
-	ProtectedParameters []RunCommandInputParameter_STATUS `json:"protectedParameters,omitempty"`
 
 	// ProvisioningState: The provisioning state, which only appears in the response.
 	ProvisioningState *string `json:"provisioningState,omitempty"`
@@ -1133,19 +1114,6 @@ func (command *VirtualMachinesRunCommand_STATUS) PopulateFromARM(owner genruntim
 		}
 	}
 
-	// Set property "ProtectedParameters":
-	// copying flattened property:
-	if typedInput.Properties != nil {
-		for _, item := range typedInput.Properties.ProtectedParameters {
-			var item1 RunCommandInputParameter_STATUS
-			err := item1.PopulateFromARM(owner, item)
-			if err != nil {
-				return err
-			}
-			command.ProtectedParameters = append(command.ProtectedParameters, item1)
-		}
-	}
-
 	// Set property "ProvisioningState":
 	// copying flattened property:
 	if typedInput.Properties != nil {
@@ -1256,22 +1224,6 @@ func (command *VirtualMachinesRunCommand_STATUS) AssignProperties_From_VirtualMa
 		command.Parameters = nil
 	}
 
-	// ProtectedParameters
-	if source.ProtectedParameters != nil {
-		protectedParameterList := make([]RunCommandInputParameter_STATUS, len(source.ProtectedParameters))
-		for protectedParameterIndex, protectedParameterItem := range source.ProtectedParameters {
-			var protectedParameter RunCommandInputParameter_STATUS
-			err := protectedParameter.AssignProperties_From_RunCommandInputParameter_STATUS(&protectedParameterItem)
-			if err != nil {
-				return eris.Wrap(err, "calling AssignProperties_From_RunCommandInputParameter_STATUS() to populate field ProtectedParameters")
-			}
-			protectedParameterList[protectedParameterIndex] = protectedParameter
-		}
-		command.ProtectedParameters = protectedParameterList
-	} else {
-		command.ProtectedParameters = nil
-	}
-
 	// ProvisioningState
 	command.ProvisioningState = genruntime.ClonePointerToString(source.ProvisioningState)
 
@@ -1356,22 +1308,6 @@ func (command *VirtualMachinesRunCommand_STATUS) AssignProperties_To_VirtualMach
 		destination.Parameters = nil
 	}
 
-	// ProtectedParameters
-	if command.ProtectedParameters != nil {
-		protectedParameterList := make([]storage.RunCommandInputParameter_STATUS, len(command.ProtectedParameters))
-		for protectedParameterIndex, protectedParameterItem := range command.ProtectedParameters {
-			var protectedParameter storage.RunCommandInputParameter_STATUS
-			err := protectedParameterItem.AssignProperties_To_RunCommandInputParameter_STATUS(&protectedParameter)
-			if err != nil {
-				return eris.Wrap(err, "calling AssignProperties_To_RunCommandInputParameter_STATUS() to populate field ProtectedParameters")
-			}
-			protectedParameterList[protectedParameterIndex] = protectedParameter
-		}
-		destination.ProtectedParameters = protectedParameterList
-	} else {
-		destination.ProtectedParameters = nil
-	}
-
 	// ProvisioningState
 	destination.ProvisioningState = genruntime.ClonePointerToString(command.ProvisioningState)
 
@@ -1416,9 +1352,11 @@ type RunCommandInputParameter struct {
 	// Name: The run command parameter name.
 	Name *string `json:"name,omitempty"`
 
-	// +kubebuilder:validation:Required
 	// Value: The run command parameter value.
-	Value *string `json:"value,omitempty"`
+	Value *string `json:"value,omitempty" optionalSecretPair:"Value"`
+
+	// ValueFromSecret: The run command parameter value.
+	ValueFromSecret *genruntime.SecretReference `json:"valueFromSecret,omitempty" optionalSecretPair:"Value"`
 }
 
 var _ genruntime.ARMTransformer = &RunCommandInputParameter{}
@@ -1439,6 +1377,14 @@ func (parameter *RunCommandInputParameter) ConvertToARM(resolved genruntime.Conv
 	// Set property "Value":
 	if parameter.Value != nil {
 		value := *parameter.Value
+		result.Value = &value
+	}
+	if parameter.ValueFromSecret != nil {
+		valueSecret, err := resolved.ResolvedSecrets.Lookup(*parameter.ValueFromSecret)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property Value")
+		}
+		value := valueSecret
 		result.Value = &value
 	}
 	return result, nil
@@ -1468,6 +1414,8 @@ func (parameter *RunCommandInputParameter) PopulateFromARM(owner genruntime.Arbi
 		parameter.Value = &value
 	}
 
+	// no assignment for property "ValueFromSecret"
+
 	// No error
 	return nil
 }
@@ -1480,6 +1428,14 @@ func (parameter *RunCommandInputParameter) AssignProperties_From_RunCommandInput
 
 	// Value
 	parameter.Value = genruntime.ClonePointerToString(source.Value)
+
+	// ValueFromSecret
+	if source.ValueFromSecret != nil {
+		valueFromSecret := source.ValueFromSecret.Copy()
+		parameter.ValueFromSecret = &valueFromSecret
+	} else {
+		parameter.ValueFromSecret = nil
+	}
 
 	// No error
 	return nil
@@ -1495,6 +1451,14 @@ func (parameter *RunCommandInputParameter) AssignProperties_To_RunCommandInputPa
 
 	// Value
 	destination.Value = genruntime.ClonePointerToString(parameter.Value)
+
+	// ValueFromSecret
+	if parameter.ValueFromSecret != nil {
+		valueFromSecret := parameter.ValueFromSecret.Copy()
+		destination.ValueFromSecret = &valueFromSecret
+	} else {
+		destination.ValueFromSecret = nil
+	}
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
@@ -1513,9 +1477,6 @@ func (parameter *RunCommandInputParameter) Initialize_From_RunCommandInputParame
 	// Name
 	parameter.Name = genruntime.ClonePointerToString(source.Name)
 
-	// Value
-	parameter.Value = genruntime.ClonePointerToString(source.Value)
-
 	// No error
 	return nil
 }
@@ -1524,9 +1485,6 @@ func (parameter *RunCommandInputParameter) Initialize_From_RunCommandInputParame
 type RunCommandInputParameter_STATUS struct {
 	// Name: The run command parameter name.
 	Name *string `json:"name,omitempty"`
-
-	// Value: The run command parameter value.
-	Value *string `json:"value,omitempty"`
 }
 
 var _ genruntime.FromARMConverter = &RunCommandInputParameter_STATUS{}
@@ -1549,12 +1507,6 @@ func (parameter *RunCommandInputParameter_STATUS) PopulateFromARM(owner genrunti
 		parameter.Name = &name
 	}
 
-	// Set property "Value":
-	if typedInput.Value != nil {
-		value := *typedInput.Value
-		parameter.Value = &value
-	}
-
 	// No error
 	return nil
 }
@@ -1564,9 +1516,6 @@ func (parameter *RunCommandInputParameter_STATUS) AssignProperties_From_RunComma
 
 	// Name
 	parameter.Name = genruntime.ClonePointerToString(source.Name)
-
-	// Value
-	parameter.Value = genruntime.ClonePointerToString(source.Value)
 
 	// No error
 	return nil
@@ -1579,9 +1528,6 @@ func (parameter *RunCommandInputParameter_STATUS) AssignProperties_To_RunCommand
 
 	// Name
 	destination.Name = genruntime.ClonePointerToString(parameter.Name)
-
-	// Value
-	destination.Value = genruntime.ClonePointerToString(parameter.Value)
 
 	// Update the property bag
 	if len(propertyBag) > 0 {

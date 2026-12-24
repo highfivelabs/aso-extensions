@@ -40,7 +40,7 @@ type VpnGatewayProperties struct {
 	BgpSettings *BgpSettings `json:"bgpSettings,omitempty"`
 
 	// Connections: List of all vpn connections to the gateway.
-	Connections []VpnConnection `json:"connections,omitempty"`
+	Connections []VpnConnection `conversion:"noarmconversion" json:"connections,omitempty"`
 
 	// EnableBgpRouteTranslationForNat: Enable BGP routes translation for NAT on this VpnGateway.
 	EnableBgpRouteTranslationForNat *bool `json:"enableBgpRouteTranslationForNat,omitempty"`
@@ -49,7 +49,7 @@ type VpnGatewayProperties struct {
 	IsRoutingPreferenceInternet *bool `json:"isRoutingPreferenceInternet,omitempty"`
 
 	// NatRules: List of all the nat Rules associated with the gateway.
-	NatRules []VpnGatewayNatRule `json:"natRules,omitempty"`
+	NatRules []VpnGatewayNatRule `conversion:"noarmconversion" json:"natRules,omitempty"`
 
 	// VirtualHub: The VirtualHub to which the gateway belongs.
 	VirtualHub *SubResource `json:"virtualHub,omitempty"`

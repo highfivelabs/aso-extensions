@@ -379,7 +379,6 @@ func AutomationActionLogicApp_STATUSGenerator() *rapid.Generator[AutomationActio
 		var result AutomationActionLogicApp_STATUS
 		result.ActionType = ptrString.Draw(t, "ActionType")
 		result.LogicAppResourceId = ptrString.Draw(t, "LogicAppResourceId")
-		result.Uri = ptrString.Draw(t, "Uri")
 		return result
 	})
 

@@ -35,9 +35,6 @@ type VirtualMachineRunCommandProperties_STATUS struct {
 	// Parameters: The parameters used by the script.
 	Parameters []RunCommandInputParameter_STATUS `json:"parameters,omitempty"`
 
-	// ProtectedParameters: The parameters used by the script.
-	ProtectedParameters []RunCommandInputParameter_STATUS `json:"protectedParameters,omitempty"`
-
 	// ProvisioningState: The provisioning state, which only appears in the response.
 	ProvisioningState *string `json:"provisioningState,omitempty"`
 
@@ -55,9 +52,6 @@ type VirtualMachineRunCommandProperties_STATUS struct {
 type RunCommandInputParameter_STATUS struct {
 	// Name: The run command parameter name.
 	Name *string `json:"name,omitempty"`
-
-	// Value: The run command parameter value.
-	Value *string `json:"value,omitempty"`
 }
 
 // The instance view of a virtual machine run command.

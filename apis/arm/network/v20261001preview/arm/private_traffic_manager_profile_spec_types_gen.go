@@ -43,7 +43,7 @@ type ProfileProperties struct {
 	DnsConfig *DnsConfig `json:"dnsConfig,omitempty"`
 
 	// Endpoints: The list of endpoints in the Private Traffic Manager profile.
-	Endpoints []ProfileEndpoint `json:"endpoints,omitempty"`
+	Endpoints []ProfileEndpoint `conversion:"noarmconversion" json:"endpoints,omitempty"`
 
 	// ProfileStatus: The status of the Private Traffic Manager profile.
 	ProfileStatus *ProfileStatus `json:"profileStatus,omitempty"`

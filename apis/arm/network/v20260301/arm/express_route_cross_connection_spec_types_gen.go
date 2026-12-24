@@ -40,7 +40,7 @@ type ExpressRouteCrossConnectionProperties struct {
 	ExpressRouteCircuit *ExpressRouteCircuitReference `json:"expressRouteCircuit,omitempty"`
 
 	// Peerings: The list of peerings.
-	Peerings []ExpressRouteCrossConnectionPeering `json:"peerings,omitempty"`
+	Peerings []ExpressRouteCrossConnectionPeering `conversion:"noarmconversion" json:"peerings,omitempty"`
 
 	// ServiceProviderNotes: Additional read only notes set by the connectivity provider.
 	ServiceProviderNotes *string `json:"serviceProviderNotes,omitempty"`

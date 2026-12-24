@@ -158,6 +158,23 @@ spec:
                             will not be included in any response).'
                           pattern: ^[a-zA-Z][a-zA-Z0-9+-.]*:[^\s]*$
                           type: string
+                        uriFromSecret:
+                          description: 'UriFromSecret: The Logic App trigger URI endpoint
+                            (it will not be included in any response).'
+                          properties:
+                            key:
+                              description: Key is the key in the Kubernetes secret
+                                being referenced
+                              type: string
+                            name:
+                              description: |-
+                                Name is the name of the Kubernetes secret being referenced.
+                                The secret must be in the same namespace as the resource
+                              type: string
+                          required:
+                          - key
+                          - name
+                          type: object
                       required:
                       - actionType
                       type: object
@@ -470,10 +487,6 @@ spec:
                           description: |-
                             LogicAppResourceId: The triggered Logic App Azure Resource ID. This can also reside on other subscriptions, given that
                             you have permissions to trigger the Logic App
-                          type: string
-                        uri:
-                          description: 'Uri: The Logic App trigger URI endpoint (it
-                            will not be included in any response).'
                           type: string
                       type: object
                     workspace:

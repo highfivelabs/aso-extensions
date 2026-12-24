@@ -15,11 +15,12 @@ Automation: Resource
 │   │   │   ├── EventHubResourceReference: *genruntime.ResourceReference
 │   │   │   ├── IsTrustedServiceEnabled: *bool
 │   │   │   └── PropertyBag: genruntime.PropertyBag
-│   │   ├── LogicApp: *Object (4 properties)
+│   │   ├── LogicApp: *Object (5 properties)
 │   │   │   ├── ActionType: *string
 │   │   │   ├── LogicAppResourceReference: *genruntime.ResourceReference
 │   │   │   ├── PropertyBag: genruntime.PropertyBag
-│   │   │   └── Uri: *string
+│   │   │   ├── Uri: *string
+│   │   │   └── UriFromSecret: *genruntime.SecretReference
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   └── Workspace: *Object (3 properties)
 │   │       ├── ActionType: *string
@@ -62,11 +63,10 @@ Automation: Resource
     │   │   ├── IsTrustedServiceEnabled: *bool
     │   │   ├── PropertyBag: genruntime.PropertyBag
     │   │   └── SasPolicyName: *string
-    │   ├── LogicApp: *Object (4 properties)
+    │   ├── LogicApp: *Object (3 properties)
     │   │   ├── ActionType: *string
     │   │   ├── LogicAppResourceId: *string
-    │   │   ├── PropertyBag: genruntime.PropertyBag
-    │   │   └── Uri: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
     │   ├── PropertyBag: genruntime.PropertyBag
     │   └── Workspace: *Object (3 properties)
     │       ├── ActionType: *string

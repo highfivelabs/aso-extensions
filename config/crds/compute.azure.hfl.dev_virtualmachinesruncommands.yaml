@@ -229,9 +229,24 @@ spec:
                     value:
                       description: 'Value: The run command parameter value.'
                       type: string
+                    valueFromSecret:
+                      description: 'ValueFromSecret: The run command parameter value.'
+                      properties:
+                        key:
+                          description: Key is the key in the Kubernetes secret being
+                            referenced
+                          type: string
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes secret being referenced.
+                            The secret must be in the same namespace as the resource
+                          type: string
+                      required:
+                      - key
+                      - name
+                      type: object
                   required:
                   - name
-                  - value
                   type: object
                 type: array
               protectedParameters:
@@ -245,9 +260,24 @@ spec:
                     value:
                       description: 'Value: The run command parameter value.'
                       type: string
+                    valueFromSecret:
+                      description: 'ValueFromSecret: The run command parameter value.'
+                      properties:
+                        key:
+                          description: Key is the key in the Kubernetes secret being
+                            referenced
+                          type: string
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes secret being referenced.
+                            The secret must be in the same namespace as the resource
+                          type: string
+                      required:
+                      - key
+                      - name
+                      type: object
                   required:
                   - name
-                  - value
                   type: object
                 type: array
               runAsPassword:
@@ -441,22 +471,6 @@ spec:
                   properties:
                     name:
                       description: 'Name: The run command parameter name.'
-                      type: string
-                    value:
-                      description: 'Value: The run command parameter value.'
-                      type: string
-                  type: object
-                type: array
-              protectedParameters:
-                description: 'ProtectedParameters: The parameters used by the script.'
-                items:
-                  description: Describes the properties of a run command parameter.
-                  properties:
-                    name:
-                      description: 'Name: The run command parameter name.'
-                      type: string
-                    value:
-                      description: 'Value: The run command parameter value.'
                       type: string
                   type: object
                 type: array

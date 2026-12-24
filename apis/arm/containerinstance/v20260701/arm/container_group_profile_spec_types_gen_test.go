@@ -1077,6 +1077,9 @@ func DeploymentExtensionSpecPropertiesGenerator() gopter.Gen {
 // AddIndependentPropertyGeneratorsForDeploymentExtensionSpecProperties is a factory method for creating gopter generators
 func AddIndependentPropertyGeneratorsForDeploymentExtensionSpecProperties(gens map[string]gopter.Gen) {
 	gens["ExtensionType"] = gen.PtrOf(gen.AlphaString())
+	gens["ProtectedSettings"] = gen.MapOf(
+		gen.AlphaString(),
+		gen.AlphaString())
 	gens["Version"] = gen.PtrOf(gen.AlphaString())
 }
 

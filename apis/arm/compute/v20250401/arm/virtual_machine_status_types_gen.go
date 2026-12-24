@@ -560,10 +560,6 @@ type VirtualMachineExtensionProperties_STATUS struct {
 	// InstanceView: The virtual machine extension instance view.
 	InstanceView *VirtualMachineExtensionInstanceView_STATUS `json:"instanceView,omitempty"`
 
-	// ProtectedSettings: The extension can contain either protectedSettings or protectedSettingsFromKeyVault or no protected
-	// settings at all.
-	ProtectedSettings *v1.JSON `json:"protectedSettings,omitempty"`
-
 	// ProtectedSettingsFromKeyVault: The extensions protected settings that are passed by reference, and consumed from key
 	// vault
 	ProtectedSettingsFromKeyVault *KeyVaultSecretReference_STATUS `json:"protectedSettingsFromKeyVault,omitempty"`
@@ -1589,11 +1585,6 @@ type WindowsConfiguration_STATUS struct {
 type AdditionalUnattendContent_STATUS struct {
 	// ComponentName: The component name. Currently, the only allowable value is Microsoft-Windows-Shell-Setup.
 	ComponentName *ComponentNames_STATUS `json:"componentName,omitempty"`
-
-	// Content: Specifies the XML formatted content that is added to the unattend.xml file for the specified path and
-	// component. The XML must be less than 4KB and must include the root element for the setting or feature that is being
-	// inserted.
-	Content *string `json:"content,omitempty"`
 
 	// PassName: The pass name. Currently, the only allowable value is OobeSystem.
 	PassName *PassNames_STATUS `json:"passName,omitempty"`

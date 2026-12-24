@@ -1450,22 +1450,6 @@ func (properties *VirtualMachineRunCommandProperties) Initialize_From_VirtualMac
 		properties.Parameters = nil
 	}
 
-	// ProtectedParameters
-	if source.ProtectedParameters != nil {
-		protectedParameterList := make([]RunCommandInputParameter, len(source.ProtectedParameters))
-		for protectedParameterIndex, protectedParameterItem := range source.ProtectedParameters {
-			var protectedParameter RunCommandInputParameter
-			err := protectedParameter.Initialize_From_RunCommandInputParameter_STATUS(&protectedParameterItem)
-			if err != nil {
-				return eris.Wrap(err, "calling Initialize_From_RunCommandInputParameter_STATUS() to populate field ProtectedParameters")
-			}
-			protectedParameterList[protectedParameterIndex] = protectedParameter
-		}
-		properties.ProtectedParameters = protectedParameterList
-	} else {
-		properties.ProtectedParameters = nil
-	}
-
 	// RunAsUser
 	properties.RunAsUser = genruntime.ClonePointerToString(source.RunAsUser)
 
@@ -1521,9 +1505,6 @@ type VirtualMachineRunCommandProperties_STATUS struct {
 
 	// Parameters: The parameters used by the script.
 	Parameters []RunCommandInputParameter_STATUS `json:"parameters,omitempty"`
-
-	// ProtectedParameters: The parameters used by the script.
-	ProtectedParameters []RunCommandInputParameter_STATUS `json:"protectedParameters,omitempty"`
 
 	// ProvisioningState: The provisioning state, which only appears in the response. If treatFailureAsDeploymentFailure set to
 	// true, any failure in the script will fail the deployment and ProvisioningState will be marked as Failed. If
@@ -1611,16 +1592,6 @@ func (properties *VirtualMachineRunCommandProperties_STATUS) PopulateFromARM(own
 			return err
 		}
 		properties.Parameters = append(properties.Parameters, item1)
-	}
-
-	// Set property "ProtectedParameters":
-	for _, item := range typedInput.ProtectedParameters {
-		var item1 RunCommandInputParameter_STATUS
-		err := item1.PopulateFromARM(owner, item)
-		if err != nil {
-			return err
-		}
-		properties.ProtectedParameters = append(properties.ProtectedParameters, item1)
 	}
 
 	// Set property "ProvisioningState":
@@ -1725,22 +1696,6 @@ func (properties *VirtualMachineRunCommandProperties_STATUS) AssignProperties_Fr
 		properties.Parameters = nil
 	}
 
-	// ProtectedParameters
-	if source.ProtectedParameters != nil {
-		protectedParameterList := make([]RunCommandInputParameter_STATUS, len(source.ProtectedParameters))
-		for protectedParameterIndex, protectedParameterItem := range source.ProtectedParameters {
-			var protectedParameter RunCommandInputParameter_STATUS
-			err := protectedParameter.AssignProperties_From_RunCommandInputParameter_STATUS(&protectedParameterItem)
-			if err != nil {
-				return eris.Wrap(err, "calling AssignProperties_From_RunCommandInputParameter_STATUS() to populate field ProtectedParameters")
-			}
-			protectedParameterList[protectedParameterIndex] = protectedParameter
-		}
-		properties.ProtectedParameters = protectedParameterList
-	} else {
-		properties.ProtectedParameters = nil
-	}
-
 	// ProvisioningState
 	properties.ProvisioningState = genruntime.ClonePointerToString(source.ProvisioningState)
 
@@ -1837,22 +1792,6 @@ func (properties *VirtualMachineRunCommandProperties_STATUS) AssignProperties_To
 		destination.Parameters = parameterList
 	} else {
 		destination.Parameters = nil
-	}
-
-	// ProtectedParameters
-	if properties.ProtectedParameters != nil {
-		protectedParameterList := make([]storage.RunCommandInputParameter_STATUS, len(properties.ProtectedParameters))
-		for protectedParameterIndex, protectedParameterItem := range properties.ProtectedParameters {
-			var protectedParameter storage.RunCommandInputParameter_STATUS
-			err := protectedParameterItem.AssignProperties_To_RunCommandInputParameter_STATUS(&protectedParameter)
-			if err != nil {
-				return eris.Wrap(err, "calling AssignProperties_To_RunCommandInputParameter_STATUS() to populate field ProtectedParameters")
-			}
-			protectedParameterList[protectedParameterIndex] = protectedParameter
-		}
-		destination.ProtectedParameters = protectedParameterList
-	} else {
-		destination.ProtectedParameters = nil
 	}
 
 	// ProvisioningState

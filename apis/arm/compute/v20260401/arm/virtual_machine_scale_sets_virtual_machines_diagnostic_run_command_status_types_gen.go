@@ -53,9 +53,6 @@ type VirtualMachineRunCommandProperties_STATUS struct {
 	// Parameters: The parameters used by the script.
 	Parameters []RunCommandInputParameter_STATUS `json:"parameters,omitempty"`
 
-	// ProtectedParameters: The parameters used by the script.
-	ProtectedParameters []RunCommandInputParameter_STATUS `json:"protectedParameters,omitempty"`
-
 	// ProvisioningState: The provisioning state, which only appears in the response. If treatFailureAsDeploymentFailure set to
 	// true, any failure in the script will fail the deployment and ProvisioningState will be marked as Failed. If
 	// treatFailureAsDeploymentFailure set to false, ProvisioningState would only reflect whether the run command was run or
@@ -85,9 +82,6 @@ type VirtualMachineRunCommandProperties_STATUS struct {
 type RunCommandInputParameter_STATUS struct {
 	// Name: The run command parameter name.
 	Name *string `json:"name,omitempty"`
-
-	// Value: The run command parameter value.
-	Value *string `json:"value,omitempty"`
 }
 
 // Contains clientId or objectId (use only one, not both) of a user-assigned managed identity that has access to storage

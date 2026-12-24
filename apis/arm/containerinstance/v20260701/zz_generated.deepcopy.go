@@ -1398,8 +1398,8 @@ func (in *DeploymentExtensionSpec) DeepCopyInto(out *DeploymentExtensionSpec) {
 	}
 	if in.ProtectedSettings != nil {
 		in, out := &in.ProtectedSettings, &out.ProtectedSettings
-		*out = new(v1.JSON)
-		(*in).DeepCopyInto(*out)
+		*out = new(genruntime.SecretMapReference)
+		**out = **in
 	}
 	if in.Settings != nil {
 		in, out := &in.Settings, &out.Settings
@@ -1435,11 +1435,6 @@ func (in *DeploymentExtensionSpec_STATUS) DeepCopyInto(out *DeploymentExtensionS
 		in, out := &in.Name, &out.Name
 		*out = new(string)
 		**out = **in
-	}
-	if in.ProtectedSettings != nil {
-		in, out := &in.ProtectedSettings, &out.ProtectedSettings
-		*out = new(v1.JSON)
-		(*in).DeepCopyInto(*out)
 	}
 	if in.Settings != nil {
 		in, out := &in.Settings, &out.Settings

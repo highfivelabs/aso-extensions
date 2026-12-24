@@ -18,12 +18,14 @@ VirtualMachinesRunCommand: Resource
 │   ├── OutputBlobUri: *string
 │   ├── OutputBlobUriFromSecret: *genruntime.SecretReference
 │   ├── Owner: *genruntime.KnownResourceReference
-│   ├── Parameters: Object (2 properties)[]
+│   ├── Parameters: Object (3 properties)[]
 │   │   ├── Name: *string
-│   │   └── Value: *string
-│   ├── ProtectedParameters: Object (2 properties)[]
+│   │   ├── Value: *string
+│   │   └── ValueFromSecret: *genruntime.SecretReference
+│   ├── ProtectedParameters: Object (3 properties)[]
 │   │   ├── Name: *string
-│   │   └── Value: *string
+│   │   ├── Value: *string
+│   │   └── ValueFromSecret: *genruntime.SecretReference
 │   ├── RunAsPassword: *string
 │   ├── RunAsPasswordFromSecret: *genruntime.SecretReference
 │   ├── RunAsUser: *string
@@ -34,7 +36,7 @@ VirtualMachinesRunCommand: Resource
 │   │   └── ScriptUriFromSecret: *genruntime.SecretReference
 │   ├── Tags: map[string]string
 │   └── TimeoutInSeconds: *int
-└── Status: Object (14 properties)
+└── Status: Object (13 properties)
     ├── AsyncExecution: *bool
     ├── Conditions: conditions.Condition[]
     ├── Id: *string
@@ -64,12 +66,8 @@ VirtualMachinesRunCommand: Resource
     │       └── Time: *string
     ├── Location: *string
     ├── Name: *string
-    ├── Parameters: Object (2 properties)[]
-    │   ├── Name: *string
-    │   └── Value: *string
-    ├── ProtectedParameters: Object (2 properties)[]
-    │   ├── Name: *string
-    │   └── Value: *string
+    ├── Parameters: Object (1 property)[]
+    │   └── Name: *string
     ├── ProvisioningState: *string
     ├── RunAsUser: *string
     ├── Source: *Object (2 properties)
