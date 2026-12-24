@@ -1,45 +1,76 @@
-| Type Definitions in package "alertsmanagement" | v20210808 |
-|------------------------------------------------|-----------|
-| APIVersion                                     | v20210808 |
-| Action                                         | v20210808 |
-| ActionRule                                     | v20210808 |
-| ActionRule_STATUS                              | v20210808 |
-| ActionRule_Spec                                | v20210808 |
-| Action_STATUS                                  | v20210808 |
-| AddActionGroups                                | v20210808 |
-| AddActionGroups_ActionType                     | v20210808 |
-| AddActionGroups_ActionType_STATUS              | v20210808 |
-| AddActionGroups_STATUS                         | v20210808 |
-| AlertProcessingRuleProperties                  | v20210808 |
-| AlertProcessingRuleProperties_STATUS           | v20210808 |
-| Condition                                      | v20210808 |
-| Condition_STATUS                               | v20210808 |
-| DailyRecurrence                                | v20210808 |
-| DailyRecurrence_RecurrenceType                 | v20210808 |
-| DailyRecurrence_RecurrenceType_STATUS          | v20210808 |
-| DailyRecurrence_STATUS                         | v20210808 |
-| DaysOfWeek                                     | v20210808 |
-| DaysOfWeek_STATUS                              | v20210808 |
-| Field                                          | v20210808 |
-| Field_STATUS                                   | v20210808 |
-| MonthlyRecurrence                              | v20210808 |
-| MonthlyRecurrence_RecurrenceType               | v20210808 |
-| MonthlyRecurrence_RecurrenceType_STATUS        | v20210808 |
-| MonthlyRecurrence_STATUS                       | v20210808 |
-| Operator                                       | v20210808 |
-| Operator_STATUS                                | v20210808 |
-| Recurrence                                     | v20210808 |
-| Recurrence_STATUS                              | v20210808 |
-| RemoveAllActionGroups                          | v20210808 |
-| RemoveAllActionGroups_ActionType               | v20210808 |
-| RemoveAllActionGroups_ActionType_STATUS        | v20210808 |
-| RemoveAllActionGroups_STATUS                   | v20210808 |
-| Schedule                                       | v20210808 |
-| Schedule_STATUS                                | v20210808 |
-| SystemData_CreatedByType_STATUS                | v20210808 |
-| SystemData_LastModifiedByType_STATUS           | v20210808 |
-| SystemData_STATUS                              | v20210808 |
-| WeeklyRecurrence                               | v20210808 |
-| WeeklyRecurrence_RecurrenceType                | v20210808 |
-| WeeklyRecurrence_RecurrenceType_STATUS         | v20210808 |
-| WeeklyRecurrence_STATUS                        | v20210808 |
+| Type Definitions in package "alertsmanagement"       | v20210808 | v20230401preview | v20250301preview |
+|------------------------------------------------------|-----------|------------------|------------------|
+| APIVersion                                           | v20210808 | v20230401preview | v20250301preview |
+| Action                                               | v20210808 |                  |                  |
+| ActionGroup                                          |           | v20230401preview |                  |
+| ActionGroup_STATUS                                   |           | v20230401preview |                  |
+| ActionList                                           |           | v20230401preview |                  |
+| ActionList_STATUS                                    |           | v20230401preview |                  |
+| ActionRule                                           | v20210808 |                  |                  |
+| ActionRule_STATUS                                    | v20210808 |                  |                  |
+| ActionRule_Spec                                      | v20210808 |                  |                  |
+| Action_STATUS                                        | v20210808 |                  |                  |
+| AddActionGroups                                      | v20210808 |                  |                  |
+| AddActionGroups_ActionType                           | v20210808 |                  |                  |
+| AddActionGroups_ActionType_STATUS                    | v20210808 |                  |                  |
+| AddActionGroups_STATUS                               | v20210808 |                  |                  |
+| AddedByType_STATUS                                   |           |                  | v20250301preview |
+| AlertProcessingRuleProperties                        | v20210808 |                  |                  |
+| AlertProcessingRuleProperties_STATUS                 | v20210808 |                  |                  |
+| AlertRuleAllOfCondition                              |           | v20230401preview |                  |
+| AlertRuleAllOfCondition_STATUS                       |           | v20230401preview |                  |
+| AlertRuleAnyOfOrLeafCondition                        |           | v20230401preview |                  |
+| AlertRuleAnyOfOrLeafCondition_STATUS                 |           | v20230401preview |                  |
+| AlertRuleLeafCondition                               |           | v20230401preview |                  |
+| AlertRuleLeafCondition_STATUS                        |           | v20230401preview |                  |
+| AlertRuleProperties                                  |           | v20230401preview |                  |
+| AlertRuleProperties_STATUS                           |           | v20230401preview |                  |
+| AzureResourceManagerResourceProvisioningState_STATUS |           |                  | v20250301preview |
+| Condition                                            | v20210808 |                  |                  |
+| Condition_STATUS                                     | v20210808 |                  |                  |
+| DailyRecurrence                                      | v20210808 |                  |                  |
+| DailyRecurrence_RecurrenceType                       | v20210808 |                  |                  |
+| DailyRecurrence_RecurrenceType_STATUS                | v20210808 |                  |                  |
+| DailyRecurrence_STATUS                               | v20210808 |                  |                  |
+| DaysOfWeek                                           | v20210808 |                  |                  |
+| DaysOfWeek_STATUS                                    | v20210808 |                  |                  |
+| Field                                                | v20210808 |                  |                  |
+| Field_STATUS                                         | v20210808 |                  |                  |
+| InvestigationExecutionRunState_STATUS                |           |                  | v20250301preview |
+| InvestigationExecution_STATUS                        |           |                  | v20250301preview |
+| InvestigationMetadata_STATUS                         |           |                  | v20250301preview |
+| InvestigationScope_STATUS                            |           |                  | v20250301preview |
+| Issue                                                |           |                  | v20250301preview |
+| IssueProperties                                      |           |                  | v20250301preview |
+| IssueProperties_STATUS                               |           |                  | v20250301preview |
+| Issue_STATUS                                         |           |                  | v20250301preview |
+| Issue_Spec                                           |           |                  | v20250301preview |
+| MonthlyRecurrence                                    | v20210808 |                  |                  |
+| MonthlyRecurrence_RecurrenceType                     | v20210808 |                  |                  |
+| MonthlyRecurrence_RecurrenceType_STATUS              | v20210808 |                  |                  |
+| MonthlyRecurrence_STATUS                             | v20210808 |                  |                  |
+| Operator                                             | v20210808 |                  |                  |
+| Operator_STATUS                                      | v20210808 |                  |                  |
+| Origin_STATUS                                        |           |                  | v20250301preview |
+| Recurrence                                           | v20210808 |                  |                  |
+| Recurrence_STATUS                                    | v20210808 |                  |                  |
+| Relevance_STATUS                                     |           |                  | v20250301preview |
+| RemoveAllActionGroups                                | v20210808 |                  |                  |
+| RemoveAllActionGroups_ActionType                     | v20210808 |                  |                  |
+| RemoveAllActionGroups_ActionType_STATUS              | v20210808 |                  |                  |
+| RemoveAllActionGroups_STATUS                         | v20210808 |                  |                  |
+| RunParameters_STATUS                                 |           |                  | v20250301preview |
+| Schedule                                             | v20210808 |                  |                  |
+| Schedule_STATUS                                      | v20210808 |                  |                  |
+| Status                                               |           |                  | v20250301preview |
+| Status_STATUS                                        |           |                  | v20250301preview |
+| SystemData_CreatedByType_STATUS                      | v20210808 | v20230401preview | v20250301preview |
+| SystemData_LastModifiedByType_STATUS                 | v20210808 | v20230401preview | v20250301preview |
+| SystemData_STATUS                                    | v20210808 | v20230401preview | v20250301preview |
+| TenantActivityLogAlert                               |           | v20230401preview |                  |
+| TenantActivityLogAlert_STATUS                        |           | v20230401preview |                  |
+| TenantActivityLogAlert_Spec                          |           | v20230401preview |                  |
+| WeeklyRecurrence                                     | v20210808 |                  |                  |
+| WeeklyRecurrence_RecurrenceType                      | v20210808 |                  |                  |
+| WeeklyRecurrence_RecurrenceType_STATUS               | v20210808 |                  |                  |
+| WeeklyRecurrence_STATUS                              | v20210808 |                  |                  |

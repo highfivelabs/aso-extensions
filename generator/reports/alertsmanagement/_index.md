@@ -8,7 +8,9 @@ no_list: true
 
 ### Released
 
-| Resource   | ARM Version | CRD Version | Supported From | Sample |
-|------------|-------------|-------------|----------------|--------|
-| ActionRule | 2021-08-08  | v20210808   | v0.1.0         | -      |
+| Resource               | ARM Version        | CRD Version      | Supported From | Sample |
+|------------------------|--------------------|------------------|----------------|--------|
+| ActionRule             | 2021-08-08         | v20210808        | v0.1.0         | -      |
+| Issue                  | 2025-03-01-preview | v20250301preview | v0.1.0         | -      |
+| TenantActivityLogAlert | 2023-04-01-preview | v20230401preview | v0.1.0         | -      |
 

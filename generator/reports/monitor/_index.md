@@ -8,9 +8,11 @@ no_list: true
 
 ### Released
 
-| Resource                 | ARM Version | CRD Version | Supported From | Sample |
-|--------------------------|-------------|-------------|----------------|--------|
-| AccountsIssue            | 2025-10-03  | v20251003   | v0.1.0         | -      |
-| AccountsMetricsContainer | 2025-10-03  | v20251003   | v0.1.0         | -      |
-| PipelineGroup            | 2026-04-01  | v20260401   | v0.1.0         | -      |
+| Resource                 | ARM Version        | CRD Version      | Supported From | Sample |
+|--------------------------|--------------------|------------------|----------------|--------|
+| AccountsIssue            | 2025-10-03         | v20251003        | v0.1.0         | -      |
+| AccountsMetricsContainer | 2025-10-03         | v20251003        | v0.1.0         | -      |
+| ObservabilityAgent       | 2026-05-01-preview | v20260501preview | v0.1.0         | -      |
+| PipelineGroup            | 2026-04-01         | v20260401        | v0.1.0         | -      |
+| Sli                      | 2025-03-01-preview | v20250301preview | v0.1.0         | -      |
 

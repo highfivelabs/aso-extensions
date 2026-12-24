@@ -5,5 +5,9 @@ AccountsIssueExtension: Object (0 properties)
 
 AccountsMetricsContainerExtension: Object (0 properties)
 
+ObservabilityAgentExtension: Object (0 properties)
+
 PipelineGroupExtension: Object (0 properties)
+
+SliExtension: Object (0 properties)
 

@@ -1,118 +1,180 @@
-| Type Definitions in package "monitor"                      | v20251003 | v20260401 |
-|------------------------------------------------------------|-----------|-----------|
-| APIVersion                                                 | v20251003 | v20260401 |
-| AccountsIssue                                              | v20251003 |           |
-| AccountsIssue_STATUS                                       | v20251003 |           |
-| AccountsIssue_Spec                                         | v20251003 |           |
-| AccountsMetricsContainer                                   | v20251003 |           |
-| AccountsMetricsContainer_STATUS                            | v20251003 |           |
-| AccountsMetricsContainer_Spec                              | v20251003 |           |
-| AllowedFormats                                             |           | v20260401 |
-| AllowedFormats_STATUS                                      |           | v20260401 |
-| AzureMonitorWorkspaceLogsApiConfig                         |           | v20260401 |
-| AzureMonitorWorkspaceLogsApiConfig_STATUS                  |           | v20260401 |
-| AzureMonitorWorkspaceLogsExporter                          |           | v20260401 |
-| AzureMonitorWorkspaceLogsExporter_STATUS                   |           | v20260401 |
-| AzureResourceManagerCommonTypesExtendedLocation            |           | v20260401 |
-| AzureResourceManagerCommonTypesExtendedLocationType        |           | v20260401 |
-| AzureResourceManagerCommonTypesExtendedLocationType_STATUS |           | v20260401 |
-| AzureResourceManagerCommonTypesExtendedLocation_STATUS     |           | v20260401 |
-| AzureResourceManagerResourceProvisioningState_STATUS       | v20251003 |           |
-| Background                                                 | v20251003 |           |
-| BackgroundDetails                                          | v20251003 |           |
-| BackgroundDetails_STATUS                                   | v20251003 |           |
-| Background_STATUS                                          | v20251003 |           |
-| BatchProcessor                                             |           | v20260401 |
-| BatchProcessor_STATUS                                      |           | v20260401 |
-| CapabilityOperator                                         |           | v20260401 |
-| CapabilityOperator_STATUS                                  |           | v20260401 |
-| CertificateSource                                          |           | v20260401 |
-| CertificateSourceType                                      |           | v20260401 |
-| CertificateSourceType_STATUS                               |           | v20260401 |
-| CertificateSource_STATUS                                   |           | v20260401 |
-| CertificateWithKey                                         |           | v20260401 |
-| CertificateWithKey_STATUS                                  |           | v20260401 |
-| DistributionPolicy                                         |           | v20260401 |
-| DistributionPolicy_STATUS                                  |           | v20260401 |
-| ExecutionPlacement                                         |           | v20260401 |
-| ExecutionPlacement_STATUS                                  |           | v20260401 |
-| Exporter                                                   |           | v20260401 |
-| ExporterPersistenceConfiguration                           |           | v20260401 |
-| ExporterPersistenceConfiguration_STATUS                    |           | v20260401 |
-| ExporterType                                               |           | v20260401 |
-| ExporterType_STATUS                                        |           | v20260401 |
-| Exporter_STATUS                                            |           | v20260401 |
-| InvestigationMetadata_STATUS                               | v20251003 |           |
-| IssueCreationNotificationType                              | v20251003 |           |
-| IssueCreationNotificationType_STATUS                       | v20251003 |           |
-| IssueCreationNotificationType_UpdateType                   | v20251003 |           |
-| IssueCreationNotificationType_UpdateType_STATUS            | v20251003 |           |
-| IssueNotificationType                                      | v20251003 |           |
-| IssueNotificationType_STATUS                               | v20251003 |           |
-| IssueProperties                                            | v20251003 |           |
-| IssueProperties_STATUS                                     | v20251003 |           |
-| MetricsContainer                                           | v20251003 |           |
-| MetricsContainer_STATUS                                    | v20251003 |           |
-| Notifications                                              | v20251003 |           |
-| Notifications_STATUS                                       | v20251003 |           |
-| OnChangeNotificationType                                   | v20251003 |           |
-| OnChangeNotificationType_STATUS                            | v20251003 |           |
-| OnChangeNotificationType_UpdateType                        | v20251003 |           |
-| OnChangeNotificationType_UpdateType_STATUS                 | v20251003 |           |
-| OtlpReceiver                                               |           | v20260401 |
-| OtlpReceiver_STATUS                                        |           | v20260401 |
-| PersistenceConfigurations                                  |           | v20260401 |
-| PersistenceConfigurations_STATUS                           |           | v20260401 |
-| Pipeline                                                   |           | v20260401 |
-| PipelineGroup                                              |           | v20260401 |
-| PipelineGroupProperties                                    |           | v20260401 |
-| PipelineGroupProperties_STATUS                             |           | v20260401 |
-| PipelineGroup_STATUS                                       |           | v20260401 |
-| PipelineGroup_Spec                                         |           | v20260401 |
-| PipelineType                                               |           | v20260401 |
-| PipelineType_STATUS                                        |           | v20260401 |
-| Pipeline_STATUS                                            |           | v20260401 |
-| PlacementConstraint                                        |           | v20260401 |
-| PlacementConstraint_STATUS                                 |           | v20260401 |
-| PrivateKeySource                                           |           | v20260401 |
-| PrivateKeySourceType                                       |           | v20260401 |
-| PrivateKeySourceType_STATUS                                |           | v20260401 |
-| PrivateKeySource_STATUS                                    |           | v20260401 |
-| Processor                                                  |           | v20260401 |
-| ProcessorType                                              |           | v20260401 |
-| ProcessorType_STATUS                                       |           | v20260401 |
-| Processor_STATUS                                           |           | v20260401 |
-| ProvisioningState_STATUS                                   |           | v20260401 |
-| Receiver                                                   |           | v20260401 |
-| ReceiverType                                               |           | v20260401 |
-| ReceiverType_STATUS                                        |           | v20260401 |
-| Receiver_STATUS                                            |           | v20260401 |
-| RecordMap                                                  |           | v20260401 |
-| RecordMap_STATUS                                           |           | v20260401 |
-| ResourceMap                                                |           | v20260401 |
-| ResourceMap_STATUS                                         |           | v20260401 |
-| SchemaMap                                                  |           | v20260401 |
-| SchemaMap_STATUS                                           |           | v20260401 |
-| ScopeMap                                                   |           | v20260401 |
-| ScopeMap_STATUS                                            |           | v20260401 |
-| Service                                                    |           | v20260401 |
-| Service_STATUS                                             |           | v20260401 |
-| Status                                                     | v20251003 |           |
-| Status_STATUS                                              | v20251003 |           |
-| SyslogReceiver                                             |           | v20260401 |
-| SyslogReceiver_STATUS                                      |           | v20260401 |
-| SyslogReceiver_TransportProtocol                           |           | v20260401 |
-| SyslogReceiver_TransportProtocol_STATUS                    |           | v20260401 |
-| SystemData_CreatedByType_STATUS                            | v20251003 | v20260401 |
-| SystemData_LastModifiedByType_STATUS                       | v20251003 | v20260401 |
-| SystemData_STATUS                                          | v20251003 | v20260401 |
-| TimeBasedUpdatesNotificationType                           | v20251003 |           |
-| TimeBasedUpdatesNotificationType_STATUS                    | v20251003 |           |
-| TimeBasedUpdatesNotificationType_UpdateType                | v20251003 |           |
-| TimeBasedUpdatesNotificationType_UpdateType_STATUS         | v20251003 |           |
-| TlsConfiguration                                           |           | v20260401 |
-| TlsConfiguration_Mode                                      |           | v20260401 |
-| TlsConfiguration_Mode_STATUS                               |           | v20260401 |
-| TlsConfiguration_STATUS                                    |           | v20260401 |
-| TransformLanguageProcessor                                 |           | v20260401 |
-| TransformLanguageProcessor_STATUS                          |           | v20260401 |
+| Type Definitions in package "monitor"                      | v20250301preview | v20251003 | v20260401 | v20260501preview |
+|------------------------------------------------------------|------------------|-----------|-----------|------------------|
+| APIVersion                                                 | v20250301preview | v20251003 | v20260401 | v20260501preview |
+| AccountsIssue                                              |                  | v20251003 |           |                  |
+| AccountsIssue_STATUS                                       |                  | v20251003 |           |                  |
+| AccountsIssue_Spec                                         |                  | v20251003 |           |                  |
+| AccountsMetricsContainer                                   |                  | v20251003 |           |                  |
+| AccountsMetricsContainer_STATUS                            |                  | v20251003 |           |                  |
+| AccountsMetricsContainer_Spec                              |                  | v20251003 |           |                  |
+| AllowedFormats                                             |                  |           | v20260401 |                  |
+| AllowedFormats_STATUS                                      |                  |           | v20260401 |                  |
+| AmwAccount                                                 | v20250301preview |           |           |                  |
+| AmwAccount_STATUS                                          | v20250301preview |           |           |                  |
+| AzureMonitorWorkspaceLogsApiConfig                         |                  |           | v20260401 |                  |
+| AzureMonitorWorkspaceLogsApiConfig_STATUS                  |                  |           | v20260401 |                  |
+| AzureMonitorWorkspaceLogsExporter                          |                  |           | v20260401 |                  |
+| AzureMonitorWorkspaceLogsExporter_STATUS                   |                  |           | v20260401 |                  |
+| AzureResourceManagerCommonTypesExtendedLocation            |                  |           | v20260401 |                  |
+| AzureResourceManagerCommonTypesExtendedLocationType        |                  |           | v20260401 |                  |
+| AzureResourceManagerCommonTypesExtendedLocationType_STATUS |                  |           | v20260401 |                  |
+| AzureResourceManagerCommonTypesExtendedLocation_STATUS     |                  |           | v20260401 |                  |
+| AzureResourceManagerResourceProvisioningState_STATUS       | v20250301preview | v20251003 |           | v20260501preview |
+| Background                                                 |                  | v20251003 |           |                  |
+| BackgroundDetails                                          |                  | v20251003 |           |                  |
+| BackgroundDetails_STATUS                                   |                  | v20251003 |           |                  |
+| Background_STATUS                                          |                  | v20251003 |           |                  |
+| Baseline                                                   | v20250301preview |           |           |                  |
+| BaselineProperties                                         | v20250301preview |           |           |                  |
+| BaselineProperties_STATUS                                  | v20250301preview |           |           |                  |
+| Baseline_STATUS                                            | v20250301preview |           |           |                  |
+| BatchProcessor                                             |                  |           | v20260401 |                  |
+| BatchProcessor_STATUS                                      |                  |           | v20260401 |                  |
+| CapabilityOperator                                         |                  |           | v20260401 |                  |
+| CapabilityOperator_STATUS                                  |                  |           | v20260401 |                  |
+| Category                                                   | v20250301preview |           |           |                  |
+| Category_STATUS                                            | v20250301preview |           |           |                  |
+| CertificateSource                                          |                  |           | v20260401 |                  |
+| CertificateSourceType                                      |                  |           | v20260401 |                  |
+| CertificateSourceType_STATUS                               |                  |           | v20260401 |                  |
+| CertificateSource_STATUS                                   |                  |           | v20260401 |                  |
+| CertificateWithKey                                         |                  |           | v20260401 |                  |
+| CertificateWithKey_STATUS                                  |                  |           | v20260401 |                  |
+| Condition                                                  | v20250301preview |           |           |                  |
+| ConditionOperator                                          | v20250301preview |           |           |                  |
+| ConditionOperator_STATUS                                   | v20250301preview |           |           |                  |
+| Condition_STATUS                                           | v20250301preview |           |           |                  |
+| DistributionPolicy                                         |                  |           | v20260401 |                  |
+| DistributionPolicy_STATUS                                  |                  |           | v20260401 |                  |
+| EvaluationCalculationType                                  | v20250301preview |           |           |                  |
+| EvaluationCalculationType_STATUS                           | v20250301preview |           |           |                  |
+| EvaluationType                                             | v20250301preview |           |           |                  |
+| EvaluationType_STATUS                                      | v20250301preview |           |           |                  |
+| ExecutionPlacement                                         |                  |           | v20260401 |                  |
+| ExecutionPlacement_STATUS                                  |                  |           | v20260401 |                  |
+| ExecutionState_STATUS                                      | v20250301preview |           |           |                  |
+| Exporter                                                   |                  |           | v20260401 |                  |
+| ExporterPersistenceConfiguration                           |                  |           | v20260401 |                  |
+| ExporterPersistenceConfiguration_STATUS                    |                  |           | v20260401 |                  |
+| ExporterType                                               |                  |           | v20260401 |                  |
+| ExporterType_STATUS                                        |                  |           | v20260401 |                  |
+| Exporter_STATUS                                            |                  |           | v20260401 |                  |
+| InvestigationMetadata_STATUS                               |                  | v20251003 |           |                  |
+| IssueCreationNotificationType                              |                  | v20251003 |           |                  |
+| IssueCreationNotificationType_STATUS                       |                  | v20251003 |           |                  |
+| IssueCreationNotificationType_UpdateType                   |                  | v20251003 |           |                  |
+| IssueCreationNotificationType_UpdateType_STATUS            |                  | v20251003 |           |                  |
+| IssueNotificationType                                      |                  | v20251003 |           |                  |
+| IssueNotificationType_STATUS                               |                  | v20251003 |           |                  |
+| IssueProperties                                            |                  | v20251003 |           |                  |
+| IssueProperties_STATUS                                     |                  | v20251003 |           |                  |
+| ManagedServiceIdentity                                     | v20250301preview |           |           | v20260501preview |
+| ManagedServiceIdentityType                                 | v20250301preview |           |           | v20260501preview |
+| ManagedServiceIdentityType_STATUS                          | v20250301preview |           |           | v20260501preview |
+| ManagedServiceIdentity_STATUS                              | v20250301preview |           |           | v20260501preview |
+| Metric_STATUS                                              | v20250301preview |           |           |                  |
+| MetricsContainer                                           |                  | v20251003 |           |                  |
+| MetricsContainer_STATUS                                    |                  | v20251003 |           |                  |
+| Notifications                                              |                  | v20251003 |           |                  |
+| Notifications_STATUS                                       |                  | v20251003 |           |                  |
+| ObservabilityAgent                                         |                  |           |           | v20260501preview |
+| ObservabilityAgentProperties                               |                  |           |           | v20260501preview |
+| ObservabilityAgentProperties_STATUS                        |                  |           |           | v20260501preview |
+| ObservabilityAgent_STATUS                                  |                  |           |           | v20260501preview |
+| ObservabilityAgent_Spec                                    |                  |           |           | v20260501preview |
+| OnChangeNotificationType                                   |                  | v20251003 |           |                  |
+| OnChangeNotificationType_STATUS                            |                  | v20251003 |           |                  |
+| OnChangeNotificationType_UpdateType                        |                  | v20251003 |           |                  |
+| OnChangeNotificationType_UpdateType_STATUS                 |                  | v20251003 |           |                  |
+| OperationEntry                                             |                  |           |           | v20260501preview |
+| OperationEntry_STATUS                                      |                  |           |           | v20260501preview |
+| OperationMode                                              |                  |           |           | v20260501preview |
+| OperationMode_STATUS                                       |                  |           |           | v20260501preview |
+| OperationType                                              |                  |           |           | v20260501preview |
+| OperationType_STATUS                                       |                  |           |           | v20260501preview |
+| OtlpReceiver                                               |                  |           | v20260401 |                  |
+| OtlpReceiver_STATUS                                        |                  |           | v20260401 |                  |
+| PersistenceConfigurations                                  |                  |           | v20260401 |                  |
+| PersistenceConfigurations_STATUS                           |                  |           | v20260401 |                  |
+| Pipeline                                                   |                  |           | v20260401 |                  |
+| PipelineGroup                                              |                  |           | v20260401 |                  |
+| PipelineGroupProperties                                    |                  |           | v20260401 |                  |
+| PipelineGroupProperties_STATUS                             |                  |           | v20260401 |                  |
+| PipelineGroup_STATUS                                       |                  |           | v20260401 |                  |
+| PipelineGroup_Spec                                         |                  |           | v20260401 |                  |
+| PipelineType                                               |                  |           | v20260401 |                  |
+| PipelineType_STATUS                                        |                  |           | v20260401 |                  |
+| Pipeline_STATUS                                            |                  |           | v20260401 |                  |
+| PlacementConstraint                                        |                  |           | v20260401 |                  |
+| PlacementConstraint_STATUS                                 |                  |           | v20260401 |                  |
+| PrivateKeySource                                           |                  |           | v20260401 |                  |
+| PrivateKeySourceType                                       |                  |           | v20260401 |                  |
+| PrivateKeySourceType_STATUS                                |                  |           | v20260401 |                  |
+| PrivateKeySource_STATUS                                    |                  |           | v20260401 |                  |
+| Processor                                                  |                  |           | v20260401 |                  |
+| ProcessorType                                              |                  |           | v20260401 |                  |
+| ProcessorType_STATUS                                       |                  |           | v20260401 |                  |
+| Processor_STATUS                                           |                  |           | v20260401 |                  |
+| ProvisioningState_STATUS                                   |                  |           | v20260401 |                  |
+| Receiver                                                   |                  |           | v20260401 |                  |
+| ReceiverType                                               |                  |           | v20260401 |                  |
+| ReceiverType_STATUS                                        |                  |           | v20260401 |                  |
+| Receiver_STATUS                                            |                  |           | v20260401 |                  |
+| RecordMap                                                  |                  |           | v20260401 |                  |
+| RecordMap_STATUS                                           |                  |           | v20260401 |                  |
+| ResourceMap                                                |                  |           | v20260401 |                  |
+| ResourceMap_STATUS                                         |                  |           | v20260401 |                  |
+| SamplingType                                               | v20250301preview |           |           |                  |
+| SamplingType_STATUS                                        | v20250301preview |           |           |                  |
+| ScalarFunction                                             | v20250301preview |           |           |                  |
+| ScalarFunction_STATUS                                      | v20250301preview |           |           |                  |
+| SchemaMap                                                  |                  |           | v20260401 |                  |
+| SchemaMap_STATUS                                           |                  |           | v20260401 |                  |
+| ScopeMap                                                   |                  |           | v20260401 |                  |
+| ScopeMap_STATUS                                            |                  |           | v20260401 |                  |
+| Service                                                    |                  |           | v20260401 |                  |
+| Service_STATUS                                             |                  |           | v20260401 |                  |
+| Signal                                                     | v20250301preview |           |           |                  |
+| SignalSource                                               | v20250301preview |           |           |                  |
+| SignalSource_STATUS                                        | v20250301preview |           |           |                  |
+| Signal_STATUS                                              | v20250301preview |           |           |                  |
+| Sli                                                        | v20250301preview |           |           |                  |
+| SliProperties                                              | v20250301preview |           |           |                  |
+| SliProperties_STATUS                                       | v20250301preview |           |           |                  |
+| SliResource                                                | v20250301preview |           |           |                  |
+| SliResource_STATUS                                         | v20250301preview |           |           |                  |
+| Sli_STATUS                                                 | v20250301preview |           |           |                  |
+| Sli_Spec                                                   | v20250301preview |           |           |                  |
+| SpatialAggregation                                         | v20250301preview |           |           |                  |
+| SpatialAggregationType                                     | v20250301preview |           |           |                  |
+| SpatialAggregationType_STATUS                              | v20250301preview |           |           |                  |
+| SpatialAggregation_STATUS                                  | v20250301preview |           |           |                  |
+| Status                                                     |                  | v20251003 |           |                  |
+| Status_STATUS                                              |                  | v20251003 |           |                  |
+| SyslogReceiver                                             |                  |           | v20260401 |                  |
+| SyslogReceiver_STATUS                                      |                  |           | v20260401 |                  |
+| SyslogReceiver_TransportProtocol                           |                  |           | v20260401 |                  |
+| SyslogReceiver_TransportProtocol_STATUS                    |                  |           | v20260401 |                  |
+| SystemData_CreatedByType_STATUS                            | v20250301preview | v20251003 | v20260401 | v20260501preview |
+| SystemData_LastModifiedByType_STATUS                       | v20250301preview | v20251003 | v20260401 | v20260501preview |
+| SystemData_STATUS                                          | v20250301preview | v20251003 | v20260401 | v20260501preview |
+| TemporalAggregation                                        | v20250301preview |           |           |                  |
+| TemporalAggregationType                                    | v20250301preview |           |           |                  |
+| TemporalAggregationType_STATUS                             | v20250301preview |           |           |                  |
+| TemporalAggregation_STATUS                                 | v20250301preview |           |           |                  |
+| TimeBasedUpdatesNotificationType                           |                  | v20251003 |           |                  |
+| TimeBasedUpdatesNotificationType_STATUS                    |                  | v20251003 |           |                  |
+| TimeBasedUpdatesNotificationType_UpdateType                |                  | v20251003 |           |                  |
+| TimeBasedUpdatesNotificationType_UpdateType_STATUS         |                  | v20251003 |           |                  |
+| TlsConfiguration                                           |                  |           | v20260401 |                  |
+| TlsConfiguration_Mode                                      |                  |           | v20260401 |                  |
+| TlsConfiguration_Mode_STATUS                               |                  |           | v20260401 |                  |
+| TlsConfiguration_STATUS                                    |                  |           | v20260401 |                  |
+| TransformLanguageProcessor                                 |                  |           | v20260401 |                  |
+| TransformLanguageProcessor_STATUS                          |                  |           | v20260401 |                  |
+| UserAssignedIdentityDetails                                | v20250301preview |           |           | v20260501preview |
+| UserAssignedIdentity_STATUS                                | v20250301preview |           |           | v20260501preview |
+| WindowUptimeCriteria                                       | v20250301preview |           |           |                  |
+| WindowUptimeCriteriaComparator                             | v20250301preview |           |           |                  |
+| WindowUptimeCriteriaComparator_STATUS                      | v20250301preview |           |           |                  |
+| WindowUptimeCriteria_STATUS                                | v20250301preview |           |           |                  |

@@ -9,6 +9,8 @@ resources:
 - aadiam.azure.hfl.dev_privatelinkforazureads.yaml
 - advisor.azure.hfl.dev_recommendationssuppressions.yaml
 - alertsmanagement.azure.hfl.dev_actionrules.yaml
+- alertsmanagement.azure.hfl.dev_issues.yaml
+- alertsmanagement.azure.hfl.dev_tenantactivitylogalerts.yaml
 - analysisservices.azure.hfl.dev_servers.yaml
 - anyscale.azure.hfl.dev_clouds.yaml
 - anyscale.azure.hfl.dev_cloudscloudresources.yaml
@@ -733,6 +735,8 @@ resources:
 - dynatrace.azure.hfl.dev_monitorsmonitoredsubscriptions.yaml
 - dynatrace.azure.hfl.dev_monitorssinglesignonconfigurations.yaml
 - dynatrace.azure.hfl.dev_monitorstagrules.yaml
+- easm.azure.hfl.dev_workspaces.yaml
+- easm.azure.hfl.dev_workspaceslabels.yaml
 - edge.azure.hfl.dev_configtemplates.yaml
 - edge.azure.hfl.dev_configtemplatesconfigtemplatemetadata.yaml
 - edge.azure.hfl.dev_configtemplatesversions.yaml
@@ -905,6 +909,8 @@ resources:
 - keyvault.azure.hfl.dev_vaultcertificates.yaml
 - keyvault.azure.hfl.dev_vaultsecrets.yaml
 - keyvault.azure.hfl.dev_vaultsprivateendpointconnections.yaml
+- kore.azure.hfl.dev_organizations.yaml
+- kore.azure.hfl.dev_organizationsworkspaces.yaml
 - kubernetes.azure.hfl.dev_connectedclusters.yaml
 - kubernetesconfiguration.azure.hfl.dev_privatelinkscopes.yaml
 - kubernetesconfiguration.azure.hfl.dev_privatelinkscopesprivateendpointconnections.yaml
@@ -1074,7 +1080,9 @@ resources:
 - mongodb.azure.hfl.dev_organizations.yaml
 - monitor.azure.hfl.dev_accountsissues.yaml
 - monitor.azure.hfl.dev_accountsmetricscontainers.yaml
+- monitor.azure.hfl.dev_observabilityagents.yaml
 - monitor.azure.hfl.dev_pipelinegroups.yaml
+- monitor.azure.hfl.dev_slis.yaml
 - mysqldiscovery.azure.hfl.dev_mysqlsites.yaml
 - mysqldiscovery.azure.hfl.dev_mysqlsitesmysqlservers.yaml
 - napster.azure.hfl.dev_organizations.yaml
@@ -1242,6 +1250,8 @@ resources:
 - offazurespringboot.azure.hfl.dev_springbootsites.yaml
 - offazurespringboot.azure.hfl.dev_springbootsitesapps.yaml
 - offazurespringboot.azure.hfl.dev_springbootsitesservers.yaml
+- onlineexperimentation.azure.hfl.dev_workspaces.yaml
+- onlineexperimentation.azure.hfl.dev_workspacesprivateendpointconnections.yaml
 - operationalinsights.azure.hfl.dev_clusters.yaml
 - operationalinsights.azure.hfl.dev_querypacks.yaml
 - operationalinsights.azure.hfl.dev_querypacksqueries.yaml
@@ -1280,6 +1290,11 @@ resources:
 - policyinsights.azure.hfl.dev_policyremediations.yaml
 - powerbidedicated.azure.hfl.dev_autoscalevcores.yaml
 - powerbidedicated.azure.hfl.dev_capacities.yaml
+- powerplatform.azure.hfl.dev_accounts.yaml
+- powerplatform.azure.hfl.dev_enterprisepolicies.yaml
+- powerplatform.azure.hfl.dev_enterprisepoliciesprivateendpointconnections.yaml
+- programmableconnectivity.azure.hfl.dev_gateways.yaml
+- programmableconnectivity.azure.hfl.dev_operatorapiconnections.yaml
 - providerhub.azure.hfl.dev_providermonitorsettings.yaml
 - providerhub.azure.hfl.dev_providerregistrations.yaml
 - providerhub.azure.hfl.dev_providerregistrationsauthorizedapplications.yaml
@@ -1488,6 +1503,9 @@ resources:
 - solutions.azure.hfl.dev_applicationdefinitions.yaml
 - solutions.azure.hfl.dev_applications.yaml
 - solutions.azure.hfl.dev_jitrequests.yaml
+- sovereign.azure.hfl.dev_landingzoneaccounts.yaml
+- sovereign.azure.hfl.dev_landingzoneaccountslandingzoneconfigurations.yaml
+- sovereign.azure.hfl.dev_landingzoneaccountslandingzoneregistrations.yaml
 - sql.azure.hfl.dev_instancepools.yaml
 - sql.azure.hfl.dev_managedinstancesadministrators.yaml
 - sql.azure.hfl.dev_managedinstancesadvancedthreatprotectionsettings.yaml

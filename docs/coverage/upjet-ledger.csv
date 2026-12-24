@@ -6,6 +6,8 @@ aadiam.azure.hfl.dev/PrivateLinkForAzureAd,microsoft.aadiam/privateLinkForAzureA
 aadiam.azure.hfl.dev/PrivateLinkForAzureAdPrivateEndpointConnection,microsoft.aadiam/privateLinkForAzureAd/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 advisor.azure.hfl.dev/RecommendationsSuppression,Microsoft.Advisor/recommendations/suppressions,conformance,azurerm_advisor_suppression,false,0,0,0,0,0,0,0,differs
 alertsmanagement.azure.hfl.dev/ActionRule,Microsoft.AlertsManagement/actionRules,conformance,,no Upjet resource,,,,,,,,
+alertsmanagement.azure.hfl.dev/Issue,Microsoft.AlertsManagement/issues,conformance,,no Upjet resource,,,,,,,,
+alertsmanagement.azure.hfl.dev/TenantActivityLogAlert,Microsoft.AlertsManagement/tenantActivityLogAlerts,conformance,,no Upjet resource,,,,,,,,
 analysisservices.azure.hfl.dev/Server,Microsoft.AnalysisServices/servers,conformance,azurerm_analysis_services_server,true,0,1,0,0,0,1,0,n/a (provider)
 anyscale.azure.hfl.dev/Cloud,Anyscale.Platform/clouds,conformance,,no Upjet resource,,,,,,,,
 anyscale.azure.hfl.dev/CloudsCloudResource,Anyscale.Platform/clouds/cloudResources,conformance,,no Upjet resource,,,,,,,,
@@ -729,6 +731,8 @@ dynatrace.azure.hfl.dev/Monitor,Dynatrace.Observability/monitors,conformance,azu
 dynatrace.azure.hfl.dev/MonitorsMonitoredSubscription,Dynatrace.Observability/monitors/monitoredSubscriptions,conformance,,no Upjet resource,,,,,,,,
 dynatrace.azure.hfl.dev/MonitorsSingleSignOnConfiguration,Dynatrace.Observability/monitors/singleSignOnConfigurations,conformance,,no Upjet resource,,,,,,,,
 dynatrace.azure.hfl.dev/MonitorsTagRule,Dynatrace.Observability/monitors/tagRules,conformance,azurerm_dynatrace_tag_rules,false,0,0,0,0,0,0,0,n/a (no provider path)
+easm.azure.hfl.dev/Workspace,Microsoft.Easm/workspaces,conformance,,no Upjet resource,,,,,,,,
+easm.azure.hfl.dev/WorkspacesLabel,Microsoft.Easm/workspaces/labels,conformance,,no Upjet resource,,,,,,,,
 edge.azure.hfl.dev/ConfigTemplate,Microsoft.Edge/configTemplates,conformance,,no Upjet resource,,,,,,,,
 edge.azure.hfl.dev/ConfigTemplatesConfigTemplateMetadata,Microsoft.Edge/configTemplates/configTemplateMetadatas,conformance,,no Upjet resource,,,,,,,,
 edge.azure.hfl.dev/ConfigTemplatesVersion,Microsoft.Edge/configTemplates/versions,conformance,,no Upjet resource,,,,,,,,
@@ -899,6 +903,8 @@ keyvault.azure.hfl.dev/ManagedHSM,Microsoft.KeyVault/managedHSMs,conformance,azu
 keyvault.azure.hfl.dev/ManagedHSMsKey,Microsoft.KeyVault/managedHSMs/keys,conformance,azurerm_key_vault_key,true,0,0,0,0,1,1,0,n/a (custom)
 keyvault.azure.hfl.dev/ManagedHSMsPrivateEndpointConnection,Microsoft.KeyVault/managedHSMs/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 keyvault.azure.hfl.dev/VaultsPrivateEndpointConnection,Microsoft.KeyVault/vaults/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+kore.azure.hfl.dev/Organization,Kore.AgentPlatform/organizations,conformance,,no Upjet resource,,,,,,,,
+kore.azure.hfl.dev/OrganizationsWorkspace,Kore.AgentPlatform/organizations/workspaces,conformance,,no Upjet resource,,,,,,,,
 kubernetes.azure.hfl.dev/ConnectedCluster,Microsoft.Kubernetes/connectedClusters,conformance,,no Upjet resource,,,,,,,,
 kubernetesconfiguration.azure.hfl.dev/PrivateLinkScope,Microsoft.KubernetesConfiguration/privateLinkScopes,conformance,,no Upjet resource,,,,,,,,
 kubernetesconfiguration.azure.hfl.dev/PrivateLinkScopesPrivateEndpointConnection,Microsoft.KubernetesConfiguration/privateLinkScopes/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
@@ -1068,7 +1074,9 @@ mission.azure.hfl.dev/VirtualEnclavesWorkload,Microsoft.Mission/virtualEnclaves/
 mongodb.azure.hfl.dev/Organization,MongoDB.Atlas/organizations,conformance,,no Upjet resource,,,,,,,,
 monitor.azure.hfl.dev/AccountsIssue,Microsoft.Monitor/accounts/issues,conformance,,no Upjet resource,,,,,,,,
 monitor.azure.hfl.dev/AccountsMetricsContainer,Microsoft.Monitor/accounts/metricsContainers,conformance,,no Upjet resource,,,,,,,,
+monitor.azure.hfl.dev/ObservabilityAgent,Microsoft.Monitor/observabilityAgents,conformance,,no Upjet resource,,,,,,,,
 monitor.azure.hfl.dev/PipelineGroup,Microsoft.Monitor/pipelineGroups,kind test (TestMonitorPipelineGroup),,no Upjet resource,,,,,,,,
+monitor.azure.hfl.dev/Sli,Microsoft.Monitor/slis,conformance,,no Upjet resource,,,,,,,,
 mysqldiscovery.azure.hfl.dev/MySQLSite,Microsoft.MySQLDiscovery/MySQLSites,conformance,,no Upjet resource,,,,,,,,
 mysqldiscovery.azure.hfl.dev/MySQLSitesMySQLServer,Microsoft.MySQLDiscovery/MySQLSites/MySQLServers,conformance,,no Upjet resource,,,,,,,,
 napster.azure.hfl.dev/Organization,Napster.CompanionAPI/organizations,conformance,,no Upjet resource,,,,,,,,
@@ -1236,6 +1244,8 @@ offazure.azure.hfl.dev/VmwareSitesVcenter,Microsoft.OffAzure/vmwareSites/vcenter
 offazurespringboot.azure.hfl.dev/SpringBootSite,Microsoft.OffAzureSpringBoot/springbootsites,conformance,,no Upjet resource,,,,,,,,
 offazurespringboot.azure.hfl.dev/SpringBootSitesApp,Microsoft.OffAzureSpringBoot/springbootsites/springbootapps,conformance,,no Upjet resource,,,,,,,,
 offazurespringboot.azure.hfl.dev/SpringBootSitesServer,Microsoft.OffAzureSpringBoot/springbootsites/springbootservers,conformance,,no Upjet resource,,,,,,,,
+onlineexperimentation.azure.hfl.dev/Workspace,Microsoft.OnlineExperimentation/workspaces,conformance,,no Upjet resource,,,,,,,,
+onlineexperimentation.azure.hfl.dev/WorkspacesPrivateEndpointConnection,Microsoft.OnlineExperimentation/workspaces/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 operationalinsights.azure.hfl.dev/Cluster,Microsoft.OperationalInsights/clusters,conformance,azurerm_log_analytics_cluster,false,0,0,0,0,0,0,0,agrees
 operationalinsights.azure.hfl.dev/QueryPack,Microsoft.OperationalInsights/queryPacks,conformance,azurerm_log_analytics_query_pack,true,0,1,0,0,0,1,0,agrees
 operationalinsights.azure.hfl.dev/QueryPacksQuery,Microsoft.OperationalInsights/queryPacks/queries,conformance,azurerm_log_analytics_query_pack_query,true,0,1,0,0,0,1,1,n/a (provider)
@@ -1274,6 +1284,11 @@ policyinsights.azure.hfl.dev/PolicyAttestation,Microsoft.PolicyInsights/attestat
 policyinsights.azure.hfl.dev/PolicyRemediation,Microsoft.PolicyInsights/remediations,kind test (TestPolicyRemediationAndAttestation),azurerm_management_group_policy_remediation;azurerm_resource_group_policy_remediation;azurerm_resource_policy_remediation;azurerm_subscription_policy_remediation,false;true,3,0,0,0,0,2,0,agrees
 powerbidedicated.azure.hfl.dev/AutoScaleVCore,Microsoft.PowerBIDedicated/autoScaleVCores,conformance,,no Upjet resource,,,,,,,,
 powerbidedicated.azure.hfl.dev/Capacity,Microsoft.PowerBIDedicated/capacities,conformance,azurerm_powerbi_embedded,true,0,1,0,0,0,1,1,agrees
+powerplatform.azure.hfl.dev/Account,Microsoft.PowerPlatform/accounts,conformance,,no Upjet resource,,,,,,,,
+powerplatform.azure.hfl.dev/EnterprisePoliciesPrivateEndpointConnection,Microsoft.PowerPlatform/enterprisePolicies/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+powerplatform.azure.hfl.dev/EnterprisePolicy,Microsoft.PowerPlatform/enterprisePolicies,conformance,,no Upjet resource,,,,,,,,
+programmableconnectivity.azure.hfl.dev/Gateway,Microsoft.ProgrammableConnectivity/gateways,conformance,,no Upjet resource,,,,,,,,
+programmableconnectivity.azure.hfl.dev/OperatorApiConnection,Microsoft.ProgrammableConnectivity/operatorApiConnections,conformance,,no Upjet resource,,,,,,,,
 providerhub.azure.hfl.dev/ProviderMonitorSetting,Microsoft.ProviderHub/providerMonitorSettings,conformance,,no Upjet resource,,,,,,,,
 providerhub.azure.hfl.dev/ProviderRegistration,Microsoft.ProviderHub/providerRegistrations,conformance,,no Upjet resource,,,,,,,,
 providerhub.azure.hfl.dev/ProviderRegistrationsAuthorizedApplication,Microsoft.ProviderHub/providerRegistrations/authorizedApplications,conformance,,no Upjet resource,,,,,,,,
@@ -1482,6 +1497,9 @@ softwareplan.azure.hfl.dev/HybridUseBenefit,Microsoft.SoftwarePlan/hybridUseBene
 solutions.azure.hfl.dev/Application,Microsoft.Solutions/applications,conformance,,no Upjet resource,,,,,,,,
 solutions.azure.hfl.dev/ApplicationDefinition,Microsoft.Solutions/applicationDefinitions,conformance,azurerm_managed_application_definition,true,0,1,0,0,0,1,0,agrees
 solutions.azure.hfl.dev/JitRequest,Microsoft.Solutions/jitRequests,conformance,,no Upjet resource,,,,,,,,
+sovereign.azure.hfl.dev/LandingZoneAccount,Microsoft.Sovereign/landingZoneAccounts,conformance,,no Upjet resource,,,,,,,,
+sovereign.azure.hfl.dev/LandingZoneAccountsLandingZoneConfiguration,Microsoft.Sovereign/landingZoneAccounts/landingZoneConfigurations,conformance,,no Upjet resource,,,,,,,,
+sovereign.azure.hfl.dev/LandingZoneAccountsLandingZoneRegistration,Microsoft.Sovereign/landingZoneAccounts/landingZoneRegistrations,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/InstancePool,Microsoft.Sql/instancePools,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ManagedInstancesAdministrator,Microsoft.Sql/managedInstances/administrators,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ManagedInstancesAdvancedThreatProtectionSetting,Microsoft.Sql/managedInstances/advancedThreatProtectionSettings,conformance,,no Upjet resource,,,,,,,,

@@ -1,0 +1,1398 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: landingzoneaccountslandingzoneconfigurations.sovereign.azure.hfl.dev
+spec:
+  group: sovereign.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - sovereign
+    kind: LandingZoneAccountsLandingZoneConfiguration
+    listKind: LandingZoneAccountsLandingZoneConfigurationList
+    plural: landingzoneaccountslandingzoneconfigurations
+    singular: landingzoneaccountslandingzoneconfiguration
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20250227preview
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /sovereign/resource-manager/Microsoft.Sovereign/Sovereign/preview/2025-02-27-preview/sovereign.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sovereign/landingZoneAccounts/{landingZoneAccountName}/landingZoneConfigurations/{landingZoneConfigurationName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                pattern: ^[a-zA-Z0-9-]{3,64}$
+                type: string
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a sovereign.azure.hfl.dev/LandingZoneAccount resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              properties:
+                description: 'Properties: The resource-specific properties for this
+                  resource.'
+                properties:
+                  azureBastionCreationOption:
+                    description: |-
+                      AzureBastionCreationOption: Parameter used to deploy a Bastion: Select 'Yes' to enable deployment, 'No' to skip it, or
+                      'Existing' to reuse an existing Bastion.
+                    enum:
+                    - "No"
+                    - UseExisting
+                    - "Yes"
+                    type: string
+                  azureBastionSubnetCidrBlock:
+                    description: 'AzureBastionSubnetCidrBlock: The Bastion subnet
+                      address. Specify the address using IPv4 CIDR notation.'
+                    type: string
+                  customNamingConvention:
+                    description: |-
+                      CustomNamingConvention: The custom naming convention applied to specific resource types for this landing zone
+                      configuration, which overrides the default naming convention for those resource types. Example -
+                      'customNamingConvention': [{'resourceType': 'azureFirewalls', 'formula': '{DeploymentPrefix}-afwl-{DeploymentSuffix}'}]
+                    items:
+                      description: The details for the custom naming convention override
+                        for a specific resource type.
+                      properties:
+                        formula:
+                          description: 'Formula: The custom naming formula for the
+                            resource type.'
+                          type: string
+                        resourceType:
+                          description: 'ResourceType: The type of the resource.'
+                          enum:
+                          - automationAccounts
+                          - azureFirewalls
+                          - bastionHosts
+                          - dashboards
+                          - ddosProtectionPlans
+                          - networkSecurityGroups
+                          - routeTables
+                          - userAssignedIdentities
+                          - virtualNetworks
+                          - workspaces
+                          type: string
+                      required:
+                      - formula
+                      - resourceType
+                      type: object
+                    type: array
+                  ddosProtectionCreationOption:
+                    description: |-
+                      DdosProtectionCreationOption: Parameter used to deploy a DDoS protection plan: Select 'Yes' to enable deployment, 'No'
+                      to skip it, or 'Existing' to reuse an existing DDoS protection plan.
+                    enum:
+                    - "No"
+                    - UseExisting
+                    - "Yes"
+                    type: string
+                  decommissionedMgMetadata:
+                    description: |-
+                      DecommissionedMgMetadata: The assigned policies of the 'Decommissioned' management group and indicator to create it or
+                      not.
+                    properties:
+                      create:
+                        description: |-
+                          Create: This parameter determines whether the 'Decommissioned' management group will be created. If set to true, the
+                          group will be created; if set to false, it will not be created. The default value is false.
+                        type: boolean
+                      policyInitiativesAssignmentProperties:
+                        description: 'PolicyInitiativesAssignmentProperties: Array
+                          of policy initiatives applied to the management group.'
+                        items:
+                          description: The properties of assigned policy initiatives.
+                          properties:
+                            assignmentParameters:
+                              additionalProperties:
+                                x-kubernetes-preserve-unknown-fields: true
+                              description: 'AssignmentParameters: The parameters of
+                                the assigned policy initiative.'
+                              type: object
+                            policyInitiativeReference:
+                              description: 'PolicyInitiativeReference: The fully qualified
+                                id of the policy initiative.'
+                              properties:
+                                armId:
+                                  description: |-
+                                    ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                    The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                    ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                  pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                  type: string
+                                group:
+                                  description: Group is the Kubernetes group of the
+                                    resource.
+                                  type: string
+                                kind:
+                                  description: Kind is the Kubernetes kind of the
+                                    resource.
+                                  type: string
+                                name:
+                                  description: Name is the Kubernetes name of the
+                                    resource.
+                                  type: string
+                              type: object
+                          required:
+                          - assignmentParameters
+                          - policyInitiativeReference
+                          type: object
+                        type: array
+                    required:
+                    - create
+                    - policyInitiativesAssignmentProperties
+                    type: object
+                  existingAzureBastionReference:
+                    description: 'ExistingAzureBastionReference: The resource ID of
+                      the Bastion when reusing an existing one.'
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                  existingDdosProtectionReference:
+                    description: 'ExistingDdosProtectionReference: The resource ID
+                      of the DDoS protection plan when reusing an existing one.'
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                  existingLogAnalyticsWorkspaceReference:
+                    description: 'ExistingLogAnalyticsWorkspaceReference: The resource
+                      ID of the log analytics workspace when reusing an existing one.'
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                  firewallCreationOption:
+                    description: |-
+                      FirewallCreationOption: Parameter used for deploying a Firewall: Select 'No' to skip deployment, 'Standard' to deploy
+                      the Standard SKU, or 'Premium' to deploy the Premium SKU.
+                    enum:
+                    - None
+                    - Premium
+                    - Standard
+                    type: string
+                  firewallSubnetCidrBlock:
+                    description: |-
+                      FirewallSubnetCidrBlock: The Firewall subnet address used for deploying a firewall. Specify the Firewall subnet using
+                      IPv4 CIDR notation.
+                    type: string
+                  gatewaySubnetCidrBlock:
+                    description: |-
+                      GatewaySubnetCidrBlock: The gateway subnet address used for deploying a virtual network. Specify the subnet using IPv4
+                      CIDR notation.
+                    type: string
+                  hubNetworkCidrBlock:
+                    description: 'HubNetworkCidrBlock: The Virtual Network address.
+                      Specify the address using IPv4 CIDR notation.'
+                    type: string
+                  landingZonesMgChildren:
+                    description: 'LandingZonesMgChildren: The child management groups
+                      of ''Landing Zones'' management group and their assigned policies.'
+                    items:
+                      description: The 'Landing Zones' management group properties..
+                      properties:
+                        name:
+                          description: 'Name: Management group name.'
+                          type: string
+                        policyInitiativesAssignmentProperties:
+                          description: 'PolicyInitiativesAssignmentProperties: Array
+                            of policy initiatives applied to the management group.'
+                          items:
+                            description: The properties of assigned policy initiatives.
+                            properties:
+                              assignmentParameters:
+                                additionalProperties:
+                                  x-kubernetes-preserve-unknown-fields: true
+                                description: 'AssignmentParameters: The parameters
+                                  of the assigned policy initiative.'
+                                type: object
+                              policyInitiativeReference:
+                                description: 'PolicyInitiativeReference: The fully
+                                  qualified id of the policy initiative.'
+                                properties:
+                                  armId:
+                                    description: |-
+                                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                    type: string
+                                  group:
+                                    description: Group is the Kubernetes group of
+                                      the resource.
+                                    type: string
+                                  kind:
+                                    description: Kind is the Kubernetes kind of the
+                                      resource.
+                                    type: string
+                                  name:
+                                    description: Name is the Kubernetes name of the
+                                      resource.
+                                    type: string
+                                type: object
+                            required:
+                            - assignmentParameters
+                            - policyInitiativeReference
+                            type: object
+                          type: array
+                      required:
+                      - name
+                      - policyInitiativesAssignmentProperties
+                      type: object
+                    type: array
+                  landingZonesMgMetadata:
+                    description: 'LandingZonesMgMetadata: The assigned policies of
+                      the ''Landing Zones'' management group.'
+                    properties:
+                      policyInitiativesAssignmentProperties:
+                        description: 'PolicyInitiativesAssignmentProperties: Array
+                          of policy initiatives applied to the management group.'
+                        items:
+                          description: The properties of assigned policy initiatives.
+                          properties:
+                            assignmentParameters:
+                              additionalProperties:
+                                x-kubernetes-preserve-unknown-fields: true
+                              description: 'AssignmentParameters: The parameters of
+                                the assigned policy initiative.'
+                              type: object
+                            policyInitiativeReference:
+                              description: 'PolicyInitiativeReference: The fully qualified
+                                id of the policy initiative.'
+                              properties:
+                                armId:
+                                  description: |-
+                                    ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                    The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                    ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                  pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                  type: string
+                                group:
+                                  description: Group is the Kubernetes group of the
+                                    resource.
+                                  type: string
+                                kind:
+                                  description: Kind is the Kubernetes kind of the
+                                    resource.
+                                  type: string
+                                name:
+                                  description: Name is the Kubernetes name of the
+                                    resource.
+                                  type: string
+                              type: object
+                          required:
+                          - assignmentParameters
+                          - policyInitiativeReference
+                          type: object
+                        type: array
+                    required:
+                    - policyInitiativesAssignmentProperties
+                    type: object
+                  logAnalyticsWorkspaceCreationOption:
+                    description: |-
+                      LogAnalyticsWorkspaceCreationOption: Parameter used to deploy a log analytics workspace: Select 'Yes' to enable
+                      deployment, 'No' to skip it, or 'Existing' to reuse an existing log analytics workspace.
+                    enum:
+                    - "No"
+                    - UseExisting
+                    - "Yes"
+                    type: string
+                  logRetentionInDays:
+                    description: |-
+                      LogRetentionInDays: Parameter to define the retention period for logs, in days. The minimum duration is 30 days and the
+                      maximum is 730 days.
+                    maximum: 730
+                    minimum: 30
+                    type: integer
+                  managedIdentity:
+                    description: 'ManagedIdentity: The managed identity to be assigned
+                      to this landing zone configuration.'
+                    properties:
+                      type:
+                        description: 'Type: The type of managed identity.'
+                        enum:
+                        - SystemAssigned
+                        - UserAssigned
+                        type: string
+                      userAssignedIdentityResourceReference:
+                        description: 'UserAssignedIdentityResourceReference: The resource
+                          id of the managed identity.'
+                        properties:
+                          armId:
+                            description: |-
+                              ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                              The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                              ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                            pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                            type: string
+                          group:
+                            description: Group is the Kubernetes group of the resource.
+                            type: string
+                          kind:
+                            description: Kind is the Kubernetes kind of the resource.
+                            type: string
+                          name:
+                            description: Name is the Kubernetes name of the resource.
+                            type: string
+                        type: object
+                    required:
+                    - type
+                    type: object
+                  namingConventionFormula:
+                    description: |-
+                      NamingConventionFormula: The default naming convention applied to all resources for this landing zone configuration.
+                      Example - {DeploymentPrefix}-Contoso-{ResourceTypeAbbreviation}{DeploymentSuffix}-{Environment}-testing
+                    type: string
+                  platformConnectivityMgMetadata:
+                    description: |-
+                      PlatformConnectivityMgMetadata: The assigned policies of the 'Connectivity' management group under 'Platform' management
+                      group.
+                    properties:
+                      policyInitiativesAssignmentProperties:
+                        description: 'PolicyInitiativesAssignmentProperties: Array
+                          of policy initiatives applied to the management group.'
+                        items:
+                          description: The properties of assigned policy initiatives.
+                          properties:
+                            assignmentParameters:
+                              additionalProperties:
+                                x-kubernetes-preserve-unknown-fields: true
+                              description: 'AssignmentParameters: The parameters of
+                                the assigned policy initiative.'
+                              type: object
+                            policyInitiativeReference:
+                              description: 'PolicyInitiativeReference: The fully qualified
+                                id of the policy initiative.'
+                              properties:
+                                armId:
+                                  description: |-
+                                    ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                    The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                    ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                  pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                  type: string
+                                group:
+                                  description: Group is the Kubernetes group of the
+                                    resource.
+                                  type: string
+                                kind:
+                                  description: Kind is the Kubernetes kind of the
+                                    resource.
+                                  type: string
+                                name:
+                                  description: Name is the Kubernetes name of the
+                                    resource.
+                                  type: string
+                              type: object
+                          required:
+                          - assignmentParameters
+                          - policyInitiativeReference
+                          type: object
+                        type: array
+                    required:
+                    - policyInitiativesAssignmentProperties
+                    type: object
+                  platformIdentityMgMetadata:
+                    description: 'PlatformIdentityMgMetadata: The assigned policies
+                      of the ''Identity'' management group under ''Platform'' management
+                      group.'
+                    properties:
+                      policyInitiativesAssignmentProperties:
+                        description: 'PolicyInitiativesAssignmentProperties: Array
+                          of policy initiatives applied to the management group.'
+                        items:
+                          description: The properties of assigned policy initiatives.
+                          properties:
+                            assignmentParameters:
+                              additionalProperties:
+                                x-kubernetes-preserve-unknown-fields: true
+                              description: 'AssignmentParameters: The parameters of
+                                the assigned policy initiative.'
+                              type: object
+                            policyInitiativeReference:
+                              description: 'PolicyInitiativeReference: The fully qualified
+                                id of the policy initiative.'
+                              properties:
+                                armId:
+                                  description: |-
+                                    ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                    The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                    ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                  pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                  type: string
+                                group:
+                                  description: Group is the Kubernetes group of the
+                                    resource.
+                                  type: string
+                                kind:
+                                  description: Kind is the Kubernetes kind of the
+                                    resource.
+                                  type: string
+                                name:
+                                  description: Name is the Kubernetes name of the
+                                    resource.
+                                  type: string
+                              type: object
+                          required:
+                          - assignmentParameters
+                          - policyInitiativeReference
+                          type: object
+                        type: array
+                    required:
+                    - policyInitiativesAssignmentProperties
+                    type: object
+                  platformManagementMgMetadata:
+                    description: |-
+                      PlatformManagementMgMetadata: The assigned policies of the 'Management' management group under 'Platform' management
+                      group.
+                    properties:
+                      policyInitiativesAssignmentProperties:
+                        description: 'PolicyInitiativesAssignmentProperties: Array
+                          of policy initiatives applied to the management group.'
+                        items:
+                          description: The properties of assigned policy initiatives.
+                          properties:
+                            assignmentParameters:
+                              additionalProperties:
+                                x-kubernetes-preserve-unknown-fields: true
+                              description: 'AssignmentParameters: The parameters of
+                                the assigned policy initiative.'
+                              type: object
+                            policyInitiativeReference:
+                              description: 'PolicyInitiativeReference: The fully qualified
+                                id of the policy initiative.'
+                              properties:
+                                armId:
+                                  description: |-
+                                    ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                    The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                    ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                  pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                  type: string
+                                group:
+                                  description: Group is the Kubernetes group of the
+                                    resource.
+                                  type: string
+                                kind:
+                                  description: Kind is the Kubernetes kind of the
+                                    resource.
+                                  type: string
+                                name:
+                                  description: Name is the Kubernetes name of the
+                                    resource.
+                                  type: string
+                              type: object
+                          required:
+                          - assignmentParameters
+                          - policyInitiativeReference
+                          type: object
+                        type: array
+                    required:
+                    - policyInitiativesAssignmentProperties
+                    type: object
+                  platformMgChildren:
+                    description: |-
+                      PlatformMgChildren: The names of the 'Platform' child management groups and their assigned policies, excluding the
+                      default ones: 'Connectivity', 'Identity', and 'Management'
+                    items:
+                      description: The 'Platform' management group properties.
+                      properties:
+                        name:
+                          description: 'Name: Management group name.'
+                          type: string
+                        policyInitiativesAssignmentProperties:
+                          description: 'PolicyInitiativesAssignmentProperties: Array
+                            of policy initiatives applied to the management group.'
+                          items:
+                            description: The properties of assigned policy initiatives.
+                            properties:
+                              assignmentParameters:
+                                additionalProperties:
+                                  x-kubernetes-preserve-unknown-fields: true
+                                description: 'AssignmentParameters: The parameters
+                                  of the assigned policy initiative.'
+                                type: object
+                              policyInitiativeReference:
+                                description: 'PolicyInitiativeReference: The fully
+                                  qualified id of the policy initiative.'
+                                properties:
+                                  armId:
+                                    description: |-
+                                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                    type: string
+                                  group:
+                                    description: Group is the Kubernetes group of
+                                      the resource.
+                                    type: string
+                                  kind:
+                                    description: Kind is the Kubernetes kind of the
+                                      resource.
+                                    type: string
+                                  name:
+                                    description: Name is the Kubernetes name of the
+                                      resource.
+                                    type: string
+                                type: object
+                            required:
+                            - assignmentParameters
+                            - policyInitiativeReference
+                            type: object
+                          type: array
+                      required:
+                      - name
+                      - policyInitiativesAssignmentProperties
+                      type: object
+                    type: array
+                  platformMgMetadata:
+                    description: 'PlatformMgMetadata: The assigned policies of the
+                      ''Platform'' management group.'
+                    properties:
+                      policyInitiativesAssignmentProperties:
+                        description: 'PolicyInitiativesAssignmentProperties: Array
+                          of policy initiatives applied to the management group.'
+                        items:
+                          description: The properties of assigned policy initiatives.
+                          properties:
+                            assignmentParameters:
+                              additionalProperties:
+                                x-kubernetes-preserve-unknown-fields: true
+                              description: 'AssignmentParameters: The parameters of
+                                the assigned policy initiative.'
+                              type: object
+                            policyInitiativeReference:
+                              description: 'PolicyInitiativeReference: The fully qualified
+                                id of the policy initiative.'
+                              properties:
+                                armId:
+                                  description: |-
+                                    ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                    The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                    ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                  pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                  type: string
+                                group:
+                                  description: Group is the Kubernetes group of the
+                                    resource.
+                                  type: string
+                                kind:
+                                  description: Kind is the Kubernetes kind of the
+                                    resource.
+                                  type: string
+                                name:
+                                  description: Name is the Kubernetes name of the
+                                    resource.
+                                  type: string
+                              type: object
+                          required:
+                          - assignmentParameters
+                          - policyInitiativeReference
+                          type: object
+                        type: array
+                    required:
+                    - policyInitiativesAssignmentProperties
+                    type: object
+                  sandboxMgMetadata:
+                    description: 'SandboxMgMetadata: The assigned policies of the
+                      ''Sandbox'' management group and indicator to create it or not.'
+                    properties:
+                      create:
+                        description: |-
+                          Create: This parameter determines whether the 'Sandbox' management group will be created. If set to true, the group will
+                          be created; if set to false, it will not be created. The default value is false.
+                        type: boolean
+                      policyInitiativesAssignmentProperties:
+                        description: 'PolicyInitiativesAssignmentProperties: Array
+                          of policy initiatives applied to the management group.'
+                        items:
+                          description: The properties of assigned policy initiatives.
+                          properties:
+                            assignmentParameters:
+                              additionalProperties:
+                                x-kubernetes-preserve-unknown-fields: true
+                              description: 'AssignmentParameters: The parameters of
+                                the assigned policy initiative.'
+                              type: object
+                            policyInitiativeReference:
+                              description: 'PolicyInitiativeReference: The fully qualified
+                                id of the policy initiative.'
+                              properties:
+                                armId:
+                                  description: |-
+                                    ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                    The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                    ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                  pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                  type: string
+                                group:
+                                  description: Group is the Kubernetes group of the
+                                    resource.
+                                  type: string
+                                kind:
+                                  description: Kind is the Kubernetes kind of the
+                                    resource.
+                                  type: string
+                                name:
+                                  description: Name is the Kubernetes name of the
+                                    resource.
+                                  type: string
+                              type: object
+                          required:
+                          - assignmentParameters
+                          - policyInitiativeReference
+                          type: object
+                        type: array
+                    required:
+                    - create
+                    - policyInitiativesAssignmentProperties
+                    type: object
+                  tags:
+                    description: |-
+                      Tags: Tags are key-value pairs that can be assigned to a resource to organize and manage it more effectively. Example:
+                      {'name': 'a tag name', 'value': 'a tag value'}
+                    items:
+                      description: Key-value pairs that can be assigned to this resource.
+                      properties:
+                        name:
+                          description: 'Name: A tag name.'
+                          type: string
+                        value:
+                          description: 'Value: A tag value.'
+                          type: string
+                      required:
+                      - name
+                      type: object
+                    type: array
+                  topLevelMgMetadata:
+                    description: 'TopLevelMgMetadata: The assigned policies of the
+                      parent management group.'
+                    properties:
+                      policyInitiativesAssignmentProperties:
+                        description: 'PolicyInitiativesAssignmentProperties: Array
+                          of policy initiatives applied to the management group.'
+                        items:
+                          description: The properties of assigned policy initiatives.
+                          properties:
+                            assignmentParameters:
+                              additionalProperties:
+                                x-kubernetes-preserve-unknown-fields: true
+                              description: 'AssignmentParameters: The parameters of
+                                the assigned policy initiative.'
+                              type: object
+                            policyInitiativeReference:
+                              description: 'PolicyInitiativeReference: The fully qualified
+                                id of the policy initiative.'
+                              properties:
+                                armId:
+                                  description: |-
+                                    ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                    The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                    ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                  pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                  type: string
+                                group:
+                                  description: Group is the Kubernetes group of the
+                                    resource.
+                                  type: string
+                                kind:
+                                  description: Kind is the Kubernetes kind of the
+                                    resource.
+                                  type: string
+                                name:
+                                  description: Name is the Kubernetes name of the
+                                    resource.
+                                  type: string
+                              type: object
+                          required:
+                          - assignmentParameters
+                          - policyInitiativeReference
+                          type: object
+                        type: array
+                    required:
+                    - policyInitiativesAssignmentProperties
+                    type: object
+                required:
+                - azureBastionCreationOption
+                - ddosProtectionCreationOption
+                - firewallCreationOption
+                - gatewaySubnetCidrBlock
+                - hubNetworkCidrBlock
+                - logAnalyticsWorkspaceCreationOption
+                - logRetentionInDays
+                - managedIdentity
+                type: object
+            required:
+            - owner
+            type: object
+          status:
+            properties:
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. E.g.
+                  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
+                type: string
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              properties:
+                description: 'Properties: The resource-specific properties for this
+                  resource.'
+                properties:
+                  authoringStatus:
+                    description: 'AuthoringStatus: The status that indicates the current
+                      phase of the configuration process for a deployment.'
+                    type: string
+                  azureBastionCreationOption:
+                    description: |-
+                      AzureBastionCreationOption: Parameter used to deploy a Bastion: Select 'Yes' to enable deployment, 'No' to skip it, or
+                      'Existing' to reuse an existing Bastion.
+                    type: string
+                  azureBastionSubnetCidrBlock:
+                    description: 'AzureBastionSubnetCidrBlock: The Bastion subnet
+                      address. Specify the address using IPv4 CIDR notation.'
+                    type: string
+                  customNamingConvention:
+                    description: |-
+                      CustomNamingConvention: The custom naming convention applied to specific resource types for this landing zone
+                      configuration, which overrides the default naming convention for those resource types. Example -
+                      'customNamingConvention': [{'resourceType': 'azureFirewalls', 'formula': '{DeploymentPrefix}-afwl-{DeploymentSuffix}'}]
+                    items:
+                      description: The details for the custom naming convention override
+                        for a specific resource type.
+                      properties:
+                        formula:
+                          description: 'Formula: The custom naming formula for the
+                            resource type.'
+                          type: string
+                        resourceType:
+                          description: 'ResourceType: The type of the resource.'
+                          type: string
+                      type: object
+                    type: array
+                  ddosProtectionCreationOption:
+                    description: |-
+                      DdosProtectionCreationOption: Parameter used to deploy a DDoS protection plan: Select 'Yes' to enable deployment, 'No'
+                      to skip it, or 'Existing' to reuse an existing DDoS protection plan.
+                    type: string
+                  decommissionedMgMetadata:
+                    description: |-
+                      DecommissionedMgMetadata: The assigned policies of the 'Decommissioned' management group and indicator to create it or
+                      not.
+                    properties:
+                      create:
+                        description: |-
+                          Create: This parameter determines whether the 'Decommissioned' management group will be created. If set to true, the
+                          group will be created; if set to false, it will not be created. The default value is false.
+                        type: boolean
+                      policyInitiativesAssignmentProperties:
+                        description: 'PolicyInitiativesAssignmentProperties: Array
+                          of policy initiatives applied to the management group.'
+                        items:
+                          description: The properties of assigned policy initiatives.
+                          properties:
+                            assignmentParameters:
+                              additionalProperties:
+                                x-kubernetes-preserve-unknown-fields: true
+                              description: 'AssignmentParameters: The parameters of
+                                the assigned policy initiative.'
+                              type: object
+                            policyInitiativeId:
+                              description: 'PolicyInitiativeId: The fully qualified
+                                id of the policy initiative.'
+                              type: string
+                          type: object
+                        type: array
+                    type: object
+                  existingAzureBastionId:
+                    description: 'ExistingAzureBastionId: The resource ID of the Bastion
+                      when reusing an existing one.'
+                    type: string
+                  existingDdosProtectionId:
+                    description: 'ExistingDdosProtectionId: The resource ID of the
+                      DDoS protection plan when reusing an existing one.'
+                    type: string
+                  existingLogAnalyticsWorkspaceId:
+                    description: 'ExistingLogAnalyticsWorkspaceId: The resource ID
+                      of the log analytics workspace when reusing an existing one.'
+                    type: string
+                  firewallCreationOption:
+                    description: |-
+                      FirewallCreationOption: Parameter used for deploying a Firewall: Select 'No' to skip deployment, 'Standard' to deploy
+                      the Standard SKU, or 'Premium' to deploy the Premium SKU.
+                    type: string
+                  firewallSubnetCidrBlock:
+                    description: |-
+                      FirewallSubnetCidrBlock: The Firewall subnet address used for deploying a firewall. Specify the Firewall subnet using
+                      IPv4 CIDR notation.
+                    type: string
+                  gatewaySubnetCidrBlock:
+                    description: |-
+                      GatewaySubnetCidrBlock: The gateway subnet address used for deploying a virtual network. Specify the subnet using IPv4
+                      CIDR notation.
+                    type: string
+                  hubNetworkCidrBlock:
+                    description: 'HubNetworkCidrBlock: The Virtual Network address.
+                      Specify the address using IPv4 CIDR notation.'
+                    type: string
+                  landingZonesMgChildren:
+                    description: 'LandingZonesMgChildren: The child management groups
+                      of ''Landing Zones'' management group and their assigned policies.'
+                    items:
+                      description: The 'Landing Zones' management group properties..
+                      properties:
+                        name:
+                          description: 'Name: Management group name.'
+                          type: string
+                        policyInitiativesAssignmentProperties:
+                          description: 'PolicyInitiativesAssignmentProperties: Array
+                            of policy initiatives applied to the management group.'
+                          items:
+                            description: The properties of assigned policy initiatives.
+                            properties:
+                              assignmentParameters:
+                                additionalProperties:
+                                  x-kubernetes-preserve-unknown-fields: true
+                                description: 'AssignmentParameters: The parameters
+                                  of the assigned policy initiative.'
+                                type: object
+                              policyInitiativeId:
+                                description: 'PolicyInitiativeId: The fully qualified
+                                  id of the policy initiative.'
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  landingZonesMgMetadata:
+                    description: 'LandingZonesMgMetadata: The assigned policies of
+                      the ''Landing Zones'' management group.'
+                    properties:
+                      policyInitiativesAssignmentProperties:
+                        description: 'PolicyInitiativesAssignmentProperties: Array
+                          of policy initiatives applied to the management group.'
+                        items:
+                          description: The properties of assigned policy initiatives.
+                          properties:
+                            assignmentParameters:
+                              additionalProperties:
+                                x-kubernetes-preserve-unknown-fields: true
+                              description: 'AssignmentParameters: The parameters of
+                                the assigned policy initiative.'
+                              type: object
+                            policyInitiativeId:
+                              description: 'PolicyInitiativeId: The fully qualified
+                                id of the policy initiative.'
+                              type: string
+                          type: object
+                        type: array
+                    type: object
+                  logAnalyticsWorkspaceCreationOption:
+                    description: |-
+                      LogAnalyticsWorkspaceCreationOption: Parameter used to deploy a log analytics workspace: Select 'Yes' to enable
+                      deployment, 'No' to skip it, or 'Existing' to reuse an existing log analytics workspace.
+                    type: string
+                  logRetentionInDays:
+                    description: |-
+                      LogRetentionInDays: Parameter to define the retention period for logs, in days. The minimum duration is 30 days and the
+                      maximum is 730 days.
+                    type: integer
+                  managedIdentity:
+                    description: 'ManagedIdentity: The managed identity to be assigned
+                      to this landing zone configuration.'
+                    properties:
+                      type:
+                        description: 'Type: The type of managed identity.'
+                        type: string
+                      userAssignedIdentityResourceId:
+                        description: 'UserAssignedIdentityResourceId: The resource
+                          id of the managed identity.'
+                        type: string
+                    type: object
+                  namingConventionFormula:
+                    description: |-
+                      NamingConventionFormula: The default naming convention applied to all resources for this landing zone configuration.
+                      Example - {DeploymentPrefix}-Contoso-{ResourceTypeAbbreviation}{DeploymentSuffix}-{Environment}-testing
+                    type: string
+                  platformConnectivityMgMetadata:
+                    description: |-
+                      PlatformConnectivityMgMetadata: The assigned policies of the 'Connectivity' management group under 'Platform' management
+                      group.
+                    properties:
+                      policyInitiativesAssignmentProperties:
+                        description: 'PolicyInitiativesAssignmentProperties: Array
+                          of policy initiatives applied to the management group.'
+                        items:
+                          description: The properties of assigned policy initiatives.
+                          properties:
+                            assignmentParameters:
+                              additionalProperties:
+                                x-kubernetes-preserve-unknown-fields: true
+                              description: 'AssignmentParameters: The parameters of
+                                the assigned policy initiative.'
+                              type: object
+                            policyInitiativeId:
+                              description: 'PolicyInitiativeId: The fully qualified
+                                id of the policy initiative.'
+                              type: string
+                          type: object
+                        type: array
+                    type: object
+                  platformIdentityMgMetadata:
+                    description: 'PlatformIdentityMgMetadata: The assigned policies
+                      of the ''Identity'' management group under ''Platform'' management
+                      group.'
+                    properties:
+                      policyInitiativesAssignmentProperties:
+                        description: 'PolicyInitiativesAssignmentProperties: Array
+                          of policy initiatives applied to the management group.'
+                        items:
+                          description: The properties of assigned policy initiatives.
+                          properties:
+                            assignmentParameters:
+                              additionalProperties:
+                                x-kubernetes-preserve-unknown-fields: true
+                              description: 'AssignmentParameters: The parameters of
+                                the assigned policy initiative.'
+                              type: object
+                            policyInitiativeId:
+                              description: 'PolicyInitiativeId: The fully qualified
+                                id of the policy initiative.'
+                              type: string
+                          type: object
+                        type: array
+                    type: object
+                  platformManagementMgMetadata:
+                    description: |-
+                      PlatformManagementMgMetadata: The assigned policies of the 'Management' management group under 'Platform' management
+                      group.
+                    properties:
+                      policyInitiativesAssignmentProperties:
+                        description: 'PolicyInitiativesAssignmentProperties: Array
+                          of policy initiatives applied to the management group.'
+                        items:
+                          description: The properties of assigned policy initiatives.
+                          properties:
+                            assignmentParameters:
+                              additionalProperties:
+                                x-kubernetes-preserve-unknown-fields: true
+                              description: 'AssignmentParameters: The parameters of
+                                the assigned policy initiative.'
+                              type: object
+                            policyInitiativeId:
+                              description: 'PolicyInitiativeId: The fully qualified
+                                id of the policy initiative.'
+                              type: string
+                          type: object
+                        type: array
+                    type: object
+                  platformMgChildren:
+                    description: |-
+                      PlatformMgChildren: The names of the 'Platform' child management groups and their assigned policies, excluding the
+                      default ones: 'Connectivity', 'Identity', and 'Management'
+                    items:
+                      description: The 'Platform' management group properties.
+                      properties:
+                        name:
+                          description: 'Name: Management group name.'
+                          type: string
+                        policyInitiativesAssignmentProperties:
+                          description: 'PolicyInitiativesAssignmentProperties: Array
+                            of policy initiatives applied to the management group.'
+                          items:
+                            description: The properties of assigned policy initiatives.
+                            properties:
+                              assignmentParameters:
+                                additionalProperties:
+                                  x-kubernetes-preserve-unknown-fields: true
+                                description: 'AssignmentParameters: The parameters
+                                  of the assigned policy initiative.'
+                                type: object
+                              policyInitiativeId:
+                                description: 'PolicyInitiativeId: The fully qualified
+                                  id of the policy initiative.'
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  platformMgMetadata:
+                    description: 'PlatformMgMetadata: The assigned policies of the
+                      ''Platform'' management group.'
+                    properties:
+                      policyInitiativesAssignmentProperties:
+                        description: 'PolicyInitiativesAssignmentProperties: Array
+                          of policy initiatives applied to the management group.'
+                        items:
+                          description: The properties of assigned policy initiatives.
+                          properties:
+                            assignmentParameters:
+                              additionalProperties:
+                                x-kubernetes-preserve-unknown-fields: true
+                              description: 'AssignmentParameters: The parameters of
+                                the assigned policy initiative.'
+                              type: object
+                            policyInitiativeId:
+                              description: 'PolicyInitiativeId: The fully qualified
+                                id of the policy initiative.'
+                              type: string
+                          type: object
+                        type: array
+                    type: object
+                  provisioningState:
+                    description: |-
+                      ProvisioningState: The state that reflects the current stage in the creation, updating, or deletion process of the
+                      landing zone configuration.
+                    type: string
+                  sandboxMgMetadata:
+                    description: 'SandboxMgMetadata: The assigned policies of the
+                      ''Sandbox'' management group and indicator to create it or not.'
+                    properties:
+                      create:
+                        description: |-
+                          Create: This parameter determines whether the 'Sandbox' management group will be created. If set to true, the group will
+                          be created; if set to false, it will not be created. The default value is false.
+                        type: boolean
+                      policyInitiativesAssignmentProperties:
+                        description: 'PolicyInitiativesAssignmentProperties: Array
+                          of policy initiatives applied to the management group.'
+                        items:
+                          description: The properties of assigned policy initiatives.
+                          properties:
+                            assignmentParameters:
+                              additionalProperties:
+                                x-kubernetes-preserve-unknown-fields: true
+                              description: 'AssignmentParameters: The parameters of
+                                the assigned policy initiative.'
+                              type: object
+                            policyInitiativeId:
+                              description: 'PolicyInitiativeId: The fully qualified
+                                id of the policy initiative.'
+                              type: string
+                          type: object
+                        type: array
+                    type: object
+                  tags:
+                    description: |-
+                      Tags: Tags are key-value pairs that can be assigned to a resource to organize and manage it more effectively. Example:
+                      {'name': 'a tag name', 'value': 'a tag value'}
+                    items:
+                      description: Key-value pairs that can be assigned to this resource.
+                      properties:
+                        name:
+                          description: 'Name: A tag name.'
+                          type: string
+                        value:
+                          description: 'Value: A tag value.'
+                          type: string
+                      type: object
+                    type: array
+                  topLevelMgMetadata:
+                    description: 'TopLevelMgMetadata: The assigned policies of the
+                      parent management group.'
+                    properties:
+                      policyInitiativesAssignmentProperties:
+                        description: 'PolicyInitiativesAssignmentProperties: Array
+                          of policy initiatives applied to the management group.'
+                        items:
+                          description: The properties of assigned policy initiatives.
+                          properties:
+                            assignmentParameters:
+                              additionalProperties:
+                                x-kubernetes-preserve-unknown-fields: true
+                              description: 'AssignmentParameters: The parameters of
+                                the assigned policy initiative.'
+                              type: object
+                            policyInitiativeId:
+                              description: 'PolicyInitiativeId: The fully qualified
+                                id of the policy initiative.'
+                              type: string
+                          type: object
+                        type: array
+                    type: object
+                type: object
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}
