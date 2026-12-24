@@ -1,6 +1,7 @@
 # Support plans that a partner such as Canonical sells through Azure
 # (Microsoft.Addons, 2018-03-01, the newest version). Azure Service Operator has none of it
-# (docs/plan.md f166). Owned by a subscription. Making one buys the plan.
+# (docs/plan.md f166). Owned by a subscription. Making one buys the plan,
+# which the object does once (SupportPlanTypeExtension).
 typeFilters:
   - action: include
     group: addons
