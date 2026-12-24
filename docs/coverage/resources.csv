@@ -1158,10 +1158,10 @@ Microsoft.HanaOnAzure,Microsoft.HanaOnAzure/sapMonitors/providerInstances,3,,0,,
 Microsoft.HardwareSecurityModules,Microsoft.HardwareSecurityModules/cloudHsmClusters,9,,0,hardwaresecuritymodules.azure.hfl.dev/CloudHsmCluster,9,0,false,spec_api=2025-03-31; ours_api=2025-03-31,9,0,9,0
 Microsoft.HardwareSecurityModules,Microsoft.HardwareSecurityModules/cloudHsmClusters/privateEndpointConnections,5,,0,hardwaresecuritymodules.azure.hfl.dev/CloudHsmClustersPrivateEndpointConnection,4,1,false,spec_api=2025-03-31; ours_api=2025-03-31,5,0,4,1
 Microsoft.HardwareSecurityModules,Microsoft.HardwareSecurityModules/dedicatedHSMs,9,,0,hardwaresecuritymodules.azure.hfl.dev/DedicatedHsm,9,0,false,spec_api=2025-03-31; ours_api=2025-03-31,9,0,9,0
-Microsoft.HDInsight,Microsoft.HDInsight/clusters,74,,0,,0,74,false,spec_api=2021-06-01,74,0,0,74
-Microsoft.HDInsight,Microsoft.HDInsight/clusters/applications,51,,0,,0,51,false,spec_api=2021-06-01,22,0,0,22
-Microsoft.HDInsight,Microsoft.HDInsight/clusters/extensions,5,,0,,0,5,false,spec_api=2021-06-01,5,0,0,5
-Microsoft.HDInsight,Microsoft.HDInsight/clusters/privateEndpointConnections,3,,0,,0,3,false,spec_api=2021-06-01,3,0,0,3
+Microsoft.HDInsight,Microsoft.HDInsight/clusters,74,,0,hdinsight.azure.hfl.dev/Cluster,73,1,false,spec_api=2021-06-01; ours_api=2021-06-01,74,0,73,1
+Microsoft.HDInsight,Microsoft.HDInsight/clusters/applications,51,,0,hdinsight.azure.hfl.dev/ClustersApplication,51,0,false,spec_api=2021-06-01; ours_api=2021-06-01,22,0,22,0
+Microsoft.HDInsight,Microsoft.HDInsight/clusters/extensions,5,,0,hdinsight.azure.hfl.dev/ClustersExtension,2,3,false,spec_api=2021-06-01; ours_api=2021-06-01,5,0,2,3
+Microsoft.HDInsight,Microsoft.HDInsight/clusters/privateEndpointConnections,3,,0,hdinsight.azure.hfl.dev/ClustersPrivateEndpointConnection,3,0,false,spec_api=2021-06-01; ours_api=2021-06-01,3,0,3,0
 Microsoft.HealthBot,Microsoft.HealthBot/healthBots,9,,0,healthbot.azure.hfl.dev/HealthBot,9,0,false,spec_api=2025-11-01; ours_api=2025-11-01,9,0,9,0
 Microsoft.HealthcareApis,Microsoft.HealthcareApis/services,30,,0,,0,30,false,spec_api=2024-03-31; embedded-child=Microsoft.HealthcareApis/services/privateEndpointConnections:4,26,0,0,26
 Microsoft.HealthcareApis,Microsoft.HealthcareApis/services/privateEndpointConnections,4,,0,,0,4,false,spec_api=2024-03-31,4,0,3,1

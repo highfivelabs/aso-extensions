@@ -427,6 +427,9 @@ import (
 	hardwaresecuritymodules_customizations "github.com/highfivelabs/aso-extensions/apis/arm/hardwaresecuritymodules/customizations"
 	hardwaresecuritymodules_v20250331 "github.com/highfivelabs/aso-extensions/apis/arm/hardwaresecuritymodules/v20250331"
 	hardwaresecuritymodules_v20250331s "github.com/highfivelabs/aso-extensions/apis/arm/hardwaresecuritymodules/v20250331/storage"
+	hdinsight_customizations "github.com/highfivelabs/aso-extensions/apis/arm/hdinsight/customizations"
+	hdinsight_v20210601 "github.com/highfivelabs/aso-extensions/apis/arm/hdinsight/v20210601"
+	hdinsight_v20210601s "github.com/highfivelabs/aso-extensions/apis/arm/hdinsight/v20210601/storage"
 	healthbot_customizations "github.com/highfivelabs/aso-extensions/apis/arm/healthbot/customizations"
 	healthbot_v20251101 "github.com/highfivelabs/aso-extensions/apis/arm/healthbot/v20251101"
 	healthbot_v20251101s "github.com/highfivelabs/aso-extensions/apis/arm/healthbot/v20251101/storage"
@@ -6512,6 +6515,104 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(hardwaresecuritymodules_v20250331.CloudHsmCluster)})
 	result = append(result, &registration.StorageType{Obj: new(hardwaresecuritymodules_v20250331.CloudHsmClustersPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(hardwaresecuritymodules_v20250331.DedicatedHsm)})
+	result = append(result, &registration.StorageType{
+		Obj: new(hdinsight_v20210601.Cluster),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.clusterDefinition.configurations",
+				Func: indexHdinsightClusterConfigurations,
+			},
+			{
+				Key:  ".spec.properties.securityProfile.domainUserPassword",
+				Func: indexHdinsightClusterDomainUserPassword,
+			},
+			{
+				Key:  ".spec.properties.storageProfile.storageaccounts.key",
+				Func: indexHdinsightClusterKey,
+			},
+			{
+				Key:  ".spec.properties.computeProfile.roles.scriptActions.parametersFromSecret",
+				Func: indexHdinsightClusterParametersFromSecret,
+			},
+			{
+				Key:  ".spec.properties.computeProfile.roles.osProfile.linuxOperatingSystemProfile.password",
+				Func: indexHdinsightClusterPassword,
+			},
+			{
+				Key:  ".spec.properties.storageProfile.storageaccounts.saskey",
+				Func: indexHdinsightClusterSaskey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.clusterDefinition.configurations",
+						".spec.properties.computeProfile.roles.osProfile.linuxOperatingSystemProfile.password",
+						".spec.properties.computeProfile.roles.scriptActions.parametersFromSecret",
+						".spec.properties.securityProfile.domainUserPassword",
+						".spec.properties.storageProfile.storageaccounts.key",
+						".spec.properties.storageProfile.storageaccounts.saskey",
+					},
+					&hdinsight_v20210601.ClusterList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(hdinsight_v20210601.ClustersApplication),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.installScriptActions.parametersFromSecret",
+				Func: indexHdinsightClustersApplicationInstallScriptActionsParametersFromSecret,
+			},
+			{
+				Key:  ".spec.properties.computeProfile.roles.osProfile.linuxOperatingSystemProfile.password",
+				Func: indexHdinsightClustersApplicationPassword,
+			},
+			{
+				Key:  ".spec.properties.computeProfile.roles.scriptActions.parametersFromSecret",
+				Func: indexHdinsightClustersApplicationScriptActionsParametersFromSecret,
+			},
+			{
+				Key:  ".spec.properties.uninstallScriptActions.parametersFromSecret",
+				Func: indexHdinsightClustersApplicationUninstallScriptActionsParametersFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.computeProfile.roles.osProfile.linuxOperatingSystemProfile.password",
+						".spec.properties.computeProfile.roles.scriptActions.parametersFromSecret",
+						".spec.properties.installScriptActions.parametersFromSecret",
+						".spec.properties.uninstallScriptActions.parametersFromSecret",
+					},
+					&hdinsight_v20210601.ClustersApplicationList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(hdinsight_v20210601.ClustersExtension),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.primaryKey",
+				Func: indexHdinsightClustersExtensionPrimaryKey,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.primaryKey",
+					},
+					&hdinsight_v20210601.ClustersExtensionList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(hdinsight_v20210601.ClustersPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(healthbot_v20251101.HealthBot)})
 	result = append(result, &registration.StorageType{Obj: new(healthcareapis_v20240331.Workspace)})
 	result = append(result, &registration.StorageType{Obj: new(healthcareapis_v20240331.WorkspacesDicomservice)})
@@ -12707,6 +12808,18 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(hardwaresecuritymodules_v20250331s.CloudHsmCluster)},
 		&registration.KnownType{Obj: new(hardwaresecuritymodules_v20250331s.CloudHsmClustersPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(hardwaresecuritymodules_v20250331s.DedicatedHsm)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(hdinsight_v20210601.Cluster)},
+		&registration.KnownType{Obj: new(hdinsight_v20210601.ClustersApplication)},
+		&registration.KnownType{Obj: new(hdinsight_v20210601.ClustersExtension)},
+		&registration.KnownType{Obj: new(hdinsight_v20210601.ClustersPrivateEndpointConnection)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(hdinsight_v20210601s.Cluster)},
+		&registration.KnownType{Obj: new(hdinsight_v20210601s.ClustersApplication)},
+		&registration.KnownType{Obj: new(hdinsight_v20210601s.ClustersExtension)},
+		&registration.KnownType{Obj: new(hdinsight_v20210601s.ClustersPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(healthbot_v20251101.HealthBot)})
 	result = append(result, &registration.KnownType{Obj: new(healthbot_v20251101s.HealthBot)})
 	result = append(
@@ -15062,6 +15175,8 @@ func createScheme() *runtime.Scheme {
 	_ = guestconfiguration_v20240405s.AddToScheme(scheme)
 	_ = hardwaresecuritymodules_v20250331.AddToScheme(scheme)
 	_ = hardwaresecuritymodules_v20250331s.AddToScheme(scheme)
+	_ = hdinsight_v20210601.AddToScheme(scheme)
+	_ = hdinsight_v20210601s.AddToScheme(scheme)
 	_ = healthbot_v20251101.AddToScheme(scheme)
 	_ = healthbot_v20251101s.AddToScheme(scheme)
 	_ = healthcareapis_v20240331.AddToScheme(scheme)
@@ -16252,6 +16367,10 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &hardwaresecuritymodules_customizations.CloudHsmClusterExtension{})
 	result = append(result, &hardwaresecuritymodules_customizations.CloudHsmClustersPrivateEndpointConnectionExtension{})
 	result = append(result, &hardwaresecuritymodules_customizations.DedicatedHsmExtension{})
+	result = append(result, &hdinsight_customizations.ClusterExtension{})
+	result = append(result, &hdinsight_customizations.ClustersApplicationExtension{})
+	result = append(result, &hdinsight_customizations.ClustersExtensionExtension{})
+	result = append(result, &hdinsight_customizations.ClustersPrivateEndpointConnectionExtension{})
 	result = append(result, &healthbot_customizations.HealthBotExtension{})
 	result = append(result, &healthcareapis_customizations.WorkspaceExtension{})
 	result = append(result, &healthcareapis_customizations.WorkspacesDicomserviceExtension{})
@@ -26408,6 +26527,240 @@ func indexGuestconfigurationGuestConfigurationAssignmentContentUriFromSecret(raw
 		return nil
 	}
 	return obj.Spec.Properties.GuestConfiguration.ContentUriFromSecret.Index()
+}
+
+// indexHdinsightClusterConfigurations an index function for hdinsight_v20210601.Cluster .spec.properties.clusterDefinition.configurations
+func indexHdinsightClusterConfigurations(rawObj client.Object) []string {
+	obj, ok := rawObj.(*hdinsight_v20210601.Cluster)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ClusterDefinition == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ClusterDefinition.Configurations == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ClusterDefinition.Configurations.Index()
+}
+
+// indexHdinsightClusterDomainUserPassword an index function for hdinsight_v20210601.Cluster .spec.properties.securityProfile.domainUserPassword
+func indexHdinsightClusterDomainUserPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*hdinsight_v20210601.Cluster)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SecurityProfile == nil {
+		return nil
+	}
+	if obj.Spec.Properties.SecurityProfile.DomainUserPassword == nil {
+		return nil
+	}
+	return obj.Spec.Properties.SecurityProfile.DomainUserPassword.Index()
+}
+
+// indexHdinsightClusterKey an index function for hdinsight_v20210601.Cluster .spec.properties.storageProfile.storageaccounts.key
+func indexHdinsightClusterKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*hdinsight_v20210601.Cluster)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.StorageProfile == nil {
+		return nil
+	}
+	for _, storageaccountItem := range obj.Spec.Properties.StorageProfile.Storageaccounts {
+		if storageaccountItem.Key == nil {
+			continue
+		}
+		result = append(result, storageaccountItem.Key.Index()...)
+	}
+	return result
+}
+
+// indexHdinsightClusterParametersFromSecret an index function for hdinsight_v20210601.Cluster .spec.properties.computeProfile.roles.scriptActions.parametersFromSecret
+func indexHdinsightClusterParametersFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*hdinsight_v20210601.Cluster)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ComputeProfile == nil {
+		return nil
+	}
+	for _, roleItem := range obj.Spec.Properties.ComputeProfile.Roles {
+		for _, scriptActionItem := range roleItem.ScriptActions {
+			if scriptActionItem.ParametersFromSecret == nil {
+				continue
+			}
+			result = append(result, scriptActionItem.ParametersFromSecret.Index()...)
+		}
+	}
+	return result
+}
+
+// indexHdinsightClusterPassword an index function for hdinsight_v20210601.Cluster .spec.properties.computeProfile.roles.osProfile.linuxOperatingSystemProfile.password
+func indexHdinsightClusterPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*hdinsight_v20210601.Cluster)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ComputeProfile == nil {
+		return nil
+	}
+	for _, roleItem := range obj.Spec.Properties.ComputeProfile.Roles {
+		if roleItem.OsProfile == nil {
+			continue
+		}
+		if roleItem.OsProfile.LinuxOperatingSystemProfile == nil {
+			continue
+		}
+		if roleItem.OsProfile.LinuxOperatingSystemProfile.Password == nil {
+			continue
+		}
+		result = append(result, roleItem.OsProfile.LinuxOperatingSystemProfile.Password.Index()...)
+	}
+	return result
+}
+
+// indexHdinsightClusterSaskey an index function for hdinsight_v20210601.Cluster .spec.properties.storageProfile.storageaccounts.saskey
+func indexHdinsightClusterSaskey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*hdinsight_v20210601.Cluster)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.StorageProfile == nil {
+		return nil
+	}
+	for _, storageaccountItem := range obj.Spec.Properties.StorageProfile.Storageaccounts {
+		if storageaccountItem.Saskey == nil {
+			continue
+		}
+		result = append(result, storageaccountItem.Saskey.Index()...)
+	}
+	return result
+}
+
+// indexHdinsightClustersApplicationInstallScriptActionsParametersFromSecret an index function for hdinsight_v20210601.ClustersApplication .spec.properties.installScriptActions.parametersFromSecret
+func indexHdinsightClustersApplicationInstallScriptActionsParametersFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*hdinsight_v20210601.ClustersApplication)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	for _, installScriptActionItem := range obj.Spec.Properties.InstallScriptActions {
+		if installScriptActionItem.ParametersFromSecret == nil {
+			continue
+		}
+		result = append(result, installScriptActionItem.ParametersFromSecret.Index()...)
+	}
+	return result
+}
+
+// indexHdinsightClustersApplicationPassword an index function for hdinsight_v20210601.ClustersApplication .spec.properties.computeProfile.roles.osProfile.linuxOperatingSystemProfile.password
+func indexHdinsightClustersApplicationPassword(rawObj client.Object) []string {
+	obj, ok := rawObj.(*hdinsight_v20210601.ClustersApplication)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ComputeProfile == nil {
+		return nil
+	}
+	for _, roleItem := range obj.Spec.Properties.ComputeProfile.Roles {
+		if roleItem.OsProfile == nil {
+			continue
+		}
+		if roleItem.OsProfile.LinuxOperatingSystemProfile == nil {
+			continue
+		}
+		if roleItem.OsProfile.LinuxOperatingSystemProfile.Password == nil {
+			continue
+		}
+		result = append(result, roleItem.OsProfile.LinuxOperatingSystemProfile.Password.Index()...)
+	}
+	return result
+}
+
+// indexHdinsightClustersApplicationScriptActionsParametersFromSecret an index function for hdinsight_v20210601.ClustersApplication .spec.properties.computeProfile.roles.scriptActions.parametersFromSecret
+func indexHdinsightClustersApplicationScriptActionsParametersFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*hdinsight_v20210601.ClustersApplication)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ComputeProfile == nil {
+		return nil
+	}
+	for _, roleItem := range obj.Spec.Properties.ComputeProfile.Roles {
+		for _, scriptActionItem := range roleItem.ScriptActions {
+			if scriptActionItem.ParametersFromSecret == nil {
+				continue
+			}
+			result = append(result, scriptActionItem.ParametersFromSecret.Index()...)
+		}
+	}
+	return result
+}
+
+// indexHdinsightClustersApplicationUninstallScriptActionsParametersFromSecret an index function for hdinsight_v20210601.ClustersApplication .spec.properties.uninstallScriptActions.parametersFromSecret
+func indexHdinsightClustersApplicationUninstallScriptActionsParametersFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*hdinsight_v20210601.ClustersApplication)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	for _, uninstallScriptActionItem := range obj.Spec.Properties.UninstallScriptActions {
+		if uninstallScriptActionItem.ParametersFromSecret == nil {
+			continue
+		}
+		result = append(result, uninstallScriptActionItem.ParametersFromSecret.Index()...)
+	}
+	return result
+}
+
+// indexHdinsightClustersExtensionPrimaryKey an index function for hdinsight_v20210601.ClustersExtension .spec.primaryKey
+func indexHdinsightClustersExtensionPrimaryKey(rawObj client.Object) []string {
+	obj, ok := rawObj.(*hdinsight_v20210601.ClustersExtension)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.PrimaryKey == nil {
+		return nil
+	}
+	return obj.Spec.PrimaryKey.Index()
 }
 
 // indexHybridcloudCloudConnectionSharedKeyFromSecret an index function for hybridcloud_v20230101p.CloudConnection .spec.sharedKeyFromSecret

@@ -337,17 +337,17 @@ Generated; these cannot drift from the data.
 
 **Denominator.** 414 spec sets (303 with a stable version, 111 preview-only) were read through 1932 files: 2,424 resources in 280 services, 43,369 attributes. 330 of the resources are at a preview version only (no stable version of that file exists); 41 have no request body and so no attributes.
 
-**Result**, each field once ("Distinct attributes"): 32,589 attributes; official 5,400 (16.6%) in 299 resources; ours beyond official 17,486 (53.7%) in 1660 further resources; uncovered 9,703 (29.8%).
+**Result**, each field once ("Distinct attributes"): 32,589 attributes; official 5,400 (16.6%) in 299 resources; ours beyond official 17,586 (54.0%) in 1664 further resources; uncovered 9,603 (29.5%).
 
-**Per path** (one per row of `attributes.csv`): official 7,120 attributes (16.4%); ours beyond official 23,071 (53.2%); uncovered 13,178 (30.4%).
+**Per path** (one per row of `attributes.csv`): official 7,120 attributes (16.4%); ours beyond official 23,200 (53.5%); uncovered 13,049 (30.1%).
 
 **ASO.** 299 kinds in 47 API groups, read from their API types (the Go types the CRDs are generated from) and ARM wire types, one per ARM type, at the newest stable version ASO has. 299 are resources in the denominator; **unmapped: 0** (an ASO kind whose ARM type no spec read here has). In 166 of the 299 matched resources ASO's API version is not the version of the denominator (it lags, or in a few cases leads); for those the attributes are compared with the ASO version's own, so what only the newer version added counts as uncovered.
 
 **Older spec versions.** 0 resource types that ASO or we cover are not in the latest version of their spec file and were read from an older one (`not-in-latest-spec-version` in `notes`).
 
-**Tiers.** tier 1 has 17 services, 4,344 attributes, 45.4% covered by official and 44.4% more by ours; tier 2 has 18 services, 5,950 attributes, 32.6% covered by official and 55.2% more by ours; tier 3 has 245 services, 22,295 attributes, 6.7% covered by official and 55.0% more by ours.
+**Tiers.** tier 1 has 17 services, 4,344 attributes, 45.4% covered by official and 44.4% more by ours; tier 2 has 18 services, 5,950 attributes, 32.6% covered by official and 55.2% more by ours; tier 3 has 245 services, 22,295 attributes, 6.7% covered by official and 55.5% more by ours.
 
-**Categories.** platform-foundation has 18 services, 246 resources, 3,147 attributes, 47.3% covered by official and 46.2% more by ours; security-adjacent has 7 services, 93 resources, 999 attributes, 9.0% covered by official and 83.8% more by ours; application has 35 services, 823 resources, 9,670 attributes, 38.3% covered by official and 45.7% more by ours; other has 230 services, 1262 resources, 18,773 attributes, 0.6% covered by official and 57.4% more by ours.
+**Categories.** platform-foundation has 18 services, 246 resources, 3,147 attributes, 47.3% covered by official and 46.2% more by ours; security-adjacent has 7 services, 93 resources, 999 attributes, 9.0% covered by official and 83.8% more by ours; application has 35 services, 823 resources, 9,670 attributes, 38.3% covered by official and 45.7% more by ours; other has 230 services, 1262 resources, 18,773 attributes, 0.6% covered by official and 58.0% more by ours.
 
 **Ours.**
 
@@ -1179,6 +1179,10 @@ Generated; these cannot drift from the data.
 | `hardwaresecuritymodules.azure.hfl.dev/CloudHsmCluster` | `Microsoft.HardwareSecurityModules/cloudHsmClusters` | ARM wire type of the generated kind (`apis/arm`) |
 | `hardwaresecuritymodules.azure.hfl.dev/CloudHsmClustersPrivateEndpointConnection` | `Microsoft.HardwareSecurityModules/cloudHsmClusters/privateEndpointConnections` | ARM wire type of the generated kind (`apis/arm`) |
 | `hardwaresecuritymodules.azure.hfl.dev/DedicatedHsm` | `Microsoft.HardwareSecurityModules/dedicatedHSMs` | ARM wire type of the generated kind (`apis/arm`) |
+| `hdinsight.azure.hfl.dev/Cluster` | `Microsoft.HDInsight/clusters` | ARM wire type of the generated kind (`apis/arm`) |
+| `hdinsight.azure.hfl.dev/ClustersApplication` | `Microsoft.HDInsight/clusters/applications` | ARM wire type of the generated kind (`apis/arm`) |
+| `hdinsight.azure.hfl.dev/ClustersExtension` | `Microsoft.HDInsight/clusters/extensions` | ARM wire type of the generated kind (`apis/arm`) |
+| `hdinsight.azure.hfl.dev/ClustersPrivateEndpointConnection` | `Microsoft.HDInsight/clusters/privateEndpointConnections` | ARM wire type of the generated kind (`apis/arm`) |
 | `healthbot.azure.hfl.dev/HealthBot` | `Microsoft.HealthBot/healthBots` | ARM wire type of the generated kind (`apis/arm`) |
 | `healthcareapis.azure.hfl.dev/Workspace` | `Microsoft.HealthcareApis/workspaces` | ARM wire type of the generated kind (`apis/arm`) |
 | `healthcareapis.azure.hfl.dev/WorkspacesDicomservice` | `Microsoft.HealthcareApis/workspaces/dicomservices` | ARM wire type of the generated kind (`apis/arm`) |
@@ -2166,26 +2170,26 @@ checks found:
 <!-- upjet:start -->
 | What | Count |
 | --- | ---: |
-| Kinds of ours (in the denominator) | 1736 |
-| ... with an Upjet resource | 315 |
+| Kinds of ours (in the denominator) | 1740 |
+| ... with an Upjet resource | 316 |
 | ... of which Upjet's maintainers have not tested (`externalnamenottested.go`) | 65 |
-| ... with none (`noUpjet` and unmatched) | 1421 |
-| Upjet references on our kinds | 545 |
-| ... a Kubernetes reference here | 91 |
+| ... with none (`noUpjet` and unmatched) | 1424 |
+| Upjet references on our kinds | 576 |
+| ... a Kubernetes reference here | 112 |
 | ... of which labelled from Upjet (`hack/coverage/upjet.yaml`) | 0 |
-| ... the owner (a parent or resource group) | 343 |
+| ... the owner (a parent or resource group) | 348 |
 | ... a string field here, undecided (a gap) | 2 |
 | ... a string here on purpose (`hack/coverage/upjet.yaml`, with the reason) | 0 |
 | ... by name, where ARM takes a name | 47 |
-| ... another value of the target (a URI, an endpoint), which no ARM reference holds | 23 |
+| ... another value of the target (a URI, an endpoint), which no ARM reference holds | 28 |
 | ... no field of ours matches | 39 |
 | ... on an Upjet resource of another ARM type (its ID template differs; not applied) | 0 |
-| Kinds with at least one Upjet reference that is a reference here | 60 |
-| ID templates checked against our ARM type | 286 (agree 180, differ 1; 105 name no provider path) |
+| Kinds with at least one Upjet reference that is a reference here | 61 |
+| ID templates checked against our ARM type | 291 (agree 185, differ 1; 105 name no provider path) |
 | Sensitive overrides checked | 1 (we take in plain text, undecided: 0) |
 | Late-init ignores checked (hold: ASO never late-initializes) | 7 |
 | List map keys checked | 2 (differ 2) |
-| Hand examples of our kinds | 317 |
+| Hand examples of our kinds | 327 |
 | ... run on the fake cloud (`TestUpjetExamplesOnFake`) | 94, of 87 kinds |
-| Resources Upjet has and neither ASO nor we serve (`upjet-gaps.csv`) | 28 |
+| Resources Upjet has and neither ASO nor we serve (`upjet-gaps.csv`) | 23 |
 <!-- upjet:end -->

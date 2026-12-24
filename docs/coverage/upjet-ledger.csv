@@ -823,6 +823,10 @@ guestconfiguration.azure.hfl.dev/GuestConfigurationAssignment,Microsoft.GuestCon
 hardwaresecuritymodules.azure.hfl.dev/CloudHsmCluster,Microsoft.HardwareSecurityModules/cloudHsmClusters,conformance,,no Upjet resource,,,,,,,,
 hardwaresecuritymodules.azure.hfl.dev/CloudHsmClustersPrivateEndpointConnection,Microsoft.HardwareSecurityModules/cloudHsmClusters/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 hardwaresecuritymodules.azure.hfl.dev/DedicatedHsm,Microsoft.HardwareSecurityModules/dedicatedHSMs,conformance,azurerm_dedicated_hardware_security_module,false,0,0,0,0,0,0,0,agrees
+hdinsight.azure.hfl.dev/Cluster,Microsoft.HDInsight/clusters,conformance,azurerm_hdinsight_hadoop_cluster;azurerm_hdinsight_hbase_cluster;azurerm_hdinsight_interactive_query_cluster;azurerm_hdinsight_kafka_cluster;azurerm_hdinsight_spark_cluster,true,21,5,0,0,5,10,0,agrees
+hdinsight.azure.hfl.dev/ClustersApplication,Microsoft.HDInsight/clusters/applications,conformance,,no Upjet resource,,,,,,,,
+hdinsight.azure.hfl.dev/ClustersExtension,Microsoft.HDInsight/clusters/extensions,conformance,,no Upjet resource,,,,,,,,
+hdinsight.azure.hfl.dev/ClustersPrivateEndpointConnection,Microsoft.HDInsight/clusters/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 healthbot.azure.hfl.dev/HealthBot,Microsoft.HealthBot/healthBots,conformance,,no Upjet resource,,,,,,,,
 healthcareapis.azure.hfl.dev/Workspace,Microsoft.HealthcareApis/workspaces,conformance,azurerm_healthcare_workspace,true,0,1,0,0,0,1,0,agrees
 healthcareapis.azure.hfl.dev/WorkspacesDicomservice,Microsoft.HealthcareApis/workspaces/dicomservices,conformance,azurerm_healthcare_dicom_service,true,0,1,0,0,0,1,1,n/a (no provider path)

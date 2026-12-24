@@ -115,6 +115,7 @@ rules:
   - graphservices.azure.hfl.dev
   - guestconfiguration.azure.hfl.dev
   - hardwaresecuritymodules.azure.hfl.dev
+  - hdinsight.azure.hfl.dev
   - healthbot.azure.hfl.dev
   - healthcareapis.azure.hfl.dev
   - healthdataaiservices.azure.hfl.dev
@@ -346,6 +347,7 @@ rules:
   - graphservices.azure.hfl.dev
   - guestconfiguration.azure.hfl.dev
   - hardwaresecuritymodules.azure.hfl.dev
+  - hdinsight.azure.hfl.dev
   - healthbot.azure.hfl.dev
   - healthcareapis.azure.hfl.dev
   - healthdataaiservices.azure.hfl.dev

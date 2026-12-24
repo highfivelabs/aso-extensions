@@ -828,6 +828,10 @@ resources:
 - hardwaresecuritymodules.azure.hfl.dev_cloudhsmclusters.yaml
 - hardwaresecuritymodules.azure.hfl.dev_cloudhsmclustersprivateendpointconnections.yaml
 - hardwaresecuritymodules.azure.hfl.dev_dedicatedhsms.yaml
+- hdinsight.azure.hfl.dev_clusters.yaml
+- hdinsight.azure.hfl.dev_clustersapplications.yaml
+- hdinsight.azure.hfl.dev_clustersextensions.yaml
+- hdinsight.azure.hfl.dev_clustersprivateendpointconnections.yaml
 - healthbot.azure.hfl.dev_healthbots.yaml
 - healthcareapis.azure.hfl.dev_workspaces.yaml
 - healthcareapis.azure.hfl.dev_workspacesdicomservices.yaml
