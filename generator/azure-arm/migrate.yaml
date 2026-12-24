@@ -1,7 +1,12 @@
-# Azure Migrate's projects (Microsoft.Migrate, each at its newest stable version):
-# assessment projects with their collectors, groups and assessments (2024-01-15),
-# and migrate projects with their solutions (2023-01-01). Azure Service Operator has none of it (docs/plan.md f139). Owned by
-# a resource group and our AssessmentProject and its groups, and our MigrateProject.
+# Azure Migrate's projects (Microsoft.Migrate), each at its newest stable
+# version (docs/plan.md f139): assessment projects with their collectors,
+# groups and assessments (2024-01-15), and migrate projects with their
+# solutions (2023-01-01). And what only previews have (f159): more
+# assessments, business cases and a collector (2024-03-03-preview), waves,
+# tasks and migration entities (2026-06-01-preview), and modernize projects
+# with their agents, workload instances and deployments (2022-05-01-preview).
+# Azure Service Operator has none of it. Owned by a resource group and our
+# AssessmentProject and its groups, MigrateProject and ModernizeProject.
 typeFilters:
   - action: include
     group: migrate
@@ -31,6 +36,24 @@ typeFilters:
     group: migrate
     because: every other version is left alone
 typeTransformers:
+  - group: migrate
+    version: v20220501preview
+    name: Cert_STATUS
+    property: CertData
+    remove: true
+    because: may hold a private key
+  - group: migrate
+    version: v20220501preview
+    name: GmsaAuthenticationProperties_STATUS
+    property: DomainAdminPassword
+    remove: true
+    because: a password
+  - group: migrate
+    version: v20220501preview
+    name: WebApplicationConfiguration_STATUS
+    property: Value
+    remove: true
+    because: may hold a password or a connection string
   - group: migrate
     version: v20230801
     name: MoveCollectionProperties
@@ -293,6 +316,15 @@ groupModelConfiguration:
         $referenceType: arm # ASO's StorageAccount
       KeyVaultResourceId:
         $referenceType: arm # ASO's Vault
+    Cert:
+      CertData:
+        $importSecretMode: required # a certificate, which may hold its key
+    GmsaAuthenticationProperties:
+      DomainAdminPassword:
+        $importSecretMode: required
+    WebApplicationConfiguration:
+      Value:
+        $importSecretMode: optional # may hold a password or a connection string
     WorkloadInstanceModelCustomProperties:
       WebAppArmId:
         $referenceType: arm # the web app found
