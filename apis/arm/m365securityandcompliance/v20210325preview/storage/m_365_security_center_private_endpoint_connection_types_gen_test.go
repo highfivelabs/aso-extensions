@@ -238,7 +238,6 @@ func M365SecurityCenterPrivateEndpointConnection_SpecGenerator() *rapid.Generato
 	genString := rapid.String()
 	operatorSpec := rapid.Ptr(M365SecurityCenterPrivateEndpointConnectionOperatorSpecGenerator(), true)
 	privateLinkServiceConnectionState := rapid.Ptr(PrivateLinkServiceConnectionStateGenerator(), true)
-	provisioningState := rapid.Ptr(rapid.String(), true)
 
 	m365SecurityCenterPrivateEndpointConnection_SpecGenerator = rapid.Custom(func(t *rapid.T) M365SecurityCenterPrivateEndpointConnection_Spec {
 		var result M365SecurityCenterPrivateEndpointConnection_Spec
@@ -246,7 +245,6 @@ func M365SecurityCenterPrivateEndpointConnection_SpecGenerator() *rapid.Generato
 		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
 		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
 		result.PrivateLinkServiceConnectionState = privateLinkServiceConnectionState.Draw(t, "PrivateLinkServiceConnectionState")
-		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
 		return result
 	})
 

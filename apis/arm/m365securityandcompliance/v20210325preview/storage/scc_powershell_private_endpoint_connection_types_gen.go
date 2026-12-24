@@ -186,7 +186,6 @@ type SCCPowershellPrivateEndpointConnection_Spec struct {
 	Owner                             *genruntime.KnownResourceReference `group:"m365securityandcompliance.azure.hfl.dev" json:"owner,omitempty" kind:"PrivateLinkServicesForSCCPowershell"`
 	PrivateLinkServiceConnectionState *PrivateLinkServiceConnectionState `json:"privateLinkServiceConnectionState,omitempty"`
 	PropertyBag                       genruntime.PropertyBag             `json:"$propertyBag,omitempty"`
-	ProvisioningState                 *string                            `json:"provisioningState,omitempty"`
 }
 
 var _ genruntime.ConvertibleSpec = &SCCPowershellPrivateEndpointConnection_Spec{}

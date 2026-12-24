@@ -81,11 +81,6 @@ func ThroughputPoolPropertiesGenerator() gopter.Gen {
 // AddIndependentPropertyGeneratorsForThroughputPoolProperties is a factory method for creating gopter generators
 func AddIndependentPropertyGeneratorsForThroughputPoolProperties(gens map[string]gopter.Gen) {
 	gens["MaxThroughput"] = gen.PtrOf(gen.Int())
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		ThroughputpoolProvisioningState_Canceled,
-		ThroughputpoolProvisioningState_Failed,
-		ThroughputpoolProvisioningState_Succeeded,
-		ThroughputpoolProvisioningState_Updating))
 }
 
 func Test_ThroughputPool_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {

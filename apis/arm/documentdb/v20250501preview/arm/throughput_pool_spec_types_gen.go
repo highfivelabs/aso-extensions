@@ -38,26 +38,4 @@ func (pool *ThroughputPool_Spec) GetType() string {
 type ThroughputPoolProperties struct {
 	// MaxThroughput: Value for throughput to be shared among CosmosDB resources in the pool.
 	MaxThroughput *int `json:"maxThroughput,omitempty"`
-
-	// ProvisioningState: A provisioning state of the ThroughputPool.
-	ProvisioningState *ThroughputpoolProvisioningState `json:"provisioningState,omitempty"`
-}
-
-// The provisioning state of the resource.
-// +kubebuilder:validation:Enum={"Canceled","Failed","Succeeded","Updating"}
-type ThroughputpoolProvisioningState string
-
-const (
-	ThroughputpoolProvisioningState_Canceled  = ThroughputpoolProvisioningState("Canceled")
-	ThroughputpoolProvisioningState_Failed    = ThroughputpoolProvisioningState("Failed")
-	ThroughputpoolProvisioningState_Succeeded = ThroughputpoolProvisioningState("Succeeded")
-	ThroughputpoolProvisioningState_Updating  = ThroughputpoolProvisioningState("Updating")
-)
-
-// Mapping from string to ThroughputpoolProvisioningState
-var throughputpoolProvisioningState_Values = map[string]ThroughputpoolProvisioningState{
-	"canceled":  ThroughputpoolProvisioningState_Canceled,
-	"failed":    ThroughputpoolProvisioningState_Failed,
-	"succeeded": ThroughputpoolProvisioningState_Succeeded,
-	"updating":  ThroughputpoolProvisioningState_Updating,
 }

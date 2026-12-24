@@ -6,7 +6,7 @@ APIVersion: Enum (1 value)
 
 ThroughputPool: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
-├── Spec: Object (7 properties)
+├── Spec: Object (6 properties)
 │   ├── AzureName: Validated<string> (3 rules)
 │   │   ├── Rule 0: MaxLength: 50
 │   │   ├── Rule 1: MinLength: 3
@@ -17,11 +17,6 @@ ThroughputPool: Resource
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── Owner: *genruntime.KnownResourceReference
-│   ├── ProvisioningState: *Enum (4 values)
-│   │   ├── "Canceled"
-│   │   ├── "Failed"
-│   │   ├── "Succeeded"
-│   │   └── "Updating"
 │   └── Tags: map[string]string
 └── Status: Object (9 properties)
     ├── Conditions: conditions.Condition[]
@@ -54,7 +49,7 @@ ThroughputPool: Resource
 
 ThroughputPoolsThroughputPoolAccount: Resource
 ├── Owner: ThroughputPool
-├── Spec: Object (6 properties)
+├── Spec: Object (5 properties)
 │   ├── AccountLocation: *string
 │   ├── AccountResourceIdentifierReference: *genruntime.ResourceReference
 │   ├── AzureName: Validated<string> (3 rules)
@@ -64,12 +59,7 @@ ThroughputPoolsThroughputPoolAccount: Resource
 │   ├── OperatorSpec: *Object (2 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   └── SecretExpressions: *core.DestinationExpression[]
-│   ├── Owner: *genruntime.KnownResourceReference
-│   └── ProvisioningState: *Enum (4 values)
-│       ├── "Canceled"
-│       ├── "Failed"
-│       ├── "Succeeded"
-│       └── "Updating"
+│   └── Owner: *genruntime.KnownResourceReference
 └── Status: Object (9 properties)
     ├── AccountInstanceId: *string
     ├── AccountLocation: *string

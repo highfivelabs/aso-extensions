@@ -36,9 +36,6 @@ func (access *PrivateAccess_Spec) GetType() string {
 
 // The properties of a private access resource
 type PrivateAccessProperties struct {
-	// ProvisioningState: Most recent provisioning state for the given privateAccess resource.
-	ProvisioningState *ProvisioningState `json:"provisioningState,omitempty"`
-
 	// PublicNetworkAccess: Public Network Access Control for PrivateAccess resource.
 	PublicNetworkAccess *PrivateAccessProperties_PublicNetworkAccess `json:"publicNetworkAccess,omitempty"`
 }
@@ -55,27 +52,4 @@ const (
 var privateAccessProperties_PublicNetworkAccess_Values = map[string]PrivateAccessProperties_PublicNetworkAccess{
 	"disabled": PrivateAccessProperties_PublicNetworkAccess_Disabled,
 	"enabled":  PrivateAccessProperties_PublicNetworkAccess_Enabled,
-}
-
-// Current provisioning state for a given Azure Chaos resource.
-// +kubebuilder:validation:Enum={"Canceled","Creating","Deleting","Failed","Succeeded","Updating"}
-type ProvisioningState string
-
-const (
-	ProvisioningState_Canceled  = ProvisioningState("Canceled")
-	ProvisioningState_Creating  = ProvisioningState("Creating")
-	ProvisioningState_Deleting  = ProvisioningState("Deleting")
-	ProvisioningState_Failed    = ProvisioningState("Failed")
-	ProvisioningState_Succeeded = ProvisioningState("Succeeded")
-	ProvisioningState_Updating  = ProvisioningState("Updating")
-)
-
-// Mapping from string to ProvisioningState
-var provisioningState_Values = map[string]ProvisioningState{
-	"canceled":  ProvisioningState_Canceled,
-	"creating":  ProvisioningState_Creating,
-	"deleting":  ProvisioningState_Deleting,
-	"failed":    ProvisioningState_Failed,
-	"succeeded": ProvisioningState_Succeeded,
-	"updating":  ProvisioningState_Updating,
 }
