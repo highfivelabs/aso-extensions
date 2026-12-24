@@ -595,9 +595,6 @@ type Lab_STATUS struct {
 	// /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
 	Id *string `json:"id,omitempty"`
 
-	// InvitationCode: invitation code for redeemable lab
-	InvitationCode *string `json:"invitationCode,omitempty"`
-
 	// MaxStudentCount: the total number of students that can be accepted to the lab.
 	MaxStudentCount *float64 `json:"maxStudentCount,omitempty"`
 
@@ -742,15 +739,6 @@ func (lab *Lab_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference,
 		lab.Id = &id
 	}
 
-	// Set property "InvitationCode":
-	// copying flattened property:
-	if typedInput.Properties != nil {
-		if typedInput.Properties.InvitationCode != nil {
-			invitationCode := *typedInput.Properties.InvitationCode
-			lab.InvitationCode = &invitationCode
-		}
-	}
-
 	// Set property "MaxStudentCount":
 	// copying flattened property:
 	if typedInput.Properties != nil {
@@ -859,9 +847,6 @@ func (lab *Lab_STATUS) AssignProperties_From_Lab_STATUS(source *storage.Lab_STAT
 	// Id
 	lab.Id = genruntime.ClonePointerToString(source.Id)
 
-	// InvitationCode
-	lab.InvitationCode = genruntime.ClonePointerToString(source.InvitationCode)
-
 	// MaxStudentCount
 	if source.MaxStudentCount != nil {
 		maxStudentCount := *source.MaxStudentCount
@@ -959,9 +944,6 @@ func (lab *Lab_STATUS) AssignProperties_To_Lab_STATUS(destination *storage.Lab_S
 
 	// Id
 	destination.Id = genruntime.ClonePointerToString(lab.Id)
-
-	// InvitationCode
-	destination.InvitationCode = genruntime.ClonePointerToString(lab.InvitationCode)
 
 	// MaxStudentCount
 	if lab.MaxStudentCount != nil {

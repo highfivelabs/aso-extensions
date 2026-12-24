@@ -221,11 +221,6 @@ func (in *Lab_STATUS) DeepCopyInto(out *Lab_STATUS) {
 		*out = new(string)
 		**out = **in
 	}
-	if in.InvitationCode != nil {
-		in, out := &in.InvitationCode, &out.InvitationCode
-		*out = new(string)
-		**out = **in
-	}
 	if in.MaxStudentCount != nil {
 		in, out := &in.MaxStudentCount, &out.MaxStudentCount
 		*out = new(float64)
