@@ -75,6 +75,7 @@ echo "ok: every hand-written root-module Go file is covered by --list"
 for want in \
   ./apis/dbforpostgresql/v1 \
   ./apis/keyvault/v1 \
+  ./apis/arm/apimanagement/customizations \
   ./apis/arm/authorization/customizations \
   ./apis/arm/network/customizations \
   ./apis/arm/recoveryservices/customizations \
@@ -96,7 +97,6 @@ echo "ok: expected core and hand-written customization packages are listed"
 #    and nested modules are excluded.
 for unwanted in \
   ./apis/arm/datafactory/customizations \
-  ./apis/arm/apimanagement/customizations \
   ./apis/arm/compute/customizations \
   ./apis/arm/machinelearningservices/customizations \
   ./apis/arm/network/v20260301 \
