@@ -2823,6 +2823,66 @@ func (info *UserSourceInfo) Initialize_From_UserSourceInfo_STATUS(source *UserSo
 		info.BuildResult = nil
 	}
 
+	// CustomContainer
+	if source.CustomContainer != nil {
+		var customContainer CustomContainerUserSourceInfo
+		err := customContainer.Initialize_From_CustomContainerUserSourceInfo_STATUS(source.CustomContainer)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_CustomContainerUserSourceInfo_STATUS() to populate field CustomContainer")
+		}
+		info.CustomContainer = &customContainer
+	} else {
+		info.CustomContainer = nil
+	}
+
+	// JarUploaded
+	if source.JarUploaded != nil {
+		var jarUploaded JarUploadedUserSourceInfo
+		err := jarUploaded.Initialize_From_JarUploadedUserSourceInfo_STATUS(source.JarUploaded)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_JarUploadedUserSourceInfo_STATUS() to populate field JarUploaded")
+		}
+		info.JarUploaded = &jarUploaded
+	} else {
+		info.JarUploaded = nil
+	}
+
+	// NetCoreZipUploaded
+	if source.NetCoreZipUploaded != nil {
+		var netCoreZipUploaded NetCoreZipUploadedUserSourceInfo
+		err := netCoreZipUploaded.Initialize_From_NetCoreZipUploadedUserSourceInfo_STATUS(source.NetCoreZipUploaded)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_NetCoreZipUploadedUserSourceInfo_STATUS() to populate field NetCoreZipUploaded")
+		}
+		info.NetCoreZipUploaded = &netCoreZipUploaded
+	} else {
+		info.NetCoreZipUploaded = nil
+	}
+
+	// SourceUploaded
+	if source.SourceUploaded != nil {
+		var sourceUploaded SourceUploadedUserSourceInfo
+		err := sourceUploaded.Initialize_From_SourceUploadedUserSourceInfo_STATUS(source.SourceUploaded)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_SourceUploadedUserSourceInfo_STATUS() to populate field SourceUploaded")
+		}
+		info.SourceUploaded = &sourceUploaded
+	} else {
+		info.SourceUploaded = nil
+	}
+
+	// WarUploaded
+	if source.WarUploaded != nil {
+		var warUploaded WarUploadedUserSourceInfo
+		err := warUploaded.Initialize_From_WarUploadedUserSourceInfo_STATUS(source.WarUploaded)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_WarUploadedUserSourceInfo_STATUS() to populate field WarUploaded")
+		}
+		info.WarUploaded = &warUploaded
+	} else {
+		info.WarUploaded = nil
+	}
+
 	// No error
 	return nil
 }
@@ -3751,6 +3811,39 @@ func (info *CustomContainerUserSourceInfo) AssignProperties_To_CustomContainerUs
 	return nil
 }
 
+// Initialize_From_CustomContainerUserSourceInfo_STATUS populates our CustomContainerUserSourceInfo from the provided source CustomContainerUserSourceInfo_STATUS
+func (info *CustomContainerUserSourceInfo) Initialize_From_CustomContainerUserSourceInfo_STATUS(source *CustomContainerUserSourceInfo_STATUS) error {
+
+	// CustomContainer
+	if source.CustomContainer != nil {
+		var customContainer CustomContainer
+		err := customContainer.Initialize_From_CustomContainer_STATUS(source.CustomContainer)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_CustomContainer_STATUS() to populate field CustomContainer")
+		}
+		info.CustomContainer = &customContainer
+	} else {
+		info.CustomContainer = nil
+	}
+
+	// RelativePath
+	info.RelativePath = genruntime.ClonePointerToString(source.RelativePath)
+
+	// Type
+	if source.Type != nil {
+		typeVar := genruntime.ToEnum(string(*source.Type), customContainerUserSourceInfo_Type_Values)
+		info.Type = &typeVar
+	} else {
+		info.Type = nil
+	}
+
+	// Version
+	info.Version = genruntime.ClonePointerToString(source.Version)
+
+	// No error
+	return nil
+}
+
 type CustomContainerUserSourceInfo_STATUS struct {
 	// CustomContainer: Custom container payload
 	CustomContainer *CustomContainer_STATUS `json:"customContainer,omitempty"`
@@ -4062,6 +4155,33 @@ func (info *JarUploadedUserSourceInfo) AssignProperties_To_JarUploadedUserSource
 	return nil
 }
 
+// Initialize_From_JarUploadedUserSourceInfo_STATUS populates our JarUploadedUserSourceInfo from the provided source JarUploadedUserSourceInfo_STATUS
+func (info *JarUploadedUserSourceInfo) Initialize_From_JarUploadedUserSourceInfo_STATUS(source *JarUploadedUserSourceInfo_STATUS) error {
+
+	// JvmOptions
+	info.JvmOptions = genruntime.ClonePointerToString(source.JvmOptions)
+
+	// RelativePath
+	info.RelativePath = genruntime.ClonePointerToString(source.RelativePath)
+
+	// RuntimeVersion
+	info.RuntimeVersion = genruntime.ClonePointerToString(source.RuntimeVersion)
+
+	// Type
+	if source.Type != nil {
+		typeVar := genruntime.ToEnum(string(*source.Type), jarUploadedUserSourceInfo_Type_Values)
+		info.Type = &typeVar
+	} else {
+		info.Type = nil
+	}
+
+	// Version
+	info.Version = genruntime.ClonePointerToString(source.Version)
+
+	// No error
+	return nil
+}
+
 type JarUploadedUserSourceInfo_STATUS struct {
 	// JvmOptions: JVM parameter
 	JvmOptions *string `json:"jvmOptions,omitempty"`
@@ -4360,6 +4480,33 @@ func (info *NetCoreZipUploadedUserSourceInfo) AssignProperties_To_NetCoreZipUplo
 	} else {
 		destination.PropertyBag = nil
 	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_NetCoreZipUploadedUserSourceInfo_STATUS populates our NetCoreZipUploadedUserSourceInfo from the provided source NetCoreZipUploadedUserSourceInfo_STATUS
+func (info *NetCoreZipUploadedUserSourceInfo) Initialize_From_NetCoreZipUploadedUserSourceInfo_STATUS(source *NetCoreZipUploadedUserSourceInfo_STATUS) error {
+
+	// NetCoreMainEntryPath
+	info.NetCoreMainEntryPath = genruntime.ClonePointerToString(source.NetCoreMainEntryPath)
+
+	// RelativePath
+	info.RelativePath = genruntime.ClonePointerToString(source.RelativePath)
+
+	// RuntimeVersion
+	info.RuntimeVersion = genruntime.ClonePointerToString(source.RuntimeVersion)
+
+	// Type
+	if source.Type != nil {
+		typeVar := genruntime.ToEnum(string(*source.Type), netCoreZipUploadedUserSourceInfo_Type_Values)
+		info.Type = &typeVar
+	} else {
+		info.Type = nil
+	}
+
+	// Version
+	info.Version = genruntime.ClonePointerToString(source.Version)
 
 	// No error
 	return nil
@@ -5325,6 +5472,33 @@ func (info *SourceUploadedUserSourceInfo) AssignProperties_To_SourceUploadedUser
 	return nil
 }
 
+// Initialize_From_SourceUploadedUserSourceInfo_STATUS populates our SourceUploadedUserSourceInfo from the provided source SourceUploadedUserSourceInfo_STATUS
+func (info *SourceUploadedUserSourceInfo) Initialize_From_SourceUploadedUserSourceInfo_STATUS(source *SourceUploadedUserSourceInfo_STATUS) error {
+
+	// ArtifactSelector
+	info.ArtifactSelector = genruntime.ClonePointerToString(source.ArtifactSelector)
+
+	// RelativePath
+	info.RelativePath = genruntime.ClonePointerToString(source.RelativePath)
+
+	// RuntimeVersion
+	info.RuntimeVersion = genruntime.ClonePointerToString(source.RuntimeVersion)
+
+	// Type
+	if source.Type != nil {
+		typeVar := genruntime.ToEnum(string(*source.Type), sourceUploadedUserSourceInfo_Type_Values)
+		info.Type = &typeVar
+	} else {
+		info.Type = nil
+	}
+
+	// Version
+	info.Version = genruntime.ClonePointerToString(source.Version)
+
+	// No error
+	return nil
+}
+
 type SourceUploadedUserSourceInfo_STATUS struct {
 	// ArtifactSelector: Selector for the artifact to be used for the deployment for multi-module projects. This should be
 	// the relative path to the target module/project.
@@ -5645,6 +5819,36 @@ func (info *WarUploadedUserSourceInfo) AssignProperties_To_WarUploadedUserSource
 	} else {
 		destination.PropertyBag = nil
 	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_WarUploadedUserSourceInfo_STATUS populates our WarUploadedUserSourceInfo from the provided source WarUploadedUserSourceInfo_STATUS
+func (info *WarUploadedUserSourceInfo) Initialize_From_WarUploadedUserSourceInfo_STATUS(source *WarUploadedUserSourceInfo_STATUS) error {
+
+	// JvmOptions
+	info.JvmOptions = genruntime.ClonePointerToString(source.JvmOptions)
+
+	// RelativePath
+	info.RelativePath = genruntime.ClonePointerToString(source.RelativePath)
+
+	// RuntimeVersion
+	info.RuntimeVersion = genruntime.ClonePointerToString(source.RuntimeVersion)
+
+	// ServerVersion
+	info.ServerVersion = genruntime.ClonePointerToString(source.ServerVersion)
+
+	// Type
+	if source.Type != nil {
+		typeVar := genruntime.ToEnum(string(*source.Type), warUploadedUserSourceInfo_Type_Values)
+		info.Type = &typeVar
+	} else {
+		info.Type = nil
+	}
+
+	// Version
+	info.Version = genruntime.ClonePointerToString(source.Version)
 
 	// No error
 	return nil
@@ -6012,6 +6216,40 @@ func (container *CustomContainer) AssignProperties_To_CustomContainer(destinatio
 	} else {
 		destination.PropertyBag = nil
 	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_CustomContainer_STATUS populates our CustomContainer from the provided source CustomContainer_STATUS
+func (container *CustomContainer) Initialize_From_CustomContainer_STATUS(source *CustomContainer_STATUS) error {
+
+	// Args
+	container.Args = genruntime.CloneSliceOfString(source.Args)
+
+	// Command
+	container.Command = genruntime.CloneSliceOfString(source.Command)
+
+	// ContainerImage
+	container.ContainerImage = genruntime.ClonePointerToString(source.ContainerImage)
+
+	// ImageRegistryCredential
+	if source.ImageRegistryCredential != nil {
+		var imageRegistryCredential ImageRegistryCredential
+		err := imageRegistryCredential.Initialize_From_ImageRegistryCredential_STATUS(source.ImageRegistryCredential)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_ImageRegistryCredential_STATUS() to populate field ImageRegistryCredential")
+		}
+		container.ImageRegistryCredential = &imageRegistryCredential
+	} else {
+		container.ImageRegistryCredential = nil
+	}
+
+	// LanguageFramework
+	container.LanguageFramework = genruntime.ClonePointerToString(source.LanguageFramework)
+
+	// Server
+	container.Server = genruntime.ClonePointerToString(source.Server)
 
 	// No error
 	return nil
@@ -7271,6 +7509,16 @@ func (credential *ImageRegistryCredential) AssignProperties_To_ImageRegistryCred
 	} else {
 		destination.PropertyBag = nil
 	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_ImageRegistryCredential_STATUS populates our ImageRegistryCredential from the provided source ImageRegistryCredential_STATUS
+func (credential *ImageRegistryCredential) Initialize_From_ImageRegistryCredential_STATUS(source *ImageRegistryCredential_STATUS) error {
+
+	// Username
+	credential.Username = genruntime.ClonePointerToString(source.Username)
 
 	// No error
 	return nil
