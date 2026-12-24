@@ -94,21 +94,6 @@ type InternetIngressPublicIpsProperties struct {
 	Id *string `json:"id,omitempty"`
 }
 
-// IP address version.
-// +kubebuilder:validation:Enum={"IPv4","IPv6"}
-type IPVersion string
-
-const (
-	IPVersion_IPv4 = IPVersion("IPv4")
-	IPVersion_IPv6 = IPVersion("IPv6")
-)
-
-// Mapping from string to IPVersion
-var iPVersion_Values = map[string]IPVersion{
-	"ipv4": IPVersion_IPv4,
-	"ipv6": IPVersion_IPv6,
-}
-
 // Network Profile containing configurations for Public and Private NIC.
 type NetworkVirtualAppliancePropertiesFormatNetworkProfile struct {
 	NetworkInterfaceConfigurations []VirtualApplianceNetworkInterfaceConfiguration `json:"networkInterfaceConfigurations,omitempty"`

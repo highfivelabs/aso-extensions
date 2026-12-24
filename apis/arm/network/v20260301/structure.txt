@@ -1468,6 +1468,110 @@ ApplicationSecurityGroupsAddressPrefixSet: Resource
     │       └── "Updating"
     └── Type: *string
 
+CustomIpPrefix: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (17 properties)
+│   ├── Asn: *string
+│   ├── AuthorizationMessage: *string
+│   ├── AzureName: string
+│   ├── Cidr: *string
+│   ├── CommissionedState: *Enum (8 values)
+│   │   ├── "Commissioned"
+│   │   ├── "CommissionedNoInternetAdvertise"
+│   │   ├── "Commissioning"
+│   │   ├── "Decommissioning"
+│   │   ├── "Deprovisioned"
+│   │   ├── "Deprovisioning"
+│   │   ├── "Provisioned"
+│   │   └── "Provisioning"
+│   ├── CustomIpPrefixParent: *Object (1 property)
+│   │   └── Reference: *genruntime.ResourceReference
+│   ├── ExpressRouteAdvertise: *bool
+│   ├── ExtendedLocation: *Object (2 properties)
+│   │   ├── Name: *string
+│   │   └── Type: *Enum (1 value)
+│   │       └── "EdgeZone"
+│   ├── Geo: *Enum (9 values)
+│   │   ├── "AFRI"
+│   │   ├── "APAC"
+│   │   ├── "AQ"
+│   │   ├── "EURO"
+│   │   ├── "GLOBAL"
+│   │   ├── "LATAM"
+│   │   ├── "ME"
+│   │   ├── "NAM"
+│   │   └── "OCEANIA"
+│   ├── Location: *string
+│   ├── NoInternetAdvertise: *bool
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PrefixType: *Enum (3 values)
+│   │   ├── "Child"
+│   │   ├── "Parent"
+│   │   └── "Singular"
+│   ├── SignedMessage: *string
+│   ├── Tags: map[string]string
+│   └── Zones: string[]
+└── Status: Object (24 properties)
+    ├── Asn: *string
+    ├── AuthorizationMessage: *string
+    ├── ChildCustomIpPrefixes: Object (1 property)[]
+    │   └── Id: *string
+    ├── Cidr: *string
+    ├── CommissionedState: *Enum (8 values)
+    │   ├── "Commissioned"
+    │   ├── "CommissionedNoInternetAdvertise"
+    │   ├── "Commissioning"
+    │   ├── "Decommissioning"
+    │   ├── "Deprovisioned"
+    │   ├── "Deprovisioning"
+    │   ├── "Provisioned"
+    │   └── "Provisioning"
+    ├── Conditions: conditions.Condition[]
+    ├── CustomIpPrefixParent: *Object (1 property)
+    │   └── Id: *string
+    ├── Etag: *string
+    ├── ExpressRouteAdvertise: *bool
+    ├── ExtendedLocation: *Object (2 properties)
+    │   ├── Name: *string
+    │   └── Type: *Enum (1 value)
+    │       └── "EdgeZone"
+    ├── FailedReason: *string
+    ├── Geo: *Enum (9 values)
+    │   ├── "AFRI"
+    │   ├── "APAC"
+    │   ├── "AQ"
+    │   ├── "EURO"
+    │   ├── "GLOBAL"
+    │   ├── "LATAM"
+    │   ├── "ME"
+    │   ├── "NAM"
+    │   └── "OCEANIA"
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── NoInternetAdvertise: *bool
+    ├── PrefixType: *Enum (3 values)
+    │   ├── "Child"
+    │   ├── "Parent"
+    │   └── "Singular"
+    ├── ProvisioningState: *Enum (6 values)
+    │   ├── "Canceled"
+    │   ├── "Creating"
+    │   ├── "Deleting"
+    │   ├── "Failed"
+    │   ├── "Succeeded"
+    │   └── "Updating"
+    ├── PublicIpPrefixes: Object (1 property)[]
+    │   └── Id: *string
+    ├── ResourceGuid: *string
+    ├── SignedMessage: *string
+    ├── Tags: map[string]string
+    ├── Type: *string
+    └── Zones: string[]
+
 DdosCustomPolicy: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
 ├── Spec: Object (8 properties)
@@ -1603,6 +1707,130 @@ DdosCustomPolicy: Resource
     ├── PublicIPAddresses: Object (1 property)[]
     │   └── Id: *string
     ├── ResourceGuid: *string
+    ├── Tags: map[string]string
+    └── Type: *string
+
+DscpConfiguration: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (12 properties)
+│   ├── AzureName: string
+│   ├── DestinationIpRanges: Object (2 properties)[]
+│   │   ├── EndIP: *string
+│   │   └── StartIP: *string
+│   ├── DestinationPortRanges: Object (2 properties)[]
+│   │   ├── End: *int
+│   │   └── Start: *int
+│   ├── Location: *string
+│   ├── Markings: int[]
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Protocol: *Enum (9 values)
+│   │   ├── "Ah"
+│   │   ├── "All"
+│   │   ├── "DoNotUse"
+│   │   ├── "Esp"
+│   │   ├── "Gre"
+│   │   ├── "Icmp"
+│   │   ├── "Tcp"
+│   │   ├── "Udp"
+│   │   └── "Vxlan"
+│   ├── QosDefinitionCollection: Object (6 properties)[]
+│   │   ├── DestinationIpRanges: Object (2 properties)[]
+│   │   │   ├── EndIP: *string
+│   │   │   └── StartIP: *string
+│   │   ├── DestinationPortRanges: Object (2 properties)[]
+│   │   │   ├── End: *int
+│   │   │   └── Start: *int
+│   │   ├── Markings: int[]
+│   │   ├── Protocol: *Enum (9 values)
+│   │   │   ├── "Ah"
+│   │   │   ├── "All"
+│   │   │   ├── "DoNotUse"
+│   │   │   ├── "Esp"
+│   │   │   ├── "Gre"
+│   │   │   ├── "Icmp"
+│   │   │   ├── "Tcp"
+│   │   │   ├── "Udp"
+│   │   │   └── "Vxlan"
+│   │   ├── SourceIpRanges: Object (2 properties)[]
+│   │   │   ├── EndIP: *string
+│   │   │   └── StartIP: *string
+│   │   └── SourcePortRanges: Object (2 properties)[]
+│   │       ├── End: *int
+│   │       └── Start: *int
+│   ├── SourceIpRanges: Object (2 properties)[]
+│   │   ├── EndIP: *string
+│   │   └── StartIP: *string
+│   ├── SourcePortRanges: Object (2 properties)[]
+│   │   ├── End: *int
+│   │   └── Start: *int
+│   └── Tags: map[string]string
+└── Status: Object (18 properties)
+    ├── AssociatedNetworkInterfaces: Object (1 property)[]
+    │   └── Id: *string
+    ├── Conditions: conditions.Condition[]
+    ├── DestinationIpRanges: Object (2 properties)[]
+    │   ├── EndIP: *string
+    │   └── StartIP: *string
+    ├── DestinationPortRanges: Object (2 properties)[]
+    │   ├── End: *int
+    │   └── Start: *int
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Location: *string
+    ├── Markings: int[]
+    ├── Name: *string
+    ├── Protocol: *Enum (9 values)
+    │   ├── "Ah"
+    │   ├── "All"
+    │   ├── "DoNotUse"
+    │   ├── "Esp"
+    │   ├── "Gre"
+    │   ├── "Icmp"
+    │   ├── "Tcp"
+    │   ├── "Udp"
+    │   └── "Vxlan"
+    ├── ProvisioningState: *Enum (6 values)
+    │   ├── "Canceled"
+    │   ├── "Creating"
+    │   ├── "Deleting"
+    │   ├── "Failed"
+    │   ├── "Succeeded"
+    │   └── "Updating"
+    ├── QosCollectionId: *string
+    ├── QosDefinitionCollection: Object (6 properties)[]
+    │   ├── DestinationIpRanges: Object (2 properties)[]
+    │   │   ├── EndIP: *string
+    │   │   └── StartIP: *string
+    │   ├── DestinationPortRanges: Object (2 properties)[]
+    │   │   ├── End: *int
+    │   │   └── Start: *int
+    │   ├── Markings: int[]
+    │   ├── Protocol: *Enum (9 values)
+    │   │   ├── "Ah"
+    │   │   ├── "All"
+    │   │   ├── "DoNotUse"
+    │   │   ├── "Esp"
+    │   │   ├── "Gre"
+    │   │   ├── "Icmp"
+    │   │   ├── "Tcp"
+    │   │   ├── "Udp"
+    │   │   └── "Vxlan"
+    │   ├── SourceIpRanges: Object (2 properties)[]
+    │   │   ├── EndIP: *string
+    │   │   └── StartIP: *string
+    │   └── SourcePortRanges: Object (2 properties)[]
+    │       ├── End: *int
+    │       └── Start: *int
+    ├── ResourceGuid: *string
+    ├── SourceIpRanges: Object (2 properties)[]
+    │   ├── EndIP: *string
+    │   └── StartIP: *string
+    ├── SourcePortRanges: Object (2 properties)[]
+    │   ├── End: *int
+    │   └── Start: *int
     ├── Tags: map[string]string
     └── Type: *string
 
@@ -2985,6 +3213,97 @@ FirewallPoliciesSignatureOverride: Resource
     ├── Properties: *Object (1 property)
     │   └── Signatures: map[string]string
     └── Type: *string
+
+InterconnectGroup: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (7 properties)
+│   ├── AzureName: string
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Scope: *Enum (2 values)
+│   │   ├── "InfiniBand"
+│   │   └── "None"
+│   ├── SubgroupProfile: *Object (3 properties)
+│   │   ├── Scope: *Enum (2 values)
+│   │   │   ├── "None"
+│   │   │   └── "VerticalConnect"
+│   │   ├── Size: Validated<*int> (1 rule)
+│   │   │   └── Rule 0: Minimum: 0
+│   │   └── VmSize: *string
+│   └── Tags: map[string]string
+└── Status: Object (12 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── ProvisioningState: *Enum (6 values)
+    │   ├── "Canceled"
+    │   ├── "Creating"
+    │   ├── "Deleting"
+    │   ├── "Failed"
+    │   ├── "Succeeded"
+    │   └── "Updating"
+    ├── ResourceGuid: *string
+    ├── Scope: *Enum (2 values)
+    │   ├── "InfiniBand"
+    │   └── "None"
+    ├── SubgroupProfile: *Object (3 properties)
+    │   ├── Scope: *Enum (2 values)
+    │   │   ├── "None"
+    │   │   └── "VerticalConnect"
+    │   ├── Size: *int
+    │   └── VmSize: *string
+    ├── Subgroups: Object (1 property)[]
+    │   └── Id: *string
+    ├── Tags: map[string]string
+    └── Type: *string
+
+IpAllocation: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (11 properties)
+│   ├── AllocationTags: map[string]string
+│   ├── AzureName: string
+│   ├── IpamAllocationId: *string
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Prefix: *string
+│   ├── PrefixLength: *int
+│   ├── PrefixType: *Enum (2 values)
+│   │   ├── "IPv4"
+│   │   └── "IPv6"
+│   ├── Tags: map[string]string
+│   └── Type: *Enum (2 values)
+│       ├── "Hypernet"
+│       └── "Undefined"
+└── Status: Object (15 properties)
+    ├── AllocationTags: map[string]string
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── IpamAllocationId: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── Prefix: *string
+    ├── PrefixLength: *int
+    ├── PrefixType: *Enum (2 values)
+    │   ├── "IPv4"
+    │   └── "IPv6"
+    ├── PropertiesType: *Enum (2 values)
+    │   ├── "Hypernet"
+    │   └── "Undefined"
+    ├── Subnet: *Object (1 property)
+    │   └── Id: *string
+    ├── Tags: map[string]string
+    ├── Type: *string
+    └── VirtualNetwork: *Object (1 property)
+        └── Id: *string
 
 IpGroup: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
@@ -5619,6 +5938,93 @@ ServiceEndpointPolicy: Resource
     ├── Tags: map[string]string
     └── Type: *string
 
+ServiceGateway: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (10 properties)
+│   ├── AzureName: Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[a-zA-Z0-9-]*$"
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── RouteTargetAddress: *Object (3 properties)
+│   │   ├── PrivateIPAddress: *string
+│   │   ├── PrivateIPAllocationMethod: *Enum (2 values)
+│   │   │   ├── "Dynamic"
+│   │   │   └── "Static"
+│   │   └── Subnet: *Object (1 property)
+│   │       └── Reference: *genruntime.ResourceReference
+│   ├── RouteTargetAddressV6: *Object (3 properties)
+│   │   ├── PrivateIPAddress: *string
+│   │   ├── PrivateIPAllocationMethod: *Enum (2 values)
+│   │   │   ├── "Dynamic"
+│   │   │   └── "Static"
+│   │   └── Subnet: *Object (1 property)
+│   │       └── Reference: *genruntime.ResourceReference
+│   ├── Sku: *Object (2 properties)
+│   │   ├── Name: *Enum (1 value)
+│   │   │   └── "Standard"
+│   │   └── Tier: *Enum (1 value)
+│   │       └── "Regional"
+│   ├── Tags: map[string]string
+│   ├── VirtualNetwork: *Object (1 property)
+│   │   └── Reference: *genruntime.ResourceReference
+│   └── Zones: string[]
+└── Status: Object (15 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── ProvisioningState: *Enum (6 values)
+    │   ├── "Canceled"
+    │   ├── "Creating"
+    │   ├── "Deleting"
+    │   ├── "Failed"
+    │   ├── "Succeeded"
+    │   └── "Updating"
+    ├── ResourceGuid: *string
+    ├── RouteTargetAddress: *Object (3 properties)
+    │   ├── PrivateIPAddress: *string
+    │   ├── PrivateIPAllocationMethod: *Enum (2 values)
+    │   │   ├── "Dynamic"
+    │   │   └── "Static"
+    │   └── Subnet: *Object (1 property)
+    │       └── Id: *string
+    ├── RouteTargetAddressV6: *Object (3 properties)
+    │   ├── PrivateIPAddress: *string
+    │   ├── PrivateIPAllocationMethod: *Enum (2 values)
+    │   │   ├── "Dynamic"
+    │   │   └── "Static"
+    │   └── Subnet: *Object (1 property)
+    │       └── Id: *string
+    ├── Sku: *Object (2 properties)
+    │   ├── Name: *Enum (1 value)
+    │   │   └── "Standard"
+    │   └── Tier: *Enum (1 value)
+    │       └── "Regional"
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Tags: map[string]string
+    ├── Type: *string
+    ├── VirtualNetwork: *Object (1 property)
+    │   └── Id: *string
+    └── Zones: string[]
+
 VirtualHub: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
 ├── Spec: Object (23 properties)
@@ -6191,6 +6597,70 @@ VirtualHubsRoutingIntent: Resource
     │   ├── Destinations: string[]
     │   ├── Name: *string
     │   └── NextHop: *string
+    └── Type: *string
+
+VirtualNetworkAppliance: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (9 properties)
+│   ├── AzureName: Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[0-9a-zA-Z]([0-9a-zA-Z_.-]{0,62}[0-9a-zA-Z_])?$"
+│   ├── BandwidthInGbps: *float64
+│   ├── CapacityProvider: *Object (1 property)
+│   │   └── Reference: *genruntime.ResourceReference
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PrivateIPAddressVersion: *Enum (2 values)
+│   │   ├── "DualStack"
+│   │   └── "IPv4"
+│   ├── Subnet: *Object (1 property)
+│   │   └── Reference: *genruntime.ResourceReference
+│   └── Tags: map[string]string
+└── Status: Object (14 properties)
+    ├── BandwidthInGbps: *float64
+    ├── CapacityProvider: *Object (1 property)
+    │   └── Id: *string
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── IpConfigurations: Object (9 properties)[]
+    │   ├── Etag: *string
+    │   ├── Id: *string
+    │   ├── Name: *string
+    │   ├── Primary: *bool
+    │   ├── PrivateIPAddress: *string
+    │   ├── PrivateIPAddressVersion: *Enum (2 values)
+    │   │   ├── "IPv4"
+    │   │   └── "IPv6"
+    │   ├── PrivateIPAllocationMethod: *Enum (2 values)
+    │   │   ├── "Dynamic"
+    │   │   └── "Static"
+    │   ├── ProvisioningState: *Enum (6 values)
+    │   │   ├── "Canceled"
+    │   │   ├── "Creating"
+    │   │   ├── "Deleting"
+    │   │   ├── "Failed"
+    │   │   ├── "Succeeded"
+    │   │   └── "Updating"
+    │   └── Type: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── PrivateIPAddressVersion: *Enum (2 values)
+    │   ├── "DualStack"
+    │   └── "IPv4"
+    ├── ProvisioningState: *Enum (6 values)
+    │   ├── "Canceled"
+    │   ├── "Creating"
+    │   ├── "Deleting"
+    │   ├── "Failed"
+    │   ├── "Succeeded"
+    │   └── "Updating"
+    ├── ResourceGuid: *string
+    ├── Subnet: *Object (1 property)
+    │   └── Id: *string
+    ├── Tags: map[string]string
     └── Type: *string
 
 VirtualNetworkGatewayConnection: Resource

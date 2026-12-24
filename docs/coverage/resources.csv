@@ -1542,7 +1542,7 @@ Microsoft.Network,Microsoft.Network/azureFirewalls,64,network.azure.com/AzureFir
 Microsoft.Network,Microsoft.Network/bastionHosts,26,network.azure.com/BastionHost,20,,0,6,false,spec_api=2026-03-01; official_api=2025-03-01; official-api-differs-from-spec,26,20,0,6
 Microsoft.Network,Microsoft.Network/cloudServiceSlots,1,,0,,0,1,false,spec_api=2026-03-01,1,0,0,1
 Microsoft.Network,Microsoft.Network/connections,242,,0,network.azure.hfl.dev/VirtualNetworkGatewayConnection,242,0,false,spec_api=2026-03-01; ours_api=2026-03-01; embedded-child=Microsoft.Network/virtualNetworkGateways/natRules:18,60,8,52,0
-Microsoft.Network,Microsoft.Network/customIpPrefixes,15,,0,,0,15,false,spec_api=2026-03-01,15,0,0,15
+Microsoft.Network,Microsoft.Network/customIpPrefixes,15,,0,network.azure.hfl.dev/CustomIpPrefix,15,0,false,spec_api=2026-03-01; ours_api=2026-03-01,15,0,15,0
 Microsoft.Network,Microsoft.Network/ddosCustomPolicies,16,,0,network.azure.hfl.dev/DdosCustomPolicy,16,0,false,spec_api=2026-03-01; ours_api=2026-03-01,16,0,16,0
 Microsoft.Network,Microsoft.Network/ddosProtectionPlans,3,network.azure.com/DdosProtectionPlan,2,,0,1,false,spec_api=2026-03-01; official_api=2025-03-01; official-api-differs-from-spec,3,2,0,1
 Microsoft.Network,Microsoft.Network/dnsForwardingRulesets,3,network.azure.com/DnsForwardingRuleset,3,,0,0,false,spec_api=2025-05-01; official_api=2022-07-01; official-api-differs-from-spec,3,3,0,0
@@ -1566,7 +1566,7 @@ Microsoft.Network,Microsoft.Network/dnsZones/PTR,26,network.azure.com/DnsZonesPT
 Microsoft.Network,Microsoft.Network/dnsZones/SOA,26,,0,network.azure.hfl.dev/DnsZonesSOARecord,25,1,false,spec_api=2018-05-01; ours_api=2018-05-01,0,0,0,0
 Microsoft.Network,Microsoft.Network/dnsZones/SRV,26,network.azure.com/DnsZonesSRVRecord,25,,0,1,false,spec_api=2018-05-01; official_api=2018-05-01,0,0,0,0
 Microsoft.Network,Microsoft.Network/dnsZones/TXT,26,network.azure.com/DnsZonesTXTRecord,25,,0,1,false,spec_api=2018-05-01; official_api=2018-05-01,0,0,0,0
-Microsoft.Network,Microsoft.Network/dscpConfigurations,22,,0,,0,22,false,spec_api=2026-03-01,22,0,0,22
+Microsoft.Network,Microsoft.Network/dscpConfigurations,22,,0,network.azure.hfl.dev/DscpConfiguration,22,0,false,spec_api=2026-03-01; ours_api=2026-03-01,22,0,22,0
 Microsoft.Network,Microsoft.Network/expressRouteCircuits,72,,0,network.azure.hfl.dev/ExpressRouteCircuit,21,51,false,spec_api=2026-03-01; ours_api=2026-03-01; embedded-child=Microsoft.Network/expressRouteCircuits/authorizations:4; embedded-child=Microsoft.Network/expressRouteCircuits/peerings:46,26,0,21,5
 Microsoft.Network,Microsoft.Network/expressRouteCircuits/authorizations,2,,0,network.azure.hfl.dev/ExpressRouteCircuitsAuthorization,1,1,false,spec_api=2026-03-01; ours_api=2026-03-01,2,0,1,1
 Microsoft.Network,Microsoft.Network/expressRouteCircuits/peerings,44,,0,network.azure.hfl.dev/ExpressRouteCircuitsPeering,36,8,false,spec_api=2026-03-01; ours_api=2026-03-01; embedded-child=Microsoft.Network/expressRouteCircuits/peerings/connections:7,31,0,28,3
@@ -1589,9 +1589,9 @@ Microsoft.Network,Microsoft.Network/firstPartyServiceTags,3,,0,,0,3,false,spec_a
 Microsoft.Network,Microsoft.Network/frontDoors,61,,0,,0,61,false,spec_api=2026-04-01,61,0,0,61
 Microsoft.Network,Microsoft.Network/frontDoors/rulesEngines,29,,0,,0,29,false,spec_api=2026-04-01,15,0,0,15
 Microsoft.Network,Microsoft.Network/FrontDoorWebApplicationFirewallPolicies,57,network.frontdoor.azure.com/WebApplicationFirewallPolicy,39,,0,18,false,spec_api=2026-04-01; official_api=2022-05-01; official-api-differs-from-spec,57,39,0,18
-Microsoft.Network,Microsoft.Network/interconnectGroups,6,,0,,0,6,false,spec_api=2026-03-01,6,0,0,6
+Microsoft.Network,Microsoft.Network/interconnectGroups,6,,0,network.azure.hfl.dev/InterconnectGroup,6,0,false,spec_api=2026-03-01; ours_api=2026-03-01,6,0,6,0
 Microsoft.Network,Microsoft.Network/interfaceEndpoints,107,,0,,0,107,false,spec_api=2019-02-01,77,2,0,75
-Microsoft.Network,Microsoft.Network/IpAllocations,8,,0,,0,8,false,spec_api=2026-03-01,8,0,0,8
+Microsoft.Network,Microsoft.Network/IpAllocations,8,,0,network.azure.hfl.dev/IpAllocation,8,0,false,spec_api=2026-03-01; ours_api=2026-03-01,8,0,8,0
 Microsoft.Network,Microsoft.Network/ipGroups,3,,0,network.azure.hfl.dev/IpGroup,3,0,false,spec_api=2026-03-01; ours_api=2026-03-01,3,0,3,0
 Microsoft.Network,Microsoft.Network/loadBalancers,199,network.azure.com/LoadBalancer,189,,0,10,false,spec_api=2026-03-01; official_api=2025-03-01; official-api-differs-from-spec; embedded-child=Microsoft.Network/loadBalancers/backendAddressPools:16; embedded-child=Microsoft.Network/loadBalancers/inboundNatRules:12; embedded-child=Microsoft.Network/networkSecurityGroups/securityRules:23; embedded-child=Microsoft.Network/routeTables/routes:6; embedded-child=Microsoft.Network/serviceEndpointPolicies:10,64,59,0,5
 Microsoft.Network,Microsoft.Network/loadBalancers/backendAddressPools,14,,0,,0,14,false,spec_api=2026-03-01,14,14,0,0
@@ -1669,7 +1669,7 @@ Microsoft.Network,Microsoft.Network/routeTables/routes,4,network.azure.com/Route
 Microsoft.Network,Microsoft.Network/securityPartnerProviders,4,,0,network.azure.hfl.dev/SecurityPartnerProvider,4,0,false,spec_api=2026-03-01; ours_api=2026-03-01,4,0,4,0
 Microsoft.Network,Microsoft.Network/serviceEndpointPolicies,9,,0,network.azure.hfl.dev/ServiceEndpointPolicy,4,5,false,spec_api=2026-03-01; ours_api=2026-03-01; embedded-child=Microsoft.Network/serviceEndpointPolicies/serviceEndpointPolicyDefinitions:5,6,6,0,0
 Microsoft.Network,Microsoft.Network/serviceEndpointPolicies/serviceEndpointPolicyDefinitions,3,,0,network.azure.hfl.dev/ServiceEndpointPoliciesServiceEndpointPolicyDefinition,3,0,false,spec_api=2026-03-01; ours_api=2026-03-01,3,3,0,0
-Microsoft.Network,Microsoft.Network/serviceGateways,270,,0,,0,270,false,spec_api=2026-03-01; embedded-child=Microsoft.Network/networkSecurityGroups/securityRules:46; embedded-child=Microsoft.Network/routeTables/routes:12; embedded-child=Microsoft.Network/serviceEndpointPolicies:20; embedded-child=Microsoft.Network/virtualNetworks/subnets:71; embedded-child=Microsoft.Network/virtualNetworks/virtualNetworkPeerings:27,10,0,0,10
+Microsoft.Network,Microsoft.Network/serviceGateways,270,,0,network.azure.hfl.dev/ServiceGateway,270,0,false,spec_api=2026-03-01; ours_api=2026-03-01; embedded-child=Microsoft.Network/networkSecurityGroups/securityRules:46; embedded-child=Microsoft.Network/routeTables/routes:12; embedded-child=Microsoft.Network/serviceEndpointPolicies:20; embedded-child=Microsoft.Network/virtualNetworks/subnets:71; embedded-child=Microsoft.Network/virtualNetworks/virtualNetworkPeerings:27,10,0,10,0
 Microsoft.Network,Microsoft.Network/topologyMaps,6,,0,,0,6,false,spec_api=2026-10-01-preview; spec-preview-only,6,0,0,6
 Microsoft.Network,Microsoft.Network/topologyMaps/sites,2,,0,,0,2,false,spec_api=2026-10-01-preview; spec-preview-only,2,0,0,2
 Microsoft.Network,Microsoft.Network/trafficmanagerprofiles,41,network.azure.com/TrafficManagerProfile,20,,0,21,false,spec_api=2026-09-01; official_api=2022-04-01; official-api-differs-from-spec; embedded-child=Microsoft.Network/trafficmanagerprofiles/AzureEndpoints:20,24,20,0,4
@@ -1686,11 +1686,11 @@ Microsoft.Network,Microsoft.Network/virtualHubs/ipConfigurations,113,,0,network.
 Microsoft.Network,Microsoft.Network/virtualHubs/routeMaps,12,,0,network.azure.hfl.dev/VirtualHubsRouteMap,12,0,false,spec_api=2026-03-01; ours_api=2026-03-01,12,0,12,0
 Microsoft.Network,Microsoft.Network/virtualHubs/routeTables,5,,0,network.azure.hfl.dev/VirtualHubsRouteTable,5,0,false,spec_api=2026-03-01; ours_api=2026-03-01,5,0,5,0
 Microsoft.Network,Microsoft.Network/virtualHubs/routingIntent,3,,0,network.azure.hfl.dev/VirtualHubsRoutingIntent,3,0,false,spec_api=2026-03-01; ours_api=2026-03-01,3,0,3,0
-Microsoft.Network,Microsoft.Network/virtualNetworkAppliances,76,,0,,0,76,false,spec_api=2026-03-01; embedded-child=Microsoft.Network/networkSecurityGroups/securityRules:23; embedded-child=Microsoft.Network/routeTables/routes:6; embedded-child=Microsoft.Network/serviceEndpointPolicies:10,5,0,0,5
+Microsoft.Network,Microsoft.Network/virtualNetworkAppliances,76,,0,network.azure.hfl.dev/VirtualNetworkAppliance,76,0,false,spec_api=2026-03-01; ours_api=2026-03-01; embedded-child=Microsoft.Network/networkSecurityGroups/securityRules:23; embedded-child=Microsoft.Network/routeTables/routes:6; embedded-child=Microsoft.Network/serviceEndpointPolicies:10,5,0,5,0
 Microsoft.Network,Microsoft.Network/virtualNetworkAppliances/capabilities,2,,0,,0,2,false,spec_api=2026-03-01,2,0,0,2
 Microsoft.Network,Microsoft.Network/virtualNetworkGateways,91,network.azure.com/VirtualNetworkGateway,86,,0,5,false,spec_api=2026-03-01; official_api=2025-03-01; official-api-differs-from-spec; embedded-child=Microsoft.Network/virtualNetworkGateways/natRules:9,71,66,5,0
 Microsoft.Network,Microsoft.Network/virtualNetworkGateways/natRules,7,,0,,0,7,false,spec_api=2026-03-01,7,7,0,0
-Microsoft.Network,Microsoft.Network/virtualNetworks,118,network.azure.com/VirtualNetwork,17,,0,101,false,spec_api=2026-03-01; official_api=2025-03-01; official-api-differs-from-spec; embedded-child=Microsoft.Network/virtualNetworks/subnets:71; embedded-child=Microsoft.Network/virtualNetworks/virtualNetworkPeerings:27,22,17,0,5
+Microsoft.Network,Microsoft.Network/virtualNetworks,118,network.azure.com/VirtualNetwork,17,,0,101,false,spec_api=2026-03-01; official_api=2025-03-01; official-api-differs-from-spec; embedded-child=Microsoft.Network/virtualNetworks/subnets:71; embedded-child=Microsoft.Network/virtualNetworks/virtualNetworkPeerings:27,22,17,5,0
 Microsoft.Network,Microsoft.Network/virtualNetworks/subnets,69,network.azure.com/VirtualNetworksSubnet,66,,0,3,false,spec_api=2026-03-01; official_api=2025-03-01; official-api-differs-from-spec; embedded-child=Microsoft.Network/networkSecurityGroups/securityRules:23; embedded-child=Microsoft.Network/routeTables/routes:6; embedded-child=Microsoft.Network/serviceEndpointPolicies:10,23,23,0,0
 Microsoft.Network,Microsoft.Network/virtualNetworks/virtualNetworkPeerings,25,network.azure.com/VirtualNetworksVirtualNetworkPeering,25,,0,0,false,spec_api=2026-03-01; official_api=2025-03-01; official-api-differs-from-spec,25,25,0,0
 Microsoft.Network,Microsoft.Network/virtualNetworkTaps,280,,0,network.azure.hfl.dev/VirtualNetworkTap,280,0,false,spec_api=2026-03-01; ours_api=2026-03-01; embedded-child=Microsoft.Network/applicationSecurityGroups:4; embedded-child=Microsoft.Network/loadBalancers/backendAddressPools:16; embedded-child=Microsoft.Network/loadBalancers/inboundNatRules:12; embedded-child=Microsoft.Network/networkSecurityGroups/securityRules:46; embedded-child=Microsoft.Network/routeTables/routes:12; embedded-child=Microsoft.Network/serviceEndpointPolicies:20,4,3,1,0
@@ -2205,13 +2205,13 @@ Microsoft.StorageSync,Microsoft.StorageSync/storageSyncServices/registeredServer
 Microsoft.StorageSync,Microsoft.StorageSync/storageSyncServices/syncGroups,1,,0,storagesync.azure.hfl.dev/StorageSyncServicesSyncGroup,0,1,false,spec_api=2025-12-01; ours_api=2025-12-01,1,0,0,1
 Microsoft.StorageSync,Microsoft.StorageSync/storageSyncServices/syncGroups/cloudEndpoints,5,,0,storagesync.azure.hfl.dev/StorageSyncServicesSyncGroupsCloudEndpoint,5,0,false,spec_api=2025-12-01; ours_api=2025-12-01,5,0,5,0
 Microsoft.StorageSync,Microsoft.StorageSync/storageSyncServices/syncGroups/serverEndpoints,11,,0,storagesync.azure.hfl.dev/StorageSyncServicesSyncGroupsServerEndpoint,11,0,false,spec_api=2025-12-01; ours_api=2025-12-01,11,0,11,0
-Microsoft.StreamAnalytics,Microsoft.StreamAnalytics/clusters,5,,0,,0,5,false,spec_api=2020-03-01,5,0,0,5
-Microsoft.StreamAnalytics,Microsoft.StreamAnalytics/clusters/privateEndpoints,3,,0,,0,3,false,spec_api=2020-03-01,3,0,0,3
-Microsoft.StreamAnalytics,Microsoft.StreamAnalytics/streamingjobs,68,,0,,0,68,false,spec_api=2020-03-01; embedded-child=Microsoft.StreamAnalytics/streamingjobs/functions:15; embedded-child=Microsoft.StreamAnalytics/streamingjobs/inputs:16; embedded-child=Microsoft.StreamAnalytics/streamingjobs/outputs:15,22,0,0,22
-Microsoft.StreamAnalytics,Microsoft.StreamAnalytics/streamingjobs/functions,14,,0,,0,14,false,spec_api=2020-03-01,14,0,0,14
-Microsoft.StreamAnalytics,Microsoft.StreamAnalytics/streamingjobs/inputs,15,,0,,0,15,false,spec_api=2020-03-01,15,0,0,15
-Microsoft.StreamAnalytics,Microsoft.StreamAnalytics/streamingjobs/outputs,14,,0,,0,14,false,spec_api=2020-03-01,14,0,0,14
-Microsoft.StreamAnalytics,Microsoft.StreamAnalytics/streamingjobs/transformations,3,,0,,0,3,false,spec_api=2020-03-01,3,0,0,3
+Microsoft.StreamAnalytics,Microsoft.StreamAnalytics/clusters,5,,0,streamanalytics.azure.hfl.dev/Cluster,4,1,false,spec_api=2020-03-01; ours_api=2020-03-01,5,0,4,1
+Microsoft.StreamAnalytics,Microsoft.StreamAnalytics/clusters/privateEndpoints,3,,0,streamanalytics.azure.hfl.dev/ClustersPrivateEndpoint,2,1,false,spec_api=2020-03-01; ours_api=2020-03-01,3,0,2,1
+Microsoft.StreamAnalytics,Microsoft.StreamAnalytics/streamingjobs,68,,0,streamanalytics.azure.hfl.dev/StreamingJob,68,0,false,spec_api=2020-03-01; ours_api=2020-03-01; embedded-child=Microsoft.StreamAnalytics/streamingjobs/functions:15; embedded-child=Microsoft.StreamAnalytics/streamingjobs/inputs:16; embedded-child=Microsoft.StreamAnalytics/streamingjobs/outputs:15,22,0,22,0
+Microsoft.StreamAnalytics,Microsoft.StreamAnalytics/streamingjobs/functions,14,,0,,0,14,false,spec_api=2020-03-01,14,0,14,0
+Microsoft.StreamAnalytics,Microsoft.StreamAnalytics/streamingjobs/inputs,15,,0,,0,15,false,spec_api=2020-03-01,15,0,15,0
+Microsoft.StreamAnalytics,Microsoft.StreamAnalytics/streamingjobs/outputs,14,,0,,0,14,false,spec_api=2020-03-01,14,0,14,0
+Microsoft.StreamAnalytics,Microsoft.StreamAnalytics/streamingjobs/transformations,3,,0,,0,3,false,spec_api=2020-03-01,3,0,3,0
 Microsoft.Subscription,Microsoft.Subscription/aliases,9,subscription.azure.com/Alias,9,,0,0,false,spec_api=2021-10-01; official_api=2021-10-01,9,9,0,0
 Microsoft.Subscription,Microsoft.Subscription/policies,3,,0,subscription.azure.hfl.dev/SubscriptionTenantPolicy,3,0,false,spec_api=2021-10-01; ours_api=2021-10-01,3,0,3,0
 Microsoft.Subscription,Microsoft.Subscription/subscriptionDefinitions,3,,0,,0,3,false,spec_api=2017-11-01-preview; spec-preview-only,3,0,0,3

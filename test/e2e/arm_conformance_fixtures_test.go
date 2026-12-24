@@ -1069,6 +1069,11 @@ func init() {
 				"organizations": []any{map[string]any{"url": "https://dev.azure.com/example"}}}},
 		}
 	}}
+	// The "Cluster" fixture is Log Analytics'; a Stream Analytics cluster has
+	// one SKU (f111).
+	f["streamanalytics.azure.hfl.dev/Cluster"] = conformanceFixture{spec: func(*conformanceContext) map[string]any {
+		return map[string]any{"sku": map[string]any{"name": "Default", "capacity": int64(36)}}
+	}}
 	for k, v := range f {
 		conformanceFixtures[k] = v
 	}

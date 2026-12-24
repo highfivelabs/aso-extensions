@@ -111,6 +111,33 @@ groupModelConfiguration:
     Subnet_NetworkProfile_SubResourceEmbedded:
       Id:
         $referenceType: arm # the subnet of a container network interface's IP configuration (ASO's VirtualNetworksSubnet, or an ARM ID)
+    # Network leftovers (docs/plan.md f111): a range of your own public
+    # addresses, QoS markings, an address allocation, a virtual network
+    # appliance, a service gateway and an interconnect group.
+    CustomIpPrefix:
+      $exportAs: CustomIpPrefix
+      $supportedFrom: v0.1.0
+    DscpConfiguration:
+      $exportAs: DscpConfiguration
+      $supportedFrom: v0.1.0
+    IpAllocation:
+      $exportAs: IpAllocation
+      $supportedFrom: v0.1.0
+    VirtualNetworkAppliance:
+      $exportAs: VirtualNetworkAppliance
+      $supportedFrom: v0.1.0
+    ServiceGateway:
+      $exportAs: ServiceGateway
+      $supportedFrom: v0.1.0
+    InterconnectGroup:
+      $exportAs: InterconnectGroup
+      $supportedFrom: v0.1.0
+    Subnet_VirtualNetworkAppliance_SubResourceEmbedded:
+      Id:
+        $referenceType: arm # the subnet the appliance is in (ASO's VirtualNetworksSubnet, or an ARM ID)
+    Subnet_ServiceGateway_SubResourceEmbedded:
+      Id:
+        $referenceType: arm # a subnet the gateway routes for (ASO's VirtualNetworksSubnet, or an ARM ID)
     # Foundation row 24: DDoS custom policies and security partner providers.
     DdosCustomPolicy:
       $exportAs: DdosCustomPolicy

@@ -506,12 +506,14 @@ netapp.azure.hfl.dev/NetAppAccountsSnapshotPolicy,Microsoft.NetApp/netAppAccount
 netapp.azure.hfl.dev/NetAppAccountsVolumeGroup,Microsoft.NetApp/netAppAccounts/volumeGroups,conformance,azurerm_netapp_volume_group_oracle,false,0,0,0,0,0,0,0,agrees
 network.azure.hfl.dev/ApplicationGateway,Microsoft.Network/applicationGateways,conformance,azurerm_application_gateway,true,4,1,0,0,0,2,1,agrees
 network.azure.hfl.dev/ApplicationSecurityGroupsAddressPrefixSet,Microsoft.Network/applicationSecurityGroups/addressPrefixSets,conformance,,no Upjet resource,,,,,,,,
+network.azure.hfl.dev/CustomIpPrefix,Microsoft.Network/customIpPrefixes,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/DdosCustomPolicy,Microsoft.Network/ddosCustomPolicies,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/DnsResolverDomainList,Microsoft.Network/dnsResolverDomainLists,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/DnsResolverPoliciesDnsSecurityRule,Microsoft.Network/dnsResolverPolicies/dnsSecurityRules,kind test (TestDNSSecurityPolicy),,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/DnsResolverPoliciesVirtualNetworkLink,Microsoft.Network/dnsResolverPolicies/virtualNetworkLinks,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/DnsResolverPolicy,Microsoft.Network/dnsResolverPolicies,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/DnsZonesSOARecord,Microsoft.Network/dnsZones/SOA,conformance,,no Upjet resource,,,,,,,,
+network.azure.hfl.dev/DscpConfiguration,Microsoft.Network/dscpConfigurations,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/ExpressRouteCircuit,Microsoft.Network/expressRouteCircuits,kind test (TestExpressRouteCircuit),,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/ExpressRouteCircuitsAuthorization,Microsoft.Network/expressRouteCircuits/authorizations,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/ExpressRouteCircuitsPeering,Microsoft.Network/expressRouteCircuits/peerings,kind test (TestExpressRouteCircuit),azurerm_express_route_circuit_peering,true,0,2,0,0,0,1,0,agrees
@@ -526,6 +528,8 @@ network.azure.hfl.dev/FirewallPoliciesFirewallPolicyDraft,Microsoft.Network/fire
 network.azure.hfl.dev/FirewallPoliciesKubeSelectorGroup,Microsoft.Network/firewallPolicies/kubeSelectorGroups,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/FirewallPoliciesRuleCollectionGroupDraft,Microsoft.Network/firewallPolicies/ruleCollectionGroups/ruleCollectionGroupDrafts,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/FirewallPoliciesSignatureOverride,Microsoft.Network/firewallPolicies/signatureOverrides,conformance,,no Upjet resource,,,,,,,,
+network.azure.hfl.dev/InterconnectGroup,Microsoft.Network/interconnectGroups,conformance,,no Upjet resource,,,,,,,,
+network.azure.hfl.dev/IpAllocation,Microsoft.Network/IpAllocations,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/IpGroup,Microsoft.Network/ipGroups,conformance,azurerm_ip_group,true,0,1,0,0,0,1,0,agrees
 network.azure.hfl.dev/LocalNetworkGateway,Microsoft.Network/localNetworkGateways,conformance,azurerm_local_network_gateway,true,0,1,0,0,0,1,0,agrees
 network.azure.hfl.dev/NetworkInterfacesTapConfiguration,Microsoft.Network/networkInterfaces/tapConfigurations,conformance,,no Upjet resource,,,,,,,,
@@ -571,6 +575,7 @@ network.azure.hfl.dev/RouteFiltersRouteFilterRule,Microsoft.Network/routeFilters
 network.azure.hfl.dev/SecurityPartnerProvider,Microsoft.Network/securityPartnerProviders,conformance,azurerm_virtual_hub_security_partner_provider,true,1,1,0,0,0,1,1,agrees
 network.azure.hfl.dev/ServiceEndpointPoliciesServiceEndpointPolicyDefinition,Microsoft.Network/serviceEndpointPolicies/serviceEndpointPolicyDefinitions,kind test (TestNetworkFilters),,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/ServiceEndpointPolicy,Microsoft.Network/serviceEndpointPolicies,conformance,azurerm_subnet_service_endpoint_storage_policy,true,0,2,0,0,0,1,0,agrees
+network.azure.hfl.dev/ServiceGateway,Microsoft.Network/serviceGateways,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/VirtualHub,Microsoft.Network/virtualHubs,conformance,azurerm_route_server;azurerm_virtual_hub,true,1,2,0,0,2,2,2,agrees
 network.azure.hfl.dev/VirtualHubsBgpConnection,Microsoft.Network/virtualHubs/bgpConnections,conformance,azurerm_route_server_bgp_connection,true,0,1,0,0,0,1,1,n/a (no provider path)
 network.azure.hfl.dev/VirtualHubsConnectionPolicy,Microsoft.Network/virtualHubs/connectionPolicies,conformance,,no Upjet resource,,,,,,,,
@@ -580,6 +585,7 @@ network.azure.hfl.dev/VirtualHubsIpConfiguration,Microsoft.Network/virtualHubs/i
 network.azure.hfl.dev/VirtualHubsRouteMap,Microsoft.Network/virtualHubs/routeMaps,conformance,azurerm_route_map,true,0,1,0,0,0,1,1,n/a (no provider path)
 network.azure.hfl.dev/VirtualHubsRouteTable,Microsoft.Network/virtualHubs/routeTables,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/VirtualHubsRoutingIntent,Microsoft.Network/virtualHubs/routingIntent,conformance,azurerm_virtual_hub_routing_intent,true,1,1,0,0,0,1,0,n/a (no provider path)
+network.azure.hfl.dev/VirtualNetworkAppliance,Microsoft.Network/virtualNetworkAppliances,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/VirtualNetworkGatewayConnection,Microsoft.Network/connections,kind test (TestVPNConnection),azurerm_virtual_network_gateway_connection,true,1,1,0,0,2,2,0,agrees
 network.azure.hfl.dev/VirtualNetworkTap,Microsoft.Network/virtualNetworkTaps,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/VirtualRouter,Microsoft.Network/virtualRouters,conformance,,no Upjet resource,,,,,,,,
@@ -828,6 +834,9 @@ storagesync.azure.hfl.dev/StorageSyncServicesPrivateEndpointConnection,Microsoft
 storagesync.azure.hfl.dev/StorageSyncServicesSyncGroup,Microsoft.StorageSync/storageSyncServices/syncGroups,conformance,,no Upjet resource,,,,,,,,
 storagesync.azure.hfl.dev/StorageSyncServicesSyncGroupsCloudEndpoint,Microsoft.StorageSync/storageSyncServices/syncGroups/cloudEndpoints,conformance,,no Upjet resource,,,,,,,,
 storagesync.azure.hfl.dev/StorageSyncServicesSyncGroupsServerEndpoint,Microsoft.StorageSync/storageSyncServices/syncGroups/serverEndpoints,conformance,,no Upjet resource,,,,,,,,
+streamanalytics.azure.hfl.dev/Cluster,Microsoft.StreamAnalytics/clusters,conformance,azurerm_stream_analytics_cluster,true,0,1,0,0,0,1,0,agrees
+streamanalytics.azure.hfl.dev/ClustersPrivateEndpoint,Microsoft.StreamAnalytics/clusters/privateEndpoints,conformance,azurerm_stream_analytics_managed_private_endpoint,true,0,2,0,0,1,1,0,agrees
+streamanalytics.azure.hfl.dev/StreamingJob,Microsoft.StreamAnalytics/streamingjobs,conformance,azurerm_stream_analytics_job;azurerm_stream_analytics_job_schedule;azurerm_stream_analytics_job_storage_account,true;false,0,1,0,0,0,1,1,n/a (no provider path)
 subscription.azure.hfl.dev/SubscriptionTenantPolicy,Microsoft.Subscription/policies,conformance,,no Upjet resource,,,,,,,,
 synapse.azure.hfl.dev/PrivateLinkHub,Microsoft.Synapse/privateLinkHubs,conformance,azurerm_synapse_private_link_hub,true,0,1,0,0,0,1,0,agrees
 synapse.azure.hfl.dev/WorkspacesAdministrator,Microsoft.Synapse/workspaces/administrators,conformance,azurerm_synapse_workspace_aad_admin,true,0,1,0,0,0,1,1,n/a (no provider path)

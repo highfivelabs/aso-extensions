@@ -1160,6 +1160,72 @@ ApplicationSecurityGroupsAddressPrefixSet: Resource
     ├── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
+CustomIpPrefix: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (19 properties)
+│   ├── Asn: *string
+│   ├── AuthorizationMessage: *string
+│   ├── AzureName: string
+│   ├── Cidr: *string
+│   ├── CommissionedState: *string
+│   ├── CustomIpPrefixParent: *Object (2 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Reference: *genruntime.ResourceReference
+│   ├── ExpressRouteAdvertise: *bool
+│   ├── ExtendedLocation: *Object (3 properties)
+│   │   ├── Name: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Type: *string
+│   ├── Geo: *string
+│   ├── Location: *string
+│   ├── NoInternetAdvertise: *bool
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PrefixType: *string
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── SignedMessage: *string
+│   ├── Tags: map[string]string
+│   └── Zones: string[]
+└── Status: Object (25 properties)
+    ├── Asn: *string
+    ├── AuthorizationMessage: *string
+    ├── ChildCustomIpPrefixes: Object (2 properties)[]
+    │   ├── Id: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Cidr: *string
+    ├── CommissionedState: *string
+    ├── Conditions: conditions.Condition[]
+    ├── CustomIpPrefixParent: *Object (2 properties)
+    │   ├── Id: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Etag: *string
+    ├── ExpressRouteAdvertise: *bool
+    ├── ExtendedLocation: *Object (3 properties)
+    │   ├── Name: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Type: *string
+    ├── FailedReason: *string
+    ├── Geo: *string
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── NoInternetAdvertise: *bool
+    ├── PrefixType: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── PublicIpPrefixes: Object (2 properties)[]
+    │   ├── Id: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── ResourceGuid: *string
+    ├── SignedMessage: *string
+    ├── Tags: map[string]string
+    ├── Type: *string
+    └── Zones: string[]
+
 DdosCustomPolicy: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
 ├── Spec: Object (10 properties)
@@ -1279,6 +1345,111 @@ DdosCustomPolicy: Resource
     │   ├── Id: *string
     │   └── PropertyBag: genruntime.PropertyBag
     ├── ResourceGuid: *string
+    ├── Tags: map[string]string
+    └── Type: *string
+
+DscpConfiguration: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (14 properties)
+│   ├── AzureName: string
+│   ├── DestinationIpRanges: Object (3 properties)[]
+│   │   ├── EndIP: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── StartIP: *string
+│   ├── DestinationPortRanges: Object (3 properties)[]
+│   │   ├── End: *int
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Start: *int
+│   ├── Location: *string
+│   ├── Markings: int[]
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── Protocol: *string
+│   ├── QosDefinitionCollection: Object (7 properties)[]
+│   │   ├── DestinationIpRanges: Object (3 properties)[]
+│   │   │   ├── EndIP: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── StartIP: *string
+│   │   ├── DestinationPortRanges: Object (3 properties)[]
+│   │   │   ├── End: *int
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Start: *int
+│   │   ├── Markings: int[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Protocol: *string
+│   │   ├── SourceIpRanges: Object (3 properties)[]
+│   │   │   ├── EndIP: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── StartIP: *string
+│   │   └── SourcePortRanges: Object (3 properties)[]
+│   │       ├── End: *int
+│   │       ├── PropertyBag: genruntime.PropertyBag
+│   │       └── Start: *int
+│   ├── SourceIpRanges: Object (3 properties)[]
+│   │   ├── EndIP: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── StartIP: *string
+│   ├── SourcePortRanges: Object (3 properties)[]
+│   │   ├── End: *int
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Start: *int
+│   └── Tags: map[string]string
+└── Status: Object (19 properties)
+    ├── AssociatedNetworkInterfaces: Object (2 properties)[]
+    │   ├── Id: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Conditions: conditions.Condition[]
+    ├── DestinationIpRanges: Object (3 properties)[]
+    │   ├── EndIP: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── StartIP: *string
+    ├── DestinationPortRanges: Object (3 properties)[]
+    │   ├── End: *int
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Start: *int
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Location: *string
+    ├── Markings: int[]
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── Protocol: *string
+    ├── ProvisioningState: *string
+    ├── QosCollectionId: *string
+    ├── QosDefinitionCollection: Object (7 properties)[]
+    │   ├── DestinationIpRanges: Object (3 properties)[]
+    │   │   ├── EndIP: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── StartIP: *string
+    │   ├── DestinationPortRanges: Object (3 properties)[]
+    │   │   ├── End: *int
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Start: *int
+    │   ├── Markings: int[]
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Protocol: *string
+    │   ├── SourceIpRanges: Object (3 properties)[]
+    │   │   ├── EndIP: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── StartIP: *string
+    │   └── SourcePortRanges: Object (3 properties)[]
+    │       ├── End: *int
+    │       ├── PropertyBag: genruntime.PropertyBag
+    │       └── Start: *int
+    ├── ResourceGuid: *string
+    ├── SourceIpRanges: Object (3 properties)[]
+    │   ├── EndIP: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── StartIP: *string
+    ├── SourcePortRanges: Object (3 properties)[]
+    │   ├── End: *int
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Start: *int
     ├── Tags: map[string]string
     └── Type: *string
 
@@ -2500,6 +2671,87 @@ FirewallPoliciesSignatureOverride: Resource
     │   └── Signatures: map[string]string
     ├── PropertyBag: genruntime.PropertyBag
     └── Type: *string
+
+InterconnectGroup: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (9 properties)
+│   ├── AzureName: string
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── Scope: *string
+│   ├── SubgroupProfile: *Object (4 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Scope: *string
+│   │   ├── Size: *int
+│   │   └── VmSize: *string
+│   └── Tags: map[string]string
+└── Status: Object (13 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── ResourceGuid: *string
+    ├── Scope: *string
+    ├── SubgroupProfile: *Object (4 properties)
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Scope: *string
+    │   ├── Size: *int
+    │   └── VmSize: *string
+    ├── Subgroups: Object (2 properties)[]
+    │   ├── Id: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    └── Type: *string
+
+IpAllocation: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (13 properties)
+│   ├── AllocationTags: map[string]string
+│   ├── AzureName: string
+│   ├── IpamAllocationId: *string
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Prefix: *string
+│   ├── PrefixLength: *int
+│   ├── PrefixType: *string
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── Tags: map[string]string
+│   └── Type: *string
+└── Status: Object (16 properties)
+    ├── AllocationTags: map[string]string
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── IpamAllocationId: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── Prefix: *string
+    ├── PrefixLength: *int
+    ├── PrefixType: *string
+    ├── PropertiesType: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── Subnet: *Object (2 properties)
+    │   ├── Id: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    ├── Type: *string
+    └── VirtualNetwork: *Object (2 properties)
+        ├── Id: *string
+        └── PropertyBag: genruntime.PropertyBag
 
 IpGroup: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
@@ -4665,6 +4917,83 @@ ServiceEndpointPolicy: Resource
     ├── Tags: map[string]string
     └── Type: *string
 
+ServiceGateway: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (12 properties)
+│   ├── AzureName: string
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── RouteTargetAddress: *Object (4 properties)
+│   │   ├── PrivateIPAddress: *string
+│   │   ├── PrivateIPAllocationMethod: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Subnet: *Object (2 properties)
+│   │       ├── PropertyBag: genruntime.PropertyBag
+│   │       └── Reference: *genruntime.ResourceReference
+│   ├── RouteTargetAddressV6: *Object (4 properties)
+│   │   ├── PrivateIPAddress: *string
+│   │   ├── PrivateIPAllocationMethod: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Subnet: *Object (2 properties)
+│   │       ├── PropertyBag: genruntime.PropertyBag
+│   │       └── Reference: *genruntime.ResourceReference
+│   ├── Sku: *Object (3 properties)
+│   │   ├── Name: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Tier: *string
+│   ├── Tags: map[string]string
+│   ├── VirtualNetwork: *Object (2 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Reference: *genruntime.ResourceReference
+│   └── Zones: string[]
+└── Status: Object (16 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── ResourceGuid: *string
+    ├── RouteTargetAddress: *Object (4 properties)
+    │   ├── PrivateIPAddress: *string
+    │   ├── PrivateIPAllocationMethod: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Subnet: *Object (2 properties)
+    │       ├── Id: *string
+    │       └── PropertyBag: genruntime.PropertyBag
+    ├── RouteTargetAddressV6: *Object (4 properties)
+    │   ├── PrivateIPAddress: *string
+    │   ├── PrivateIPAllocationMethod: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Subnet: *Object (2 properties)
+    │       ├── Id: *string
+    │       └── PropertyBag: genruntime.PropertyBag
+    ├── Sku: *Object (3 properties)
+    │   ├── Name: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Tier: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    ├── Type: *string
+    ├── VirtualNetwork: *Object (2 properties)
+    │   ├── Id: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Zones: string[]
+
 VirtualHub: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
 ├── Spec: Object (25 properties)
@@ -5256,6 +5585,58 @@ VirtualHubsRoutingIntent: Resource
     │   ├── Name: *string
     │   ├── NextHop: *string
     │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+VirtualNetworkAppliance: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (11 properties)
+│   ├── AzureName: string
+│   ├── BandwidthInGbps: *float64
+│   ├── CapacityProvider: *Object (2 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Reference: *genruntime.ResourceReference
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PrivateIPAddressVersion: *string
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── Subnet: *Object (2 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Reference: *genruntime.ResourceReference
+│   └── Tags: map[string]string
+└── Status: Object (15 properties)
+    ├── BandwidthInGbps: *float64
+    ├── CapacityProvider: *Object (2 properties)
+    │   ├── Id: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── IpConfigurations: Object (10 properties)[]
+    │   ├── Etag: *string
+    │   ├── Id: *string
+    │   ├── Name: *string
+    │   ├── Primary: *bool
+    │   ├── PrivateIPAddress: *string
+    │   ├── PrivateIPAddressVersion: *string
+    │   ├── PrivateIPAllocationMethod: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProvisioningState: *string
+    │   └── Type: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── PrivateIPAddressVersion: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── ResourceGuid: *string
+    ├── Subnet: *Object (2 properties)
+    │   ├── Id: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
     └── Type: *string
 
 VirtualNetworkGatewayConnection: Resource
