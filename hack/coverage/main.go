@@ -125,6 +125,11 @@ func run(root string, check, verbose bool) error {
 	if err != nil {
 		return err
 	}
+	reasons, err := readNoKind(root, rows)
+	if err != nil {
+		return err
+	}
+	reasons.note(rows)
 	tiers := tierRollup(svcs, prio)
 	cats := categoryRollup(rows, prio)
 	files := outputs(rows, svcs, tiers, cats, tf)
@@ -145,6 +150,7 @@ func run(root string, check, verbose bool) error {
 		{coverageDir + "/foundation.md", "<!-- upjet-gaps:start -->", "<!-- upjet-gaps:end -->", upjetGapTable(up, 25)},
 		{"README.md", startMarker, endMarker, readmeSection(svcs, tiers, cats, prio, tf)},
 		{coverageDir + "/foundation.md", "<!-- foundation:start -->", "<!-- foundation:end -->", foundationTable(rows, res, prio, avm, distinctCats(cats))},
+		{coverageDir + "/README.md", "<!-- no-kind:start -->", "<!-- no-kind:end -->", reasons.block(rows)},
 		{coverageDir + "/README.md", "<!-- numbers:start -->", "<!-- numbers:end -->", numbersBlock(&src, stats, docs, res, rows, svcs, tiers, cats, official, ours, tf)},
 	})
 }
