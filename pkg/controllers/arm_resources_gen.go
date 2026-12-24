@@ -1740,7 +1740,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 				Func: indexAppplatformSpringAppsDeploymentEnvironmentVariablesFromSecret,
 			},
 			{
-				Key:  ".spec.properties.source.container.customContainer.imageRegistryCredential.password",
+				Key:  ".spec.properties.source.customContainerUserSourceInfo.customContainer.imageRegistryCredential.password",
 				Func: indexAppplatformSpringAppsDeploymentPassword,
 			},
 		},
@@ -1750,7 +1750,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 				MakeEventHandler: watchSecretsFactory(
 					[]string{
 						".spec.properties.deploymentSettings.environmentVariablesFromSecret",
-						".spec.properties.source.container.customContainer.imageRegistryCredential.password",
+						".spec.properties.source.customContainerUserSourceInfo.customContainer.imageRegistryCredential.password",
 					},
 					&appplatform_v20231201.SpringAppsDeploymentList{}),
 			},
@@ -16380,7 +16380,7 @@ func indexAppplatformSpringAppsDeploymentEnvironmentVariablesFromSecret(rawObj c
 	return obj.Spec.Properties.DeploymentSettings.EnvironmentVariablesFromSecret.Index()
 }
 
-// indexAppplatformSpringAppsDeploymentPassword an index function for appplatform_v20231201.SpringAppsDeployment .spec.properties.source.container.customContainer.imageRegistryCredential.password
+// indexAppplatformSpringAppsDeploymentPassword an index function for appplatform_v20231201.SpringAppsDeployment .spec.properties.source.customContainerUserSourceInfo.customContainer.imageRegistryCredential.password
 func indexAppplatformSpringAppsDeploymentPassword(rawObj client.Object) []string {
 	obj, ok := rawObj.(*appplatform_v20231201.SpringAppsDeployment)
 	if !ok {
@@ -16392,19 +16392,19 @@ func indexAppplatformSpringAppsDeploymentPassword(rawObj client.Object) []string
 	if obj.Spec.Properties.Source == nil {
 		return nil
 	}
-	if obj.Spec.Properties.Source.Container == nil {
+	if obj.Spec.Properties.Source.CustomContainer == nil {
 		return nil
 	}
-	if obj.Spec.Properties.Source.Container.CustomContainer == nil {
+	if obj.Spec.Properties.Source.CustomContainer.CustomContainer == nil {
 		return nil
 	}
-	if obj.Spec.Properties.Source.Container.CustomContainer.ImageRegistryCredential == nil {
+	if obj.Spec.Properties.Source.CustomContainer.CustomContainer.ImageRegistryCredential == nil {
 		return nil
 	}
-	if obj.Spec.Properties.Source.Container.CustomContainer.ImageRegistryCredential.Password == nil {
+	if obj.Spec.Properties.Source.CustomContainer.CustomContainer.ImageRegistryCredential.Password == nil {
 		return nil
 	}
-	return obj.Spec.Properties.Source.Container.CustomContainer.ImageRegistryCredential.Password.Index()
+	return obj.Spec.Properties.Source.CustomContainer.CustomContainer.ImageRegistryCredential.Password.Index()
 }
 
 // indexAppplatformSpringBuildServicesBuildersBuildpackBindingSecrets an index function for appplatform_v20231201.SpringBuildServicesBuildersBuildpackBinding .spec.properties.launchProperties.secrets

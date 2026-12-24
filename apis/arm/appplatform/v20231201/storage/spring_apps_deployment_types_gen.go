@@ -315,13 +315,13 @@ type DeploymentSettings_STATUS struct {
 
 // Storage version of v20231201.UserSourceInfo
 type UserSourceInfo struct {
-	BuildResult *BuildResultUserSourceInfo        `json:"buildResult,omitempty"`
-	Container   *CustomContainerUserSourceInfo    `json:"container,omitempty"`
-	Jar         *JarUploadedUserSourceInfo        `json:"jar,omitempty"`
-	NetCoreZip  *NetCoreZipUploadedUserSourceInfo `json:"netCoreZip,omitempty"`
-	PropertyBag genruntime.PropertyBag            `json:"$propertyBag,omitempty"`
-	Source      *SourceUploadedUserSourceInfo     `json:"source,omitempty"`
-	War         *WarUploadedUserSourceInfo        `json:"war,omitempty"`
+	BuildResult        *BuildResultUserSourceInfo        `json:"buildResultUserSourceInfo,omitempty"`
+	CustomContainer    *CustomContainerUserSourceInfo    `json:"customContainerUserSourceInfo,omitempty"`
+	JarUploaded        *JarUploadedUserSourceInfo        `json:"jarUploadedUserSourceInfo,omitempty"`
+	NetCoreZipUploaded *NetCoreZipUploadedUserSourceInfo `json:"netCoreZipUploadedUserSourceInfo,omitempty"`
+	PropertyBag        genruntime.PropertyBag            `json:"$propertyBag,omitempty"`
+	SourceUploaded     *SourceUploadedUserSourceInfo     `json:"sourceUploadedUserSourceInfo,omitempty"`
+	WarUploaded        *WarUploadedUserSourceInfo        `json:"warUploadedUserSourceInfo,omitempty"`
 }
 
 // Storage version of v20231201.UserSourceInfo_STATUS
