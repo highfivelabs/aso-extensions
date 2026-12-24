@@ -17,8 +17,9 @@
 # SecurityAlertsPolicyProperties and ServerVulnerabilityAssessmentProperties
 # entries; UPSTREAM.md): Synapse's workspace SQL settings are Azure SQL's.
 #
-# Not exported: the Data Explorer pools (kustoPools, 2021-06-01-preview
-# only), sqlDatabases (2020-04-01-preview only), and a pool's sensitivity
+# SQL databases are at 2020-04-01-preview, the only version (f164). Not
+# exported: the Data Explorer pools (kustoPools, 2021-06-01-preview only,
+# retired 2025-10-07), and a pool's sensitivity
 # labels and vulnerability assessment rule baselines (their paths run
 # through schemas/tables/columns and rules, which are no resources, so no
 # kind can own them).
