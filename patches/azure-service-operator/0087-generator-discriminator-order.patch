@@ -1,0 +1,61 @@
+diff --git a/v2/tools/generator/internal/astmodel/oneof_helpers.go b/v2/tools/generator/internal/astmodel/oneof_helpers.go
+index b47cfc6..57264a6 100644
+--- a/v2/tools/generator/internal/astmodel/oneof_helpers.go
++++ b/v2/tools/generator/internal/astmodel/oneof_helpers.go
+@@ -121,7 +121,8 @@ func DetermineDiscriminantAndValues(
+ 	}
+ 
+ 	// try to find a discriminator property out of the properties on the first member
+-	for _, prop := range firstMember.Properties().Copy() {
++	// Modified by High Five Labs: in the order of their names, so that of two that would do it is always the same one.
++	for _, prop := range firstMember.Properties().AsSlice() {
+ 		mapping := getDiscriminatorMapping(oneOf, prop.PropertyName(), definitions)
+ 		if mapping != nil {
+ 			jsonTag, ok := prop.Tag("json")
+diff --git a/v2/tools/generator/internal/astmodel/oneof_helpers_test.go b/v2/tools/generator/internal/astmodel/oneof_helpers_test.go
+new file mode 100644
+index 0000000..3d5ded5
+--- /dev/null
++++ b/v2/tools/generator/internal/astmodel/oneof_helpers_test.go
+@@ -0,0 +1,41 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++package astmodel
++
++import (
++	"testing"
++
++	. "github.com/onsi/gomega"
++)
++
++// Modified by High Five Labs: of two properties that tell the variants apart, always the same one is the discriminator.
++func TestDetermineDiscriminantAndValues_WhenTwoPropertiesWouldDo_ReturnsTheFirstByName(t *testing.T) {
++	t.Parallel()
++	g := NewGomegaWithT(t)
++
++	pkg := makeTestLocalPackageReference("demo", "2020-01-01")
++	defs := make(TypeDefinitionSet)
++	only := func(name string, value string) Type {
++		def := MakeTypeDefinition(MakeInternalTypeName(pkg, name), NewEnumType(StringType, MakeEnumValue(value, value)))
++		defs.Add(def)
++		return def.Name()
++	}
++
++	fabric := MakeTypeDefinition(
++		MakeInternalTypeName(pkg, "Fabric"),
++		NewObjectType().WithProperties(
++			NewPropertyDefinition("Protocol", "protocol", only("Protocol", "Native")),
++			NewPropertyDefinition("DestinationType", "destinationType", only("DestinationType", "Fabric"))))
++	defs.Add(fabric)
++	oneOf := NewObjectType().WithProperties(
++		NewPropertyDefinition("Fabric", "fabric", NewOptionalType(fabric.Name())))
++
++	for range 50 {
++		name, _, err := DetermineDiscriminantAndValues(oneOf, defs)
++		g.Expect(err).NotTo(HaveOccurred())
++		g.Expect(name).To(Equal("destinationType"))
++	}
++}
