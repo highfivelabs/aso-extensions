@@ -97,6 +97,7 @@ func TestWorkStartsWhenTheObjectChanges(t *testing.T) {
 		armFake.AddResource(id)
 	}
 	secret(t, ns, "work", map[string]string{"password": "first-Pass-1", "TOKEN": "first"})
+	secret(t, ns, "other", map[string]string{"password": "other-Pass-1", "TOKEN": "other"})
 
 	build := &appplatform.SpringBuildServicesBuild{
 		ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "orders"},
@@ -122,6 +123,7 @@ func TestWorkStartsWhenTheObjectChanges(t *testing.T) {
 		id, leftOut  string
 		operatorSpec func() error
 		work         func(n int) error
+		hidden       func() error
 	}{
 		{
 			build, services + "/builds/orders", "env",
@@ -135,6 +137,11 @@ func TestWorkStartsWhenTheObjectChanges(t *testing.T) {
 					o.Spec.Properties.RelativePath = ptr(fmt.Sprintf("resources/%d", n))
 				})
 			},
+			func() error {
+				return change(t, build, func(o *appplatform.SpringBuildServicesBuild) {
+					o.Spec.Properties.EnvFromSecret = &genruntime.SecretMapReference{Name: "other"}
+				})
+			},
 		},
 		{
 			run, vm + "/runCommands/drain", "runAsPassword",
@@ -145,6 +152,11 @@ func TestWorkStartsWhenTheObjectChanges(t *testing.T) {
 			},
 			func(n int) error {
 				return change(t, run, func(o *compute.VirtualMachinesRunCommand) { o.Spec.TimeoutInSeconds = ptr(n) })
+			},
+			func() error {
+				return change(t, run, func(o *compute.VirtualMachinesRunCommand) {
+					o.Spec.RunAsPasswordFromSecret = &genruntime.SecretReference{Name: "other", Key: "password"}
+				})
 			},
 		},
 	} {
@@ -169,10 +181,10 @@ func TestWorkStartsWhenTheObjectChanges(t *testing.T) {
 			readAgain(t, "read again after a change of operatorSpec", c.id, before)
 			sent("Azure leaves out "+c.leftOut, 1)
 
-			rotate := func(value string) {
+			rotate := func(name, value string) {
 				t.Helper()
 				before := requests("GET", c.id)
-				work := &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "work"}}
+				work := &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: name}}
 				if err := k8s.Get(ctx, client.ObjectKeyFromObject(work), work); err != nil {
 					t.Fatal(err)
 				}
@@ -182,7 +194,7 @@ func TestWorkStartsWhenTheObjectChanges(t *testing.T) {
 				}
 				readAgain(t, "read again after a new value in the Secret", c.id, before)
 			}
-			rotate("second")
+			rotate("work", "second")
 			sent("a new value in the Secret", 1)
 			eventually(t, timeout, "still Ready", ready(c.obj))
 
@@ -195,7 +207,7 @@ func TestWorkStartsWhenTheObjectChanges(t *testing.T) {
 			sent("the object changed and the work failed", 2)
 			// What Azure keeps is what it had before the work: still failed.
 			armFake.SetState(c.id, "Succeeded")
-			rotate("third")
+			rotate("work", "third")
 			eventually(t, timeout, "still failed", readyReason(c.obj, metav1.ConditionFalse, "Failed", "is sent again when the object changes"))
 			sent("a new value in the Secret after a failure", 2)
 
@@ -227,6 +239,20 @@ func TestWorkStartsWhenTheObjectChanges(t *testing.T) {
 			}
 			eventually(t, timeout, "Ready after a PUT that did nothing", ready(c.obj))
 			sent("the PUT did nothing", 7)
+
+			// Azure did nothing, and does not show what the change was.
+			armFake.LoseNextAnswer(c.id, false)
+			if err := c.hidden(); err != nil {
+				t.Fatal(err)
+			}
+			eventually(t, timeout, "not known", readyReason(c.obj, metav1.ConditionFalse, "Failed", "whether Azure took it is not known"))
+			rotate("other", "fourth")
+			sent("a change that Azure does not show", 8)
+			if err := c.work(600); err != nil {
+				t.Fatal(err)
+			}
+			eventually(t, timeout, "Ready after a change that Azure shows", ready(c.obj))
+			sent("the object changed after that", 9)
 		})
 	}
 }
