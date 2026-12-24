@@ -1,0 +1,190 @@
+# Azure Data Share (Microsoft.DataShare, 2021-08-01, the newest stable
+# version): accounts; the shares they send, with their data sets, invitations
+# and snapshot schedules; and the share subscriptions they receive, with their
+# data set mappings and triggers. Azure Service Operator has none of it
+# (docs/plan.md f109,
+# docs/coverage/foundation.md row t21p). Owned by a resource
+# group, our Account, AccountsShare and AccountsShareSubscription.
+typeFilters:
+  - action: include
+    group: datashare
+    version: v20210801
+    because: the newest stable version
+  - action: prune
+    group: datashare
+    because: every other version is left alone
+groupModelConfiguration:
+  2021-08-01:
+    Account:
+      $exportAs: Account
+      $supportedFrom: v0.1.0
+    Accounts_Share:
+      $exportAs: AccountsShare
+      $supportedFrom: v0.1.0
+    Accounts_Shares_DataSet:
+      $exportAs: AccountsSharesDataSet
+      $supportedFrom: v0.1.0
+    Accounts_Shares_Invitation:
+      $exportAs: AccountsSharesInvitation
+      $supportedFrom: v0.1.0
+    Accounts_Shares_SynchronizationSetting:
+      $exportAs: AccountsSharesSynchronizationSetting
+      $supportedFrom: v0.1.0
+    Accounts_ShareSubscription:
+      $exportAs: AccountsShareSubscription
+      $supportedFrom: v0.1.0
+    Accounts_ShareSubscriptions_DataSetMapping:
+      $exportAs: AccountsShareSubscriptionsDataSetMapping
+      $supportedFrom: v0.1.0
+    Accounts_ShareSubscriptions_Trigger:
+      $exportAs: AccountsShareSubscriptionsTrigger
+      $supportedFrom: v0.1.0
+    # Polymorphic (kind): each leaf is embedded, as costmanagement's Setting's.
+    ADLSGen1FileDataSet:
+      $resourceEmbeddedInParent: Accounts_Shares_DataSet
+    ADLSGen1FileDataSet_STATUS:
+      $resourceEmbeddedInParent: Accounts_Shares_DataSet
+    ADLSGen1FolderDataSet:
+      $resourceEmbeddedInParent: Accounts_Shares_DataSet
+    ADLSGen1FolderDataSet_STATUS:
+      $resourceEmbeddedInParent: Accounts_Shares_DataSet
+    ADLSGen2FileDataSet:
+      $resourceEmbeddedInParent: Accounts_Shares_DataSet
+    ADLSGen2FileDataSet_STATUS:
+      $resourceEmbeddedInParent: Accounts_Shares_DataSet
+    ADLSGen2FileSystemDataSet:
+      $resourceEmbeddedInParent: Accounts_Shares_DataSet
+    ADLSGen2FileSystemDataSet_STATUS:
+      $resourceEmbeddedInParent: Accounts_Shares_DataSet
+    ADLSGen2FolderDataSet:
+      $resourceEmbeddedInParent: Accounts_Shares_DataSet
+    ADLSGen2FolderDataSet_STATUS:
+      $resourceEmbeddedInParent: Accounts_Shares_DataSet
+    BlobContainerDataSet:
+      $resourceEmbeddedInParent: Accounts_Shares_DataSet
+    BlobContainerDataSet_STATUS:
+      $resourceEmbeddedInParent: Accounts_Shares_DataSet
+    BlobDataSet:
+      $resourceEmbeddedInParent: Accounts_Shares_DataSet
+    BlobDataSet_STATUS:
+      $resourceEmbeddedInParent: Accounts_Shares_DataSet
+    BlobFolderDataSet:
+      $resourceEmbeddedInParent: Accounts_Shares_DataSet
+    BlobFolderDataSet_STATUS:
+      $resourceEmbeddedInParent: Accounts_Shares_DataSet
+    KustoClusterDataSet:
+      $resourceEmbeddedInParent: Accounts_Shares_DataSet
+    KustoClusterDataSet_STATUS:
+      $resourceEmbeddedInParent: Accounts_Shares_DataSet
+    KustoDatabaseDataSet:
+      $resourceEmbeddedInParent: Accounts_Shares_DataSet
+    KustoDatabaseDataSet_STATUS:
+      $resourceEmbeddedInParent: Accounts_Shares_DataSet
+    KustoTableDataSet:
+      $resourceEmbeddedInParent: Accounts_Shares_DataSet
+    KustoTableDataSet_STATUS:
+      $resourceEmbeddedInParent: Accounts_Shares_DataSet
+    SqlDBTableDataSet:
+      $resourceEmbeddedInParent: Accounts_Shares_DataSet
+    SqlDBTableDataSet_STATUS:
+      $resourceEmbeddedInParent: Accounts_Shares_DataSet
+    SqlDWTableDataSet:
+      $resourceEmbeddedInParent: Accounts_Shares_DataSet
+    SqlDWTableDataSet_STATUS:
+      $resourceEmbeddedInParent: Accounts_Shares_DataSet
+    SynapseWorkspaceSqlPoolTableDataSet:
+      $resourceEmbeddedInParent: Accounts_Shares_DataSet
+    SynapseWorkspaceSqlPoolTableDataSet_STATUS:
+      $resourceEmbeddedInParent: Accounts_Shares_DataSet
+    ADLSGen2FileDataSetMapping:
+      $resourceEmbeddedInParent: Accounts_ShareSubscriptions_DataSetMapping
+    ADLSGen2FileDataSetMapping_STATUS:
+      $resourceEmbeddedInParent: Accounts_ShareSubscriptions_DataSetMapping
+    ADLSGen2FileSystemDataSetMapping:
+      $resourceEmbeddedInParent: Accounts_ShareSubscriptions_DataSetMapping
+    ADLSGen2FileSystemDataSetMapping_STATUS:
+      $resourceEmbeddedInParent: Accounts_ShareSubscriptions_DataSetMapping
+    ADLSGen2FolderDataSetMapping:
+      $resourceEmbeddedInParent: Accounts_ShareSubscriptions_DataSetMapping
+    ADLSGen2FolderDataSetMapping_STATUS:
+      $resourceEmbeddedInParent: Accounts_ShareSubscriptions_DataSetMapping
+    BlobContainerDataSetMapping:
+      $resourceEmbeddedInParent: Accounts_ShareSubscriptions_DataSetMapping
+    BlobContainerDataSetMapping_STATUS:
+      $resourceEmbeddedInParent: Accounts_ShareSubscriptions_DataSetMapping
+    BlobDataSetMapping:
+      $resourceEmbeddedInParent: Accounts_ShareSubscriptions_DataSetMapping
+    BlobDataSetMapping_STATUS:
+      $resourceEmbeddedInParent: Accounts_ShareSubscriptions_DataSetMapping
+    BlobFolderDataSetMapping:
+      $resourceEmbeddedInParent: Accounts_ShareSubscriptions_DataSetMapping
+    BlobFolderDataSetMapping_STATUS:
+      $resourceEmbeddedInParent: Accounts_ShareSubscriptions_DataSetMapping
+    KustoClusterDataSetMapping:
+      $resourceEmbeddedInParent: Accounts_ShareSubscriptions_DataSetMapping
+    KustoClusterDataSetMapping_STATUS:
+      $resourceEmbeddedInParent: Accounts_ShareSubscriptions_DataSetMapping
+    KustoDatabaseDataSetMapping:
+      $resourceEmbeddedInParent: Accounts_ShareSubscriptions_DataSetMapping
+    KustoDatabaseDataSetMapping_STATUS:
+      $resourceEmbeddedInParent: Accounts_ShareSubscriptions_DataSetMapping
+    KustoTableDataSetMapping:
+      $resourceEmbeddedInParent: Accounts_ShareSubscriptions_DataSetMapping
+    KustoTableDataSetMapping_STATUS:
+      $resourceEmbeddedInParent: Accounts_ShareSubscriptions_DataSetMapping
+    SqlDBTableDataSetMapping:
+      $resourceEmbeddedInParent: Accounts_ShareSubscriptions_DataSetMapping
+    SqlDBTableDataSetMapping_STATUS:
+      $resourceEmbeddedInParent: Accounts_ShareSubscriptions_DataSetMapping
+    SqlDWTableDataSetMapping:
+      $resourceEmbeddedInParent: Accounts_ShareSubscriptions_DataSetMapping
+    SqlDWTableDataSetMapping_STATUS:
+      $resourceEmbeddedInParent: Accounts_ShareSubscriptions_DataSetMapping
+    SynapseWorkspaceSqlPoolTableDataSetMapping:
+      $resourceEmbeddedInParent: Accounts_ShareSubscriptions_DataSetMapping
+    SynapseWorkspaceSqlPoolTableDataSetMapping_STATUS:
+      $resourceEmbeddedInParent: Accounts_ShareSubscriptions_DataSetMapping
+    ScheduledSynchronizationSetting:
+      $resourceEmbeddedInParent: Accounts_Shares_SynchronizationSetting
+    ScheduledSynchronizationSetting_STATUS:
+      $resourceEmbeddedInParent: Accounts_Shares_SynchronizationSetting
+    ScheduledTrigger:
+      $resourceEmbeddedInParent: Accounts_ShareSubscriptions_Trigger
+    ScheduledTrigger_STATUS:
+      $resourceEmbeddedInParent: Accounts_ShareSubscriptions_Trigger
+    KustoClusterDataSetMappingProperties:
+      KustoClusterResourceId:
+        $referenceType: arm # the Azure Data Explorer cluster
+    KustoClusterDataSetProperties:
+      KustoClusterResourceId:
+        $referenceType: arm # the Azure Data Explorer cluster
+    KustoDatabaseDataSetMappingProperties:
+      KustoClusterResourceId:
+        $referenceType: arm # the Azure Data Explorer cluster
+    KustoDatabaseDataSetProperties:
+      KustoDatabaseResourceId:
+        $referenceType: arm # the Azure Data Explorer database
+    KustoTableDataSetMappingProperties:
+      KustoClusterResourceId:
+        $referenceType: arm # the Azure Data Explorer cluster
+    KustoTableDataSetProperties:
+      KustoDatabaseResourceId:
+        $referenceType: arm # the Azure Data Explorer database
+    SqlDBTableDataSetMappingProperties:
+      SqlServerResourceId:
+        $referenceType: arm # the SQL server
+    SqlDBTableProperties:
+      SqlServerResourceId:
+        $referenceType: arm # the SQL server
+    SqlDWTableDataSetMappingProperties:
+      SqlServerResourceId:
+        $referenceType: arm # the SQL server
+    SqlDWTableProperties:
+      SqlServerResourceId:
+        $referenceType: arm # the SQL server
+    SynapseWorkspaceSqlPoolTableDataSetMappingProperties:
+      SynapseWorkspaceSqlPoolTableResourceId:
+        $referenceType: arm # the table in a Synapse SQL pool
+    SynapseWorkspaceSqlPoolTableDataSetProperties:
+      SynapseWorkspaceSqlPoolTableResourceId:
+        $referenceType: arm # the table in a Synapse SQL pool

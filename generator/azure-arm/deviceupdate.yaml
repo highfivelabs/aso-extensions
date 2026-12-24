@@ -1,0 +1,45 @@
+# Device Update for IoT Hub (Microsoft.DeviceUpdate, 2023-07-01, the newest
+# stable version): accounts, their instances and private endpoint connections.
+# Azure Service Operator has none of it (docs/plan.md f109,
+# docs/coverage/foundation.md row t21p). Owned by a resource group and our
+# Account.
+#
+# Not here: accounts/privateEndpointConnectionProxies (made by Azure's network
+# provider, not by a person) and updateInstances (preview only).
+typeFilters:
+  - action: include
+    group: deviceupdate
+    version: v20230701
+    because: the newest stable version
+  - action: prune
+    group: deviceupdate
+    because: every other version is left alone
+typeTransformers:
+  - group: deviceupdate
+    version: v20230701
+    name: DiagnosticStorageProperties_STATUS
+    property: ConnectionString
+    remove: true
+    because: a credential; not shown in the status
+groupModelConfiguration:
+  2023-07-01:
+    Account:
+      $exportAs: Account
+      $supportedFrom: v0.1.0
+    Accounts_Instance:
+      $exportAs: AccountsInstance
+      $supportedFrom: v0.1.0
+    Accounts_PrivateEndpointConnection:
+      $exportAs: AccountsPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    DiagnosticStorageProperties:
+      ConnectionString:
+        $importSecretMode: required # marked a secret in the spec
+      ResourceId:
+        $referenceType: arm # the storage account diagnostics go to
+    IotHubSettings:
+      ResourceId:
+        $referenceType: arm # the IoT hub whose devices are updated
+    Encryption:
+      UserAssignedIdentity:
+        $referenceType: arm # the identity that reads the key

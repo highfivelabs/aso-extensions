@@ -73,3 +73,9 @@ examples:
       a route's destinations_type (ARM's destinationType) does not map and
       its next hop is a reference with no value in the example, and a route
       needs both
+  - kind: solutions.azure.hfl.dev/ApplicationDefinition
+    example: examples/solutions/cluster/v1beta1/managedapplicationdefinition.yaml
+    skip: >-
+      Terraform calls an authorization's principal service_principal_id
+      (ARM's principalId), so it does not map, and an authorization needs
+      it; the conformance test runs the kind

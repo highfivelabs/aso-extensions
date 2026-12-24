@@ -31,11 +31,13 @@ rules:
   - databricks.azure.hfl.dev
   - datafactory.azure.hfl.dev
   - dataprotection.azure.hfl.dev
+  - datashare.azure.hfl.dev
   - dbformysql.azure.hfl.dev
   - dbforpostgresql.azure.hfl.dev
   - desktopvirtualization.azure.hfl.dev
   - devcenter.azure.hfl.dev
   - devices.azure.hfl.dev
+  - deviceupdate.azure.hfl.dev
   - devtestlab.azure.hfl.dev
   - digitaltwins.azure.hfl.dev
   - documentdb.azure.hfl.dev
@@ -75,6 +77,7 @@ rules:
   - securityinsights.azure.hfl.dev
   - servicebus.azure.hfl.dev
   - signalrservice.azure.hfl.dev
+  - solutions.azure.hfl.dev
   - sql.azure.hfl.dev
   - sqlvirtualmachine.azure.hfl.dev
   - standbypool.azure.hfl.dev
@@ -115,11 +118,13 @@ rules:
   - databricks.azure.hfl.dev
   - datafactory.azure.hfl.dev
   - dataprotection.azure.hfl.dev
+  - datashare.azure.hfl.dev
   - dbformysql.azure.hfl.dev
   - dbforpostgresql.azure.hfl.dev
   - desktopvirtualization.azure.hfl.dev
   - devcenter.azure.hfl.dev
   - devices.azure.hfl.dev
+  - deviceupdate.azure.hfl.dev
   - devtestlab.azure.hfl.dev
   - digitaltwins.azure.hfl.dev
   - documentdb.azure.hfl.dev
@@ -159,6 +164,7 @@ rules:
   - securityinsights.azure.hfl.dev
   - servicebus.azure.hfl.dev
   - signalrservice.azure.hfl.dev
+  - solutions.azure.hfl.dev
   - sql.azure.hfl.dev
   - sqlvirtualmachine.azure.hfl.dev
   - standbypool.azure.hfl.dev

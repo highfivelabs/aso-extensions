@@ -1,0 +1,96 @@
+# Azure Managed Applications (Microsoft.Solutions, 2021-07-01, the newest
+# stable version): application definitions, applications, and a publisher's
+# requests for just-in-time access to one. Azure Service Operator has none of
+# it (docs/plan.md f109,
+# docs/coverage/foundation.md row t21p). Owned by a resource
+# group.
+#
+# An application's parameters and outputs are not in its status: either may
+# hold a value its template marks secure. Nor are the URLs of a definition's
+# package and artifacts and of a notification webhook: each may carry a token
+# (a SAS, a signature), so each can come from a Secret instead of the spec.
+typeFilters:
+  - action: include
+    group: solutions
+    version: v20210701
+    because: the newest stable version
+  - action: prune
+    group: solutions
+    because: every other version is left alone
+typeTransformers:
+  - group: solutions
+    version: v20210701
+    name: ApplicationProperties_STATUS
+    property: Parameters;Outputs
+    remove: true
+    because: either may hold a value the application's template marks secure
+  - group: solutions
+    version: v20210701
+    name: ApplicationDefinitionProperties_STATUS
+    property: PackageFileUri
+    remove: true
+    because: the URL may carry a token
+  - group: solutions
+    version: v20210701
+    name: ApplicationDefinitionArtifact_STATUS
+    property: Uri
+    remove: true
+    because: the URL may carry a token
+  - group: solutions
+    version: v20210701
+    name: ApplicationArtifact_STATUS
+    property: Uri
+    remove: true
+    because: the URL may carry a token
+  - group: solutions
+    version: v20210701
+    name: ApplicationNotificationEndpoint_STATUS
+    property: Uri
+    remove: true
+    because: the URL may carry a token
+groupModelConfiguration:
+  2021-07-01:
+    Application:
+      $exportAs: Application
+      $supportedFrom: v0.1.0
+    ApplicationDefinition:
+      $exportAs: ApplicationDefinition
+      $supportedFrom: v0.1.0
+    JitRequest:
+      $exportAs: JitRequest
+      $supportedFrom: v0.1.0
+    ApplicationProperties:
+      ManagedResourceGroupId:
+        $referenceType: arm # the resource group the application's resources go in; Azure makes it
+      ApplicationDefinitionId:
+        $referenceType: arm # the definition the application is an instance of
+    ApplicationDefinitionProperties:
+      StorageAccountId:
+        $referenceType: arm # a storage account of your own for the package
+      PackageFileUri:
+        $importSecretMode: optional # a public URL, or one with a SAS token from a Secret
+    ApplicationDefinitionArtifact:
+      Uri:
+        $importSecretMode: optional # the same
+    ApplicationNotificationEndpoint:
+      Uri:
+        $importSecretMode: optional # a webhook's URL, which may carry its signature
+    ApplicationPolicy:
+      PolicyDefinitionId:
+        $referenceType: arm # the policy assigned to the managed resource group
+    ApplicationAuthorization:
+      PrincipalId:
+        $referenceType: simple # a Microsoft Entra object ID
+      RoleDefinitionId:
+        $referenceType: simple # a built-in role's GUID
+    JitRequestProperties:
+      ApplicationResourceId:
+        $referenceType: arm # the application access is asked for
+    JitAuthorizationPolicies:
+      PrincipalId:
+        $referenceType: simple # a Microsoft Entra object ID
+      RoleDefinitionId:
+        $referenceType: simple # a built-in role's GUID
+    JitApproverDefinition:
+      Id:
+        $referenceType: simple # the approver's Microsoft Entra object ID

@@ -274,6 +274,14 @@ datafactory.azure.hfl.dev/FactoriesPrivateEndpointConnection,Microsoft.DataFacto
 datafactory.azure.hfl.dev/FactoriesTrigger,Microsoft.DataFactory/factories/triggers,conformance,azurerm_data_factory_trigger_blob_event;azurerm_data_factory_trigger_custom_event;azurerm_data_factory_trigger_schedule,true,2,3,0,0,3,3,0,n/a (no provider path)
 dataprotection.azure.hfl.dev/BackupVaultsBackupResourceGuardProxy,Microsoft.DataProtection/backupVaults/backupResourceGuardProxies,conformance,,no Upjet resource,,,,,,,,
 dataprotection.azure.hfl.dev/ResourceGuard,Microsoft.DataProtection/resourceGuards,conformance,azurerm_data_protection_resource_guard,true,0,1,0,0,0,1,0,agrees
+datashare.azure.hfl.dev/Account,Microsoft.DataShare/accounts,conformance,azurerm_data_share_account,true,0,1,0,0,0,1,1,agrees
+datashare.azure.hfl.dev/AccountsShare,Microsoft.DataShare/accounts/shares,conformance,azurerm_data_share,true,0,1,0,0,0,1,1,n/a (no provider path)
+datashare.azure.hfl.dev/AccountsShareSubscription,Microsoft.DataShare/accounts/shareSubscriptions,conformance,,no Upjet resource,,,,,,,,
+datashare.azure.hfl.dev/AccountsShareSubscriptionsDataSetMapping,Microsoft.DataShare/accounts/shareSubscriptions/dataSetMappings,conformance,,no Upjet resource,,,,,,,,
+datashare.azure.hfl.dev/AccountsShareSubscriptionsTrigger,Microsoft.DataShare/accounts/shareSubscriptions/triggers,conformance,,no Upjet resource,,,,,,,,
+datashare.azure.hfl.dev/AccountsSharesDataSet,Microsoft.DataShare/accounts/shares/dataSets,conformance,,no Upjet resource,,,,,,,,
+datashare.azure.hfl.dev/AccountsSharesInvitation,Microsoft.DataShare/accounts/shares/invitations,conformance,,no Upjet resource,,,,,,,,
+datashare.azure.hfl.dev/AccountsSharesSynchronizationSetting,Microsoft.DataShare/accounts/shares/synchronizationSettings,conformance,,no Upjet resource,,,,,,,,
 dbformysql.azure.hfl.dev/FlexibleServersAdvancedThreatProtectionSetting,Microsoft.DBforMySQL/flexibleServers/advancedThreatProtectionSettings,conformance,,no Upjet resource,,,,,,,,
 dbformysql.azure.hfl.dev/FlexibleServersPrivateEndpointConnection,Microsoft.DBforMySQL/flexibleServers/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 dbforpostgresql.azure.hfl.dev/FlexibleServersPrivateEndpointConnection,Microsoft.DBforPostgreSQL/flexibleServers/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
@@ -310,6 +318,9 @@ devices.azure.hfl.dev/IotHubsPrivateEndpointConnection,Microsoft.Devices/iotHubs
 devices.azure.hfl.dev/ProvisioningService,Microsoft.Devices/provisioningServices,conformance,,no Upjet resource,,,,,,,,
 devices.azure.hfl.dev/ProvisioningServicesCertificate,Microsoft.Devices/provisioningServices/certificates,conformance,,no Upjet resource,,,,,,,,
 devices.azure.hfl.dev/ProvisioningServicesPrivateEndpointConnection,Microsoft.Devices/provisioningServices/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+deviceupdate.azure.hfl.dev/Account,Microsoft.DeviceUpdate/accounts,conformance,azurerm_iothub_device_update_account,true,0,1,0,0,0,1,1,agrees
+deviceupdate.azure.hfl.dev/AccountsInstance,Microsoft.DeviceUpdate/accounts/instances,conformance,azurerm_iothub_device_update_instance,true,2,1,0,0,0,1,0,n/a (no provider path)
+deviceupdate.azure.hfl.dev/AccountsPrivateEndpointConnection,Microsoft.DeviceUpdate/accounts/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 devtestlab.azure.hfl.dev/Lab,Microsoft.DevTestLab/labs,conformance,azurerm_dev_test_lab,true,0,1,0,0,0,1,0,agrees
 devtestlab.azure.hfl.dev/LabsArtifactSource,Microsoft.DevTestLab/labs/artifactsources,conformance,,no Upjet resource,,,,,,,,
 devtestlab.azure.hfl.dev/LabsCost,Microsoft.DevTestLab/labs/costs,conformance,,no Upjet resource,,,,,,,,
@@ -727,6 +738,9 @@ signalrservice.azure.hfl.dev/WebPubSubPrivateEndpointConnection,Microsoft.Signal
 signalrservice.azure.hfl.dev/WebPubSubReplica,Microsoft.SignalRService/webPubSub/replicas,kind test (TestWebPubSubAndSignalRKinds),,no Upjet resource,,,,,,,,
 signalrservice.azure.hfl.dev/WebPubSubReplicasSharedPrivateLinkResource,Microsoft.SignalRService/webPubSub/replicas/sharedPrivateLinkResources,conformance,,no Upjet resource,,,,,,,,
 signalrservice.azure.hfl.dev/WebPubSubSharedPrivateLinkResource,Microsoft.SignalRService/webPubSub/sharedPrivateLinkResources,conformance,azurerm_web_pubsub_shared_private_link_resource,false,0,0,0,0,0,0,0,n/a (no provider path)
+solutions.azure.hfl.dev/Application,Microsoft.Solutions/applications,conformance,,no Upjet resource,,,,,,,,
+solutions.azure.hfl.dev/ApplicationDefinition,Microsoft.Solutions/applicationDefinitions,conformance,azurerm_managed_application_definition,true,0,1,0,0,0,1,0,agrees
+solutions.azure.hfl.dev/JitRequest,Microsoft.Solutions/jitRequests,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/InstancePool,Microsoft.Sql/instancePools,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ManagedInstancesAdministrator,Microsoft.Sql/managedInstances/administrators,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ManagedInstancesAdvancedThreatProtectionSetting,Microsoft.Sql/managedInstances/advancedThreatProtectionSettings,conformance,,no Upjet resource,,,,,,,,

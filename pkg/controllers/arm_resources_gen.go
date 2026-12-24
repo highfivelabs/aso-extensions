@@ -117,6 +117,9 @@ import (
 	dataprotection_customizations "github.com/highfivelabs/aso-extensions/apis/arm/dataprotection/customizations"
 	dataprotection_v20260701 "github.com/highfivelabs/aso-extensions/apis/arm/dataprotection/v20260701"
 	dataprotection_v20260701s "github.com/highfivelabs/aso-extensions/apis/arm/dataprotection/v20260701/storage"
+	datashare_customizations "github.com/highfivelabs/aso-extensions/apis/arm/datashare/customizations"
+	datashare_v20210801 "github.com/highfivelabs/aso-extensions/apis/arm/datashare/v20210801"
+	datashare_v20210801s "github.com/highfivelabs/aso-extensions/apis/arm/datashare/v20210801/storage"
 	dbformysql_customizations "github.com/highfivelabs/aso-extensions/apis/arm/dbformysql/customizations"
 	dbformysql_v20241230 "github.com/highfivelabs/aso-extensions/apis/arm/dbformysql/v20241230"
 	dbformysql_v20241230s "github.com/highfivelabs/aso-extensions/apis/arm/dbformysql/v20241230/storage"
@@ -136,6 +139,9 @@ import (
 	devices_v20230630s "github.com/highfivelabs/aso-extensions/apis/arm/devices/v20230630/storage"
 	devices_v20261101 "github.com/highfivelabs/aso-extensions/apis/arm/devices/v20261101"
 	devices_v20261101s "github.com/highfivelabs/aso-extensions/apis/arm/devices/v20261101/storage"
+	deviceupdate_customizations "github.com/highfivelabs/aso-extensions/apis/arm/deviceupdate/customizations"
+	deviceupdate_v20230701 "github.com/highfivelabs/aso-extensions/apis/arm/deviceupdate/v20230701"
+	deviceupdate_v20230701s "github.com/highfivelabs/aso-extensions/apis/arm/deviceupdate/v20230701/storage"
 	devtestlab_customizations "github.com/highfivelabs/aso-extensions/apis/arm/devtestlab/customizations"
 	devtestlab_v20180915 "github.com/highfivelabs/aso-extensions/apis/arm/devtestlab/v20180915"
 	devtestlab_v20180915s "github.com/highfivelabs/aso-extensions/apis/arm/devtestlab/v20180915/storage"
@@ -341,6 +347,9 @@ import (
 	signalrservice_customizations "github.com/highfivelabs/aso-extensions/apis/arm/signalrservice/customizations"
 	signalrservice_v20240301 "github.com/highfivelabs/aso-extensions/apis/arm/signalrservice/v20240301"
 	signalrservice_v20240301s "github.com/highfivelabs/aso-extensions/apis/arm/signalrservice/v20240301/storage"
+	solutions_customizations "github.com/highfivelabs/aso-extensions/apis/arm/solutions/customizations"
+	solutions_v20210701 "github.com/highfivelabs/aso-extensions/apis/arm/solutions/v20210701"
+	solutions_v20210701s "github.com/highfivelabs/aso-extensions/apis/arm/solutions/v20210701/storage"
 	sql_customizations "github.com/highfivelabs/aso-extensions/apis/arm/sql/customizations"
 	sql_v20250101 "github.com/highfivelabs/aso-extensions/apis/arm/sql/v20250101"
 	sql_v20250101s "github.com/highfivelabs/aso-extensions/apis/arm/sql/v20250101/storage"
@@ -2505,6 +2514,14 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(datafactory_v20180601.FactoriesTrigger)})
 	result = append(result, &registration.StorageType{Obj: new(dataprotection_v20260701.BackupVaultsBackupResourceGuardProxy)})
 	result = append(result, &registration.StorageType{Obj: new(dataprotection_v20260701.ResourceGuard)})
+	result = append(result, &registration.StorageType{Obj: new(datashare_v20210801.Account)})
+	result = append(result, &registration.StorageType{Obj: new(datashare_v20210801.AccountsShare)})
+	result = append(result, &registration.StorageType{Obj: new(datashare_v20210801.AccountsShareSubscription)})
+	result = append(result, &registration.StorageType{Obj: new(datashare_v20210801.AccountsShareSubscriptionsDataSetMapping)})
+	result = append(result, &registration.StorageType{Obj: new(datashare_v20210801.AccountsShareSubscriptionsTrigger)})
+	result = append(result, &registration.StorageType{Obj: new(datashare_v20210801.AccountsSharesDataSet)})
+	result = append(result, &registration.StorageType{Obj: new(datashare_v20210801.AccountsSharesInvitation)})
+	result = append(result, &registration.StorageType{Obj: new(datashare_v20210801.AccountsSharesSynchronizationSetting)})
 	result = append(result, &registration.StorageType{Obj: new(dbformysql_v20241230.FlexibleServersAdvancedThreatProtectionSetting)})
 	result = append(result, &registration.StorageType{Obj: new(dbformysql_v20241230.FlexibleServersPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{
@@ -2613,6 +2630,27 @@ func getKnownStorageTypes() []*registration.StorageType {
 	})
 	result = append(result, &registration.StorageType{Obj: new(devices_v20261101.ProvisioningServicesCertificate)})
 	result = append(result, &registration.StorageType{Obj: new(devices_v20261101.ProvisioningServicesPrivateEndpointConnection)})
+	result = append(result, &registration.StorageType{Obj: new(deviceupdate_v20230701.Account)})
+	result = append(result, &registration.StorageType{
+		Obj: new(deviceupdate_v20230701.AccountsInstance),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.diagnosticStorageProperties.connectionString",
+				Func: indexDeviceupdateAccountsInstanceConnectionString,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.diagnosticStorageProperties.connectionString",
+					},
+					&deviceupdate_v20230701.AccountsInstanceList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(deviceupdate_v20230701.AccountsPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(devtestlab_v20180915.Lab)})
 	result = append(result, &registration.StorageType{
 		Obj: new(devtestlab_v20180915.LabsArtifactSource),
@@ -4148,6 +4186,9 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(signalrservice_v20240301.WebPubSubReplica)})
 	result = append(result, &registration.StorageType{Obj: new(signalrservice_v20240301.WebPubSubReplicasSharedPrivateLinkResource)})
 	result = append(result, &registration.StorageType{Obj: new(signalrservice_v20240301.WebPubSubSharedPrivateLinkResource)})
+	result = append(result, &registration.StorageType{Obj: new(solutions_v20210701.Application)})
+	result = append(result, &registration.StorageType{Obj: new(solutions_v20210701.ApplicationDefinition)})
+	result = append(result, &registration.StorageType{Obj: new(solutions_v20210701.JitRequest)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.InstancePool)})
 	result = append(result, &registration.StorageType{
 		Obj: new(sql_v20250101.ManagedInstancesAdministrator),
@@ -5840,6 +5881,26 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(datafactory_v20180601s.FactoriesTrigger)})
 	result = append(result, &registration.KnownType{Obj: new(dataprotection_v20260701.BackupVaultsBackupResourceGuardProxy)}, &registration.KnownType{Obj: new(dataprotection_v20260701.ResourceGuard)})
 	result = append(result, &registration.KnownType{Obj: new(dataprotection_v20260701s.BackupVaultsBackupResourceGuardProxy)}, &registration.KnownType{Obj: new(dataprotection_v20260701s.ResourceGuard)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(datashare_v20210801.Account)},
+		&registration.KnownType{Obj: new(datashare_v20210801.AccountsShare)},
+		&registration.KnownType{Obj: new(datashare_v20210801.AccountsShareSubscription)},
+		&registration.KnownType{Obj: new(datashare_v20210801.AccountsShareSubscriptionsDataSetMapping)},
+		&registration.KnownType{Obj: new(datashare_v20210801.AccountsShareSubscriptionsTrigger)},
+		&registration.KnownType{Obj: new(datashare_v20210801.AccountsSharesDataSet)},
+		&registration.KnownType{Obj: new(datashare_v20210801.AccountsSharesInvitation)},
+		&registration.KnownType{Obj: new(datashare_v20210801.AccountsSharesSynchronizationSetting)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(datashare_v20210801s.Account)},
+		&registration.KnownType{Obj: new(datashare_v20210801s.AccountsShare)},
+		&registration.KnownType{Obj: new(datashare_v20210801s.AccountsShareSubscription)},
+		&registration.KnownType{Obj: new(datashare_v20210801s.AccountsShareSubscriptionsDataSetMapping)},
+		&registration.KnownType{Obj: new(datashare_v20210801s.AccountsShareSubscriptionsTrigger)},
+		&registration.KnownType{Obj: new(datashare_v20210801s.AccountsSharesDataSet)},
+		&registration.KnownType{Obj: new(datashare_v20210801s.AccountsSharesInvitation)},
+		&registration.KnownType{Obj: new(datashare_v20210801s.AccountsSharesSynchronizationSetting)})
 	result = append(result, &registration.KnownType{Obj: new(dbformysql_v20241230.FlexibleServersAdvancedThreatProtectionSetting)}, &registration.KnownType{Obj: new(dbformysql_v20241230.FlexibleServersPrivateEndpointConnection)})
 	result = append(result, &registration.KnownType{Obj: new(dbformysql_v20241230s.FlexibleServersAdvancedThreatProtectionSetting)}, &registration.KnownType{Obj: new(dbformysql_v20241230s.FlexibleServersPrivateEndpointConnection)})
 	result = append(
@@ -5924,6 +5985,16 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(devices_v20261101s.ProvisioningService)},
 		&registration.KnownType{Obj: new(devices_v20261101s.ProvisioningServicesCertificate)},
 		&registration.KnownType{Obj: new(devices_v20261101s.ProvisioningServicesPrivateEndpointConnection)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(deviceupdate_v20230701.Account)},
+		&registration.KnownType{Obj: new(deviceupdate_v20230701.AccountsInstance)},
+		&registration.KnownType{Obj: new(deviceupdate_v20230701.AccountsPrivateEndpointConnection)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(deviceupdate_v20230701s.Account)},
+		&registration.KnownType{Obj: new(deviceupdate_v20230701s.AccountsInstance)},
+		&registration.KnownType{Obj: new(deviceupdate_v20230701s.AccountsPrivateEndpointConnection)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(devtestlab_v20180915.Lab)},
@@ -6844,6 +6915,16 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(signalrservice_v20240301s.WebPubSubSharedPrivateLinkResource)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(solutions_v20210701.Application)},
+		&registration.KnownType{Obj: new(solutions_v20210701.ApplicationDefinition)},
+		&registration.KnownType{Obj: new(solutions_v20210701.JitRequest)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(solutions_v20210701s.Application)},
+		&registration.KnownType{Obj: new(solutions_v20210701s.ApplicationDefinition)},
+		&registration.KnownType{Obj: new(solutions_v20210701s.JitRequest)})
+	result = append(
+		result,
 		&registration.KnownType{Obj: new(sql_v20250101.InstancePool)},
 		&registration.KnownType{Obj: new(sql_v20250101.ManagedInstancesAdministrator)},
 		&registration.KnownType{Obj: new(sql_v20250101.ManagedInstancesAdvancedThreatProtectionSetting)},
@@ -7279,6 +7360,8 @@ func createScheme() *runtime.Scheme {
 	_ = datafactory_v20180601s.AddToScheme(scheme)
 	_ = dataprotection_v20260701.AddToScheme(scheme)
 	_ = dataprotection_v20260701s.AddToScheme(scheme)
+	_ = datashare_v20210801.AddToScheme(scheme)
+	_ = datashare_v20210801s.AddToScheme(scheme)
 	_ = dbformysql_v20241230.AddToScheme(scheme)
 	_ = dbformysql_v20241230s.AddToScheme(scheme)
 	_ = dbforpostgresql_v20221108.AddToScheme(scheme)
@@ -7293,6 +7376,8 @@ func createScheme() *runtime.Scheme {
 	_ = devices_v20230630s.AddToScheme(scheme)
 	_ = devices_v20261101.AddToScheme(scheme)
 	_ = devices_v20261101s.AddToScheme(scheme)
+	_ = deviceupdate_v20230701.AddToScheme(scheme)
+	_ = deviceupdate_v20230701s.AddToScheme(scheme)
 	_ = devtestlab_v20180915.AddToScheme(scheme)
 	_ = devtestlab_v20180915s.AddToScheme(scheme)
 	_ = digitaltwins_v20230131.AddToScheme(scheme)
@@ -7459,6 +7544,8 @@ func createScheme() *runtime.Scheme {
 	_ = servicebus_v20260101s.AddToScheme(scheme)
 	_ = signalrservice_v20240301.AddToScheme(scheme)
 	_ = signalrservice_v20240301s.AddToScheme(scheme)
+	_ = solutions_v20210701.AddToScheme(scheme)
+	_ = solutions_v20210701s.AddToScheme(scheme)
 	_ = sql_v20250101.AddToScheme(scheme)
 	_ = sql_v20250101s.AddToScheme(scheme)
 	_ = sqlvirtualmachine_v20231001.AddToScheme(scheme)
@@ -7768,6 +7855,14 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &datafactory_customizations.FactoriesTriggerExtension{})
 	result = append(result, &dataprotection_customizations.BackupVaultsBackupResourceGuardProxyExtension{})
 	result = append(result, &dataprotection_customizations.ResourceGuardExtension{})
+	result = append(result, &datashare_customizations.AccountExtension{})
+	result = append(result, &datashare_customizations.AccountsShareExtension{})
+	result = append(result, &datashare_customizations.AccountsShareSubscriptionExtension{})
+	result = append(result, &datashare_customizations.AccountsShareSubscriptionsDataSetMappingExtension{})
+	result = append(result, &datashare_customizations.AccountsShareSubscriptionsTriggerExtension{})
+	result = append(result, &datashare_customizations.AccountsSharesDataSetExtension{})
+	result = append(result, &datashare_customizations.AccountsSharesInvitationExtension{})
+	result = append(result, &datashare_customizations.AccountsSharesSynchronizationSettingExtension{})
 	result = append(result, &dbformysql_customizations.FlexibleServersAdvancedThreatProtectionSettingExtension{})
 	result = append(result, &dbformysql_customizations.FlexibleServersPrivateEndpointConnectionExtension{})
 	result = append(result, &dbforpostgresql_customizations.FlexibleServersPrivateEndpointConnectionExtension{})
@@ -7804,6 +7899,9 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &devices_customizations.ProvisioningServiceExtension{})
 	result = append(result, &devices_customizations.ProvisioningServicesCertificateExtension{})
 	result = append(result, &devices_customizations.ProvisioningServicesPrivateEndpointConnectionExtension{})
+	result = append(result, &deviceupdate_customizations.AccountExtension{})
+	result = append(result, &deviceupdate_customizations.AccountsInstanceExtension{})
+	result = append(result, &deviceupdate_customizations.AccountsPrivateEndpointConnectionExtension{})
 	result = append(result, &devtestlab_customizations.LabExtension{})
 	result = append(result, &devtestlab_customizations.LabsArtifactSourceExtension{})
 	result = append(result, &devtestlab_customizations.LabsCostExtension{})
@@ -8215,6 +8313,9 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &signalrservice_customizations.WebPubSubReplicaExtension{})
 	result = append(result, &signalrservice_customizations.WebPubSubReplicasSharedPrivateLinkResourceExtension{})
 	result = append(result, &signalrservice_customizations.WebPubSubSharedPrivateLinkResourceExtension{})
+	result = append(result, &solutions_customizations.ApplicationDefinitionExtension{})
+	result = append(result, &solutions_customizations.ApplicationExtension{})
+	result = append(result, &solutions_customizations.JitRequestExtension{})
 	result = append(result, &sql_customizations.InstancePoolExtension{})
 	result = append(result, &sql_customizations.ManagedInstancesAdministratorExtension{})
 	result = append(result, &sql_customizations.ManagedInstancesAdvancedThreatProtectionSettingExtension{})
@@ -11977,6 +12078,21 @@ func indexDevicesProvisioningServiceConnectionString(rawObj client.Object) []str
 		result = append(result, iotHubItem.ConnectionString.Index()...)
 	}
 	return result
+}
+
+// indexDeviceupdateAccountsInstanceConnectionString an index function for deviceupdate_v20230701.AccountsInstance .spec.diagnosticStorageProperties.connectionString
+func indexDeviceupdateAccountsInstanceConnectionString(rawObj client.Object) []string {
+	obj, ok := rawObj.(*deviceupdate_v20230701.AccountsInstance)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.DiagnosticStorageProperties == nil {
+		return nil
+	}
+	if obj.Spec.DiagnosticStorageProperties.ConnectionString == nil {
+		return nil
+	}
+	return obj.Spec.DiagnosticStorageProperties.ConnectionString.Index()
 }
 
 // indexDevtestlabLabsArtifactSourceSecurityToken an index function for devtestlab_v20180915.LabsArtifactSource .spec.securityToken

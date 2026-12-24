@@ -92,3 +92,6 @@ specification/vi
 specification/storagemover
 specification/fileshares
 specification/storagecache
+specification/datashare
+specification/deviceupdate
+specification/solutions
