@@ -204,9 +204,6 @@ spec:
                 type: string
               sharedKey:
                 description: 'SharedKey: Shared key of the cloud connection.'
-                type: string
-              sharedKeyFromSecret:
-                description: 'SharedKeyFromSecret: Shared key of the cloud connection.'
                 properties:
                   key:
                     description: Key is the key in the Kubernetes secret being referenced

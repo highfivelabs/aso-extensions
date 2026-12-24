@@ -1464,7 +1464,25 @@ func getKnownStorageTypes() []*registration.StorageType {
 	})
 	result = append(result, &registration.StorageType{Obj: new(app_v20250101.ManagedEnvironmentsManagedCertificate)})
 	result = append(result, &registration.StorageType{Obj: new(app_v20250202p.Builder)})
-	result = append(result, &registration.StorageType{Obj: new(app_v20250202p.BuildersBuild)})
+	result = append(result, &registration.StorageType{
+		Obj: new(app_v20250202p.BuildersBuild),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.configuration.preBuildSteps.httpGet.urlFromSecret",
+				Func: indexAppBuildersBuildUrlFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.configuration.preBuildSteps.httpGet.urlFromSecret",
+					},
+					&app_v20250202p.BuildersBuildList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(app_v20250202p.ContainerAppsResiliencyPolicy)})
 	result = append(result, &registration.StorageType{
 		Obj: new(app_v20251002p.ManagedEnvironment),
@@ -6403,8 +6421,8 @@ func getKnownStorageTypes() []*registration.StorageType {
 		Obj: new(hybridcloud_v20230101p.CloudConnection),
 		Indexes: []registration.Index{
 			{
-				Key:  ".spec.sharedKeyFromSecret",
-				Func: indexHybridcloudCloudConnectionSharedKeyFromSecret,
+				Key:  ".spec.sharedKey",
+				Func: indexHybridcloudCloudConnectionSharedKey,
 			},
 		},
 		Watches: []registration.Watch{
@@ -6412,7 +6430,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 				Type: &v1.Secret{},
 				MakeEventHandler: watchSecretsFactory(
 					[]string{
-						".spec.sharedKeyFromSecret",
+						".spec.sharedKey",
 					},
 					&hybridcloud_v20230101p.CloudConnectionList{}),
 			},
@@ -17431,6 +17449,28 @@ func indexAppAgentsConnectorDataSource(rawObj client.Object) []string {
 	return obj.Spec.Properties.DataSource.Index()
 }
 
+// indexAppBuildersBuildUrlFromSecret an index function for app_v20250202p.BuildersBuild .spec.configuration.preBuildSteps.httpGet.urlFromSecret
+func indexAppBuildersBuildUrlFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*app_v20250202p.BuildersBuild)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.Configuration == nil {
+		return nil
+	}
+	for _, preBuildStepItem := range obj.Spec.Configuration.PreBuildSteps {
+		if preBuildStepItem.HttpGet == nil {
+			continue
+		}
+		if preBuildStepItem.HttpGet.UrlFromSecret == nil {
+			continue
+		}
+		result = append(result, preBuildStepItem.HttpGet.UrlFromSecret.Index()...)
+	}
+	return result
+}
+
 // indexAppConnectedEnvironmentCertificatePassword an index function for app_v20260101.ConnectedEnvironment .spec.customDomainConfiguration.certificatePassword
 func indexAppConnectedEnvironmentCertificatePassword(rawObj client.Object) []string {
 	obj, ok := rawObj.(*app_v20260101.ConnectedEnvironment)
@@ -25905,16 +25945,16 @@ func indexGuestconfigurationGuestConfigurationAssignmentContentUriFromSecret(raw
 	return obj.Spec.Properties.GuestConfiguration.ContentUriFromSecret.Index()
 }
 
-// indexHybridcloudCloudConnectionSharedKeyFromSecret an index function for hybridcloud_v20230101p.CloudConnection .spec.sharedKeyFromSecret
-func indexHybridcloudCloudConnectionSharedKeyFromSecret(rawObj client.Object) []string {
+// indexHybridcloudCloudConnectionSharedKey an index function for hybridcloud_v20230101p.CloudConnection .spec.sharedKey
+func indexHybridcloudCloudConnectionSharedKey(rawObj client.Object) []string {
 	obj, ok := rawObj.(*hybridcloud_v20230101p.CloudConnection)
 	if !ok {
 		return nil
 	}
-	if obj.Spec.SharedKeyFromSecret == nil {
+	if obj.Spec.SharedKey == nil {
 		return nil
 	}
-	return obj.Spec.SharedKeyFromSecret.Index()
+	return obj.Spec.SharedKey.Index()
 }
 
 // indexHybridcomputeMachinesExtensionProtectedSettings an index function for hybridcompute_v20260901.MachinesExtension .spec.properties.protectedSettings

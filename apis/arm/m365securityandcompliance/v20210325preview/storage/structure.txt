@@ -6,7 +6,7 @@ APIVersion: Enum (1 value)
 
 EDMUploadPrivateEndpointConnection: Resource
 ├── Owner: m365securityandcompliance/v20210325preview.PrivateLinkServicesForEDMUpload
-├── Spec: Object (7 properties)
+├── Spec: Object (6 properties)
 │   ├── AzureName: string
 │   ├── OperatorSpec: *Object (3 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
@@ -19,8 +19,7 @@ EDMUploadPrivateEndpointConnection: Resource
 │   │   ├── Description: *string
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   └── Status: *string
-│   ├── PropertyBag: genruntime.PropertyBag
-│   └── ProvisioningState: *string
+│   └── PropertyBag: genruntime.PropertyBag
 └── Status: Object (9 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string
@@ -47,7 +46,7 @@ EDMUploadPrivateEndpointConnection: Resource
 
 M365ComplianceCenterPrivateEndpointConnection: Resource
 ├── Owner: m365securityandcompliance/v20210325preview.PrivateLinkServicesForM365ComplianceCenter
-├── Spec: Object (7 properties)
+├── Spec: Object (6 properties)
 │   ├── AzureName: string
 │   ├── OperatorSpec: *Object (3 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
@@ -60,8 +59,7 @@ M365ComplianceCenterPrivateEndpointConnection: Resource
 │   │   ├── Description: *string
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   └── Status: *string
-│   ├── PropertyBag: genruntime.PropertyBag
-│   └── ProvisioningState: *string
+│   └── PropertyBag: genruntime.PropertyBag
 └── Status: Object (9 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string
@@ -88,7 +86,7 @@ M365ComplianceCenterPrivateEndpointConnection: Resource
 
 M365SecurityCenterPrivateEndpointConnection: Resource
 ├── Owner: m365securityandcompliance/v20210325preview.PrivateLinkServicesForM365SecurityCenter
-├── Spec: Object (7 properties)
+├── Spec: Object (6 properties)
 │   ├── AzureName: string
 │   ├── OperatorSpec: *Object (3 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
@@ -101,8 +99,7 @@ M365SecurityCenterPrivateEndpointConnection: Resource
 │   │   ├── Description: *string
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   └── Status: *string
-│   ├── PropertyBag: genruntime.PropertyBag
-│   └── ProvisioningState: *string
+│   └── PropertyBag: genruntime.PropertyBag
 └── Status: Object (9 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string
@@ -129,7 +126,7 @@ M365SecurityCenterPrivateEndpointConnection: Resource
 
 MIPPolicySyncPrivateEndpointConnection: Resource
 ├── Owner: m365securityandcompliance/v20210325preview.PrivateLinkServicesForMIPPolicySync
-├── Spec: Object (7 properties)
+├── Spec: Object (6 properties)
 │   ├── AzureName: string
 │   ├── OperatorSpec: *Object (3 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
@@ -142,8 +139,7 @@ MIPPolicySyncPrivateEndpointConnection: Resource
 │   │   ├── Description: *string
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   └── Status: *string
-│   ├── PropertyBag: genruntime.PropertyBag
-│   └── ProvisioningState: *string
+│   └── PropertyBag: genruntime.PropertyBag
 └── Status: Object (9 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string
@@ -170,7 +166,7 @@ MIPPolicySyncPrivateEndpointConnection: Resource
 
 O365ManagementActivityAPIPrivateEndpointConnection: Resource
 ├── Owner: m365securityandcompliance/v20210325preview.PrivateLinkServicesForO365ManagementActivityAPI
-├── Spec: Object (7 properties)
+├── Spec: Object (6 properties)
 │   ├── AzureName: string
 │   ├── OperatorSpec: *Object (3 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
@@ -183,8 +179,7 @@ O365ManagementActivityAPIPrivateEndpointConnection: Resource
 │   │   ├── Description: *string
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   └── Status: *string
-│   ├── PropertyBag: genruntime.PropertyBag
-│   └── ProvisioningState: *string
+│   └── PropertyBag: genruntime.PropertyBag
 └── Status: Object (9 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string
@@ -787,7 +782,7 @@ PrivateLinkServicesForSCCPowershell: Resource
 
 SCCPowershellPrivateEndpointConnection: Resource
 ├── Owner: m365securityandcompliance/v20210325preview.PrivateLinkServicesForSCCPowershell
-├── Spec: Object (7 properties)
+├── Spec: Object (6 properties)
 │   ├── AzureName: string
 │   ├── OperatorSpec: *Object (3 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
@@ -800,8 +795,7 @@ SCCPowershellPrivateEndpointConnection: Resource
 │   │   ├── Description: *string
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   └── Status: *string
-│   ├── PropertyBag: genruntime.PropertyBag
-│   └── ProvisioningState: *string
+│   └── PropertyBag: genruntime.PropertyBag
 └── Status: Object (9 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string

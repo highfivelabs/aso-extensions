@@ -192,7 +192,6 @@ type EDMUploadPrivateEndpointConnection_Spec struct {
 	Owner                             *genruntime.KnownResourceReference `group:"m365securityandcompliance.azure.hfl.dev" json:"owner,omitempty" kind:"PrivateLinkServicesForEDMUpload"`
 	PrivateLinkServiceConnectionState *PrivateLinkServiceConnectionState `json:"privateLinkServiceConnectionState,omitempty"`
 	PropertyBag                       genruntime.PropertyBag             `json:"$propertyBag,omitempty"`
-	ProvisioningState                 *string                            `json:"provisioningState,omitempty"`
 }
 
 var _ genruntime.ConvertibleSpec = &EDMUploadPrivateEndpointConnection_Spec{}

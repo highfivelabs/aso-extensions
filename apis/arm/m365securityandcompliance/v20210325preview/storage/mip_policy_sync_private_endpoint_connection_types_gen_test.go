@@ -238,7 +238,6 @@ func MIPPolicySyncPrivateEndpointConnection_SpecGenerator() *rapid.Generator[MIP
 	genString := rapid.String()
 	operatorSpec := rapid.Ptr(MIPPolicySyncPrivateEndpointConnectionOperatorSpecGenerator(), true)
 	privateLinkServiceConnectionState := rapid.Ptr(PrivateLinkServiceConnectionStateGenerator(), true)
-	provisioningState := rapid.Ptr(rapid.String(), true)
 
 	mipPolicySyncPrivateEndpointConnection_SpecGenerator = rapid.Custom(func(t *rapid.T) MIPPolicySyncPrivateEndpointConnection_Spec {
 		var result MIPPolicySyncPrivateEndpointConnection_Spec
@@ -246,7 +245,6 @@ func MIPPolicySyncPrivateEndpointConnection_SpecGenerator() *rapid.Generator[MIP
 		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
 		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
 		result.PrivateLinkServiceConnectionState = privateLinkServiceConnectionState.Draw(t, "PrivateLinkServiceConnectionState")
-		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
 		return result
 	})
 

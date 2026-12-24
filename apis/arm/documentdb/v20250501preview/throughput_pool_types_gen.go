@@ -281,9 +281,6 @@ type ThroughputPool_Spec struct {
 	// reference to a resources.azure.com/ResourceGroup resource
 	Owner *genruntime.KnownResourceReference `group:"resources.azure.com" json:"owner,omitempty" kind:"ResourceGroup"`
 
-	// ProvisioningState: A provisioning state of the ThroughputPool.
-	ProvisioningState *ThroughputpoolProvisioningState `json:"provisioningState,omitempty"`
-
 	// Tags: Resource tags.
 	Tags map[string]string `json:"tags,omitempty"`
 }
@@ -307,18 +304,12 @@ func (pool *ThroughputPool_Spec) ConvertToARM(resolved genruntime.ConvertToARMRe
 	result.Name = resolved.Name
 
 	// Set property "Properties":
-	if pool.MaxThroughput != nil || pool.ProvisioningState != nil {
+	if pool.MaxThroughput != nil {
 		result.Properties = &arm.ThroughputPoolProperties{}
 	}
 	if pool.MaxThroughput != nil {
 		maxThroughput := *pool.MaxThroughput
 		result.Properties.MaxThroughput = &maxThroughput
-	}
-	if pool.ProvisioningState != nil {
-		var temp string
-		temp = string(*pool.ProvisioningState)
-		provisioningState := arm.ThroughputpoolProvisioningState(temp)
-		result.Properties.ProvisioningState = &provisioningState
 	}
 
 	// Set property "Tags":
@@ -367,17 +358,6 @@ func (pool *ThroughputPool_Spec) PopulateFromARM(owner genruntime.ArbitraryOwner
 	pool.Owner = &genruntime.KnownResourceReference{
 		Name:  owner.Name,
 		ARMID: owner.ARMID,
-	}
-
-	// Set property "ProvisioningState":
-	// copying flattened property:
-	if typedInput.Properties != nil {
-		if typedInput.Properties.ProvisioningState != nil {
-			var temp string
-			temp = string(*typedInput.Properties.ProvisioningState)
-			provisioningState := ThroughputpoolProvisioningState(temp)
-			pool.ProvisioningState = &provisioningState
-		}
 	}
 
 	// Set property "Tags":
@@ -474,15 +454,6 @@ func (pool *ThroughputPool_Spec) AssignProperties_From_ThroughputPool_Spec(sourc
 		pool.Owner = nil
 	}
 
-	// ProvisioningState
-	if source.ProvisioningState != nil {
-		provisioningState := *source.ProvisioningState
-		provisioningStateTemp := genruntime.ToEnum(provisioningState, throughputpoolProvisioningState_Values)
-		pool.ProvisioningState = &provisioningStateTemp
-	} else {
-		pool.ProvisioningState = nil
-	}
-
 	// Tags
 	pool.Tags = genruntime.CloneMapOfStringToString(source.Tags)
 
@@ -527,14 +498,6 @@ func (pool *ThroughputPool_Spec) AssignProperties_To_ThroughputPool_Spec(destina
 		destination.Owner = nil
 	}
 
-	// ProvisioningState
-	if pool.ProvisioningState != nil {
-		provisioningState := string(*pool.ProvisioningState)
-		destination.ProvisioningState = &provisioningState
-	} else {
-		destination.ProvisioningState = nil
-	}
-
 	// Tags
 	destination.Tags = genruntime.CloneMapOfStringToString(pool.Tags)
 
@@ -557,14 +520,6 @@ func (pool *ThroughputPool_Spec) Initialize_From_ThroughputPool_STATUS(source *T
 
 	// MaxThroughput
 	pool.MaxThroughput = genruntime.ClonePointerToInt(source.MaxThroughput)
-
-	// ProvisioningState
-	if source.ProvisioningState != nil {
-		provisioningState := genruntime.ToEnum(string(*source.ProvisioningState), throughputpoolProvisioningState_Values)
-		pool.ProvisioningState = &provisioningState
-	} else {
-		pool.ProvisioningState = nil
-	}
 
 	// Tags
 	pool.Tags = genruntime.CloneMapOfStringToString(source.Tags)
@@ -1104,25 +1059,6 @@ func (operator *ThroughputPoolOperatorSpec) AssignProperties_To_ThroughputPoolOp
 
 	// No error
 	return nil
-}
-
-// The provisioning state of the resource.
-// +kubebuilder:validation:Enum={"Canceled","Failed","Succeeded","Updating"}
-type ThroughputpoolProvisioningState string
-
-const (
-	ThroughputpoolProvisioningState_Canceled  = ThroughputpoolProvisioningState("Canceled")
-	ThroughputpoolProvisioningState_Failed    = ThroughputpoolProvisioningState("Failed")
-	ThroughputpoolProvisioningState_Succeeded = ThroughputpoolProvisioningState("Succeeded")
-	ThroughputpoolProvisioningState_Updating  = ThroughputpoolProvisioningState("Updating")
-)
-
-// Mapping from string to ThroughputpoolProvisioningState
-var throughputpoolProvisioningState_Values = map[string]ThroughputpoolProvisioningState{
-	"canceled":  ThroughputpoolProvisioningState_Canceled,
-	"failed":    ThroughputpoolProvisioningState_Failed,
-	"succeeded": ThroughputpoolProvisioningState_Succeeded,
-	"updating":  ThroughputpoolProvisioningState_Updating,
 }
 
 // The provisioning state of the resource.

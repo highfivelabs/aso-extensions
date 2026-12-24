@@ -274,9 +274,6 @@ type ThroughputPoolsThroughputPoolAccount_Spec struct {
 	// controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
 	// reference to a documentdb.azure.hfl.dev/ThroughputPool resource
 	Owner *genruntime.KnownResourceReference `group:"documentdb.azure.hfl.dev" json:"owner,omitempty" kind:"ThroughputPool"`
-
-	// ProvisioningState: A provisioning state of the ThroughputPool Account.
-	ProvisioningState *ThroughputpoolProvisioningState `json:"provisioningState,omitempty"`
 }
 
 var _ genruntime.ARMTransformer = &ThroughputPoolsThroughputPoolAccount_Spec{}
@@ -292,9 +289,7 @@ func (account *ThroughputPoolsThroughputPoolAccount_Spec) ConvertToARM(resolved 
 	result.Name = resolved.Name
 
 	// Set property "Properties":
-	if account.AccountLocation != nil ||
-		account.AccountResourceIdentifierReference != nil ||
-		account.ProvisioningState != nil {
+	if account.AccountLocation != nil || account.AccountResourceIdentifierReference != nil {
 		result.Properties = &arm.ThroughputPoolAccountProperties{}
 	}
 	if account.AccountLocation != nil {
@@ -308,12 +303,6 @@ func (account *ThroughputPoolsThroughputPoolAccount_Spec) ConvertToARM(resolved 
 		}
 		accountResourceIdentifier := accountResourceIdentifierARMID
 		result.Properties.AccountResourceIdentifier = &accountResourceIdentifier
-	}
-	if account.ProvisioningState != nil {
-		var temp string
-		temp = string(*account.ProvisioningState)
-		provisioningState := arm.ThroughputpoolProvisioningState(temp)
-		result.Properties.ProvisioningState = &provisioningState
 	}
 	return result, nil
 }
@@ -350,17 +339,6 @@ func (account *ThroughputPoolsThroughputPoolAccount_Spec) PopulateFromARM(owner 
 	account.Owner = &genruntime.KnownResourceReference{
 		Name:  owner.Name,
 		ARMID: owner.ARMID,
-	}
-
-	// Set property "ProvisioningState":
-	// copying flattened property:
-	if typedInput.Properties != nil {
-		if typedInput.Properties.ProvisioningState != nil {
-			var temp string
-			temp = string(*typedInput.Properties.ProvisioningState)
-			provisioningState := ThroughputpoolProvisioningState(temp)
-			account.ProvisioningState = &provisioningState
-		}
 	}
 
 	// No error
@@ -454,15 +432,6 @@ func (account *ThroughputPoolsThroughputPoolAccount_Spec) AssignProperties_From_
 		account.Owner = nil
 	}
 
-	// ProvisioningState
-	if source.ProvisioningState != nil {
-		provisioningState := *source.ProvisioningState
-		provisioningStateTemp := genruntime.ToEnum(provisioningState, throughputpoolProvisioningState_Values)
-		account.ProvisioningState = &provisioningStateTemp
-	} else {
-		account.ProvisioningState = nil
-	}
-
 	// No error
 	return nil
 }
@@ -509,14 +478,6 @@ func (account *ThroughputPoolsThroughputPoolAccount_Spec) AssignProperties_To_Th
 		destination.Owner = nil
 	}
 
-	// ProvisioningState
-	if account.ProvisioningState != nil {
-		provisioningState := string(*account.ProvisioningState)
-		destination.ProvisioningState = &provisioningState
-	} else {
-		destination.ProvisioningState = nil
-	}
-
 	// Update the property bag
 	if len(propertyBag) > 0 {
 		destination.PropertyBag = propertyBag
@@ -533,14 +494,6 @@ func (account *ThroughputPoolsThroughputPoolAccount_Spec) Initialize_From_Throug
 
 	// AccountLocation
 	account.AccountLocation = genruntime.ClonePointerToString(source.AccountLocation)
-
-	// ProvisioningState
-	if source.ProvisioningState != nil {
-		provisioningState := genruntime.ToEnum(string(*source.ProvisioningState), throughputpoolProvisioningState_Values)
-		account.ProvisioningState = &provisioningState
-	} else {
-		account.ProvisioningState = nil
-	}
 
 	// No error
 	return nil

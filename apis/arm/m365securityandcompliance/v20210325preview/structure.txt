@@ -6,24 +6,19 @@ APIVersion: Enum (1 value)
 
 EDMUploadPrivateEndpointConnection: Resource
 ├── Owner: PrivateLinkServicesForEDMUpload
-├── Spec: Object (5 properties)
+├── Spec: Object (4 properties)
 │   ├── AzureName: string
 │   ├── OperatorSpec: *Object (2 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── Owner: *genruntime.KnownResourceReference
-│   ├── PrivateLinkServiceConnectionState: *Object (3 properties)
-│   │   ├── ActionsRequired: *string
-│   │   ├── Description: *string
-│   │   └── Status: *Enum (3 values)
-│   │       ├── "Approved"
-│   │       ├── "Pending"
-│   │       └── "Rejected"
-│   └── ProvisioningState: *Enum (4 values)
-│       ├── "Creating"
-│       ├── "Deleting"
-│       ├── "Failed"
-│       └── "Succeeded"
+│   └── PrivateLinkServiceConnectionState: *Object (3 properties)
+│       ├── ActionsRequired: *string
+│       ├── Description: *string
+│       └── Status: *Enum (3 values)
+│           ├── "Approved"
+│           ├── "Pending"
+│           └── "Rejected"
 └── Status: Object (8 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string
@@ -61,24 +56,19 @@ EDMUploadPrivateEndpointConnection: Resource
 
 M365ComplianceCenterPrivateEndpointConnection: Resource
 ├── Owner: PrivateLinkServicesForM365ComplianceCenter
-├── Spec: Object (5 properties)
+├── Spec: Object (4 properties)
 │   ├── AzureName: string
 │   ├── OperatorSpec: *Object (2 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── Owner: *genruntime.KnownResourceReference
-│   ├── PrivateLinkServiceConnectionState: *Object (3 properties)
-│   │   ├── ActionsRequired: *string
-│   │   ├── Description: *string
-│   │   └── Status: *Enum (3 values)
-│   │       ├── "Approved"
-│   │       ├── "Pending"
-│   │       └── "Rejected"
-│   └── ProvisioningState: *Enum (4 values)
-│       ├── "Creating"
-│       ├── "Deleting"
-│       ├── "Failed"
-│       └── "Succeeded"
+│   └── PrivateLinkServiceConnectionState: *Object (3 properties)
+│       ├── ActionsRequired: *string
+│       ├── Description: *string
+│       └── Status: *Enum (3 values)
+│           ├── "Approved"
+│           ├── "Pending"
+│           └── "Rejected"
 └── Status: Object (8 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string
@@ -116,24 +106,19 @@ M365ComplianceCenterPrivateEndpointConnection: Resource
 
 M365SecurityCenterPrivateEndpointConnection: Resource
 ├── Owner: PrivateLinkServicesForM365SecurityCenter
-├── Spec: Object (5 properties)
+├── Spec: Object (4 properties)
 │   ├── AzureName: string
 │   ├── OperatorSpec: *Object (2 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── Owner: *genruntime.KnownResourceReference
-│   ├── PrivateLinkServiceConnectionState: *Object (3 properties)
-│   │   ├── ActionsRequired: *string
-│   │   ├── Description: *string
-│   │   └── Status: *Enum (3 values)
-│   │       ├── "Approved"
-│   │       ├── "Pending"
-│   │       └── "Rejected"
-│   └── ProvisioningState: *Enum (4 values)
-│       ├── "Creating"
-│       ├── "Deleting"
-│       ├── "Failed"
-│       └── "Succeeded"
+│   └── PrivateLinkServiceConnectionState: *Object (3 properties)
+│       ├── ActionsRequired: *string
+│       ├── Description: *string
+│       └── Status: *Enum (3 values)
+│           ├── "Approved"
+│           ├── "Pending"
+│           └── "Rejected"
 └── Status: Object (8 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string
@@ -171,24 +156,19 @@ M365SecurityCenterPrivateEndpointConnection: Resource
 
 MIPPolicySyncPrivateEndpointConnection: Resource
 ├── Owner: PrivateLinkServicesForMIPPolicySync
-├── Spec: Object (5 properties)
+├── Spec: Object (4 properties)
 │   ├── AzureName: string
 │   ├── OperatorSpec: *Object (2 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── Owner: *genruntime.KnownResourceReference
-│   ├── PrivateLinkServiceConnectionState: *Object (3 properties)
-│   │   ├── ActionsRequired: *string
-│   │   ├── Description: *string
-│   │   └── Status: *Enum (3 values)
-│   │       ├── "Approved"
-│   │       ├── "Pending"
-│   │       └── "Rejected"
-│   └── ProvisioningState: *Enum (4 values)
-│       ├── "Creating"
-│       ├── "Deleting"
-│       ├── "Failed"
-│       └── "Succeeded"
+│   └── PrivateLinkServiceConnectionState: *Object (3 properties)
+│       ├── ActionsRequired: *string
+│       ├── Description: *string
+│       └── Status: *Enum (3 values)
+│           ├── "Approved"
+│           ├── "Pending"
+│           └── "Rejected"
 └── Status: Object (8 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string
@@ -226,24 +206,19 @@ MIPPolicySyncPrivateEndpointConnection: Resource
 
 O365ManagementActivityAPIPrivateEndpointConnection: Resource
 ├── Owner: PrivateLinkServicesForO365ManagementActivityAPI
-├── Spec: Object (5 properties)
+├── Spec: Object (4 properties)
 │   ├── AzureName: string
 │   ├── OperatorSpec: *Object (2 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── Owner: *genruntime.KnownResourceReference
-│   ├── PrivateLinkServiceConnectionState: *Object (3 properties)
-│   │   ├── ActionsRequired: *string
-│   │   ├── Description: *string
-│   │   └── Status: *Enum (3 values)
-│   │       ├── "Approved"
-│   │       ├── "Pending"
-│   │       └── "Rejected"
-│   └── ProvisioningState: *Enum (4 values)
-│       ├── "Creating"
-│       ├── "Deleting"
-│       ├── "Failed"
-│       └── "Succeeded"
+│   └── PrivateLinkServiceConnectionState: *Object (3 properties)
+│       ├── ActionsRequired: *string
+│       ├── Description: *string
+│       └── Status: *Enum (3 values)
+│           ├── "Approved"
+│           ├── "Pending"
+│           └── "Rejected"
 └── Status: Object (8 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string
@@ -971,24 +946,19 @@ PrivateLinkServicesForSCCPowershell: Resource
 
 SCCPowershellPrivateEndpointConnection: Resource
 ├── Owner: PrivateLinkServicesForSCCPowershell
-├── Spec: Object (5 properties)
+├── Spec: Object (4 properties)
 │   ├── AzureName: string
 │   ├── OperatorSpec: *Object (2 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── Owner: *genruntime.KnownResourceReference
-│   ├── PrivateLinkServiceConnectionState: *Object (3 properties)
-│   │   ├── ActionsRequired: *string
-│   │   ├── Description: *string
-│   │   └── Status: *Enum (3 values)
-│   │       ├── "Approved"
-│   │       ├── "Pending"
-│   │       └── "Rejected"
-│   └── ProvisioningState: *Enum (4 values)
-│       ├── "Creating"
-│       ├── "Deleting"
-│       ├── "Failed"
-│       └── "Succeeded"
+│   └── PrivateLinkServiceConnectionState: *Object (3 properties)
+│       ├── ActionsRequired: *string
+│       ├── Description: *string
+│       └── Status: *Enum (3 values)
+│           ├── "Approved"
+│           ├── "Pending"
+│           └── "Rejected"
 └── Status: Object (8 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string
