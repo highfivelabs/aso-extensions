@@ -1,5 +1,5 @@
 diff --git a/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go b/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
-index b9033b1..0047f3f 100644
+index b9033b1..0636bd4 100644
 --- a/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
 +++ b/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
 @@ -422,6 +422,42 @@ func (r *azureDeploymentReconcilerInstance) BeginCreateOrUpdateResource(
@@ -45,7 +45,18 @@ index b9033b1..0047f3f 100644
  	// Modified by High Five Labs: with a Differ, the resource is read first
  	// and no PUT is sent when Azure already holds what it would send (an
  	// adoption, a resync, a change of operatorSpec only). The rest of a
-@@ -468,6 +504,11 @@ func (r *azureDeploymentReconcilerInstance) BeginCreateOrUpdateResource(
+@@ -431,7 +467,9 @@ func (r *azureDeploymentReconcilerInstance) BeginCreateOrUpdateResource(
+ 	// applied (AppliedHashAnnotation): a body that changed since is always
+ 	// sent. With no body recorded (an adoption, an object older than this),
+ 	// the read alone decides.
+-	if r.Differ != nil && genruntime.ResourceOperationGet.IsSupportedBy(r.Obj) {
++	// Not for a kind created once: it gets here only when Azure has none, or
++	// has one that ended without success, which matches and is not made.
++	if r.Differ != nil && !createdOnce && genruntime.ResourceOperationGet.IsSupportedBy(r.Obj) {
+ 		hash, hashErr := bodyHash(armResource)
+ 		if hashErr != nil {
+ 			return ctrl.Result{}, hashErr
+@@ -468,6 +506,11 @@ func (r *azureDeploymentReconcilerInstance) BeginCreateOrUpdateResource(
  		return ctrl.Result{}, r.handleCreateOrUpdateFailed(err)
  	}
  
@@ -57,7 +68,7 @@ index b9033b1..0047f3f 100644
  	r.Log.V(Status).Info("Successfully sent resource to Azure", "id", armResource.GetID())
  	r.Recorder.Eventf(r.Obj, v1.EventTypeNormal, string(CreateOrUpdateActionBeginCreation), "Successfully sent resource to Azure with ID %q", armResource.GetID())
  
-@@ -508,6 +549,50 @@ func bodyHash(armResource genruntime.ARMResource) (string, error) {
+@@ -508,6 +551,50 @@ func bodyHash(armResource genruntime.ARMResource) (string, error) {
  	return hex.EncodeToString(sum[:]), nil
  }
  
