@@ -993,35 +993,6 @@ func (setting *ServersDevOpsAuditingSetting_STATUS) AssignProperties_To_ServersD
 	return nil
 }
 
-// Specifies the state of the audit. If state is Enabled, storageEndpoint or isAzureMonitorTargetEnabled are required.
-// +kubebuilder:validation:Enum={"Disabled","Enabled"}
-type BlobAuditingPolicyState string
-
-const (
-	BlobAuditingPolicyState_Disabled = BlobAuditingPolicyState("Disabled")
-	BlobAuditingPolicyState_Enabled  = BlobAuditingPolicyState("Enabled")
-)
-
-// Mapping from string to BlobAuditingPolicyState
-var blobAuditingPolicyState_Values = map[string]BlobAuditingPolicyState{
-	"disabled": BlobAuditingPolicyState_Disabled,
-	"enabled":  BlobAuditingPolicyState_Enabled,
-}
-
-// Specifies the state of the audit. If state is Enabled, storageEndpoint or isAzureMonitorTargetEnabled are required.
-type BlobAuditingPolicyState_STATUS string
-
-const (
-	BlobAuditingPolicyState_STATUS_Disabled = BlobAuditingPolicyState_STATUS("Disabled")
-	BlobAuditingPolicyState_STATUS_Enabled  = BlobAuditingPolicyState_STATUS("Enabled")
-)
-
-// Mapping from string to BlobAuditingPolicyState_STATUS
-var blobAuditingPolicyState_STATUS_Values = map[string]BlobAuditingPolicyState_STATUS{
-	"disabled": BlobAuditingPolicyState_STATUS_Disabled,
-	"enabled":  BlobAuditingPolicyState_STATUS_Enabled,
-}
-
 // Details for configuring operator behavior. Fields in this struct are interpreted by the operator directly rather than being passed to Azure
 type ServersDevOpsAuditingSettingOperatorSpec struct {
 	// ConfigMapExpressions: configures where to place operator written dynamic ConfigMaps (created with CEL expressions).

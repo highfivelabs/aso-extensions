@@ -1,12 +1,17 @@
 # Device Update for IoT Hub (Microsoft.DeviceUpdate, 2023-07-01, the newest
 # stable version): accounts, their instances and private endpoint connections.
+# And an instance's update instances (2026-11-02-preview, f164).
 # Azure Service Operator has none of it (docs/plan.md f109,
 # docs/coverage/foundation.md row t21p). Owned by a resource group and our
 # Account.
 #
 # Not here: accounts/privateEndpointConnectionProxies (made by Azure's network
-# provider, not by a person) and updateInstances (preview only).
+# provider, not by a person).
 typeFilters:
+  - action: include
+    group: deviceupdate
+    version: v20261102preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f164)
   - action: include
     group: deviceupdate
     version: v20230701
@@ -43,3 +48,8 @@ groupModelConfiguration:
     Encryption:
       UserAssignedIdentity:
         $referenceType: arm # the identity that reads the key
+  2026-11-02-preview:
+    # Device Update for the device registry. Preview only (f164).
+    UpdateInstance:
+      $exportAs: UpdateInstance
+      $supportedFrom: v0.1.0

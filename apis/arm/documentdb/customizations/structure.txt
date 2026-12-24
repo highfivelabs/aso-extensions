@@ -55,3 +55,7 @@ MongoClustersPrivateEndpointConnectionExtension: Object (0 properties)
 
 MongoClustersUserExtension: Object (0 properties)
 
+ThroughputPoolExtension: Object (0 properties)
+
+ThroughputPoolsThroughputPoolAccountExtension: Object (0 properties)
+

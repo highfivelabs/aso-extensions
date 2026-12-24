@@ -1,0 +1,74 @@
+# Billing benefits (Microsoft.BillingBenefits, 2026-06-01, the newest
+# stable version): credits and their sources,
+# discounts, free services, commitments to spend (MACC), reservations and savings plans. Azure Service Operator has none of it (docs/plan.md f140).
+# Owned by a resource group and our Credit.
+typeFilters:
+  - action: include
+    group: billingbenefits
+    version: v20260601
+    because: the newest stable version
+  - action: prune
+    group: billingbenefits
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-06-01:
+    ConditionalCredit:
+      $exportAs: ConditionalCredit
+      $supportedFrom: v0.1.0
+    Credit:
+      $exportAs: Credit
+      $supportedFrom: v0.1.0
+    Credits_Source:
+      $exportAs: CreditsSource
+      $supportedFrom: v0.1.0
+    Discount:
+      $exportAs: Discount
+      $supportedFrom: v0.1.0
+    FreeService:
+      $exportAs: FreeService
+      $supportedFrom: v0.1.0
+    Macc:
+      $exportAs: Macc
+      $supportedFrom: v0.1.0
+    ConditionalCredit_Spec:
+      ManagedBy:
+        $referenceType: simple # the resource that manages this one, in Azure's own words
+    Credit_Spec:
+      ManagedBy:
+        $referenceType: simple # the resource that manages this one, in Azure's own words
+    Credits_Source_Spec:
+      ManagedBy:
+        $referenceType: simple # the resource that manages this one, in Azure's own words
+    Discount_Spec:
+      ManagedBy:
+        $referenceType: simple # the resource that manages this one, in Azure's own words
+    FreeService_Spec:
+      ManagedBy:
+        $referenceType: simple # the resource that manages this one, in Azure's own words
+    Macc_Spec:
+      ManagedBy:
+        $referenceType: simple # the resource that manages this one, in Azure's own words
+    # A reservation and a savings plan (f149): creating the object buys one, for one
+    # or more years. The PUT is sent once (generator/write-once.txt and a
+    # CreatedOnce extension). There is no DELETE: detach-on-delete.
+    ReservationOrderAlias:
+      $exportAs: ReservationOrderAlias
+      $supportedFrom: v0.1.0
+    SavingsPlanOrderAlias:
+      $exportAs: SavingsPlanOrderAlias
+      $supportedFrom: v0.1.0
+    ReservationOrderAliasRequestProperties:
+      BillingScopeId:
+        $referenceType: arm # the subscription that pays
+    SavingsPlanOrderAliasProperties:
+      BillingScopeId:
+        $referenceType: arm # the subscription that pays
+    AppliedScopeProperties:
+      ManagementGroupId:
+        $referenceType: arm # our ManagementGroup
+      SubscriptionId:
+        $referenceType: arm # a subscription
+      ResourceGroupId:
+        $referenceType: arm # ASO's ResourceGroup
+      TenantId:
+        $referenceType: simple # a tenant's identifier

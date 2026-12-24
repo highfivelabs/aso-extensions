@@ -27,27 +27,6 @@ type VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS struct {
 	Type *string `json:"type,omitempty"`
 }
 
-// Metadata pertaining to creation and last modification of the resource.
-type SystemData_STATUS struct {
-	// CreatedAt: The timestamp of resource creation (UTC).
-	CreatedAt *string `json:"createdAt,omitempty"`
-
-	// CreatedBy: The identity that created the resource.
-	CreatedBy *string `json:"createdBy,omitempty"`
-
-	// CreatedByType: The type of identity that created the resource.
-	CreatedByType *SystemData_CreatedByType_STATUS `json:"createdByType,omitempty"`
-
-	// LastModifiedAt: The timestamp of resource last modification (UTC)
-	LastModifiedAt *string `json:"lastModifiedAt,omitempty"`
-
-	// LastModifiedBy: The identity that last modified the resource.
-	LastModifiedBy *string `json:"lastModifiedBy,omitempty"`
-
-	// LastModifiedByType: The type of identity that last modified the resource.
-	LastModifiedByType *SystemData_LastModifiedByType_STATUS `json:"lastModifiedByType,omitempty"`
-}
-
 // Describes the properties of a Virtual Machine run command.
 type VirtualMachineRunCommandProperties_STATUS struct {
 	// AsyncExecution: Optional. If set to true, provisioning will complete as soon as the script starts and will not wait for
@@ -61,11 +40,6 @@ type VirtualMachineRunCommandProperties_STATUS struct {
 	// https://aka.ms/RunCommandManaged
 	ErrorBlobManagedIdentity *RunCommandManagedIdentity_STATUS `json:"errorBlobManagedIdentity,omitempty"`
 
-	// ErrorBlobUri: Specifies the Azure storage blob where script error stream will be uploaded. Use a SAS URI with read,
-	// append, create, write access OR use managed identity to provide the VM access to the blob. Refer
-	// errorBlobManagedIdentity parameter.
-	ErrorBlobUri *string `json:"errorBlobUri,omitempty"`
-
 	// InstanceView: The virtual machine run command instance view.
 	InstanceView *VirtualMachineRunCommandInstanceView_STATUS `json:"instanceView,omitempty"`
 
@@ -76,16 +50,8 @@ type VirtualMachineRunCommandProperties_STATUS struct {
 	// https://aka.ms/RunCommandManaged
 	OutputBlobManagedIdentity *RunCommandManagedIdentity_STATUS `json:"outputBlobManagedIdentity,omitempty"`
 
-	// OutputBlobUri: Specifies the Azure storage blob where script output stream will be uploaded. Use a SAS URI with read,
-	// append, create, write access OR use managed identity to provide the VM access to the blob. Refer
-	// outputBlobManagedIdentity parameter.
-	OutputBlobUri *string `json:"outputBlobUri,omitempty"`
-
 	// Parameters: The parameters used by the script.
 	Parameters []RunCommandInputParameter_STATUS `json:"parameters,omitempty"`
-
-	// ProtectedParameters: The parameters used by the script.
-	ProtectedParameters []RunCommandInputParameter_STATUS `json:"protectedParameters,omitempty"`
 
 	// ProvisioningState: The provisioning state, which only appears in the response. If treatFailureAsDeploymentFailure set to
 	// true, any failure in the script will fail the deployment and ProvisioningState will be marked as Failed. If
@@ -94,9 +60,6 @@ type VirtualMachineRunCommandProperties_STATUS struct {
 	// view of run command in case of script failures to see executionMessage, output, error:
 	// https://aka.ms/runcommandmanaged#get-execution-status-and-results
 	ProvisioningState *string `json:"provisioningState,omitempty"`
-
-	// RunAsPassword: Specifies the user account password on the VM when executing the run command.
-	RunAsPassword *string `json:"runAsPassword,omitempty"`
 
 	// RunAsUser: Specifies the user account on the VM when executing the run command.
 	RunAsUser *string `json:"runAsUser,omitempty"`
@@ -119,9 +82,6 @@ type VirtualMachineRunCommandProperties_STATUS struct {
 type RunCommandInputParameter_STATUS struct {
 	// Name: The run command parameter name.
 	Name *string `json:"name,omitempty"`
-
-	// Value: The run command parameter value.
-	Value *string `json:"value,omitempty"`
 }
 
 // Contains clientId or objectId (use only one, not both) of a user-assigned managed identity that has access to storage
@@ -136,40 +96,6 @@ type RunCommandManagedIdentity_STATUS struct {
 
 	// ObjectId: Object Id (GUID value) of the user-assigned managed identity. ClientId should not be used if this is provided.
 	ObjectId *string `json:"objectId,omitempty"`
-}
-
-type SystemData_CreatedByType_STATUS string
-
-const (
-	SystemData_CreatedByType_STATUS_Application     = SystemData_CreatedByType_STATUS("Application")
-	SystemData_CreatedByType_STATUS_Key             = SystemData_CreatedByType_STATUS("Key")
-	SystemData_CreatedByType_STATUS_ManagedIdentity = SystemData_CreatedByType_STATUS("ManagedIdentity")
-	SystemData_CreatedByType_STATUS_User            = SystemData_CreatedByType_STATUS("User")
-)
-
-// Mapping from string to SystemData_CreatedByType_STATUS
-var systemData_CreatedByType_STATUS_Values = map[string]SystemData_CreatedByType_STATUS{
-	"application":     SystemData_CreatedByType_STATUS_Application,
-	"key":             SystemData_CreatedByType_STATUS_Key,
-	"managedidentity": SystemData_CreatedByType_STATUS_ManagedIdentity,
-	"user":            SystemData_CreatedByType_STATUS_User,
-}
-
-type SystemData_LastModifiedByType_STATUS string
-
-const (
-	SystemData_LastModifiedByType_STATUS_Application     = SystemData_LastModifiedByType_STATUS("Application")
-	SystemData_LastModifiedByType_STATUS_Key             = SystemData_LastModifiedByType_STATUS("Key")
-	SystemData_LastModifiedByType_STATUS_ManagedIdentity = SystemData_LastModifiedByType_STATUS("ManagedIdentity")
-	SystemData_LastModifiedByType_STATUS_User            = SystemData_LastModifiedByType_STATUS("User")
-)
-
-// Mapping from string to SystemData_LastModifiedByType_STATUS
-var systemData_LastModifiedByType_STATUS_Values = map[string]SystemData_LastModifiedByType_STATUS{
-	"application":     SystemData_LastModifiedByType_STATUS_Application,
-	"key":             SystemData_LastModifiedByType_STATUS_Key,
-	"managedidentity": SystemData_LastModifiedByType_STATUS_ManagedIdentity,
-	"user":            SystemData_LastModifiedByType_STATUS_User,
 }
 
 // The instance view of a virtual machine run command.
@@ -219,10 +145,6 @@ type VirtualMachineRunCommandScriptSource_STATUS struct {
 	// already installed on the machine to use Powershell7 parameter value.
 	ScriptShell *ScriptShellTypes_STATUS `json:"scriptShell,omitempty"`
 
-	// ScriptUri: Specifies the script download location. It can be either SAS URI of an Azure storage blob with read access or
-	// public URI.
-	ScriptUri *string `json:"scriptUri,omitempty"`
-
 	// ScriptUriManagedIdentity: User-assigned managed identity that has access to scriptUri in case of Azure storage blob. Use
 	// an empty object in case of system-assigned identity. Make sure the Azure storage blob exists, and managed identity has
 	// been given access to blob's container with 'Storage Blob Data Reader' role assignment. In case of user-assigned
@@ -255,24 +177,6 @@ var executionState_STATUS_Values = map[string]ExecutionState_STATUS{
 	"unknown":   ExecutionState_STATUS_Unknown,
 }
 
-// Instance view status.
-type InstanceViewStatus_STATUS struct {
-	// Code: The status code.
-	Code *string `json:"code,omitempty"`
-
-	// DisplayStatus: The short localizable label for the status.
-	DisplayStatus *string `json:"displayStatus,omitempty"`
-
-	// Level: The level code.
-	Level *StatusLevelTypes_STATUS `json:"level,omitempty"`
-
-	// Message: The detailed status message, including for alerts and error messages.
-	Message *string `json:"message,omitempty"`
-
-	// Time: The time of the status.
-	Time *string `json:"time,omitempty"`
-}
-
 // Script shell types.
 type ScriptShellTypes_STATUS string
 
@@ -285,20 +189,4 @@ const (
 var scriptShellTypes_STATUS_Values = map[string]ScriptShellTypes_STATUS{
 	"default":     ScriptShellTypes_STATUS_Default,
 	"powershell7": ScriptShellTypes_STATUS_Powershell7,
-}
-
-// The level code.
-type StatusLevelTypes_STATUS string
-
-const (
-	StatusLevelTypes_STATUS_Error   = StatusLevelTypes_STATUS("Error")
-	StatusLevelTypes_STATUS_Info    = StatusLevelTypes_STATUS("Info")
-	StatusLevelTypes_STATUS_Warning = StatusLevelTypes_STATUS("Warning")
-)
-
-// Mapping from string to StatusLevelTypes_STATUS
-var statusLevelTypes_STATUS_Values = map[string]StatusLevelTypes_STATUS{
-	"error":   StatusLevelTypes_STATUS_Error,
-	"info":    StatusLevelTypes_STATUS_Info,
-	"warning": StatusLevelTypes_STATUS_Warning,
 }

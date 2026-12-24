@@ -8,9 +8,10 @@ no_list: true
 
 ### Released
 
-| Resource                                       | ARM Version | CRD Version | Supported From | Sample |
-|------------------------------------------------|-------------|-------------|----------------|--------|
-| DiagnosticSetting                              | 2017-04-01  | v20170401   | v0.1.0         | -      |
-| PrivateLinkForAzureAd                          | 2020-03-01  | v20200301   | v0.1.0         | -      |
-| PrivateLinkForAzureAdPrivateEndpointConnection | 2020-03-01  | v20200301   | v0.1.0         | -      |
+| Resource                                       | ARM Version        | CRD Version      | Supported From | Sample |
+|------------------------------------------------|--------------------|------------------|----------------|--------|
+| AzureADMetrics                                 | 2020-07-01-preview | v20200701preview | v0.1.0         | -      |
+| DiagnosticSetting                              | 2017-04-01         | v20170401        | v0.1.0         | -      |
+| PrivateLinkForAzureAd                          | 2020-03-01         | v20200301        | v0.1.0         | -      |
+| PrivateLinkForAzureAdPrivateEndpointConnection | 2020-03-01         | v20200301        | v0.1.0         | -      |
 

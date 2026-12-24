@@ -845,6 +845,7 @@ func (center *DevCenter_Spec) OriginalVersion() string {
 // SetAzureName sets the Azure name of the resource
 func (center *DevCenter_Spec) SetAzureName(azureName string) { center.AzureName = azureName }
 
+// Represents a devcenter resource.
 type DevCenter_STATUS struct {
 	// Conditions: The observed state of the resource
 	Conditions []conditions.Condition `json:"conditions,omitempty"`

@@ -1,0 +1,1921 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: healthmodelsentities.cloudhealth.azure.hfl.dev
+spec:
+  group: cloudhealth.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - cloudhealth
+    kind: HealthModelsEntity
+    listKind: HealthModelsEntityList
+    plural: healthmodelsentities
+    singular: healthmodelsentity
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20261101
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /cloudhealth/resource-manager/Microsoft.CloudHealth/CloudHealth/stable/2026-11-01/cloudhealth.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CloudHealth/healthmodels/{healthModelName}/entities/{entityName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                pattern: ^[a-zA-Z0-9][a-zA-Z0-9-]{1,258}[a-zA-Z0-9]$
+                type: string
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a cloudhealth.azure.hfl.dev/HealthModel resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              properties:
+                description: 'Properties: The resource-specific properties for this
+                  resource.'
+                properties:
+                  alerts:
+                    description: 'Alerts: Alert configuration for this entity'
+                    properties:
+                      degraded:
+                        description: 'Degraded: Alert to be triggered on state change
+                          to degraded'
+                        properties:
+                          actionGroupReferences:
+                            description: 'ActionGroupReferences: Optional list of
+                              action group resource IDs to be notified when the alert
+                              is triggered.'
+                            items:
+                              description: ResourceReference represents a resource
+                                reference, either to a Kubernetes resource or directly
+                                to an Azure resource via ARMID
+                              properties:
+                                armId:
+                                  description: |-
+                                    ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                    The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                    ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                  pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                  type: string
+                                group:
+                                  description: Group is the Kubernetes group of the
+                                    resource.
+                                  type: string
+                                kind:
+                                  description: Kind is the Kubernetes kind of the
+                                    resource.
+                                  type: string
+                                name:
+                                  description: Name is the Kubernetes name of the
+                                    resource.
+                                  type: string
+                              type: object
+                            type: array
+                          description:
+                            description: 'Description: The alert rule description.'
+                            maxLength: 1000
+                            minLength: 1
+                            type: string
+                          severity:
+                            description: 'Severity: The severity of triggered alert.'
+                            enum:
+                            - Sev0
+                            - Sev1
+                            - Sev2
+                            - Sev3
+                            - Sev4
+                            type: string
+                        required:
+                        - severity
+                        type: object
+                      unhealthy:
+                        description: 'Unhealthy: Alert to be triggered on state change
+                          to unhealthy'
+                        properties:
+                          actionGroupReferences:
+                            description: 'ActionGroupReferences: Optional list of
+                              action group resource IDs to be notified when the alert
+                              is triggered.'
+                            items:
+                              description: ResourceReference represents a resource
+                                reference, either to a Kubernetes resource or directly
+                                to an Azure resource via ARMID
+                              properties:
+                                armId:
+                                  description: |-
+                                    ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                    The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                    ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                  pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                  type: string
+                                group:
+                                  description: Group is the Kubernetes group of the
+                                    resource.
+                                  type: string
+                                kind:
+                                  description: Kind is the Kubernetes kind of the
+                                    resource.
+                                  type: string
+                                name:
+                                  description: Name is the Kubernetes name of the
+                                    resource.
+                                  type: string
+                              type: object
+                            type: array
+                          description:
+                            description: 'Description: The alert rule description.'
+                            maxLength: 1000
+                            minLength: 1
+                            type: string
+                          severity:
+                            description: 'Severity: The severity of triggered alert.'
+                            enum:
+                            - Sev0
+                            - Sev1
+                            - Sev2
+                            - Sev3
+                            - Sev4
+                            type: string
+                        required:
+                        - severity
+                        type: object
+                    type: object
+                  canvasPosition:
+                    description: 'CanvasPosition: Positioning of the entity on the
+                      model canvas'
+                    properties:
+                      x:
+                        description: 'X: X Coordinate'
+                        type: number
+                      "y":
+                        description: 'Y: Y Coordinate'
+                        type: number
+                    required:
+                    - x
+                    - "y"
+                    type: object
+                  displayName:
+                    description: 'DisplayName: Display name'
+                    maxLength: 260
+                    minLength: 1
+                    type: string
+                  healthObjective:
+                    description: 'HealthObjective: Health objective as a percentage
+                      of time the entity should be healthy.'
+                    maximum: 100
+                    minimum: 0
+                    type: number
+                  icon:
+                    description: 'Icon: Visual icon definition. If not set, a default
+                      icon is used.'
+                    properties:
+                      customData:
+                        description: 'CustomData: Custom data. Base64-encoded SVG
+                          data. If set, this overrides the built-in icon.'
+                        maxLength: 5000
+                        minLength: 1
+                        type: string
+                      iconName:
+                        description: 'IconName: Name of the built-in icon, or ''Custom''
+                          to use customData'
+                        maxLength: 100
+                        minLength: 1
+                        type: string
+                    required:
+                    - iconName
+                    type: object
+                  impact:
+                    description: 'Impact: Impact of the entity in health state propagation'
+                    enum:
+                    - Limited
+                    - Standard
+                    - Suppressed
+                    type: string
+                  signalAggregationGroups:
+                    description: |-
+                      SignalAggregationGroups: Logical aggregation groups over the signals on this entity. Overlap is allowed: the same signal
+                      may appear in more than one group's members. Each group is evaluated independently according to its strategy, and a
+                      shared signal can contribute to multiple group states and related per-group telemetry. Group states contribute alongside
+                      any ungrouped signals and the dependency-aggregated child health to the entity's overall worst-of composite.
+                    items:
+                      description: |-
+                        A logical group of signals on an entity, evaluated under a configurable aggregation strategy. Groups are independent
+                        even when they share members. Each group's aggregated state is one of the inputs to the entity's composite health
+                        computation alongside any signals not declared in any group's members[].
+                      properties:
+                        aggregationType:
+                          description: 'AggregationType: Aggregation strategy applied
+                            across the members of this group.'
+                          enum:
+                          - BestOf
+                          - MaxNotHealthy
+                          - MinHealthy
+                          - WorstOf
+                          type: string
+                        degradedThreshold:
+                          description: |-
+                            DegradedThreshold: Degraded threshold for threshold-bearing strategies (MinHealthy, MaxNotHealthy). For MinHealthy:
+                            group is degraded when the healthy member count/percentage falls to or below this value. For MaxNotHealthy: group is
+                            degraded when the not-healthy member count/percentage reaches or exceeds this value. Optional — if not set, the group
+                            transitions directly between Healthy and Unhealthy. MUST NOT be set when aggregationType is WorstOf or BestOf.
+                          minimum: 0
+                          type: number
+                        displayName:
+                          description: 'DisplayName: Display name'
+                          maxLength: 260
+                          minLength: 1
+                          type: string
+                        ignoreUnknown:
+                          description: |-
+                            IgnoreUnknown: If true (default), members reporting Unknown are excluded from the aggregation. For MinHealthy and
+                            MaxNotHealthy this flag affects the denominator/count and is meaningful. For WorstOf and BestOf the flag has no
+                            observable effect: under WorstOf, Unknown=0 is the lowest severity and can never beat any non-Unknown member in a Max()
+                            so filtering it changes nothing observable; under BestOf, Unknown is unconditionally excluded by the strategy itself
+                            irrespective of the flag. The flag is retained on the contract for vocabulary symmetry across all four strategies.
+                          type: boolean
+                        members:
+                          description: |-
+                            Members: Names of signals on this entity which are members of the group. Members are matched by name; references to
+                            signals that do not currently exist on the entity are accepted (typically for pre-declared external signals) and
+                            surfaced via 'unresolvedMembers'. A signal may be listed in multiple groups; no duplicates within this list.
+                          items:
+                            pattern: ^[a-zA-Z0-9][a-zA-Z0-9-]{1,258}[a-zA-Z0-9]$
+                            type: string
+                          maxItems: 50
+                          minItems: 1
+                          type: array
+                        name:
+                          description: 'Name: Name of the aggregation group. Unique
+                            within the entity.'
+                          pattern: ^[a-zA-Z0-9][a-zA-Z0-9-]{1,258}[a-zA-Z0-9]$
+                          type: string
+                        unhealthyThreshold:
+                          description: |-
+                            UnhealthyThreshold: Unhealthy threshold for threshold-bearing strategies. Required when aggregationType is MinHealthy or
+                            MaxNotHealthy; MUST NOT be set otherwise.
+                          minimum: 0
+                          type: number
+                        unit:
+                          description: |-
+                            Unit: Unit type for the thresholds. Required when aggregationType is MinHealthy or MaxNotHealthy; MUST NOT be set
+                            otherwise.
+                          enum:
+                          - Absolute
+                          - Percentage
+                          type: string
+                      required:
+                      - members
+                      - name
+                      type: object
+                    maxItems: 20
+                    minItems: 1
+                    type: array
+                  signalGroups:
+                    description: 'SignalGroups: Signal groups which are assigned to
+                      this entity'
+                    properties:
+                      azureLogAnalytics:
+                        description: 'AzureLogAnalytics: Log Analytics Signal Group'
+                        properties:
+                          authenticationSetting:
+                            description: 'AuthenticationSetting: Reference to the
+                              name of the authentication setting which is used for
+                              querying the data source.'
+                            pattern: ^[a-zA-Z0-9][a-zA-Z0-9-]{1,258}[a-zA-Z0-9]$
+                            type: string
+                          logAnalyticsWorkspaceResourceReference:
+                            description: 'LogAnalyticsWorkspaceResourceReference:
+                              Log Analytics workspace resource ID.'
+                            properties:
+                              armId:
+                                description: |-
+                                  ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                  The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                  ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                type: string
+                              group:
+                                description: Group is the Kubernetes group of the
+                                  resource.
+                                type: string
+                              kind:
+                                description: Kind is the Kubernetes kind of the resource.
+                                type: string
+                              name:
+                                description: Name is the Kubernetes name of the resource.
+                                type: string
+                            type: object
+                          signals:
+                            description: 'Signals: Signals assigned to this group.'
+                            items:
+                              properties:
+                                dataUnit:
+                                  description: 'DataUnit: Unit of the signal result
+                                    (e.g. Bytes, MilliSeconds, Percent, Count))'
+                                  maxLength: 100
+                                  minLength: 1
+                                  type: string
+                                displayName:
+                                  description: 'DisplayName: Display name'
+                                  maxLength: 260
+                                  minLength: 1
+                                  type: string
+                                evaluationRules:
+                                  description: 'EvaluationRules: Evaluation rules
+                                    for the signal definition'
+                                  properties:
+                                    degradedRule:
+                                      description: 'DegradedRule: Degraded rule with
+                                        static threshold.'
+                                      properties:
+                                        operator:
+                                          description: 'Operator: Operator how to
+                                            compare the signal value with the threshold'
+                                          enum:
+                                          - Dynamic
+                                          - Equal
+                                          - GreaterThan
+                                          - GreaterThanOrEqual
+                                          - LessThan
+                                          - LessThanOrEqual
+                                          - NotEqual
+                                          type: string
+                                        sensitivity:
+                                          description: 'Sensitivity: Sensitivity level
+                                            for dynamic threshold detection. Only
+                                            applicable when operator is Dynamic.'
+                                          enum:
+                                          - High
+                                          - Low
+                                          - Medium
+                                          type: string
+                                        threshold:
+                                          description: 'Threshold: Threshold value'
+                                          type: number
+                                      required:
+                                      - operator
+                                      type: object
+                                    unhealthyRule:
+                                      description: 'UnhealthyRule: Unhealthy rule
+                                        with static threshold.'
+                                      properties:
+                                        operator:
+                                          description: 'Operator: Operator how to
+                                            compare the signal value with the threshold'
+                                          enum:
+                                          - Dynamic
+                                          - Equal
+                                          - GreaterThan
+                                          - GreaterThanOrEqual
+                                          - LessThan
+                                          - LessThanOrEqual
+                                          - NotEqual
+                                          type: string
+                                        sensitivity:
+                                          description: 'Sensitivity: Sensitivity level
+                                            for dynamic threshold detection. Only
+                                            applicable when operator is Dynamic.'
+                                          enum:
+                                          - High
+                                          - Low
+                                          - Medium
+                                          type: string
+                                        threshold:
+                                          description: 'Threshold: Threshold value'
+                                          type: number
+                                      required:
+                                      - operator
+                                      type: object
+                                  required:
+                                  - unhealthyRule
+                                  type: object
+                                name:
+                                  description: 'Name: Unique name of the signal within
+                                    the entity.'
+                                  pattern: ^[a-zA-Z0-9][a-zA-Z0-9-]{1,258}[a-zA-Z0-9]$
+                                  type: string
+                                queryText:
+                                  description: 'QueryText: Query text in KQL syntax'
+                                  maxLength: 5000
+                                  minLength: 1
+                                  type: string
+                                refreshInterval:
+                                  description: 'RefreshInterval: Interval in which
+                                    the signal is being evaluated. Defaults to PT1M
+                                    (1 minute).'
+                                  enum:
+                                  - PT10M
+                                  - PT15M
+                                  - PT1H
+                                  - PT1M
+                                  - PT2H
+                                  - PT30M
+                                  - PT5M
+                                  type: string
+                                signalDefinitionName:
+                                  description: 'SignalDefinitionName: Optional reference
+                                    to a signal definition that provides default values.'
+                                  pattern: ^[a-zA-Z0-9][a-zA-Z0-9-]{1,258}[a-zA-Z0-9]$
+                                  type: string
+                                signalKind:
+                                  description: 'SignalKind: Kind of the signal instance'
+                                  enum:
+                                  - LogAnalyticsQuery
+                                  type: string
+                                timeGrain:
+                                  description: |-
+                                    TimeGrain: Time range of signal. ISO duration format like PT10M. If not specified, the KQL query must define a time
+                                    range.
+                                  maxLength: 100
+                                  minLength: 1
+                                  type: string
+                                valueColumnName:
+                                  description: |-
+                                    ValueColumnName: Name of the column in the result set to evaluate against the thresholds. Defaults to the first column
+                                    in the result set if not specified. The column must be numeric.
+                                  maxLength: 100
+                                  minLength: 1
+                                  type: string
+                              required:
+                              - name
+                              - signalKind
+                              type: object
+                            maxItems: 50
+                            type: array
+                        required:
+                        - authenticationSetting
+                        - logAnalyticsWorkspaceResourceReference
+                        type: object
+                      azureMonitorWorkspace:
+                        description: 'AzureMonitorWorkspace: Azure Monitor Workspace
+                          Signal Group'
+                        properties:
+                          authenticationSetting:
+                            description: 'AuthenticationSetting: Reference to the
+                              name of the authentication setting which is used for
+                              querying the data source.'
+                            pattern: ^[a-zA-Z0-9][a-zA-Z0-9-]{1,258}[a-zA-Z0-9]$
+                            type: string
+                          azureMonitorWorkspaceResourceReference:
+                            description: 'AzureMonitorWorkspaceResourceReference:
+                              Azure Monitor workspace resource ID.'
+                            properties:
+                              armId:
+                                description: |-
+                                  ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                  The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                  ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                type: string
+                              group:
+                                description: Group is the Kubernetes group of the
+                                  resource.
+                                type: string
+                              kind:
+                                description: Kind is the Kubernetes kind of the resource.
+                                type: string
+                              name:
+                                description: Name is the Kubernetes name of the resource.
+                                type: string
+                            type: object
+                          signals:
+                            description: 'Signals: Signals assigned to this signal
+                              group.'
+                            items:
+                              properties:
+                                dataUnit:
+                                  description: 'DataUnit: Unit of the signal result
+                                    (e.g. Bytes, MilliSeconds, Percent, Count))'
+                                  maxLength: 100
+                                  minLength: 1
+                                  type: string
+                                displayName:
+                                  description: 'DisplayName: Display name'
+                                  maxLength: 260
+                                  minLength: 1
+                                  type: string
+                                evaluationRules:
+                                  description: 'EvaluationRules: Evaluation rules
+                                    for the signal definition'
+                                  properties:
+                                    degradedRule:
+                                      description: 'DegradedRule: Degraded rule with
+                                        static threshold.'
+                                      properties:
+                                        operator:
+                                          description: 'Operator: Operator how to
+                                            compare the signal value with the threshold'
+                                          enum:
+                                          - Dynamic
+                                          - Equal
+                                          - GreaterThan
+                                          - GreaterThanOrEqual
+                                          - LessThan
+                                          - LessThanOrEqual
+                                          - NotEqual
+                                          type: string
+                                        sensitivity:
+                                          description: 'Sensitivity: Sensitivity level
+                                            for dynamic threshold detection. Only
+                                            applicable when operator is Dynamic.'
+                                          enum:
+                                          - High
+                                          - Low
+                                          - Medium
+                                          type: string
+                                        threshold:
+                                          description: 'Threshold: Threshold value'
+                                          type: number
+                                      required:
+                                      - operator
+                                      type: object
+                                    unhealthyRule:
+                                      description: 'UnhealthyRule: Unhealthy rule
+                                        with static threshold.'
+                                      properties:
+                                        operator:
+                                          description: 'Operator: Operator how to
+                                            compare the signal value with the threshold'
+                                          enum:
+                                          - Dynamic
+                                          - Equal
+                                          - GreaterThan
+                                          - GreaterThanOrEqual
+                                          - LessThan
+                                          - LessThanOrEqual
+                                          - NotEqual
+                                          type: string
+                                        sensitivity:
+                                          description: 'Sensitivity: Sensitivity level
+                                            for dynamic threshold detection. Only
+                                            applicable when operator is Dynamic.'
+                                          enum:
+                                          - High
+                                          - Low
+                                          - Medium
+                                          type: string
+                                        threshold:
+                                          description: 'Threshold: Threshold value'
+                                          type: number
+                                      required:
+                                      - operator
+                                      type: object
+                                  required:
+                                  - unhealthyRule
+                                  type: object
+                                name:
+                                  description: 'Name: Unique name of the signal within
+                                    the entity.'
+                                  pattern: ^[a-zA-Z0-9][a-zA-Z0-9-]{1,258}[a-zA-Z0-9]$
+                                  type: string
+                                queryText:
+                                  description: 'QueryText: Query text in PromQL syntax'
+                                  maxLength: 5000
+                                  minLength: 1
+                                  type: string
+                                refreshInterval:
+                                  description: 'RefreshInterval: Interval in which
+                                    the signal is being evaluated. Defaults to PT1M
+                                    (1 minute).'
+                                  enum:
+                                  - PT10M
+                                  - PT15M
+                                  - PT1H
+                                  - PT1M
+                                  - PT2H
+                                  - PT30M
+                                  - PT5M
+                                  type: string
+                                signalDefinitionName:
+                                  description: 'SignalDefinitionName: Optional reference
+                                    to a signal definition that provides default values.'
+                                  pattern: ^[a-zA-Z0-9][a-zA-Z0-9-]{1,258}[a-zA-Z0-9]$
+                                  type: string
+                                signalKind:
+                                  description: 'SignalKind: Kind of the signal instance'
+                                  enum:
+                                  - PrometheusMetricsQuery
+                                  type: string
+                                timeGrain:
+                                  description: 'TimeGrain: Time range of signal. ISO
+                                    duration format like PT10M.'
+                                  maxLength: 100
+                                  minLength: 1
+                                  type: string
+                              required:
+                              - name
+                              - signalKind
+                              type: object
+                            maxItems: 50
+                            type: array
+                        required:
+                        - authenticationSetting
+                        - azureMonitorWorkspaceResourceReference
+                        type: object
+                      azureResource:
+                        description: 'AzureResource: Azure Resource Signal Group'
+                        properties:
+                          authenticationSetting:
+                            description: 'AuthenticationSetting: Reference to the
+                              name of the authentication setting which is used for
+                              querying the data source.'
+                            pattern: ^[a-zA-Z0-9][a-zA-Z0-9-]{1,258}[a-zA-Z0-9]$
+                            type: string
+                          azureResourceKind:
+                            description: |-
+                              AzureResourceKind: Azure resource kind (e.g., 'functionapp'). Populated by the UI for icon rendering. Can be null if not
+                              populated.
+                            maxLength: 256
+                            minLength: 0
+                            type: string
+                          azureResourceReference:
+                            description: 'AzureResourceReference: Azure resource ID'
+                            properties:
+                              armId:
+                                description: |-
+                                  ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                  The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                  ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                type: string
+                              group:
+                                description: Group is the Kubernetes group of the
+                                  resource.
+                                type: string
+                              kind:
+                                description: Kind is the Kubernetes kind of the resource.
+                                type: string
+                              name:
+                                description: Name is the Kubernetes name of the resource.
+                                type: string
+                            type: object
+                          resourceHealth:
+                            description: |-
+                              ResourceHealth: Optional configuration for automatically adding a signal based on the resource's availability state in
+                              Azure Resource Health.
+                            properties:
+                              enabled:
+                                description: |-
+                                  Enabled: Whether to automatically add a signal for the Azure resource's availability state from Azure Resource Health.
+                                  Defaults to Enabled.
+                                enum:
+                                - Disabled
+                                - Enabled
+                                type: string
+                            type: object
+                          signals:
+                            description: 'Signals: Signals assigned to this group.'
+                            items:
+                              properties:
+                                aggregationType:
+                                  description: 'AggregationType: Type of aggregation
+                                    to apply to the metric'
+                                  enum:
+                                  - Average
+                                  - Count
+                                  - Maximum
+                                  - Minimum
+                                  - None
+                                  - Total
+                                  type: string
+                                dataUnit:
+                                  description: 'DataUnit: Unit of the signal result
+                                    (e.g. Bytes, MilliSeconds, Percent, Count))'
+                                  maxLength: 100
+                                  minLength: 1
+                                  type: string
+                                dimensionFilter:
+                                  description: 'DimensionFilter: Optional: Dimension
+                                    filter to apply to the dimension.'
+                                  maxLength: 2048
+                                  minLength: 1
+                                  type: string
+                                displayName:
+                                  description: 'DisplayName: Display name'
+                                  maxLength: 260
+                                  minLength: 1
+                                  type: string
+                                evaluationRules:
+                                  description: 'EvaluationRules: Evaluation rules
+                                    for the signal definition'
+                                  properties:
+                                    degradedRule:
+                                      description: 'DegradedRule: Degraded rule with
+                                        static threshold.'
+                                      properties:
+                                        operator:
+                                          description: 'Operator: Operator how to
+                                            compare the signal value with the threshold'
+                                          enum:
+                                          - Dynamic
+                                          - Equal
+                                          - GreaterThan
+                                          - GreaterThanOrEqual
+                                          - LessThan
+                                          - LessThanOrEqual
+                                          - NotEqual
+                                          type: string
+                                        sensitivity:
+                                          description: 'Sensitivity: Sensitivity level
+                                            for dynamic threshold detection. Only
+                                            applicable when operator is Dynamic.'
+                                          enum:
+                                          - High
+                                          - Low
+                                          - Medium
+                                          type: string
+                                        threshold:
+                                          description: 'Threshold: Threshold value'
+                                          type: number
+                                      required:
+                                      - operator
+                                      type: object
+                                    unhealthyRule:
+                                      description: 'UnhealthyRule: Unhealthy rule
+                                        with static threshold.'
+                                      properties:
+                                        operator:
+                                          description: 'Operator: Operator how to
+                                            compare the signal value with the threshold'
+                                          enum:
+                                          - Dynamic
+                                          - Equal
+                                          - GreaterThan
+                                          - GreaterThanOrEqual
+                                          - LessThan
+                                          - LessThanOrEqual
+                                          - NotEqual
+                                          type: string
+                                        sensitivity:
+                                          description: 'Sensitivity: Sensitivity level
+                                            for dynamic threshold detection. Only
+                                            applicable when operator is Dynamic.'
+                                          enum:
+                                          - High
+                                          - Low
+                                          - Medium
+                                          type: string
+                                        threshold:
+                                          description: 'Threshold: Threshold value'
+                                          type: number
+                                      required:
+                                      - operator
+                                      type: object
+                                  required:
+                                  - unhealthyRule
+                                  type: object
+                                metricName:
+                                  description: 'MetricName: Name of the metric'
+                                  maxLength: 256
+                                  minLength: 1
+                                  type: string
+                                metricNamespace:
+                                  description: 'MetricNamespace: Metric namespace'
+                                  maxLength: 256
+                                  minLength: 1
+                                  type: string
+                                name:
+                                  description: 'Name: Unique name of the signal within
+                                    the entity.'
+                                  pattern: ^[a-zA-Z0-9][a-zA-Z0-9-]{1,258}[a-zA-Z0-9]$
+                                  type: string
+                                refreshInterval:
+                                  description: 'RefreshInterval: Interval in which
+                                    the signal is being evaluated. Defaults to PT1M
+                                    (1 minute).'
+                                  enum:
+                                  - PT10M
+                                  - PT15M
+                                  - PT1H
+                                  - PT1M
+                                  - PT2H
+                                  - PT30M
+                                  - PT5M
+                                  type: string
+                                signalDefinitionName:
+                                  description: 'SignalDefinitionName: Optional reference
+                                    to a signal definition that provides default values.'
+                                  pattern: ^[a-zA-Z0-9][a-zA-Z0-9-]{1,258}[a-zA-Z0-9]$
+                                  type: string
+                                signalKind:
+                                  description: 'SignalKind: Kind of the signal instance'
+                                  enum:
+                                  - AzureResourceMetric
+                                  type: string
+                                timeGrain:
+                                  description: 'TimeGrain: Time range of signal. ISO
+                                    duration format like PT10M.'
+                                  maxLength: 100
+                                  minLength: 1
+                                  type: string
+                              required:
+                              - name
+                              - signalKind
+                              type: object
+                            maxItems: 50
+                            type: array
+                        required:
+                        - authenticationSetting
+                        - azureResourceReference
+                        type: object
+                      dependencies:
+                        description: |-
+                          Dependencies: Settings for dependency signals to control how the health state of child entities influences the health
+                          state of the parent entity.
+                        properties:
+                          aggregationType:
+                            description: 'AggregationType: Aggregation type for child
+                              dependencies.'
+                            enum:
+                            - BestOf
+                            - MaxNotHealthy
+                            - MinHealthy
+                            - WorstOf
+                            type: string
+                          degradedThreshold:
+                            description: |-
+                              DegradedThreshold: Degraded threshold for aggregation. For MinHealthy: parent is degraded when healthy count/percentage
+                              falls to or below this value. For MaxNotHealthy: parent is degraded when not-healthy count/percentage reaches or exceeds
+                              this value. Optional — if not set, there is no degraded state (transitions directly from Healthy to Unhealthy).
+                            minimum: 0
+                            type: number
+                          ignoreUnknown:
+                            description: 'IgnoreUnknown: If true, children with Unknown
+                              health state are excluded from aggregation calculations.
+                              Defaults to true.'
+                            type: boolean
+                          unhealthyThreshold:
+                            description: |-
+                              UnhealthyThreshold: Unhealthy threshold for aggregation. For MinHealthy: parent is unhealthy when healthy
+                              count/percentage falls to or below this value. For MaxNotHealthy: parent is unhealthy when not-healthy count/percentage
+                              reaches or exceeds this value. Required when aggregationType is MinHealthy or MaxNotHealthy.
+                            minimum: 0
+                            type: number
+                          unit:
+                            description: 'Unit: Unit type for the aggregation thresholds.
+                              Required when aggregationType is MinHealthy or MaxNotHealthy.'
+                            enum:
+                            - Absolute
+                            - Percentage
+                            type: string
+                        required:
+                        - aggregationType
+                        type: object
+                    type: object
+                  tags:
+                    additionalProperties:
+                      maxLength: 4096
+                      type: string
+                    description: 'Tags: Optional set of tags (key-value pairs)'
+                    type: object
+                type: object
+            required:
+            - owner
+            type: object
+          status:
+            properties:
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. E.g.
+                  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
+                type: string
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              properties:
+                description: 'Properties: The resource-specific properties for this
+                  resource.'
+                properties:
+                  alerts:
+                    description: 'Alerts: Alert configuration for this entity'
+                    properties:
+                      degraded:
+                        description: 'Degraded: Alert to be triggered on state change
+                          to degraded'
+                        properties:
+                          actionGroupIds:
+                            description: 'ActionGroupIds: Optional list of action
+                              group resource IDs to be notified when the alert is
+                              triggered.'
+                            items:
+                              type: string
+                            type: array
+                          description:
+                            description: 'Description: The alert rule description.'
+                            type: string
+                          severity:
+                            description: 'Severity: The severity of triggered alert.'
+                            type: string
+                        type: object
+                      unhealthy:
+                        description: 'Unhealthy: Alert to be triggered on state change
+                          to unhealthy'
+                        properties:
+                          actionGroupIds:
+                            description: 'ActionGroupIds: Optional list of action
+                              group resource IDs to be notified when the alert is
+                              triggered.'
+                            items:
+                              type: string
+                            type: array
+                          description:
+                            description: 'Description: The alert rule description.'
+                            type: string
+                          severity:
+                            description: 'Severity: The severity of triggered alert.'
+                            type: string
+                        type: object
+                    type: object
+                  canvasPosition:
+                    description: 'CanvasPosition: Positioning of the entity on the
+                      model canvas'
+                    properties:
+                      x:
+                        description: 'X: X Coordinate'
+                        type: number
+                      "y":
+                        description: 'Y: Y Coordinate'
+                        type: number
+                    type: object
+                  discoveredBy:
+                    description: 'DiscoveredBy: Discovered by which discovery rule.
+                      If set, the entity cannot be deleted manually.'
+                    type: string
+                  displayName:
+                    description: 'DisplayName: Display name'
+                    type: string
+                  healthObjective:
+                    description: 'HealthObjective: Health objective as a percentage
+                      of time the entity should be healthy.'
+                    type: number
+                  healthState:
+                    description: 'HealthState: Health state of this entity'
+                    type: string
+                  icon:
+                    description: 'Icon: Visual icon definition. If not set, a default
+                      icon is used.'
+                    properties:
+                      customData:
+                        description: 'CustomData: Custom data. Base64-encoded SVG
+                          data. If set, this overrides the built-in icon.'
+                        type: string
+                      iconName:
+                        description: 'IconName: Name of the built-in icon, or ''Custom''
+                          to use customData'
+                        type: string
+                    type: object
+                  impact:
+                    description: 'Impact: Impact of the entity in health state propagation'
+                    type: string
+                  provisioningState:
+                    description: 'ProvisioningState: The status of the last operation.'
+                    type: string
+                  signalAggregationGroups:
+                    description: |-
+                      SignalAggregationGroups: Logical aggregation groups over the signals on this entity. Overlap is allowed: the same signal
+                      may appear in more than one group's members. Each group is evaluated independently according to its strategy, and a
+                      shared signal can contribute to multiple group states and related per-group telemetry. Group states contribute alongside
+                      any ungrouped signals and the dependency-aggregated child health to the entity's overall worst-of composite.
+                    items:
+                      description: |-
+                        A logical group of signals on an entity, evaluated under a configurable aggregation strategy. Groups are independent
+                        even when they share members. Each group's aggregated state is one of the inputs to the entity's composite health
+                        computation alongside any signals not declared in any group's members[].
+                      properties:
+                        aggregatedHealthState:
+                          description: |-
+                            AggregatedHealthState: Computed aggregated health state of the group as of the last entity evaluation. Unknown if no
+                            resolvable members or all members filtered out.
+                          type: string
+                        aggregationType:
+                          description: 'AggregationType: Aggregation strategy applied
+                            across the members of this group.'
+                          enum:
+                          - BestOf
+                          - MaxNotHealthy
+                          - MinHealthy
+                          - WorstOf
+                          type: string
+                        degradedThreshold:
+                          description: |-
+                            DegradedThreshold: Degraded threshold for threshold-bearing strategies (MinHealthy, MaxNotHealthy). For MinHealthy:
+                            group is degraded when the healthy member count/percentage falls to or below this value. For MaxNotHealthy: group is
+                            degraded when the not-healthy member count/percentage reaches or exceeds this value. Optional — if not set, the group
+                            transitions directly between Healthy and Unhealthy. MUST NOT be set when aggregationType is WorstOf or BestOf.
+                          minimum: 0
+                          type: number
+                        displayName:
+                          description: 'DisplayName: Display name'
+                          maxLength: 260
+                          minLength: 1
+                          type: string
+                        ignoreUnknown:
+                          description: |-
+                            IgnoreUnknown: If true (default), members reporting Unknown are excluded from the aggregation. For MinHealthy and
+                            MaxNotHealthy this flag affects the denominator/count and is meaningful. For WorstOf and BestOf the flag has no
+                            observable effect: under WorstOf, Unknown=0 is the lowest severity and can never beat any non-Unknown member in a Max()
+                            so filtering it changes nothing observable; under BestOf, Unknown is unconditionally excluded by the strategy itself
+                            irrespective of the flag. The flag is retained on the contract for vocabulary symmetry across all four strategies.
+                          type: boolean
+                        members:
+                          description: |-
+                            Members: Names of signals on this entity which are members of the group. Members are matched by name; references to
+                            signals that do not currently exist on the entity are accepted (typically for pre-declared external signals) and
+                            surfaced via 'unresolvedMembers'. A signal may be listed in multiple groups; no duplicates within this list.
+                          items:
+                            type: string
+                          maxItems: 50
+                          minItems: 1
+                          type: array
+                        name:
+                          description: 'Name: Name of the aggregation group. Unique
+                            within the entity.'
+                          pattern: ^[a-zA-Z0-9][a-zA-Z0-9-]{1,258}[a-zA-Z0-9]$
+                          type: string
+                        unhealthyThreshold:
+                          description: |-
+                            UnhealthyThreshold: Unhealthy threshold for threshold-bearing strategies. Required when aggregationType is MinHealthy or
+                            MaxNotHealthy; MUST NOT be set otherwise.
+                          minimum: 0
+                          type: number
+                        unit:
+                          description: |-
+                            Unit: Unit type for the thresholds. Required when aggregationType is MinHealthy or MaxNotHealthy; MUST NOT be set
+                            otherwise.
+                          type: string
+                        unresolvedMembers:
+                          description: |-
+                            UnresolvedMembers: Members listed in 'members' that do not currently resolve to a signal on this entity at the time of
+                            the last entity evaluation. Treated as Unknown during aggregation. Empty/omitted when every member resolves.
+                          items:
+                            type: string
+                          type: array
+                      required:
+                      - members
+                      - name
+                      type: object
+                    type: array
+                  signalGroups:
+                    description: 'SignalGroups: Signal groups which are assigned to
+                      this entity'
+                    properties:
+                      azureLogAnalytics:
+                        description: 'AzureLogAnalytics: Log Analytics Signal Group'
+                        properties:
+                          authenticationSetting:
+                            description: 'AuthenticationSetting: Reference to the
+                              name of the authentication setting which is used for
+                              querying the data source.'
+                            type: string
+                          logAnalyticsWorkspaceResourceId:
+                            description: 'LogAnalyticsWorkspaceResourceId: Log Analytics
+                              workspace resource ID.'
+                            type: string
+                          signals:
+                            description: 'Signals: Signals assigned to this group.'
+                            items:
+                              properties:
+                                dataUnit:
+                                  description: 'DataUnit: Unit of the signal result
+                                    (e.g. Bytes, MilliSeconds, Percent, Count))'
+                                  maxLength: 100
+                                  minLength: 1
+                                  type: string
+                                displayName:
+                                  description: 'DisplayName: Display name'
+                                  maxLength: 260
+                                  minLength: 1
+                                  type: string
+                                evaluationRules:
+                                  description: 'EvaluationRules: Evaluation rules
+                                    for the signal definition'
+                                  properties:
+                                    degradedRule:
+                                      description: 'DegradedRule: Degraded rule with
+                                        static threshold.'
+                                      properties:
+                                        operator:
+                                          description: 'Operator: Operator how to
+                                            compare the signal value with the threshold'
+                                          type: string
+                                        sensitivity:
+                                          description: 'Sensitivity: Sensitivity level
+                                            for dynamic threshold detection. Only
+                                            applicable when operator is Dynamic.'
+                                          type: string
+                                        threshold:
+                                          description: 'Threshold: Threshold value'
+                                          type: number
+                                      type: object
+                                    unhealthyRule:
+                                      description: 'UnhealthyRule: Unhealthy rule
+                                        with static threshold.'
+                                      properties:
+                                        operator:
+                                          description: 'Operator: Operator how to
+                                            compare the signal value with the threshold'
+                                          type: string
+                                        sensitivity:
+                                          description: 'Sensitivity: Sensitivity level
+                                            for dynamic threshold detection. Only
+                                            applicable when operator is Dynamic.'
+                                          type: string
+                                        threshold:
+                                          description: 'Threshold: Threshold value'
+                                          type: number
+                                      type: object
+                                  type: object
+                                name:
+                                  description: 'Name: Unique name of the signal within
+                                    the entity.'
+                                  type: string
+                                queryText:
+                                  description: 'QueryText: Query text in KQL syntax'
+                                  maxLength: 5000
+                                  minLength: 1
+                                  type: string
+                                refreshInterval:
+                                  description: 'RefreshInterval: Interval in which
+                                    the signal is being evaluated. Defaults to PT1M
+                                    (1 minute).'
+                                  enum:
+                                  - PT10M
+                                  - PT15M
+                                  - PT1H
+                                  - PT1M
+                                  - PT2H
+                                  - PT30M
+                                  - PT5M
+                                  type: string
+                                signalDefinitionName:
+                                  description: 'SignalDefinitionName: Optional reference
+                                    to a signal definition that provides default values.'
+                                  type: string
+                                signalKind:
+                                  description: 'SignalKind: Kind of the signal instance'
+                                  enum:
+                                  - LogAnalyticsQuery
+                                  type: string
+                                status:
+                                  description: 'Status: Current status of the signal.'
+                                  properties:
+                                    additionalContext:
+                                      description: 'AdditionalContext: Additional
+                                        context as provided by the submitter'
+                                      type: string
+                                    error:
+                                      description: 'Error: Error message if the signal
+                                        status cannot be retrieved'
+                                      type: string
+                                    healthState:
+                                      description: 'HealthState: Health state of this
+                                        signal'
+                                      type: string
+                                    reportedAt:
+                                      description: 'ReportedAt: Timestamp when the
+                                        value was reported'
+                                      type: string
+                                    value:
+                                      description: 'Value: Reported value of the signal'
+                                      type: number
+                                  type: object
+                                timeGrain:
+                                  description: |-
+                                    TimeGrain: Time range of signal. ISO duration format like PT10M. If not specified, the KQL query must define a time
+                                    range.
+                                  maxLength: 100
+                                  minLength: 1
+                                  type: string
+                                valueColumnName:
+                                  description: |-
+                                    ValueColumnName: Name of the column in the result set to evaluate against the thresholds. Defaults to the first column
+                                    in the result set if not specified. The column must be numeric.
+                                  maxLength: 100
+                                  minLength: 1
+                                  type: string
+                              required:
+                              - name
+                              - signalKind
+                              type: object
+                            type: array
+                        type: object
+                      azureMonitorWorkspace:
+                        description: 'AzureMonitorWorkspace: Azure Monitor Workspace
+                          Signal Group'
+                        properties:
+                          authenticationSetting:
+                            description: 'AuthenticationSetting: Reference to the
+                              name of the authentication setting which is used for
+                              querying the data source.'
+                            type: string
+                          azureMonitorWorkspaceResourceId:
+                            description: 'AzureMonitorWorkspaceResourceId: Azure Monitor
+                              workspace resource ID.'
+                            type: string
+                          signals:
+                            description: 'Signals: Signals assigned to this signal
+                              group.'
+                            items:
+                              properties:
+                                dataUnit:
+                                  description: 'DataUnit: Unit of the signal result
+                                    (e.g. Bytes, MilliSeconds, Percent, Count))'
+                                  maxLength: 100
+                                  minLength: 1
+                                  type: string
+                                displayName:
+                                  description: 'DisplayName: Display name'
+                                  maxLength: 260
+                                  minLength: 1
+                                  type: string
+                                evaluationRules:
+                                  description: 'EvaluationRules: Evaluation rules
+                                    for the signal definition'
+                                  properties:
+                                    degradedRule:
+                                      description: 'DegradedRule: Degraded rule with
+                                        static threshold.'
+                                      properties:
+                                        operator:
+                                          description: 'Operator: Operator how to
+                                            compare the signal value with the threshold'
+                                          type: string
+                                        sensitivity:
+                                          description: 'Sensitivity: Sensitivity level
+                                            for dynamic threshold detection. Only
+                                            applicable when operator is Dynamic.'
+                                          type: string
+                                        threshold:
+                                          description: 'Threshold: Threshold value'
+                                          type: number
+                                      type: object
+                                    unhealthyRule:
+                                      description: 'UnhealthyRule: Unhealthy rule
+                                        with static threshold.'
+                                      properties:
+                                        operator:
+                                          description: 'Operator: Operator how to
+                                            compare the signal value with the threshold'
+                                          type: string
+                                        sensitivity:
+                                          description: 'Sensitivity: Sensitivity level
+                                            for dynamic threshold detection. Only
+                                            applicable when operator is Dynamic.'
+                                          type: string
+                                        threshold:
+                                          description: 'Threshold: Threshold value'
+                                          type: number
+                                      type: object
+                                  type: object
+                                name:
+                                  description: 'Name: Unique name of the signal within
+                                    the entity.'
+                                  type: string
+                                queryText:
+                                  description: 'QueryText: Query text in PromQL syntax'
+                                  maxLength: 5000
+                                  minLength: 1
+                                  type: string
+                                refreshInterval:
+                                  description: 'RefreshInterval: Interval in which
+                                    the signal is being evaluated. Defaults to PT1M
+                                    (1 minute).'
+                                  enum:
+                                  - PT10M
+                                  - PT15M
+                                  - PT1H
+                                  - PT1M
+                                  - PT2H
+                                  - PT30M
+                                  - PT5M
+                                  type: string
+                                signalDefinitionName:
+                                  description: 'SignalDefinitionName: Optional reference
+                                    to a signal definition that provides default values.'
+                                  type: string
+                                signalKind:
+                                  description: 'SignalKind: Kind of the signal instance'
+                                  enum:
+                                  - PrometheusMetricsQuery
+                                  type: string
+                                status:
+                                  description: 'Status: Current status of the signal.'
+                                  properties:
+                                    additionalContext:
+                                      description: 'AdditionalContext: Additional
+                                        context as provided by the submitter'
+                                      type: string
+                                    error:
+                                      description: 'Error: Error message if the signal
+                                        status cannot be retrieved'
+                                      type: string
+                                    healthState:
+                                      description: 'HealthState: Health state of this
+                                        signal'
+                                      type: string
+                                    reportedAt:
+                                      description: 'ReportedAt: Timestamp when the
+                                        value was reported'
+                                      type: string
+                                    value:
+                                      description: 'Value: Reported value of the signal'
+                                      type: number
+                                  type: object
+                                timeGrain:
+                                  description: 'TimeGrain: Time range of signal. ISO
+                                    duration format like PT10M.'
+                                  maxLength: 100
+                                  minLength: 1
+                                  type: string
+                              required:
+                              - name
+                              - signalKind
+                              type: object
+                            type: array
+                        type: object
+                      azureResource:
+                        description: 'AzureResource: Azure Resource Signal Group'
+                        properties:
+                          authenticationSetting:
+                            description: 'AuthenticationSetting: Reference to the
+                              name of the authentication setting which is used for
+                              querying the data source.'
+                            type: string
+                          azureResourceId:
+                            description: 'AzureResourceId: Azure resource ID'
+                            type: string
+                          azureResourceKind:
+                            description: |-
+                              AzureResourceKind: Azure resource kind (e.g., 'functionapp'). Populated by the UI for icon rendering. Can be null if not
+                              populated.
+                            type: string
+                          resourceHealth:
+                            description: |-
+                              ResourceHealth: Optional configuration for automatically adding a signal based on the resource's availability state in
+                              Azure Resource Health.
+                            properties:
+                              enabled:
+                                description: |-
+                                  Enabled: Whether to automatically add a signal for the Azure resource's availability state from Azure Resource Health.
+                                  Defaults to Enabled.
+                                type: string
+                              signalName:
+                                description: 'SignalName: The unique name of the Azure
+                                  resource health signal. System assigned.'
+                                type: string
+                              status:
+                                description: 'Status: Current status of the Azure
+                                  resource health signal.'
+                                properties:
+                                  additionalContext:
+                                    description: 'AdditionalContext: Additional context
+                                      as provided by the submitter'
+                                    type: string
+                                  availabilityReportedTime:
+                                    description: 'AvailabilityReportedTime: Timestamp
+                                      when Azure Resource Health observed the current
+                                      availability state.'
+                                    type: string
+                                  availabilityState:
+                                    description: 'AvailabilityState: Availability
+                                      state of the Azure resource as reported by Azure
+                                      Resource Health.'
+                                    type: string
+                                  category:
+                                    description: 'Category: Whether the status changing
+                                      event was planned or unplanned.'
+                                    type: string
+                                  detailedStatus:
+                                    description: 'DetailedStatus: Detailed status
+                                      of the Azure resource as reported by Azure Resource
+                                      Health.'
+                                    type: string
+                                  error:
+                                    description: 'Error: Error message if the signal
+                                      status cannot be retrieved'
+                                    type: string
+                                  healthState:
+                                    description: 'HealthState: Health state of this
+                                      signal'
+                                    type: string
+                                  reasonChronicity:
+                                    description: 'ReasonChronicity: Whether the current
+                                      availability state is ''Persistent'' or ''Transient''.'
+                                    type: string
+                                  reasonType:
+                                    description: 'ReasonType: Reason type for the
+                                      current availability state (e.g. ''Unplanned'',
+                                      ''Planned'', ''UserInitiated'').'
+                                    type: string
+                                  reportedAt:
+                                    description: 'ReportedAt: Timestamp when the value
+                                      was reported'
+                                    type: string
+                                  summary:
+                                    description: 'Summary: Human-readable summary
+                                      of the current availability state from Azure
+                                      Resource Health.'
+                                    type: string
+                                  value:
+                                    description: 'Value: Reported value of the signal'
+                                    type: number
+                                type: object
+                            type: object
+                          signals:
+                            description: 'Signals: Signals assigned to this group.'
+                            items:
+                              properties:
+                                aggregationType:
+                                  description: 'AggregationType: Type of aggregation
+                                    to apply to the metric'
+                                  type: string
+                                dataUnit:
+                                  description: 'DataUnit: Unit of the signal result
+                                    (e.g. Bytes, MilliSeconds, Percent, Count))'
+                                  maxLength: 100
+                                  minLength: 1
+                                  type: string
+                                dimensionFilter:
+                                  description: 'DimensionFilter: Optional: Dimension
+                                    filter to apply to the dimension.'
+                                  maxLength: 2048
+                                  minLength: 1
+                                  type: string
+                                displayName:
+                                  description: 'DisplayName: Display name'
+                                  maxLength: 260
+                                  minLength: 1
+                                  type: string
+                                evaluationRules:
+                                  description: 'EvaluationRules: Evaluation rules
+                                    for the signal definition'
+                                  properties:
+                                    degradedRule:
+                                      description: 'DegradedRule: Degraded rule with
+                                        static threshold.'
+                                      properties:
+                                        operator:
+                                          description: 'Operator: Operator how to
+                                            compare the signal value with the threshold'
+                                          type: string
+                                        sensitivity:
+                                          description: 'Sensitivity: Sensitivity level
+                                            for dynamic threshold detection. Only
+                                            applicable when operator is Dynamic.'
+                                          type: string
+                                        threshold:
+                                          description: 'Threshold: Threshold value'
+                                          type: number
+                                      type: object
+                                    unhealthyRule:
+                                      description: 'UnhealthyRule: Unhealthy rule
+                                        with static threshold.'
+                                      properties:
+                                        operator:
+                                          description: 'Operator: Operator how to
+                                            compare the signal value with the threshold'
+                                          type: string
+                                        sensitivity:
+                                          description: 'Sensitivity: Sensitivity level
+                                            for dynamic threshold detection. Only
+                                            applicable when operator is Dynamic.'
+                                          type: string
+                                        threshold:
+                                          description: 'Threshold: Threshold value'
+                                          type: number
+                                      type: object
+                                  type: object
+                                metricName:
+                                  description: 'MetricName: Name of the metric'
+                                  maxLength: 256
+                                  minLength: 1
+                                  type: string
+                                metricNamespace:
+                                  description: 'MetricNamespace: Metric namespace'
+                                  maxLength: 256
+                                  minLength: 1
+                                  type: string
+                                name:
+                                  description: 'Name: Unique name of the signal within
+                                    the entity.'
+                                  type: string
+                                refreshInterval:
+                                  description: 'RefreshInterval: Interval in which
+                                    the signal is being evaluated. Defaults to PT1M
+                                    (1 minute).'
+                                  enum:
+                                  - PT10M
+                                  - PT15M
+                                  - PT1H
+                                  - PT1M
+                                  - PT2H
+                                  - PT30M
+                                  - PT5M
+                                  type: string
+                                signalDefinitionName:
+                                  description: 'SignalDefinitionName: Optional reference
+                                    to a signal definition that provides default values.'
+                                  type: string
+                                signalKind:
+                                  description: 'SignalKind: Kind of the signal instance'
+                                  enum:
+                                  - AzureResourceMetric
+                                  type: string
+                                status:
+                                  description: 'Status: Current status of the signal.'
+                                  properties:
+                                    additionalContext:
+                                      description: 'AdditionalContext: Additional
+                                        context as provided by the submitter'
+                                      type: string
+                                    error:
+                                      description: 'Error: Error message if the signal
+                                        status cannot be retrieved'
+                                      type: string
+                                    healthState:
+                                      description: 'HealthState: Health state of this
+                                        signal'
+                                      type: string
+                                    reportedAt:
+                                      description: 'ReportedAt: Timestamp when the
+                                        value was reported'
+                                      type: string
+                                    value:
+                                      description: 'Value: Reported value of the signal'
+                                      type: number
+                                  type: object
+                                timeGrain:
+                                  description: 'TimeGrain: Time range of signal. ISO
+                                    duration format like PT10M.'
+                                  maxLength: 100
+                                  minLength: 1
+                                  type: string
+                              required:
+                              - name
+                              - signalKind
+                              type: object
+                            type: array
+                        type: object
+                      dependencies:
+                        description: |-
+                          Dependencies: Settings for dependency signals to control how the health state of child entities influences the health
+                          state of the parent entity.
+                        properties:
+                          aggregationType:
+                            description: 'AggregationType: Aggregation type for child
+                              dependencies.'
+                            type: string
+                          degradedThreshold:
+                            description: |-
+                              DegradedThreshold: Degraded threshold for aggregation. For MinHealthy: parent is degraded when healthy count/percentage
+                              falls to or below this value. For MaxNotHealthy: parent is degraded when not-healthy count/percentage reaches or exceeds
+                              this value. Optional — if not set, there is no degraded state (transitions directly from Healthy to Unhealthy).
+                            type: number
+                          ignoreUnknown:
+                            description: 'IgnoreUnknown: If true, children with Unknown
+                              health state are excluded from aggregation calculations.
+                              Defaults to true.'
+                            type: boolean
+                          unhealthyThreshold:
+                            description: |-
+                              UnhealthyThreshold: Unhealthy threshold for aggregation. For MinHealthy: parent is unhealthy when healthy
+                              count/percentage falls to or below this value. For MaxNotHealthy: parent is unhealthy when not-healthy count/percentage
+                              reaches or exceeds this value. Required when aggregationType is MinHealthy or MaxNotHealthy.
+                            type: number
+                          unit:
+                            description: 'Unit: Unit type for the aggregation thresholds.
+                              Required when aggregationType is MinHealthy or MaxNotHealthy.'
+                            type: string
+                        type: object
+                      external:
+                        description: 'External: List of signals which have been externally
+                          submitted for this entity.'
+                        properties:
+                          signals:
+                            description: 'Signals: Signals assigned to this signal
+                              group.'
+                            items:
+                              properties:
+                                evaluationRules:
+                                  description: 'EvaluationRules: Evaluation rules
+                                    for the external signal as submitted.'
+                                  properties:
+                                    degradedRule:
+                                      description: 'DegradedRule: Degraded rule with
+                                        static threshold.'
+                                      properties:
+                                        operator:
+                                          description: 'Operator: Operator how to
+                                            compare the signal value with the threshold'
+                                          type: string
+                                        sensitivity:
+                                          description: 'Sensitivity: Sensitivity level
+                                            for dynamic threshold detection. Only
+                                            applicable when operator is Dynamic.'
+                                          type: string
+                                        threshold:
+                                          description: 'Threshold: Threshold value'
+                                          type: number
+                                      type: object
+                                    unhealthyRule:
+                                      description: 'UnhealthyRule: Unhealthy rule
+                                        with static threshold.'
+                                      properties:
+                                        operator:
+                                          description: 'Operator: Operator how to
+                                            compare the signal value with the threshold'
+                                          type: string
+                                        sensitivity:
+                                          description: 'Sensitivity: Sensitivity level
+                                            for dynamic threshold detection. Only
+                                            applicable when operator is Dynamic.'
+                                          type: string
+                                        threshold:
+                                          description: 'Threshold: Threshold value'
+                                          type: number
+                                      type: object
+                                  type: object
+                                name:
+                                  description: 'Name: Unique name of the signal within
+                                    the entity.'
+                                  type: string
+                                signalDefinitionName:
+                                  description: 'SignalDefinitionName: Optional reference
+                                    to a signal definition that provides default values.'
+                                  type: string
+                                signalKind:
+                                  description: 'SignalKind: Kind of the signal instance'
+                                  type: string
+                                status:
+                                  description: 'Status: Current status of the signal.'
+                                  properties:
+                                    additionalContext:
+                                      description: 'AdditionalContext: Additional
+                                        context as provided by the submitter'
+                                      type: string
+                                    error:
+                                      description: 'Error: Error message if the signal
+                                        status cannot be retrieved'
+                                      type: string
+                                    healthState:
+                                      description: 'HealthState: Health state of this
+                                        signal'
+                                      type: string
+                                    reportedAt:
+                                      description: 'ReportedAt: Timestamp when the
+                                        value was reported'
+                                      type: string
+                                    value:
+                                      description: 'Value: Reported value of the signal'
+                                      type: number
+                                  type: object
+                              type: object
+                            type: array
+                        type: object
+                    type: object
+                  tags:
+                    additionalProperties:
+                      type: string
+                    description: 'Tags: Optional set of tags (key-value pairs)'
+                    type: object
+                type: object
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

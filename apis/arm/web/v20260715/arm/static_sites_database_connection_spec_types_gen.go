@@ -30,20 +30,3 @@ func (connection *StaticSitesDatabaseConnection_Spec) GetName() string {
 func (connection *StaticSitesDatabaseConnection_Spec) GetType() string {
 	return "Microsoft.Web/staticSites/databaseConnections"
 }
-
-// DatabaseConnection resource specific properties
-type DatabaseConnectionProperties struct {
-	// ConnectionIdentity: If present, the identity is used in conjunction with connection string to connect to the database.
-	// Use of the system-assigned managed identity is indicated with the string 'SystemAssigned', while use of a user-assigned
-	// managed identity is indicated with the resource id of the managed identity resource.
-	ConnectionIdentity *string `json:"connectionIdentity,omitempty"`
-
-	// ConnectionString: The connection string to use to connect to the database.
-	ConnectionString *string `json:"connectionString,omitempty"`
-
-	// Region: The region of the database resource.
-	Region *string `json:"region,omitempty"`
-
-	// ResourceId: The resource id of the database.
-	ResourceId *string `json:"resourceId,omitempty"`
-}

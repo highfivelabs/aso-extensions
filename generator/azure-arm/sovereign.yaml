@@ -1,0 +1,26 @@
+# Sovereign landing zones (Microsoft.Sovereign, 2025-02-27-preview, the newest
+# version; no stable one). Azure Service Operator has none of it
+# (docs/plan.md f162). Owned by
+# a resource group and our LandingZoneAccount.
+typeFilters:
+  - action: include
+    group: sovereign
+    version: v20250227preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f162)
+  - action: prune
+    group: sovereign
+    because: every other version is left alone
+groupModelConfiguration:
+  2025-02-27-preview:
+    LandingZoneAccount:
+      $exportAs: LandingZoneAccount
+      $supportedFrom: v0.1.0
+    LandingZoneAccounts_LandingZoneConfiguration:
+      $exportAs: LandingZoneAccountsLandingZoneConfiguration
+      $supportedFrom: v0.1.0
+    LandingZoneAccounts_LandingZoneRegistration:
+      $exportAs: LandingZoneAccountsLandingZoneRegistration
+      $supportedFrom: v0.1.0
+    PolicyInitiativeAssignmentProperties:
+      PolicyInitiativeId:
+        $referenceType: arm # our PolicySetDefinition, or one of Azure's

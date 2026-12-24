@@ -1,0 +1,28 @@
+# Pure Storage Cloud (PureStorage.Block, 2024-11-01, the newest stable
+# version): a reservation and its storage pools.
+# Azure Service Operator has none of it (docs/plan.md f122). Owned
+# by a resource group.
+typeFilters:
+  - action: include
+    group: purestorage
+    version: v20241101
+    because: the newest stable version
+  - action: prune
+    group: purestorage
+    because: every other version is left alone
+groupModelConfiguration:
+  2024-11-01:
+    Reservation:
+      $exportAs: Reservation
+      $supportedFrom: v0.1.0
+    StoragePool:
+      $exportAs: StoragePool
+      $supportedFrom: v0.1.0
+    StoragePoolProperties:
+      ReservationResourceId:
+        $referenceType: arm # our Reservation
+    VnetInjection:
+      SubnetId:
+        $referenceType: arm # the subnet the pool is in
+      VnetId:
+        $referenceType: arm # its virtual network

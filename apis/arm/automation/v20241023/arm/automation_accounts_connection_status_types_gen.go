@@ -32,9 +32,6 @@ type ConnectionProperties_STATUS struct {
 	// Description: Gets or sets the description.
 	Description *string `json:"description,omitempty"`
 
-	// FieldDefinitionValues: Gets the field definition values of the connection.
-	FieldDefinitionValues map[string]string `json:"fieldDefinitionValues,omitempty"`
-
 	// LastModifiedTime: Gets the last modified time.
 	LastModifiedTime *string `json:"lastModifiedTime,omitempty"`
 }

@@ -1,0 +1,32 @@
+# Engagement Fabric: messages to an app's users (Microsoft.EngagementFabric,
+# 2018-09-01, the only version). Azure Service Operator has none of it
+# (docs/plan.md f167).
+# Microsoft's documentation gives neither an end
+# of the service nor a way to start with it. Owned by a resource
+# group and our Account.
+typeFilters:
+  - action: include
+    group: engagementfabric
+    version: v20180901
+    because: the only version
+  - action: prune
+    group: engagementfabric
+    because: every other version is left alone
+typeTransformers:
+  - group: engagementfabric
+    version: v20180901
+    name: ChannelProperties_STATUS
+    property: Credentials
+    remove: true
+    because: credentials; not shown in the status
+groupModelConfiguration:
+  2018-09-01:
+    Account:
+      $exportAs: Account
+      $supportedFrom: v0.1.0
+    Accounts_Channel:
+      $exportAs: AccountsChannel
+      $supportedFrom: v0.1.0
+    ChannelProperties:
+      Credentials:
+        $importSecretMode: required # the channel's credentials

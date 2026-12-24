@@ -429,8 +429,9 @@ type augmentConversionForSystemData_STATUS interface {
 
 // Storage version of v20231201preview.AutomationActionEventHub
 type AutomationActionEventHub struct {
-	ActionType       *string `json:"actionType,omitempty"`
-	ConnectionString *string `json:"connectionString,omitempty"`
+	ActionType                 *string                     `json:"actionType,omitempty"`
+	ConnectionString           *string                     `json:"connectionString,omitempty" optionalSecretPair:"ConnectionString"`
+	ConnectionStringFromSecret *genruntime.SecretReference `json:"connectionStringFromSecret,omitempty" optionalSecretPair:"ConnectionString"`
 
 	// EventHubResourceReference: The target Event Hub Azure Resource ID.
 	EventHubResourceReference *genruntime.ResourceReference `armReference:"EventHubResourceId" json:"eventHubResourceReference,omitempty"`
@@ -441,7 +442,6 @@ type AutomationActionEventHub struct {
 // Storage version of v20231201preview.AutomationActionEventHub_STATUS
 type AutomationActionEventHub_STATUS struct {
 	ActionType              *string                `json:"actionType,omitempty"`
-	ConnectionString        *string                `json:"connectionString,omitempty"`
 	EventHubResourceId      *string                `json:"eventHubResourceId,omitempty"`
 	IsTrustedServiceEnabled *bool                  `json:"isTrustedServiceEnabled,omitempty"`
 	PropertyBag             genruntime.PropertyBag `json:"$propertyBag,omitempty"`
@@ -456,7 +456,8 @@ type AutomationActionLogicApp struct {
 	// that you have permissions to trigger the Logic App
 	LogicAppResourceReference *genruntime.ResourceReference `armReference:"LogicAppResourceId" json:"logicAppResourceReference,omitempty"`
 	PropertyBag               genruntime.PropertyBag        `json:"$propertyBag,omitempty"`
-	Uri                       *string                       `json:"uri,omitempty"`
+	Uri                       *string                       `json:"uri,omitempty" optionalSecretPair:"Uri"`
+	UriFromSecret             *genruntime.SecretReference   `json:"uriFromSecret,omitempty" optionalSecretPair:"Uri"`
 }
 
 // Storage version of v20231201preview.AutomationActionLogicApp_STATUS
@@ -464,7 +465,6 @@ type AutomationActionLogicApp_STATUS struct {
 	ActionType         *string                `json:"actionType,omitempty"`
 	LogicAppResourceId *string                `json:"logicAppResourceId,omitempty"`
 	PropertyBag        genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Uri                *string                `json:"uri,omitempty"`
 }
 
 // Storage version of v20231201preview.AutomationActionWorkspace

@@ -388,7 +388,7 @@ type OSProfile struct {
 	// VMs](https://azure.microsoft.com/blog/custom-data-and-cloud-init-on-windows-azure/). For using cloud-init for your Linux
 	// VM, see [Using cloud-init to customize a Linux VM during
 	// creation](https://docs.microsoft.com/azure/virtual-machines/linux/using-cloud-init).
-	CustomData *string `json:"customData,omitempty"`
+	CustomData *string `json:"customData,omitempty" optionalSecretPair:"CustomData"`
 
 	// LinuxConfiguration: Specifies the Linux operating system settings on the virtual machine. For a list of supported Linux
 	// distributions, see [Linux on Azure-Endorsed
@@ -979,7 +979,7 @@ type AdditionalUnattendContent struct {
 	// Content: Specifies the XML formatted content that is added to the unattend.xml file for the specified path and
 	// component. The XML must be less than 4KB and must include the root element for the setting or feature that is being
 	// inserted.
-	Content *string `json:"content,omitempty"`
+	Content *string `json:"content,omitempty" optionalSecretPair:"Content"`
 
 	// PassName: The pass name. Currently, the only allowable value is OobeSystem.
 	PassName *PassNames `json:"passName,omitempty"`

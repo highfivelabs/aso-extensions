@@ -37,9 +37,8 @@ groupModelConfiguration:
     # vault's replication alert and vault settings. Named Vaults<Type>,
     # without the intermediate ReplicationFabrics/ReplicationProtectionContainers
     # segments (a CRD's plural is one DNS label of at most 63 characters).
-    # Not exported: network and storage classification mappings
-    # (replicationNetworks and replicationStorageClassifications are no
-    # resources, so the generator cannot own them). No DELETE in the spec
+    # Network mappings are a kind written by hand; storage classification
+    # mappings are below (docs/plan.md f149). No DELETE in the spec
     # (detach-on-delete): protection containers (removed with a POST), alert
     # settings, vault settings and protection intents.
     Vaults_ReplicationFabric:
@@ -318,3 +317,53 @@ groupModelConfiguration:
     EnableMigrationInputProperties:
       PolicyId:
         $referenceType: arm
+    # Backup of a virtual machine, or of every database of a server, before there is an
+    # item to protect (f149). The backup fabric is always Azure (generator/fixed-segments.txt).
+    Vaults_BackupFabrics_BackupProtectionIntent:
+      $exportAs: VaultsBackupProtectionIntent
+      $supportedFrom: v0.1.0
+    AzureRecoveryServiceVaultProtectionIntent:
+      SourceResourceId:
+        $referenceType: arm # what to back up
+      ItemId:
+        $referenceType: arm # the protected item
+      PolicyId:
+        $referenceType: arm # our VaultsBackupPolicy
+    AzureResourceProtectionIntent:
+      SourceResourceId:
+        $referenceType: arm # what to back up
+      ItemId:
+        $referenceType: arm # the protected item
+      PolicyId:
+        $referenceType: arm # our VaultsBackupPolicy
+    AzureWorkloadAutoProtectionIntent:
+      SourceResourceId:
+        $referenceType: arm # what to back up
+      ItemId:
+        $referenceType: arm # the protected item
+      PolicyId:
+        $referenceType: arm # our VaultsBackupPolicy
+    AzureWorkloadContainerAutoProtectionIntent:
+      SourceResourceId:
+        $referenceType: arm # what to back up
+      ItemId:
+        $referenceType: arm # the protected item
+      PolicyId:
+        $referenceType: arm # our VaultsBackupPolicy
+    AzureWorkloadSQLAutoProtectionIntent:
+      SourceResourceId:
+        $referenceType: arm # what to back up
+      ItemId:
+        $referenceType: arm # the protected item
+      PolicyId:
+        $referenceType: arm # our VaultsBackupPolicy
+    Vaults_ReplicationFabrics_ReplicationStorageClassifications_ReplicationStorageClassificationMapping:
+      $exportAs: VaultsReplicationStorageClassificationMapping
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: StorageClassificationName
+          type: string
+          description: 'The storage classification of the source fabric in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    StorageMappingInputProperties:
+      TargetStorageClassificationId:
+        $referenceType: arm # a storage classification of the target fabric

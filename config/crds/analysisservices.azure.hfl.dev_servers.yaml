@@ -35,7 +35,7 @@ spec:
       openAPIV3Schema:
         description: |-
           Generator information:
-          - Generated from: /analysisservices/resource-manager/Microsoft.AnalysisServices/AnalysisServices/preview/2017-08-01-beta/analysisservices.json
+          - Generated from: /analysisservices/resource-manager/Microsoft.AnalysisServices/AnalysisServices/stable/2017-08-01/analysisservices.json
           - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AnalysisServices/servers/{serverName}
         properties:
           apiVersion:

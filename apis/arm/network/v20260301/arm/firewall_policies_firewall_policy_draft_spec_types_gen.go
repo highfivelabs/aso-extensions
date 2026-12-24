@@ -107,7 +107,7 @@ type ExplicitProxy struct {
 	HttpsPort *int `json:"httpsPort,omitempty"`
 
 	// PacFile: SAS URL for PAC file.
-	PacFile *string `json:"pacFile,omitempty"`
+	PacFile *string `json:"pacFile,omitempty" optionalSecretPair:"PacFile"`
 
 	// PacFilePort: Port number for firewall to serve PAC file.
 	PacFilePort *int `json:"pacFilePort,omitempty"`

@@ -1,0 +1,16 @@
+# An Azure Hybrid Benefit for SQL Server or Linux on a dedicated host
+# (Microsoft.SoftwarePlan, 2019-12-01, the newest stable version). Azure Service
+# Operator has none of it (docs/plan.md f148). Owned by the host.
+typeFilters:
+  - action: include
+    group: softwareplan
+    version: v20191201
+    because: the newest stable version
+  - action: prune
+    group: softwareplan
+    because: every other version is left alone
+groupModelConfiguration:
+  2019-12-01:
+    HybridUseBenefit:
+      $exportAs: HybridUseBenefit
+      $supportedFrom: v0.1.0

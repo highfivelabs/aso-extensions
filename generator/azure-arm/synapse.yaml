@@ -17,12 +17,17 @@
 # SecurityAlertsPolicyProperties and ServerVulnerabilityAssessmentProperties
 # entries; UPSTREAM.md): Synapse's workspace SQL settings are Azure SQL's.
 #
-# Not exported: the Data Explorer pools (kustoPools, 2021-06-01-preview
-# only), sqlDatabases (2020-04-01-preview only), and a pool's sensitivity
+# SQL databases are at 2020-04-01-preview, the only version (f164). Not
+# exported: the Data Explorer pools (kustoPools, 2021-06-01-preview only,
+# retired 2025-10-07), and a pool's sensitivity
 # labels and vulnerability assessment rule baselines (their paths run
 # through schemas/tables/columns and rules, which are no resources, so no
 # kind can own them).
 typeFilters:
+  - action: include
+    group: synapse
+    version: v20200401preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f164)
   - action: include
     group: synapse
     version: v20210601
@@ -31,6 +36,16 @@ typeFilters:
     group: synapse
     because: every other version is left alone (ASO has the workspace and its Spark pools)
 typeTransformers:
+  - name: Workspaces_SqlPools_VulnerabilityAssessments_Rules_Baseline_Name_Spec
+    group: synapse
+    version: v20210601
+    target:
+      name: string
+    because: >-
+      A baseline is named master or default. ASO's generator keeps such an
+      enum in the storage version, which then imports the API version that
+      imports it, an import cycle (as operationalinsights.yaml says). A
+      string it is; Azure refuses any other name.
   - group: synapse
     version: v20210601
     name: ServerBlobAuditingPolicyProperties_STATUS;ExtendedServerBlobAuditingPolicyProperties_STATUS;ServerSecurityAlertPolicyProperties_STATUS
@@ -215,3 +230,29 @@ groupModelConfiguration:
         $referenceType: arm # the pool restored or copied from (as ASO's sql.yaml labels a database's)
       RecoverableDatabaseId:
         $referenceType: arm # the geo-backup a pool is recovered from
+    # Below segments that are no resource (generator/fixed-segments.txt).
+    Workspaces_SqlPools_Schemas_Tables_Columns_SensitivityLabel:
+      $exportAs: WorkspacesSqlPoolsSensitivityLabel
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: SchemaName
+          type: string
+          description: 'The schema in the ARM ID (the schema of the labelled column); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+        - name: TableName
+          type: string
+          description: 'The table in the ARM ID (the table of the labelled column); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+        - name: ColumnName
+          type: string
+          description: 'The column in the ARM ID (the labelled column); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    Workspaces_SqlPools_VulnerabilityAssessments_Rules_Baseline:
+      $exportAs: WorkspacesSqlPoolsVulnerabilityAssessmentsBaseline
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: RuleId
+          type: string
+          description: 'The vulnerability assessment rule in the ARM ID (such as VA2065); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+  2020-04-01-preview:
+    # A workspace's SQL databases. Preview only (f164).
+    Workspaces_SqlDatabase:
+      $exportAs: WorkspacesSqlDatabase
+      $supportedFrom: v0.1.0

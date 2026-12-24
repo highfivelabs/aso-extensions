@@ -1,0 +1,17 @@
+# Azure's managed operations for a subscription's machines: monitoring, change
+# tracking and Defender (Microsoft.ManagedOps, 2026-01-06-preview, the newest
+# version; no stable one). Azure Service Operator has none of it
+# (docs/plan.md f164).
+typeFilters:
+  - action: include
+    group: managedops
+    version: v20260106preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f164)
+  - action: prune
+    group: managedops
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-01-06-preview:
+    ManagedOp:
+      $exportAs: ManagedOp
+      $supportedFrom: v0.1.0

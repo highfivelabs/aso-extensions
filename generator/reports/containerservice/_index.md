@@ -8,11 +8,18 @@ no_list: true
 
 ### Released
 
-| Resource                                 | ARM Version | CRD Version | Supported From | Sample |
-|------------------------------------------|-------------|-------------|----------------|--------|
-| DeploymentSafeguard                      | 2025-07-01  | v20250701   | v0.1.0         | -      |
-| FleetsManagedNamespace                   | 2026-06-01  | v20260601   | v0.1.0         | -      |
-| ManagedClustersManagedNamespace          | 2026-05-01  | v20260501   | v0.1.0         | -      |
-| ManagedClustersPrivateEndpointConnection | 2026-05-01  | v20260501   | v0.1.0         | -      |
-| Snapshot                                 | 2026-05-01  | v20260501   | v0.1.0         | -      |
+| Resource                                 | ARM Version        | CRD Version      | Supported From | Sample |
+|------------------------------------------|--------------------|------------------|----------------|--------|
+| AiManager                                | 2026-09-02-preview | v20260902preview | v0.1.0         | -      |
+| AiManagersCustomAIModel                  | 2026-09-02-preview | v20260902preview | v0.1.0         | -      |
+| AiManagersModelSource                    | 2026-09-02-preview | v20260902preview | v0.1.0         | -      |
+| AiManagersNamespace                      | 2026-09-02-preview | v20260902preview | v0.1.0         | -      |
+| AiManagersNamespacesModelDeployment      | 2026-09-02-preview | v20260902preview | v0.1.0         | -      |
+| DeploymentSafeguard                      | 2025-07-01         | v20250701        | v0.1.0         | -      |
+| FleetsManagedNamespace                   | 2026-06-01         | v20260601        | v0.1.0         | -      |
+| ManagedClustersManagedNamespace          | 2026-05-01         | v20260501        | v0.1.0         | -      |
+| ManagedClustersPrivateEndpointConnection | 2026-05-01         | v20260501        | v0.1.0         | -      |
+| NodeCustomization                        | 2025-09-02-preview | v20250902preview | v0.1.0         | -      |
+| PreparedImageSpecification               | 2026-05-02-preview | v20260502preview | v0.1.0         | -      |
+| Snapshot                                 | 2026-05-01         | v20260501        | v0.1.0         | -      |
 

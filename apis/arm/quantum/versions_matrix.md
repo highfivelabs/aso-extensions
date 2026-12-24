@@ -1,0 +1,30 @@
+| Type Definitions in package "quantum" | v20260615preview |
+|---------------------------------------|------------------|
+| APIVersion                            | v20260615preview |
+| ManagedOnBehalfOfConfiguration_STATUS | v20260615preview |
+| ManagedServiceIdentity                | v20260615preview |
+| ManagedServiceIdentityType            | v20260615preview |
+| ManagedServiceIdentityType_STATUS     | v20260615preview |
+| ManagedServiceIdentity_STATUS         | v20260615preview |
+| MoboBrokerResource_STATUS             | v20260615preview |
+| Provider                              | v20260615preview |
+| ProviderStatus_STATUS                 | v20260615preview |
+| Provider_STATUS                       | v20260615preview |
+| QuotaAllocations                      | v20260615preview |
+| QuotaAllocations_STATUS               | v20260615preview |
+| SystemData_CreatedByType_STATUS       | v20260615preview |
+| SystemData_LastModifiedByType_STATUS  | v20260615preview |
+| SystemData_STATUS                     | v20260615preview |
+| TargetQuotaAllocations                | v20260615preview |
+| TargetQuotaAllocations_STATUS         | v20260615preview |
+| UsableStatus_STATUS                   | v20260615preview |
+| UserAssignedIdentityDetails           | v20260615preview |
+| UserAssignedIdentity_STATUS           | v20260615preview |
+| Workspace                             | v20260615preview |
+| WorkspaceKind                         | v20260615preview |
+| WorkspaceKind_STATUS                  | v20260615preview |
+| WorkspaceProvisioningStatus_STATUS    | v20260615preview |
+| WorkspaceResourceProperties           | v20260615preview |
+| WorkspaceResourceProperties_STATUS    | v20260615preview |
+| Workspace_STATUS                      | v20260615preview |
+| Workspace_Spec                        | v20260615preview |

@@ -26,6 +26,14 @@ typeFilters:
   - action: prune
     group: authorization
     because: every other version is left alone
+typeTransformers:
+  - group: authorization
+    version: v20241201preview
+    name: PolicyVariableValueColumnValue;PolicyVariableValueColumnValue_STATUS
+    property: ColumnValue
+    target:
+      name: any
+    because: the spec types a scalar (a string, number or boolean) as an object
 groupModelConfiguration:
   # Privileged Identity Management. RoleEligibilityScheduleRequest is copied
   # from ASO PR #5638 (head 5d0e686e) as it is, but for $supportedFrom (our
@@ -139,11 +147,11 @@ groupModelConfiguration:
     Variable:
       $exportAs: PolicyVariable
       $supportedFrom: v0.1.0
-    # Not exported: Variables_Value. Its column value is a scalar (an
-    # integer, double, boolean, null or string) that the spec types as an
-    # object, so the generated kind sent an object and dropped an empty one
-    # (the conformance test caught it); it needs the spec fixed or a
-    # hand-written type.
+    # A column value is a scalar (an integer, double, boolean, null or
+    # string) that the spec types as an object: free-form here (f156).
+    Variables_Value:
+      $exportAs: PolicyVariablesValue
+      $supportedFrom: v0.1.0
   # Access reviews of Azure role assignments, at a subscription or any scope
   # under it (/{scope}/providers/...): extension resources with an arbitrary
   # owner (patch 0006). A schedule or history definition's name must be a

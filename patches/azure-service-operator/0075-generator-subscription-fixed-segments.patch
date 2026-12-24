@@ -1,0 +1,53 @@
+diff --git a/v2/tools/generator/internal/jsonast/subscription_fixed_segments_test.go b/v2/tools/generator/internal/jsonast/subscription_fixed_segments_test.go
+new file mode 100644
+index 0000000..08479e6
+--- /dev/null
++++ b/v2/tools/generator/internal/jsonast/subscription_fixed_segments_test.go
+@@ -0,0 +1,31 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++package jsonast
++
++import (
++	"testing"
++
++	. "github.com/onsi/gomega"
++
++	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/astmodel"
++)
++
++// Modified by High Five Labs: a resource below a fixed pair of a subscription's
++// path is directly under the subscription, and a resource below that one is
++// its child (ASO_GENERATOR_FIXED_SEGMENTS).
++func Test_categorizeResourceScope_SubscriptionFixedSegments(t *testing.T) {
++	t.Setenv("ASO_GENERATOR_SUBSCRIPTION_EXTENSION", "1")
++	t.Setenv("ASO_GENERATOR_SUBSCRIPTION_CHILDREN", "1")
++	t.Setenv("ASO_GENERATOR_FIXED_SEGMENTS", "locations={operatorSpec.location}/sharedLimitCaps,locations={operatorSpec.location}/sharedLimitCaps/memberCapOverrides")
++	g := NewGomegaWithT(t)
++
++	limit := "/subscriptions/{subscriptionId}/providers/Microsoft.ComputeLimit/locations/{location}/sharedLimitCaps/{vmFamilyName}"
++	g.Expect(categorizeResourceScope(limit)).To(Equal(astmodel.ResourceScopeExtension))
++	g.Expect(categorizeResourceScope(limit + "/memberCapOverrides/{memberSubscriptionId}")).To(Equal(astmodel.ResourceScopeResourceGroup))
++
++	// One not listed stays a child of its location.
++	g.Expect(categorizeResourceScope("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeLimit/locations/{location}/others/{o}")).To(Equal(astmodel.ResourceScopeResourceGroup))
++}
+diff --git a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
+index e9c5794..75d39ff 100644
+--- a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
++++ b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
+@@ -1211,7 +1211,10 @@ func isSubscriptionScopeChild(armURI string) bool {
+ // resource, kept directly under a subscription.
+ func isSubscriptionScope(armURI string) bool {
+ 	parts := strings.Split(strings.Trim(armURI, "/"), "/")
+-	return len(parts) == 6 && strings.EqualFold(parts[0], "subscriptions") && strings.EqualFold(parts[2], "providers")
++	// Modified by High Five Labs: a fixed pair (ASO_GENERATOR_FIXED_SEGMENTS,
++	// a shared compute limit's locations/{location}) is no resource, so a
++	// resource below one alone is directly under the subscription.
++	return len(parts)-2*len(astmodel.FixedSegmentsOf(armURI)) == 6 && strings.EqualFold(parts[0], "subscriptions") && strings.EqualFold(parts[2], "providers")
+ }
+ 
+ // isExtensionChild is whether armURI is an extension resource's path (an

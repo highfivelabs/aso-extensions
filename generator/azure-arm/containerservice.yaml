@@ -1,6 +1,18 @@
 typeFilters:
   - action: include
     group: containerservice
+    version: v20260502preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f156)
+  - action: include
+    group: containerservice
+    version: v20250902preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f156)
+  - action: include
+    group: containerservice
+    version: v20260902preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f156)
+  - action: include
+    group: containerservice
     version: v20260501
     because: the version of ASO's ManagedCluster (its storage version), the owner of what we generate there
   - action: include
@@ -17,6 +29,13 @@ typeFilters:
     group: containerservice
     because: every other version is left alone
 
+typeTransformers:
+  - group: containerservice
+    version: v20260902preview
+    name: InlineCredential_STATUS
+    property: Value
+    remove: true
+    because: a credential; not shown in the status
 groupModelConfiguration:
   $payloadType: explicitCollections # as ASO's containerservice.yaml
   2026-05-01:
@@ -41,4 +60,35 @@ groupModelConfiguration:
   2025-07-01:
     DeploymentSafeguard:
       $exportAs: DeploymentSafeguard
+      $supportedFrom: v0.1.0
+  2026-09-02-preview:
+    # Models served on AKS (Kubernetes AI manager): the manager, its model sources,
+    # custom models, namespaces and deployments. Preview only (f156).
+    AiManager:
+      $exportAs: AiManager
+      $supportedFrom: v0.1.0
+    AiManagers_CustomAIModel:
+      $exportAs: AiManagersCustomAIModel
+      $supportedFrom: v0.1.0
+    AiManagers_ModelSource:
+      $exportAs: AiManagersModelSource
+      $supportedFrom: v0.1.0
+    AiManagers_Namespace:
+      $exportAs: AiManagersNamespace
+      $supportedFrom: v0.1.0
+    AiManagers_Namespaces_ModelDeployment:
+      $exportAs: AiManagersNamespacesModelDeployment
+      $supportedFrom: v0.1.0
+    BaseModelReference:
+      Id:
+        $referenceType: simple # a model of Hugging Face
+  2025-09-02-preview:
+    # Scripts and images baked into nodes. Preview only (f156).
+    NodeCustomization:
+      $exportAs: NodeCustomization
+      $supportedFrom: v0.1.0
+  2026-05-02-preview:
+    # A node image prepared ahead. Preview only (f156).
+    PreparedImageSpecification:
+      $exportAs: PreparedImageSpecification
       $supportedFrom: v0.1.0

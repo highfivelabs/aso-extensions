@@ -9,6 +9,10 @@ DevCentersCatalogExtension: Object (0 properties)
 
 DevCentersDevBoxDefinitionExtension: Object (0 properties)
 
+DevCentersEncryptionSetExtension: Object (0 properties)
+
+DevCentersEnvironmentTypeExtension: Object (0 properties)
+
 DevCentersGalleryExtension: Object (0 properties)
 
 DevCentersProjectPolicyExtension: Object (0 properties)
@@ -18,6 +22,8 @@ NetworkConnectionExtension: Object (0 properties)
 ProjectExtension: Object (0 properties)
 
 ProjectsCatalogExtension: Object (0 properties)
+
+ProjectsEnvironmentTypeExtension: Object (0 properties)
 
 ProjectsPoolExtension: Object (0 properties)
 

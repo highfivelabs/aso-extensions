@@ -8,9 +8,10 @@ no_list: true
 
 ### Released
 
-| Resource          | ARM Version | CRD Version | Supported From | Sample |
-|-------------------|-------------|-------------|----------------|--------|
-| Experiment        | 2025-01-01  | v20250101   | v0.1.0         | -      |
-| Target            | 2025-01-01  | v20250101   | v0.1.0         | -      |
-| TargetsCapability | 2025-01-01  | v20250101   | v0.1.0         | -      |
+| Resource          | ARM Version        | CRD Version      | Supported From | Sample |
+|-------------------|--------------------|------------------|----------------|--------|
+| Experiment        | 2025-01-01         | v20250101        | v0.1.0         | -      |
+| PrivateAccess     | 2024-03-22-preview | v20240322preview | v0.1.0         | -      |
+| Target            | 2025-01-01         | v20250101        | v0.1.0         | -      |
+| TargetsCapability | 2025-01-01         | v20250101        | v0.1.0         | -      |
 

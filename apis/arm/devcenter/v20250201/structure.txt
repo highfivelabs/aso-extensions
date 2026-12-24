@@ -387,6 +387,59 @@ DevCentersDevBoxDefinition: Resource
         ├── "Succeeded"
         └── "Unknown"
 
+DevCentersEnvironmentType: Resource
+├── Owner: DevCenter
+├── Spec: Object (5 properties)
+│   ├── AzureName: Validated<string> (3 rules)
+│   │   ├── Rule 0: MaxLength: 63
+│   │   ├── Rule 1: MinLength: 3
+│   │   └── Rule 2: Pattern: "^[a-zA-Z0-9][a-zA-Z0-9-_.]{2,62}$"
+│   ├── DisplayName: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Tags: map[string]string
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── DisplayName: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── ProvisioningState: *Enum (16 values)
+    │   ├── "Accepted"
+    │   ├── "Canceled"
+    │   ├── "Created"
+    │   ├── "Creating"
+    │   ├── "Deleted"
+    │   ├── "Deleting"
+    │   ├── "Failed"
+    │   ├── "MovingResources"
+    │   ├── "NotSpecified"
+    │   ├── "RolloutInProgress"
+    │   ├── "Running"
+    │   ├── "StorageProvisioningFailed"
+    │   ├── "Succeeded"
+    │   ├── "TransientFailure"
+    │   ├── "Updated"
+    │   └── "Updating"
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Tags: map[string]string
+    └── Type: *string
+
 DevCentersGallery: Resource
 ├── Owner: DevCenter
 ├── Spec: Object (4 properties)
@@ -775,6 +828,97 @@ ProjectsCatalog: Resource
     │       └── "User"
     ├── Tags: map[string]string
     └── Type: *string
+
+ProjectsEnvironmentType: Resource
+├── Owner: Project
+├── Spec: Object (9 properties)
+│   ├── AzureName: Validated<string> (3 rules)
+│   │   ├── Rule 0: MaxLength: 63
+│   │   ├── Rule 1: MinLength: 3
+│   │   └── Rule 2: Pattern: "^[a-zA-Z0-9][a-zA-Z0-9-_.]{2,62}$"
+│   ├── DeploymentTargetReference: *genruntime.ResourceReference
+│   ├── DisplayName: *string
+│   ├── Identity: *Object (2 properties)
+│   │   ├── Type: *Enum (4 values)
+│   │   │   ├── "None"
+│   │   │   ├── "SystemAssigned"
+│   │   │   ├── "SystemAssigned, UserAssigned"
+│   │   │   └── "UserAssigned"
+│   │   └── UserAssignedIdentities: Object (1 property)[]
+│   │       └── Reference: genruntime.ResourceReference
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Status: *Enum (2 values)
+│   │   ├── "Disabled"
+│   │   └── "Enabled"
+│   └── Tags: map[string]string
+└── Status: Object (15 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── CreatorRoleAssignment: *Object (1 property)
+    │   └── Roles: map[string]Object (2 properties)
+    │       ├── Description: *string
+    │       └── RoleName: *string
+    ├── DeploymentTargetId: *string
+    ├── DisplayName: *string
+    ├── EnvironmentCount: *int
+    ├── Id: *string
+    ├── Identity: *Object (4 properties)
+    │   ├── PrincipalId: *string
+    │   ├── TenantId: *string
+    │   ├── Type: *Enum (4 values)
+    │   │   ├── "None"
+    │   │   ├── "SystemAssigned"
+    │   │   ├── "SystemAssigned, UserAssigned"
+    │   │   └── "UserAssigned"
+    │   └── UserAssignedIdentities: map[string]Object (2 properties)
+    │       ├── ClientId: *string
+    │       └── PrincipalId: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── ProvisioningState: *Enum (16 values)
+    │   ├── "Accepted"
+    │   ├── "Canceled"
+    │   ├── "Created"
+    │   ├── "Creating"
+    │   ├── "Deleted"
+    │   ├── "Deleting"
+    │   ├── "Failed"
+    │   ├── "MovingResources"
+    │   ├── "NotSpecified"
+    │   ├── "RolloutInProgress"
+    │   ├── "Running"
+    │   ├── "StorageProvisioningFailed"
+    │   ├── "Succeeded"
+    │   ├── "TransientFailure"
+    │   ├── "Updated"
+    │   └── "Updating"
+    ├── Status: *Enum (2 values)
+    │   ├── "Disabled"
+    │   └── "Enabled"
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Tags: map[string]string
+    ├── Type: *string
+    └── UserRoleAssignments: map[string]Object (1 property)
+        └── Roles: map[string]Object (2 properties)
+            ├── Description: *string
+            └── RoleName: *string
 
 ProjectsPool: Resource
 ├── Owner: Project

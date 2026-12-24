@@ -1,0 +1,26 @@
+# Azure Container Storage (Microsoft.ContainerStorage, 2023-07-01-preview, the
+# newest version; no stable one): storage pools with their volumes and
+# snapshots. Azure Service Operator has none of it (docs/plan.md f160). Owned by
+# a resource group and our Pool.
+typeFilters:
+  - action: include
+    group: containerstorage
+    version: v20230701preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f160)
+  - action: prune
+    group: containerstorage
+    because: every other version is left alone
+groupModelConfiguration:
+  2023-07-01-preview:
+    Pool:
+      $exportAs: Pool
+      $supportedFrom: v0.1.0
+    Pools_Snapshot:
+      $exportAs: PoolsSnapshot
+      $supportedFrom: v0.1.0
+    Pools_Volume:
+      $exportAs: PoolsVolume
+      $supportedFrom: v0.1.0
+    Disk:
+      Id:
+        $referenceType: simple # a disk's identifier in the operating system

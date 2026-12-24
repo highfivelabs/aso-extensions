@@ -1,6 +1,42 @@
 typeTransformers:
   - group: web
     version: v20260715
+    name: SourceControlProperties_STATUS
+    property: Token;TokenSecret;RefreshToken
+    remove: true
+    because: a credential; not shown in the status
+  - group: web
+    version: v20260715
+    name: ContainerAppsConfiguration_STATUS
+    property: DaprAIInstrumentationKey
+    remove: true
+    because: a credential; not shown in the status (HFL-1765)
+  - group: web
+    version: v20260715
+    name: SiteConfig_STATUS
+    property: MachineKey
+    remove: true
+    because: a credential; not shown in the status (HFL-1765)
+  - group: web
+    version: v20260715
+    name: ConnStringInfo_STATUS
+    property: ConnectionString
+    remove: true
+    because: a credential; not shown in the status (HFL-1765)
+  - group: web
+    version: v20260715
+    name: CertificateProperties_STATUS
+    property: Password
+    remove: true
+    because: a credential; not shown in the status (HFL-1765)
+  - group: web
+    version: v20260715
+    name: HybridConnectionProperties_STATUS
+    property: SendKeyValue
+    remove: true
+    because: a Relay key; the status never holds it
+  - group: web
+    version: v20260715
     name: AzureBlobStorageApplicationLogsConfig_STATUS;AzureBlobStorageHttpLogsConfig_STATUS;AzureTableStorageApplicationLogsConfig_STATUS
     property: SasUrl
     remove: true
@@ -49,6 +85,21 @@ typeFilters:
     because: every other version is left alone
 groupModelConfiguration:
   2026-07-15:
+    # Hybrid connections of an app and of a slot: the namespace in the path is
+    # the spec's serviceBusNamespace, no resource (generator/fixed-segments.txt).
+    Sites_HybridConnectionNamespaces_Relay:
+      $exportAs: SitesHybridConnectionNamespacesRelay
+      $supportedFrom: v0.1.0
+    Sites_Slots_HybridConnectionNamespaces_Relay:
+      $exportAs: SitesSlotsHybridConnectionNamespacesRelay
+      $supportedFrom: v0.1.0
+    HybridConnectionProperties:
+      RelayArmUri:
+        $referenceType: arm # the hybrid connection in Azure Relay, our NamespacesHybridConnection
+      SendKeyName:
+        $importSecretMode: never # the name of a key
+      SendKeyValue:
+        $importSecretMode: required # the key: from a Secret
     Certificate:
       $exportAs: Certificate
       $supportedFrom: v0.1.0
@@ -257,9 +308,6 @@ groupModelConfiguration:
         $importSecretMode: required # the password of the PFX in pfxBlob
       PfxBlob:
         $importSecretMode: required # the PFX holds the private key: a Secret, not the spec
-    CertificateProperties_STATUS:
-      Password:
-        $importSecretMode: never # a status never holds the password
     OpenIdConnectConfig:
       TokenEndpoint:
         $importSecretMode: never # an OpenID Connect provider's token URL, not a secret (autolabel, reviewed)
@@ -313,6 +361,58 @@ groupModelConfiguration:
     StaticSiteBasicAuthPropertiesARMResourceProperties:
       Password:
         $importSecretMode: required # the static web app's basic authentication password: from a Secret
+    # An extension installed on an app and on a slot, named after it (f149).
+    Sites_Siteextension:
+      $exportAs: SitesSiteextension
+      $supportedFrom: v0.1.0
+    Sites_Slots_Siteextension:
+      $exportAs: SitesSlotsSiteextension
+      $supportedFrom: v0.1.0
+    ConnStringInfo:
+      ConnectionString:
+        $importSecretMode: optional # from a Secret (connectionStringFromSecret)
+    # An app's place in a virtual network, for the app and a slot, and the token App Service
+    # reads a code host with (f154). The token is the tenant's, one per host: GitHub, Bitbucket.
+    Sites_NetworkConfig_VirtualNetwork:
+      $exportAs: SitesNetworkConfig
+      $supportedFrom: v0.1.0
+    Sites_Slots_NetworkConfig_VirtualNetwork:
+      $exportAs: SitesSlotsNetworkConfig
+      $supportedFrom: v0.1.0
+    Sourcecontrol:
+      $exportAs: Sourcecontrol
+      $supportedFrom: v0.1.0
+    SwiftVirtualNetworkProperties:
+      SubnetResourceId:
+        $referenceType: arm # the subnet the app joins
+    SourceControlProperties:
+      Token:
+        $importSecretMode: required # an access token
+      TokenSecret:
+        $importSecretMode: required # an access token secret
+      RefreshToken:
+        $importSecretMode: required # a refresh token
+    StaticSites_Builds_DatabaseConnection:
+      $exportAs: StaticSitesBuildsDatabaseConnection
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: BuildName
+          type: string
+          description: 'The name of the build of the static web app, default for production, in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    StaticSites_Builds_LinkedBackend:
+      $exportAs: StaticSitesBuildsLinkedBackend
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: BuildName
+          type: string
+          description: 'The name of the build of the static web app, default for production, in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    StaticSites_Builds_UserProvidedFunctionApp:
+      $exportAs: StaticSitesBuildsUserProvidedFunctionApp
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: BuildName
+          type: string
+          description: 'The name of the build of the static web app, default for production, in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
   # Logic Apps API connections, custom APIs (custom connectors) and on-premises
   # data gateways (logicAppsManagementClient.json, 2016-06-01, their only
   # version; docs/plan.md f56). In a resource group.

@@ -1,0 +1,33 @@
+# Kore.ai's agent platform, an Azure Native Integration (Kore.AgentPlatform,
+# 2026-07-01-preview, the newest version; no stable one). Azure Service Operator has none of it
+# (docs/plan.md f162). Owned by a resource group and our Organization.
+typeFilters:
+  - action: include
+    group: kore
+    version: v20260701preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f162)
+  - action: prune
+    group: kore
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-07-01-preview:
+    Organization:
+      $exportAs: Organization
+      $supportedFrom: v0.1.0
+    Organizations_Workspace:
+      $exportAs: OrganizationsWorkspace
+      $supportedFrom: v0.1.0
+    LiftrBaseOfferDetails:
+      PublisherId:
+        $referenceType: simple # of a marketplace offer
+      OfferId:
+        $referenceType: simple # of a marketplace offer
+      PlanId:
+        $referenceType: simple # of a marketplace offer
+      TermId:
+        $referenceType: simple # of a marketplace offer
+    LiftrBaseMarketplaceDetails:
+      SubscriptionId:
+        $referenceType: simple # the subscription the offer is bought from
+      SaasResourceId:
+        $referenceType: arm # the marketplace subscription

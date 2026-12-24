@@ -342,9 +342,6 @@ spec:
                 description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
                   or "Microsoft.Storage/storageAccounts"'
                 type: string
-              uri:
-                description: 'Uri: Gets or sets the webhook uri.'
-                type: string
             type: object
         type: object
         x-kubernetes-validations:

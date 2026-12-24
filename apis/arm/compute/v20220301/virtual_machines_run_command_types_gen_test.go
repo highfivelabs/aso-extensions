@@ -360,7 +360,6 @@ func RunCommandInputParameter_STATUSGenerator() gopter.Gen {
 // AddIndependentPropertyGeneratorsForRunCommandInputParameter_STATUS is a factory method for creating gopter generators
 func AddIndependentPropertyGeneratorsForRunCommandInputParameter_STATUS(gens map[string]gopter.Gen) {
 	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Value"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_VirtualMachineRunCommandInstanceView_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
@@ -730,7 +729,6 @@ func VirtualMachineRunCommandScriptSource_STATUSGenerator() gopter.Gen {
 func AddIndependentPropertyGeneratorsForVirtualMachineRunCommandScriptSource_STATUS(gens map[string]gopter.Gen) {
 	gens["CommandId"] = gen.PtrOf(gen.AlphaString())
 	gens["Script"] = gen.PtrOf(gen.AlphaString())
-	gens["ScriptUri"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_VirtualMachinesRunCommand_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
@@ -1122,13 +1120,10 @@ func VirtualMachinesRunCommand_STATUSGenerator() gopter.Gen {
 // AddIndependentPropertyGeneratorsForVirtualMachinesRunCommand_STATUS is a factory method for creating gopter generators
 func AddIndependentPropertyGeneratorsForVirtualMachinesRunCommand_STATUS(gens map[string]gopter.Gen) {
 	gens["AsyncExecution"] = gen.PtrOf(gen.Bool())
-	gens["ErrorBlobUri"] = gen.PtrOf(gen.AlphaString())
 	gens["Id"] = gen.PtrOf(gen.AlphaString())
 	gens["Location"] = gen.PtrOf(gen.AlphaString())
 	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["OutputBlobUri"] = gen.PtrOf(gen.AlphaString())
 	gens["ProvisioningState"] = gen.PtrOf(gen.AlphaString())
-	gens["RunAsPassword"] = gen.PtrOf(gen.AlphaString())
 	gens["RunAsUser"] = gen.PtrOf(gen.AlphaString())
 	gens["Tags"] = gen.MapOf(
 		gen.AlphaString(),
@@ -1141,7 +1136,6 @@ func AddIndependentPropertyGeneratorsForVirtualMachinesRunCommand_STATUS(gens ma
 func AddRelatedPropertyGeneratorsForVirtualMachinesRunCommand_STATUS(gens map[string]gopter.Gen) {
 	gens["InstanceView"] = gen.PtrOf(VirtualMachineRunCommandInstanceView_STATUSGenerator())
 	gens["Parameters"] = gen.SliceOf(RunCommandInputParameter_STATUSGenerator())
-	gens["ProtectedParameters"] = gen.SliceOf(RunCommandInputParameter_STATUSGenerator())
 	gens["Source"] = gen.PtrOf(VirtualMachineRunCommandScriptSource_STATUSGenerator())
 }
 

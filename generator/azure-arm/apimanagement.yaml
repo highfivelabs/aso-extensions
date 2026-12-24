@@ -27,7 +27,21 @@
 # Not exported here: a workspace's notifications and their recipients (no
 # attributes; their names are an enum of notification kinds), the
 # developer portal's content, API issues and the tenant's access keys.
+#
+# AI gateways (Microsoft.ApiManagement/aigateways, 2026-11-01, the newest stable
+# version; docs/plan.md f143): a gateway, its API keys, model providers and their
+# models, aliases, tool servers and telemetry exporters. All but the keys sit
+# under the gateway's one workspace, "default", which has no PUT
+# (generator/fixed-segments.txt), so the gateway owns them.
 typeFilters:
+  - action: include
+    group: apimanagement
+    version: v20250901preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f156)
+  - action: include
+    group: apimanagement
+    version: v20261101
+    because: the only stable version of the AI gateways
   - action: include
     group: apimanagement
     version: v20240501
@@ -36,6 +50,30 @@ typeFilters:
     group: apimanagement
     because: every other version is left alone (ASO has the service and most of its children)
 typeTransformers:
+  - group: apimanagement
+    version: v20250901preview
+    name: GatewayHostnameBindingKeyVault
+    property: LastStatus
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: apimanagement
+    version: v20240501
+    name: LoggerContractProperties_STATUS
+    property: Credentials
+    remove: true
+    because: a credential; not shown in the status (HFL-1765)
+  - group: apimanagement
+    version: v20261101
+    name: AiGatewayOpenTelemetryConfiguration_STATUS
+    property: Headers
+    remove: true
+    because: may hold a credential, read from a Secret; not shown in the status
+  - group: apimanagement
+    version: v20261101
+    name: AiGatewayTelemetryCredentials_STATUS
+    property: Headers
+    remove: true
+    because: may hold a credential, read from a Secret; not shown in the status
   - name: Service_IdentityProvider_Name_Spec
     group: apimanagement
     version: v20240501
@@ -61,6 +99,24 @@ typeTransformers:
     because: >-
       The connection's own ARM ID, which the request may repeat; the kind's
       owner and name already make it.
+  - group: apimanagement
+    version: v20261101
+    name: AiGatewayToolServerOauth2Authentication_STATUS
+    property: LoginLink
+    remove: true
+    because: a link that signs a person in; not shown in the status
+  - group: apimanagement
+    version: v20240501
+    name: Service_Template_Name_Spec
+    target:
+      name: string
+    because: the resource's name; an enum of its own would import its own package
+  - group: apimanagement
+    version: v20240501
+    name: Service_Tenant_Name_Spec
+    target:
+      name: string
+    because: the resource's name; an enum of its own would import its own package
 groupModelConfiguration:
   2024-05-01:
     Service_Apis_Operation:
@@ -314,3 +370,148 @@ groupModelConfiguration:
     OpenidConnectProviderContractProperties:
       ClientSecret:
         $importSecretMode: required
+    # The developer portal's configuration, its sign-in, sign-up and delegation
+    # settings, its content types and items, the emails it sends, the issues of an
+    # API with their comments and files, and direct access to the management API
+    # (f147). Portal settings and tenant access have no DELETE: detach-on-delete.
+    Service_Template:
+      $exportAs: ServiceTemplate
+      $supportedFrom: v0.1.0
+    Service_Portalconfig:
+      $exportAs: ServicePortalconfig
+      $supportedFrom: v0.1.0
+    Service_Portalsettings_Delegation:
+      $exportAs: ServicePortalsettingsDelegation
+      $supportedFrom: v0.1.0
+    Service_Portalsettings_Signin:
+      $exportAs: ServicePortalsettingsSignin
+      $supportedFrom: v0.1.0
+    Service_Portalsettings_Signup:
+      $exportAs: ServicePortalsettingsSignup
+      $supportedFrom: v0.1.0
+    Service_Tenant:
+      $exportAs: ServiceTenant
+      $supportedFrom: v0.1.0
+    Service_ContentType:
+      $exportAs: ServiceContentType
+      $supportedFrom: v0.1.0
+    Service_ContentTypes_ContentItem:
+      $exportAs: ServiceContentTypesContentItem
+      $supportedFrom: v0.1.0
+    Service_Apis_Issue:
+      $exportAs: ServiceApisIssue
+      $supportedFrom: v0.1.0
+    Service_Apis_Issues_Comment:
+      $exportAs: ServiceApisIssuesComment
+      $supportedFrom: v0.1.0
+    Service_Apis_Issues_Attachment:
+      $exportAs: ServiceApisIssuesAttachment
+      $supportedFrom: v0.1.0
+    IssueContractProperties:
+      ApiId:
+        $referenceType: arm # the API (ASO's Api)
+      UserId:
+        $referenceType: arm # the user who raised it
+    IssueCommentContractProperties:
+      UserId:
+        $referenceType: arm # the user who wrote it
+    AccessInformationCreateParameterProperties:
+      PrincipalId:
+        $referenceType: simple # a user's own identifier
+    ContentTypeContractProperties:
+      Id:
+        $referenceType: simple # the content type's own identifier
+    # Who is told of an event: an address, or a user of the service (f149).
+    Service_Notifications_RecipientEmail:
+      $exportAs: ServiceNotificationsRecipientEmail
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: NotificationName
+          type: string
+          description: 'The notification (such as RequestPublisherNotificationMessage) in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    Service_Notifications_RecipientUser:
+      $exportAs: ServiceNotificationsRecipientUser
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: NotificationName
+          type: string
+          description: 'The notification (such as RequestPublisherNotificationMessage) in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    Service_Workspaces_Notifications_RecipientEmail:
+      $exportAs: ServiceWorkspacesNotificationsRecipientEmail
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: NotificationName
+          type: string
+          description: 'The notification (such as RequestPublisherNotificationMessage) in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    Service_Workspaces_Notifications_RecipientUser:
+      $exportAs: ServiceWorkspacesNotificationsRecipientUser
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: NotificationName
+          type: string
+          description: 'The notification (such as RequestPublisherNotificationMessage) in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    # A user in a group (f154): the pair of names, with no body.
+    Service_Groups_User:
+      $exportAs: ServiceGroupsUser
+      $supportedFrom: v0.1.0
+  2026-11-01:
+    Aigateway:
+      $exportAs: AiGateway
+      $supportedFrom: v0.1.0
+    Aigateways_ApiKey:
+      $exportAs: AiGatewaysApiKey
+      $supportedFrom: v0.1.0
+    Aigateways_Workspaces_Alias:
+      $exportAs: AiGatewaysWorkspacesAlias
+      $supportedFrom: v0.1.0
+    Aigateways_Workspaces_ModelProvider:
+      $exportAs: AiGatewaysWorkspacesModelProvider
+      $supportedFrom: v0.1.0
+    Aigateways_Workspaces_ModelProviders_Model:
+      $exportAs: AiGatewaysWorkspacesModelProvidersModel
+      $supportedFrom: v0.1.0
+    Aigateways_Workspaces_TelemetryExporter:
+      $exportAs: AiGatewaysWorkspacesTelemetryExporter
+      $supportedFrom: v0.1.0
+    Aigateways_Workspaces_ToolServer:
+      $exportAs: AiGatewaysWorkspacesToolServer
+      $supportedFrom: v0.1.0
+    AiGatewayPolicy:
+      Id:
+        $referenceType: simple # a policy's own identifier
+    AiGatewayToolServerEndpoint:
+      Id:
+        $referenceType: simple # an endpoint's own identifier
+    AiGatewayToolServerOauth2Parameter:
+      Value:
+        $importSecretMode: optional # may hold a credential
+    AiGatewayToolServerOauth2Authentication:
+      TokenUrl:
+        $importSecretMode: never # the address tokens come from
+  2025-09-01-preview:
+    # A workspace gateway's host names, MCP tools, and client applications.
+    # Preview only (f156).
+    Gateways_HostnameBinding:
+      $exportAs: GatewaysHostnameBinding
+      $supportedFrom: v0.1.0
+    Service_Apis_Tool:
+      $exportAs: ServiceApisTool
+      $supportedFrom: v0.1.0
+    Service_ClientApplication:
+      $exportAs: ServiceClientApplication
+      $supportedFrom: v0.1.0
+    Service_ClientApplications_ProductLink:
+      $exportAs: ServiceClientApplicationsProductLink
+      $supportedFrom: v0.1.0
+    ToolContractProperties:
+      OperationId:
+        $referenceType: arm # the operation the tool calls
+    ClientApplicationContractProperties:
+      OwnerId:
+        $referenceType: arm # the user who owns the application
+    ClientApplicationProductLinkContractProperties:
+      ProductId:
+        $referenceType: arm # the product
+    GatewayHostnameBindingKeyVault:
+      IdentityClientId:
+        $importConfigMapMode: optional # the client ID of a managed identity

@@ -38,6 +38,39 @@ NamespacesDisasterRecoveryConfig: Resource
     │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
+NamespacesMigrationConfiguration: Resource
+├── Owner: servicebus/v20260101.Namespace
+├── Spec: Object (6 properties)
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PostMigrationName: *string
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── TargetNamespaceReference: *genruntime.ResourceReference
+└── Status: Object (12 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Location: *string
+    ├── MigrationState: *string
+    ├── Name: *string
+    ├── PendingReplicationOperationsCount: *int
+    ├── PostMigrationName: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── TargetNamespace: *string
+    └── Type: *string
+
 NamespacesNetworkRuleSet: Resource
 ├── Owner: servicebus/v20260101.Namespace
 ├── Spec: Object (9 properties)

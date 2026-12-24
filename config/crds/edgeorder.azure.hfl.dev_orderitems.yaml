@@ -1,0 +1,1724 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: orderitems.edgeorder.azure.hfl.dev
+spec:
+  group: edgeorder.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - edgeorder
+    kind: OrderItem
+    listKind: OrderItemList
+    plural: orderitems
+    singular: orderitem
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20240201
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /edgeorder/resource-manager/Microsoft.EdgeOrder/EdgeOrder/stable/2024-02-01/edgeorder.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EdgeOrder/orderItems/{orderItemName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              addressDetails:
+                description: 'AddressDetails: Represents shipping and return address
+                  for order item.'
+                properties:
+                  forwardAddress:
+                    description: 'ForwardAddress: Customer address and contact details.'
+                    properties:
+                      addressClassification:
+                        description: 'AddressClassification: Type of address based
+                          on its usage context.'
+                        enum:
+                        - Shipping
+                        - Site
+                        type: string
+                      contactDetails:
+                        description: 'ContactDetails: Contact details for the address.'
+                        properties:
+                          contactName:
+                            description: 'ContactName: Contact name of the person.'
+                            type: string
+                          emailList:
+                            description: 'EmailList: List of Email-ids to be notified
+                              about job progress.'
+                            items:
+                              type: string
+                            type: array
+                          mobile:
+                            description: 'Mobile: Mobile number of the contact person.'
+                            type: string
+                          phone:
+                            description: 'Phone: Phone number of the contact person.'
+                            type: string
+                          phoneExtension:
+                            description: 'PhoneExtension: Phone extension number of
+                              the contact person.'
+                            type: string
+                        type: object
+                      shippingAddress:
+                        description: 'ShippingAddress: Shipping details for the address.'
+                        properties:
+                          addressType:
+                            description: 'AddressType: Type of address.'
+                            enum:
+                            - Commercial
+                            - None
+                            - Residential
+                            type: string
+                          city:
+                            description: 'City: Name of the City.'
+                            type: string
+                          companyName:
+                            description: 'CompanyName: Name of the company.'
+                            type: string
+                          country:
+                            description: 'Country: Name of the Country.'
+                            type: string
+                          postalCode:
+                            description: 'PostalCode: Postal code.'
+                            type: string
+                          stateOrProvince:
+                            description: 'StateOrProvince: Name of the State or Province.'
+                            type: string
+                          streetAddress1:
+                            description: 'StreetAddress1: Street Address line 1.'
+                            type: string
+                          streetAddress2:
+                            description: 'StreetAddress2: Street Address line 2.'
+                            type: string
+                          streetAddress3:
+                            description: 'StreetAddress3: Street Address line 3.'
+                            type: string
+                          zipExtendedCode:
+                            description: 'ZipExtendedCode: Extended Zip Code.'
+                            type: string
+                        required:
+                        - country
+                        type: object
+                    type: object
+                required:
+                - forwardAddress
+                type: object
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                maxLength: 63
+                minLength: 3
+                pattern: ^[A-Za-z0-9][-A-Za-z0-9]*[A-Za-z0-9]$|^[A-Za-z0-9]$
+                type: string
+              identity:
+                description: 'Identity: Msi identity of the resource'
+                properties:
+                  type:
+                    description: 'Type: Identity type'
+                    type: string
+                  userAssignedIdentities:
+                    description: 'UserAssignedIdentities: User Assigned Identities'
+                    items:
+                      description: Information about the user assigned identity for
+                        the resource
+                      properties:
+                        reference:
+                          description: ResourceReference represents a resource reference,
+                            either to a Kubernetes resource or directly to an Azure
+                            resource via ARMID
+                          properties:
+                            armId:
+                              description: |-
+                                ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                              pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                              type: string
+                            group:
+                              description: Group is the Kubernetes group of the resource.
+                              type: string
+                            kind:
+                              description: Kind is the Kubernetes kind of the resource.
+                              type: string
+                            name:
+                              description: Name is the Kubernetes name of the resource.
+                              type: string
+                          type: object
+                      type: object
+                    type: array
+                type: object
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              orderId:
+                description: 'OrderId: Id of the order to which order item belongs
+                  to.'
+                type: string
+              orderItemDetails:
+                description: 'OrderItemDetails: Represents order item details.'
+                properties:
+                  notificationEmailList:
+                    description: 'NotificationEmailList: Additional notification email
+                      list.'
+                    items:
+                      type: string
+                    type: array
+                  orderItemMode:
+                    description: 'OrderItemMode: Defines the mode of the Order item.'
+                    enum:
+                    - Default
+                    - DoNotFulfill
+                    type: string
+                  orderItemType:
+                    description: 'OrderItemType: Order item type.'
+                    enum:
+                    - External
+                    - Purchase
+                    - Rental
+                    type: string
+                  preferences:
+                    description: 'Preferences: Customer notification Preferences.'
+                    properties:
+                      encryptionPreferences:
+                        description: 'EncryptionPreferences: Preferences related to
+                          the Encryption.'
+                        properties:
+                          doubleEncryptionStatus:
+                            description: |-
+                              DoubleEncryptionStatus: Double encryption status as entered by the customer. It is compulsory to give this parameter if
+                              the 'Deny' or 'Disabled' policy is configured.
+                            enum:
+                            - Disabled
+                            - Enabled
+                            type: string
+                        type: object
+                      managementResourcePreferences:
+                        description: 'ManagementResourcePreferences: Preferences related
+                          to the Management resource.'
+                        properties:
+                          preferredManagementResourceReference:
+                            description: 'PreferredManagementResourceReference: Customer
+                              preferred Management resource ARM ID.'
+                            properties:
+                              armId:
+                                description: |-
+                                  ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                  The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                  ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                type: string
+                              group:
+                                description: Group is the Kubernetes group of the
+                                  resource.
+                                type: string
+                              kind:
+                                description: Kind is the Kubernetes kind of the resource.
+                                type: string
+                              name:
+                                description: Name is the Kubernetes name of the resource.
+                                type: string
+                            type: object
+                        type: object
+                      notificationPreferences:
+                        description: 'NotificationPreferences: Notification preferences.'
+                        items:
+                          description: Notification preference for a job stage.
+                          properties:
+                            sendNotification:
+                              description: 'SendNotification: Notification is required
+                                or not.'
+                              type: boolean
+                            stageName:
+                              description: 'StageName: Name of the stage.'
+                              enum:
+                              - Delivered
+                              - Shipped
+                              type: string
+                          required:
+                          - sendNotification
+                          - stageName
+                          type: object
+                        type: array
+                      termCommitmentPreferences:
+                        description: 'TermCommitmentPreferences: Preferences related
+                          to the Term commitment.'
+                        properties:
+                          preferredTermCommitmentDuration:
+                            description: 'PreferredTermCommitmentDuration: Customer
+                              preferred Term Duration.'
+                            type: string
+                          preferredTermCommitmentType:
+                            description: 'PreferredTermCommitmentType: Term Commitment
+                              Type'
+                            enum:
+                            - None
+                            - Timed
+                            - Trial
+                            type: string
+                        required:
+                        - preferredTermCommitmentType
+                        type: object
+                      transportPreferences:
+                        description: 'TransportPreferences: Preferences related to
+                          the shipment logistics of the order.'
+                        properties:
+                          preferredShipmentType:
+                            description: 'PreferredShipmentType: Indicates Shipment
+                              Logistics type that the customer preferred.'
+                            enum:
+                            - CustomerManaged
+                            - MicrosoftManaged
+                            type: string
+                        required:
+                        - preferredShipmentType
+                        type: object
+                    type: object
+                  productDetails:
+                    description: 'ProductDetails: Represents product details.'
+                    properties:
+                      hierarchyInformation:
+                        description: 'HierarchyInformation: Hierarchy of the product
+                          which uniquely identifies the product.'
+                        properties:
+                          configurationIdDisplayName:
+                            description: 'ConfigurationIdDisplayName: Represents Model
+                              Display Name.'
+                            type: string
+                          configurationName:
+                            description: 'ConfigurationName: Represents configuration
+                              name that uniquely identifies configuration.'
+                            type: string
+                          productFamilyName:
+                            description: 'ProductFamilyName: Represents product family
+                              name that uniquely identifies product family.'
+                            type: string
+                          productLineName:
+                            description: 'ProductLineName: Represents product line
+                              name that uniquely identifies product line.'
+                            type: string
+                          productName:
+                            description: 'ProductName: Represents product name that
+                              uniquely identifies product.'
+                            type: string
+                        type: object
+                      optInAdditionalConfigurations:
+                        description: |-
+                          OptInAdditionalConfigurations: List of additional configurations customer wants in the order item apart from the ones
+                          included in the base configuration.
+                        items:
+                          description: Additional Configuration details.
+                          properties:
+                            hierarchyInformation:
+                              description: 'HierarchyInformation: Hierarchy of the
+                                product which uniquely identifies the configuration.'
+                              properties:
+                                configurationIdDisplayName:
+                                  description: 'ConfigurationIdDisplayName: Represents
+                                    Model Display Name.'
+                                  type: string
+                                configurationName:
+                                  description: 'ConfigurationName: Represents configuration
+                                    name that uniquely identifies configuration.'
+                                  type: string
+                                productFamilyName:
+                                  description: 'ProductFamilyName: Represents product
+                                    family name that uniquely identifies product family.'
+                                  type: string
+                                productLineName:
+                                  description: 'ProductLineName: Represents product
+                                    line name that uniquely identifies product line.'
+                                  type: string
+                                productName:
+                                  description: 'ProductName: Represents product name
+                                    that uniquely identifies product.'
+                                  type: string
+                              type: object
+                            provisioningDetails:
+                              description: 'ProvisioningDetails: List Provisioning
+                                Details for Devices in Additional Config.'
+                              items:
+                                description: Details Related To Provision Resource.
+                                properties:
+                                  autoProvisioningStatus:
+                                    description: 'AutoProvisioningStatus: Auto Provisioning
+                                      Details.'
+                                    enum:
+                                    - Disabled
+                                    - Enabled
+                                    type: string
+                                  managementResourceArmReference:
+                                    description: 'ManagementResourceArmReference:
+                                      Management Resource ArmId.'
+                                    properties:
+                                      armId:
+                                        description: |-
+                                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                        type: string
+                                      group:
+                                        description: Group is the Kubernetes group
+                                          of the resource.
+                                        type: string
+                                      kind:
+                                        description: Kind is the Kubernetes kind of
+                                          the resource.
+                                        type: string
+                                      name:
+                                        description: Name is the Kubernetes name of
+                                          the resource.
+                                        type: string
+                                    type: object
+                                  provisioningArmReference:
+                                    description: 'ProvisioningArmReference: Provisioning
+                                      Resource Arm ID.'
+                                    properties:
+                                      armId:
+                                        description: |-
+                                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                        type: string
+                                      group:
+                                        description: Group is the Kubernetes group
+                                          of the resource.
+                                        type: string
+                                      kind:
+                                        description: Kind is the Kubernetes kind of
+                                          the resource.
+                                        type: string
+                                      name:
+                                        description: Name is the Kubernetes name of
+                                          the resource.
+                                        type: string
+                                    type: object
+                                  provisioningEndPoint:
+                                    description: 'ProvisioningEndPoint: Provisioning
+                                      End Point.'
+                                    type: string
+                                  quantity:
+                                    description: 'Quantity: Quantity of the devices.'
+                                    minimum: 0
+                                    type: integer
+                                  readyToConnectArmReference:
+                                    description: 'ReadyToConnectArmReference: Arc
+                                      Enabled Resource Arm id.'
+                                    properties:
+                                      armId:
+                                        description: |-
+                                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                        type: string
+                                      group:
+                                        description: Group is the Kubernetes group
+                                          of the resource.
+                                        type: string
+                                      kind:
+                                        description: Kind is the Kubernetes kind of
+                                          the resource.
+                                        type: string
+                                      name:
+                                        description: Name is the Kubernetes name of
+                                          the resource.
+                                        type: string
+                                    type: object
+                                  serialNumber:
+                                    description: 'SerialNumber: Serial Number for
+                                      the Device.'
+                                    type: string
+                                  vendorName:
+                                    description: 'VendorName: Vendor Name for the
+                                      Device , (for 1P devices - Microsoft).'
+                                    type: string
+                                type: object
+                              type: array
+                            quantity:
+                              description: 'Quantity: Quantity of the product.'
+                              type: integer
+                          required:
+                          - hierarchyInformation
+                          - quantity
+                          type: object
+                        type: array
+                      parentProvisioningDetails:
+                        description: 'ParentProvisioningDetails: Device Provisioning
+                          Details for Parent.'
+                        properties:
+                          autoProvisioningStatus:
+                            description: 'AutoProvisioningStatus: Auto Provisioning
+                              Details.'
+                            enum:
+                            - Disabled
+                            - Enabled
+                            type: string
+                          managementResourceArmReference:
+                            description: 'ManagementResourceArmReference: Management
+                              Resource ArmId.'
+                            properties:
+                              armId:
+                                description: |-
+                                  ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                  The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                  ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                type: string
+                              group:
+                                description: Group is the Kubernetes group of the
+                                  resource.
+                                type: string
+                              kind:
+                                description: Kind is the Kubernetes kind of the resource.
+                                type: string
+                              name:
+                                description: Name is the Kubernetes name of the resource.
+                                type: string
+                            type: object
+                          provisioningArmReference:
+                            description: 'ProvisioningArmReference: Provisioning Resource
+                              Arm ID.'
+                            properties:
+                              armId:
+                                description: |-
+                                  ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                  The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                  ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                type: string
+                              group:
+                                description: Group is the Kubernetes group of the
+                                  resource.
+                                type: string
+                              kind:
+                                description: Kind is the Kubernetes kind of the resource.
+                                type: string
+                              name:
+                                description: Name is the Kubernetes name of the resource.
+                                type: string
+                            type: object
+                          provisioningEndPoint:
+                            description: 'ProvisioningEndPoint: Provisioning End Point.'
+                            type: string
+                          quantity:
+                            description: 'Quantity: Quantity of the devices.'
+                            minimum: 0
+                            type: integer
+                          readyToConnectArmReference:
+                            description: 'ReadyToConnectArmReference: Arc Enabled
+                              Resource Arm id.'
+                            properties:
+                              armId:
+                                description: |-
+                                  ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                  The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                  ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                type: string
+                              group:
+                                description: Group is the Kubernetes group of the
+                                  resource.
+                                type: string
+                              kind:
+                                description: Kind is the Kubernetes kind of the resource.
+                                type: string
+                              name:
+                                description: Name is the Kubernetes name of the resource.
+                                type: string
+                            type: object
+                          serialNumber:
+                            description: 'SerialNumber: Serial Number for the Device.'
+                            type: string
+                          vendorName:
+                            description: 'VendorName: Vendor Name for the Device ,
+                              (for 1P devices - Microsoft).'
+                            type: string
+                        type: object
+                    required:
+                    - hierarchyInformation
+                    type: object
+                  siteDetails:
+                    description: 'SiteDetails: Site Related Details.'
+                    properties:
+                      siteId:
+                        description: 'SiteId: Unique Id, Identifying A Site.'
+                        type: string
+                    required:
+                    - siteId
+                    type: object
+                required:
+                - orderItemType
+                - productDetails
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a resources.azure.com/ResourceGroup resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+            required:
+            - location
+            - orderId
+            - orderItemDetails
+            - owner
+            type: object
+          status:
+            properties:
+              addressDetails:
+                description: 'AddressDetails: Represents shipping and return address
+                  for order item.'
+                properties:
+                  forwardAddress:
+                    description: 'ForwardAddress: Customer address and contact details.'
+                    properties:
+                      addressClassification:
+                        description: 'AddressClassification: Type of address based
+                          on its usage context.'
+                        type: string
+                      addressValidationStatus:
+                        description: 'AddressValidationStatus: Status of address validation.'
+                        type: string
+                      contactDetails:
+                        description: 'ContactDetails: Contact details for the address.'
+                        properties:
+                          contactName:
+                            description: 'ContactName: Contact name of the person.'
+                            type: string
+                          emailList:
+                            description: 'EmailList: List of Email-ids to be notified
+                              about job progress.'
+                            items:
+                              type: string
+                            type: array
+                          mobile:
+                            description: 'Mobile: Mobile number of the contact person.'
+                            type: string
+                          phone:
+                            description: 'Phone: Phone number of the contact person.'
+                            type: string
+                          phoneExtension:
+                            description: 'PhoneExtension: Phone extension number of
+                              the contact person.'
+                            type: string
+                        type: object
+                      provisioningState:
+                        description: 'ProvisioningState: Provisioning state'
+                        type: string
+                      shippingAddress:
+                        description: 'ShippingAddress: Shipping details for the address.'
+                        properties:
+                          addressType:
+                            description: 'AddressType: Type of address.'
+                            type: string
+                          city:
+                            description: 'City: Name of the City.'
+                            type: string
+                          companyName:
+                            description: 'CompanyName: Name of the company.'
+                            type: string
+                          country:
+                            description: 'Country: Name of the Country.'
+                            type: string
+                          postalCode:
+                            description: 'PostalCode: Postal code.'
+                            type: string
+                          stateOrProvince:
+                            description: 'StateOrProvince: Name of the State or Province.'
+                            type: string
+                          streetAddress1:
+                            description: 'StreetAddress1: Street Address line 1.'
+                            type: string
+                          streetAddress2:
+                            description: 'StreetAddress2: Street Address line 2.'
+                            type: string
+                          streetAddress3:
+                            description: 'StreetAddress3: Street Address line 3.'
+                            type: string
+                          zipExtendedCode:
+                            description: 'ZipExtendedCode: Extended Zip Code.'
+                            type: string
+                        type: object
+                    type: object
+                  returnAddress:
+                    description: 'ReturnAddress: Return shipping address.'
+                    properties:
+                      addressClassification:
+                        description: 'AddressClassification: Type of address based
+                          on its usage context.'
+                        type: string
+                      addressValidationStatus:
+                        description: 'AddressValidationStatus: Status of address validation.'
+                        type: string
+                      contactDetails:
+                        description: 'ContactDetails: Contact details for the address.'
+                        properties:
+                          contactName:
+                            description: 'ContactName: Contact name of the person.'
+                            type: string
+                          emailList:
+                            description: 'EmailList: List of Email-ids to be notified
+                              about job progress.'
+                            items:
+                              type: string
+                            type: array
+                          mobile:
+                            description: 'Mobile: Mobile number of the contact person.'
+                            type: string
+                          phone:
+                            description: 'Phone: Phone number of the contact person.'
+                            type: string
+                          phoneExtension:
+                            description: 'PhoneExtension: Phone extension number of
+                              the contact person.'
+                            type: string
+                        type: object
+                      provisioningState:
+                        description: 'ProvisioningState: Provisioning state'
+                        type: string
+                      shippingAddress:
+                        description: 'ShippingAddress: Shipping details for the address.'
+                        properties:
+                          addressType:
+                            description: 'AddressType: Type of address.'
+                            type: string
+                          city:
+                            description: 'City: Name of the City.'
+                            type: string
+                          companyName:
+                            description: 'CompanyName: Name of the company.'
+                            type: string
+                          country:
+                            description: 'Country: Name of the Country.'
+                            type: string
+                          postalCode:
+                            description: 'PostalCode: Postal code.'
+                            type: string
+                          stateOrProvince:
+                            description: 'StateOrProvince: Name of the State or Province.'
+                            type: string
+                          streetAddress1:
+                            description: 'StreetAddress1: Street Address line 1.'
+                            type: string
+                          streetAddress2:
+                            description: 'StreetAddress2: Street Address line 2.'
+                            type: string
+                          streetAddress3:
+                            description: 'StreetAddress3: Street Address line 3.'
+                            type: string
+                          zipExtendedCode:
+                            description: 'ZipExtendedCode: Extended Zip Code.'
+                            type: string
+                        type: object
+                    type: object
+                type: object
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. E.g.
+                  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
+                type: string
+              identity:
+                description: 'Identity: Msi identity of the resource'
+                properties:
+                  principalId:
+                    description: 'PrincipalId: Service Principal Id backing the Msi'
+                    type: string
+                  tenantId:
+                    description: 'TenantId: Home Tenant Id'
+                    type: string
+                  type:
+                    description: 'Type: Identity type'
+                    type: string
+                  userAssignedIdentities:
+                    additionalProperties:
+                      description: User assigned identity properties
+                      properties:
+                        clientId:
+                          description: 'ClientId: The client ID of the assigned identity.'
+                          type: string
+                        principalId:
+                          description: 'PrincipalId: The principal ID of the assigned
+                            identity.'
+                          type: string
+                      type: object
+                    description: 'UserAssignedIdentities: User Assigned Identities'
+                    type: object
+                type: object
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              orderId:
+                description: 'OrderId: Id of the order to which order item belongs
+                  to.'
+                type: string
+              orderItemDetails:
+                description: 'OrderItemDetails: Represents order item details.'
+                properties:
+                  cancellationReason:
+                    description: 'CancellationReason: Cancellation reason.'
+                    type: string
+                  cancellationStatus:
+                    description: 'CancellationStatus: Describes whether the order
+                      item is cancellable or not.'
+                    type: string
+                  currentStage:
+                    description: 'CurrentStage: Current Order item Status.'
+                    properties:
+                      displayName:
+                        description: 'DisplayName: Display name of the resource stage.'
+                        type: string
+                      stageName:
+                        description: 'StageName: Stage name.'
+                        type: string
+                      stageStatus:
+                        description: 'StageStatus: Stage status.'
+                        type: string
+                      startTime:
+                        description: 'StartTime: Stage start time.'
+                        type: string
+                    type: object
+                  deletionStatus:
+                    description: 'DeletionStatus: Describes whether the order item
+                      is deletable or not.'
+                    type: string
+                  error:
+                    description: 'Error: Top level error for the job.'
+                    properties:
+                      additionalInfo:
+                        description: 'AdditionalInfo: The error additional info.'
+                        items:
+                          description: The resource management error additional info.
+                          properties:
+                            info:
+                              additionalProperties:
+                                x-kubernetes-preserve-unknown-fields: true
+                              description: 'Info: The additional info.'
+                              type: object
+                            type:
+                              description: 'Type: The additional info type.'
+                              type: string
+                          type: object
+                        type: array
+                      code:
+                        description: 'Code: The error code.'
+                        type: string
+                      details:
+                        description: 'Details: The error details.'
+                        items:
+                          properties:
+                            additionalInfo:
+                              description: 'AdditionalInfo: The error additional info.'
+                              items:
+                                description: The resource management error additional
+                                  info.
+                                properties:
+                                  info:
+                                    additionalProperties:
+                                      x-kubernetes-preserve-unknown-fields: true
+                                    description: 'Info: The additional info.'
+                                    type: object
+                                  type:
+                                    description: 'Type: The additional info type.'
+                                    type: string
+                                type: object
+                              type: array
+                            code:
+                              description: 'Code: The error code.'
+                              type: string
+                            message:
+                              description: 'Message: The error message.'
+                              type: string
+                            target:
+                              description: 'Target: The error target.'
+                              type: string
+                          type: object
+                        type: array
+                      message:
+                        description: 'Message: The error message.'
+                        type: string
+                      target:
+                        description: 'Target: The error target.'
+                        type: string
+                    type: object
+                  forwardShippingDetails:
+                    description: 'ForwardShippingDetails: Forward Package Shipping
+                      details.'
+                    properties:
+                      carrierDisplayName:
+                        description: 'CarrierDisplayName: Carrier Name for display
+                          purpose. Not to be used for any processing.'
+                        type: string
+                      carrierName:
+                        description: 'CarrierName: Name of the carrier.'
+                        type: string
+                      trackingId:
+                        description: 'TrackingId: TrackingId of the package.'
+                        type: string
+                      trackingUrl:
+                        description: 'TrackingUrl: TrackingUrl of the package.'
+                        type: string
+                    type: object
+                  managementRpDetailsList:
+                    description: 'ManagementRpDetailsList: List of parent RP details
+                      supported for configuration.'
+                    items:
+                      description: Management RP details.
+                      properties:
+                        resourceProviderNamespace:
+                          description: 'ResourceProviderNamespace: Resource provider
+                            namespace.'
+                          type: string
+                      type: object
+                    type: array
+                  notificationEmailList:
+                    description: 'NotificationEmailList: Additional notification email
+                      list.'
+                    items:
+                      type: string
+                    type: array
+                  orderItemMode:
+                    description: 'OrderItemMode: Defines the mode of the Order item.'
+                    type: string
+                  orderItemStageHistory:
+                    description: 'OrderItemStageHistory: Order item status history.'
+                    items:
+                      description: Resource stage details.
+                      properties:
+                        displayName:
+                          description: 'DisplayName: Display name of the resource
+                            stage.'
+                          type: string
+                        stageName:
+                          description: 'StageName: Stage name.'
+                          type: string
+                        stageStatus:
+                          description: 'StageStatus: Stage status.'
+                          type: string
+                        startTime:
+                          description: 'StartTime: Stage start time.'
+                          type: string
+                      type: object
+                    type: array
+                  orderItemType:
+                    description: 'OrderItemType: Order item type.'
+                    type: string
+                  preferences:
+                    description: 'Preferences: Customer notification Preferences.'
+                    properties:
+                      encryptionPreferences:
+                        description: 'EncryptionPreferences: Preferences related to
+                          the Encryption.'
+                        properties:
+                          doubleEncryptionStatus:
+                            description: |-
+                              DoubleEncryptionStatus: Double encryption status as entered by the customer. It is compulsory to give this parameter if
+                              the 'Deny' or 'Disabled' policy is configured.
+                            type: string
+                        type: object
+                      managementResourcePreferences:
+                        description: 'ManagementResourcePreferences: Preferences related
+                          to the Management resource.'
+                        properties:
+                          preferredManagementResourceId:
+                            description: 'PreferredManagementResourceId: Customer
+                              preferred Management resource ARM ID.'
+                            type: string
+                        type: object
+                      notificationPreferences:
+                        description: 'NotificationPreferences: Notification preferences.'
+                        items:
+                          description: Notification preference for a job stage.
+                          properties:
+                            sendNotification:
+                              description: 'SendNotification: Notification is required
+                                or not.'
+                              type: boolean
+                            stageName:
+                              description: 'StageName: Name of the stage.'
+                              type: string
+                          type: object
+                        type: array
+                      termCommitmentPreferences:
+                        description: 'TermCommitmentPreferences: Preferences related
+                          to the Term commitment.'
+                        properties:
+                          preferredTermCommitmentDuration:
+                            description: 'PreferredTermCommitmentDuration: Customer
+                              preferred Term Duration.'
+                            type: string
+                          preferredTermCommitmentType:
+                            description: 'PreferredTermCommitmentType: Term Commitment
+                              Type'
+                            type: string
+                        type: object
+                      transportPreferences:
+                        description: 'TransportPreferences: Preferences related to
+                          the shipment logistics of the order.'
+                        properties:
+                          preferredShipmentType:
+                            description: 'PreferredShipmentType: Indicates Shipment
+                              Logistics type that the customer preferred.'
+                            type: string
+                        type: object
+                    type: object
+                  productDetails:
+                    description: 'ProductDetails: Represents product details.'
+                    properties:
+                      childConfigurationDeviceDetails:
+                        description: 'ChildConfigurationDeviceDetails: Details of
+                          all child configurations that are part of the order item.'
+                        items:
+                          description: Device details for configuration.
+                          properties:
+                            deviceDetails:
+                              description: 'DeviceDetails: List of device details.'
+                              items:
+                                description: Device details.
+                                properties:
+                                  displaySerialNumber:
+                                    description: 'DisplaySerialNumber: Device serial
+                                      number to be displayed.'
+                                    type: string
+                                  managementResourceId:
+                                    description: 'ManagementResourceId: Management
+                                      Resource Id.'
+                                    type: string
+                                  managementResourceTenantId:
+                                    description: 'ManagementResourceTenantId: Management
+                                      Resource Tenant ID.'
+                                    type: string
+                                  provisioningDetails:
+                                    description: 'ProvisioningDetails: Provisioning
+                                      Details for the device.'
+                                    properties:
+                                      autoProvisioningStatus:
+                                        description: 'AutoProvisioningStatus: Auto
+                                          Provisioning Details.'
+                                        type: string
+                                      devicePresenceVerification:
+                                        description: 'DevicePresenceVerification:
+                                          Proof of possession details.'
+                                        properties:
+                                          message:
+                                            description: 'Message: Insights on current
+                                              status.'
+                                            type: string
+                                          status:
+                                            description: 'Status: Proof of possession
+                                              status.'
+                                            type: string
+                                        type: object
+                                      managementResourceArmId:
+                                        description: 'ManagementResourceArmId: Management
+                                          Resource ArmId.'
+                                        type: string
+                                      provisioningArmId:
+                                        description: 'ProvisioningArmId: Provisioning
+                                          Resource Arm ID.'
+                                        type: string
+                                      provisioningEndPoint:
+                                        description: 'ProvisioningEndPoint: Provisioning
+                                          End Point.'
+                                        type: string
+                                      quantity:
+                                        description: 'Quantity: Quantity of the devices.'
+                                        type: integer
+                                      readyToConnectArmId:
+                                        description: 'ReadyToConnectArmId: Arc Enabled
+                                          Resource Arm id.'
+                                        type: string
+                                      serialNumber:
+                                        description: 'SerialNumber: Serial Number
+                                          for the Device.'
+                                        type: string
+                                      uniqueDeviceIdentifier:
+                                        description: 'UniqueDeviceIdentifier: Unique
+                                          Identity for a Device.'
+                                        type: string
+                                      vendorName:
+                                        description: 'VendorName: Vendor Name for
+                                          the Device , (for 1P devices - Microsoft).'
+                                        type: string
+                                    type: object
+                                  provisioningSupport:
+                                    description: 'ProvisioningSupport: Determining
+                                      nature of provisioning that the configuration
+                                      supports.'
+                                    type: string
+                                  serialNumber:
+                                    description: 'SerialNumber: Device serial number.'
+                                    type: string
+                                type: object
+                              type: array
+                            displayInfo:
+                              description: 'DisplayInfo: Display details of the product.'
+                              properties:
+                                configurationDisplayName:
+                                  description: 'ConfigurationDisplayName: Configuration
+                                    display name.'
+                                  type: string
+                                productFamilyDisplayName:
+                                  description: 'ProductFamilyDisplayName: Product
+                                    family display name.'
+                                  type: string
+                              type: object
+                            hierarchyInformation:
+                              description: 'HierarchyInformation: Hierarchy of the
+                                product which uniquely identifies the configuration.'
+                              properties:
+                                configurationIdDisplayName:
+                                  description: 'ConfigurationIdDisplayName: Represents
+                                    Model Display Name.'
+                                  type: string
+                                configurationName:
+                                  description: 'ConfigurationName: Represents configuration
+                                    name that uniquely identifies configuration.'
+                                  type: string
+                                productFamilyName:
+                                  description: 'ProductFamilyName: Represents product
+                                    family name that uniquely identifies product family.'
+                                  type: string
+                                productLineName:
+                                  description: 'ProductLineName: Represents product
+                                    line name that uniquely identifies product line.'
+                                  type: string
+                                productName:
+                                  description: 'ProductName: Represents product name
+                                    that uniquely identifies product.'
+                                  type: string
+                              type: object
+                            identificationType:
+                              description: 'IdentificationType: Identification type
+                                of the configuration.'
+                              type: string
+                            quantity:
+                              description: 'Quantity: Quantity of the product.'
+                              type: integer
+                            termCommitmentInformation:
+                              description: 'TermCommitmentInformation: Term Commitment
+                                Information of the Device.'
+                              properties:
+                                pendingDaysForTerm:
+                                  description: 'PendingDaysForTerm: Number of Days
+                                    Pending for Term Commitment'
+                                  type: integer
+                                termCommitmentType:
+                                  description: 'TermCommitmentType: Term Commitment
+                                    Type'
+                                  type: string
+                                termCommitmentTypeDuration:
+                                  description: 'TermCommitmentTypeDuration: Term Commitment
+                                    Duration. Currently Supporting P365D, P1095D'
+                                  type: string
+                              type: object
+                          type: object
+                        type: array
+                      displayInfo:
+                        description: 'DisplayInfo: Display details of the product.'
+                        properties:
+                          configurationDisplayName:
+                            description: 'ConfigurationDisplayName: Configuration
+                              display name.'
+                            type: string
+                          productFamilyDisplayName:
+                            description: 'ProductFamilyDisplayName: Product family
+                              display name.'
+                            type: string
+                        type: object
+                      hierarchyInformation:
+                        description: 'HierarchyInformation: Hierarchy of the product
+                          which uniquely identifies the product.'
+                        properties:
+                          configurationIdDisplayName:
+                            description: 'ConfigurationIdDisplayName: Represents Model
+                              Display Name.'
+                            type: string
+                          configurationName:
+                            description: 'ConfigurationName: Represents configuration
+                              name that uniquely identifies configuration.'
+                            type: string
+                          productFamilyName:
+                            description: 'ProductFamilyName: Represents product family
+                              name that uniquely identifies product family.'
+                            type: string
+                          productLineName:
+                            description: 'ProductLineName: Represents product line
+                              name that uniquely identifies product line.'
+                            type: string
+                          productName:
+                            description: 'ProductName: Represents product name that
+                              uniquely identifies product.'
+                            type: string
+                        type: object
+                      identificationType:
+                        description: 'IdentificationType: Identification type of the
+                          configuration.'
+                        type: string
+                      optInAdditionalConfigurations:
+                        description: |-
+                          OptInAdditionalConfigurations: List of additional configurations customer wants in the order item apart from the ones
+                          included in the base configuration.
+                        items:
+                          description: Additional Configuration details.
+                          properties:
+                            hierarchyInformation:
+                              description: 'HierarchyInformation: Hierarchy of the
+                                product which uniquely identifies the configuration.'
+                              properties:
+                                configurationIdDisplayName:
+                                  description: 'ConfigurationIdDisplayName: Represents
+                                    Model Display Name.'
+                                  type: string
+                                configurationName:
+                                  description: 'ConfigurationName: Represents configuration
+                                    name that uniquely identifies configuration.'
+                                  type: string
+                                productFamilyName:
+                                  description: 'ProductFamilyName: Represents product
+                                    family name that uniquely identifies product family.'
+                                  type: string
+                                productLineName:
+                                  description: 'ProductLineName: Represents product
+                                    line name that uniquely identifies product line.'
+                                  type: string
+                                productName:
+                                  description: 'ProductName: Represents product name
+                                    that uniquely identifies product.'
+                                  type: string
+                              type: object
+                            provisioningDetails:
+                              description: 'ProvisioningDetails: List Provisioning
+                                Details for Devices in Additional Config.'
+                              items:
+                                description: Details Related To Provision Resource.
+                                properties:
+                                  autoProvisioningStatus:
+                                    description: 'AutoProvisioningStatus: Auto Provisioning
+                                      Details.'
+                                    type: string
+                                  devicePresenceVerification:
+                                    description: 'DevicePresenceVerification: Proof
+                                      of possession details.'
+                                    properties:
+                                      message:
+                                        description: 'Message: Insights on current
+                                          status.'
+                                        type: string
+                                      status:
+                                        description: 'Status: Proof of possession
+                                          status.'
+                                        type: string
+                                    type: object
+                                  managementResourceArmId:
+                                    description: 'ManagementResourceArmId: Management
+                                      Resource ArmId.'
+                                    type: string
+                                  provisioningArmId:
+                                    description: 'ProvisioningArmId: Provisioning
+                                      Resource Arm ID.'
+                                    type: string
+                                  provisioningEndPoint:
+                                    description: 'ProvisioningEndPoint: Provisioning
+                                      End Point.'
+                                    type: string
+                                  quantity:
+                                    description: 'Quantity: Quantity of the devices.'
+                                    type: integer
+                                  readyToConnectArmId:
+                                    description: 'ReadyToConnectArmId: Arc Enabled
+                                      Resource Arm id.'
+                                    type: string
+                                  serialNumber:
+                                    description: 'SerialNumber: Serial Number for
+                                      the Device.'
+                                    type: string
+                                  uniqueDeviceIdentifier:
+                                    description: 'UniqueDeviceIdentifier: Unique Identity
+                                      for a Device.'
+                                    type: string
+                                  vendorName:
+                                    description: 'VendorName: Vendor Name for the
+                                      Device , (for 1P devices - Microsoft).'
+                                    type: string
+                                type: object
+                              type: array
+                            quantity:
+                              description: 'Quantity: Quantity of the product.'
+                              type: integer
+                          type: object
+                        type: array
+                      parentDeviceDetails:
+                        description: 'ParentDeviceDetails: Device details of the parent
+                          configuration.'
+                        properties:
+                          displaySerialNumber:
+                            description: 'DisplaySerialNumber: Device serial number
+                              to be displayed.'
+                            type: string
+                          managementResourceId:
+                            description: 'ManagementResourceId: Management Resource
+                              Id.'
+                            type: string
+                          managementResourceTenantId:
+                            description: 'ManagementResourceTenantId: Management Resource
+                              Tenant ID.'
+                            type: string
+                          provisioningDetails:
+                            description: 'ProvisioningDetails: Provisioning Details
+                              for the device.'
+                            properties:
+                              autoProvisioningStatus:
+                                description: 'AutoProvisioningStatus: Auto Provisioning
+                                  Details.'
+                                type: string
+                              devicePresenceVerification:
+                                description: 'DevicePresenceVerification: Proof of
+                                  possession details.'
+                                properties:
+                                  message:
+                                    description: 'Message: Insights on current status.'
+                                    type: string
+                                  status:
+                                    description: 'Status: Proof of possession status.'
+                                    type: string
+                                type: object
+                              managementResourceArmId:
+                                description: 'ManagementResourceArmId: Management
+                                  Resource ArmId.'
+                                type: string
+                              provisioningArmId:
+                                description: 'ProvisioningArmId: Provisioning Resource
+                                  Arm ID.'
+                                type: string
+                              provisioningEndPoint:
+                                description: 'ProvisioningEndPoint: Provisioning End
+                                  Point.'
+                                type: string
+                              quantity:
+                                description: 'Quantity: Quantity of the devices.'
+                                type: integer
+                              readyToConnectArmId:
+                                description: 'ReadyToConnectArmId: Arc Enabled Resource
+                                  Arm id.'
+                                type: string
+                              serialNumber:
+                                description: 'SerialNumber: Serial Number for the
+                                  Device.'
+                                type: string
+                              uniqueDeviceIdentifier:
+                                description: 'UniqueDeviceIdentifier: Unique Identity
+                                  for a Device.'
+                                type: string
+                              vendorName:
+                                description: 'VendorName: Vendor Name for the Device
+                                  , (for 1P devices - Microsoft).'
+                                type: string
+                            type: object
+                          provisioningSupport:
+                            description: 'ProvisioningSupport: Determining nature
+                              of provisioning that the configuration supports.'
+                            type: string
+                          serialNumber:
+                            description: 'SerialNumber: Device serial number.'
+                            type: string
+                        type: object
+                      parentProvisioningDetails:
+                        description: 'ParentProvisioningDetails: Device Provisioning
+                          Details for Parent.'
+                        properties:
+                          autoProvisioningStatus:
+                            description: 'AutoProvisioningStatus: Auto Provisioning
+                              Details.'
+                            type: string
+                          devicePresenceVerification:
+                            description: 'DevicePresenceVerification: Proof of possession
+                              details.'
+                            properties:
+                              message:
+                                description: 'Message: Insights on current status.'
+                                type: string
+                              status:
+                                description: 'Status: Proof of possession status.'
+                                type: string
+                            type: object
+                          managementResourceArmId:
+                            description: 'ManagementResourceArmId: Management Resource
+                              ArmId.'
+                            type: string
+                          provisioningArmId:
+                            description: 'ProvisioningArmId: Provisioning Resource
+                              Arm ID.'
+                            type: string
+                          provisioningEndPoint:
+                            description: 'ProvisioningEndPoint: Provisioning End Point.'
+                            type: string
+                          quantity:
+                            description: 'Quantity: Quantity of the devices.'
+                            type: integer
+                          readyToConnectArmId:
+                            description: 'ReadyToConnectArmId: Arc Enabled Resource
+                              Arm id.'
+                            type: string
+                          serialNumber:
+                            description: 'SerialNumber: Serial Number for the Device.'
+                            type: string
+                          uniqueDeviceIdentifier:
+                            description: 'UniqueDeviceIdentifier: Unique Identity
+                              for a Device.'
+                            type: string
+                          vendorName:
+                            description: 'VendorName: Vendor Name for the Device ,
+                              (for 1P devices - Microsoft).'
+                            type: string
+                        type: object
+                      productDoubleEncryptionStatus:
+                        description: 'ProductDoubleEncryptionStatus: Double encryption
+                          status of the configuration. Read-only field.'
+                        type: string
+                      termCommitmentInformation:
+                        description: 'TermCommitmentInformation: Term Commitment Information
+                          of the Device.'
+                        properties:
+                          pendingDaysForTerm:
+                            description: 'PendingDaysForTerm: Number of Days Pending
+                              for Term Commitment'
+                            type: integer
+                          termCommitmentType:
+                            description: 'TermCommitmentType: Term Commitment Type'
+                            type: string
+                          termCommitmentTypeDuration:
+                            description: 'TermCommitmentTypeDuration: Term Commitment
+                              Duration. Currently Supporting P365D, P1095D'
+                            type: string
+                        type: object
+                    type: object
+                  returnReason:
+                    description: 'ReturnReason: Return reason.'
+                    type: string
+                  returnStatus:
+                    description: 'ReturnStatus: Describes whether the order item is
+                      returnable or not.'
+                    type: string
+                  reverseShippingDetails:
+                    description: 'ReverseShippingDetails: Reverse Package Shipping
+                      details.'
+                    properties:
+                      carrierDisplayName:
+                        description: 'CarrierDisplayName: Carrier Name for display
+                          purpose. Not to be used for any processing.'
+                        type: string
+                      carrierName:
+                        description: 'CarrierName: Name of the carrier.'
+                        type: string
+                      trackingId:
+                        description: 'TrackingId: TrackingId of the package.'
+                        type: string
+                      trackingUrl:
+                        description: 'TrackingUrl: TrackingUrl of the package.'
+                        type: string
+                    type: object
+                  siteDetails:
+                    description: 'SiteDetails: Site Related Details.'
+                    properties:
+                      siteId:
+                        description: 'SiteId: Unique Id, Identifying A Site.'
+                        type: string
+                    type: object
+                type: object
+              provisioningState:
+                description: 'ProvisioningState: Provisioning state'
+                type: string
+              startTime:
+                description: 'StartTime: Start time of order item.'
+                type: string
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+        - fieldPath: .spec.addressDetails
+          message: 'spec.addressDetails cannot be changed, added or removed after
+            create: this kind is sent to Azure once, and deleting the object deletes
+            what it made'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.addressDetails)
+            == has(oldSelf.spec.addressDetails) && (!has(self.spec.addressDetails)
+            || self.spec.addressDetails == oldSelf.spec.addressDetails))'
+        - fieldPath: .spec.identity
+          message: 'spec.identity cannot be changed, added or removed after create:
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.identity)
+            == has(oldSelf.spec.identity) && (!has(self.spec.identity) || self.spec.identity
+            == oldSelf.spec.identity))'
+        - fieldPath: .spec.location
+          message: 'spec.location cannot be changed, added or removed after create:
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.location)
+            == has(oldSelf.spec.location) && (!has(self.spec.location) || self.spec.location
+            == oldSelf.spec.location))'
+        - fieldPath: .spec.orderId
+          message: 'spec.orderId cannot be changed, added or removed after create:
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.orderId) ==
+            has(oldSelf.spec.orderId) && (!has(self.spec.orderId) || self.spec.orderId
+            == oldSelf.spec.orderId))'
+        - fieldPath: .spec.orderItemDetails
+          message: 'spec.orderItemDetails cannot be changed, added or removed after
+            create: this kind is sent to Azure once, and deleting the object deletes
+            what it made'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.orderItemDetails)
+            == has(oldSelf.spec.orderItemDetails) && (!has(self.spec.orderItemDetails)
+            || self.spec.orderItemDetails == oldSelf.spec.orderItemDetails))'
+    served: true
+    storage: true
+    subresources:
+      status: {}

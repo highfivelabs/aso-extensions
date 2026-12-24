@@ -1,0 +1,2424 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: botserviceschannels.botservice.azure.hfl.dev
+spec:
+  group: botservice.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - botservice
+    kind: BotServicesChannel
+    listKind: BotServicesChannelList
+    plural: botserviceschannels
+    singular: botserviceschannel
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20220915
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /botservice/resource-manager/Microsoft.BotService/BotService/stable/2022-09-15/botservice.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BotService/botServices/{resourceName}/channels/{channelName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                type: string
+              etag:
+                description: 'Etag: Entity Tag.'
+                type: string
+              kind:
+                description: 'Kind: Required. Gets or sets the Kind of the resource.'
+                enum:
+                - azurebot
+                - bot
+                - designer
+                - function
+                - sdk
+                type: string
+              location:
+                description: 'Location: Specifies the location of the resource.'
+                type: string
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a botservice.azure.hfl.dev/BotService resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              properties:
+                description: 'Properties: The set of properties specific to bot channel
+                  resource'
+                properties:
+                  acsChatChannel:
+                    description: 'AcsChatChannel: Mutually exclusive with all other
+                      properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        enum:
+                        - AcsChatChannel
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                    required:
+                    - channelName
+                    type: object
+                  alexaChannel:
+                    description: 'AlexaChannel: Mutually exclusive with all other
+                      properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        enum:
+                        - AlexaChannel
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      properties:
+                        description: 'Properties: The set of properties specific to
+                          Alexa channel resource'
+                        properties:
+                          alexaSkillId:
+                            description: 'AlexaSkillId: The Alexa skill Id'
+                            type: string
+                          isEnabled:
+                            description: 'IsEnabled: Whether this channel is enabled
+                              for the bot'
+                            type: boolean
+                        required:
+                        - alexaSkillId
+                        - isEnabled
+                        type: object
+                    required:
+                    - channelName
+                    type: object
+                  directLineChannel:
+                    description: 'DirectLineChannel: Mutually exclusive with all other
+                      properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        enum:
+                        - DirectLineChannel
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      properties:
+                        description: 'Properties: The set of properties specific to
+                          Direct Line channel resource'
+                        properties:
+                          DirectLineEmbedCode:
+                            description: 'DirectLineEmbedCode: Direct Line embed code
+                              of the resource'
+                            type: string
+                          extensionKey1:
+                            description: 'ExtensionKey1: The extensionKey1'
+                            properties:
+                              key:
+                                description: Key is the key in the Kubernetes secret
+                                  being referenced
+                                type: string
+                              name:
+                                description: |-
+                                  Name is the name of the Kubernetes secret being referenced.
+                                  The secret must be in the same namespace as the resource
+                                type: string
+                            required:
+                            - key
+                            - name
+                            type: object
+                          extensionKey2:
+                            description: 'ExtensionKey2: The extensionKey2'
+                            properties:
+                              key:
+                                description: Key is the key in the Kubernetes secret
+                                  being referenced
+                                type: string
+                              name:
+                                description: |-
+                                  Name is the name of the Kubernetes secret being referenced.
+                                  The secret must be in the same namespace as the resource
+                                type: string
+                            required:
+                            - key
+                            - name
+                            type: object
+                          sites:
+                            description: 'Sites: The list of Direct Line sites'
+                            items:
+                              description: A site for the channel
+                              properties:
+                                appId:
+                                  description: 'AppId: DirectLine application id'
+                                  type: string
+                                eTag:
+                                  description: 'ETag: Entity Tag'
+                                  type: string
+                                isBlockUserUploadEnabled:
+                                  description: 'IsBlockUserUploadEnabled: Whether
+                                    this site is enabled for block user upload.'
+                                  type: boolean
+                                isDetailedLoggingEnabled:
+                                  description: 'IsDetailedLoggingEnabled: Whether
+                                    this site is disabled detailed logging for'
+                                  type: boolean
+                                isEnabled:
+                                  description: 'IsEnabled: Whether this site is enabled
+                                    for DirectLine channel'
+                                  type: boolean
+                                isEndpointParametersEnabled:
+                                  description: 'IsEndpointParametersEnabled: Whether
+                                    this site is EndpointParameters enabled for channel'
+                                  type: boolean
+                                isNoStorageEnabled:
+                                  description: 'IsNoStorageEnabled: Whether this no-storage
+                                    site is disabled detailed logging for'
+                                  type: boolean
+                                isSecureSiteEnabled:
+                                  description: 'IsSecureSiteEnabled: Whether this
+                                    site is enabled for authentication with Bot Framework.'
+                                  type: boolean
+                                isV1Enabled:
+                                  description: 'IsV1Enabled: Whether this site is
+                                    enabled for Bot Framework V1 protocol.'
+                                  type: boolean
+                                isV3Enabled:
+                                  description: 'IsV3Enabled: Whether this site is
+                                    enabled for Bot Framework V3 protocol.'
+                                  type: boolean
+                                isWebChatSpeechEnabled:
+                                  description: 'IsWebChatSpeechEnabled: Whether this
+                                    site is enabled for Webchat Speech'
+                                  type: boolean
+                                isWebchatPreviewEnabled:
+                                  description: 'IsWebchatPreviewEnabled: Whether this
+                                    site is enabled for preview versions of Webchat'
+                                  type: boolean
+                                siteName:
+                                  description: 'SiteName: Site name'
+                                  type: string
+                                tenantId:
+                                  description: 'TenantId: Tenant Id'
+                                  type: string
+                                trustedOrigins:
+                                  description: 'TrustedOrigins: List of Trusted Origin
+                                    URLs for this site. This field is applicable only
+                                    if isSecureSiteEnabled is True.'
+                                  items:
+                                    type: string
+                                  type: array
+                              required:
+                              - isEnabled
+                              - siteName
+                              type: object
+                            type: array
+                        type: object
+                    required:
+                    - channelName
+                    type: object
+                  directLineSpeechChannel:
+                    description: 'DirectLineSpeechChannel: Mutually exclusive with
+                      all other properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        enum:
+                        - DirectLineSpeechChannel
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      properties:
+                        description: 'Properties: The set of properties specific to
+                          DirectLine Speech channel resource'
+                        properties:
+                          cognitiveServiceRegion:
+                            description: 'CognitiveServiceRegion: The cognitive service
+                              region with this channel registration.'
+                            type: string
+                          cognitiveServiceResourceReference:
+                            description: 'CognitiveServiceResourceReference: The cognitive
+                              service id with this channel registration.'
+                            properties:
+                              armId:
+                                description: |-
+                                  ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                  The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                  ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                type: string
+                              group:
+                                description: Group is the Kubernetes group of the
+                                  resource.
+                                type: string
+                              kind:
+                                description: Kind is the Kubernetes kind of the resource.
+                                type: string
+                              name:
+                                description: Name is the Kubernetes name of the resource.
+                                type: string
+                            type: object
+                          cognitiveServiceSubscriptionKey:
+                            description: 'CognitiveServiceSubscriptionKey: The cognitive
+                              service subscription key to use with this channel registration.'
+                            properties:
+                              key:
+                                description: Key is the key in the Kubernetes secret
+                                  being referenced
+                                type: string
+                              name:
+                                description: |-
+                                  Name is the name of the Kubernetes secret being referenced.
+                                  The secret must be in the same namespace as the resource
+                                type: string
+                            required:
+                            - key
+                            - name
+                            type: object
+                          customSpeechModelId:
+                            description: 'CustomSpeechModelId: Custom voice deployment
+                              id (optional).'
+                            type: string
+                          customVoiceDeploymentId:
+                            description: 'CustomVoiceDeploymentId: Custom speech model
+                              id (optional).'
+                            type: string
+                          isDefaultBotForCogSvcAccount:
+                            description: 'IsDefaultBotForCogSvcAccount: Make this
+                              a default bot for chosen cognitive service account.'
+                            type: boolean
+                          isEnabled:
+                            description: 'IsEnabled: Whether this channel is enabled
+                              or not.'
+                            type: boolean
+                        type: object
+                    required:
+                    - channelName
+                    type: object
+                  emailChannel:
+                    description: 'EmailChannel: Mutually exclusive with all other
+                      properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        enum:
+                        - EmailChannel
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      properties:
+                        description: 'Properties: The set of properties specific to
+                          email channel resource'
+                        properties:
+                          authMethod:
+                            description: 'AuthMethod: Email channel auth method. 0
+                              Password (Default); 1 Graph.'
+                            enum:
+                            - 0
+                            - 1
+                            type: number
+                          emailAddress:
+                            description: 'EmailAddress: The email address'
+                            type: string
+                          isEnabled:
+                            description: 'IsEnabled: Whether this channel is enabled
+                              for the bot'
+                            type: boolean
+                          magicCode:
+                            description: 'MagicCode: The magic code for setting up
+                              the modern authentication.'
+                            properties:
+                              key:
+                                description: Key is the key in the Kubernetes secret
+                                  being referenced
+                                type: string
+                              name:
+                                description: |-
+                                  Name is the name of the Kubernetes secret being referenced.
+                                  The secret must be in the same namespace as the resource
+                                type: string
+                            required:
+                            - key
+                            - name
+                            type: object
+                          password:
+                            description: |-
+                              Password: The password for the email address. Value only returned through POST to the action Channel List API, otherwise
+                              empty.
+                            properties:
+                              key:
+                                description: Key is the key in the Kubernetes secret
+                                  being referenced
+                                type: string
+                              name:
+                                description: |-
+                                  Name is the name of the Kubernetes secret being referenced.
+                                  The secret must be in the same namespace as the resource
+                                type: string
+                            required:
+                            - key
+                            - name
+                            type: object
+                        required:
+                        - emailAddress
+                        - isEnabled
+                        type: object
+                    required:
+                    - channelName
+                    type: object
+                  facebookChannel:
+                    description: 'FacebookChannel: Mutually exclusive with all other
+                      properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        enum:
+                        - FacebookChannel
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      properties:
+                        description: 'Properties: The set of properties specific to
+                          bot facebook channel'
+                        properties:
+                          appId:
+                            description: 'AppId: Facebook application id'
+                            type: string
+                          appSecret:
+                            description: 'AppSecret: Facebook application secret.
+                              Value only returned through POST to the action Channel
+                              List API, otherwise empty.'
+                            properties:
+                              key:
+                                description: Key is the key in the Kubernetes secret
+                                  being referenced
+                                type: string
+                              name:
+                                description: |-
+                                  Name is the name of the Kubernetes secret being referenced.
+                                  The secret must be in the same namespace as the resource
+                                type: string
+                            required:
+                            - key
+                            - name
+                            type: object
+                          isEnabled:
+                            description: 'IsEnabled: Whether this channel is enabled
+                              for the bot'
+                            type: boolean
+                          pages:
+                            description: 'Pages: The list of Facebook pages'
+                            items:
+                              description: A Facebook page for Facebook channel registration
+                              properties:
+                                accessToken:
+                                  description: |-
+                                    AccessToken: Facebook application access token. Value only returned through POST to the action Channel List API,
+                                    otherwise empty.
+                                  properties:
+                                    key:
+                                      description: Key is the key in the Kubernetes
+                                        secret being referenced
+                                      type: string
+                                    name:
+                                      description: |-
+                                        Name is the name of the Kubernetes secret being referenced.
+                                        The secret must be in the same namespace as the resource
+                                      type: string
+                                  required:
+                                  - key
+                                  - name
+                                  type: object
+                                id:
+                                  description: 'Id: Page id'
+                                  type: string
+                              required:
+                              - id
+                              type: object
+                            type: array
+                        required:
+                        - appId
+                        - isEnabled
+                        type: object
+                    required:
+                    - channelName
+                    type: object
+                  kikChannel:
+                    description: 'KikChannel: Mutually exclusive with all other properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        enum:
+                        - KikChannel
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      properties:
+                        description: 'Properties: The set of properties specific to
+                          Kik channel resource'
+                        properties:
+                          apiKey:
+                            description: 'ApiKey: Kik API key. Value only returned
+                              through POST to the action Channel List API, otherwise
+                              empty.'
+                            properties:
+                              key:
+                                description: Key is the key in the Kubernetes secret
+                                  being referenced
+                                type: string
+                              name:
+                                description: |-
+                                  Name is the name of the Kubernetes secret being referenced.
+                                  The secret must be in the same namespace as the resource
+                                type: string
+                            required:
+                            - key
+                            - name
+                            type: object
+                          isEnabled:
+                            description: 'IsEnabled: Whether this channel is enabled
+                              for the bot'
+                            type: boolean
+                          isValidated:
+                            description: 'IsValidated: Whether this channel is validated
+                              for the bot'
+                            type: boolean
+                          userName:
+                            description: 'UserName: The Kik user name'
+                            type: string
+                        required:
+                        - isEnabled
+                        - userName
+                        type: object
+                    required:
+                    - channelName
+                    type: object
+                  lineChannel:
+                    description: 'LineChannel: Mutually exclusive with all other properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        enum:
+                        - LineChannel
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      properties:
+                        description: 'Properties: The set of properties specific to
+                          line channel resource'
+                        properties:
+                          lineRegistrations:
+                            description: 'LineRegistrations: The list of line channel
+                              registrations'
+                            items:
+                              description: The properties corresponding to a line
+                                channel registration
+                              properties:
+                                channelAccessToken:
+                                  description: 'ChannelAccessToken: Access token for
+                                    the line channel registration'
+                                  properties:
+                                    key:
+                                      description: Key is the key in the Kubernetes
+                                        secret being referenced
+                                      type: string
+                                    name:
+                                      description: |-
+                                        Name is the name of the Kubernetes secret being referenced.
+                                        The secret must be in the same namespace as the resource
+                                      type: string
+                                  required:
+                                  - key
+                                  - name
+                                  type: object
+                                channelSecret:
+                                  description: 'ChannelSecret: Secret for the line
+                                    channel registration'
+                                  properties:
+                                    key:
+                                      description: Key is the key in the Kubernetes
+                                        secret being referenced
+                                      type: string
+                                    name:
+                                      description: |-
+                                        Name is the name of the Kubernetes secret being referenced.
+                                        The secret must be in the same namespace as the resource
+                                      type: string
+                                  required:
+                                  - key
+                                  - name
+                                  type: object
+                              type: object
+                            type: array
+                        required:
+                        - lineRegistrations
+                        type: object
+                    required:
+                    - channelName
+                    type: object
+                  m365Extensions:
+                    description: 'M365Extensions: Mutually exclusive with all other
+                      properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        enum:
+                        - M365Extensions
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                    required:
+                    - channelName
+                    type: object
+                  msTeamsChannel:
+                    description: 'MsTeamsChannel: Mutually exclusive with all other
+                      properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        enum:
+                        - MsTeamsChannel
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      properties:
+                        description: 'Properties: The set of properties specific to
+                          Microsoft Teams channel resource'
+                        properties:
+                          acceptedTerms:
+                            description: 'AcceptedTerms: Whether this channel accepted
+                              terms'
+                            type: boolean
+                          callingWebhook:
+                            description: 'CallingWebhook: Webhook for Microsoft Teams
+                              channel calls'
+                            type: string
+                          deploymentEnvironment:
+                            description: 'DeploymentEnvironment: Deployment environment
+                              for Microsoft Teams channel calls'
+                            type: string
+                          enableCalling:
+                            description: 'EnableCalling: Enable calling for Microsoft
+                              Teams channel'
+                            type: boolean
+                          incomingCallRoute:
+                            description: 'IncomingCallRoute: Webhook for Microsoft
+                              Teams channel calls'
+                            type: string
+                          isEnabled:
+                            description: 'IsEnabled: Whether this channel is enabled
+                              for the bot'
+                            type: boolean
+                        required:
+                        - isEnabled
+                        type: object
+                    required:
+                    - channelName
+                    type: object
+                  omnichannel:
+                    description: 'Omnichannel: Mutually exclusive with all other properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        enum:
+                        - Omnichannel
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                    required:
+                    - channelName
+                    type: object
+                  outlookChannel:
+                    description: 'OutlookChannel: Mutually exclusive with all other
+                      properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        enum:
+                        - OutlookChannel
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                    required:
+                    - channelName
+                    type: object
+                  searchAssistant:
+                    description: 'SearchAssistant: Mutually exclusive with all other
+                      properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        enum:
+                        - SearchAssistant
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                    required:
+                    - channelName
+                    type: object
+                  skypeChannel:
+                    description: 'SkypeChannel: Mutually exclusive with all other
+                      properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        enum:
+                        - SkypeChannel
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      properties:
+                        description: 'Properties: The set of properties specific to
+                          Skype channel resource'
+                        properties:
+                          callingWebHook:
+                            description: 'CallingWebHook: Calling web hook for Skype
+                              channel'
+                            type: string
+                          enableCalling:
+                            description: 'EnableCalling: Enable calling for Skype
+                              channel'
+                            type: boolean
+                          enableGroups:
+                            description: 'EnableGroups: Enable groups for Skype channel'
+                            type: boolean
+                          enableMediaCards:
+                            description: 'EnableMediaCards: Enable media cards for
+                              Skype channel'
+                            type: boolean
+                          enableMessaging:
+                            description: 'EnableMessaging: Enable messaging for Skype
+                              channel'
+                            type: boolean
+                          enableScreenSharing:
+                            description: 'EnableScreenSharing: Enable screen sharing
+                              for Skype channel'
+                            type: boolean
+                          enableVideo:
+                            description: 'EnableVideo: Enable video for Skype channel'
+                            type: boolean
+                          groupsMode:
+                            description: 'GroupsMode: Group mode for Skype channel'
+                            type: string
+                          incomingCallRoute:
+                            description: 'IncomingCallRoute: Incoming call route for
+                              Skype channel'
+                            type: string
+                          isEnabled:
+                            description: 'IsEnabled: Whether this channel is enabled
+                              for the bot'
+                            type: boolean
+                        required:
+                        - isEnabled
+                        type: object
+                    required:
+                    - channelName
+                    type: object
+                  slackChannel:
+                    description: 'SlackChannel: Mutually exclusive with all other
+                      properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        enum:
+                        - SlackChannel
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      properties:
+                        description: 'Properties: The set of properties specific to
+                          Slack channel resource'
+                        properties:
+                          clientId:
+                            description: 'ClientId: The Slack client id'
+                            type: string
+                          clientSecret:
+                            description: 'ClientSecret: The Slack client secret. Value
+                              only returned through POST to the action Channel List
+                              API, otherwise empty.'
+                            properties:
+                              key:
+                                description: Key is the key in the Kubernetes secret
+                                  being referenced
+                                type: string
+                              name:
+                                description: |-
+                                  Name is the name of the Kubernetes secret being referenced.
+                                  The secret must be in the same namespace as the resource
+                                type: string
+                            required:
+                            - key
+                            - name
+                            type: object
+                          isEnabled:
+                            description: 'IsEnabled: Whether this channel is enabled
+                              for the bot'
+                            type: boolean
+                          landingPageUrl:
+                            description: 'LandingPageUrl: The Slack landing page Url'
+                            type: string
+                          registerBeforeOAuthFlow:
+                            description: 'RegisterBeforeOAuthFlow: Whether to register
+                              the settings before OAuth validation is performed. Recommended
+                              to True.'
+                            type: boolean
+                          scopes:
+                            description: 'Scopes: The Slack permission scopes.'
+                            type: string
+                          signingSecret:
+                            description: 'SigningSecret: The Slack signing secret.'
+                            properties:
+                              key:
+                                description: Key is the key in the Kubernetes secret
+                                  being referenced
+                                type: string
+                              name:
+                                description: |-
+                                  Name is the name of the Kubernetes secret being referenced.
+                                  The secret must be in the same namespace as the resource
+                                type: string
+                            required:
+                            - key
+                            - name
+                            type: object
+                          verificationToken:
+                            description: |-
+                              VerificationToken: The Slack verification token. Value only returned through POST to the action Channel List API,
+                              otherwise empty.
+                            properties:
+                              key:
+                                description: Key is the key in the Kubernetes secret
+                                  being referenced
+                                type: string
+                              name:
+                                description: |-
+                                  Name is the name of the Kubernetes secret being referenced.
+                                  The secret must be in the same namespace as the resource
+                                type: string
+                            required:
+                            - key
+                            - name
+                            type: object
+                        required:
+                        - isEnabled
+                        type: object
+                    required:
+                    - channelName
+                    type: object
+                  smsChannel:
+                    description: 'SmsChannel: Mutually exclusive with all other properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        enum:
+                        - SmsChannel
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      properties:
+                        description: 'Properties: The set of properties specific to
+                          Sms channel resource'
+                        properties:
+                          accountSID:
+                            description: 'AccountSID: The Sms account SID. Value only
+                              returned through POST to the action Channel List API,
+                              otherwise empty.'
+                            properties:
+                              key:
+                                description: Key is the key in the Kubernetes secret
+                                  being referenced
+                                type: string
+                              name:
+                                description: |-
+                                  Name is the name of the Kubernetes secret being referenced.
+                                  The secret must be in the same namespace as the resource
+                                type: string
+                            required:
+                            - key
+                            - name
+                            type: object
+                          authToken:
+                            description: 'AuthToken: The Sms auth token. Value only
+                              returned through POST to the action Channel List API,
+                              otherwise empty.'
+                            properties:
+                              key:
+                                description: Key is the key in the Kubernetes secret
+                                  being referenced
+                                type: string
+                              name:
+                                description: |-
+                                  Name is the name of the Kubernetes secret being referenced.
+                                  The secret must be in the same namespace as the resource
+                                type: string
+                            required:
+                            - key
+                            - name
+                            type: object
+                          isEnabled:
+                            description: 'IsEnabled: Whether this channel is enabled
+                              for the bot'
+                            type: boolean
+                          isValidated:
+                            description: 'IsValidated: Whether this channel is validated
+                              for the bot'
+                            type: boolean
+                          phone:
+                            description: 'Phone: The Sms phone'
+                            type: string
+                        required:
+                        - accountSID
+                        - isEnabled
+                        - phone
+                        type: object
+                    required:
+                    - channelName
+                    type: object
+                  telegramChannel:
+                    description: 'TelegramChannel: Mutually exclusive with all other
+                      properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        enum:
+                        - TelegramChannel
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      properties:
+                        description: 'Properties: The set of properties specific to
+                          Telegram channel resource'
+                        properties:
+                          accessToken:
+                            description: 'AccessToken: The Telegram access token.
+                              Value only returned through POST to the action Channel
+                              List API, otherwise empty.'
+                            properties:
+                              key:
+                                description: Key is the key in the Kubernetes secret
+                                  being referenced
+                                type: string
+                              name:
+                                description: |-
+                                  Name is the name of the Kubernetes secret being referenced.
+                                  The secret must be in the same namespace as the resource
+                                type: string
+                            required:
+                            - key
+                            - name
+                            type: object
+                          isEnabled:
+                            description: 'IsEnabled: Whether this channel is enabled
+                              for the bot'
+                            type: boolean
+                          isValidated:
+                            description: 'IsValidated: Whether this channel is validated
+                              for the bot'
+                            type: boolean
+                        required:
+                        - isEnabled
+                        type: object
+                    required:
+                    - channelName
+                    type: object
+                  telephonyChannel:
+                    description: 'TelephonyChannel: Mutually exclusive with all other
+                      properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        enum:
+                        - TelephonyChannel
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      properties:
+                        description: 'Properties: The set of properties specific to
+                          Telephony channel resource'
+                        properties:
+                          apiConfigurations:
+                            description: 'ApiConfigurations: The list of Telephony
+                              api configuration'
+                            items:
+                              description: A resource Api configuration for the Telephony
+                                channel
+                              properties:
+                                cognitiveServiceRegion:
+                                  description: 'CognitiveServiceRegion: The cognitive
+                                    service region.'
+                                  type: string
+                                cognitiveServiceResourceReference:
+                                  description: 'CognitiveServiceResourceReference:
+                                    The cognitive service resourceId.'
+                                  properties:
+                                    armId:
+                                      description: |-
+                                        ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                        The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                        ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                      pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                      type: string
+                                    group:
+                                      description: Group is the Kubernetes group of
+                                        the resource.
+                                      type: string
+                                    kind:
+                                      description: Kind is the Kubernetes kind of
+                                        the resource.
+                                      type: string
+                                    name:
+                                      description: Name is the Kubernetes name of
+                                        the resource.
+                                      type: string
+                                  type: object
+                                cognitiveServiceSubscriptionKey:
+                                  description: 'CognitiveServiceSubscriptionKey: The
+                                    cognitive service subscription key.'
+                                  properties:
+                                    key:
+                                      description: Key is the key in the Kubernetes
+                                        secret being referenced
+                                      type: string
+                                    name:
+                                      description: |-
+                                        Name is the name of the Kubernetes secret being referenced.
+                                        The secret must be in the same namespace as the resource
+                                      type: string
+                                  required:
+                                  - key
+                                  - name
+                                  type: object
+                                defaultLocale:
+                                  description: 'DefaultLocale: The default locale.'
+                                  type: string
+                                id:
+                                  description: 'Id: The id of config.'
+                                  type: string
+                                providerName:
+                                  description: 'ProviderName: The provider name.'
+                                  type: string
+                              type: object
+                            type: array
+                          cognitiveServiceRegion:
+                            description: 'CognitiveServiceRegion: The extensionKey2'
+                            type: string
+                          cognitiveServiceSubscriptionKey:
+                            description: 'CognitiveServiceSubscriptionKey: The extensionKey1'
+                            properties:
+                              key:
+                                description: Key is the key in the Kubernetes secret
+                                  being referenced
+                                type: string
+                              name:
+                                description: |-
+                                  Name is the name of the Kubernetes secret being referenced.
+                                  The secret must be in the same namespace as the resource
+                                type: string
+                            required:
+                            - key
+                            - name
+                            type: object
+                          defaultLocale:
+                            description: 'DefaultLocale: The default locale of the
+                              channel'
+                            type: string
+                          isEnabled:
+                            description: 'IsEnabled: Whether the channel is enabled'
+                            type: boolean
+                          phoneNumbers:
+                            description: 'PhoneNumbers: The list of Telephony phone
+                              numbers'
+                            items:
+                              description: A telephone number for the Telephony channel
+                              properties:
+                                acsEndpoint:
+                                  description: 'AcsEndpoint: The endpoint of ACS.'
+                                  type: string
+                                acsResourceReference:
+                                  description: 'AcsResourceReference: The resource
+                                    id of ACS.'
+                                  properties:
+                                    armId:
+                                      description: |-
+                                        ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                        The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                        ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                      pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                      type: string
+                                    group:
+                                      description: Group is the Kubernetes group of
+                                        the resource.
+                                      type: string
+                                    kind:
+                                      description: Kind is the Kubernetes kind of
+                                        the resource.
+                                      type: string
+                                    name:
+                                      description: Name is the Kubernetes name of
+                                        the resource.
+                                      type: string
+                                  type: object
+                                acsSecret:
+                                  description: 'AcsSecret: The secret of ACS.'
+                                  properties:
+                                    key:
+                                      description: Key is the key in the Kubernetes
+                                        secret being referenced
+                                      type: string
+                                    name:
+                                      description: |-
+                                        Name is the name of the Kubernetes secret being referenced.
+                                        The secret must be in the same namespace as the resource
+                                      type: string
+                                  required:
+                                  - key
+                                  - name
+                                  type: object
+                                cognitiveServiceRegion:
+                                  description: 'CognitiveServiceRegion: The service
+                                    region of cognitive service.'
+                                  type: string
+                                cognitiveServiceResourceReference:
+                                  description: 'CognitiveServiceResourceReference:
+                                    The resource id of cognitive service.'
+                                  properties:
+                                    armId:
+                                      description: |-
+                                        ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                        The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                        ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                      pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                      type: string
+                                    group:
+                                      description: Group is the Kubernetes group of
+                                        the resource.
+                                      type: string
+                                    kind:
+                                      description: Kind is the Kubernetes kind of
+                                        the resource.
+                                      type: string
+                                    name:
+                                      description: Name is the Kubernetes name of
+                                        the resource.
+                                      type: string
+                                  type: object
+                                cognitiveServiceSubscriptionKey:
+                                  description: 'CognitiveServiceSubscriptionKey: The
+                                    subscription key of cognitive service.'
+                                  properties:
+                                    key:
+                                      description: Key is the key in the Kubernetes
+                                        secret being referenced
+                                      type: string
+                                    name:
+                                      description: |-
+                                        Name is the name of the Kubernetes secret being referenced.
+                                        The secret must be in the same namespace as the resource
+                                      type: string
+                                  required:
+                                  - key
+                                  - name
+                                  type: object
+                                defaultLocale:
+                                  description: 'DefaultLocale: The default locale
+                                    of the phone number.'
+                                  type: string
+                                id:
+                                  description: 'Id: The element id.'
+                                  type: string
+                                offerType:
+                                  description: 'OfferType: Optional Property that
+                                    will determine the offering type of the phone.'
+                                  type: string
+                                phoneNumber:
+                                  description: 'PhoneNumber: The phone number.'
+                                  type: string
+                              type: object
+                            type: array
+                          premiumSKU:
+                            description: 'PremiumSKU: The premium SKU applied to the
+                              channel'
+                            type: string
+                        type: object
+                    required:
+                    - channelName
+                    type: object
+                  webChatChannel:
+                    description: 'WebChatChannel: Mutually exclusive with all other
+                      properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        enum:
+                        - WebChatChannel
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      properties:
+                        description: 'Properties: The set of properties specific to
+                          Web Chat channel resource'
+                        properties:
+                          sites:
+                            description: 'Sites: The list of Web Chat sites'
+                            items:
+                              description: A site for the channel
+                              properties:
+                                appId:
+                                  description: 'AppId: DirectLine application id'
+                                  type: string
+                                eTag:
+                                  description: 'ETag: Entity Tag'
+                                  type: string
+                                isBlockUserUploadEnabled:
+                                  description: 'IsBlockUserUploadEnabled: Whether
+                                    this site is enabled for block user upload.'
+                                  type: boolean
+                                isDetailedLoggingEnabled:
+                                  description: 'IsDetailedLoggingEnabled: Whether
+                                    this site is disabled detailed logging for'
+                                  type: boolean
+                                isEnabled:
+                                  description: 'IsEnabled: Whether this site is enabled
+                                    for DirectLine channel'
+                                  type: boolean
+                                isEndpointParametersEnabled:
+                                  description: 'IsEndpointParametersEnabled: Whether
+                                    this site is EndpointParameters enabled for channel'
+                                  type: boolean
+                                isNoStorageEnabled:
+                                  description: 'IsNoStorageEnabled: Whether this no-storage
+                                    site is disabled detailed logging for'
+                                  type: boolean
+                                isSecureSiteEnabled:
+                                  description: 'IsSecureSiteEnabled: Whether this
+                                    site is enabled for authentication with Bot Framework.'
+                                  type: boolean
+                                isV1Enabled:
+                                  description: 'IsV1Enabled: Whether this site is
+                                    enabled for Bot Framework V1 protocol.'
+                                  type: boolean
+                                isV3Enabled:
+                                  description: 'IsV3Enabled: Whether this site is
+                                    enabled for Bot Framework V3 protocol.'
+                                  type: boolean
+                                isWebChatSpeechEnabled:
+                                  description: 'IsWebChatSpeechEnabled: Whether this
+                                    site is enabled for Webchat Speech'
+                                  type: boolean
+                                isWebchatPreviewEnabled:
+                                  description: 'IsWebchatPreviewEnabled: Whether this
+                                    site is enabled for preview versions of Webchat'
+                                  type: boolean
+                                siteName:
+                                  description: 'SiteName: Site name'
+                                  type: string
+                                tenantId:
+                                  description: 'TenantId: Tenant Id'
+                                  type: string
+                                trustedOrigins:
+                                  description: 'TrustedOrigins: List of Trusted Origin
+                                    URLs for this site. This field is applicable only
+                                    if isSecureSiteEnabled is True.'
+                                  items:
+                                    type: string
+                                  type: array
+                              required:
+                              - isEnabled
+                              - siteName
+                              type: object
+                            type: array
+                        type: object
+                    required:
+                    - channelName
+                    type: object
+                type: object
+              sku:
+                description: 'Sku: Gets or sets the SKU of the resource.'
+                properties:
+                  name:
+                    description: 'Name: The sku name'
+                    enum:
+                    - F0
+                    - S1
+                    type: string
+                required:
+                - name
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Contains resource tags defined as key/value pairs.'
+                type: object
+            required:
+            - owner
+            type: object
+          status:
+            properties:
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              etag:
+                description: 'Etag: Entity Tag.'
+                type: string
+              id:
+                description: 'Id: Specifies the resource ID.'
+                type: string
+              kind:
+                description: 'Kind: Required. Gets or sets the Kind of the resource.'
+                type: string
+              location:
+                description: 'Location: Specifies the location of the resource.'
+                type: string
+              name:
+                description: 'Name: Specifies the name of the resource.'
+                type: string
+              properties:
+                description: 'Properties: The set of properties specific to bot channel
+                  resource'
+                properties:
+                  acsChatChannel:
+                    description: 'AcsChatChannel: Mutually exclusive with all other
+                      properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      provisioningState:
+                        description: 'ProvisioningState: Provisioning state of the
+                          resource'
+                        type: string
+                    type: object
+                  alexaChannel:
+                    description: 'AlexaChannel: Mutually exclusive with all other
+                      properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      properties:
+                        description: 'Properties: The set of properties specific to
+                          Alexa channel resource'
+                        properties:
+                          alexaSkillId:
+                            description: 'AlexaSkillId: The Alexa skill Id'
+                            type: string
+                          isEnabled:
+                            description: 'IsEnabled: Whether this channel is enabled
+                              for the bot'
+                            type: boolean
+                          serviceEndpointUri:
+                            description: 'ServiceEndpointUri: Full Uri used to configured
+                              the skill in Alexa'
+                            type: string
+                          urlFragment:
+                            description: 'UrlFragment: Url fragment used in part of
+                              the Uri configured in Alexa'
+                            type: string
+                        type: object
+                      provisioningState:
+                        description: 'ProvisioningState: Provisioning state of the
+                          resource'
+                        type: string
+                    type: object
+                  directLineChannel:
+                    description: 'DirectLineChannel: Mutually exclusive with all other
+                      properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      properties:
+                        description: 'Properties: The set of properties specific to
+                          Direct Line channel resource'
+                        properties:
+                          sites:
+                            description: 'Sites: The list of Direct Line sites'
+                            items:
+                              description: A site for the channel
+                              properties:
+                                appId:
+                                  description: 'AppId: DirectLine application id'
+                                  type: string
+                                eTag:
+                                  description: 'ETag: Entity Tag'
+                                  type: string
+                                isBlockUserUploadEnabled:
+                                  description: 'IsBlockUserUploadEnabled: Whether
+                                    this site is enabled for block user upload.'
+                                  type: boolean
+                                isDetailedLoggingEnabled:
+                                  description: 'IsDetailedLoggingEnabled: Whether
+                                    this site is disabled detailed logging for'
+                                  type: boolean
+                                isEnabled:
+                                  description: 'IsEnabled: Whether this site is enabled
+                                    for DirectLine channel'
+                                  type: boolean
+                                isEndpointParametersEnabled:
+                                  description: 'IsEndpointParametersEnabled: Whether
+                                    this site is EndpointParameters enabled for channel'
+                                  type: boolean
+                                isNoStorageEnabled:
+                                  description: 'IsNoStorageEnabled: Whether this no-storage
+                                    site is disabled detailed logging for'
+                                  type: boolean
+                                isSecureSiteEnabled:
+                                  description: 'IsSecureSiteEnabled: Whether this
+                                    site is enabled for authentication with Bot Framework.'
+                                  type: boolean
+                                isTokenEnabled:
+                                  description: 'IsTokenEnabled: Whether this site
+                                    is token enabled for channel'
+                                  type: boolean
+                                isV1Enabled:
+                                  description: 'IsV1Enabled: Whether this site is
+                                    enabled for Bot Framework V1 protocol.'
+                                  type: boolean
+                                isV3Enabled:
+                                  description: 'IsV3Enabled: Whether this site is
+                                    enabled for Bot Framework V3 protocol.'
+                                  type: boolean
+                                isWebChatSpeechEnabled:
+                                  description: 'IsWebChatSpeechEnabled: Whether this
+                                    site is enabled for Webchat Speech'
+                                  type: boolean
+                                isWebchatPreviewEnabled:
+                                  description: 'IsWebchatPreviewEnabled: Whether this
+                                    site is enabled for preview versions of Webchat'
+                                  type: boolean
+                                siteId:
+                                  description: 'SiteId: Site Id'
+                                  type: string
+                                siteName:
+                                  description: 'SiteName: Site name'
+                                  type: string
+                                tenantId:
+                                  description: 'TenantId: Tenant Id'
+                                  type: string
+                                trustedOrigins:
+                                  description: 'TrustedOrigins: List of Trusted Origin
+                                    URLs for this site. This field is applicable only
+                                    if isSecureSiteEnabled is True.'
+                                  items:
+                                    type: string
+                                  type: array
+                              type: object
+                            type: array
+                        type: object
+                      provisioningState:
+                        description: 'ProvisioningState: Provisioning state of the
+                          resource'
+                        type: string
+                    type: object
+                  directLineSpeechChannel:
+                    description: 'DirectLineSpeechChannel: Mutually exclusive with
+                      all other properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      properties:
+                        description: 'Properties: The set of properties specific to
+                          DirectLine Speech channel resource'
+                        properties:
+                          cognitiveServiceRegion:
+                            description: 'CognitiveServiceRegion: The cognitive service
+                              region with this channel registration.'
+                            type: string
+                          cognitiveServiceResourceId:
+                            description: 'CognitiveServiceResourceId: The cognitive
+                              service id with this channel registration.'
+                            type: string
+                          customSpeechModelId:
+                            description: 'CustomSpeechModelId: Custom voice deployment
+                              id (optional).'
+                            type: string
+                          customVoiceDeploymentId:
+                            description: 'CustomVoiceDeploymentId: Custom speech model
+                              id (optional).'
+                            type: string
+                          isDefaultBotForCogSvcAccount:
+                            description: 'IsDefaultBotForCogSvcAccount: Make this
+                              a default bot for chosen cognitive service account.'
+                            type: boolean
+                          isEnabled:
+                            description: 'IsEnabled: Whether this channel is enabled
+                              or not.'
+                            type: boolean
+                        type: object
+                      provisioningState:
+                        description: 'ProvisioningState: Provisioning state of the
+                          resource'
+                        type: string
+                    type: object
+                  emailChannel:
+                    description: 'EmailChannel: Mutually exclusive with all other
+                      properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      properties:
+                        description: 'Properties: The set of properties specific to
+                          email channel resource'
+                        properties:
+                          authMethod:
+                            description: 'AuthMethod: Email channel auth method. 0
+                              Password (Default); 1 Graph.'
+                            type: number
+                          emailAddress:
+                            description: 'EmailAddress: The email address'
+                            type: string
+                          isEnabled:
+                            description: 'IsEnabled: Whether this channel is enabled
+                              for the bot'
+                            type: boolean
+                        type: object
+                      provisioningState:
+                        description: 'ProvisioningState: Provisioning state of the
+                          resource'
+                        type: string
+                    type: object
+                  facebookChannel:
+                    description: 'FacebookChannel: Mutually exclusive with all other
+                      properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      properties:
+                        description: 'Properties: The set of properties specific to
+                          bot facebook channel'
+                        properties:
+                          appId:
+                            description: 'AppId: Facebook application id'
+                            type: string
+                          callbackUrl:
+                            description: 'CallbackUrl: Callback Url'
+                            type: string
+                          isEnabled:
+                            description: 'IsEnabled: Whether this channel is enabled
+                              for the bot'
+                            type: boolean
+                          pages:
+                            description: 'Pages: The list of Facebook pages'
+                            items:
+                              description: A Facebook page for Facebook channel registration
+                              properties:
+                                id:
+                                  description: 'Id: Page id'
+                                  type: string
+                              type: object
+                            type: array
+                        type: object
+                      provisioningState:
+                        description: 'ProvisioningState: Provisioning state of the
+                          resource'
+                        type: string
+                    type: object
+                  kikChannel:
+                    description: 'KikChannel: Mutually exclusive with all other properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      properties:
+                        description: 'Properties: The set of properties specific to
+                          Kik channel resource'
+                        properties:
+                          isEnabled:
+                            description: 'IsEnabled: Whether this channel is enabled
+                              for the bot'
+                            type: boolean
+                          isValidated:
+                            description: 'IsValidated: Whether this channel is validated
+                              for the bot'
+                            type: boolean
+                          userName:
+                            description: 'UserName: The Kik user name'
+                            type: string
+                        type: object
+                      provisioningState:
+                        description: 'ProvisioningState: Provisioning state of the
+                          resource'
+                        type: string
+                    type: object
+                  lineChannel:
+                    description: 'LineChannel: Mutually exclusive with all other properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      properties:
+                        description: 'Properties: The set of properties specific to
+                          line channel resource'
+                        properties:
+                          callbackUrl:
+                            description: 'CallbackUrl: Callback Url to enter in line
+                              registration.'
+                            type: string
+                          isValidated:
+                            description: 'IsValidated: Whether this channel is validated
+                              for the bot'
+                            type: boolean
+                          lineRegistrations:
+                            description: 'LineRegistrations: The list of line channel
+                              registrations'
+                            items:
+                              description: The properties corresponding to a line
+                                channel registration
+                              properties:
+                                generatedId:
+                                  description: 'GeneratedId: Id generated for the
+                                    line channel registration'
+                                  type: string
+                              type: object
+                            type: array
+                        type: object
+                      provisioningState:
+                        description: 'ProvisioningState: Provisioning state of the
+                          resource'
+                        type: string
+                    type: object
+                  m365Extensions:
+                    description: 'M365Extensions: Mutually exclusive with all other
+                      properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      provisioningState:
+                        description: 'ProvisioningState: Provisioning state of the
+                          resource'
+                        type: string
+                    type: object
+                  msTeamsChannel:
+                    description: 'MsTeamsChannel: Mutually exclusive with all other
+                      properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      properties:
+                        description: 'Properties: The set of properties specific to
+                          Microsoft Teams channel resource'
+                        properties:
+                          acceptedTerms:
+                            description: 'AcceptedTerms: Whether this channel accepted
+                              terms'
+                            type: boolean
+                          callingWebhook:
+                            description: 'CallingWebhook: Webhook for Microsoft Teams
+                              channel calls'
+                            type: string
+                          deploymentEnvironment:
+                            description: 'DeploymentEnvironment: Deployment environment
+                              for Microsoft Teams channel calls'
+                            type: string
+                          enableCalling:
+                            description: 'EnableCalling: Enable calling for Microsoft
+                              Teams channel'
+                            type: boolean
+                          incomingCallRoute:
+                            description: 'IncomingCallRoute: Webhook for Microsoft
+                              Teams channel calls'
+                            type: string
+                          isEnabled:
+                            description: 'IsEnabled: Whether this channel is enabled
+                              for the bot'
+                            type: boolean
+                        type: object
+                      provisioningState:
+                        description: 'ProvisioningState: Provisioning state of the
+                          resource'
+                        type: string
+                    type: object
+                  omnichannel:
+                    description: 'Omnichannel: Mutually exclusive with all other properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      provisioningState:
+                        description: 'ProvisioningState: Provisioning state of the
+                          resource'
+                        type: string
+                    type: object
+                  outlookChannel:
+                    description: 'OutlookChannel: Mutually exclusive with all other
+                      properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      provisioningState:
+                        description: 'ProvisioningState: Provisioning state of the
+                          resource'
+                        type: string
+                    type: object
+                  searchAssistant:
+                    description: 'SearchAssistant: Mutually exclusive with all other
+                      properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      provisioningState:
+                        description: 'ProvisioningState: Provisioning state of the
+                          resource'
+                        type: string
+                    type: object
+                  skypeChannel:
+                    description: 'SkypeChannel: Mutually exclusive with all other
+                      properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      properties:
+                        description: 'Properties: The set of properties specific to
+                          Skype channel resource'
+                        properties:
+                          callingWebHook:
+                            description: 'CallingWebHook: Calling web hook for Skype
+                              channel'
+                            type: string
+                          enableCalling:
+                            description: 'EnableCalling: Enable calling for Skype
+                              channel'
+                            type: boolean
+                          enableGroups:
+                            description: 'EnableGroups: Enable groups for Skype channel'
+                            type: boolean
+                          enableMediaCards:
+                            description: 'EnableMediaCards: Enable media cards for
+                              Skype channel'
+                            type: boolean
+                          enableMessaging:
+                            description: 'EnableMessaging: Enable messaging for Skype
+                              channel'
+                            type: boolean
+                          enableScreenSharing:
+                            description: 'EnableScreenSharing: Enable screen sharing
+                              for Skype channel'
+                            type: boolean
+                          enableVideo:
+                            description: 'EnableVideo: Enable video for Skype channel'
+                            type: boolean
+                          groupsMode:
+                            description: 'GroupsMode: Group mode for Skype channel'
+                            type: string
+                          incomingCallRoute:
+                            description: 'IncomingCallRoute: Incoming call route for
+                              Skype channel'
+                            type: string
+                          isEnabled:
+                            description: 'IsEnabled: Whether this channel is enabled
+                              for the bot'
+                            type: boolean
+                        type: object
+                      provisioningState:
+                        description: 'ProvisioningState: Provisioning state of the
+                          resource'
+                        type: string
+                    type: object
+                  slackChannel:
+                    description: 'SlackChannel: Mutually exclusive with all other
+                      properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      properties:
+                        description: 'Properties: The set of properties specific to
+                          Slack channel resource'
+                        properties:
+                          IsValidated:
+                            description: 'IsValidated: Whether this channel is validated
+                              for the bot'
+                            type: boolean
+                          clientId:
+                            description: 'ClientId: The Slack client id'
+                            type: string
+                          isEnabled:
+                            description: 'IsEnabled: Whether this channel is enabled
+                              for the bot'
+                            type: boolean
+                          landingPageUrl:
+                            description: 'LandingPageUrl: The Slack landing page Url'
+                            type: string
+                          lastSubmissionId:
+                            description: 'LastSubmissionId: The Sms auth token'
+                            type: string
+                          redirectAction:
+                            description: 'RedirectAction: The Slack redirect action'
+                            type: string
+                          registerBeforeOAuthFlow:
+                            description: 'RegisterBeforeOAuthFlow: Whether to register
+                              the settings before OAuth validation is performed. Recommended
+                              to True.'
+                            type: boolean
+                          scopes:
+                            description: 'Scopes: The Slack permission scopes.'
+                            type: string
+                        type: object
+                      provisioningState:
+                        description: 'ProvisioningState: Provisioning state of the
+                          resource'
+                        type: string
+                    type: object
+                  smsChannel:
+                    description: 'SmsChannel: Mutually exclusive with all other properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      properties:
+                        description: 'Properties: The set of properties specific to
+                          Sms channel resource'
+                        properties:
+                          isEnabled:
+                            description: 'IsEnabled: Whether this channel is enabled
+                              for the bot'
+                            type: boolean
+                          isValidated:
+                            description: 'IsValidated: Whether this channel is validated
+                              for the bot'
+                            type: boolean
+                          phone:
+                            description: 'Phone: The Sms phone'
+                            type: string
+                        type: object
+                      provisioningState:
+                        description: 'ProvisioningState: Provisioning state of the
+                          resource'
+                        type: string
+                    type: object
+                  telegramChannel:
+                    description: 'TelegramChannel: Mutually exclusive with all other
+                      properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      properties:
+                        description: 'Properties: The set of properties specific to
+                          Telegram channel resource'
+                        properties:
+                          isEnabled:
+                            description: 'IsEnabled: Whether this channel is enabled
+                              for the bot'
+                            type: boolean
+                          isValidated:
+                            description: 'IsValidated: Whether this channel is validated
+                              for the bot'
+                            type: boolean
+                        type: object
+                      provisioningState:
+                        description: 'ProvisioningState: Provisioning state of the
+                          resource'
+                        type: string
+                    type: object
+                  telephonyChannel:
+                    description: 'TelephonyChannel: Mutually exclusive with all other
+                      properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      properties:
+                        description: 'Properties: The set of properties specific to
+                          Telephony channel resource'
+                        properties:
+                          apiConfigurations:
+                            description: 'ApiConfigurations: The list of Telephony
+                              api configuration'
+                            items:
+                              description: A resource Api configuration for the Telephony
+                                channel
+                              properties:
+                                cognitiveServiceRegion:
+                                  description: 'CognitiveServiceRegion: The cognitive
+                                    service region.'
+                                  type: string
+                                cognitiveServiceResourceId:
+                                  description: 'CognitiveServiceResourceId: The cognitive
+                                    service resourceId.'
+                                  type: string
+                                defaultLocale:
+                                  description: 'DefaultLocale: The default locale.'
+                                  type: string
+                                id:
+                                  description: 'Id: The id of config.'
+                                  type: string
+                                providerName:
+                                  description: 'ProviderName: The provider name.'
+                                  type: string
+                              type: object
+                            type: array
+                          cognitiveServiceRegion:
+                            description: 'CognitiveServiceRegion: The extensionKey2'
+                            type: string
+                          defaultLocale:
+                            description: 'DefaultLocale: The default locale of the
+                              channel'
+                            type: string
+                          isEnabled:
+                            description: 'IsEnabled: Whether the channel is enabled'
+                            type: boolean
+                          phoneNumbers:
+                            description: 'PhoneNumbers: The list of Telephony phone
+                              numbers'
+                            items:
+                              description: A telephone number for the Telephony channel
+                              properties:
+                                acsEndpoint:
+                                  description: 'AcsEndpoint: The endpoint of ACS.'
+                                  type: string
+                                acsResourceId:
+                                  description: 'AcsResourceId: The resource id of
+                                    ACS.'
+                                  type: string
+                                cognitiveServiceRegion:
+                                  description: 'CognitiveServiceRegion: The service
+                                    region of cognitive service.'
+                                  type: string
+                                cognitiveServiceResourceId:
+                                  description: 'CognitiveServiceResourceId: The resource
+                                    id of cognitive service.'
+                                  type: string
+                                defaultLocale:
+                                  description: 'DefaultLocale: The default locale
+                                    of the phone number.'
+                                  type: string
+                                id:
+                                  description: 'Id: The element id.'
+                                  type: string
+                                offerType:
+                                  description: 'OfferType: Optional Property that
+                                    will determine the offering type of the phone.'
+                                  type: string
+                                phoneNumber:
+                                  description: 'PhoneNumber: The phone number.'
+                                  type: string
+                              type: object
+                            type: array
+                          premiumSKU:
+                            description: 'PremiumSKU: The premium SKU applied to the
+                              channel'
+                            type: string
+                        type: object
+                      provisioningState:
+                        description: 'ProvisioningState: Provisioning state of the
+                          resource'
+                        type: string
+                    type: object
+                  webChatChannel:
+                    description: 'WebChatChannel: Mutually exclusive with all other
+                      properties'
+                    properties:
+                      channelName:
+                        description: 'ChannelName: The channel name'
+                        type: string
+                      etag:
+                        description: 'Etag: Entity Tag of the resource'
+                        type: string
+                      location:
+                        description: 'Location: Specifies the location of the resource.'
+                        type: string
+                      properties:
+                        description: 'Properties: The set of properties specific to
+                          Web Chat channel resource'
+                        properties:
+                          sites:
+                            description: 'Sites: The list of Web Chat sites'
+                            items:
+                              description: A site for the channel
+                              properties:
+                                appId:
+                                  description: 'AppId: DirectLine application id'
+                                  type: string
+                                eTag:
+                                  description: 'ETag: Entity Tag'
+                                  type: string
+                                isBlockUserUploadEnabled:
+                                  description: 'IsBlockUserUploadEnabled: Whether
+                                    this site is enabled for block user upload.'
+                                  type: boolean
+                                isDetailedLoggingEnabled:
+                                  description: 'IsDetailedLoggingEnabled: Whether
+                                    this site is disabled detailed logging for'
+                                  type: boolean
+                                isEnabled:
+                                  description: 'IsEnabled: Whether this site is enabled
+                                    for DirectLine channel'
+                                  type: boolean
+                                isEndpointParametersEnabled:
+                                  description: 'IsEndpointParametersEnabled: Whether
+                                    this site is EndpointParameters enabled for channel'
+                                  type: boolean
+                                isNoStorageEnabled:
+                                  description: 'IsNoStorageEnabled: Whether this no-storage
+                                    site is disabled detailed logging for'
+                                  type: boolean
+                                isSecureSiteEnabled:
+                                  description: 'IsSecureSiteEnabled: Whether this
+                                    site is enabled for authentication with Bot Framework.'
+                                  type: boolean
+                                isTokenEnabled:
+                                  description: 'IsTokenEnabled: Whether this site
+                                    is token enabled for channel'
+                                  type: boolean
+                                isV1Enabled:
+                                  description: 'IsV1Enabled: Whether this site is
+                                    enabled for Bot Framework V1 protocol.'
+                                  type: boolean
+                                isV3Enabled:
+                                  description: 'IsV3Enabled: Whether this site is
+                                    enabled for Bot Framework V3 protocol.'
+                                  type: boolean
+                                isWebChatSpeechEnabled:
+                                  description: 'IsWebChatSpeechEnabled: Whether this
+                                    site is enabled for Webchat Speech'
+                                  type: boolean
+                                isWebchatPreviewEnabled:
+                                  description: 'IsWebchatPreviewEnabled: Whether this
+                                    site is enabled for preview versions of Webchat'
+                                  type: boolean
+                                siteId:
+                                  description: 'SiteId: Site Id'
+                                  type: string
+                                siteName:
+                                  description: 'SiteName: Site name'
+                                  type: string
+                                tenantId:
+                                  description: 'TenantId: Tenant Id'
+                                  type: string
+                                trustedOrigins:
+                                  description: 'TrustedOrigins: List of Trusted Origin
+                                    URLs for this site. This field is applicable only
+                                    if isSecureSiteEnabled is True.'
+                                  items:
+                                    type: string
+                                  type: array
+                              type: object
+                            type: array
+                        type: object
+                      provisioningState:
+                        description: 'ProvisioningState: Provisioning state of the
+                          resource'
+                        type: string
+                    type: object
+                type: object
+              sku:
+                description: 'Sku: Gets or sets the SKU of the resource.'
+                properties:
+                  name:
+                    description: 'Name: The sku name'
+                    type: string
+                  tier:
+                    description: 'Tier: Gets the sku tier. This is based on the SKU
+                      name.'
+                    type: string
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Contains resource tags defined as key/value pairs.'
+                type: object
+              type:
+                description: 'Type: Specifies the type of the resource.'
+                type: string
+              zones:
+                description: 'Zones: Entity zones'
+                items:
+                  type: string
+                type: array
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

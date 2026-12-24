@@ -335,6 +335,7 @@ spec:
             - owner
             type: object
           status:
+            description: Represents a devcenter resource.
             properties:
               conditions:
                 description: 'Conditions: The observed state of the resource'

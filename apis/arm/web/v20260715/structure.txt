@@ -59,7 +59,7 @@ Certificate: Resource
 │   ├── PfxBlob: *genruntime.SecretReference
 │   ├── ServerFarmReference: *genruntime.ResourceReference
 │   └── Tags: map[string]string
-└── Status: Object (28 properties)
+└── Status: Object (27 properties)
     ├── CanonicalName: *string
     ├── CerBlob: *string
     ├── Conditions: conditions.Condition[]
@@ -91,7 +91,6 @@ Certificate: Resource
     ├── Kind: *string
     ├── Location: *string
     ├── Name: *string
-    ├── Password: *string
     ├── PublicKeyHash: *string
     ├── SelfLink: *string
     ├── ServerFarmId: *string
@@ -411,10 +410,9 @@ KubeEnvironment: Resource
     │           ├── "LoadBalancer"
     │           └── "NodePort"
     ├── Conditions: conditions.Condition[]
-    ├── ContainerAppsConfiguration: *Object (6 properties)
+    ├── ContainerAppsConfiguration: *Object (5 properties)
     │   ├── AppSubnetResourceId: *string
     │   ├── ControlPlaneSubnetResourceId: *string
-    │   ├── DaprAIInstrumentationKey: *string
     │   ├── DockerBridgeCidr: *string
     │   ├── PlatformReservedCidr: *string
     │   └── PlatformReservedDnsIP: *string
@@ -543,7 +541,7 @@ SitesCertificate: Resource
 │   ├── PfxBlob: *genruntime.SecretReference
 │   ├── ServerFarmReference: *genruntime.ResourceReference
 │   └── Tags: map[string]string
-└── Status: Object (28 properties)
+└── Status: Object (27 properties)
     ├── CanonicalName: *string
     ├── CerBlob: *string
     ├── Conditions: conditions.Condition[]
@@ -575,7 +573,6 @@ SitesCertificate: Resource
     ├── Kind: *string
     ├── Location: *string
     ├── Name: *string
-    ├── Password: *string
     ├── PublicKeyHash: *string
     ├── SelfLink: *string
     ├── ServerFarmId: *string
@@ -1239,6 +1236,86 @@ SitesHybridConnection: Resource
     │       └── "User"
     └── Type: *string
 
+SitesHybridConnectionNamespacesRelay: Resource
+├── Owner: Site
+├── Spec: Object (12 properties)
+│   ├── AzureName: string
+│   ├── Hostname: *string
+│   ├── Kind: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Port: *int
+│   ├── RelayArmUriReference: *genruntime.ResourceReference
+│   ├── RelayName: *string
+│   ├── SendKeyName: *string
+│   ├── SendKeyValue: *genruntime.SecretReference
+│   ├── ServiceBusNamespace: *string
+│   └── ServiceBusSuffix: *string
+└── Status: Object (13 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Hostname: *string
+    ├── Id: *string
+    ├── Kind: *string
+    ├── Name: *string
+    ├── Port: *int
+    ├── RelayArmUri: *string
+    ├── RelayName: *string
+    ├── SendKeyName: *string
+    ├── ServiceBusNamespace: *string
+    ├── ServiceBusSuffix: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+SitesNetworkConfig: Resource
+├── Owner: Site
+├── Spec: Object (5 properties)
+│   ├── Kind: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── SubnetResourceReference: *genruntime.ResourceReference
+│   └── SwiftSupported: *bool
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Kind: *string
+    ├── Name: *string
+    ├── SubnetResourceId: *string
+    ├── SwiftSupported: *bool
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
 SitesPremieraddon: Resource
 ├── Owner: Site
 ├── Spec: Object (11 properties)
@@ -1491,6 +1568,58 @@ SitesSitecontainer: Resource
         ├── ReadOnly: *bool
         └── VolumeSubPath: *string
 
+SitesSiteextension: Resource
+├── Owner: Site
+├── Spec: Object (3 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   └── Owner: *genruntime.KnownResourceReference
+└── Status: Object (26 properties)
+    ├── Authors: string[]
+    ├── Comment: *string
+    ├── Conditions: conditions.Condition[]
+    ├── Description: *string
+    ├── Download_Count: *int
+    ├── Extension_Id: *string
+    ├── Extension_Type: *Enum (2 values)
+    │   ├── "Gallery"
+    │   └── "WebRoot"
+    ├── Extension_Url: *string
+    ├── Feed_Url: *string
+    ├── Icon_Url: *string
+    ├── Id: *string
+    ├── Installed_Date_Time: *string
+    ├── Installer_Command_Line_Params: *string
+    ├── Kind: *string
+    ├── License_Url: *string
+    ├── Local_Is_Latest_Version: *bool
+    ├── Local_Path: *string
+    ├── Name: *string
+    ├── Project_Url: *string
+    ├── ProvisioningState: *string
+    ├── Published_Date_Time: *string
+    ├── Summary: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Title: *string
+    ├── Type: *string
+    └── Version: *string
+
 SitesSlot: Resource
 ├── Owner: Site
 ├── Spec: Object (49 properties)
@@ -1727,8 +1856,9 @@ SitesSlot: Resource
 │   │   │   └── Type: *Enum (2 values)
 │   │   │       ├── "AzureBlob"
 │   │   │       └── "AzureFiles"
-│   │   ├── ConnectionStrings: Object (3 properties)[]
+│   │   ├── ConnectionStrings: Object (4 properties)[]
 │   │   │   ├── ConnectionString: *string
+│   │   │   ├── ConnectionStringFromSecret: *genruntime.SecretReference
 │   │   │   ├── Name: *string
 │   │   │   └── Type: *Enum (11 values)
 │   │   │       ├── "ApiHub"
@@ -2114,7 +2244,7 @@ SitesSlot: Resource
     ├── ResourceGroup: *string
     ├── ScmSiteAlsoStopped: *bool
     ├── ServerFarmId: *string
-    ├── SiteConfig: *Object (73 properties)
+    ├── SiteConfig: *Object (72 properties)
     │   ├── AcrUseManagedIdentityCreds: *bool
     │   ├── AcrUserManagedIdentityID: *string
     │   ├── AlwaysOn: *bool
@@ -2181,8 +2311,7 @@ SitesSlot: Resource
     │   │   └── Type: *Enum (2 values)
     │   │       ├── "AzureBlob"
     │   │       └── "AzureFiles"
-    │   ├── ConnectionStrings: Object (3 properties)[]
-    │   │   ├── ConnectionString: *string
+    │   ├── ConnectionStrings: Object (2 properties)[]
     │   │   ├── Name: *string
     │   │   └── Type: *Enum (11 values)
     │   │       ├── "ApiHub"
@@ -2264,11 +2393,6 @@ SitesSlot: Resource
     │   │   └── "WeightedTotalTraffic"
     │   ├── LocalMySqlEnabled: *bool
     │   ├── LogsDirectorySizeLimit: *int
-    │   ├── MachineKey: *Object (4 properties)
-    │   │   ├── Decryption: *string
-    │   │   ├── DecryptionKey: *string
-    │   │   ├── Validation: *string
-    │   │   └── ValidationKey: *string
     │   ├── ManagedPipelineMode: *Enum (2 values)
     │   │   ├── "Classic"
     │   │   └── "Integrated"
@@ -2496,7 +2620,7 @@ SitesSlotsCertificate: Resource
 │   ├── PfxBlob: *genruntime.SecretReference
 │   ├── ServerFarmReference: *genruntime.ResourceReference
 │   └── Tags: map[string]string
-└── Status: Object (28 properties)
+└── Status: Object (27 properties)
     ├── CanonicalName: *string
     ├── CerBlob: *string
     ├── Conditions: conditions.Condition[]
@@ -2528,7 +2652,6 @@ SitesSlotsCertificate: Resource
     ├── Kind: *string
     ├── Location: *string
     ├── Name: *string
-    ├── Password: *string
     ├── PublicKeyHash: *string
     ├── SelfLink: *string
     ├── ServerFarmId: *string
@@ -3156,6 +3279,86 @@ SitesSlotsHybridConnection: Resource
     │       └── "User"
     └── Type: *string
 
+SitesSlotsHybridConnectionNamespacesRelay: Resource
+├── Owner: SitesSlot
+├── Spec: Object (12 properties)
+│   ├── AzureName: string
+│   ├── Hostname: *string
+│   ├── Kind: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Port: *int
+│   ├── RelayArmUriReference: *genruntime.ResourceReference
+│   ├── RelayName: *string
+│   ├── SendKeyName: *string
+│   ├── SendKeyValue: *genruntime.SecretReference
+│   ├── ServiceBusNamespace: *string
+│   └── ServiceBusSuffix: *string
+└── Status: Object (13 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Hostname: *string
+    ├── Id: *string
+    ├── Kind: *string
+    ├── Name: *string
+    ├── Port: *int
+    ├── RelayArmUri: *string
+    ├── RelayName: *string
+    ├── SendKeyName: *string
+    ├── ServiceBusNamespace: *string
+    ├── ServiceBusSuffix: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+SitesSlotsNetworkConfig: Resource
+├── Owner: SitesSlot
+├── Spec: Object (5 properties)
+│   ├── Kind: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── SubnetResourceReference: *genruntime.ResourceReference
+│   └── SwiftSupported: *bool
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Kind: *string
+    ├── Name: *string
+    ├── SubnetResourceId: *string
+    ├── SwiftSupported: *bool
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
 SitesSlotsPremieraddon: Resource
 ├── Owner: SitesSlot
 ├── Spec: Object (11 properties)
@@ -3408,6 +3611,58 @@ SitesSlotsSitecontainer: Resource
         ├── ReadOnly: *bool
         └── VolumeSubPath: *string
 
+SitesSlotsSiteextension: Resource
+├── Owner: SitesSlot
+├── Spec: Object (3 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   └── Owner: *genruntime.KnownResourceReference
+└── Status: Object (26 properties)
+    ├── Authors: string[]
+    ├── Comment: *string
+    ├── Conditions: conditions.Condition[]
+    ├── Description: *string
+    ├── Download_Count: *int
+    ├── Extension_Id: *string
+    ├── Extension_Type: *Enum (2 values)
+    │   ├── "Gallery"
+    │   └── "WebRoot"
+    ├── Extension_Url: *string
+    ├── Feed_Url: *string
+    ├── Icon_Url: *string
+    ├── Id: *string
+    ├── Installed_Date_Time: *string
+    ├── Installer_Command_Line_Params: *string
+    ├── Kind: *string
+    ├── License_Url: *string
+    ├── Local_Is_Latest_Version: *bool
+    ├── Local_Path: *string
+    ├── Name: *string
+    ├── Project_Url: *string
+    ├── ProvisioningState: *string
+    ├── Published_Date_Time: *string
+    ├── Summary: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Title: *string
+    ├── Type: *string
+    └── Version: *string
+
 SitesSlotsSourcecontrol: Resource
 ├── Owner: SitesSlot
 ├── Spec: Object (10 properties)
@@ -3626,6 +3881,40 @@ SitesVirtualNetworkConnectionsGateway: Resource
     ├── Type: *string
     ├── VnetName: *string
     └── VpnPackageUri: *string
+
+Sourcecontrol: Resource
+├── Spec: Object (7 properties)
+│   ├── AzureName: string
+│   ├── ExpirationTime: *string
+│   ├── Kind: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── RefreshToken: *genruntime.SecretReference
+│   ├── Token: *genruntime.SecretReference
+│   └── TokenSecret: *genruntime.SecretReference
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ExpirationTime: *string
+    ├── Id: *string
+    ├── Kind: *string
+    ├── Name: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
 
 StaticSite: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
@@ -3895,6 +4184,125 @@ StaticSitesBasicAuth: Resource
     ├── Name: *string
     ├── SecretState: *string
     ├── SecretUrl: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+StaticSitesBuildsDatabaseConnection: Resource
+├── Owner: StaticSite
+├── Spec: Object (8 properties)
+│   ├── AzureName: Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[a-zA-Z0-9]+$"
+│   ├── ConnectionIdentity: *string
+│   ├── ConnectionString: *genruntime.SecretReference
+│   ├── Kind: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── BuildName: *string
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Region: *string
+│   └── ResourceReference: *genruntime.ResourceReference
+└── Status: Object (10 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ConfigurationFiles: Object (3 properties)[]
+    │   ├── Contents: *string
+    │   ├── FileName: *string
+    │   └── Type: *string
+    ├── ConnectionIdentity: *string
+    ├── Id: *string
+    ├── Kind: *string
+    ├── Name: *string
+    ├── Region: *string
+    ├── ResourceId: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+StaticSitesBuildsLinkedBackend: Resource
+├── Owner: StaticSite
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── BackendResourceReference: *genruntime.ResourceReference
+│   ├── Kind: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── BuildName: *string
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Region: *string
+└── Status: Object (10 properties)
+    ├── BackendResourceId: *string
+    ├── Conditions: conditions.Condition[]
+    ├── CreatedOn: *string
+    ├── Id: *string
+    ├── Kind: *string
+    ├── Name: *string
+    ├── ProvisioningState: *string
+    ├── Region: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+StaticSitesBuildsUserProvidedFunctionApp: Resource
+├── Owner: StaticSite
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── FunctionAppRegion: *string
+│   ├── FunctionAppResourceReference: *genruntime.ResourceReference
+│   ├── Kind: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── BuildName: *string
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   └── Owner: *genruntime.KnownResourceReference
+└── Status: Object (9 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── CreatedOn: *string
+    ├── FunctionAppRegion: *string
+    ├── FunctionAppResourceId: *string
+    ├── Id: *string
+    ├── Kind: *string
+    ├── Name: *string
     ├── SystemData: *Object (6 properties)
     │   ├── CreatedAt: *string
     │   ├── CreatedBy: *string

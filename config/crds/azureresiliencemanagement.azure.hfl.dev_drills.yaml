@@ -1,0 +1,2337 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: drills.azureresiliencemanagement.azure.hfl.dev
+spec:
+  group: azureresiliencemanagement.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - azureresiliencemanagement
+    kind: Drill
+    listKind: DrillList
+    plural: drills
+    singular: drill
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20261001
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /azureresiliencemanagement/resource-manager/Microsoft.AzureResilienceManagement/AzureResilienceManagement/stable/2026-10-01/openapi.json
+          - ARM URI: /providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/drills/{drillName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                pattern: ^[a-zA-Z0-9-]{3,24}$
+                type: string
+              identity:
+                description: 'Identity: The managed service identities assigned to
+                  this resource.'
+                properties:
+                  type:
+                    description: 'Type: Type of managed service identity (where both
+                      SystemAssigned and UserAssigned types are allowed).'
+                    enum:
+                    - None
+                    - SystemAssigned
+                    - SystemAssigned,UserAssigned
+                    - UserAssigned
+                    type: string
+                  userAssignedIdentities:
+                    description: |-
+                      UserAssignedIdentities: The set of user assigned identities associated with the resource. The userAssignedIdentities
+                      dictionary keys will be ARM resource ids in the form:
+                      '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}.
+                      The dictionary values can be empty objects ({}) in requests.
+                    items:
+                      description: Information about the user assigned identity for
+                        the resource
+                      properties:
+                        reference:
+                          description: ResourceReference represents a resource reference,
+                            either to a Kubernetes resource or directly to an Azure
+                            resource via ARMID
+                          properties:
+                            armId:
+                              description: |-
+                                ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                              pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                              type: string
+                            group:
+                              description: Group is the Kubernetes group of the resource.
+                              type: string
+                            kind:
+                              description: Kind is the Kubernetes kind of the resource.
+                              type: string
+                            name:
+                              description: Name is the Kubernetes name of the resource.
+                              type: string
+                          type: object
+                      type: object
+                    type: array
+                required:
+                - type
+                type: object
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. This resource is an
+                  extension resource, which means that any other Azure resource can be its owner.
+                properties:
+                  armId:
+                    description: Ownership across namespaces is not supported.
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  group:
+                    description: Group is the Kubernetes group of the resource.
+                    type: string
+                  kind:
+                    description: Kind is the Kubernetes kind of the resource.
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set armId alone, or group, kind and name together
+                  rule: 'has(self.armId) ? !(has(self.group) || has(self.kind) ||
+                    has(self.name)) : (has(self.group) && has(self.kind) && has(self.name))'
+              properties:
+                description: 'Properties: The resource-specific properties for this
+                  resource.'
+                properties:
+                  regional:
+                    description: 'Regional: Mutually exclusive with all other properties'
+                    properties:
+                      chaosResourceProperties:
+                        description: 'ChaosResourceProperties: Chaos Resource properties.'
+                        properties:
+                          chaosResourceIdentityForFaults:
+                            description: 'ChaosResourceIdentityForFaults: Identity
+                              to be used by the Chaos Resource for invoking faults
+                              on resources.'
+                            properties:
+                              type:
+                                description: 'Type: Identity type linked with the
+                                  resource'
+                                enum:
+                                - None
+                                - SystemAssigned
+                                - SystemAssigned,UserAssigned
+                                - UserAssigned
+                                type: string
+                              userAssignedIdentityReference:
+                                description: 'UserAssignedIdentityReference: User
+                                  assigned identity id linked with the resource'
+                                properties:
+                                  armId:
+                                    description: |-
+                                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                    type: string
+                                  group:
+                                    description: Group is the Kubernetes group of
+                                      the resource.
+                                    type: string
+                                  kind:
+                                    description: Kind is the Kubernetes kind of the
+                                      resource.
+                                    type: string
+                                  name:
+                                    description: Name is the Kubernetes name of the
+                                      resource.
+                                    type: string
+                                type: object
+                            required:
+                            - type
+                            type: object
+                          identity:
+                            description: 'Identity: Identity to use for Chaos Resource
+                              operations.'
+                            properties:
+                              type:
+                                description: 'Type: Identity type linked with the
+                                  resource'
+                                enum:
+                                - None
+                                - SystemAssigned
+                                - SystemAssigned,UserAssigned
+                                - UserAssigned
+                                type: string
+                              userAssignedIdentityReference:
+                                description: 'UserAssignedIdentityReference: User
+                                  assigned identity id linked with the resource'
+                                properties:
+                                  armId:
+                                    description: |-
+                                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                    type: string
+                                  group:
+                                    description: Group is the Kubernetes group of
+                                      the resource.
+                                    type: string
+                                  kind:
+                                    description: Kind is the Kubernetes kind of the
+                                      resource.
+                                    type: string
+                                  name:
+                                    description: Name is the Kubernetes name of the
+                                      resource.
+                                    type: string
+                                type: object
+                            required:
+                            - type
+                            type: object
+                        required:
+                        - chaosResourceIdentityForFaults
+                        - identity
+                        type: object
+                      drillAssetProperties:
+                        description: 'DrillAssetProperties: Properties for internal
+                          resources that are created for the Drill.'
+                        properties:
+                          region:
+                            description: 'Region: Region where Drill''s internal resources
+                              will be created.'
+                            type: string
+                          resourceGroup:
+                            description: |-
+                              ResourceGroup: Resource group where Drill's internal resources will be created. If not specified, defaults to
+                              'AzureResilienceManagementDrills'. This value is immutable after drill creation.
+                            maxLength: 90
+                            minLength: 1
+                            pattern: ^[-\w\._\(\)]+$
+                            type: string
+                          subscription:
+                            description: 'Subscription: Subscription where Drill''s
+                              internal resources will be created.'
+                            type: string
+                        required:
+                        - region
+                        - subscription
+                        type: object
+                      drillType:
+                        description: 'DrillType: The discriminator for the Drill object
+                          hierarchy.'
+                        enum:
+                        - Regional
+                        type: string
+                      goalAssignmentProperties:
+                        description: 'GoalAssignmentProperties: Goal Assignment properties.'
+                        properties:
+                          identity:
+                            description: 'Identity: Identity to use for goal assignment
+                              operations.'
+                            properties:
+                              type:
+                                description: 'Type: Identity type linked with the
+                                  resource'
+                                enum:
+                                - None
+                                - SystemAssigned
+                                - SystemAssigned,UserAssigned
+                                - UserAssigned
+                                type: string
+                              userAssignedIdentityReference:
+                                description: 'UserAssignedIdentityReference: User
+                                  assigned identity id linked with the resource'
+                                properties:
+                                  armId:
+                                    description: |-
+                                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                    type: string
+                                  group:
+                                    description: Group is the Kubernetes group of
+                                      the resource.
+                                    type: string
+                                  kind:
+                                    description: Kind is the Kubernetes kind of the
+                                      resource.
+                                    type: string
+                                  name:
+                                    description: Name is the Kubernetes name of the
+                                      resource.
+                                    type: string
+                                type: object
+                            required:
+                            - type
+                            type: object
+                        required:
+                        - identity
+                        type: object
+                      healthModelMonitoringProperties:
+                        description: 'HealthModelMonitoringProperties: Azure Health
+                          Model monitoring properties of the Drill.'
+                        properties:
+                          healthModelReference:
+                            description: 'HealthModelReference: Full ARM Id of the
+                              Azure Health Model selected for Drill monitoring.'
+                            properties:
+                              armId:
+                                description: |-
+                                  ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                  The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                  ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                type: string
+                              group:
+                                description: Group is the Kubernetes group of the
+                                  resource.
+                                type: string
+                              kind:
+                                description: Kind is the Kubernetes kind of the resource.
+                                type: string
+                              name:
+                                description: Name is the Kubernetes name of the resource.
+                                type: string
+                            type: object
+                          identity:
+                            description: |-
+                              Identity: Identity that the Drill uses to read the Azure Health Model. The Drill is granted Reader on the Health Model
+                              for this identity.
+                            properties:
+                              type:
+                                description: 'Type: Identity type linked with the
+                                  resource'
+                                enum:
+                                - None
+                                - SystemAssigned
+                                - SystemAssigned,UserAssigned
+                                - UserAssigned
+                                type: string
+                              userAssignedIdentityReference:
+                                description: 'UserAssignedIdentityReference: User
+                                  assigned identity id linked with the resource'
+                                properties:
+                                  armId:
+                                    description: |-
+                                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                    type: string
+                                  group:
+                                    description: Group is the Kubernetes group of
+                                      the resource.
+                                    type: string
+                                  kind:
+                                    description: Kind is the Kubernetes kind of the
+                                      resource.
+                                    type: string
+                                  name:
+                                    description: Name is the Kubernetes name of the
+                                      resource.
+                                    type: string
+                                type: object
+                            required:
+                            - type
+                            type: object
+                        required:
+                        - healthModelReference
+                        - identity
+                        type: object
+                      monitoringProperties:
+                        description: 'MonitoringProperties: Monitoring properties
+                          of the Drill.'
+                        properties:
+                          identity:
+                            description: 'Identity: Identity to use for Drill monitoring
+                              operations.'
+                            properties:
+                              type:
+                                description: 'Type: Identity type linked with the
+                                  resource'
+                                enum:
+                                - None
+                                - SystemAssigned
+                                - SystemAssigned,UserAssigned
+                                - UserAssigned
+                                type: string
+                              userAssignedIdentityReference:
+                                description: 'UserAssignedIdentityReference: User
+                                  assigned identity id linked with the resource'
+                                properties:
+                                  armId:
+                                    description: |-
+                                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                    type: string
+                                  group:
+                                    description: Group is the Kubernetes group of
+                                      the resource.
+                                    type: string
+                                  kind:
+                                    description: Kind is the Kubernetes kind of the
+                                      resource.
+                                    type: string
+                                  name:
+                                    description: Name is the Kubernetes name of the
+                                      resource.
+                                    type: string
+                                type: object
+                            required:
+                            - type
+                            type: object
+                        type: object
+                      rbacSetupMode:
+                        description: 'RbacSetupMode: RBAC setup mode.'
+                        enum:
+                        - AutomatedBuiltinRoles
+                        - AutomatedCustomRole
+                        - Manual
+                        type: string
+                      recoveryPlanProperties:
+                        description: 'RecoveryPlanProperties: ROPlan properties.'
+                        properties:
+                          identity:
+                            description: 'Identity: Identity to use for RecoveryPlan
+                              operations.'
+                            properties:
+                              type:
+                                description: 'Type: Identity type linked with the
+                                  resource'
+                                enum:
+                                - None
+                                - SystemAssigned
+                                - SystemAssigned,UserAssigned
+                                - UserAssigned
+                                type: string
+                              userAssignedIdentityReference:
+                                description: 'UserAssignedIdentityReference: User
+                                  assigned identity id linked with the resource'
+                                properties:
+                                  armId:
+                                    description: |-
+                                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                    type: string
+                                  group:
+                                    description: Group is the Kubernetes group of
+                                      the resource.
+                                    type: string
+                                  kind:
+                                    description: Kind is the Kubernetes kind of the
+                                      resource.
+                                    type: string
+                                  name:
+                                    description: Name is the Kubernetes name of the
+                                      resource.
+                                    type: string
+                                type: object
+                            required:
+                            - type
+                            type: object
+                        required:
+                        - identity
+                        type: object
+                      sliMonitoringProperties:
+                        description: 'SliMonitoringProperties: SLI monitoring properties
+                          of the Drill.'
+                        properties:
+                          identity:
+                            description: |-
+                              Identity: Identity that the Drill uses to read evaluated SLI results from each SLI's destination Azure Monitor
+                              Workspace. The Drill is granted Monitoring Reader on every destination AMW of every selected SLI for this identity.
+                            properties:
+                              type:
+                                description: 'Type: Identity type linked with the
+                                  resource'
+                                enum:
+                                - None
+                                - SystemAssigned
+                                - SystemAssigned,UserAssigned
+                                - UserAssigned
+                                type: string
+                              userAssignedIdentityReference:
+                                description: 'UserAssignedIdentityReference: User
+                                  assigned identity id linked with the resource'
+                                properties:
+                                  armId:
+                                    description: |-
+                                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                    type: string
+                                  group:
+                                    description: Group is the Kubernetes group of
+                                      the resource.
+                                    type: string
+                                  kind:
+                                    description: Kind is the Kubernetes kind of the
+                                      resource.
+                                    type: string
+                                  name:
+                                    description: Name is the Kubernetes name of the
+                                      resource.
+                                    type: string
+                                type: object
+                            required:
+                            - type
+                            type: object
+                          slis:
+                            description: |-
+                              Slis: The SLIs selected for Drill monitoring. Maximum of two entries: at most one Availability and one Latency.
+                              Duplicate types or duplicate SLI Ids are rejected.
+                            items:
+                              description: A single SLI selected for Drill monitoring.
+                              properties:
+                                sliReference:
+                                  description: 'SliReference: Full ARM Id of the SLI.'
+                                  properties:
+                                    armId:
+                                      description: |-
+                                        ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                        The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                        ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                      pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                      type: string
+                                    group:
+                                      description: Group is the Kubernetes group of
+                                        the resource.
+                                      type: string
+                                    kind:
+                                      description: Kind is the Kubernetes kind of
+                                        the resource.
+                                      type: string
+                                    name:
+                                      description: Name is the Kubernetes name of
+                                        the resource.
+                                      type: string
+                                  type: object
+                                type:
+                                  description: 'Type: User-declared category of the
+                                    SLI. Must be unique across the selected SLIs.'
+                                  enum:
+                                  - Availability
+                                  - Latency
+                                  type: string
+                              required:
+                              - sliReference
+                              - type
+                              type: object
+                            maxItems: 2
+                            minItems: 1
+                            type: array
+                        required:
+                        - identity
+                        - slis
+                        type: object
+                    required:
+                    - drillType
+                    type: object
+                  zonal:
+                    description: 'Zonal: Mutually exclusive with all other properties'
+                    properties:
+                      chaosResourceProperties:
+                        description: 'ChaosResourceProperties: Chaos Resource properties.'
+                        properties:
+                          chaosResourceIdentityForFaults:
+                            description: 'ChaosResourceIdentityForFaults: Identity
+                              to be used by the Chaos Resource for invoking faults
+                              on resources.'
+                            properties:
+                              type:
+                                description: 'Type: Identity type linked with the
+                                  resource'
+                                enum:
+                                - None
+                                - SystemAssigned
+                                - SystemAssigned,UserAssigned
+                                - UserAssigned
+                                type: string
+                              userAssignedIdentityReference:
+                                description: 'UserAssignedIdentityReference: User
+                                  assigned identity id linked with the resource'
+                                properties:
+                                  armId:
+                                    description: |-
+                                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                    type: string
+                                  group:
+                                    description: Group is the Kubernetes group of
+                                      the resource.
+                                    type: string
+                                  kind:
+                                    description: Kind is the Kubernetes kind of the
+                                      resource.
+                                    type: string
+                                  name:
+                                    description: Name is the Kubernetes name of the
+                                      resource.
+                                    type: string
+                                type: object
+                            required:
+                            - type
+                            type: object
+                          identity:
+                            description: 'Identity: Identity to use for Chaos Resource
+                              operations.'
+                            properties:
+                              type:
+                                description: 'Type: Identity type linked with the
+                                  resource'
+                                enum:
+                                - None
+                                - SystemAssigned
+                                - SystemAssigned,UserAssigned
+                                - UserAssigned
+                                type: string
+                              userAssignedIdentityReference:
+                                description: 'UserAssignedIdentityReference: User
+                                  assigned identity id linked with the resource'
+                                properties:
+                                  armId:
+                                    description: |-
+                                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                    type: string
+                                  group:
+                                    description: Group is the Kubernetes group of
+                                      the resource.
+                                    type: string
+                                  kind:
+                                    description: Kind is the Kubernetes kind of the
+                                      resource.
+                                    type: string
+                                  name:
+                                    description: Name is the Kubernetes name of the
+                                      resource.
+                                    type: string
+                                type: object
+                            required:
+                            - type
+                            type: object
+                        required:
+                        - chaosResourceIdentityForFaults
+                        - identity
+                        type: object
+                      drillAssetProperties:
+                        description: 'DrillAssetProperties: Properties for internal
+                          resources that are created for the Drill.'
+                        properties:
+                          region:
+                            description: 'Region: Region where Drill''s internal resources
+                              will be created.'
+                            type: string
+                          resourceGroup:
+                            description: |-
+                              ResourceGroup: Resource group where Drill's internal resources will be created. If not specified, defaults to
+                              'AzureResilienceManagementDrills'. This value is immutable after drill creation.
+                            maxLength: 90
+                            minLength: 1
+                            pattern: ^[-\w\._\(\)]+$
+                            type: string
+                          subscription:
+                            description: 'Subscription: Subscription where Drill''s
+                              internal resources will be created.'
+                            type: string
+                        required:
+                        - region
+                        - subscription
+                        type: object
+                      drillType:
+                        description: 'DrillType: The discriminator for the Drill object
+                          hierarchy.'
+                        enum:
+                        - Zonal
+                        type: string
+                      goalAssignmentProperties:
+                        description: 'GoalAssignmentProperties: Goal Assignment properties.'
+                        properties:
+                          identity:
+                            description: 'Identity: Identity to use for goal assignment
+                              operations.'
+                            properties:
+                              type:
+                                description: 'Type: Identity type linked with the
+                                  resource'
+                                enum:
+                                - None
+                                - SystemAssigned
+                                - SystemAssigned,UserAssigned
+                                - UserAssigned
+                                type: string
+                              userAssignedIdentityReference:
+                                description: 'UserAssignedIdentityReference: User
+                                  assigned identity id linked with the resource'
+                                properties:
+                                  armId:
+                                    description: |-
+                                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                    type: string
+                                  group:
+                                    description: Group is the Kubernetes group of
+                                      the resource.
+                                    type: string
+                                  kind:
+                                    description: Kind is the Kubernetes kind of the
+                                      resource.
+                                    type: string
+                                  name:
+                                    description: Name is the Kubernetes name of the
+                                      resource.
+                                    type: string
+                                type: object
+                            required:
+                            - type
+                            type: object
+                        required:
+                        - identity
+                        type: object
+                      healthModelMonitoringProperties:
+                        description: 'HealthModelMonitoringProperties: Azure Health
+                          Model monitoring properties of the Drill.'
+                        properties:
+                          healthModelReference:
+                            description: 'HealthModelReference: Full ARM Id of the
+                              Azure Health Model selected for Drill monitoring.'
+                            properties:
+                              armId:
+                                description: |-
+                                  ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                  The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                  ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                type: string
+                              group:
+                                description: Group is the Kubernetes group of the
+                                  resource.
+                                type: string
+                              kind:
+                                description: Kind is the Kubernetes kind of the resource.
+                                type: string
+                              name:
+                                description: Name is the Kubernetes name of the resource.
+                                type: string
+                            type: object
+                          identity:
+                            description: |-
+                              Identity: Identity that the Drill uses to read the Azure Health Model. The Drill is granted Reader on the Health Model
+                              for this identity.
+                            properties:
+                              type:
+                                description: 'Type: Identity type linked with the
+                                  resource'
+                                enum:
+                                - None
+                                - SystemAssigned
+                                - SystemAssigned,UserAssigned
+                                - UserAssigned
+                                type: string
+                              userAssignedIdentityReference:
+                                description: 'UserAssignedIdentityReference: User
+                                  assigned identity id linked with the resource'
+                                properties:
+                                  armId:
+                                    description: |-
+                                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                    type: string
+                                  group:
+                                    description: Group is the Kubernetes group of
+                                      the resource.
+                                    type: string
+                                  kind:
+                                    description: Kind is the Kubernetes kind of the
+                                      resource.
+                                    type: string
+                                  name:
+                                    description: Name is the Kubernetes name of the
+                                      resource.
+                                    type: string
+                                type: object
+                            required:
+                            - type
+                            type: object
+                        required:
+                        - healthModelReference
+                        - identity
+                        type: object
+                      monitoringProperties:
+                        description: 'MonitoringProperties: Monitoring properties
+                          of the Drill.'
+                        properties:
+                          identity:
+                            description: 'Identity: Identity to use for Drill monitoring
+                              operations.'
+                            properties:
+                              type:
+                                description: 'Type: Identity type linked with the
+                                  resource'
+                                enum:
+                                - None
+                                - SystemAssigned
+                                - SystemAssigned,UserAssigned
+                                - UserAssigned
+                                type: string
+                              userAssignedIdentityReference:
+                                description: 'UserAssignedIdentityReference: User
+                                  assigned identity id linked with the resource'
+                                properties:
+                                  armId:
+                                    description: |-
+                                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                    type: string
+                                  group:
+                                    description: Group is the Kubernetes group of
+                                      the resource.
+                                    type: string
+                                  kind:
+                                    description: Kind is the Kubernetes kind of the
+                                      resource.
+                                    type: string
+                                  name:
+                                    description: Name is the Kubernetes name of the
+                                      resource.
+                                    type: string
+                                type: object
+                            required:
+                            - type
+                            type: object
+                        type: object
+                      rbacSetupMode:
+                        description: 'RbacSetupMode: RBAC setup mode.'
+                        enum:
+                        - AutomatedBuiltinRoles
+                        - AutomatedCustomRole
+                        - Manual
+                        type: string
+                      recoveryPlanProperties:
+                        description: 'RecoveryPlanProperties: ROPlan properties.'
+                        properties:
+                          identity:
+                            description: 'Identity: Identity to use for RecoveryPlan
+                              operations.'
+                            properties:
+                              type:
+                                description: 'Type: Identity type linked with the
+                                  resource'
+                                enum:
+                                - None
+                                - SystemAssigned
+                                - SystemAssigned,UserAssigned
+                                - UserAssigned
+                                type: string
+                              userAssignedIdentityReference:
+                                description: 'UserAssignedIdentityReference: User
+                                  assigned identity id linked with the resource'
+                                properties:
+                                  armId:
+                                    description: |-
+                                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                    type: string
+                                  group:
+                                    description: Group is the Kubernetes group of
+                                      the resource.
+                                    type: string
+                                  kind:
+                                    description: Kind is the Kubernetes kind of the
+                                      resource.
+                                    type: string
+                                  name:
+                                    description: Name is the Kubernetes name of the
+                                      resource.
+                                    type: string
+                                type: object
+                            required:
+                            - type
+                            type: object
+                        required:
+                        - identity
+                        type: object
+                      sliMonitoringProperties:
+                        description: 'SliMonitoringProperties: SLI monitoring properties
+                          of the Drill.'
+                        properties:
+                          identity:
+                            description: |-
+                              Identity: Identity that the Drill uses to read evaluated SLI results from each SLI's destination Azure Monitor
+                              Workspace. The Drill is granted Monitoring Reader on every destination AMW of every selected SLI for this identity.
+                            properties:
+                              type:
+                                description: 'Type: Identity type linked with the
+                                  resource'
+                                enum:
+                                - None
+                                - SystemAssigned
+                                - SystemAssigned,UserAssigned
+                                - UserAssigned
+                                type: string
+                              userAssignedIdentityReference:
+                                description: 'UserAssignedIdentityReference: User
+                                  assigned identity id linked with the resource'
+                                properties:
+                                  armId:
+                                    description: |-
+                                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                    type: string
+                                  group:
+                                    description: Group is the Kubernetes group of
+                                      the resource.
+                                    type: string
+                                  kind:
+                                    description: Kind is the Kubernetes kind of the
+                                      resource.
+                                    type: string
+                                  name:
+                                    description: Name is the Kubernetes name of the
+                                      resource.
+                                    type: string
+                                type: object
+                            required:
+                            - type
+                            type: object
+                          slis:
+                            description: |-
+                              Slis: The SLIs selected for Drill monitoring. Maximum of two entries: at most one Availability and one Latency.
+                              Duplicate types or duplicate SLI Ids are rejected.
+                            items:
+                              description: A single SLI selected for Drill monitoring.
+                              properties:
+                                sliReference:
+                                  description: 'SliReference: Full ARM Id of the SLI.'
+                                  properties:
+                                    armId:
+                                      description: |-
+                                        ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                        The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                        ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                      pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                      type: string
+                                    group:
+                                      description: Group is the Kubernetes group of
+                                        the resource.
+                                      type: string
+                                    kind:
+                                      description: Kind is the Kubernetes kind of
+                                        the resource.
+                                      type: string
+                                    name:
+                                      description: Name is the Kubernetes name of
+                                        the resource.
+                                      type: string
+                                  type: object
+                                type:
+                                  description: 'Type: User-declared category of the
+                                    SLI. Must be unique across the selected SLIs.'
+                                  enum:
+                                  - Availability
+                                  - Latency
+                                  type: string
+                              required:
+                              - sliReference
+                              - type
+                              type: object
+                            maxItems: 2
+                            minItems: 1
+                            type: array
+                        required:
+                        - identity
+                        - slis
+                        type: object
+                    required:
+                    - drillType
+                    type: object
+                type: object
+            required:
+            - owner
+            type: object
+          status:
+            description: Drill resource
+            properties:
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. E.g.
+                  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
+                type: string
+              identity:
+                description: 'Identity: The managed service identities assigned to
+                  this resource.'
+                properties:
+                  principalId:
+                    description: |-
+                      PrincipalId: The service principal ID of the system assigned identity. This property will only be provided for a system
+                      assigned identity.
+                    type: string
+                  tenantId:
+                    description: |-
+                      TenantId: The tenant ID of the system assigned identity. This property will only be provided for a system assigned
+                      identity.
+                    type: string
+                  type:
+                    description: 'Type: Type of managed service identity (where both
+                      SystemAssigned and UserAssigned types are allowed).'
+                    type: string
+                  userAssignedIdentities:
+                    additionalProperties:
+                      description: User assigned identity properties
+                      properties:
+                        clientId:
+                          description: 'ClientId: The client ID of the assigned identity.'
+                          type: string
+                        principalId:
+                          description: 'PrincipalId: The principal ID of the assigned
+                            identity.'
+                          type: string
+                      type: object
+                    description: |-
+                      UserAssignedIdentities: The set of user assigned identities associated with the resource. The userAssignedIdentities
+                      dictionary keys will be ARM resource ids in the form:
+                      '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}.
+                      The dictionary values can be empty objects ({}) in requests.
+                    type: object
+                type: object
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              properties:
+                description: 'Properties: The resource-specific properties for this
+                  resource.'
+                properties:
+                  regional:
+                    description: 'Regional: Mutually exclusive with all other properties'
+                    properties:
+                      attentionReason:
+                        description: 'AttentionReason: Attention reason if the ReadinessState
+                          is ''NeedsAttention''.'
+                        properties:
+                          chaosResource:
+                            description: 'ChaosResource: Chaos resource for faulting
+                              exists or not.'
+                            type: string
+                          chaosResourceCreationFailureReasons:
+                            description: 'ChaosResourceCreationFailureReasons: Reason
+                              for Chaos Resource Creation failure'
+                            items:
+                              type: string
+                            type: array
+                          chaosResourceUserMsi:
+                            description: 'ChaosResourceUserMsi: User MSI associated
+                              with chaos resource object is deleted.'
+                            type: string
+                          discoveryRuleExists:
+                            description: 'DiscoveryRuleExists: Whether the selected
+                              discovery rule still exists.'
+                            type: string
+                          drillMonitoringErrors:
+                            description: 'DrillMonitoringErrors: Errors related to
+                              Drill Monitoring resources.'
+                            items:
+                              description: Errors in T&C / RBAC assignment.
+                              properties:
+                                code:
+                                  description: 'Code: Error code.'
+                                  type: string
+                                message:
+                                  description: 'Message: Error message.'
+                                  type: string
+                                recommendations:
+                                  description: 'Recommendations: A list of recommendations
+                                    to resolve the error.'
+                                  items:
+                                    type: string
+                                  type: array
+                              type: object
+                            type: array
+                          drillMonitoringResources:
+                            description: 'DrillMonitoringResources: Monitoring Resources
+                              created for Drill'
+                            type: string
+                          drillRbacOnChaosResource:
+                            description: 'DrillRbacOnChaosResource: Drill object does
+                              not have the necessary RBAC to run the chaos resource.'
+                            type: string
+                          drillRbacOnGoalAssignment:
+                            description: 'DrillRbacOnGoalAssignment: Drill object
+                              does not have the necessary RBAC on Goal Assignment.'
+                            type: string
+                          drillRbacOnHealthModel:
+                            description: |-
+                              DrillRbacOnHealthModel: Whether the Drill identity has the necessary RBAC (Reader) to read the selected Azure Health
+                              Model.
+                            type: string
+                          drillRbacOnMonitoringResources:
+                            description: 'DrillRbacOnMonitoringResources: Drill MSI
+                              does not have the necessary RBAC to read the Drill Monitoring
+                              resources.'
+                            type: string
+                          drillRbacOnRecoveryPlan:
+                            description: 'DrillRbacOnRecoveryPlan: Drill object does
+                              not have the necessary RBAC to run the Recovery Plan.'
+                            type: string
+                          drillRbacOnSli:
+                            description: |-
+                              DrillRbacOnSli: Rolled-up RBAC state: NotSet if the Drill identity is missing the necessary RBAC to read any selected
+                              SLI.
+                            type: string
+                          drillUserMsi:
+                            description: 'DrillUserMsi: User MSI associated with Drill
+                              object is deleted.'
+                            type: string
+                          goalAssignment:
+                            description: 'GoalAssignment: Goal Assignment not present.'
+                            type: string
+                          healthModelAssociatedWithServiceGroup:
+                            description: |-
+                              HealthModelAssociatedWithServiceGroup: Indicates whether any entity in the selected Azure Health Model references the
+                              Drill Service Group through properties.signalGroups.azureResource.azureResourceId.
+                            type: string
+                          healthModelExists:
+                            description: 'HealthModelExists: Whether the selected
+                              Azure Health Model still exists.'
+                            type: string
+                          includedResourceInDrill:
+                            description: 'IncludedResourceInDrill: Included resource
+                              in Drill.'
+                            type: string
+                          missingRequiredResourceProviders:
+                            description: |-
+                              MissingRequiredResourceProviders: List of required required Azure resource providers that are not registered in the
+                              subscription specified for chaos resource.
+                            items:
+                              type: string
+                            type: array
+                          monitoringRbacOnDrillResources:
+                            description: 'MonitoringRbacOnDrillResources: Monitoring
+                              RBAC required by Drill MSI not setup on the target resources.'
+                            type: string
+                          monitoringSourceNotConfigured:
+                            description: |-
+                              MonitoringSourceNotConfigured: Neither an Azure Health Model nor an SLI is configured for the Drill. Execution is
+                              blocked until a monitoring source is configured.
+                            type: boolean
+                          rbacNeededForDrillOnChaosResource:
+                            description: 'RbacNeededForDrillOnChaosResource: Permissions
+                              needed by the Drill MSI to run the chaos resource.'
+                            items:
+                              type: string
+                            type: array
+                          rbacNeededForDrillOnDrillMonitoringResources:
+                            description: |-
+                              RbacNeededForDrillOnDrillMonitoringResources: Permissions needed by the Drill MSI to Upload service group health data
+                              for monitoring.
+                            items:
+                              type: string
+                            type: array
+                          rbacNeededForDrillOnDrillResources:
+                            description: |-
+                              RbacNeededForDrillOnDrillResources: Permissions needed by the Drill MSI to read health metrics data for resources in
+                              service group.
+                            items:
+                              type: string
+                            type: array
+                          rbacNeededForDrillOnGoalAssignment:
+                            description: 'RbacNeededForDrillOnGoalAssignment: Permissions
+                              needed by the Drill MSI on Goal Assignment.'
+                            items:
+                              type: string
+                            type: array
+                          rbacNeededForDrillOnHealthModel:
+                            description: 'RbacNeededForDrillOnHealthModel: Permissions
+                              needed by the Drill identity to read the selected Azure
+                              Health Model.'
+                            items:
+                              type: string
+                            type: array
+                          rbacNeededForDrillOnRecoveryPlan:
+                            description: 'RbacNeededForDrillOnRecoveryPlan: Permissions
+                              needed by the Drill MSI to run the Recovery Plan.'
+                            items:
+                              type: string
+                            type: array
+                          rbacOnTargetResources:
+                            description: 'RbacOnTargetResources: RBAC required by
+                              Chaos Resource MSI not setup on the target resources.'
+                            type: string
+                          recoveryPlan:
+                            description: 'RecoveryPlan: Recovery plan not present.'
+                            type: string
+                          recoveryPlanAndDrillResourcesState:
+                            description: 'RecoveryPlanAndDrillResourcesState: Resources
+                              associated in Recovery Plan and Drill are out of sync.'
+                            type: string
+                          roReadiness:
+                            description: 'RoReadiness: Associated RO ready or not.'
+                            type: string
+                          runbookFaultRbacOnTargets:
+                            description: 'RunbookFaultRbacOnTargets: RBAC required
+                              by AutomationAccount for runbook MSI not setup on the
+                              target resources.'
+                            type: string
+                          serviceGroupAndDrillResourcesState:
+                            description: 'ServiceGroupAndDrillResourcesState: Resources
+                              in Service Group and Drill are out of sync.'
+                            type: string
+                          sliAttentionStatuses:
+                            description: 'SliAttentionStatuses: Per-SLI attention
+                              status for each SLI selected for Drill monitoring.'
+                            items:
+                              description: Per-SLI attention status of a Drill.
+                              properties:
+                                drillRbacOnDestinationAmw:
+                                  description: |-
+                                    DrillRbacOnDestinationAmw: Rolled-up RBAC state: NotSet if the Drill identity is missing Monitoring Reader on any of the
+                                    SLI's destination Azure Monitor Workspaces.
+                                  type: string
+                                exists:
+                                  description: 'Exists: Whether the selected SLI still
+                                    exists.'
+                                  type: string
+                                rbacNeededOnDestinationAmws:
+                                  description: |-
+                                    RbacNeededOnDestinationAmws: The destination Azure Monitor Workspaces that are still missing the Monitoring Reader grant
+                                    for the Drill identity.
+                                  items:
+                                    type: string
+                                  type: array
+                                sliId:
+                                  description: 'SliId: Full ARM Id of the SLI this
+                                    status refers to.'
+                                  type: string
+                                type:
+                                  description: 'Type: User-declared category of the
+                                    SLI.'
+                                  type: string
+                                typeMatch:
+                                  description: 'TypeMatch: Whether the user-declared
+                                    SLI type matches the SLI''s actual category.'
+                                  type: string
+                              type: object
+                            type: array
+                        type: object
+                      chaosResourceProperties:
+                        description: 'ChaosResourceProperties: Chaos Resource properties.'
+                        properties:
+                          chaosResourceId:
+                            description: 'ChaosResourceId: Chaos Resource created
+                              for this Drill'
+                            type: string
+                          chaosResourceIdentityForFaults:
+                            description: 'ChaosResourceIdentityForFaults: Identity
+                              to be used by the Chaos Resource for invoking faults
+                              on resources.'
+                            properties:
+                              type:
+                                description: 'Type: Identity type linked with the
+                                  resource'
+                                type: string
+                              userAssignedIdentity:
+                                description: 'UserAssignedIdentity: User assigned
+                                  identity id linked with the resource'
+                                type: string
+                            type: object
+                          faultDurationInMin:
+                            description: 'FaultDurationInMin: Duration of faults.'
+                            type: integer
+                          identity:
+                            description: 'Identity: Identity to use for Chaos Resource
+                              operations.'
+                            properties:
+                              type:
+                                description: 'Type: Identity type linked with the
+                                  resource'
+                                type: string
+                              userAssignedIdentity:
+                                description: 'UserAssignedIdentity: User assigned
+                                  identity id linked with the resource'
+                                type: string
+                            type: object
+                        type: object
+                      drillAssetProperties:
+                        description: 'DrillAssetProperties: Properties for internal
+                          resources that are created for the Drill.'
+                        properties:
+                          region:
+                            description: 'Region: Region where Drill''s internal resources
+                              will be created.'
+                            type: string
+                          resourceGroup:
+                            description: |-
+                              ResourceGroup: Resource group where Drill's internal resources will be created. If not specified, defaults to
+                              'AzureResilienceManagementDrills'. This value is immutable after drill creation.
+                            type: string
+                          subscription:
+                            description: 'Subscription: Subscription where Drill''s
+                              internal resources will be created.'
+                            type: string
+                        type: object
+                      drillType:
+                        description: 'DrillType: The discriminator for the Drill object
+                          hierarchy.'
+                        type: string
+                      errorDetails:
+                        description: 'ErrorDetails: Error details associated with
+                          the resource.'
+                        properties:
+                          additionalInfo:
+                            description: 'AdditionalInfo: The error additional info.'
+                            items:
+                              description: The resource management error additional
+                                info.
+                              properties:
+                                info:
+                                  additionalProperties:
+                                    x-kubernetes-preserve-unknown-fields: true
+                                  description: 'Info: The additional info.'
+                                  type: object
+                                type:
+                                  description: 'Type: The additional info type.'
+                                  type: string
+                              type: object
+                            type: array
+                          code:
+                            description: 'Code: The error code.'
+                            type: string
+                          details:
+                            description: 'Details: The error details.'
+                            items:
+                              properties:
+                                additionalInfo:
+                                  description: 'AdditionalInfo: The error additional
+                                    info.'
+                                  items:
+                                    description: The resource management error additional
+                                      info.
+                                    properties:
+                                      info:
+                                        additionalProperties:
+                                          x-kubernetes-preserve-unknown-fields: true
+                                        description: 'Info: The additional info.'
+                                        type: object
+                                      type:
+                                        description: 'Type: The additional info type.'
+                                        type: string
+                                    type: object
+                                  type: array
+                                code:
+                                  description: 'Code: The error code.'
+                                  type: string
+                                message:
+                                  description: 'Message: The error message.'
+                                  type: string
+                                target:
+                                  description: 'Target: The error target.'
+                                  type: string
+                              type: object
+                            type: array
+                          message:
+                            description: 'Message: The error message.'
+                            type: string
+                          target:
+                            description: 'Target: The error target.'
+                            type: string
+                        type: object
+                      executionReadinessState:
+                        description: 'ExecutionReadinessState: Readiness state of
+                          the Drill.'
+                        type: string
+                      executionState:
+                        description: 'ExecutionState: Execution state of the Drill.
+                          Whether it is currently running or not.'
+                        type: string
+                      goalAssignmentProperties:
+                        description: 'GoalAssignmentProperties: Goal Assignment properties.'
+                        properties:
+                          goalAssignmentId:
+                            description: 'GoalAssignmentId: Goal assignment id.'
+                            type: string
+                          identity:
+                            description: 'Identity: Identity to use for goal assignment
+                              operations.'
+                            properties:
+                              type:
+                                description: 'Type: Identity type linked with the
+                                  resource'
+                                type: string
+                              userAssignedIdentity:
+                                description: 'UserAssignedIdentity: User assigned
+                                  identity id linked with the resource'
+                                type: string
+                            type: object
+                        type: object
+                      healthModelMonitoringProperties:
+                        description: 'HealthModelMonitoringProperties: Azure Health
+                          Model monitoring properties of the Drill.'
+                        properties:
+                          healthModelId:
+                            description: 'HealthModelId: Full ARM Id of the Azure
+                              Health Model selected for Drill monitoring.'
+                            type: string
+                          identity:
+                            description: |-
+                              Identity: Identity that the Drill uses to read the Azure Health Model. The Drill is granted Reader on the Health Model
+                              for this identity.
+                            properties:
+                              type:
+                                description: 'Type: Identity type linked with the
+                                  resource'
+                                type: string
+                              userAssignedIdentity:
+                                description: 'UserAssignedIdentity: User assigned
+                                  identity id linked with the resource'
+                                type: string
+                            type: object
+                        type: object
+                      lastResyncReadinessCheckTime:
+                        description: 'LastResyncReadinessCheckTime: Last resync and
+                          readiness check time.'
+                        type: string
+                      lastRunProperties:
+                        description: 'LastRunProperties: Last run properties.'
+                        properties:
+                          lastRunAttestation:
+                            description: 'LastRunAttestation: Attestation state of
+                              the last run of this Drill.'
+                            type: string
+                          lastRunDuration:
+                            description: 'LastRunDuration: Timespan of the last run
+                              of this Drill.'
+                            type: string
+                          lastRunState:
+                            description: 'LastRunState: Status of the last run of
+                              this Drill.'
+                            type: string
+                          lastRunTime:
+                            description: 'LastRunTime: Timestamp of the last run of
+                              this Drill.'
+                            type: string
+                        type: object
+                      lastSyncTime:
+                        description: 'LastSyncTime: Last sync time.'
+                        type: string
+                      monitoringProperties:
+                        description: 'MonitoringProperties: Monitoring properties
+                          of the Drill.'
+                        properties:
+                          dataCollectionEndpointId:
+                            description: |-
+                              DataCollectionEndpointId: Full ARM Id of the Data collection endpoint created by Resiliency service which will route
+                              data for service group and its resources.
+                            type: string
+                          identity:
+                            description: 'Identity: Identity to use for Drill monitoring
+                              operations.'
+                            properties:
+                              type:
+                                description: 'Type: Identity type linked with the
+                                  resource'
+                                type: string
+                              userAssignedIdentity:
+                                description: 'UserAssignedIdentity: User assigned
+                                  identity id linked with the resource'
+                                type: string
+                            type: object
+                          logAnalyticsWorkspaceId:
+                            description: |-
+                              LogAnalyticsWorkspaceId: Full ARM Id of the Log analytics workspace created by Resiliency service where health data is
+                              collected.
+                            type: string
+                          rawMetricsDataCollectionRuleId:
+                            description: |-
+                              RawMetricsDataCollectionRuleId: Full ARM Id of the Data collection rule created by Resiliency service which will route
+                              data for RAW health data for service group resources.
+                            type: string
+                          serviceGroupMetricsDataCollectionRuleId:
+                            description: |-
+                              ServiceGroupMetricsDataCollectionRuleId: Full ARM Id of the Data collection rule created by Resiliency service which
+                              will route data for Aggregate health data of service group.
+                            type: string
+                        type: object
+                      provisioningState:
+                        description: 'ProvisioningState: Status of the last operation.'
+                        type: string
+                      rbacSetupMode:
+                        description: 'RbacSetupMode: RBAC setup mode.'
+                        type: string
+                      recoveryPlanProperties:
+                        description: 'RecoveryPlanProperties: ROPlan properties.'
+                        properties:
+                          identity:
+                            description: 'Identity: Identity to use for RecoveryPlan
+                              operations.'
+                            properties:
+                              type:
+                                description: 'Type: Identity type linked with the
+                                  resource'
+                                type: string
+                              userAssignedIdentity:
+                                description: 'UserAssignedIdentity: User assigned
+                                  identity id linked with the resource'
+                                type: string
+                            type: object
+                          recoveryPlanId:
+                            description: 'RecoveryPlanId: Recovery Orchestration plan
+                              associated with this Drill.'
+                            type: string
+                          recoveryPlanResourceExcludedCount:
+                            description: 'RecoveryPlanResourceExcludedCount: Excluded
+                              resource count in RecoveryPlan.'
+                            type: integer
+                        type: object
+                      serviceGroupId:
+                        description: 'ServiceGroupId: Parent SG resource.'
+                        type: string
+                      sliMonitoringProperties:
+                        description: 'SliMonitoringProperties: SLI monitoring properties
+                          of the Drill.'
+                        properties:
+                          identity:
+                            description: |-
+                              Identity: Identity that the Drill uses to read evaluated SLI results from each SLI's destination Azure Monitor
+                              Workspace. The Drill is granted Monitoring Reader on every destination AMW of every selected SLI for this identity.
+                            properties:
+                              type:
+                                description: 'Type: Identity type linked with the
+                                  resource'
+                                type: string
+                              userAssignedIdentity:
+                                description: 'UserAssignedIdentity: User assigned
+                                  identity id linked with the resource'
+                                type: string
+                            type: object
+                          slis:
+                            description: |-
+                              Slis: The SLIs selected for Drill monitoring. Maximum of two entries: at most one Availability and one Latency.
+                              Duplicate types or duplicate SLI Ids are rejected.
+                            items:
+                              description: A single SLI selected for Drill monitoring.
+                              properties:
+                                sliId:
+                                  description: 'SliId: Full ARM Id of the SLI.'
+                                  type: string
+                                type:
+                                  description: 'Type: User-declared category of the
+                                    SLI. Must be unique across the selected SLIs.'
+                                  type: string
+                              required:
+                              - sliId
+                              - type
+                              type: object
+                            type: array
+                        type: object
+                      systemMetadata:
+                        description: 'SystemMetadata: Internal System Metadata, to
+                          be used by internal components only.'
+                        properties:
+                          initialConfig:
+                            description: 'InitialConfig: Indicates if the Initial
+                              system configuration of the Drill is complete or not.'
+                            type: string
+                          resourceTypeCategories:
+                            description: 'ResourceTypeCategories: An indication whether
+                              a intrested resource type is present in drill resource.'
+                            items:
+                              description: A state type that indicates qualification
+                                of a resource for an operation.
+                              type: string
+                            type: array
+                        type: object
+                    type: object
+                  zonal:
+                    description: 'Zonal: Mutually exclusive with all other properties'
+                    properties:
+                      attentionReason:
+                        description: 'AttentionReason: Attention reason if the ReadinessState
+                          is ''NeedsAttention''.'
+                        properties:
+                          chaosResource:
+                            description: 'ChaosResource: Chaos resource for faulting
+                              exists or not.'
+                            type: string
+                          chaosResourceCreationFailureReasons:
+                            description: 'ChaosResourceCreationFailureReasons: Reason
+                              for Chaos Resource Creation failure'
+                            items:
+                              type: string
+                            type: array
+                          chaosResourceUserMsi:
+                            description: 'ChaosResourceUserMsi: User MSI associated
+                              with chaos resource object is deleted.'
+                            type: string
+                          discoveryRuleExists:
+                            description: 'DiscoveryRuleExists: Whether the selected
+                              discovery rule still exists.'
+                            type: string
+                          drillMonitoringErrors:
+                            description: 'DrillMonitoringErrors: Errors related to
+                              Drill Monitoring resources.'
+                            items:
+                              description: Errors in T&C / RBAC assignment.
+                              properties:
+                                code:
+                                  description: 'Code: Error code.'
+                                  type: string
+                                message:
+                                  description: 'Message: Error message.'
+                                  type: string
+                                recommendations:
+                                  description: 'Recommendations: A list of recommendations
+                                    to resolve the error.'
+                                  items:
+                                    type: string
+                                  type: array
+                              type: object
+                            type: array
+                          drillMonitoringResources:
+                            description: 'DrillMonitoringResources: Monitoring Resources
+                              created for Drill'
+                            type: string
+                          drillRbacOnChaosResource:
+                            description: 'DrillRbacOnChaosResource: Drill object does
+                              not have the necessary RBAC to run the chaos resource.'
+                            type: string
+                          drillRbacOnGoalAssignment:
+                            description: 'DrillRbacOnGoalAssignment: Drill object
+                              does not have the necessary RBAC on Goal Assignment.'
+                            type: string
+                          drillRbacOnHealthModel:
+                            description: |-
+                              DrillRbacOnHealthModel: Whether the Drill identity has the necessary RBAC (Reader) to read the selected Azure Health
+                              Model.
+                            type: string
+                          drillRbacOnMonitoringResources:
+                            description: 'DrillRbacOnMonitoringResources: Drill MSI
+                              does not have the necessary RBAC to read the Drill Monitoring
+                              resources.'
+                            type: string
+                          drillRbacOnRecoveryPlan:
+                            description: 'DrillRbacOnRecoveryPlan: Drill object does
+                              not have the necessary RBAC to run the Recovery Plan.'
+                            type: string
+                          drillRbacOnSli:
+                            description: |-
+                              DrillRbacOnSli: Rolled-up RBAC state: NotSet if the Drill identity is missing the necessary RBAC to read any selected
+                              SLI.
+                            type: string
+                          drillUserMsi:
+                            description: 'DrillUserMsi: User MSI associated with Drill
+                              object is deleted.'
+                            type: string
+                          goalAssignment:
+                            description: 'GoalAssignment: Goal Assignment not present.'
+                            type: string
+                          healthModelAssociatedWithServiceGroup:
+                            description: |-
+                              HealthModelAssociatedWithServiceGroup: Indicates whether any entity in the selected Azure Health Model references the
+                              Drill Service Group through properties.signalGroups.azureResource.azureResourceId.
+                            type: string
+                          healthModelExists:
+                            description: 'HealthModelExists: Whether the selected
+                              Azure Health Model still exists.'
+                            type: string
+                          includedResourceInDrill:
+                            description: 'IncludedResourceInDrill: Included resource
+                              in Drill.'
+                            type: string
+                          missingRequiredResourceProviders:
+                            description: |-
+                              MissingRequiredResourceProviders: List of required required Azure resource providers that are not registered in the
+                              subscription specified for chaos resource.
+                            items:
+                              type: string
+                            type: array
+                          monitoringRbacOnDrillResources:
+                            description: 'MonitoringRbacOnDrillResources: Monitoring
+                              RBAC required by Drill MSI not setup on the target resources.'
+                            type: string
+                          monitoringSourceNotConfigured:
+                            description: |-
+                              MonitoringSourceNotConfigured: Neither an Azure Health Model nor an SLI is configured for the Drill. Execution is
+                              blocked until a monitoring source is configured.
+                            type: boolean
+                          rbacNeededForDrillOnChaosResource:
+                            description: 'RbacNeededForDrillOnChaosResource: Permissions
+                              needed by the Drill MSI to run the chaos resource.'
+                            items:
+                              type: string
+                            type: array
+                          rbacNeededForDrillOnDrillMonitoringResources:
+                            description: |-
+                              RbacNeededForDrillOnDrillMonitoringResources: Permissions needed by the Drill MSI to Upload service group health data
+                              for monitoring.
+                            items:
+                              type: string
+                            type: array
+                          rbacNeededForDrillOnDrillResources:
+                            description: |-
+                              RbacNeededForDrillOnDrillResources: Permissions needed by the Drill MSI to read health metrics data for resources in
+                              service group.
+                            items:
+                              type: string
+                            type: array
+                          rbacNeededForDrillOnGoalAssignment:
+                            description: 'RbacNeededForDrillOnGoalAssignment: Permissions
+                              needed by the Drill MSI on Goal Assignment.'
+                            items:
+                              type: string
+                            type: array
+                          rbacNeededForDrillOnHealthModel:
+                            description: 'RbacNeededForDrillOnHealthModel: Permissions
+                              needed by the Drill identity to read the selected Azure
+                              Health Model.'
+                            items:
+                              type: string
+                            type: array
+                          rbacNeededForDrillOnRecoveryPlan:
+                            description: 'RbacNeededForDrillOnRecoveryPlan: Permissions
+                              needed by the Drill MSI to run the Recovery Plan.'
+                            items:
+                              type: string
+                            type: array
+                          rbacOnTargetResources:
+                            description: 'RbacOnTargetResources: RBAC required by
+                              Chaos Resource MSI not setup on the target resources.'
+                            type: string
+                          recoveryPlan:
+                            description: 'RecoveryPlan: Recovery plan not present.'
+                            type: string
+                          recoveryPlanAndDrillResourcesState:
+                            description: 'RecoveryPlanAndDrillResourcesState: Resources
+                              associated in Recovery Plan and Drill are out of sync.'
+                            type: string
+                          roReadiness:
+                            description: 'RoReadiness: Associated RO ready or not.'
+                            type: string
+                          runbookFaultRbacOnTargets:
+                            description: 'RunbookFaultRbacOnTargets: RBAC required
+                              by AutomationAccount for runbook MSI not setup on the
+                              target resources.'
+                            type: string
+                          serviceGroupAndDrillResourcesState:
+                            description: 'ServiceGroupAndDrillResourcesState: Resources
+                              in Service Group and Drill are out of sync.'
+                            type: string
+                          sliAttentionStatuses:
+                            description: 'SliAttentionStatuses: Per-SLI attention
+                              status for each SLI selected for Drill monitoring.'
+                            items:
+                              description: Per-SLI attention status of a Drill.
+                              properties:
+                                drillRbacOnDestinationAmw:
+                                  description: |-
+                                    DrillRbacOnDestinationAmw: Rolled-up RBAC state: NotSet if the Drill identity is missing Monitoring Reader on any of the
+                                    SLI's destination Azure Monitor Workspaces.
+                                  type: string
+                                exists:
+                                  description: 'Exists: Whether the selected SLI still
+                                    exists.'
+                                  type: string
+                                rbacNeededOnDestinationAmws:
+                                  description: |-
+                                    RbacNeededOnDestinationAmws: The destination Azure Monitor Workspaces that are still missing the Monitoring Reader grant
+                                    for the Drill identity.
+                                  items:
+                                    type: string
+                                  type: array
+                                sliId:
+                                  description: 'SliId: Full ARM Id of the SLI this
+                                    status refers to.'
+                                  type: string
+                                type:
+                                  description: 'Type: User-declared category of the
+                                    SLI.'
+                                  type: string
+                                typeMatch:
+                                  description: 'TypeMatch: Whether the user-declared
+                                    SLI type matches the SLI''s actual category.'
+                                  type: string
+                              type: object
+                            type: array
+                        type: object
+                      chaosResourceProperties:
+                        description: 'ChaosResourceProperties: Chaos Resource properties.'
+                        properties:
+                          chaosResourceId:
+                            description: 'ChaosResourceId: Chaos Resource created
+                              for this Drill'
+                            type: string
+                          chaosResourceIdentityForFaults:
+                            description: 'ChaosResourceIdentityForFaults: Identity
+                              to be used by the Chaos Resource for invoking faults
+                              on resources.'
+                            properties:
+                              type:
+                                description: 'Type: Identity type linked with the
+                                  resource'
+                                type: string
+                              userAssignedIdentity:
+                                description: 'UserAssignedIdentity: User assigned
+                                  identity id linked with the resource'
+                                type: string
+                            type: object
+                          faultDurationInMin:
+                            description: 'FaultDurationInMin: Duration of faults.'
+                            type: integer
+                          identity:
+                            description: 'Identity: Identity to use for Chaos Resource
+                              operations.'
+                            properties:
+                              type:
+                                description: 'Type: Identity type linked with the
+                                  resource'
+                                type: string
+                              userAssignedIdentity:
+                                description: 'UserAssignedIdentity: User assigned
+                                  identity id linked with the resource'
+                                type: string
+                            type: object
+                        type: object
+                      drillAssetProperties:
+                        description: 'DrillAssetProperties: Properties for internal
+                          resources that are created for the Drill.'
+                        properties:
+                          region:
+                            description: 'Region: Region where Drill''s internal resources
+                              will be created.'
+                            type: string
+                          resourceGroup:
+                            description: |-
+                              ResourceGroup: Resource group where Drill's internal resources will be created. If not specified, defaults to
+                              'AzureResilienceManagementDrills'. This value is immutable after drill creation.
+                            type: string
+                          subscription:
+                            description: 'Subscription: Subscription where Drill''s
+                              internal resources will be created.'
+                            type: string
+                        type: object
+                      drillType:
+                        description: 'DrillType: The discriminator for the Drill object
+                          hierarchy.'
+                        type: string
+                      errorDetails:
+                        description: 'ErrorDetails: Error details associated with
+                          the resource.'
+                        properties:
+                          additionalInfo:
+                            description: 'AdditionalInfo: The error additional info.'
+                            items:
+                              description: The resource management error additional
+                                info.
+                              properties:
+                                info:
+                                  additionalProperties:
+                                    x-kubernetes-preserve-unknown-fields: true
+                                  description: 'Info: The additional info.'
+                                  type: object
+                                type:
+                                  description: 'Type: The additional info type.'
+                                  type: string
+                              type: object
+                            type: array
+                          code:
+                            description: 'Code: The error code.'
+                            type: string
+                          details:
+                            description: 'Details: The error details.'
+                            items:
+                              properties:
+                                additionalInfo:
+                                  description: 'AdditionalInfo: The error additional
+                                    info.'
+                                  items:
+                                    description: The resource management error additional
+                                      info.
+                                    properties:
+                                      info:
+                                        additionalProperties:
+                                          x-kubernetes-preserve-unknown-fields: true
+                                        description: 'Info: The additional info.'
+                                        type: object
+                                      type:
+                                        description: 'Type: The additional info type.'
+                                        type: string
+                                    type: object
+                                  type: array
+                                code:
+                                  description: 'Code: The error code.'
+                                  type: string
+                                message:
+                                  description: 'Message: The error message.'
+                                  type: string
+                                target:
+                                  description: 'Target: The error target.'
+                                  type: string
+                              type: object
+                            type: array
+                          message:
+                            description: 'Message: The error message.'
+                            type: string
+                          target:
+                            description: 'Target: The error target.'
+                            type: string
+                        type: object
+                      executionReadinessState:
+                        description: 'ExecutionReadinessState: Readiness state of
+                          the Drill.'
+                        type: string
+                      executionState:
+                        description: 'ExecutionState: Execution state of the Drill.
+                          Whether it is currently running or not.'
+                        type: string
+                      goalAssignmentProperties:
+                        description: 'GoalAssignmentProperties: Goal Assignment properties.'
+                        properties:
+                          goalAssignmentId:
+                            description: 'GoalAssignmentId: Goal assignment id.'
+                            type: string
+                          identity:
+                            description: 'Identity: Identity to use for goal assignment
+                              operations.'
+                            properties:
+                              type:
+                                description: 'Type: Identity type linked with the
+                                  resource'
+                                type: string
+                              userAssignedIdentity:
+                                description: 'UserAssignedIdentity: User assigned
+                                  identity id linked with the resource'
+                                type: string
+                            type: object
+                        type: object
+                      healthModelMonitoringProperties:
+                        description: 'HealthModelMonitoringProperties: Azure Health
+                          Model monitoring properties of the Drill.'
+                        properties:
+                          healthModelId:
+                            description: 'HealthModelId: Full ARM Id of the Azure
+                              Health Model selected for Drill monitoring.'
+                            type: string
+                          identity:
+                            description: |-
+                              Identity: Identity that the Drill uses to read the Azure Health Model. The Drill is granted Reader on the Health Model
+                              for this identity.
+                            properties:
+                              type:
+                                description: 'Type: Identity type linked with the
+                                  resource'
+                                type: string
+                              userAssignedIdentity:
+                                description: 'UserAssignedIdentity: User assigned
+                                  identity id linked with the resource'
+                                type: string
+                            type: object
+                        type: object
+                      lastResyncReadinessCheckTime:
+                        description: 'LastResyncReadinessCheckTime: Last resync and
+                          readiness check time.'
+                        type: string
+                      lastRunProperties:
+                        description: 'LastRunProperties: Last run properties.'
+                        properties:
+                          lastRunAttestation:
+                            description: 'LastRunAttestation: Attestation state of
+                              the last run of this Drill.'
+                            type: string
+                          lastRunDuration:
+                            description: 'LastRunDuration: Timespan of the last run
+                              of this Drill.'
+                            type: string
+                          lastRunState:
+                            description: 'LastRunState: Status of the last run of
+                              this Drill.'
+                            type: string
+                          lastRunTime:
+                            description: 'LastRunTime: Timestamp of the last run of
+                              this Drill.'
+                            type: string
+                        type: object
+                      lastSyncTime:
+                        description: 'LastSyncTime: Last sync time.'
+                        type: string
+                      monitoringProperties:
+                        description: 'MonitoringProperties: Monitoring properties
+                          of the Drill.'
+                        properties:
+                          dataCollectionEndpointId:
+                            description: |-
+                              DataCollectionEndpointId: Full ARM Id of the Data collection endpoint created by Resiliency service which will route
+                              data for service group and its resources.
+                            type: string
+                          identity:
+                            description: 'Identity: Identity to use for Drill monitoring
+                              operations.'
+                            properties:
+                              type:
+                                description: 'Type: Identity type linked with the
+                                  resource'
+                                type: string
+                              userAssignedIdentity:
+                                description: 'UserAssignedIdentity: User assigned
+                                  identity id linked with the resource'
+                                type: string
+                            type: object
+                          logAnalyticsWorkspaceId:
+                            description: |-
+                              LogAnalyticsWorkspaceId: Full ARM Id of the Log analytics workspace created by Resiliency service where health data is
+                              collected.
+                            type: string
+                          rawMetricsDataCollectionRuleId:
+                            description: |-
+                              RawMetricsDataCollectionRuleId: Full ARM Id of the Data collection rule created by Resiliency service which will route
+                              data for RAW health data for service group resources.
+                            type: string
+                          serviceGroupMetricsDataCollectionRuleId:
+                            description: |-
+                              ServiceGroupMetricsDataCollectionRuleId: Full ARM Id of the Data collection rule created by Resiliency service which
+                              will route data for Aggregate health data of service group.
+                            type: string
+                        type: object
+                      provisioningState:
+                        description: 'ProvisioningState: Status of the last operation.'
+                        type: string
+                      rbacSetupMode:
+                        description: 'RbacSetupMode: RBAC setup mode.'
+                        type: string
+                      recoveryPlanProperties:
+                        description: 'RecoveryPlanProperties: ROPlan properties.'
+                        properties:
+                          identity:
+                            description: 'Identity: Identity to use for RecoveryPlan
+                              operations.'
+                            properties:
+                              type:
+                                description: 'Type: Identity type linked with the
+                                  resource'
+                                type: string
+                              userAssignedIdentity:
+                                description: 'UserAssignedIdentity: User assigned
+                                  identity id linked with the resource'
+                                type: string
+                            type: object
+                          recoveryPlanId:
+                            description: 'RecoveryPlanId: Recovery Orchestration plan
+                              associated with this Drill.'
+                            type: string
+                          recoveryPlanResourceExcludedCount:
+                            description: 'RecoveryPlanResourceExcludedCount: Excluded
+                              resource count in RecoveryPlan.'
+                            type: integer
+                        type: object
+                      serviceGroupId:
+                        description: 'ServiceGroupId: Parent SG resource.'
+                        type: string
+                      sliMonitoringProperties:
+                        description: 'SliMonitoringProperties: SLI monitoring properties
+                          of the Drill.'
+                        properties:
+                          identity:
+                            description: |-
+                              Identity: Identity that the Drill uses to read evaluated SLI results from each SLI's destination Azure Monitor
+                              Workspace. The Drill is granted Monitoring Reader on every destination AMW of every selected SLI for this identity.
+                            properties:
+                              type:
+                                description: 'Type: Identity type linked with the
+                                  resource'
+                                type: string
+                              userAssignedIdentity:
+                                description: 'UserAssignedIdentity: User assigned
+                                  identity id linked with the resource'
+                                type: string
+                            type: object
+                          slis:
+                            description: |-
+                              Slis: The SLIs selected for Drill monitoring. Maximum of two entries: at most one Availability and one Latency.
+                              Duplicate types or duplicate SLI Ids are rejected.
+                            items:
+                              description: A single SLI selected for Drill monitoring.
+                              properties:
+                                sliId:
+                                  description: 'SliId: Full ARM Id of the SLI.'
+                                  type: string
+                                type:
+                                  description: 'Type: User-declared category of the
+                                    SLI. Must be unique across the selected SLIs.'
+                                  type: string
+                              required:
+                              - sliId
+                              - type
+                              type: object
+                            type: array
+                        type: object
+                      systemMetadata:
+                        description: 'SystemMetadata: Internal System Metadata, to
+                          be used by internal components only.'
+                        properties:
+                          initialConfig:
+                            description: 'InitialConfig: Indicates if the Initial
+                              system configuration of the Drill is complete or not.'
+                            type: string
+                          resourceTypeCategories:
+                            description: 'ResourceTypeCategories: An indication whether
+                              a intrested resource type is present in drill resource.'
+                            items:
+                              description: A state type that indicates qualification
+                                of a resource for an operation.
+                              type: string
+                            type: array
+                        type: object
+                      vmsPresent:
+                        description: 'VmsPresent: An indication whether a VM is included
+                          in this Zonal Drill. If not, RO is not needed.'
+                        type: string
+                    type: object
+                type: object
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

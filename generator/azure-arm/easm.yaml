@@ -1,0 +1,20 @@
+# Defender External Attack Surface Management (Microsoft.Easm,
+# 2023-04-01-preview, the newest version; no stable one). Azure Service Operator has none of it
+# (docs/plan.md f162).
+# Owned by a resource group and our Workspace.
+typeFilters:
+  - action: include
+    group: easm
+    version: v20230401preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f162)
+  - action: prune
+    group: easm
+    because: every other version is left alone
+groupModelConfiguration:
+  2023-04-01-preview:
+    Workspace:
+      $exportAs: Workspace
+      $supportedFrom: v0.1.0
+    Workspaces_Label:
+      $exportAs: WorkspacesLabel
+      $supportedFrom: v0.1.0

@@ -1,0 +1,51 @@
+# Developer Hub (Microsoft.DevHub, 2023-08-01, the newest
+# stable version): a GitHub workflow for a
+# Kubernetes cluster. Azure Service Operator has none of it (docs/plan.md f140).
+# Owned by a resource group.
+typeFilters:
+  - action: include
+    group: devhub
+    version: v20250301preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f164)
+  - action: include
+    group: devhub
+    version: v20230801
+    because: the newest stable version
+  - action: prune
+    group: devhub
+    because: every other version is left alone
+typeTransformers:
+  - group: devhub
+    version: v20230801
+    name: GitHubWorkflowProfile
+    property: PrStatus
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: devhub
+    version: v20230801
+    name: GitHubWorkflowProfile
+    property: LastWorkflowRun
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: devhub
+    version: v20230801
+    name: GitHubWorkflowProfile
+    property: AuthStatus
+    remove: true
+    because: set by Azure; should be marked readOnly
+groupModelConfiguration:
+  2023-08-01:
+    Workflow:
+      $exportAs: Workflow
+      $supportedFrom: v0.1.0
+    GitHubWorkflowProfile:
+      AksResourceId:
+        $referenceType: arm # ASO's ManagedCluster
+  2025-03-01-preview:
+    # Infrastructure templates in a GitHub repository. Preview only (f164).
+    IacProfile:
+      $exportAs: IacProfile
+      $supportedFrom: v0.1.0
+    IacTemplateProperties:
+      SourceResourceId:
+        $referenceType: arm # where the template comes from

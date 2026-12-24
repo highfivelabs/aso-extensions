@@ -563,19 +563,14 @@ HostPoolsPrivateEndpointConnection_STATUS: Object (5 properties)
 
 HostPoolsPrivateEndpointConnection_Spec: Object (2 properties)
 ├── Name: string
-└── Properties: *Object (2 properties)
-    ├── PrivateLinkServiceConnectionState: *Object (3 properties)
-    │   ├── ActionsRequired: *string
-    │   ├── Description: *string
-    │   └── Status: *Enum (3 values)
-    │       ├── "Approved"
-    │       ├── "Pending"
-    │       └── "Rejected"
-    └── ProvisioningState: *Enum (4 values)
-        ├── "Creating"
-        ├── "Deleting"
-        ├── "Failed"
-        └── "Succeeded"
+└── Properties: *Object (1 property)
+    └── PrivateLinkServiceConnectionState: *Object (3 properties)
+        ├── ActionsRequired: *string
+        ├── Description: *string
+        └── Status: *Enum (3 values)
+            ├── "Approved"
+            ├── "Pending"
+            └── "Rejected"
 
 ScalingPlan_STATUS: Object (13 properties)
 ├── Etag: *string
@@ -1166,17 +1161,12 @@ WorkspacesPrivateEndpointConnection_STATUS: Object (5 properties)
 
 WorkspacesPrivateEndpointConnection_Spec: Object (2 properties)
 ├── Name: string
-└── Properties: *Object (2 properties)
-    ├── PrivateLinkServiceConnectionState: *Object (3 properties)
-    │   ├── ActionsRequired: *string
-    │   ├── Description: *string
-    │   └── Status: *Enum (3 values)
-    │       ├── "Approved"
-    │       ├── "Pending"
-    │       └── "Rejected"
-    └── ProvisioningState: *Enum (4 values)
-        ├── "Creating"
-        ├── "Deleting"
-        ├── "Failed"
-        └── "Succeeded"
+└── Properties: *Object (1 property)
+    └── PrivateLinkServiceConnectionState: *Object (3 properties)
+        ├── ActionsRequired: *string
+        ├── Description: *string
+        └── Status: *Enum (3 values)
+            ├── "Approved"
+            ├── "Pending"
+            └── "Rejected"
 

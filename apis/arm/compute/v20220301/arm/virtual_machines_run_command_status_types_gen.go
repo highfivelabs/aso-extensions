@@ -29,26 +29,14 @@ type VirtualMachineRunCommandProperties_STATUS struct {
 	// script to complete.
 	AsyncExecution *bool `json:"asyncExecution,omitempty"`
 
-	// ErrorBlobUri: Specifies the Azure storage blob where script error stream will be uploaded.
-	ErrorBlobUri *string `json:"errorBlobUri,omitempty"`
-
 	// InstanceView: The virtual machine run command instance view.
 	InstanceView *VirtualMachineRunCommandInstanceView_STATUS `json:"instanceView,omitempty"`
-
-	// OutputBlobUri: Specifies the Azure storage blob where script output stream will be uploaded.
-	OutputBlobUri *string `json:"outputBlobUri,omitempty"`
 
 	// Parameters: The parameters used by the script.
 	Parameters []RunCommandInputParameter_STATUS `json:"parameters,omitempty"`
 
-	// ProtectedParameters: The parameters used by the script.
-	ProtectedParameters []RunCommandInputParameter_STATUS `json:"protectedParameters,omitempty"`
-
 	// ProvisioningState: The provisioning state, which only appears in the response.
 	ProvisioningState *string `json:"provisioningState,omitempty"`
-
-	// RunAsPassword: Specifies the user account password on the VM when executing the run command.
-	RunAsPassword *string `json:"runAsPassword,omitempty"`
 
 	// RunAsUser: Specifies the user account on the VM when executing the run command.
 	RunAsUser *string `json:"runAsUser,omitempty"`
@@ -64,9 +52,6 @@ type VirtualMachineRunCommandProperties_STATUS struct {
 type RunCommandInputParameter_STATUS struct {
 	// Name: The run command parameter name.
 	Name *string `json:"name,omitempty"`
-
-	// Value: The run command parameter value.
-	Value *string `json:"value,omitempty"`
 }
 
 // The instance view of a virtual machine run command.
@@ -103,9 +88,6 @@ type VirtualMachineRunCommandScriptSource_STATUS struct {
 
 	// Script: Specifies the script content to be executed on the VM.
 	Script *string `json:"script,omitempty"`
-
-	// ScriptUri: Specifies the script download location.
-	ScriptUri *string `json:"scriptUri,omitempty"`
 }
 
 // Instance view status.

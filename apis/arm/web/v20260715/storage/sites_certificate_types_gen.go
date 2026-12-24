@@ -241,7 +241,6 @@ type SitesCertificate_STATUS struct {
 	Kind                      *string                           `json:"kind,omitempty"`
 	Location                  *string                           `json:"location,omitempty"`
 	Name                      *string                           `json:"name,omitempty"`
-	Password                  *string                           `json:"password,omitempty"`
 	PropertyBag               genruntime.PropertyBag            `json:"$propertyBag,omitempty"`
 	PublicKeyHash             *string                           `json:"publicKeyHash,omitempty"`
 	SelfLink                  *string                           `json:"selfLink,omitempty"`

@@ -16,7 +16,6 @@
 | OperatorTypeDefinition_STATUS                                                | v20230501 |                  |
 | PrivateEndpointConnectionProperties                                          |           | v20241101preview |
 | PrivateEndpointConnectionProperties_STATUS                                   |           | v20241101preview |
-| PrivateEndpointConnectionProvisioningState                                   |           | v20241101preview |
 | PrivateEndpointConnectionProvisioningState_STATUS                            |           | v20241101preview |
 | PrivateEndpointConnection_STATUS                                             |           | v20241101preview |
 | PrivateEndpointServiceConnectionStatus                                       |           | v20241101preview |

@@ -1,0 +1,32 @@
+| Type Definitions in package "dell"                  | v20250321 |
+|-----------------------------------------------------|-----------|
+| APIVersion                                          | v20250321 |
+| Filesystem                                          | v20250321 |
+| Filesystem_STATUS                                   | v20250321 |
+| Filesystem_Spec                                     | v20250321 |
+| LiftrBaseEncryptionIdentityProperties               | v20250321 |
+| LiftrBaseEncryptionIdentityProperties_STATUS        | v20250321 |
+| LiftrBaseEncryptionIdentityType                     | v20250321 |
+| LiftrBaseEncryptionIdentityType_STATUS              | v20250321 |
+| LiftrBaseEncryptionProperties                       | v20250321 |
+| LiftrBaseEncryptionProperties_STATUS                | v20250321 |
+| LiftrBaseMarketplaceDetails                         | v20250321 |
+| LiftrBaseMarketplaceDetails_STATUS                  | v20250321 |
+| LiftrBaseMarketplaceSubscriptionStatus_STATUS       | v20250321 |
+| LiftrBaseProvisioningState_STATUS                   | v20250321 |
+| LiftrBaseResourceEncryptionType                     | v20250321 |
+| LiftrBaseResourceEncryptionType_STATUS              | v20250321 |
+| LiftrBaseStorageCapacity                            | v20250321 |
+| LiftrBaseStorageCapacity_STATUS                     | v20250321 |
+| LiftrBaseStorageFileSystemResourceProperties        | v20250321 |
+| LiftrBaseStorageFileSystemResourceProperties_STATUS | v20250321 |
+| LiftrBaseUserDetails                                | v20250321 |
+| ManagedServiceIdentity                              | v20250321 |
+| ManagedServiceIdentityType                          | v20250321 |
+| ManagedServiceIdentityType_STATUS                   | v20250321 |
+| ManagedServiceIdentity_STATUS                       | v20250321 |
+| SystemData_CreatedByType_STATUS                     | v20250321 |
+| SystemData_LastModifiedByType_STATUS                | v20250321 |
+| SystemData_STATUS                                   | v20250321 |
+| UserAssignedIdentityDetails                         | v20250321 |
+| UserAssignedIdentity_STATUS                         | v20250321 |

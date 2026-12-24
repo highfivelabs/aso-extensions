@@ -2687,14 +2687,6 @@ spec:
                         type: string
                       createdByWorkspaceArmId:
                         type: string
-                      credentials:
-                        description: 'Credentials: Custom Keys credential object'
-                        properties:
-                          keys:
-                            additionalProperties:
-                              type: string
-                            type: object
-                        type: object
                       error:
                         description: 'Error: Provides the error message if the connection
                           fails'

@@ -769,14 +769,16 @@ type ResizeError_STATUS struct {
 // Storage version of v20250601.ResourceFile
 // A single file or multiple files to be downloaded to a compute node.
 type ResourceFile struct {
-	AutoStorageContainerName *string                       `json:"autoStorageContainerName,omitempty"`
-	BlobPrefix               *string                       `json:"blobPrefix,omitempty"`
-	FileMode                 *string                       `json:"fileMode,omitempty"`
-	FilePath                 *string                       `json:"filePath,omitempty"`
-	HttpUrl                  *string                       `json:"httpUrl,omitempty"`
-	IdentityReference        *ComputeNodeIdentityReference `json:"identityReference,omitempty"`
-	PropertyBag              genruntime.PropertyBag        `json:"$propertyBag,omitempty"`
-	StorageContainerUrl      *string                       `json:"storageContainerUrl,omitempty"`
+	AutoStorageContainerName      *string                       `json:"autoStorageContainerName,omitempty"`
+	BlobPrefix                    *string                       `json:"blobPrefix,omitempty"`
+	FileMode                      *string                       `json:"fileMode,omitempty"`
+	FilePath                      *string                       `json:"filePath,omitempty"`
+	HttpUrl                       *string                       `json:"httpUrl,omitempty" optionalSecretPair:"HttpUrl"`
+	HttpUrlFromSecret             *genruntime.SecretReference   `json:"httpUrlFromSecret,omitempty" optionalSecretPair:"HttpUrl"`
+	IdentityReference             *ComputeNodeIdentityReference `json:"identityReference,omitempty"`
+	PropertyBag                   genruntime.PropertyBag        `json:"$propertyBag,omitempty"`
+	StorageContainerUrl           *string                       `json:"storageContainerUrl,omitempty" optionalSecretPair:"StorageContainerUrl"`
+	StorageContainerUrlFromSecret *genruntime.SecretReference   `json:"storageContainerUrlFromSecret,omitempty" optionalSecretPair:"StorageContainerUrl"`
 }
 
 // Storage version of v20250601.ResourceFile_STATUS
@@ -786,10 +788,8 @@ type ResourceFile_STATUS struct {
 	BlobPrefix               *string                              `json:"blobPrefix,omitempty"`
 	FileMode                 *string                              `json:"fileMode,omitempty"`
 	FilePath                 *string                              `json:"filePath,omitempty"`
-	HttpUrl                  *string                              `json:"httpUrl,omitempty"`
 	IdentityReference        *ComputeNodeIdentityReference_STATUS `json:"identityReference,omitempty"`
 	PropertyBag              genruntime.PropertyBag               `json:"$propertyBag,omitempty"`
-	StorageContainerUrl      *string                              `json:"storageContainerUrl,omitempty"`
 }
 
 // Storage version of v20250601.RollingUpgradePolicy

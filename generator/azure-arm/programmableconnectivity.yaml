@@ -1,0 +1,24 @@
+# Azure Programmable Connectivity: mobile operators' network APIs
+# (Microsoft.ProgrammableConnectivity, 2025-03-30-preview, the newest version;
+# no stable one). Azure Service Operator has none of it
+# (docs/plan.md f162). Owned by a
+# resource group.
+typeFilters:
+  - action: include
+    group: programmableconnectivity
+    version: v20250330preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f162)
+  - action: prune
+    group: programmableconnectivity
+    because: every other version is left alone
+groupModelConfiguration:
+  2025-03-30-preview:
+    Gateway:
+      $exportAs: Gateway
+      $supportedFrom: v0.1.0
+    OperatorApiConnection:
+      $exportAs: OperatorApiConnection
+      $supportedFrom: v0.1.0
+    ApplicationOwnerProperties:
+      OrganizationIdentificationId:
+        $referenceType: simple # an organization's official number

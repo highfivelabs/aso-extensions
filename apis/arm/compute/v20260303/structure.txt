@@ -1199,7 +1199,7 @@ GalleriesScriptsVersion: Resource
 │   │   │   ├── ReplicationMode: *Enum (2 values)
 │   │   │   │   ├── "Full"
 │   │   │   │   └── "Shallow"
-│   │   │   ├── Source: *Object (2 properties)
+│   │   │   ├── Source: *Object (3 properties)
 │   │   │   │   ├── Parameters: Object (8 properties)[]
 │   │   │   │   │   ├── DefaultValue: *string
 │   │   │   │   │   ├── Description: *string
@@ -1214,7 +1214,8 @@ GalleriesScriptsVersion: Resource
 │   │   │   │   │       ├── "Enum"
 │   │   │   │   │       ├── "Int"
 │   │   │   │   │       └── "String"
-│   │   │   │   └── ScriptLink: *string
+│   │   │   │   ├── ScriptLink: *string
+│   │   │   │   └── ScriptLinkFromSecret: *genruntime.SecretReference
 │   │   │   ├── StorageAccountStrategy: *Enum (2 values)
 │   │   │   │   ├── "DefaultStandard_LRS"
 │   │   │   │   └── "PreferStandard_ZRS"
@@ -1320,22 +1321,21 @@ GalleriesScriptsVersion: Resource
     │   │   ├── ReplicationMode: *Enum (2 values)
     │   │   │   ├── "Full"
     │   │   │   └── "Shallow"
-    │   │   ├── Source: *Object (2 properties)
-    │   │   │   ├── Parameters: Object (8 properties)[]
-    │   │   │   │   ├── DefaultValue: *string
-    │   │   │   │   ├── Description: *string
-    │   │   │   │   ├── EnumValues: string[]
-    │   │   │   │   ├── MaxValue: *string
-    │   │   │   │   ├── MinValue: *string
-    │   │   │   │   ├── Name: *string
-    │   │   │   │   ├── Required: *bool
-    │   │   │   │   └── Type: *Enum (5 values)
-    │   │   │   │       ├── "Boolean"
-    │   │   │   │       ├── "Double"
-    │   │   │   │       ├── "Enum"
-    │   │   │   │       ├── "Int"
-    │   │   │   │       └── "String"
-    │   │   │   └── ScriptLink: *string
+    │   │   ├── Source: *Object (1 property)
+    │   │   │   └── Parameters: Object (8 properties)[]
+    │   │   │       ├── DefaultValue: *string
+    │   │   │       ├── Description: *string
+    │   │   │       ├── EnumValues: string[]
+    │   │   │       ├── MaxValue: *string
+    │   │   │       ├── MinValue: *string
+    │   │   │       ├── Name: *string
+    │   │   │       ├── Required: *bool
+    │   │   │       └── Type: *Enum (5 values)
+    │   │   │           ├── "Boolean"
+    │   │   │           ├── "Double"
+    │   │   │           ├── "Enum"
+    │   │   │           ├── "Int"
+    │   │   │           └── "String"
     │   │   ├── StorageAccountStrategy: *Enum (2 values)
     │   │   │   ├── "DefaultStandard_LRS"
     │   │   │   └── "PreferStandard_ZRS"

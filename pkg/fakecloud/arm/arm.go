@@ -236,6 +236,13 @@ type ARM struct {
 	// deploymentRuns counts each template deployment's runs, by lower-case
 	// deployment ID (deployments.go).
 	deploymentRuns map[string]int
+	// For tests, by lower-case ID (tagsapi.go): leftOut names what a GET of a
+	// resource leaves out of its properties, failing holds the resources whose
+	// next PUT Azure accepts and then fails, and unanswered those whose next
+	// PUT ends without an answer, true when Azure did as it says.
+	leftOut    map[string][]string
+	failing    map[string]bool
+	unanswered map[string]bool
 }
 
 // New returns an empty fake Resource Manager.
@@ -249,6 +256,31 @@ func (a *ARM) AddResource(id string) {
 	a.mu.Lock()
 	defer a.mu.Unlock()
 	a.resources[strings.ToLower(id)] = &resource{"id": id, "name": lastSegment(id), "type": typeOf(id)}
+}
+
+// RemoveResource takes a resource out of the store, for tests (one that Azure
+// let expire, or somebody deleted there).
+func (a *ARM) RemoveResource(id string) {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	delete(a.resources, strings.ToLower(id))
+}
+
+// SetProvisioningState sets a stored resource's provisioningState, for tests
+// (a resource Azure is still making, or failed to make).
+func (a *ARM) SetProvisioningState(id, state string) {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	r, ok := a.resources[strings.ToLower(id)]
+	if !ok {
+		return
+	}
+	properties, _ := (*r)["properties"].(map[string]any)
+	if properties == nil {
+		properties = map[string]any{}
+		(*r)["properties"] = properties
+	}
+	properties["provisioningState"] = state
 }
 
 // Resource returns the stored resource with the given ARM ID, as JSON, for
@@ -363,7 +395,16 @@ func (a *ARM) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	if a.serveAgentRegistration(rec, r, path) {
 		return
 	}
+	if a.serveRequired(rec, r, path) {
+		return
+	}
 	if a.serveUnlockDelete(rec, r, path) {
+		return
+	}
+	if a.serveTags(rec, r, path) {
+		return
+	}
+	if a.serveListed(rec, r, path) {
 		return
 	}
 	if a.serveWebConfig(rec, r, path) {
@@ -432,6 +473,7 @@ func (a *ARM) serveLock(w http.ResponseWriter, r *http.Request, scope, name stri
 
 func (a *ARM) serveResource(w http.ResponseWriter, r *http.Request, id string) {
 	key := strings.ToLower(id)
+	a.addMarketplaceTerms(id)
 	switch r.Method {
 	case http.MethodGet:
 		res, ok := a.resources[key]
@@ -439,7 +481,7 @@ func (a *ARM) serveResource(w http.ResponseWriter, r *http.Request, id string) {
 			writeError(w, http.StatusNotFound, "ResourceNotFound", "The resource "+id+" was not found.")
 			return
 		}
-		writeJSON(w, http.StatusOK, a.render(id, *res))
+		writeJSON(w, http.StatusOK, a.shown(id, a.render(id, *res)))
 	case http.MethodHead:
 		// CheckExistence, which ASO's reconciler uses for a resource with
 		// no GET (an API Management workspace group's users): 204 or 404.
@@ -449,6 +491,14 @@ func (a *ARM) serveResource(w http.ResponseWriter, r *http.Request, id string) {
 			w.WriteHeader(http.StatusNotFound)
 		}
 	case http.MethodPut:
+		if taken, ok := a.unanswered[key]; ok {
+			delete(a.unanswered, key)
+			if taken {
+				a.serveResource(&recorder{ResponseWriter: noAnswer{http.Header{}}}, r, id)
+			}
+			writeError(w, http.StatusGatewayTimeout, "GatewayTimeout", "The gateway did not receive a response in time.")
+			return
+		}
 		if l := a.lockOver(id, "ReadOnly"); l != nil {
 			writeScopeLocked(w, r.Method, id, l)
 			return
@@ -475,11 +525,16 @@ func (a *ARM) serveResource(w http.ResponseWriter, r *http.Request, id string) {
 			}
 		}
 		a.makeAVSKeys(id, body)
+		a.makePeeringKeys(id, body)
 		if status, code, msg := a.checkPolicy(id, body); code != "" {
 			writeError(w, status, code, msg)
 			return
 		}
 		if status, code, msg := checkFlatBody(id, body); code != "" {
+			writeError(w, status, code, msg)
+			return
+		}
+		if status, code, msg := checkMarketplaceTerms(id, body); code != "" {
 			writeError(w, status, code, msg)
 			return
 		}
@@ -768,7 +823,13 @@ func (a *ARM) serveResource(w http.ResponseWriter, r *http.Request, id string) {
 		if erAfter != nil {
 			erAfter()
 		}
-		writeJSON(w, status, a.render(id, res))
+		if a.failing[key] {
+			delete(a.failing, key)
+			props["provisioningState"] = "Failed"
+			writeJSON(w, http.StatusCreated, withState(a.shown(id, a.render(id, res)), "Creating"))
+			return
+		}
+		writeJSON(w, status, a.shown(id, a.render(id, res)))
 	case http.MethodDelete:
 		if isScheduleRequest(id) {
 			writeError(w, http.StatusMethodNotAllowed, "MethodNotAllowed", "A schedule request cannot be deleted; undo it with another request (AdminRemove, SelfDeactivate).")
@@ -867,15 +928,39 @@ func (a *ARM) exists(scope string) bool {
 // a Sentinel workspace's threatIntelligence/main (its indicators) and a
 // Defender for Cloud location in a resource group, locations/{l} (its JIT
 // network access policies). Each is there when the scope above it is.
-var fixedParents = regexp.MustCompile(`(?i)^(.+)/providers/(Microsoft\.SecurityInsights/threatIntelligence/main|Microsoft\.Security/locations/[^/]+)$`)
+var fixedParents = regexp.MustCompile(`(?i)^(.+)/providers/(Microsoft\.SecurityInsights/threatIntelligence/main|Microsoft\.(?:Security|Sql|ServiceLinker|ComputeLimit|ComputeBulkActions)/locations/[^/]+|Microsoft\.Features/featureProviders/[^/]+|Microsoft\.MarketplaceOrdering/offerTypes/[^/]+/publishers/[^/]+/offers/[^/]+/plans/[^/]+|Microsoft\.Advisor/recommendations/[^/]+|Microsoft\.Addons/supportProviders/[^/]+|Microsoft\.Capacity/resourceProviders/[^/]+/locations/[^/]+)$`)
+
+// fixedChildParents are such pairs below a resource: an IoT hub's built-in
+// endpoint, the Relay namespace of an app's hybrid connection, a labelled SQL
+// column, a vulnerability assessment's rule, a group quota's resource provider,
+// a vault's backup fabric, a replication fabric's storage classification and an
+// API Management notification, a VPN connection's link, a managed instance's
+// dropped database and the location of a Resource Graph offering's activation.
+var fixedChildParents = regexp.MustCompile(`(?i)^(.+/(?:iothubs|groupquotas|vaults|replicationfabrics|service|workspaces|vpnconnections|managedinstances)/[^/]+|.+/providers/microsoft\.web/sites/[^/]+(?:/slots/[^/]+)?|.+/(?:databases|sqlpools)/[^/]+(?:/vulnerabilityassessments/[^/]+)?|.+/providers/microsoft\.resourcegraph/offerings/[^/]+/(?:ontologies|queryendpoints)/[^/]+)/(?:locations/[^/]+|eventhubendpoints/events|resourceproviders/[^/]+|backupfabrics/azure|replicationstorageclassifications/[^/]+|notifications/[^/]+|vpnlinkconnections/[^/]+|restorabledroppeddatabases/[^/]+|hybridconnectionnamespaces/[^/]+|schemas/[^/]+/tables/[^/]+/columns/[^/]+|sqlvulnerabilityassessments/default|rules/[^/]+)$`)
+
+// tenantFixedParent is such a pair of the tenant, which always exists: the host
+// name of its Intune service.
+var tenantFixedParent = regexp.MustCompile(`(?i)^/providers/Microsoft\.Intune/locations/[^/]+$`)
+
+// staticSiteBuild is such a pair too: a static web app's build.
+var staticSiteBuild = regexp.MustCompile(`(?i)^(.+/providers/microsoft\.web/staticsites/[^/]+)/builds/[^/]+$`)
 
 // isFixedParent is whether scope is a fixed pair under a scope that exists.
 func (a *ARM) isFixedParent(scope string) bool {
 	m := fixedParents.FindStringSubmatch(scope)
 	if m == nil {
+		m = apimAIWorkspace.FindStringSubmatch(scope)
+	}
+	if m == nil {
 		m = avsWorkloadNetwork.FindStringSubmatch(scope)
 	}
-	return m != nil && a.exists(m[1])
+	if m == nil {
+		m = fixedChildParents.FindStringSubmatch(scope)
+	}
+	if m == nil {
+		m = staticSiteBuild.FindStringSubmatch(scope)
+	}
+	return m != nil && a.exists(m[1]) || tenantFixedParent.MatchString(scope)
 }
 
 // tenantRootGroup is the ID of the tenant root management group, whose name

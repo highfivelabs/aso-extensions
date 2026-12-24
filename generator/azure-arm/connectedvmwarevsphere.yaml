@@ -1,0 +1,217 @@
+# Azure Arc-enabled VMware vSphere (Microsoft.ConnectedVMwarevSphere,
+# 2023-12-01, the newest stable version): a vCenter and the clusters, hosts,
+# datastores, resource pools, networks, templates and virtual machines taken
+# from it. Azure Service Operator has none of it (docs/plan.md f121). Owned by a
+# resource group; a virtual machine is an extension resource of an Arc machine.
+# The resource bridge reaches vCenter: making a VCenter installs none. Not here:
+# inventoryItems (the record of what a vCenter holds, which its connection
+# writes).
+typeFilters:
+  - action: include
+    group: connectedvmwarevsphere
+    version: v20231201
+    because: the newest stable version
+  - action: prune
+    group: connectedvmwarevsphere
+    because: every other version is left alone
+typeTransformers:
+  - group: connectedvmwarevsphere
+    version: v20231201
+    name: VICredential_STATUS
+    property: Password
+    remove: true
+    because: a credential; not shown in the status
+  - group: connectedvmwarevsphere
+    version: v20231201
+    name: OsProfileForVMInstance_STATUS
+    property: AdminPassword
+    remove: true
+    because: a credential; not shown in the status
+  - group: connectedvmwarevsphere
+    version: v20231201
+    name: WindowsConfiguration_STATUS
+    property: DomainUserPassword
+    remove: true
+    because: a credential; not shown in the status
+  - group: connectedvmwarevsphere
+    version: v20231201
+    name: WindowsConfiguration_STATUS
+    property: ProductId
+    remove: true
+    because: a credential; not shown in the status
+  - group: connectedvmwarevsphere
+    version: v20231201
+    name: GuestCredential_STATUS
+    property: Password
+    remove: true
+    because: a credential; not shown in the status
+  - group: connectedvmwarevsphere
+    version: v20231201
+    name: GuestCredential_STATUS
+    property: PrivateKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: connectedvmwarevsphere
+    version: v20231201
+    name: HttpProxyConfiguration_STATUS
+    property: HttpsProxy
+    remove: true
+    because: may hold the proxy's credentials
+  - group: connectedvmwarevsphere
+    version: v20231201
+    name: Cluster_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; the specification does not mark it readOnly
+  - group: connectedvmwarevsphere
+    version: v20231201
+    name: Datastore_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; the specification does not mark it readOnly
+  - group: connectedvmwarevsphere
+    version: v20231201
+    name: Host_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; the specification does not mark it readOnly
+  - group: connectedvmwarevsphere
+    version: v20231201
+    name: ResourcePool_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; the specification does not mark it readOnly
+  - group: connectedvmwarevsphere
+    version: v20231201
+    name: VCenter_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; the specification does not mark it readOnly
+  - group: connectedvmwarevsphere
+    version: v20231201
+    name: VirtualMachineTemplate_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; the specification does not mark it readOnly
+  - group: connectedvmwarevsphere
+    version: v20231201
+    name: VirtualNetwork_Spec
+    property: SystemData
+    remove: true
+    because: set by Azure; the specification does not mark it readOnly
+groupModelConfiguration:
+  2023-12-01:
+    Cluster:
+      $exportAs: Cluster
+      $supportedFrom: v0.1.0
+    Datastore:
+      $exportAs: Datastore
+      $supportedFrom: v0.1.0
+    Host:
+      $exportAs: Host
+      $supportedFrom: v0.1.0
+    ResourcePool:
+      $exportAs: ResourcePool
+      $supportedFrom: v0.1.0
+    VCenter:
+      $exportAs: VCenter
+      $supportedFrom: v0.1.0
+    VirtualMachineInstance:
+      $exportAs: VirtualMachineInstance
+      $supportedFrom: v0.1.0
+    VirtualMachineInstances_GuestAgent:
+      $exportAs: VirtualMachineInstancesGuestAgent
+      $supportedFrom: v0.1.0
+    VirtualMachineTemplate:
+      $exportAs: VirtualMachineTemplate
+      $supportedFrom: v0.1.0
+    VirtualNetwork:
+      $exportAs: VirtualNetwork
+      $supportedFrom: v0.1.0
+    ClusterProperties:
+      VCenterId:
+        $referenceType: arm # our VCenter
+      MoRefId:
+        $referenceType: simple # vCenter's own ID for the object
+      InventoryItemId:
+        $referenceType: simple # the item's ID in vCenter's inventory
+    DatastoreProperties:
+      VCenterId:
+        $referenceType: arm # our VCenter
+      MoRefId:
+        $referenceType: simple # vCenter's own ID for the object
+      InventoryItemId:
+        $referenceType: simple # the item's ID in vCenter's inventory
+    HostProperties:
+      VCenterId:
+        $referenceType: arm # our VCenter
+      MoRefId:
+        $referenceType: simple # vCenter's own ID for the object
+      InventoryItemId:
+        $referenceType: simple # the item's ID in vCenter's inventory
+    ResourcePoolProperties:
+      VCenterId:
+        $referenceType: arm # our VCenter
+      MoRefId:
+        $referenceType: simple # vCenter's own ID for the object
+      InventoryItemId:
+        $referenceType: simple # the item's ID in vCenter's inventory
+    VirtualMachineTemplateProperties:
+      VCenterId:
+        $referenceType: arm # our VCenter
+      MoRefId:
+        $referenceType: simple # vCenter's own ID for the object
+      InventoryItemId:
+        $referenceType: simple # the item's ID in vCenter's inventory
+    VirtualNetworkProperties:
+      VCenterId:
+        $referenceType: arm # our VCenter
+      MoRefId:
+        $referenceType: simple # vCenter's own ID for the object
+      InventoryItemId:
+        $referenceType: simple # the item's ID in vCenter's inventory
+    ExtendedLocation:
+      Name:
+        $referenceType: arm # the custom location (our CustomLocation)
+    GuestCredential:
+      Password:
+        $importSecretMode: required # the guest administrator's password
+      PrivateKey:
+        $importSecretMode: required # the guest administrator's SSH key
+    HttpProxyConfiguration:
+      HttpsProxy:
+        $importSecretMode: optional # a proxy URL, which may hold credentials
+    InfrastructureProfile:
+      InventoryItemId:
+        $referenceType: simple # the item's ID in vCenter's inventory
+      SmbiosUuid:
+        $referenceType: simple # the machine's own UUID
+      TemplateId:
+        $referenceType: arm # our VirtualMachineTemplate
+      VCenterId:
+        $referenceType: arm # our VCenter
+    NetworkInterface:
+      NetworkId:
+        $referenceType: arm # our VirtualNetwork
+    OsProfileForVMInstance:
+      AdminPassword:
+        $importSecretMode: required # the administrator's password
+      GuestId:
+        $referenceType: simple # VMware's name for the guest system
+    PlacementProfile:
+      ClusterId:
+        $referenceType: arm # our Cluster
+      DatastoreId:
+        $referenceType: arm # our Datastore
+      HostId:
+        $referenceType: arm # our Host
+      ResourcePoolId:
+        $referenceType: arm # our ResourcePool
+    VICredential:
+      Password:
+        $importSecretMode: required # the vCenter account's password
+    WindowsConfiguration:
+      DomainUserPassword:
+        $importSecretMode: required # the domain account's password
+      ProductId:
+        $importSecretMode: required # the Windows product key

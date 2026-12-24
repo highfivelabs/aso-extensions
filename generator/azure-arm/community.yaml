@@ -1,0 +1,28 @@
+# Community Training (Microsoft.Community, 2023-11-01, the newest
+# stable version): an instance. Azure Service Operator has none of it (docs/plan.md f137).
+# Owned by a resource group.
+typeFilters:
+  - action: include
+    group: community
+    version: v20231101
+    because: the newest stable version
+  - action: prune
+    group: community
+    because: every other version is left alone
+typeTransformers:
+  - group: community
+    version: v20231101
+    name: IdentityConfigurationProperties_STATUS
+    property: ClientSecret
+    remove: true
+    because: a credential; not shown in the status
+groupModelConfiguration:
+  2023-11-01:
+    CommunityTraining:
+      $exportAs: CommunityTraining
+      $supportedFrom: v0.1.0
+    IdentityConfigurationProperties:
+      ClientSecret:
+        $importSecretMode: required # the application's secret
+      B2cPasswordResetPolicy:
+        $importSecretMode: never # a policy's name

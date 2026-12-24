@@ -12,6 +12,7 @@ import (
 	"path/filepath"
 	"reflect"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 	"testing"
@@ -143,8 +144,13 @@ type conformanceFixture struct {
 	// keeps: a PUT on the resource once made changes nothing (Azure says
 	// so), so the change of tags is not checked.
 	keeps bool
+	// once: a PUT creates the resource and cannot update it, so a change
+	// of the spec is refused, but for the tags, and no reconcile sends a
+	// second PUT.
+	once bool
 	// propertyTags: the kind's tags are in the resource's properties, not
-	// beside them (Dev Center's catalogs and schedules).
+	// beside them (Dev Center's catalogs and schedules, Device
+	// Registry's schemas).
 	propertyTags bool
 	// coveredBy names the test in test/e2e that runs the kind instead,
 	// for a kind whose smallest valid object is a graph of other kinds
@@ -223,7 +229,7 @@ func conformance(t *testing.T, gvk schema.GroupVersionKind, meta genruntime.ARMM
 			t.Fatal(err)
 		}
 	}
-	c.owner = conformanceOwner(t, c, meta)
+	c.owner = conformanceOwner(t, c, meta, fix)
 	if fix.owner != nil {
 		c.owner = fix.owner(c)
 	}
@@ -297,6 +303,42 @@ func conformance(t *testing.T, gvk schema.GroupVersionKind, meta genruntime.ARMM
 		}
 	}
 
+	if fix.once {
+		spec, _, err := unstructured.NestedMap(obj.Object, "spec")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if path, value := onceChange(c, specSchema, spec); len(path) > 0 {
+			refused(t, change(t, obj, func(obj *unstructured.Unstructured) {
+				if err := unstructured.SetNestedField(obj.Object, value, append([]string{"spec"}, path...)...); err != nil {
+					t.Fatal(err)
+				}
+			}), "changed "+strings.Join(path, "."), "spec."+path[0]+" cannot be changed")
+		} else if fields := azureFields(specSchema); len(fields) > 0 {
+			t.Fatalf("%s: no change to try in %v", gvk.Kind, fields)
+		}
+		if err := change(t, obj, func(obj *unstructured.Unstructured) {
+			// What is ours may change; what names a part of the ARM ID stays.
+			ours, set, err := unstructured.NestedMap(obj.Object, "spec", "operatorSpec")
+			if err != nil {
+				t.Fatal(err)
+			}
+			if set {
+				ours["secretExpressions"] = []any{}
+			} else {
+				ours = map[string]any{}
+			}
+			if err := unstructured.SetNestedMap(obj.Object, ours, "spec", "operatorSpec"); err != nil {
+				t.Fatal(err)
+			}
+		}); err != nil {
+			t.Fatal(err)
+		}
+		eventually(t, timeout, gvk.Kind+" Ready after another reconcile", readyUnstructured(obj))
+		if n := requests("PUT", id); n != 1 {
+			t.Fatalf("%s: %d PUTs, want 1", gvk.Kind, n)
+		}
+	}
 	if hasTagMap(specSchema) && !fix.keeps {
 		if err := change(t, obj, func(obj *unstructured.Unstructured) {
 			if err := unstructured.SetNestedField(obj.Object, map[string]any{"conformance": "2"}, "spec", "tags"); err != nil {
@@ -315,6 +357,9 @@ func conformance(t *testing.T, gvk schema.GroupVersionKind, meta genruntime.ARMM
 			return nil
 		})
 		eventually(t, timeout, gvk.Kind+" Ready after the change", readyUnstructured(obj))
+		if n := requests("PUT", id); fix.once && n != 1 {
+			t.Fatalf("%s: %d PUTs after a change of the tags, want 1", gvk.Kind, n)
+		}
 	}
 
 	if err := k8s.Delete(ctx, obj); err != nil {
@@ -380,6 +425,87 @@ func hasTagMap(s apiextensionsv1.JSONSchemaProps) bool {
 		tags.AdditionalProperties.Schema != nil && tags.AdditionalProperties.Schema.Type == "string"
 }
 
+// onceChange is a change of the spec the schema accepts, so that only a
+// write-once rule refuses it: a field the object does not set, at the top or
+// within one it does, or else another value of a free string it does.
+func onceChange(c *conformanceContext, s apiextensionsv1.JSONSchemaProps, spec map[string]any) ([]string, any) {
+	names := azureFields(s)
+	for _, name := range names {
+		if _, set := spec[name]; !set {
+			return []string{name}, conformanceValue(c, name, s.Properties[name])
+		}
+	}
+	for _, name := range names {
+		if path, value := unsetField(c, s.Properties[name], spec[name]); path != nil {
+			return append([]string{name}, path...), value
+		}
+	}
+	for _, name := range names {
+		if path := freeString(s.Properties[name], spec[name]); path != nil {
+			return append([]string{name}, path...), "conformance-changed"
+		}
+	}
+	return nil, nil
+}
+
+// azureFields are the spec's fields without those that have rules of their own
+// (the owner, the name), may always change (the tags) or are not Azure's
+// (operatorSpec).
+func azureFields(s apiextensionsv1.JSONSchemaProps) []string {
+	var names []string
+	for _, name := range sortedNames(s.Properties) {
+		if name != "owner" && name != "azureName" && name != "operatorSpec" && name != "tags" {
+			names = append(names, name)
+		}
+	}
+	return names
+}
+
+// unsetField is the path below s of a field that value, which the object has
+// at s, does not set, and a value for it; or nil.
+func unsetField(c *conformanceContext, s apiextensionsv1.JSONSchemaProps, value any) ([]string, any) {
+	object, ok := value.(map[string]any)
+	if !ok {
+		return nil, nil
+	}
+	for _, name := range sortedNames(s.Properties) {
+		if _, set := object[name]; !set {
+			return []string{name}, conformanceValue(c, name, s.Properties[name])
+		}
+		if path, unset := unsetField(c, s.Properties[name], object[name]); path != nil {
+			return append([]string{name}, path...), unset
+		}
+	}
+	return nil, nil
+}
+
+// freeString is the path below s of a string that takes any value and that
+// value, which the object has at s, sets; or nil.
+func freeString(s apiextensionsv1.JSONSchemaProps, value any) []string {
+	switch v := value.(type) {
+	case string:
+		if s.Type == "string" && len(s.Enum) == 0 && s.Pattern == "" && s.Format == "" && s.MaxLength == nil {
+			return []string{}
+		}
+	case map[string]any:
+		for _, name := range sortedNames(s.Properties) {
+			if path := freeString(s.Properties[name], v[name]); path != nil {
+				return append([]string{name}, path...)
+			}
+		}
+	}
+	return nil
+}
+
+func sortedNames(m map[string]apiextensionsv1.JSONSchemaProps) []string {
+	names := make([]string, 0, len(m))
+	for name := range m {
+		names = append(names, name)
+	}
+	sort.Strings(names)
+	return names
+}
+
 // testExists is whether test/e2e has a test function of that name.
 func testExists(t *testing.T, name string) bool {
 	t.Helper()
@@ -404,8 +530,10 @@ func testExists(t *testing.T, name string) bool {
 // or an extension resource; for a child resource, the parent chain its ARM
 // type names (Microsoft.Network/virtualHubs/routeTables is owned by
 // .../providers/Microsoft.Network/virtualHubs/p1); none for a tenant
-// resource at the top.
-func conformanceOwner(t *testing.T, c *conformanceContext, meta genruntime.ARMMetaObject) string {
+// resource at the top. A fixed pair of the path is no resource
+// (generator/fixed-segments.txt): it is in the ID of an owner below it, and an
+// owner is never the pair itself.
+func conformanceOwner(t *testing.T, c *conformanceContext, meta genruntime.ARMMetaObject, fix conformanceFixture) string {
 	t.Helper()
 	parts := strings.Split(meta.GetType(), "/")
 	namespace, types := parts[0], parts[1:]
@@ -420,15 +548,33 @@ func conformanceOwner(t *testing.T, c *conformanceContext, meta genruntime.ARMMe
 	default:
 		t.Fatalf("%s: scope %q is not handled here", meta.GetType(), meta.GetResourceScope())
 	}
-	if len(types) == 1 {
-		return root
+	fixed := map[string]string{}
+	if provider, ok := meta.(genruntime.FixedSegmentsProvider); ok {
+		for typ, name := range provider.FixedSegments() {
+			fixed[strings.ToLower(typ)] = name
+		}
 	}
-	id := root + "/providers/" + namespace
+	owner, id := root, root+"/providers/"+namespace
 	for i, typ := range types[:len(types)-1] {
-		id += fmt.Sprintf("/%s/p%d", typ, i+1)
-		armFake.AddResource(id)
+		name, isFixed := fixed[strings.ToLower(typ)]
+		if !isFixed {
+			id += fmt.Sprintf("/%s/p%d", typ, i+1)
+			armFake.AddResource(id)
+			owner = id
+			continue
+		}
+		if path, ok := strings.CutPrefix(name, "{"); ok {
+			name = "none"
+			if fix.spec != nil && slices.ContainsFunc(types[i+1:len(types)-1], func(below string) bool {
+				_, pair := fixed[strings.ToLower(below)]
+				return !pair
+			}) {
+				name, _, _ = unstructured.NestedString(fix.spec(c), strings.Split(strings.TrimSuffix(path, "}"), ".")...)
+			}
+		}
+		id += "/" + typ + "/" + name
 	}
-	return id
+	return owner
 }
 
 // conformanceValue is the smallest value the schema accepts for a
@@ -494,7 +640,7 @@ func conformanceValue(c *conformanceContext, name string, s apiextensionsv1.JSON
 
 // conformanceString is a string the schema's length and pattern accept.
 func conformanceString(s apiextensionsv1.JSONSchemaProps) string {
-	candidates := []string{"conformance", "c1", "00000000-0000-0000-0000-000000000001", "1", "10.0.0.0/24", "x"}
+	candidates := []string{"conformance", "c1", "00000000-0000-0000-0000-000000000001", "1", "10.0.0.0/24", "x", "conformance@example.com", "https://conformance.example", "00:00:5e:00:53:01", "10G", "US"}
 	for _, v := range candidates {
 		if s.MinLength != nil && int64(len(v)) < *s.MinLength {
 			continue

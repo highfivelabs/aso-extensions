@@ -40,6 +40,10 @@
 | ClientProperties_STATUS                                                       | v20250215 |
 | ClientProperties_State                                                        | v20250215 |
 | ClientProperties_State_STATUS                                                 | v20250215 |
+| ConnectionState                                                               | v20250215 |
+| ConnectionState_STATUS                                                        | v20250215 |
+| ConnectionState_Status                                                        | v20250215 |
+| ConnectionState_Status_STATUS                                                 | v20250215 |
 | DeadLetterDestination                                                         | v20250215 |
 | DeadLetterDestination_STATUS                                                  | v20250215 |
 | DeadLetterWithResourceIdentity                                                | v20250215 |
@@ -52,6 +56,9 @@
 | DeliveryConfiguration_STATUS                                                  | v20250215 |
 | DeliveryWithResourceIdentity                                                  | v20250215 |
 | DeliveryWithResourceIdentity_STATUS                                           | v20250215 |
+| DomainsPrivateEndpointConnection                                              | v20250215 |
+| DomainsPrivateEndpointConnection_STATUS                                       | v20250215 |
+| DomainsPrivateEndpointConnection_Spec                                         | v20250215 |
 | DynamicDeliveryAttributeMapping                                               | v20250215 |
 | DynamicDeliveryAttributeMappingProperties                                     | v20250215 |
 | DynamicDeliveryAttributeMappingProperties_STATUS                              | v20250215 |
@@ -143,6 +150,9 @@
 | NamespacesPermissionBinding                                                   | v20250215 |
 | NamespacesPermissionBinding_STATUS                                            | v20250215 |
 | NamespacesPermissionBinding_Spec                                              | v20250215 |
+| NamespacesPrivateEndpointConnection                                           | v20250215 |
+| NamespacesPrivateEndpointConnection_STATUS                                    | v20250215 |
+| NamespacesPrivateEndpointConnection_Spec                                      | v20250215 |
 | NamespacesTopicSpace                                                          | v20250215 |
 | NamespacesTopicSpace_STATUS                                                   | v20250215 |
 | NamespacesTopicSpace_Spec                                                     | v20250215 |
@@ -239,6 +249,9 @@
 | PartnerNamespacesChannel                                                      | v20250215 |
 | PartnerNamespacesChannel_STATUS                                               | v20250215 |
 | PartnerNamespacesChannel_Spec                                                 | v20250215 |
+| PartnerNamespacesPrivateEndpointConnection                                    | v20250215 |
+| PartnerNamespacesPrivateEndpointConnection_STATUS                             | v20250215 |
+| PartnerNamespacesPrivateEndpointConnection_Spec                               | v20250215 |
 | PartnerRegistration                                                           | v20250215 |
 | PartnerRegistrationProperties                                                 | v20250215 |
 | PartnerRegistrationProperties_ProvisioningState_STATUS                        | v20250215 |
@@ -264,7 +277,12 @@
 | PermissionBindingProperties_Permission_STATUS                                 | v20250215 |
 | PermissionBindingProperties_ProvisioningState_STATUS                          | v20250215 |
 | PermissionBindingProperties_STATUS                                            | v20250215 |
+| PrivateEndpoint                                                               | v20250215 |
+| PrivateEndpointConnectionProperties                                           | v20250215 |
+| PrivateEndpointConnectionProperties_ProvisioningState_STATUS                  | v20250215 |
+| PrivateEndpointConnectionProperties_STATUS                                    | v20250215 |
 | PrivateEndpointConnection_STATUS_PartnerNamespace_SubResourceEmbedded         | v20250215 |
+| PrivateEndpoint_STATUS                                                        | v20250215 |
 | PushInfo                                                                      | v20250215 |
 | PushInfo_STATUS                                                               | v20250215 |
 | QueueInfo                                                                     | v20250215 |
@@ -385,6 +403,9 @@
 | TopicSpaceProperties                                                          | v20250215 |
 | TopicSpaceProperties_ProvisioningState_STATUS                                 | v20250215 |
 | TopicSpaceProperties_STATUS                                                   | v20250215 |
+| TopicsPrivateEndpointConnection                                               | v20250215 |
+| TopicsPrivateEndpointConnection_STATUS                                        | v20250215 |
+| TopicsPrivateEndpointConnection_Spec                                          | v20250215 |
 | UserAssignedIdentityDetails                                                   | v20250215 |
 | UserIdentityProperties_STATUS                                                 | v20250215 |
 | WebHookEventSubscriptionDestination                                           | v20250215 |

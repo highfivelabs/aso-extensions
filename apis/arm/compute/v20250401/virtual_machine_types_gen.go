@@ -5570,7 +5570,16 @@ type OSProfile struct {
 	// VMs](https://azure.microsoft.com/blog/custom-data-and-cloud-init-on-windows-azure/). For using cloud-init for your Linux
 	// VM, see [Using cloud-init to customize a Linux VM during
 	// creation](https://docs.microsoft.com/azure/virtual-machines/linux/using-cloud-init).
-	CustomData *string `json:"customData,omitempty"`
+	CustomData *string `json:"customData,omitempty" optionalSecretPair:"CustomData"`
+
+	// CustomDataFromSecret: Specifies a base-64 encoded string of custom data. The base-64 encoded string is decoded to a
+	// binary array that is saved as a file on the Virtual Machine. The maximum length of the binary array is 65535 bytes.
+	// Note: Do not pass any secrets or passwords in customData property. This property cannot be updated after the VM is
+	// created. The property 'customData' is passed to the VM to be saved as a file, for more information see [Custom Data on
+	// Azure VMs](https://azure.microsoft.com/blog/custom-data-and-cloud-init-on-windows-azure/). For using cloud-init for your
+	// Linux VM, see [Using cloud-init to customize a Linux VM during
+	// creation](https://docs.microsoft.com/azure/virtual-machines/linux/using-cloud-init).
+	CustomDataFromSecret *genruntime.SecretReference `json:"customDataFromSecret,omitempty" optionalSecretPair:"CustomData"`
 
 	// LinuxConfiguration: Specifies the Linux operating system settings on the virtual machine. For a list of supported Linux
 	// distributions, see [Linux on Azure-Endorsed
@@ -5630,6 +5639,14 @@ func (profile *OSProfile) ConvertToARM(resolved genruntime.ConvertToARMResolvedD
 	// Set property "CustomData":
 	if profile.CustomData != nil {
 		customData := *profile.CustomData
+		result.CustomData = &customData
+	}
+	if profile.CustomDataFromSecret != nil {
+		customDataSecret, err := resolved.ResolvedSecrets.Lookup(*profile.CustomDataFromSecret)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property CustomData")
+		}
+		customData := customDataSecret
 		result.CustomData = &customData
 	}
 
@@ -5708,6 +5725,8 @@ func (profile *OSProfile) PopulateFromARM(owner genruntime.ArbitraryOwnerReferen
 		profile.CustomData = &customData
 	}
 
+	// no assignment for property "CustomDataFromSecret"
+
 	// Set property "LinuxConfiguration":
 	if typedInput.LinuxConfiguration != nil {
 		var linuxConfiguration1 LinuxConfiguration
@@ -5777,6 +5796,14 @@ func (profile *OSProfile) AssignProperties_From_OSProfile(source *storage.OSProf
 
 	// CustomData
 	profile.CustomData = genruntime.ClonePointerToString(source.CustomData)
+
+	// CustomDataFromSecret
+	if source.CustomDataFromSecret != nil {
+		customDataFromSecret := source.CustomDataFromSecret.Copy()
+		profile.CustomDataFromSecret = &customDataFromSecret
+	} else {
+		profile.CustomDataFromSecret = nil
+	}
 
 	// LinuxConfiguration
 	if source.LinuxConfiguration != nil {
@@ -5860,6 +5887,14 @@ func (profile *OSProfile) AssignProperties_To_OSProfile(destination *storage.OSP
 	// CustomData
 	destination.CustomData = genruntime.ClonePointerToString(profile.CustomData)
 
+	// CustomDataFromSecret
+	if profile.CustomDataFromSecret != nil {
+		customDataFromSecret := profile.CustomDataFromSecret.Copy()
+		destination.CustomDataFromSecret = &customDataFromSecret
+	} else {
+		destination.CustomDataFromSecret = nil
+	}
+
 	// LinuxConfiguration
 	if profile.LinuxConfiguration != nil {
 		var linuxConfiguration storage.LinuxConfiguration
@@ -5935,9 +5970,6 @@ func (profile *OSProfile) Initialize_From_OSProfile_STATUS(source *OSProfile_STA
 
 	// ComputerName
 	profile.ComputerName = genruntime.ClonePointerToString(source.ComputerName)
-
-	// CustomData
-	profile.CustomData = genruntime.ClonePointerToString(source.CustomData)
 
 	// LinuxConfiguration
 	if source.LinuxConfiguration != nil {
@@ -6015,15 +6047,6 @@ type OSProfile_STATUS struct {
 	// guidelines](https://docs.microsoft.com/azure/azure-resource-manager/management/resource-name-rules).
 	ComputerName *string `json:"computerName,omitempty"`
 
-	// CustomData: Specifies a base-64 encoded string of custom data. The base-64 encoded string is decoded to a binary array
-	// that is saved as a file on the Virtual Machine. The maximum length of the binary array is 65535 bytes. Note: Do not pass
-	// any secrets or passwords in customData property. This property cannot be updated after the VM is created. The property
-	// 'customData' is passed to the VM to be saved as a file, for more information see [Custom Data on Azure
-	// VMs](https://azure.microsoft.com/blog/custom-data-and-cloud-init-on-windows-azure/). For using cloud-init for your Linux
-	// VM, see [Using cloud-init to customize a Linux VM during
-	// creation](https://docs.microsoft.com/azure/virtual-machines/linux/using-cloud-init).
-	CustomData *string `json:"customData,omitempty"`
-
 	// LinuxConfiguration: Specifies the Linux operating system settings on the virtual machine. For a list of supported Linux
 	// distributions, see [Linux on Azure-Endorsed
 	// Distributions](https://docs.microsoft.com/azure/virtual-machines/linux/endorsed-distros).
@@ -6072,12 +6095,6 @@ func (profile *OSProfile_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwner
 	if typedInput.ComputerName != nil {
 		computerName := *typedInput.ComputerName
 		profile.ComputerName = &computerName
-	}
-
-	// Set property "CustomData":
-	if typedInput.CustomData != nil {
-		customData := *typedInput.CustomData
-		profile.CustomData = &customData
 	}
 
 	// Set property "LinuxConfiguration":
@@ -6138,9 +6155,6 @@ func (profile *OSProfile_STATUS) AssignProperties_From_OSProfile_STATUS(source *
 
 	// ComputerName
 	profile.ComputerName = genruntime.ClonePointerToString(source.ComputerName)
-
-	// CustomData
-	profile.CustomData = genruntime.ClonePointerToString(source.CustomData)
 
 	// LinuxConfiguration
 	if source.LinuxConfiguration != nil {
@@ -6212,9 +6226,6 @@ func (profile *OSProfile_STATUS) AssignProperties_To_OSProfile_STATUS(destinatio
 
 	// ComputerName
 	destination.ComputerName = genruntime.ClonePointerToString(profile.ComputerName)
-
-	// CustomData
-	destination.CustomData = genruntime.ClonePointerToString(profile.CustomData)
 
 	// LinuxConfiguration
 	if profile.LinuxConfiguration != nil {
@@ -8939,10 +8950,6 @@ type VirtualMachineExtension_STATUS struct {
 	// PropertiesType: Specifies the type of the extension; an example is "CustomScriptExtension".
 	PropertiesType *string `json:"properties_type,omitempty"`
 
-	// ProtectedSettings: The extension can contain either protectedSettings or protectedSettingsFromKeyVault or no protected
-	// settings at all.
-	ProtectedSettings *v1.JSON `json:"protectedSettings,omitempty"`
-
 	// ProtectedSettingsFromKeyVault: The extensions protected settings that are passed by reference, and consumed from key
 	// vault
 	ProtectedSettingsFromKeyVault *KeyVaultSecretReference_STATUS `json:"protectedSettingsFromKeyVault,omitempty"`
@@ -9057,15 +9064,6 @@ func (extension *VirtualMachineExtension_STATUS) PopulateFromARM(owner genruntim
 		if typedInput.Properties.Type != nil {
 			propertiesType := *typedInput.Properties.Type
 			extension.PropertiesType = &propertiesType
-		}
-	}
-
-	// Set property "ProtectedSettings":
-	// copying flattened property:
-	if typedInput.Properties != nil {
-		if typedInput.Properties.ProtectedSettings != nil {
-			protectedSettings := *typedInput.Properties.ProtectedSettings.DeepCopy()
-			extension.ProtectedSettings = &protectedSettings
 		}
 	}
 
@@ -9211,14 +9209,6 @@ func (extension *VirtualMachineExtension_STATUS) AssignProperties_From_VirtualMa
 	// PropertiesType
 	extension.PropertiesType = genruntime.ClonePointerToString(source.PropertiesType)
 
-	// ProtectedSettings
-	if source.ProtectedSettings != nil {
-		protectedSetting := *source.ProtectedSettings.DeepCopy()
-		extension.ProtectedSettings = &protectedSetting
-	} else {
-		extension.ProtectedSettings = nil
-	}
-
 	// ProtectedSettingsFromKeyVault
 	if source.ProtectedSettingsFromKeyVault != nil {
 		var protectedSettingsFromKeyVault KeyVaultSecretReference_STATUS
@@ -9328,14 +9318,6 @@ func (extension *VirtualMachineExtension_STATUS) AssignProperties_To_VirtualMach
 
 	// PropertiesType
 	destination.PropertiesType = genruntime.ClonePointerToString(extension.PropertiesType)
-
-	// ProtectedSettings
-	if extension.ProtectedSettings != nil {
-		protectedSetting := *extension.ProtectedSettings.DeepCopy()
-		destination.ProtectedSettings = &protectedSetting
-	} else {
-		destination.ProtectedSettings = nil
-	}
 
 	// ProtectedSettingsFromKeyVault
 	if extension.ProtectedSettingsFromKeyVault != nil {
@@ -20627,7 +20609,12 @@ type AdditionalUnattendContent struct {
 	// Content: Specifies the XML formatted content that is added to the unattend.xml file for the specified path and
 	// component. The XML must be less than 4KB and must include the root element for the setting or feature that is being
 	// inserted.
-	Content *string `json:"content,omitempty"`
+	Content *string `json:"content,omitempty" optionalSecretPair:"Content"`
+
+	// ContentFromSecret: Specifies the XML formatted content that is added to the unattend.xml file for the specified path and
+	// component. The XML must be less than 4KB and must include the root element for the setting or feature that is being
+	// inserted.
+	ContentFromSecret *genruntime.SecretReference `json:"contentFromSecret,omitempty" optionalSecretPair:"Content"`
 
 	// PassName: The pass name. Currently, the only allowable value is OobeSystem.
 	PassName *PassNames `json:"passName,omitempty"`
@@ -20657,6 +20644,14 @@ func (content *AdditionalUnattendContent) ConvertToARM(resolved genruntime.Conve
 	// Set property "Content":
 	if content.Content != nil {
 		content1 := *content.Content
+		result.Content = &content1
+	}
+	if content.ContentFromSecret != nil {
+		contentSecret, err := resolved.ResolvedSecrets.Lookup(*content.ContentFromSecret)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property Content")
+		}
+		content1 := contentSecret
 		result.Content = &content1
 	}
 
@@ -20704,6 +20699,8 @@ func (content *AdditionalUnattendContent) PopulateFromARM(owner genruntime.Arbit
 		content.Content = &content1
 	}
 
+	// no assignment for property "ContentFromSecret"
+
 	// Set property "PassName":
 	if typedInput.PassName != nil {
 		var temp string
@@ -20738,6 +20735,14 @@ func (content *AdditionalUnattendContent) AssignProperties_From_AdditionalUnatte
 
 	// Content
 	content.Content = genruntime.ClonePointerToString(source.Content)
+
+	// ContentFromSecret
+	if source.ContentFromSecret != nil {
+		contentFromSecret := source.ContentFromSecret.Copy()
+		content.ContentFromSecret = &contentFromSecret
+	} else {
+		content.ContentFromSecret = nil
+	}
 
 	// PassName
 	if source.PassName != nil {
@@ -20777,6 +20782,14 @@ func (content *AdditionalUnattendContent) AssignProperties_To_AdditionalUnattend
 	// Content
 	destination.Content = genruntime.ClonePointerToString(content.Content)
 
+	// ContentFromSecret
+	if content.ContentFromSecret != nil {
+		contentFromSecret := content.ContentFromSecret.Copy()
+		destination.ContentFromSecret = &contentFromSecret
+	} else {
+		destination.ContentFromSecret = nil
+	}
+
 	// PassName
 	if content.PassName != nil {
 		passName := string(*content.PassName)
@@ -20815,9 +20828,6 @@ func (content *AdditionalUnattendContent) Initialize_From_AdditionalUnattendCont
 		content.ComponentName = nil
 	}
 
-	// Content
-	content.Content = genruntime.ClonePointerToString(source.Content)
-
 	// PassName
 	if source.PassName != nil {
 		passName := genruntime.ToEnum(string(*source.PassName), passNames_Values)
@@ -20843,11 +20853,6 @@ func (content *AdditionalUnattendContent) Initialize_From_AdditionalUnattendCont
 type AdditionalUnattendContent_STATUS struct {
 	// ComponentName: The component name. Currently, the only allowable value is Microsoft-Windows-Shell-Setup.
 	ComponentName *ComponentNames_STATUS `json:"componentName,omitempty"`
-
-	// Content: Specifies the XML formatted content that is added to the unattend.xml file for the specified path and
-	// component. The XML must be less than 4KB and must include the root element for the setting or feature that is being
-	// inserted.
-	Content *string `json:"content,omitempty"`
 
 	// PassName: The pass name. Currently, the only allowable value is OobeSystem.
 	PassName *PassNames_STATUS `json:"passName,omitempty"`
@@ -20877,12 +20882,6 @@ func (content *AdditionalUnattendContent_STATUS) PopulateFromARM(owner genruntim
 		temp = string(*typedInput.ComponentName)
 		componentName := ComponentNames_STATUS(temp)
 		content.ComponentName = &componentName
-	}
-
-	// Set property "Content":
-	if typedInput.Content != nil {
-		content1 := *typedInput.Content
-		content.Content = &content1
 	}
 
 	// Set property "PassName":
@@ -20916,9 +20915,6 @@ func (content *AdditionalUnattendContent_STATUS) AssignProperties_From_Additiona
 	} else {
 		content.ComponentName = nil
 	}
-
-	// Content
-	content.Content = genruntime.ClonePointerToString(source.Content)
 
 	// PassName
 	if source.PassName != nil {
@@ -20954,9 +20950,6 @@ func (content *AdditionalUnattendContent_STATUS) AssignProperties_To_AdditionalU
 	} else {
 		destination.ComponentName = nil
 	}
-
-	// Content
-	destination.Content = genruntime.ClonePointerToString(content.Content)
 
 	// PassName
 	if content.PassName != nil {

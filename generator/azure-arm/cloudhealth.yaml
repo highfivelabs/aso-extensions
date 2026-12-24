@@ -1,0 +1,38 @@
+# Azure Monitor health models (Microsoft.CloudHealth, 2026-11-01, the newest
+# stable version): a model, its entities, relationships, signals, discovery
+# rules and authentication settings. Azure Service Operator has none of it
+# (docs/plan.md f124). Owned by a resource group and our HealthModel.
+typeFilters:
+  - action: include
+    group: cloudhealth
+    version: v20261101
+    because: the newest stable version
+  - action: prune
+    group: cloudhealth
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-11-01:
+    Healthmodel:
+      $exportAs: HealthModel
+      $supportedFrom: v0.1.0
+    Healthmodels_Authenticationsetting:
+      $exportAs: HealthModelsAuthenticationSetting
+      $supportedFrom: v0.1.0
+    Healthmodels_Discoveryrule:
+      $exportAs: HealthModelsDiscoveryRule
+      $supportedFrom: v0.1.0
+    Healthmodels_Entity:
+      $exportAs: HealthModelsEntity
+      $supportedFrom: v0.1.0
+    Healthmodels_Relationship:
+      $exportAs: HealthModelsRelationship
+      $supportedFrom: v0.1.0
+    Healthmodels_Signaldefinition:
+      $exportAs: HealthModelsSignalDefinition
+      $supportedFrom: v0.1.0
+    ManagedIdentityAuthenticationSettingProperties:
+      ManagedIdentityName:
+        $referenceType: simple # SystemAssigned, or a user-assigned identity's ARM ID
+    ResourceGraphQuerySpecification:
+      ResourceGraphQuery:
+        $referenceType: simple # the text of a query

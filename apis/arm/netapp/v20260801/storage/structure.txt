@@ -343,6 +343,143 @@ NetAppAccountsCapacityPool: Resource
     ├── Type: *string
     └── UtilizedThroughputMibps: *float64
 
+NetAppAccountsCapacityPoolsCache: Resource
+├── Owner: netapp/v20260801.NetAppAccountsCapacityPool
+├── Spec: Object (9 properties)
+│   ├── AzureName: string
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (18 properties)
+│   │   ├── CacheSubnetResourceReference: *genruntime.ResourceReference
+│   │   ├── CifsChangeNotifications: *string
+│   │   ├── EncryptionKeySource: *string
+│   │   ├── ExportPolicy: *Object (2 properties)
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Rules: Object (16 properties)[]
+│   │   │       ├── AllowedClients: *string
+│   │   │       ├── ChownMode: *string
+│   │   │       ├── Cifs: *bool
+│   │   │       ├── HasRootAccess: *bool
+│   │   │       ├── Kerberos5IReadOnly: *bool
+│   │   │       ├── Kerberos5IReadWrite: *bool
+│   │   │       ├── Kerberos5PReadOnly: *bool
+│   │   │       ├── Kerberos5PReadWrite: *bool
+│   │   │       ├── Kerberos5ReadOnly: *bool
+│   │   │       ├── Kerberos5ReadWrite: *bool
+│   │   │       ├── Nfsv3: *bool
+│   │   │       ├── Nfsv41: *bool
+│   │   │       ├── PropertyBag: genruntime.PropertyBag
+│   │   │       ├── RuleIndex: *int
+│   │   │       ├── UnixReadOnly: *bool
+│   │   │       └── UnixReadWrite: *bool
+│   │   ├── FilePath: *string
+│   │   ├── GlobalFileLocking: *string
+│   │   ├── Kerberos: *string
+│   │   ├── KeyVaultPrivateEndpointResourceReference: *genruntime.ResourceReference
+│   │   ├── Ldap: *string
+│   │   ├── LdapServerType: *string
+│   │   ├── OriginClusterInformation: *Object (5 properties)
+│   │   │   ├── PeerAddresses: string[]
+│   │   │   ├── PeerClusterName: *string
+│   │   │   ├── PeerVolumeName: *string
+│   │   │   ├── PeerVserverName: *string
+│   │   │   └── PropertyBag: genruntime.PropertyBag
+│   │   ├── PeeringSubnetResourceReference: *genruntime.ResourceReference
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── ProtocolTypes: string[]
+│   │   ├── Size: *int
+│   │   ├── SmbSettings: *Object (4 properties)
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── SmbAccessBasedEnumeration: *string
+│   │   │   ├── SmbEncryption: *string
+│   │   │   └── SmbNonBrowsable: *string
+│   │   ├── ThroughputMibps: *float64
+│   │   └── WriteBack: *string
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── Tags: map[string]string
+│   └── Zones: string[]
+└── Status: Object (11 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── Properties: *Object (26 properties)
+    │   ├── ActualThroughputMibps: *float64
+    │   ├── CacheState: *string
+    │   ├── CacheSubnetResourceId: *string
+    │   ├── CifsChangeNotifications: *string
+    │   ├── Encryption: *string
+    │   ├── EncryptionKeySource: *string
+    │   ├── ExportPolicy: *Object (2 properties)
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Rules: Object (16 properties)[]
+    │   │       ├── AllowedClients: *string
+    │   │       ├── ChownMode: *string
+    │   │       ├── Cifs: *bool
+    │   │       ├── HasRootAccess: *bool
+    │   │       ├── Kerberos5IReadOnly: *bool
+    │   │       ├── Kerberos5IReadWrite: *bool
+    │   │       ├── Kerberos5PReadOnly: *bool
+    │   │       ├── Kerberos5PReadWrite: *bool
+    │   │       ├── Kerberos5ReadOnly: *bool
+    │   │       ├── Kerberos5ReadWrite: *bool
+    │   │       ├── Nfsv3: *bool
+    │   │       ├── Nfsv41: *bool
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       ├── RuleIndex: *int
+    │   │       ├── UnixReadOnly: *bool
+    │   │       └── UnixReadWrite: *bool
+    │   ├── FileAccessLogs: *string
+    │   ├── FilePath: *string
+    │   ├── GlobalFileLocking: *string
+    │   ├── Kerberos: *string
+    │   ├── KeyVaultPrivateEndpointResourceId: *string
+    │   ├── Language: *string
+    │   ├── Ldap: *string
+    │   ├── LdapServerType: *string
+    │   ├── MaximumNumberOfFiles: *int
+    │   ├── MountTargets: Object (4 properties)[]
+    │   │   ├── IpAddress: *string
+    │   │   ├── MountTargetId: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── SmbServerFqdn: *string
+    │   ├── OriginClusterInformation: *Object (5 properties)
+    │   │   ├── PeerAddresses: string[]
+    │   │   ├── PeerClusterName: *string
+    │   │   ├── PeerVolumeName: *string
+    │   │   ├── PeerVserverName: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── PeeringSubnetResourceId: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── ProtocolTypes: string[]
+    │   ├── ProvisioningState: *string
+    │   ├── Size: *int
+    │   ├── SmbSettings: *Object (4 properties)
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── SmbAccessBasedEnumeration: *string
+    │   │   ├── SmbEncryption: *string
+    │   │   └── SmbNonBrowsable: *string
+    │   ├── ThroughputMibps: *float64
+    │   └── WriteBack: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    ├── Type: *string
+    └── Zones: string[]
+
 NetAppAccountsCapacityPoolsVolume: Resource
 ├── Owner: netapp/v20260801.NetAppAccountsCapacityPool
 ├── Spec: Object (48 properties)

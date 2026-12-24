@@ -1,0 +1,57 @@
+# Azure HorizonDB (Microsoft.HorizonDb, 2026-10-01-preview, the newest
+# version; no stable one): PostgreSQL clusters with their pools, administrators
+# and change data capture. Azure Service Operator has none of it (docs/plan.md
+# f160). Owned by a resource group and our Cluster.
+typeFilters:
+  - action: include
+    group: horizondb
+    version: v20261001preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f160)
+  - action: prune
+    group: horizondb
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-10-01-preview:
+    Cluster:
+      $exportAs: Cluster
+      $supportedFrom: v0.1.0
+    Clusters_Pool:
+      $exportAs: ClustersPool
+      $supportedFrom: v0.1.0
+    Clusters_Pools_FirewallRule:
+      $exportAs: ClustersPoolsFirewallRule
+      $supportedFrom: v0.1.0
+    Clusters_PrivateEndpointConnection:
+      $exportAs: ClustersPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    Clusters_MicrosoftEntraAdministrator:
+      $exportAs: ClustersMicrosoftEntraAdministrator
+      $supportedFrom: v0.1.0
+    Clusters_ChangeDataCaptureConfiguration:
+      $exportAs: ClustersChangeDataCaptureConfiguration
+      $supportedFrom: v0.1.0
+    Clusters_ChangeDataCaptureDestination:
+      $exportAs: ClustersChangeDataCaptureDestination
+      $supportedFrom: v0.1.0
+    Clusters_ChangeDataCaptureDestinations_IdentityAssignment:
+      $exportAs: ClustersChangeDataCaptureDestinationsIdentityAssignment
+      $supportedFrom: v0.1.0
+    ParameterGroup:
+      $exportAs: ParameterGroup
+      $supportedFrom: v0.1.0
+    # A cluster's two ways to sign in, each a kind since each has its own body, and
+    # its change data capture (f166).
+    Clusters_MicrosoftEntraAuthentication:
+      $exportAs: ClustersMicrosoftEntraAuthentication
+      $supportedFrom: v0.1.0
+    Clusters_PasswordAuthentication:
+      $exportAs: ClustersPasswordAuthentication
+      $supportedFrom: v0.1.0
+    Clusters_ChangeDataCapture:
+      $exportAs: ClustersChangeDataCapture
+      $supportedFrom: v0.1.0
+    PasswordAuthenticationProperties:
+      AdministratorLogin:
+        $importSecretMode: optional # the login is no secret, though the specification marks it as one
+      AdministratorLoginPassword:
+        $importSecretMode: required # the administrator's password

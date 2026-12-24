@@ -743,12 +743,6 @@ func (certificate *Certificate_Spec) Initialize_From_Certificate_STATUS(source *
 	// Location
 	certificate.Location = genruntime.ClonePointerToString(source.Location)
 
-	// Password
-	if source.Password != nil {
-	} else {
-		certificate.Password = nil
-	}
-
 	// ServerFarmReference
 	if source.ServerFarmId != nil {
 		serverFarmReference := genruntime.CreateResourceReferenceFromARMID(*source.ServerFarmId)
@@ -829,9 +823,6 @@ type Certificate_STATUS struct {
 
 	// Name: The name of the resource
 	Name *string `json:"name,omitempty"`
-
-	// Password: Certificate password.
-	Password *string `json:"password,omitempty"`
 
 	// PublicKeyHash: Public key hash.
 	PublicKeyHash *string `json:"publicKeyHash,omitempty"`
@@ -1068,15 +1059,6 @@ func (certificate *Certificate_STATUS) PopulateFromARM(owner genruntime.Arbitrar
 		certificate.Name = &name
 	}
 
-	// Set property "Password":
-	// copying flattened property:
-	if typedInput.Properties != nil {
-		if typedInput.Properties.Password != nil {
-			password := *typedInput.Properties.Password
-			certificate.Password = &password
-		}
-	}
-
 	// Set property "PublicKeyHash":
 	// copying flattened property:
 	if typedInput.Properties != nil {
@@ -1238,9 +1220,6 @@ func (certificate *Certificate_STATUS) AssignProperties_From_Certificate_STATUS(
 	// Name
 	certificate.Name = genruntime.ClonePointerToString(source.Name)
 
-	// Password
-	certificate.Password = genruntime.ClonePointerToString(source.Password)
-
 	// PublicKeyHash
 	certificate.PublicKeyHash = genruntime.ClonePointerToString(source.PublicKeyHash)
 
@@ -1358,9 +1337,6 @@ func (certificate *Certificate_STATUS) AssignProperties_To_Certificate_STATUS(de
 
 	// Name
 	destination.Name = genruntime.ClonePointerToString(certificate.Name)
-
-	// Password
-	destination.Password = genruntime.ClonePointerToString(certificate.Password)
 
 	// PublicKeyHash
 	destination.PublicKeyHash = genruntime.ClonePointerToString(certificate.PublicKeyHash)

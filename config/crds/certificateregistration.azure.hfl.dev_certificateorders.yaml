@@ -1,0 +1,537 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: certificateorders.certificateregistration.azure.hfl.dev
+spec:
+  group: certificateregistration.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - certificateregistration
+    kind: CertificateOrder
+    listKind: CertificateOrderList
+    plural: certificateorders
+    singular: certificateorder
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20241101
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /certificateregistration/resource-manager/Microsoft.CertificateRegistration/CertificateRegistration/stable/2024-11-01/openapi.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{certificateOrderName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              autoRenew:
+                description: |-
+                  AutoRenew: <code>true</code> if the certificate should be automatically renewed when it expires; otherwise,
+                  <code>false</code>.
+                type: boolean
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                type: string
+              certificates:
+                additionalProperties:
+                  description: Key Vault container for a certificate that is purchased
+                    through Azure.
+                  properties:
+                    keyVaultReference:
+                      description: 'KeyVaultReference: Key Vault resource Id.'
+                      properties:
+                        armId:
+                          description: |-
+                            ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                            The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                            ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                          pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                          type: string
+                        group:
+                          description: Group is the Kubernetes group of the resource.
+                          type: string
+                        kind:
+                          description: Kind is the Kubernetes kind of the resource.
+                          type: string
+                        name:
+                          description: Name is the Kubernetes name of the resource.
+                          type: string
+                      type: object
+                    keyVaultSecretName:
+                      description: 'KeyVaultSecretName: Key Vault secret name.'
+                      type: string
+                  type: object
+                description: 'Certificates: State of the Key Vault secret.'
+                type: object
+              csr:
+                description: 'Csr: Last CSR that was created for this order.'
+                type: string
+              distinguishedName:
+                description: 'DistinguishedName: Certificate distinguished name.'
+                type: string
+              keySize:
+                description: 'KeySize: Certificate key size.'
+                type: integer
+              kind:
+                description: 'Kind: Kind of resource'
+                type: string
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a resources.azure.com/ResourceGroup resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              productType:
+                description: 'ProductType: Certificate product type.'
+                enum:
+                - StandardDomainValidatedSsl
+                - StandardDomainValidatedWildCardSsl
+                type: string
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              validityInYears:
+                description: 'ValidityInYears: Duration in years (must be 1).'
+                type: integer
+            required:
+            - location
+            - owner
+            - productType
+            type: object
+          status:
+            properties:
+              appServiceCertificateNotRenewableReasons:
+                description: 'AppServiceCertificateNotRenewableReasons: Reasons why
+                  App Service Certificate is not renewable at the current moment.'
+                items:
+                  type: string
+                type: array
+              autoRenew:
+                description: |-
+                  AutoRenew: <code>true</code> if the certificate should be automatically renewed when it expires; otherwise,
+                  <code>false</code>.
+                type: boolean
+              certificates:
+                additionalProperties:
+                  description: Key Vault container for a certificate that is purchased
+                    through Azure.
+                  properties:
+                    keyVaultId:
+                      description: 'KeyVaultId: Key Vault resource Id.'
+                      type: string
+                    keyVaultSecretName:
+                      description: 'KeyVaultSecretName: Key Vault secret name.'
+                      type: string
+                    provisioningState:
+                      description: 'ProvisioningState: Status of the Key Vault secret.'
+                      type: string
+                  type: object
+                description: 'Certificates: State of the Key Vault secret.'
+                type: object
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              contact:
+                description: 'Contact: Contact info'
+                properties:
+                  email:
+                    type: string
+                  nameFirst:
+                    type: string
+                  nameLast:
+                    type: string
+                  phone:
+                    type: string
+                type: object
+              csr:
+                description: 'Csr: Last CSR that was created for this order.'
+                type: string
+              distinguishedName:
+                description: 'DistinguishedName: Certificate distinguished name.'
+                type: string
+              domainVerificationToken:
+                description: 'DomainVerificationToken: Domain verification token.'
+                type: string
+              expirationTime:
+                description: 'ExpirationTime: Certificate expiration time.'
+                type: string
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. Ex -
+                  /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+                type: string
+              intermediate:
+                description: 'Intermediate: Intermediate certificate.'
+                properties:
+                  issuer:
+                    description: 'Issuer: Certificate Issuer.'
+                    type: string
+                  notAfter:
+                    description: 'NotAfter: Date Certificate is valid to.'
+                    type: string
+                  notBefore:
+                    description: 'NotBefore: Date Certificate is valid from.'
+                    type: string
+                  rawData:
+                    description: 'RawData: Raw certificate data.'
+                    type: string
+                  serialNumber:
+                    description: 'SerialNumber: Certificate Serial Number.'
+                    type: string
+                  signatureAlgorithm:
+                    description: 'SignatureAlgorithm: Certificate Signature algorithm.'
+                    type: string
+                  subject:
+                    description: 'Subject: Certificate Subject.'
+                    type: string
+                  thumbprint:
+                    description: 'Thumbprint: Certificate Thumbprint.'
+                    type: string
+                  version:
+                    description: 'Version: Certificate Version.'
+                    type: integer
+                type: object
+              isPrivateKeyExternal:
+                description: 'IsPrivateKeyExternal: <code>true</code> if private key
+                  is external; otherwise, <code>false</code>.'
+                type: boolean
+              keySize:
+                description: 'KeySize: Certificate key size.'
+                type: integer
+              kind:
+                description: 'Kind: Kind of resource'
+                type: string
+              lastCertificateIssuanceTime:
+                description: 'LastCertificateIssuanceTime: Certificate last issuance
+                  time.'
+                type: string
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              nextAutoRenewalTimeStamp:
+                description: 'NextAutoRenewalTimeStamp: Time stamp when the certificate
+                  would be auto renewed next'
+                type: string
+              productType:
+                description: 'ProductType: Certificate product type.'
+                type: string
+              provisioningState:
+                description: 'ProvisioningState: Status of certificate order.'
+                type: string
+              root:
+                description: 'Root: Root certificate.'
+                properties:
+                  issuer:
+                    description: 'Issuer: Certificate Issuer.'
+                    type: string
+                  notAfter:
+                    description: 'NotAfter: Date Certificate is valid to.'
+                    type: string
+                  notBefore:
+                    description: 'NotBefore: Date Certificate is valid from.'
+                    type: string
+                  rawData:
+                    description: 'RawData: Raw certificate data.'
+                    type: string
+                  serialNumber:
+                    description: 'SerialNumber: Certificate Serial Number.'
+                    type: string
+                  signatureAlgorithm:
+                    description: 'SignatureAlgorithm: Certificate Signature algorithm.'
+                    type: string
+                  subject:
+                    description: 'Subject: Certificate Subject.'
+                    type: string
+                  thumbprint:
+                    description: 'Thumbprint: Certificate Thumbprint.'
+                    type: string
+                  version:
+                    description: 'Version: Certificate Version.'
+                    type: integer
+                type: object
+              serialNumber:
+                description: 'SerialNumber: Current serial number of the certificate.'
+                type: string
+              signedCertificate:
+                description: 'SignedCertificate: Signed certificate.'
+                properties:
+                  issuer:
+                    description: 'Issuer: Certificate Issuer.'
+                    type: string
+                  notAfter:
+                    description: 'NotAfter: Date Certificate is valid to.'
+                    type: string
+                  notBefore:
+                    description: 'NotBefore: Date Certificate is valid from.'
+                    type: string
+                  rawData:
+                    description: 'RawData: Raw certificate data.'
+                    type: string
+                  serialNumber:
+                    description: 'SerialNumber: Certificate Serial Number.'
+                    type: string
+                  signatureAlgorithm:
+                    description: 'SignatureAlgorithm: Certificate Signature algorithm.'
+                    type: string
+                  subject:
+                    description: 'Subject: Certificate Subject.'
+                    type: string
+                  thumbprint:
+                    description: 'Thumbprint: Certificate Thumbprint.'
+                    type: string
+                  version:
+                    description: 'Version: Certificate Version.'
+                    type: integer
+                type: object
+              status:
+                description: 'Status: Current order status.'
+                type: string
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+              validityInYears:
+                description: 'ValidityInYears: Duration in years (must be 1).'
+                type: integer
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

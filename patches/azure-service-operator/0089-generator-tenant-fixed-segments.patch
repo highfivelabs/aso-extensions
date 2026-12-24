@@ -1,0 +1,51 @@
+diff --git a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
+index 7edeb7d..c294793 100644
+--- a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
++++ b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
+@@ -1273,7 +1273,10 @@ func isTenantScopeChild(armURI string) bool {
+ 	}
+ 	parts := strings.Split(strings.Trim(armURI, "/"), "/")
+ 	// providers, namespace, type, name, type, name, ...
+-	return len(parts) >= 6 && len(parts)%2 == 0
++	// Modified by High Five Labs: a fixed pair (ASO_GENERATOR_FIXED_SEGMENTS,
++	// an Intune policy's locations/{hostName}) is no resource, so a resource
++	// below one alone is the tenant's.
++	return len(parts)-2*len(astmodel.FixedSegmentsOf(armURI)) >= 6 && len(parts)%2 == 0
+ }
+ 
+ // multiScopeURI is, when a and b are the same resource under two different
+diff --git a/v2/tools/generator/internal/jsonast/tenant_fixed_segments_test.go b/v2/tools/generator/internal/jsonast/tenant_fixed_segments_test.go
+new file mode 100644
+index 0000000..5471f8c
+--- /dev/null
++++ b/v2/tools/generator/internal/jsonast/tenant_fixed_segments_test.go
+@@ -0,0 +1,29 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++package jsonast
++
++import (
++	"testing"
++
++	. "github.com/onsi/gomega"
++
++	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/astmodel"
++)
++
++// Modified by High Five Labs: a resource below a fixed pair of a tenant's path is the tenant's, not a child.
++//
++//nolint:paralleltest // sets environment variables
++func Test_categorizeResourceScope_TenantFixedSegments(t *testing.T) {
++	g := NewGomegaWithT(t)
++	t.Setenv("ASO_GENERATOR_TENANT_CHILDREN", "1")
++	t.Setenv("ASO_GENERATOR_FIXED_SEGMENTS", "locations={operatorSpec.hostName}/iosPolicies")
++
++	intune := "/providers/Microsoft.Intune/locations/{hostName}"
++	g.Expect(categorizeResourceScope(intune + "/iosPolicies/{policyName}")).To(Equal(astmodel.ResourceScopeTenant))
++	// A child of that resource, and a pair that is not listed.
++	g.Expect(categorizeResourceScope(intune + "/iosPolicies/{policyName}/apps/{appName}")).To(Equal(astmodel.ResourceScopeResourceGroup))
++	g.Expect(categorizeResourceScope(intune + "/others/{o}")).To(Equal(astmodel.ResourceScopeResourceGroup))
++}

@@ -642,10 +642,6 @@ type WorkspaceLogger_STATUS struct {
 	// Conditions: The observed state of the resource
 	Conditions []conditions.Condition `json:"conditions,omitempty"`
 
-	// Credentials: The name and SendRule connection string of the event hub for azureEventHub logger.
-	// Instrumentation key for applicationInsights logger.
-	Credentials map[string]string `json:"credentials,omitempty"`
-
 	// Description: Logger description.
 	Description *string `json:"description,omitempty"`
 
@@ -735,17 +731,6 @@ func (logger *WorkspaceLogger_STATUS) PopulateFromARM(owner genruntime.Arbitrary
 
 	// no assignment for property "Conditions"
 
-	// Set property "Credentials":
-	// copying flattened property:
-	if typedInput.Properties != nil {
-		if typedInput.Properties.Credentials != nil {
-			logger.Credentials = make(map[string]string, len(typedInput.Properties.Credentials))
-			for key, value := range typedInput.Properties.Credentials {
-				logger.Credentials[key] = value
-			}
-		}
-	}
-
 	// Set property "Description":
 	// copying flattened property:
 	if typedInput.Properties != nil {
@@ -812,9 +797,6 @@ func (logger *WorkspaceLogger_STATUS) AssignProperties_From_WorkspaceLogger_STAT
 	// Conditions
 	logger.Conditions = genruntime.CloneSliceOfCondition(source.Conditions)
 
-	// Credentials
-	logger.Credentials = genruntime.CloneMapOfStringToString(source.Credentials)
-
 	// Description
 	logger.Description = genruntime.ClonePointerToString(source.Description)
 
@@ -858,9 +840,6 @@ func (logger *WorkspaceLogger_STATUS) AssignProperties_To_WorkspaceLogger_STATUS
 
 	// Conditions
 	destination.Conditions = genruntime.CloneSliceOfCondition(logger.Conditions)
-
-	// Credentials
-	destination.Credentials = genruntime.CloneMapOfStringToString(logger.Credentials)
 
 	// Description
 	destination.Description = genruntime.ClonePointerToString(logger.Description)

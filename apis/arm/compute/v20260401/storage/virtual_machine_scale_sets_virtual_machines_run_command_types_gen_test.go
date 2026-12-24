@@ -17,76 +17,6 @@ import (
 	"testing"
 )
 
-func Test_InstanceViewStatus_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of InstanceViewStatus_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForInstanceViewStatus_STATUS, InstanceViewStatus_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
-}
-
-// RunJSONSerializationTestForInstanceViewStatus_STATUS runs a test to see if a specific instance of InstanceViewStatus_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForInstanceViewStatus_STATUS(subject InstanceViewStatus_STATUS) string {
-	// Serialize to JSON
-	bin, err := json.Marshal(subject)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Deserialize back into memory
-	var actual InstanceViewStatus_STATUS
-	err = json.Unmarshal(bin, &actual)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for outcome
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
-// Generator of InstanceViewStatus_STATUS instances for property testing - lazily instantiated by
-// InstanceViewStatus_STATUSGenerator()
-var instanceViewStatus_STATUSGenerator gopter.Gen
-
-// InstanceViewStatus_STATUSGenerator returns a generator of InstanceViewStatus_STATUS instances for property testing.
-func InstanceViewStatus_STATUSGenerator() gopter.Gen {
-	if instanceViewStatus_STATUSGenerator != nil {
-		return instanceViewStatus_STATUSGenerator
-	}
-
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForInstanceViewStatus_STATUS(generators)
-	instanceViewStatus_STATUSGenerator = gen.Struct(reflect.TypeOf(InstanceViewStatus_STATUS{}), generators)
-
-	return instanceViewStatus_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForInstanceViewStatus_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForInstanceViewStatus_STATUS(gens map[string]gopter.Gen) {
-	gens["Code"] = gen.PtrOf(gen.AlphaString())
-	gens["DisplayStatus"] = gen.PtrOf(gen.AlphaString())
-	gens["Level"] = gen.PtrOf(gen.AlphaString())
-	gens["Message"] = gen.PtrOf(gen.AlphaString())
-	gens["Time"] = gen.PtrOf(gen.AlphaString())
-}
-
 func Test_RunCommandInputParameter_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 	t.Parallel()
 
@@ -218,7 +148,6 @@ func RunCommandInputParameter_STATUSGenerator() gopter.Gen {
 // AddIndependentPropertyGeneratorsForRunCommandInputParameter_STATUS is a factory method for creating gopter generators
 func AddIndependentPropertyGeneratorsForRunCommandInputParameter_STATUS(gens map[string]gopter.Gen) {
 	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Value"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_RunCommandManagedIdentity_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -600,7 +529,6 @@ func AddIndependentPropertyGeneratorsForVirtualMachineRunCommandScriptSource_STA
 	gens["GalleryScriptReferenceId"] = gen.PtrOf(gen.AlphaString())
 	gens["Script"] = gen.PtrOf(gen.AlphaString())
 	gens["ScriptShell"] = gen.PtrOf(gen.AlphaString())
-	gens["ScriptUri"] = gen.PtrOf(gen.AlphaString())
 }
 
 // AddRelatedPropertyGeneratorsForVirtualMachineRunCommandScriptSource_STATUS is a factory method for creating gopter generators
@@ -808,13 +736,10 @@ func VirtualMachineScaleSetsVirtualMachinesRunCommand_STATUSGenerator() gopter.G
 // AddIndependentPropertyGeneratorsForVirtualMachineScaleSetsVirtualMachinesRunCommand_STATUS is a factory method for creating gopter generators
 func AddIndependentPropertyGeneratorsForVirtualMachineScaleSetsVirtualMachinesRunCommand_STATUS(gens map[string]gopter.Gen) {
 	gens["AsyncExecution"] = gen.PtrOf(gen.Bool())
-	gens["ErrorBlobUri"] = gen.PtrOf(gen.AlphaString())
 	gens["Id"] = gen.PtrOf(gen.AlphaString())
 	gens["Location"] = gen.PtrOf(gen.AlphaString())
 	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["OutputBlobUri"] = gen.PtrOf(gen.AlphaString())
 	gens["ProvisioningState"] = gen.PtrOf(gen.AlphaString())
-	gens["RunAsPassword"] = gen.PtrOf(gen.AlphaString())
 	gens["RunAsUser"] = gen.PtrOf(gen.AlphaString())
 	gens["Tags"] = gen.MapOf(
 		gen.AlphaString(),
@@ -830,7 +755,6 @@ func AddRelatedPropertyGeneratorsForVirtualMachineScaleSetsVirtualMachinesRunCom
 	gens["InstanceView"] = gen.PtrOf(VirtualMachineRunCommandInstanceView_STATUSGenerator())
 	gens["OutputBlobManagedIdentity"] = gen.PtrOf(RunCommandManagedIdentity_STATUSGenerator())
 	gens["Parameters"] = gen.SliceOf(RunCommandInputParameter_STATUSGenerator())
-	gens["ProtectedParameters"] = gen.SliceOf(RunCommandInputParameter_STATUSGenerator())
 	gens["Source"] = gen.PtrOf(VirtualMachineRunCommandScriptSource_STATUSGenerator())
 	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }

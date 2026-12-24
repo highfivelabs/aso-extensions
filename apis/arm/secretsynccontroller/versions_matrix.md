@@ -1,0 +1,30 @@
+| Type Definitions in package "secretsynccontroller"         | v20260925preview |
+|------------------------------------------------------------|------------------|
+| APIVersion                                                 | v20260925preview |
+| AzureCloudName                                             | v20260925preview |
+| AzureCloudName_STATUS                                      | v20260925preview |
+| AzureKeyVaultSecretProviderClass                           | v20260925preview |
+| AzureKeyVaultSecretProviderClassProperties                 | v20260925preview |
+| AzureKeyVaultSecretProviderClassProperties_STATUS          | v20260925preview |
+| AzureKeyVaultSecretProviderClass_STATUS                    | v20260925preview |
+| AzureKeyVaultSecretProviderClass_Spec                      | v20260925preview |
+| AzureResourceManagerCommonTypesExtendedLocation            | v20260925preview |
+| AzureResourceManagerCommonTypesExtendedLocationType        | v20260925preview |
+| AzureResourceManagerCommonTypesExtendedLocationType_STATUS | v20260925preview |
+| AzureResourceManagerCommonTypesExtendedLocation_STATUS     | v20260925preview |
+| KubernetesSecretObjectMapping                              | v20260925preview |
+| KubernetesSecretObjectMapping_STATUS                       | v20260925preview |
+| KubernetesSecretType                                       | v20260925preview |
+| KubernetesSecretType_STATUS                                | v20260925preview |
+| ProvisioningState_STATUS                                   | v20260925preview |
+| SecretSync                                                 | v20260925preview |
+| SecretSyncCondition_STATUS                                 | v20260925preview |
+| SecretSyncProperties                                       | v20260925preview |
+| SecretSyncProperties_STATUS                                | v20260925preview |
+| SecretSyncStatus_STATUS                                    | v20260925preview |
+| SecretSync_STATUS                                          | v20260925preview |
+| SecretSync_Spec                                            | v20260925preview |
+| StatusConditionType_STATUS                                 | v20260925preview |
+| SystemData_CreatedByType_STATUS                            | v20260925preview |
+| SystemData_LastModifiedByType_STATUS                       | v20260925preview |
+| SystemData_STATUS                                          | v20260925preview |

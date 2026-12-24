@@ -10,6 +10,7 @@ no_list: true
 
 | Resource             | ARM Version | CRD Version | Supported From | Sample |
 |----------------------|-------------|-------------|----------------|--------|
+| DataBoundary         | 2024-08-01  | v20240801   | v0.1.0         | -      |
 | DeploymentScript     | 2023-08-01  | v20230801   | v0.1.0         | -      |
 | DeploymentStack      | 2025-07-01  | v20250701   | v0.1.0         | -      |
 | TagSet               | 2025-04-01  | v20250401   | v0.1.0         | -      |

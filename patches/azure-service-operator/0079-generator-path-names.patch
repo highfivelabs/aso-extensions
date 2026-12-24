@@ -1,0 +1,165 @@
+diff --git a/v2/tools/generator/internal/jsonast/path_names_test.go b/v2/tools/generator/internal/jsonast/path_names_test.go
+new file mode 100644
+index 0000000..b8a38f0
+--- /dev/null
++++ b/v2/tools/generator/internal/jsonast/path_names_test.go
+@@ -0,0 +1,57 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++package jsonast
++
++import (
++	"testing"
++
++	"github.com/go-openapi/spec"
++	. "github.com/onsi/gomega"
++)
++
++const (
++	sqlMigration = "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{sqlDbInstanceName}/providers/Microsoft.DataMigration/databaseMigrations/{targetDbName}"
++	policy       = "/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/policies/"
++)
++
++// Modified by High Five Labs: ASO_GENERATOR_PATH_NAMES names the resource of a
++// path, whatever the case and the parameters' names.
++func Test_ListedPathName(t *testing.T) {
++	g := NewGomegaWithT(t)
++
++	t.Setenv("ASO_GENERATOR_PATH_NAMES", "")
++	_, ok := listedPathName(sqlMigration)
++	g.Expect(ok).To(BeFalse())
++
++	t.Setenv("ASO_GENERATOR_PATH_NAMES", policy+"default=Policy, "+sqlMigration+"=SqlDbMigration")
++	name, ok := listedPathName(sqlMigration)
++	g.Expect(ok).To(BeTrue())
++	g.Expect(name).To(Equal("SqlDbMigration"))
++	name, _ = listedPathName("/subscriptions/{subscriptionId}/resourcegroups/{rg}/providers/Microsoft.Sql/servers/{s}/providers/Microsoft.DataMigration/databaseMigrations/{d}")
++	g.Expect(name).To(Equal("SqlDbMigration"))
++	_, ok = listedPathName(sqlMigration + "/cancel")
++	g.Expect(ok).To(BeFalse())
++}
++
++// A path under another provider's resource is an extension of that resource.
++func Test_ExtensionURI(t *testing.T) {
++	g := NewGomegaWithT(t)
++	g.Expect(extensionURI(sqlMigration)).To(Equal("/{scope}/providers/Microsoft.DataMigration/databaseMigrations/{targetDbName}"))
++	g.Expect(extensionURI(policy + "default")).To(Equal(policy + "default"))
++}
++
++// The PUT of a fixed name is read with the GET of any name beside it, and with
++// no other GET.
++func Test_GetOfAnyName(t *testing.T) {
++	g := NewGomegaWithT(t)
++	get := &spec.Operation{}
++	item := func(path string) map[string]spec.PathItem {
++		return map[string]spec.PathItem{path: {PathItemProps: spec.PathItemProps{Get: get}}}
++	}
++	g.Expect(getOfAnyName(item(policy+"{policyName}"), policy+"default")).To(BeIdenticalTo(get))
++	g.Expect(getOfAnyName(item(policy+"other"), policy+"default")).To(BeNil())
++	g.Expect(getOfAnyName(item("/providers/Microsoft.Billing/policies/{policyName}"), policy+"default")).To(BeNil())
++}
+diff --git a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
+index e9c5794..380dcba 100644
+--- a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
++++ b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
+@@ -139,6 +139,12 @@ func (extractor *SwaggerTypeExtractor) ExtractResourceTypes(ctx context.Context,
+ 	}
+ 
+ 	for rawOperationPath, op := range extractor.swagger.Paths.Paths {
++		// Modified by High Five Labs: a path listed in ASO_GENERATOR_PATH_NAMES
++		// that has a PUT and no GET is read with the GET of any name.
++		if _, listed := listedPathName(rawOperationPath); listed && op.Put != nil && op.Get == nil && op.Head == nil {
++			op.Get = getOfAnyName(extractor.swagger.Paths.Paths, rawOperationPath)
++		}
++
+ 		// a resource must have a PUT and one of GET or HEAD
+ 		if op.Put == nil || (op.Get == nil && op.Head == nil) {
+ 			continue
+@@ -302,6 +308,12 @@ func (extractor *SwaggerTypeExtractor) extractOneResourceType(
+ 			fmt.Printf("generated nil resourceStatus for %s\n", resourceName)
+ 			return nil
+ 		}
++		// Modified by High Five Labs: a listed path under a resource of another
++		// provider is an extension resource.
++		if _, listed := listedPathName(operationPath); listed {
++			operationPath = extensionURI(operationPath)
++		}
++
+ 		result.ResourceDefinitions[resourceName] = ResourceDefinition{
+ 			SourceFile:          extractor.swaggerPath,
+ 			SpecType:            resourceSpec,
+@@ -827,6 +839,11 @@ func (extractor *SwaggerTypeExtractor) resourceNameFromOperationPath(operationPa
+ 		return "", astmodel.InternalTypeName{}, eris.Wrapf(err, "unable to infer name from path %q", operationPath)
+ 	}
+ 
++	// Modified by High Five Labs: a listed path has the name the list gives it.
++	if listed, ok := listedPathName(operationPath); ok {
++		name = listed
++	}
++
+ 	return group + "/" + resource, astmodel.MakeInternalTypeName(extractor.outputPackage, name), nil
+ }
+ 
+@@ -1273,6 +1290,59 @@ func multiScopeURI(a, b string) (string, bool) {
+ 
+ var urlParameterRegex = regexp.MustCompile(`\{.*?}`)
+ 
++// canonicalPath is path in lower case with its parameters' names left out.
++func canonicalPath(path string) string {
++	return strings.ToLower(urlParameterRegex.ReplaceAllString(path, "{}"))
++}
++
++// listedPathName is the name ASO_GENERATOR_PATH_NAMES gives the resource at
++// operationPath, if it is listed there: PATH=Name pairs separated by commas,
++// the parameters' names and the case of a path aside (Modified by High Five
++// Labs). A spec may define one ARM type with a different body under each
++// parent (a database migration under a SQL server, a managed instance, a SQL
++// virtual machine and a Cosmos DB account), which the generator refuses as a
++// resource defined differently; with a name each it makes a kind of each. Two
++// paths with the same body may have the same name.
++func listedPathName(operationPath string) (string, bool) {
++	for _, entry := range strings.Split(os.Getenv("ASO_GENERATOR_PATH_NAMES"), ",") {
++		path, name, ok := strings.Cut(strings.TrimSpace(entry), "=")
++		if ok && canonicalPath(path) == canonicalPath(operationPath) {
++			return name, true
++		}
++	}
++
++	return "", false
++}
++
++// getOfAnyName is the GET of the path that is rawOperationPath with a
++// parameter for its last segment, or nil: a spec may define the PUT of
++// policies/default and the GET of policies/{policyName} (Modified by High
++// Five Labs).
++func getOfAnyName(paths map[string]spec.PathItem, rawOperationPath string) *spec.Operation {
++	want := canonicalPath(rawOperationPath[:strings.LastIndex(rawOperationPath, "/")+1] + "{name}")
++	for path, op := range paths {
++		if op.Get != nil && canonicalPath(path) == want {
++			return op.Get
++		}
++	}
++
++	return nil
++}
++
++// extensionURI is /{scope}/providers/... for the URI of a resource under a
++// resource of another provider, and armURI itself for any other (Modified by
++// High Five Labs).
++func extensionURI(armURI string) string {
++	const marker = "/providers/"
++	lower := strings.ToLower(armURI)
++	first, last := strings.Index(lower, marker), strings.LastIndex(lower, marker)
++	if first == last {
++		return armURI
++	}
++
++	return "/{scope}" + armURI[last:]
++}
++
+ // SkippedPath is whether rawOperationPath is one of the paths, separated by
+ // commas, in ASO_GENERATOR_SKIP_PATHS (Modified by High Five Labs). A spec
+ // may define one resource with a different body at some of its scopes (a

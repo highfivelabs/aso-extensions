@@ -186,7 +186,6 @@ type FileSharesPrivateEndpointConnection_Spec struct {
 	Owner                             *genruntime.KnownResourceReference `group:"fileshares.azure.hfl.dev" json:"owner,omitempty" kind:"FileShare"`
 	PrivateLinkServiceConnectionState *PrivateLinkServiceConnectionState `json:"privateLinkServiceConnectionState,omitempty"`
 	PropertyBag                       genruntime.PropertyBag             `json:"$propertyBag,omitempty"`
-	ProvisioningState                 *string                            `json:"provisioningState,omitempty"`
 }
 
 var _ genruntime.ConvertibleSpec = &FileSharesPrivateEndpointConnection_Spec{}

@@ -3,6 +3,7 @@
 // Licensed under the MIT license.
 package arm
 
+// Represents a devcenter resource.
 type DevCenter_STATUS struct {
 	// Id: Fully qualified resource ID for the resource. E.g.
 	// "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"

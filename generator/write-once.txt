@@ -1,6 +1,43 @@
 # ARM types Azure cannot change after create, whose every spec property is
 # write-once (patches/azure-service-operator/0041, ASO_GENERATOR_WRITE_ONCE):
 # a CEL rule per property refuses adding, removing or changing it on update
-# (owner and azureName have their own rules; operatorSpec may change).
+# (owner and azureName have their own rules; operatorSpec may change, and so may
+# tags, through Azure's tag API, patch 0096: a kind listed here that has tags must
+# be an extensions.CreatedOnce).
 # A packet capture starts when it is made and takes no change (docs/plan.md f98).
 Microsoft.Network/networkWatchers/packetCaptures
+# Azure's spec: a PUT of an Edge Hardware Center address or order item cannot
+# update it, and making an order item orders hardware (docs/plan.md f137).
+Microsoft.EdgeOrder/addresses
+Microsoft.EdgeOrder/orderItems
+# Azure's spec: a PUT of a Data Box job cannot update it, and making one orders
+# a device (docs/plan.md f140).
+Microsoft.DataBox/jobs
+# A PostgreSQL migration starts when it is made, and another PUT could start it again (docs/plan.md f147).
+Microsoft.DBforPostgreSQL/flexibleServers/migrations
+# Making a reservation or a savings plan buys it, and another PUT could buy again (docs/plan.md f149).
+Microsoft.BillingBenefits/reservationOrderAliases
+Microsoft.BillingBenefits/savingsPlanOrderAliases
+# Making a Service Bus migration starts it, and another PUT could start one again (docs/plan.md f150).
+Microsoft.ServiceBus/namespaces/migrationConfigurations
+# A PUT starts a move between caches, and another PUT could start it again (docs/plan.md f151).
+Microsoft.Cache/redisEnterprise/migrations
+# Making a backup backs the server up now, and another PUT would replace what it holds (docs/plan.md f151).
+Microsoft.DBforMySQL/flexibleServers/backups
+Microsoft.DBforMySQL/flexibleServers/backupsV2
+Microsoft.DBforPostgreSQL/flexibleServers/backups
+# Making a rollout starts it, and another PUT could start it again (docs/plan.md f152).
+Microsoft.ProviderHub/providerRegistrations/customRollouts
+Microsoft.ProviderHub/providerRegistrations/defaultRollouts
+# A database migration starts when it is made, and another PUT could start it again (docs/plan.md f155).
+Microsoft.DataMigration/databaseMigrations
+# A build runs when it is made, and another PUT could start it again (docs/plan.md f157).
+Microsoft.App/builders/builds
+# A validation run starts when it is made, and another PUT could start it again (docs/plan.md f163).
+Microsoft.PlatformValidation/cloudValidations/validationExecutionPlans/executionPlanRuns
+# A bulk launch makes virtual machines when it is made, and another PUT could start it again (docs/plan.md f164).
+Microsoft.ComputeBulkActions/locations/launchBulkInstancesOperations
+# Azure's spec: a PUT creates an HDInsight cluster or application; no PUT changes
+# one (docs/plan.md f165).
+Microsoft.HDInsight/clusters
+Microsoft.HDInsight/clusters/applications

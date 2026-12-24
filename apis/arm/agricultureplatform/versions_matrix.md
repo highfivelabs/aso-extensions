@@ -1,0 +1,35 @@
+| Type Definitions in package "agricultureplatform" | v20240601preview |
+|---------------------------------------------------|------------------|
+| APIVersion                                        | v20240601preview |
+| AgriService                                       | v20240601preview |
+| AgriServiceConfig_STATUS                          | v20240601preview |
+| AgriServiceResourceProperties                     | v20240601preview |
+| AgriServiceResourceProperties_STATUS              | v20240601preview |
+| AgriService_STATUS                                | v20240601preview |
+| AgriService_Spec                                  | v20240601preview |
+| AuthCredentialsKind                               | v20240601preview |
+| AuthCredentialsKind_STATUS                        | v20240601preview |
+| DataConnectorCredentialMap                        | v20240601preview |
+| DataConnectorCredentialMap_STATUS                 | v20240601preview |
+| DataConnectorCredentials                          | v20240601preview |
+| DataConnectorCredentials_STATUS                   | v20240601preview |
+| InstalledSolutionMap                              | v20240601preview |
+| InstalledSolutionMap_STATUS                       | v20240601preview |
+| ManagedOnBehalfOfConfiguration_STATUS             | v20240601preview |
+| ManagedServiceIdentity                            | v20240601preview |
+| ManagedServiceIdentityType                        | v20240601preview |
+| ManagedServiceIdentityType_STATUS                 | v20240601preview |
+| ManagedServiceIdentity_STATUS                     | v20240601preview |
+| MoboBrokerResource_STATUS                         | v20240601preview |
+| ProvisioningState_STATUS                          | v20240601preview |
+| Sku                                               | v20240601preview |
+| SkuTier                                           | v20240601preview |
+| SkuTier_STATUS                                    | v20240601preview |
+| Sku_STATUS                                        | v20240601preview |
+| Solution                                          | v20240601preview |
+| Solution_STATUS                                   | v20240601preview |
+| SystemData_CreatedByType_STATUS                   | v20240601preview |
+| SystemData_LastModifiedByType_STATUS              | v20240601preview |
+| SystemData_STATUS                                 | v20240601preview |
+| UserAssignedIdentityDetails                       | v20240601preview |
+| UserAssignedIdentity_STATUS                       | v20240601preview |

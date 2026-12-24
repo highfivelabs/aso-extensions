@@ -1,0 +1,23 @@
+# Enterprise Knowledge Graph services (Microsoft.EnterpriseKnowledgeGraph,
+# 2018-12-03, the only version). Azure Service Operator has none of it
+# (docs/plan.md f166). Owned by a resource group.
+typeFilters:
+  - action: include
+    group: enterpriseknowledgegraph
+    version: v20181203
+    because: the only version
+  - action: prune
+    group: enterpriseknowledgegraph
+    because: every other version is left alone
+typeTransformers:
+  - group: enterpriseknowledgegraph
+    version: v20181203
+    name: EnterpriseKnowledgeGraphProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+groupModelConfiguration:
+  2018-12-03:
+    Service:
+      $exportAs: Service
+      $supportedFrom: v0.1.0

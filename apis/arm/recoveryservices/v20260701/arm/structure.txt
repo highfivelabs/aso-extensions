@@ -3130,6 +3130,277 @@ VaultsBackupPolicy_Spec: Object (5 properties)
 │                   └── ScheduleRunTimes: string[]
 └── Tags: map[string]string
 
+VaultsBackupProtectionIntent_STATUS: Object (8 properties)
+├── ETag: *string
+├── Id: *string
+├── Location: *string
+├── Name: *string
+├── Properties: *Object (5 properties)
+│   ├── AzureResourceItem: *Object (7 properties)
+│   │   ├── BackupManagementType: *Enum (9 values)
+│   │   │   ├── "AzureBackupServer"
+│   │   │   ├── "AzureIaasVM"
+│   │   │   ├── "AzureSql"
+│   │   │   ├── "AzureStorage"
+│   │   │   ├── "AzureWorkload"
+│   │   │   ├── "DPM"
+│   │   │   ├── "DefaultBackup"
+│   │   │   ├── "Invalid"
+│   │   │   └── "MAB"
+│   │   ├── FriendlyName: *string
+│   │   ├── ItemId: *string
+│   │   ├── PolicyId: *string
+│   │   ├── ProtectionIntentItemType: Enum (1 value)
+│   │   │   └── "AzureResourceItem"
+│   │   ├── ProtectionState: *Enum (5 values)
+│   │   │   ├── "Invalid"
+│   │   │   ├── "NotProtected"
+│   │   │   ├── "Protected"
+│   │   │   ├── "Protecting"
+│   │   │   └── "ProtectionFailed"
+│   │   └── SourceResourceId: *string
+│   ├── AzureWorkloadAutoProtectionIntent: *Object (6 properties)
+│   │   ├── BackupManagementType: *Enum (9 values)
+│   │   │   ├── "AzureBackupServer"
+│   │   │   ├── "AzureIaasVM"
+│   │   │   ├── "AzureSql"
+│   │   │   ├── "AzureStorage"
+│   │   │   ├── "AzureWorkload"
+│   │   │   ├── "DPM"
+│   │   │   ├── "DefaultBackup"
+│   │   │   ├── "Invalid"
+│   │   │   └── "MAB"
+│   │   ├── ItemId: *string
+│   │   ├── PolicyId: *string
+│   │   ├── ProtectionIntentItemType: Enum (1 value)
+│   │   │   └── "AzureWorkloadAutoProtectionIntent"
+│   │   ├── ProtectionState: *Enum (5 values)
+│   │   │   ├── "Invalid"
+│   │   │   ├── "NotProtected"
+│   │   │   ├── "Protected"
+│   │   │   ├── "Protecting"
+│   │   │   └── "ProtectionFailed"
+│   │   └── SourceResourceId: *string
+│   ├── AzureWorkloadContainerAutoProtectionIntent: *Object (6 properties)
+│   │   ├── BackupManagementType: *Enum (9 values)
+│   │   │   ├── "AzureBackupServer"
+│   │   │   ├── "AzureIaasVM"
+│   │   │   ├── "AzureSql"
+│   │   │   ├── "AzureStorage"
+│   │   │   ├── "AzureWorkload"
+│   │   │   ├── "DPM"
+│   │   │   ├── "DefaultBackup"
+│   │   │   ├── "Invalid"
+│   │   │   └── "MAB"
+│   │   ├── ItemId: *string
+│   │   ├── PolicyId: *string
+│   │   ├── ProtectionIntentItemType: Enum (1 value)
+│   │   │   └── "AzureWorkloadContainerAutoProtectionIntent"
+│   │   ├── ProtectionState: *Enum (5 values)
+│   │   │   ├── "Invalid"
+│   │   │   ├── "NotProtected"
+│   │   │   ├── "Protected"
+│   │   │   ├── "Protecting"
+│   │   │   └── "ProtectionFailed"
+│   │   └── SourceResourceId: *string
+│   ├── AzureWorkloadSQLAutoProtectionIntent: *Object (7 properties)
+│   │   ├── BackupManagementType: *Enum (9 values)
+│   │   │   ├── "AzureBackupServer"
+│   │   │   ├── "AzureIaasVM"
+│   │   │   ├── "AzureSql"
+│   │   │   ├── "AzureStorage"
+│   │   │   ├── "AzureWorkload"
+│   │   │   ├── "DPM"
+│   │   │   ├── "DefaultBackup"
+│   │   │   ├── "Invalid"
+│   │   │   └── "MAB"
+│   │   ├── ItemId: *string
+│   │   ├── PolicyId: *string
+│   │   ├── ProtectionIntentItemType: Enum (1 value)
+│   │   │   └── "AzureWorkloadSQLAutoProtectionIntent"
+│   │   ├── ProtectionState: *Enum (5 values)
+│   │   │   ├── "Invalid"
+│   │   │   ├── "NotProtected"
+│   │   │   ├── "Protected"
+│   │   │   ├── "Protecting"
+│   │   │   └── "ProtectionFailed"
+│   │   ├── SourceResourceId: *string
+│   │   └── WorkloadItemType: *Enum (8 values)
+│   │       ├── "Invalid"
+│   │       ├── "SAPAseDatabase"
+│   │       ├── "SAPAseSystem"
+│   │       ├── "SAPHanaDBInstance"
+│   │       ├── "SAPHanaDatabase"
+│   │       ├── "SAPHanaSystem"
+│   │       ├── "SQLDataBase"
+│   │       └── "SQLInstance"
+│   └── RecoveryServiceVaultItem: *Object (6 properties)
+│       ├── BackupManagementType: *Enum (9 values)
+│       │   ├── "AzureBackupServer"
+│       │   ├── "AzureIaasVM"
+│       │   ├── "AzureSql"
+│       │   ├── "AzureStorage"
+│       │   ├── "AzureWorkload"
+│       │   ├── "DPM"
+│       │   ├── "DefaultBackup"
+│       │   ├── "Invalid"
+│       │   └── "MAB"
+│       ├── ItemId: *string
+│       ├── PolicyId: *string
+│       ├── ProtectionIntentItemType: Enum (1 value)
+│       │   └── "RecoveryServiceVaultItem"
+│       ├── ProtectionState: *Enum (5 values)
+│       │   ├── "Invalid"
+│       │   ├── "NotProtected"
+│       │   ├── "Protected"
+│       │   ├── "Protecting"
+│       │   └── "ProtectionFailed"
+│       └── SourceResourceId: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+├── Tags: map[string]string
+└── Type: *string
+
+VaultsBackupProtectionIntent_Spec: Object (5 properties)
+├── ETag: *string
+├── Location: *string
+├── Name: string
+├── Properties: *Object (5 properties)
+│   ├── AzureResourceItem: *Object (7 properties)
+│   │   ├── BackupManagementType: *Enum (9 values)
+│   │   │   ├── "AzureBackupServer"
+│   │   │   ├── "AzureIaasVM"
+│   │   │   ├── "AzureSql"
+│   │   │   ├── "AzureStorage"
+│   │   │   ├── "AzureWorkload"
+│   │   │   ├── "DPM"
+│   │   │   ├── "DefaultBackup"
+│   │   │   ├── "Invalid"
+│   │   │   └── "MAB"
+│   │   ├── FriendlyName: *string
+│   │   ├── ItemId: *string
+│   │   ├── PolicyId: *string
+│   │   ├── ProtectionIntentItemType: Enum (1 value)
+│   │   │   └── "AzureResourceItem"
+│   │   ├── ProtectionState: *Enum (5 values)
+│   │   │   ├── "Invalid"
+│   │   │   ├── "NotProtected"
+│   │   │   ├── "Protected"
+│   │   │   ├── "Protecting"
+│   │   │   └── "ProtectionFailed"
+│   │   └── SourceResourceId: *string
+│   ├── AzureWorkloadAutoProtectionIntent: *Object (6 properties)
+│   │   ├── BackupManagementType: *Enum (9 values)
+│   │   │   ├── "AzureBackupServer"
+│   │   │   ├── "AzureIaasVM"
+│   │   │   ├── "AzureSql"
+│   │   │   ├── "AzureStorage"
+│   │   │   ├── "AzureWorkload"
+│   │   │   ├── "DPM"
+│   │   │   ├── "DefaultBackup"
+│   │   │   ├── "Invalid"
+│   │   │   └── "MAB"
+│   │   ├── ItemId: *string
+│   │   ├── PolicyId: *string
+│   │   ├── ProtectionIntentItemType: Enum (1 value)
+│   │   │   └── "AzureWorkloadAutoProtectionIntent"
+│   │   ├── ProtectionState: *Enum (5 values)
+│   │   │   ├── "Invalid"
+│   │   │   ├── "NotProtected"
+│   │   │   ├── "Protected"
+│   │   │   ├── "Protecting"
+│   │   │   └── "ProtectionFailed"
+│   │   └── SourceResourceId: *string
+│   ├── AzureWorkloadContainerAutoProtectionIntent: *Object (6 properties)
+│   │   ├── BackupManagementType: *Enum (9 values)
+│   │   │   ├── "AzureBackupServer"
+│   │   │   ├── "AzureIaasVM"
+│   │   │   ├── "AzureSql"
+│   │   │   ├── "AzureStorage"
+│   │   │   ├── "AzureWorkload"
+│   │   │   ├── "DPM"
+│   │   │   ├── "DefaultBackup"
+│   │   │   ├── "Invalid"
+│   │   │   └── "MAB"
+│   │   ├── ItemId: *string
+│   │   ├── PolicyId: *string
+│   │   ├── ProtectionIntentItemType: Enum (1 value)
+│   │   │   └── "AzureWorkloadContainerAutoProtectionIntent"
+│   │   ├── ProtectionState: *Enum (5 values)
+│   │   │   ├── "Invalid"
+│   │   │   ├── "NotProtected"
+│   │   │   ├── "Protected"
+│   │   │   ├── "Protecting"
+│   │   │   └── "ProtectionFailed"
+│   │   └── SourceResourceId: *string
+│   ├── AzureWorkloadSQLAutoProtectionIntent: *Object (7 properties)
+│   │   ├── BackupManagementType: *Enum (9 values)
+│   │   │   ├── "AzureBackupServer"
+│   │   │   ├── "AzureIaasVM"
+│   │   │   ├── "AzureSql"
+│   │   │   ├── "AzureStorage"
+│   │   │   ├── "AzureWorkload"
+│   │   │   ├── "DPM"
+│   │   │   ├── "DefaultBackup"
+│   │   │   ├── "Invalid"
+│   │   │   └── "MAB"
+│   │   ├── ItemId: *string
+│   │   ├── PolicyId: *string
+│   │   ├── ProtectionIntentItemType: Enum (1 value)
+│   │   │   └── "AzureWorkloadSQLAutoProtectionIntent"
+│   │   ├── ProtectionState: *Enum (5 values)
+│   │   │   ├── "Invalid"
+│   │   │   ├── "NotProtected"
+│   │   │   ├── "Protected"
+│   │   │   ├── "Protecting"
+│   │   │   └── "ProtectionFailed"
+│   │   ├── SourceResourceId: *string
+│   │   └── WorkloadItemType: *Enum (8 values)
+│   │       ├── "Invalid"
+│   │       ├── "SAPAseDatabase"
+│   │       ├── "SAPAseSystem"
+│   │       ├── "SAPHanaDBInstance"
+│   │       ├── "SAPHanaDatabase"
+│   │       ├── "SAPHanaSystem"
+│   │       ├── "SQLDataBase"
+│   │       └── "SQLInstance"
+│   └── RecoveryServiceVaultItem: *Object (6 properties)
+│       ├── BackupManagementType: *Enum (9 values)
+│       │   ├── "AzureBackupServer"
+│       │   ├── "AzureIaasVM"
+│       │   ├── "AzureSql"
+│       │   ├── "AzureStorage"
+│       │   ├── "AzureWorkload"
+│       │   ├── "DPM"
+│       │   ├── "DefaultBackup"
+│       │   ├── "Invalid"
+│       │   └── "MAB"
+│       ├── ItemId: *string
+│       ├── PolicyId: *string
+│       ├── ProtectionIntentItemType: Enum (1 value)
+│       │   └── "RecoveryServiceVaultItem"
+│       ├── ProtectionState: *Enum (5 values)
+│       │   ├── "Invalid"
+│       │   ├── "NotProtected"
+│       │   ├── "Protected"
+│       │   ├── "Protecting"
+│       │   └── "ProtectionFailed"
+│       └── SourceResourceId: *string
+└── Tags: map[string]string
+
 VaultsBackupResourceGuardProxy_STATUS: Object (8 properties)
 ├── ETag: *string
 ├── Id: *string
@@ -7661,6 +7932,34 @@ VaultsReplicationRecoveryServicesProvider_Spec: Object (2 properties)
         ├── Audience: *string
         ├── ObjectId: *string
         └── TenantId: *string
+
+VaultsReplicationStorageClassificationMapping_STATUS: Object (6 properties)
+├── Id: *string
+├── Location: *string
+├── Name: *string
+├── Properties: *Object (1 property)
+│   └── TargetStorageClassificationId: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+VaultsReplicationStorageClassificationMapping_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (1 property)
+    └── TargetStorageClassificationId: *string
 
 VaultsReplicationVaultSetting_STATUS: Object (6 properties)
 ├── Id: *string

@@ -11445,9 +11445,11 @@ func (types *TIDataConnectorDataTypes_STATUS) AssignProperties_To_TIDataConnecto
 }
 
 type ApiKeyAuthModel struct {
-	// +kubebuilder:validation:Required
 	// ApiKey: API Key for the user secret key credential
-	ApiKey *string `json:"apiKey,omitempty"`
+	ApiKey *string `json:"apiKey,omitempty" optionalSecretPair:"ApiKey"`
+
+	// ApiKeyFromSecret: API Key for the user secret key credential
+	ApiKeyFromSecret *genruntime.SecretReference `json:"apiKeyFromSecret,omitempty" optionalSecretPair:"ApiKey"`
 
 	// ApiKeyIdentifier: API Key Identifier
 	ApiKeyIdentifier *string `json:"apiKeyIdentifier,omitempty"`
@@ -11476,6 +11478,14 @@ func (model *ApiKeyAuthModel) ConvertToARM(resolved genruntime.ConvertToARMResol
 	// Set property "ApiKey":
 	if model.ApiKey != nil {
 		apiKey := *model.ApiKey
+		result.ApiKey = &apiKey
+	}
+	if model.ApiKeyFromSecret != nil {
+		apiKeySecret, err := resolved.ResolvedSecrets.Lookup(*model.ApiKeyFromSecret)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property ApiKey")
+		}
+		apiKey := apiKeySecret
 		result.ApiKey = &apiKey
 	}
 
@@ -11526,6 +11536,8 @@ func (model *ApiKeyAuthModel) PopulateFromARM(owner genruntime.ArbitraryOwnerRef
 		model.ApiKey = &apiKey
 	}
 
+	// no assignment for property "ApiKeyFromSecret"
+
 	// Set property "ApiKeyIdentifier":
 	if typedInput.ApiKeyIdentifier != nil {
 		apiKeyIdentifier := *typedInput.ApiKeyIdentifier
@@ -11560,6 +11572,14 @@ func (model *ApiKeyAuthModel) AssignProperties_From_ApiKeyAuthModel(source *stor
 
 	// ApiKey
 	model.ApiKey = genruntime.ClonePointerToString(source.ApiKey)
+
+	// ApiKeyFromSecret
+	if source.ApiKeyFromSecret != nil {
+		apiKeyFromSecret := source.ApiKeyFromSecret.Copy()
+		model.ApiKeyFromSecret = &apiKeyFromSecret
+	} else {
+		model.ApiKeyFromSecret = nil
+	}
 
 	// ApiKeyIdentifier
 	model.ApiKeyIdentifier = genruntime.ClonePointerToString(source.ApiKeyIdentifier)
@@ -11596,6 +11616,14 @@ func (model *ApiKeyAuthModel) AssignProperties_To_ApiKeyAuthModel(destination *s
 	// ApiKey
 	destination.ApiKey = genruntime.ClonePointerToString(model.ApiKey)
 
+	// ApiKeyFromSecret
+	if model.ApiKeyFromSecret != nil {
+		apiKeyFromSecret := model.ApiKeyFromSecret.Copy()
+		destination.ApiKeyFromSecret = &apiKeyFromSecret
+	} else {
+		destination.ApiKeyFromSecret = nil
+	}
+
 	// ApiKeyIdentifier
 	destination.ApiKeyIdentifier = genruntime.ClonePointerToString(model.ApiKeyIdentifier)
 
@@ -11630,9 +11658,6 @@ func (model *ApiKeyAuthModel) AssignProperties_To_ApiKeyAuthModel(destination *s
 }
 
 type ApiKeyAuthModel_STATUS struct {
-	// ApiKey: API Key for the user secret key credential
-	ApiKey *string `json:"apiKey,omitempty"`
-
 	// ApiKeyIdentifier: API Key Identifier
 	ApiKeyIdentifier *string `json:"apiKeyIdentifier,omitempty"`
 
@@ -11658,12 +11683,6 @@ func (model *ApiKeyAuthModel_STATUS) PopulateFromARM(owner genruntime.ArbitraryO
 	typedInput, ok := armInput.(arm.ApiKeyAuthModel_STATUS)
 	if !ok {
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.ApiKeyAuthModel_STATUS, got %T", armInput)
-	}
-
-	// Set property "ApiKey":
-	if typedInput.ApiKey != nil {
-		apiKey := *typedInput.ApiKey
-		model.ApiKey = &apiKey
 	}
 
 	// Set property "ApiKeyIdentifier":
@@ -11698,9 +11717,6 @@ func (model *ApiKeyAuthModel_STATUS) PopulateFromARM(owner genruntime.ArbitraryO
 // AssignProperties_From_ApiKeyAuthModel_STATUS populates our ApiKeyAuthModel_STATUS from the provided source ApiKeyAuthModel_STATUS
 func (model *ApiKeyAuthModel_STATUS) AssignProperties_From_ApiKeyAuthModel_STATUS(source *storage.ApiKeyAuthModel_STATUS) error {
 
-	// ApiKey
-	model.ApiKey = genruntime.ClonePointerToString(source.ApiKey)
-
 	// ApiKeyIdentifier
 	model.ApiKeyIdentifier = genruntime.ClonePointerToString(source.ApiKeyIdentifier)
 
@@ -11732,9 +11748,6 @@ func (model *ApiKeyAuthModel_STATUS) AssignProperties_From_ApiKeyAuthModel_STATU
 func (model *ApiKeyAuthModel_STATUS) AssignProperties_To_ApiKeyAuthModel_STATUS(destination *storage.ApiKeyAuthModel_STATUS) error {
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
-
-	// ApiKey
-	destination.ApiKey = genruntime.ClonePointerToString(model.ApiKey)
 
 	// ApiKeyIdentifier
 	destination.ApiKeyIdentifier = genruntime.ClonePointerToString(model.ApiKeyIdentifier)
@@ -13473,9 +13486,6 @@ type JwtAuthModel_STATUS struct {
 	// Form URL encoded request (header Content-Type = application/x-www-form-urlencoded).
 	IsJsonRequest *bool `json:"isJsonRequest,omitempty"`
 
-	// Password: The password
-	Password map[string]string `json:"password,omitempty"`
-
 	// QueryParameters: The custom query parameter we want to add once we send request to token endpoint.
 	QueryParameters map[string]string `json:"queryParameters,omitempty"`
 
@@ -13526,14 +13536,6 @@ func (model *JwtAuthModel_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwne
 	if typedInput.IsJsonRequest != nil {
 		isJsonRequest := *typedInput.IsJsonRequest
 		model.IsJsonRequest = &isJsonRequest
-	}
-
-	// Set property "Password":
-	if typedInput.Password != nil {
-		model.Password = make(map[string]string, len(typedInput.Password))
-		for key, value := range typedInput.Password {
-			model.Password[key] = value
-		}
 	}
 
 	// Set property "QueryParameters":
@@ -13597,9 +13599,6 @@ func (model *JwtAuthModel_STATUS) AssignProperties_From_JwtAuthModel_STATUS(sour
 		model.IsJsonRequest = nil
 	}
 
-	// Password
-	model.Password = genruntime.CloneMapOfStringToString(source.Password)
-
 	// QueryParameters
 	model.QueryParameters = genruntime.CloneMapOfStringToString(source.QueryParameters)
 
@@ -13648,9 +13647,6 @@ func (model *JwtAuthModel_STATUS) AssignProperties_To_JwtAuthModel_STATUS(destin
 	} else {
 		destination.IsJsonRequest = nil
 	}
-
-	// Password
-	destination.Password = genruntime.CloneMapOfStringToString(model.Password)
 
 	// QueryParameters
 	destination.QueryParameters = genruntime.CloneMapOfStringToString(model.QueryParameters)
@@ -15472,9 +15468,6 @@ type SessionAuthModel_STATUS struct {
 	// IsPostPayloadJson: Indicating whether API key is set in HTTP POST payload.
 	IsPostPayloadJson *bool `json:"isPostPayloadJson,omitempty"`
 
-	// Password: The password attribute name.
-	Password map[string]string `json:"password,omitempty"`
-
 	// QueryParameters: Query parameters to session service endpoint.
 	QueryParameters map[string]v1.JSON `json:"queryParameters,omitempty"`
 
@@ -15520,14 +15513,6 @@ func (model *SessionAuthModel_STATUS) PopulateFromARM(owner genruntime.Arbitrary
 	if typedInput.IsPostPayloadJson != nil {
 		isPostPayloadJson := *typedInput.IsPostPayloadJson
 		model.IsPostPayloadJson = &isPostPayloadJson
-	}
-
-	// Set property "Password":
-	if typedInput.Password != nil {
-		model.Password = make(map[string]string, len(typedInput.Password))
-		for key, value := range typedInput.Password {
-			model.Password[key] = value
-		}
 	}
 
 	// Set property "QueryParameters":
@@ -15589,9 +15574,6 @@ func (model *SessionAuthModel_STATUS) AssignProperties_From_SessionAuthModel_STA
 		model.IsPostPayloadJson = nil
 	}
 
-	// Password
-	model.Password = genruntime.CloneMapOfStringToString(source.Password)
-
 	// QueryParameters
 	if source.QueryParameters != nil {
 		queryParameterMap := make(map[string]v1.JSON, len(source.QueryParameters))
@@ -15643,9 +15625,6 @@ func (model *SessionAuthModel_STATUS) AssignProperties_To_SessionAuthModel_STATU
 	} else {
 		destination.IsPostPayloadJson = nil
 	}
-
-	// Password
-	destination.Password = genruntime.CloneMapOfStringToString(model.Password)
 
 	// QueryParameters
 	if model.QueryParameters != nil {

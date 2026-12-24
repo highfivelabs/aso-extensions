@@ -69,3 +69,11 @@ groupModelConfiguration:
     LinuxProfileProperties_Ssh_PublicKeys:
       KeyData:
         $importSecretMode: never # a public key
+    # The versions and the machine sizes an Azure Local offers, listed once these are
+    # made for its custom location (f166).
+    KubernetesVersion:
+      $exportAs: KubernetesVersion
+      $supportedFrom: v0.1.0
+    Skus:
+      $exportAs: Skus
+      $supportedFrom: v0.1.0

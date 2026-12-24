@@ -13,12 +13,22 @@
 typeFilters:
   - action: include
     group: machinelearningservices
+    version: v20200901preview
+    because: the only version with labeling jobs (docs/plan.md f166)
+  - action: include
+    group: machinelearningservices
     version: v20260901
     because: the newest stable version
   - action: prune
     group: machinelearningservices
     because: every other version is left alone (ASO has the workspace, registry, computes and connections)
 typeTransformers:
+  - group: machinelearningservices
+    version: v20200901preview
+    name: LabelClass;LabelClass_STATUS
+    property: Subclasses
+    remove: true
+    because: a label class holds classes again, which a CRD's schema cannot express; a project's labels are one level deep here (f166)
   - group: machinelearningservices
     version: v20260901
     name: AccountKeyDatastoreCredentials_STATUS;CertificateDatastoreCredentials_STATUS;SasDatastoreCredentials_STATUS;ServicePrincipalDatastoreCredentials_STATUS
@@ -256,3 +266,18 @@ groupModelConfiguration:
     ManagedIdentity:
       ResourceId:
         $referenceType: arm # a user-assigned identity (ASO's UserAssignedIdentity, or an ARM ID)
+    # A model bought through Azure Marketplace, for a serverless endpoint (f151).
+    Workspaces_MarketplaceSubscription:
+      $exportAs: WorkspacesMarketplaceSubscription
+      $supportedFrom: v0.1.0
+    MarketplaceSubscriptionProperties:
+      ModelId:
+        $referenceType: simple # a model of a registry, azureml://...
+  2020-09-01-preview:
+    # A data labeling project. Only this version has it (f166).
+    Workspaces_LabelingJob:
+      $exportAs: WorkspacesLabelingJob
+      $supportedFrom: v0.1.0
+    ComputeBinding:
+      ComputeId:
+        $referenceType: arm # a compute of the workspace

@@ -1,0 +1,23 @@
+# LambdaTest HyperExecute organizations (LambdaTest.HyperExecute, 2024-02-01,
+# the newest stable version).
+# Azure Service Operator has none of it (docs/plan.md f122). Owned by a
+# resource group.
+typeFilters:
+  - action: include
+    group: lambdatest
+    version: v20240201
+    because: the newest stable version
+  - action: prune
+    group: lambdatest
+    because: every other version is left alone
+groupModelConfiguration:
+  2024-02-01:
+    Organization:
+      $exportAs: Organization
+      $supportedFrom: v0.1.0
+    LiftrBaseMarketplaceDetails:
+      SubscriptionId:
+        $referenceType: simple # a subscription ID
+    LiftrBaseSingleSignOnPropertiesV2:
+      EnterpriseAppId:
+        $referenceType: simple # an enterprise application's ID in Microsoft Entra

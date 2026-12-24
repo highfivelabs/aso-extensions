@@ -69,7 +69,6 @@
 | Plan_STATUS                                                               | v20251010 |
 | PrivateEndpointConnectionProperties                                       | v20251010 |
 | PrivateEndpointConnectionProperties_STATUS                                | v20251010 |
-| PrivateEndpointConnectionProvisioningState                                | v20251010 |
 | PrivateEndpointConnectionProvisioningState_STATUS                         | v20251010 |
 | PrivateEndpointConnection_STATUS_HostPool_SubResourceEmbedded             | v20251010 |
 | PrivateEndpointConnection_STATUS_Workspace_SubResourceEmbedded            | v20251010 |

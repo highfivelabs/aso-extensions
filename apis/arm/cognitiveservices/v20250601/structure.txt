@@ -2235,7 +2235,7 @@ AccountsConnection: Resource
     │   │   ├── SharedUserList: string[]
     │   │   ├── Target: *string
     │   │   └── UseWorkspaceManagedIdentity: *bool
-    │   ├── CustomKeys: *Object (14 properties)
+    │   ├── CustomKeys: *Object (13 properties)
     │   │   ├── AuthType: *Enum (1 value)
     │   │   │   └── "CustomKeys"
     │   │   ├── Category: *Enum (105 values)
@@ -2345,8 +2345,6 @@ AccountsConnection: Resource
     │   │   │   ├── "Xero"
     │   │   │   └── "Zoho"
     │   │   ├── CreatedByWorkspaceArmId: *string
-    │   │   ├── Credentials: *Object (1 property)
-    │   │   │   └── Keys: map[string]string
     │   │   ├── Error: *string
     │   │   ├── ExpiryTime: *string
     │   │   ├── Group: *Enum (7 values)
@@ -5590,7 +5588,7 @@ AccountsProjectsConnection: Resource
     │   │   ├── SharedUserList: string[]
     │   │   ├── Target: *string
     │   │   └── UseWorkspaceManagedIdentity: *bool
-    │   ├── CustomKeys: *Object (14 properties)
+    │   ├── CustomKeys: *Object (13 properties)
     │   │   ├── AuthType: *Enum (1 value)
     │   │   │   └── "CustomKeys"
     │   │   ├── Category: *Enum (105 values)
@@ -5700,8 +5698,6 @@ AccountsProjectsConnection: Resource
     │   │   │   ├── "Xero"
     │   │   │   └── "Zoho"
     │   │   ├── CreatedByWorkspaceArmId: *string
-    │   │   ├── Credentials: *Object (1 property)
-    │   │   │   └── Keys: map[string]string
     │   │   ├── Error: *string
     │   │   ├── ExpiryTime: *string
     │   │   ├── Group: *Enum (7 values)

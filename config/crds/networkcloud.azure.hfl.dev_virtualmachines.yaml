@@ -1,0 +1,1127 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: virtualmachines.networkcloud.azure.hfl.dev
+spec:
+  group: networkcloud.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - networkcloud
+    kind: VirtualMachine
+    listKind: VirtualMachineList
+    plural: virtualmachines
+    singular: virtualmachine
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20260701
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /networkcloud/resource-manager/Microsoft.NetworkCloud/NetworkCloud/stable/2026-07-01/networkcloud.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkCloud/virtualMachines/{virtualMachineName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              adminUsername:
+                description: 'AdminUsername: The name of the administrator to which
+                  the ssh public keys will be added into the authorized keys.'
+                maxLength: 32
+                minLength: 1
+                pattern: ^[a-z_][a-z0-9_]{0,31}$
+                type: string
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                pattern: ^([a-zA-Z0-9][a-zA-Z0-9]{0,62}[a-zA-Z0-9])$
+                type: string
+              bootMethod:
+                description: 'BootMethod: Selects the boot method for the virtual
+                  machine.'
+                enum:
+                - BIOS
+                - UEFI
+                type: string
+              cloudServicesNetworkAttachment:
+                description: 'CloudServicesNetworkAttachment: The cloud service network
+                  that provides platform-level services for the virtual machine.'
+                properties:
+                  attachedNetworkReference:
+                    description: |-
+                      AttachedNetworkReference: The resource ID of the associated network attached to the virtual machine. It can be one of
+                      cloudServicesNetwork, l3Network, l2Network or trunkedNetwork resources.
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                  defaultGateway:
+                    description: |-
+                      DefaultGateway: The indicator of whether this is the default gateway. Only one of the attached networks (including the
+                      CloudServicesNetwork attachment) for a single machine may be specified as True.
+                    enum:
+                    - "False"
+                    - "True"
+                    type: string
+                  ipAllocationMethod:
+                    description: |-
+                      IpAllocationMethod: The IP allocation mechanism for the virtual machine. Dynamic and Static are only valid for l3Network
+                      which may also specify Disabled. Otherwise, Disabled is the only permitted value.
+                    enum:
+                    - Disabled
+                    - Dynamic
+                    - Static
+                    type: string
+                  ipv4Address:
+                    description: |-
+                      Ipv4Address: The IPv4 address of the virtual machine.  This field is used only if the attached network has
+                      IPAllocationType of IPV4 or DualStack.  If IPAllocationMethod is: Static - this field must contain a user specified IPv4
+                      address from within the subnet specified in the attached network. Dynamic - this field is read-only, but will be
+                      populated with an address from within the subnet specified in the attached network. Disabled - this field will be empty.
+                    type: string
+                  ipv6Address:
+                    description: |-
+                      Ipv6Address: The IPv6 address of the virtual machine.  This field is used only if the attached network has
+                      IPAllocationType of IPV6 or DualStack.  If IPAllocationMethod is: Static - this field must contain an IPv6 address range
+                      from within the range specified in the attached network. Dynamic - this field is read-only, but will be populated with
+                      an range from within the subnet specified in the attached network. Disabled - this field will be empty.
+                    type: string
+                  networkAttachmentName:
+                    description: |-
+                      NetworkAttachmentName: The associated network's interface name. If specified, the network attachment name has a maximum
+                      length of 15 characters and must be unique to this virtual machine. If the user doesn’t specify this value, the
+                      default interface name of the network resource will be used. For a CloudServicesNetwork resource, this name will be
+                      ignored.
+                    maxLength: 15
+                    type: string
+                required:
+                - attachedNetworkReference
+                - ipAllocationMethod
+                type: object
+              consoleExtendedLocation:
+                description: 'ConsoleExtendedLocation: The extended location to use
+                  for creation of a VM console resource.'
+                properties:
+                  name:
+                    description: 'Name: The name of the extended location.'
+                    type: string
+                  type:
+                    description: 'Type: The type of the extended location.'
+                    enum:
+                    - CustomLocation
+                    - EdgeZone
+                    type: string
+                required:
+                - name
+                - type
+                type: object
+              cpuCores:
+                description: 'CpuCores: The number of CPU cores in the virtual machine.'
+                minimum: 2
+                type: integer
+              extendedLocation:
+                description: 'ExtendedLocation: The extended location of the resource.
+                  This property is required when creating the resource.'
+                properties:
+                  name:
+                    description: 'Name: The name of the extended location.'
+                    type: string
+                  type:
+                    description: 'Type: The type of the extended location.'
+                    enum:
+                    - CustomLocation
+                    - EdgeZone
+                    type: string
+                required:
+                - name
+                - type
+                type: object
+              identity:
+                description: 'Identity: The managed service identities assigned to
+                  this resource.'
+                properties:
+                  type:
+                    description: 'Type: Type of managed service identity (where both
+                      SystemAssigned and UserAssigned types are allowed).'
+                    enum:
+                    - None
+                    - SystemAssigned
+                    - SystemAssigned,UserAssigned
+                    - UserAssigned
+                    type: string
+                  userAssignedIdentities:
+                    description: |-
+                      UserAssignedIdentities: The set of user assigned identities associated with the resource. The userAssignedIdentities
+                      dictionary keys will be ARM resource ids in the form:
+                      '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}.
+                      The dictionary values can be empty objects ({}) in requests.
+                    items:
+                      description: Information about the user assigned identity for
+                        the resource
+                      properties:
+                        reference:
+                          description: ResourceReference represents a resource reference,
+                            either to a Kubernetes resource or directly to an Azure
+                            resource via ARMID
+                          properties:
+                            armId:
+                              description: |-
+                                ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                              pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                              type: string
+                            group:
+                              description: Group is the Kubernetes group of the resource.
+                              type: string
+                            kind:
+                              description: Kind is the Kubernetes kind of the resource.
+                              type: string
+                            name:
+                              description: Name is the Kubernetes name of the resource.
+                              type: string
+                          type: object
+                      type: object
+                    type: array
+                required:
+                - type
+                type: object
+              isolateEmulatorThread:
+                description: |-
+                  IsolateEmulatorThread: Field Deprecated, the value will be ignored if provided. The indicator of whether one of the
+                  specified CPU cores is isolated to run the emulator thread for this virtual machine.
+                enum:
+                - "False"
+                - "True"
+                type: string
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              memorySizeGB:
+                description: 'MemorySizeGB: The memory size of the virtual machine.
+                  Allocations are measured in gibibytes.'
+                minimum: 1
+                type: integer
+              networkAttachments:
+                description: 'NetworkAttachments: The list of network attachments
+                  to the virtual machine.'
+                items:
+                  description: NetworkAttachment represents the single network attachment.
+                  properties:
+                    attachedNetworkReference:
+                      description: |-
+                        AttachedNetworkReference: The resource ID of the associated network attached to the virtual machine. It can be one of
+                        cloudServicesNetwork, l3Network, l2Network or trunkedNetwork resources.
+                      properties:
+                        armId:
+                          description: |-
+                            ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                            The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                            ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                          pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                          type: string
+                        group:
+                          description: Group is the Kubernetes group of the resource.
+                          type: string
+                        kind:
+                          description: Kind is the Kubernetes kind of the resource.
+                          type: string
+                        name:
+                          description: Name is the Kubernetes name of the resource.
+                          type: string
+                      type: object
+                    defaultGateway:
+                      description: |-
+                        DefaultGateway: The indicator of whether this is the default gateway. Only one of the attached networks (including the
+                        CloudServicesNetwork attachment) for a single machine may be specified as True.
+                      enum:
+                      - "False"
+                      - "True"
+                      type: string
+                    ipAllocationMethod:
+                      description: |-
+                        IpAllocationMethod: The IP allocation mechanism for the virtual machine. Dynamic and Static are only valid for l3Network
+                        which may also specify Disabled. Otherwise, Disabled is the only permitted value.
+                      enum:
+                      - Disabled
+                      - Dynamic
+                      - Static
+                      type: string
+                    ipv4Address:
+                      description: |-
+                        Ipv4Address: The IPv4 address of the virtual machine.  This field is used only if the attached network has
+                        IPAllocationType of IPV4 or DualStack.  If IPAllocationMethod is: Static - this field must contain a user specified IPv4
+                        address from within the subnet specified in the attached network. Dynamic - this field is read-only, but will be
+                        populated with an address from within the subnet specified in the attached network. Disabled - this field will be empty.
+                      type: string
+                    ipv6Address:
+                      description: |-
+                        Ipv6Address: The IPv6 address of the virtual machine.  This field is used only if the attached network has
+                        IPAllocationType of IPV6 or DualStack.  If IPAllocationMethod is: Static - this field must contain an IPv6 address range
+                        from within the range specified in the attached network. Dynamic - this field is read-only, but will be populated with
+                        an range from within the subnet specified in the attached network. Disabled - this field will be empty.
+                      type: string
+                    networkAttachmentName:
+                      description: |-
+                        NetworkAttachmentName: The associated network's interface name. If specified, the network attachment name has a maximum
+                        length of 15 characters and must be unique to this virtual machine. If the user doesn’t specify this value, the
+                        default interface name of the network resource will be used. For a CloudServicesNetwork resource, this name will be
+                        ignored.
+                      maxLength: 15
+                      type: string
+                  required:
+                  - attachedNetworkReference
+                  - ipAllocationMethod
+                  type: object
+                type: array
+              networkData:
+                description: |-
+                  NetworkData: Field Deprecated: The Base64 encoded cloud-init network data. The networkDataContent property will be used
+                  in preference to this property.
+                properties:
+                  key:
+                    description: Key is the key in the Kubernetes secret being referenced
+                    type: string
+                  name:
+                    description: |-
+                      Name is the name of the Kubernetes secret being referenced.
+                      The secret must be in the same namespace as the resource
+                    type: string
+                required:
+                - key
+                - name
+                type: object
+              networkDataContent:
+                description: 'NetworkDataContent: The Base64 encoded cloud-init network
+                  data.'
+                properties:
+                  key:
+                    description: Key is the key in the Kubernetes secret being referenced
+                    type: string
+                  name:
+                    description: |-
+                      Name is the name of the Kubernetes secret being referenced.
+                      The secret must be in the same namespace as the resource
+                    type: string
+                required:
+                - key
+                - name
+                type: object
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a resources.azure.com/ResourceGroup resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              placementHints:
+                description: 'PlacementHints: The scheduling hints for the virtual
+                  machine.'
+                items:
+                  description: VirtualMachinePlacementHint represents a single scheduling
+                    hint of the virtual machine.
+                  properties:
+                    hintType:
+                      description: 'HintType: The specification of whether this hint
+                        supports affinity or anti-affinity with the referenced resources.'
+                      enum:
+                      - Affinity
+                      - AntiAffinity
+                      type: string
+                    resourceReference:
+                      description: |-
+                        ResourceReference: The resource ID of the target object that the placement hints will be checked against, e.g., the bare
+                        metal node to host the virtual machine.
+                      properties:
+                        armId:
+                          description: |-
+                            ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                            The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                            ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                          pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                          type: string
+                        group:
+                          description: Group is the Kubernetes group of the resource.
+                          type: string
+                        kind:
+                          description: Kind is the Kubernetes kind of the resource.
+                          type: string
+                        name:
+                          description: Name is the Kubernetes name of the resource.
+                          type: string
+                      type: object
+                    schedulingExecution:
+                      description: 'SchedulingExecution: The indicator of whether
+                        the hint is a hard or soft requirement during scheduling.'
+                      enum:
+                      - Hard
+                      - Soft
+                      type: string
+                    scope:
+                      description: |-
+                        Scope: The scope for the virtual machine affinity or anti-affinity placement hint. It should always be "Machine" in the
+                        case of node affinity.
+                      enum:
+                      - Machine
+                      - Rack
+                      type: string
+                  required:
+                  - hintType
+                  - resourceReference
+                  - schedulingExecution
+                  - scope
+                  type: object
+                type: array
+              sshPublicKeys:
+                description: |-
+                  SshPublicKeys: The list of ssh public keys. Each key will be added to the virtual machine using the cloud-init
+                  ssh_authorized_keys mechanism for the adminUsername.
+                items:
+                  description: SshPublicKey represents the public key used to authenticate
+                    with a resource through SSH.
+                  properties:
+                    keyData:
+                      description: 'KeyData: The SSH public key data.'
+                      minLength: 1
+                      type: string
+                  required:
+                  - keyData
+                  type: object
+                type: array
+              storageProfile:
+                description: |-
+                  StorageProfile: The storage profile that specifies size and other parameters about the disks related to the virtual
+                  machine.
+                properties:
+                  osDisk:
+                    description: 'OsDisk: The disk to use with this virtual machine.'
+                    properties:
+                      createOption:
+                        description: 'CreateOption: The strategy for creating the
+                          OS disk.'
+                        enum:
+                        - Ephemeral
+                        - Persistent
+                        type: string
+                      deleteOption:
+                        description: 'DeleteOption: The strategy for deleting the
+                          OS disk.'
+                        enum:
+                        - Delete
+                        type: string
+                      diskSizeGB:
+                        description: 'DiskSizeGB: The size of the disk. Required if
+                          the createOption is Ephemeral. Allocations are measured
+                          in gibibytes.'
+                        type: integer
+                    required:
+                    - diskSizeGB
+                    type: object
+                  volumeAttachmentsReferences:
+                    description: 'VolumeAttachmentsReferences: The resource IDs of
+                      volumes that are requested to be attached to the virtual machine.'
+                    items:
+                      description: ResourceReference represents a resource reference,
+                        either to a Kubernetes resource or directly to an Azure resource
+                        via ARMID
+                      properties:
+                        armId:
+                          description: |-
+                            ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                            The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                            ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                          pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                          type: string
+                        group:
+                          description: Group is the Kubernetes group of the resource.
+                          type: string
+                        kind:
+                          description: Kind is the Kubernetes kind of the resource.
+                          type: string
+                        name:
+                          description: Name is the Kubernetes name of the resource.
+                          type: string
+                      type: object
+                    type: array
+                required:
+                - osDisk
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              userData:
+                description: |-
+                  UserData: Field Deprecated: The Base64 encoded cloud-init user data. The userDataContent property will be used in
+                  preference to this property.
+                properties:
+                  key:
+                    description: Key is the key in the Kubernetes secret being referenced
+                    type: string
+                  name:
+                    description: |-
+                      Name is the name of the Kubernetes secret being referenced.
+                      The secret must be in the same namespace as the resource
+                    type: string
+                required:
+                - key
+                - name
+                type: object
+              userDataContent:
+                description: 'UserDataContent: The Base64 encoded cloud-init user
+                  data.'
+                properties:
+                  key:
+                    description: Key is the key in the Kubernetes secret being referenced
+                    type: string
+                  name:
+                    description: |-
+                      Name is the name of the Kubernetes secret being referenced.
+                      The secret must be in the same namespace as the resource
+                    type: string
+                required:
+                - key
+                - name
+                type: object
+              virtioInterface:
+                description: 'VirtioInterface: Field Deprecated, use virtualizationModel
+                  instead. The type of the virtio interface.'
+                enum:
+                - Modern
+                - Transitional
+                type: string
+              vmDeviceModel:
+                description: 'VmDeviceModel: The type of the device model to use.'
+                enum:
+                - T1
+                - T2
+                - T3
+                type: string
+              vmImage:
+                description: |-
+                  VmImage: The virtual machine image that is currently provisioned to the OS disk, using the full url and tag notation
+                  used to pull the image.
+                type: string
+              vmImageRepositoryCredentials:
+                description: |-
+                  VmImageRepositoryCredentials: The credentials used to login to the image repository that has access to the specified
+                  image.
+                properties:
+                  password:
+                    description: 'Password: The password or token used to access an
+                      image in the target repository.'
+                    properties:
+                      key:
+                        description: Key is the key in the Kubernetes secret being
+                          referenced
+                        type: string
+                      name:
+                        description: |-
+                          Name is the name of the Kubernetes secret being referenced.
+                          The secret must be in the same namespace as the resource
+                        type: string
+                    required:
+                    - key
+                    - name
+                    type: object
+                  registryUrl:
+                    description: 'RegistryUrl: The URL of the authentication server
+                      used to validate the repository credentials.'
+                    type: string
+                  username:
+                    description: 'Username: The username used to access an image in
+                      the target repository.'
+                    minLength: 1
+                    type: string
+                required:
+                - password
+                - registryUrl
+                - username
+                type: object
+            required:
+            - adminUsername
+            - cloudServicesNetworkAttachment
+            - cpuCores
+            - extendedLocation
+            - location
+            - memorySizeGB
+            - owner
+            - storageProfile
+            - vmImage
+            type: object
+          status:
+            description: VirtualMachine represents the on-premises Network Cloud virtual
+              machine.
+            properties:
+              adminUsername:
+                description: 'AdminUsername: The name of the administrator to which
+                  the ssh public keys will be added into the authorized keys.'
+                type: string
+              availabilityZone:
+                description: 'AvailabilityZone: The cluster availability zone containing
+                  this virtual machine.'
+                type: string
+              bareMetalMachineId:
+                description: 'BareMetalMachineId: The resource ID of the bare metal
+                  machine that hosts the virtual machine.'
+                type: string
+              bootMethod:
+                description: 'BootMethod: Selects the boot method for the virtual
+                  machine.'
+                type: string
+              cloudServicesNetworkAttachment:
+                description: 'CloudServicesNetworkAttachment: The cloud service network
+                  that provides platform-level services for the virtual machine.'
+                properties:
+                  attachedNetworkId:
+                    description: |-
+                      AttachedNetworkId: The resource ID of the associated network attached to the virtual machine. It can be one of
+                      cloudServicesNetwork, l3Network, l2Network or trunkedNetwork resources.
+                    type: string
+                  defaultGateway:
+                    description: |-
+                      DefaultGateway: The indicator of whether this is the default gateway. Only one of the attached networks (including the
+                      CloudServicesNetwork attachment) for a single machine may be specified as True.
+                    type: string
+                  ipAllocationMethod:
+                    description: |-
+                      IpAllocationMethod: The IP allocation mechanism for the virtual machine. Dynamic and Static are only valid for l3Network
+                      which may also specify Disabled. Otherwise, Disabled is the only permitted value.
+                    type: string
+                  ipv4Address:
+                    description: |-
+                      Ipv4Address: The IPv4 address of the virtual machine.  This field is used only if the attached network has
+                      IPAllocationType of IPV4 or DualStack.  If IPAllocationMethod is: Static - this field must contain a user specified IPv4
+                      address from within the subnet specified in the attached network. Dynamic - this field is read-only, but will be
+                      populated with an address from within the subnet specified in the attached network. Disabled - this field will be empty.
+                    type: string
+                  ipv6Address:
+                    description: |-
+                      Ipv6Address: The IPv6 address of the virtual machine.  This field is used only if the attached network has
+                      IPAllocationType of IPV6 or DualStack.  If IPAllocationMethod is: Static - this field must contain an IPv6 address range
+                      from within the range specified in the attached network. Dynamic - this field is read-only, but will be populated with
+                      an range from within the subnet specified in the attached network. Disabled - this field will be empty.
+                    type: string
+                  macAddress:
+                    description: 'MacAddress: The MAC address of the interface for
+                      the virtual machine that corresponds to this network attachment.'
+                    type: string
+                  networkAttachmentName:
+                    description: |-
+                      NetworkAttachmentName: The associated network's interface name. If specified, the network attachment name has a maximum
+                      length of 15 characters and must be unique to this virtual machine. If the user doesn’t specify this value, the
+                      default interface name of the network resource will be used. For a CloudServicesNetwork resource, this name will be
+                      ignored.
+                    type: string
+                type: object
+              clusterId:
+                description: 'ClusterId: The resource ID of the cluster the virtual
+                  machine is created for.'
+                type: string
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              consoleExtendedLocation:
+                description: 'ConsoleExtendedLocation: The extended location to use
+                  for creation of a VM console resource.'
+                properties:
+                  name:
+                    description: 'Name: The name of the extended location.'
+                    type: string
+                  type:
+                    description: 'Type: The type of the extended location.'
+                    type: string
+                type: object
+              cpuCores:
+                description: 'CpuCores: The number of CPU cores in the virtual machine.'
+                type: integer
+              detailedStatus:
+                description: 'DetailedStatus: The more detailed status of the virtual
+                  machine.'
+                type: string
+              detailedStatusMessage:
+                description: 'DetailedStatusMessage: The descriptive message about
+                  the current detailed status.'
+                type: string
+              etag:
+                description: |-
+                  Etag: "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.
+                  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in
+                  the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header
+                  fields.")
+                type: string
+              extendedLocation:
+                description: 'ExtendedLocation: The extended location of the resource.
+                  This property is required when creating the resource.'
+                properties:
+                  name:
+                    description: 'Name: The name of the extended location.'
+                    type: string
+                  type:
+                    description: 'Type: The type of the extended location.'
+                    type: string
+                type: object
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. E.g.
+                  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
+                type: string
+              identity:
+                description: 'Identity: The managed service identities assigned to
+                  this resource.'
+                properties:
+                  principalId:
+                    description: |-
+                      PrincipalId: The service principal ID of the system assigned identity. This property will only be provided for a system
+                      assigned identity.
+                    type: string
+                  tenantId:
+                    description: |-
+                      TenantId: The tenant ID of the system assigned identity. This property will only be provided for a system assigned
+                      identity.
+                    type: string
+                  type:
+                    description: 'Type: Type of managed service identity (where both
+                      SystemAssigned and UserAssigned types are allowed).'
+                    type: string
+                  userAssignedIdentities:
+                    additionalProperties:
+                      description: User assigned identity properties
+                      properties:
+                        clientId:
+                          description: 'ClientId: The client ID of the assigned identity.'
+                          type: string
+                        principalId:
+                          description: 'PrincipalId: The principal ID of the assigned
+                            identity.'
+                          type: string
+                      type: object
+                    description: |-
+                      UserAssignedIdentities: The set of user assigned identities associated with the resource. The userAssignedIdentities
+                      dictionary keys will be ARM resource ids in the form:
+                      '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}.
+                      The dictionary values can be empty objects ({}) in requests.
+                    type: object
+                type: object
+              isolateEmulatorThread:
+                description: |-
+                  IsolateEmulatorThread: Field Deprecated, the value will be ignored if provided. The indicator of whether one of the
+                  specified CPU cores is isolated to run the emulator thread for this virtual machine.
+                type: string
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              memorySizeGB:
+                description: 'MemorySizeGB: The memory size of the virtual machine.
+                  Allocations are measured in gibibytes.'
+                type: integer
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              networkAttachments:
+                description: 'NetworkAttachments: The list of network attachments
+                  to the virtual machine.'
+                items:
+                  description: NetworkAttachment represents the single network attachment.
+                  properties:
+                    attachedNetworkId:
+                      description: |-
+                        AttachedNetworkId: The resource ID of the associated network attached to the virtual machine. It can be one of
+                        cloudServicesNetwork, l3Network, l2Network or trunkedNetwork resources.
+                      type: string
+                    defaultGateway:
+                      description: |-
+                        DefaultGateway: The indicator of whether this is the default gateway. Only one of the attached networks (including the
+                        CloudServicesNetwork attachment) for a single machine may be specified as True.
+                      type: string
+                    ipAllocationMethod:
+                      description: |-
+                        IpAllocationMethod: The IP allocation mechanism for the virtual machine. Dynamic and Static are only valid for l3Network
+                        which may also specify Disabled. Otherwise, Disabled is the only permitted value.
+                      type: string
+                    ipv4Address:
+                      description: |-
+                        Ipv4Address: The IPv4 address of the virtual machine.  This field is used only if the attached network has
+                        IPAllocationType of IPV4 or DualStack.  If IPAllocationMethod is: Static - this field must contain a user specified IPv4
+                        address from within the subnet specified in the attached network. Dynamic - this field is read-only, but will be
+                        populated with an address from within the subnet specified in the attached network. Disabled - this field will be empty.
+                      type: string
+                    ipv6Address:
+                      description: |-
+                        Ipv6Address: The IPv6 address of the virtual machine.  This field is used only if the attached network has
+                        IPAllocationType of IPV6 or DualStack.  If IPAllocationMethod is: Static - this field must contain an IPv6 address range
+                        from within the range specified in the attached network. Dynamic - this field is read-only, but will be populated with
+                        an range from within the subnet specified in the attached network. Disabled - this field will be empty.
+                      type: string
+                    macAddress:
+                      description: 'MacAddress: The MAC address of the interface for
+                        the virtual machine that corresponds to this network attachment.'
+                      type: string
+                    networkAttachmentName:
+                      description: |-
+                        NetworkAttachmentName: The associated network's interface name. If specified, the network attachment name has a maximum
+                        length of 15 characters and must be unique to this virtual machine. If the user doesn’t specify this value, the
+                        default interface name of the network resource will be used. For a CloudServicesNetwork resource, this name will be
+                        ignored.
+                      type: string
+                  type: object
+                type: array
+              placementHints:
+                description: 'PlacementHints: The scheduling hints for the virtual
+                  machine.'
+                items:
+                  description: VirtualMachinePlacementHint represents a single scheduling
+                    hint of the virtual machine.
+                  properties:
+                    hintType:
+                      description: 'HintType: The specification of whether this hint
+                        supports affinity or anti-affinity with the referenced resources.'
+                      type: string
+                    resourceId:
+                      description: |-
+                        ResourceId: The resource ID of the target object that the placement hints will be checked against, e.g., the bare metal
+                        node to host the virtual machine.
+                      type: string
+                    schedulingExecution:
+                      description: 'SchedulingExecution: The indicator of whether
+                        the hint is a hard or soft requirement during scheduling.'
+                      type: string
+                    scope:
+                      description: |-
+                        Scope: The scope for the virtual machine affinity or anti-affinity placement hint. It should always be "Machine" in the
+                        case of node affinity.
+                      type: string
+                  type: object
+                type: array
+              powerState:
+                description: 'PowerState: The power state of the virtual machine.'
+                type: string
+              provisioningState:
+                description: 'ProvisioningState: The provisioning state of the virtual
+                  machine.'
+                type: string
+              sshPublicKeys:
+                description: |-
+                  SshPublicKeys: The list of ssh public keys. Each key will be added to the virtual machine using the cloud-init
+                  ssh_authorized_keys mechanism for the adminUsername.
+                items:
+                  description: SshPublicKey represents the public key used to authenticate
+                    with a resource through SSH.
+                  properties:
+                    keyData:
+                      description: 'KeyData: The SSH public key data.'
+                      type: string
+                  type: object
+                type: array
+              storageProfile:
+                description: |-
+                  StorageProfile: The storage profile that specifies size and other parameters about the disks related to the virtual
+                  machine.
+                properties:
+                  osDisk:
+                    description: 'OsDisk: The disk to use with this virtual machine.'
+                    properties:
+                      createOption:
+                        description: 'CreateOption: The strategy for creating the
+                          OS disk.'
+                        type: string
+                      deleteOption:
+                        description: 'DeleteOption: The strategy for deleting the
+                          OS disk.'
+                        type: string
+                      diskSizeGB:
+                        description: 'DiskSizeGB: The size of the disk. Required if
+                          the createOption is Ephemeral. Allocations are measured
+                          in gibibytes.'
+                        type: integer
+                    type: object
+                  volumeAttachments:
+                    description: 'VolumeAttachments: The resource IDs of volumes that
+                      are requested to be attached to the virtual machine.'
+                    items:
+                      type: string
+                    type: array
+                type: object
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+              virtioInterface:
+                description: 'VirtioInterface: Field Deprecated, use virtualizationModel
+                  instead. The type of the virtio interface.'
+                type: string
+              vmDeviceModel:
+                description: 'VmDeviceModel: The type of the device model to use.'
+                type: string
+              vmImage:
+                description: |-
+                  VmImage: The virtual machine image that is currently provisioned to the OS disk, using the full url and tag notation
+                  used to pull the image.
+                type: string
+              vmImageRepositoryCredentials:
+                description: |-
+                  VmImageRepositoryCredentials: The credentials used to login to the image repository that has access to the specified
+                  image.
+                properties:
+                  registryUrl:
+                    description: 'RegistryUrl: The URL of the authentication server
+                      used to validate the repository credentials.'
+                    type: string
+                  username:
+                    description: 'Username: The username used to access an image in
+                      the target repository.'
+                    type: string
+                type: object
+              volumes:
+                description: 'Volumes: The resource IDs of volumes that are attached
+                  to the virtual machine.'
+                items:
+                  type: string
+                type: array
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

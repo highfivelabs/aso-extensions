@@ -232,6 +232,21 @@
   ]
  },
  {
+  "group": "certificateregistration.azure.hfl.dev",
+  "version": "v20241101",
+  "kind": "CertificateOrder",
+  "example": "certificateregistration/v1beta1/appservicecertificateorder",
+  "at": "examples/certificateregistration/cluster/v1beta1/appservicecertificateorder.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:8275",
+  "spec": {
+   "distinguishedName": "CN=example.com"
+  },
+  "dropped": [
+   "location",
+   "product_type"
+  ]
+ },
+ {
   "group": "compute.azure.hfl.dev",
   "version": "v20260303",
   "kind": "GalleriesApplication",
@@ -399,6 +414,25 @@
   ]
  },
  {
+  "group": "customproviders.azure.hfl.dev",
+  "version": "v20180901preview",
+  "kind": "ResourceProvider",
+  "example": "customproviders/v1beta1/customprovider",
+  "at": "examples/customproviders/cluster/v1beta1/customprovider.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:12413",
+  "spec": {
+   "resourceTypes": [
+    {
+     "endpoint": "https://testendpoint.com/",
+     "name": "dEf1"
+    }
+   ]
+  },
+  "dropped": [
+   "location"
+  ]
+ },
+ {
   "group": "dashboard.azure.hfl.dev",
   "version": "v20250801",
   "kind": "Grafana",
@@ -432,6 +466,23 @@
   },
   "dropped": [
    "location"
+  ]
+ },
+ {
+  "group": "datamigration.azure.hfl.dev",
+  "version": "v20250630",
+  "kind": "Service",
+  "example": "datamigration/v1beta1/databasemigrationservice",
+  "at": "examples/datamigration/cluster/v1beta1/databasemigrationservice.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:14359",
+  "spec": {
+   "sku": {
+    "name": "Standard_1vCores"
+   }
+  },
+  "dropped": [
+   "location",
+   "name"
   ]
  },
  {
@@ -1493,6 +1544,30 @@
    "recurring_scans.enabled",
    "storage_container_path"
   ]
+ },
+ {
+  "group": "web.azure.hfl.dev",
+  "version": "v20260715",
+  "kind": "SitesHybridConnectionNamespacesRelay",
+  "example": "web/v1beta1/functionapphybridconnection",
+  "at": "examples/web/cluster/v1beta1/functionapphybridconnection.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:52777",
+  "spec": {
+   "hostname": "myhostname.example",
+   "port": 8081
+  }
+ },
+ {
+  "group": "web.azure.hfl.dev",
+  "version": "v20260715",
+  "kind": "SitesHybridConnectionNamespacesRelay",
+  "example": "web/v1beta1/apphybridconnection",
+  "at": "examples/web/cluster/v1beta1/apphybridconnection.yaml",
+  "slice": "hack/upjet/provider-upjet-azure.json:52861",
+  "spec": {
+   "hostname": "myhostname.example",
+   "port": 8081
+  }
  },
  {
   "group": "oracle.azure.hfl.dev",

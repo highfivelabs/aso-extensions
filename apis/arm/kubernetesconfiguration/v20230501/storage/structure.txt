@@ -27,7 +27,7 @@ SourceControlConfiguration: Resource
 │   ├── PropertyBag: genruntime.PropertyBag
 │   ├── RepositoryUrl: *string
 │   └── SshKnownHostsContents: *string
-└── Status: Object (19 properties)
+└── Status: Object (18 properties)
     ├── ComplianceStatus: *Object (5 properties)
     │   ├── ComplianceState: *string
     │   ├── LastConfigApplied: *string
@@ -35,7 +35,6 @@ SourceControlConfiguration: Resource
     │   ├── MessageLevel: *string
     │   └── PropertyBag: genruntime.PropertyBag
     ├── Conditions: conditions.Condition[]
-    ├── ConfigurationProtectedSettings: map[string]string
     ├── EnableHelmOperator: *bool
     ├── HelmOperatorProperties: *Object (3 properties)
     │   ├── ChartValues: *string

@@ -1,0 +1,61 @@
+diff --git a/v2/tools/generator/internal/functions/one_of_json_unmarshal_function.go b/v2/tools/generator/internal/functions/one_of_json_unmarshal_function.go
+index 8270534..c2e3a01 100644
+--- a/v2/tools/generator/internal/functions/one_of_json_unmarshal_function.go
++++ b/v2/tools/generator/internal/functions/one_of_json_unmarshal_function.go
+@@ -72,7 +72,7 @@ func (f *OneOfJSONUnmarshalFunction) AsFunc(
+ 		return nil, eris.Wrap(err, "unable to determine discriminant and values")
+ 	}
+ 
+-	paramName := "data"
++	paramName := unmarshalParameterName(receiverName)
+ 	mapName := "rawJson"
+ 	discrimName := "discriminator"
+ 	errName := "err"
+@@ -125,6 +125,17 @@ func (f *OneOfJSONUnmarshalFunction) AsFunc(
+ 	return fn.DefineFunc(), nil
+ }
+ 
++// unmarshalParameterName is the name of UnmarshalJSON's parameter.
++// Modified by High Five Labs: the receiver of a union whose name ends in Data is called data too (SAP's BackupData), and
++// a function may not use a name twice.
++func unmarshalParameterName(receiverName string) string {
++	if receiverName == "data" {
++		return "raw"
++	}
++
++	return "data"
++}
++
+ // RequiredPackageReferences returns a set of references to packages required by this
+ func (f *OneOfJSONUnmarshalFunction) RequiredPackageReferences() *astmodel.PackageReferenceSet {
+ 	return astmodel.NewPackageReferenceSet(astmodel.JSONReference)
+diff --git a/v2/tools/generator/internal/functions/one_of_json_unmarshal_function_test.go b/v2/tools/generator/internal/functions/one_of_json_unmarshal_function_test.go
+new file mode 100644
+index 0000000..929b4ce
+--- /dev/null
++++ b/v2/tools/generator/internal/functions/one_of_json_unmarshal_function_test.go
+@@ -0,0 +1,24 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++package functions
++
++import (
++	"testing"
++
++	. "github.com/onsi/gomega"
++
++	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/astmodel"
++)
++
++// Modified by High Five Labs: the parameter never has the receiver's name.
++func Test_UnmarshalParameterName_IsNotReceiver(t *testing.T) {
++	t.Parallel()
++	g := NewGomegaWithT(t)
++
++	factory := astmodel.NewIdentifierFactory()
++	g.Expect(unmarshalParameterName(factory.CreateReceiver("BackupData"))).To(Equal("raw"))
++	g.Expect(unmarshalParameterName(factory.CreateReceiver("Trigger"))).To(Equal("data"))
++}

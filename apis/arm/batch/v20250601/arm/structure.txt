@@ -303,15 +303,13 @@ BatchAccountsPool_STATUS: Object (8 properties)
 │   │   │   ├── Name: *string
 │   │   │   └── Value: *string
 │   │   ├── MaxTaskRetryCount: *int
-│   │   ├── ResourceFiles: Object (7 properties)[]
+│   │   ├── ResourceFiles: Object (5 properties)[]
 │   │   │   ├── AutoStorageContainerName: *string
 │   │   │   ├── BlobPrefix: *string
 │   │   │   ├── FileMode: *string
 │   │   │   ├── FilePath: *string
-│   │   │   ├── HttpUrl: *string
-│   │   │   ├── IdentityReference: *Object (1 property)
-│   │   │   │   └── ResourceId: *string
-│   │   │   └── StorageContainerUrl: *string
+│   │   │   └── IdentityReference: *Object (1 property)
+│   │   │       └── ResourceId: *string
 │   │   ├── UserIdentity: *Object (2 properties)
 │   │   │   ├── AutoUser: *Object (2 properties)
 │   │   │   │   ├── ElevationLevel: *Enum (2 values)

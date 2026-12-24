@@ -7,6 +7,14 @@
 typeFilters:
   - action: include
     group: alertsmanagement
+    version: v20230401preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f162)
+  - action: include
+    group: alertsmanagement
+    version: v20250301preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f162)
+  - action: include
+    group: alertsmanagement
     version: v20210808
     because: the newest stable version of the alert processing rules
   - action: prune
@@ -23,3 +31,26 @@ groupModelConfiguration:
     AddActionGroups:
       ActionGroupIds:
         $referenceType: arm # ASO's ActionGroup by object, or an action group's ARM ID
+  2025-03-01-preview:
+    # An issue of a resource. Preview only (f162).
+    Issue:
+      $exportAs: Issue
+      $supportedFrom: v0.1.0
+  2023-04-01-preview:
+    # Alerts on the activity log of a tenant or a management group. Preview only
+    # (f162).
+    TenantActivityLogAlert:
+      $exportAs: TenantActivityLogAlert
+      $supportedFrom: v0.1.0
+    ActionGroup:
+      ActionGroupId:
+        $referenceType: arm # ASO's ActionGroup
+    AlertRuleProperties:
+      Scopes:
+        $referenceType: arm # subscriptions, or what is in them
+    AlertRuleLeafCondition:
+      Field:
+        $referenceType: simple # a name such as resourceId
+    AlertRuleAnyOfOrLeafCondition:
+      Field:
+        $referenceType: simple # a name such as resourceId

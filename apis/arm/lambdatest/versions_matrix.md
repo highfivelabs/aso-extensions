@@ -1,0 +1,34 @@
+| Type Definitions in package "lambdatest"             | v20240201 |
+|------------------------------------------------------|-----------|
+| APIVersion                                           | v20240201 |
+| AzureResourceManagerResourceProvisioningState_STATUS | v20240201 |
+| LiftrBaseEmail                                       | v20240201 |
+| LiftrBaseMarketplaceDetails                          | v20240201 |
+| LiftrBaseMarketplaceDetails_STATUS                   | v20240201 |
+| LiftrBaseMarketplaceSubscriptionStatus_STATUS        | v20240201 |
+| LiftrBaseOfferDetails                                | v20240201 |
+| LiftrBaseOfferDetails_STATUS                         | v20240201 |
+| LiftrBaseSingleSignOnPropertiesV2                    | v20240201 |
+| LiftrBaseSingleSignOnPropertiesV2_STATUS             | v20240201 |
+| LiftrBaseSingleSignOnStates                          | v20240201 |
+| LiftrBaseSingleSignOnStates_STATUS                   | v20240201 |
+| LiftrBaseSingleSignOnType                            | v20240201 |
+| LiftrBaseSingleSignOnType_STATUS                     | v20240201 |
+| LiftrBaseUserDetails                                 | v20240201 |
+| LiftrBaseUserDetails_STATUS                          | v20240201 |
+| ManagedServiceIdentity                               | v20240201 |
+| ManagedServiceIdentityType                           | v20240201 |
+| ManagedServiceIdentityType_STATUS                    | v20240201 |
+| ManagedServiceIdentity_STATUS                        | v20240201 |
+| Organization                                         | v20240201 |
+| OrganizationProperties                               | v20240201 |
+| OrganizationProperties_STATUS                        | v20240201 |
+| Organization_STATUS                                  | v20240201 |
+| Organization_Spec                                    | v20240201 |
+| PartnerProperties                                    | v20240201 |
+| PartnerProperties_STATUS                             | v20240201 |
+| SystemData_CreatedByType_STATUS                      | v20240201 |
+| SystemData_LastModifiedByType_STATUS                 | v20240201 |
+| SystemData_STATUS                                    | v20240201 |
+| UserAssignedIdentityDetails                          | v20240201 |
+| UserAssignedIdentity_STATUS                          | v20240201 |

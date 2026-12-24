@@ -1,0 +1,90 @@
+# Azure Device Registry (Microsoft.DeviceRegistry, 2026-11-01, the newest stable
+# version): assets, devices and namespaces of Azure IoT Operations and IoT Hub,
+# the certificate authorities that sign for devices, and schema registries.
+# Azure Service Operator has none of it (docs/plan.md f124). Owned by a resource
+# group and our Namespace, NamespacesCertificateAuthority, SchemaRegistry and
+# SchemaRegistriesSchema.
+#
+# Not here: namespaces/discoveredAssets and discoveredDevices (the records that
+# discovery writes and a person then imports as an asset or a device).
+typeFilters:
+  - action: include
+    group: deviceregistry
+    version: v20261101
+    because: the newest stable version
+  - action: prune
+    group: deviceregistry
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-11-01:
+    Asset:
+      $exportAs: Asset
+      $supportedFrom: v0.1.0
+    AssetEndpointProfile:
+      $exportAs: AssetEndpointProfile
+      $supportedFrom: v0.1.0
+    Namespace:
+      $exportAs: Namespace
+      $supportedFrom: v0.1.0
+    Namespaces_Asset:
+      $exportAs: NamespacesAsset
+      $supportedFrom: v0.1.0
+    Namespaces_CertificateAuthority:
+      $exportAs: NamespacesCertificateAuthority
+      $supportedFrom: v0.1.0
+    Namespaces_CertificateAuthorities_CertificatePolicy:
+      $exportAs: NamespacesCertificateAuthoritiesCertificatePolicy
+      $supportedFrom: v0.1.0
+    Namespaces_Device:
+      $exportAs: NamespacesDevice
+      $supportedFrom: v0.1.0
+    Namespaces_RegistryDevice:
+      $exportAs: NamespacesRegistryDevice
+      $supportedFrom: v0.1.0
+    SchemaRegistry:
+      $exportAs: SchemaRegistry
+      $supportedFrom: v0.1.0
+    SchemaRegistries_Schema:
+      $exportAs: SchemaRegistriesSchema
+      $supportedFrom: v0.1.0
+    SchemaRegistries_Schemas_SchemaVersion:
+      $exportAs: SchemaRegistriesSchemasSchemaVersion
+      $supportedFrom: v0.1.0
+    ExtendedLocation:
+      Name:
+        $referenceType: arm # the custom location (our CustomLocation)
+    ManagementEndpoint:
+      ResourceId:
+        $referenceType: arm # the endpoint's resource, such as an IoT hub
+      ScopeId:
+        $referenceType: simple # the endpoint's own scope ID
+    MessagingEndpoint:
+      ResourceId:
+        $referenceType: arm # the endpoint's resource, such as an Event Grid namespace
+    AssetProperties:
+      ExternalAssetId:
+        $referenceType: simple # the customer's own ID
+    NamespaceAssetProperties:
+      ExternalAssetId:
+        $referenceType: simple # the customer's own ID
+    NamespaceDeviceProperties:
+      ExternalDeviceId:
+        $referenceType: simple # the customer's own ID
+    RegistryDeviceProperties:
+      ExternalDeviceId:
+        $referenceType: simple # the customer's own ID
+    UsernamePasswordCredentials:
+      UsernameSecretName:
+        $importSecretMode: never # the name of a secret in the cluster, not the secret
+      PasswordSecretName:
+        $importSecretMode: never # the name of a secret in the cluster, not the secret
+    X509Credentials:
+      CertificateSecretName:
+        $importSecretMode: never # the name of a secret in the cluster, not the secret
+    X509CertificateCredentials:
+      CertificateSecretName:
+        $importSecretMode: never # the name of a secret in the cluster, not the secret
+      KeySecretName:
+        $importSecretMode: never # the name of a secret in the cluster, not the secret
+      IntermediateCertificatesSecretName:
+        $importSecretMode: never # the name of a secret in the cluster, not the secret

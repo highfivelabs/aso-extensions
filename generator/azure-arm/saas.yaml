@@ -1,0 +1,32 @@
+# Marketplace SaaS subscriptions (Microsoft.SaaS, 2018-03-01-beta, the only
+# version). Azure Service Operator has none of it
+# (docs/plan.md f164). Owned by a resource
+# group. Making one buys the subscription, and one cancelled in Azure while the
+# object exists is bought again: its term, quantity and renewal can change, so it
+# is not in write-once.txt.
+typeFilters:
+  - action: include
+    group: saas
+    version: v20180301beta
+    because: the newest version with these resources, which no stable version has (docs/plan.md f164)
+  - action: prune
+    group: saas
+    because: every other version is left alone
+groupModelConfiguration:
+  2018-03-01-beta:
+    Resource:
+      $exportAs: Resource
+      $supportedFrom: v0.1.0
+    SaasCreationProperties:
+      OfferId:
+        $referenceType: simple # of a marketplace offer
+      PublisherId:
+        $referenceType: simple # of a marketplace offer
+      SkuId:
+        $referenceType: simple # of a marketplace offer
+      TermId:
+        $referenceType: simple # of a marketplace offer
+      SaasSubscriptionId:
+        $referenceType: simple # the marketplace's own
+      SaasSessionId:
+        $referenceType: simple # the marketplace's own

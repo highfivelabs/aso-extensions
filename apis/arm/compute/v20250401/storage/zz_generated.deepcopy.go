@@ -102,6 +102,11 @@ func (in *AdditionalUnattendContent) DeepCopyInto(out *AdditionalUnattendContent
 		*out = new(string)
 		**out = **in
 	}
+	if in.ContentFromSecret != nil {
+		in, out := &in.ContentFromSecret, &out.ContentFromSecret
+		*out = new(genruntime.SecretReference)
+		**out = **in
+	}
 	if in.PassName != nil {
 		in, out := &in.PassName, &out.PassName
 		*out = new(string)
@@ -136,11 +141,6 @@ func (in *AdditionalUnattendContent_STATUS) DeepCopyInto(out *AdditionalUnattend
 	*out = *in
 	if in.ComponentName != nil {
 		in, out := &in.ComponentName, &out.ComponentName
-		*out = new(string)
-		**out = **in
-	}
-	if in.Content != nil {
-		in, out := &in.Content, &out.Content
 		*out = new(string)
 		**out = **in
 	}
@@ -3605,6 +3605,11 @@ func (in *OSProfile) DeepCopyInto(out *OSProfile) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.CustomDataFromSecret != nil {
+		in, out := &in.CustomDataFromSecret, &out.CustomDataFromSecret
+		*out = new(genruntime.SecretReference)
+		**out = **in
+	}
 	if in.LinuxConfiguration != nil {
 		in, out := &in.LinuxConfiguration, &out.LinuxConfiguration
 		*out = new(LinuxConfiguration)
@@ -3661,11 +3666,6 @@ func (in *OSProfile_STATUS) DeepCopyInto(out *OSProfile_STATUS) {
 	}
 	if in.ComputerName != nil {
 		in, out := &in.ComputerName, &out.ComputerName
-		*out = new(string)
-		**out = **in
-	}
-	if in.CustomData != nil {
-		in, out := &in.CustomData, &out.CustomData
 		*out = new(string)
 		**out = **in
 	}
@@ -7342,11 +7342,6 @@ func (in *VirtualMachineExtension_STATUS) DeepCopyInto(out *VirtualMachineExtens
 		for key, val := range *in {
 			(*out)[key] = val
 		}
-	}
-	if in.ProtectedSettings != nil {
-		in, out := &in.ProtectedSettings, &out.ProtectedSettings
-		*out = new(v1.JSON)
-		(*in).DeepCopyInto(*out)
 	}
 	if in.ProtectedSettingsFromKeyVault != nil {
 		in, out := &in.ProtectedSettingsFromKeyVault, &out.ProtectedSettingsFromKeyVault

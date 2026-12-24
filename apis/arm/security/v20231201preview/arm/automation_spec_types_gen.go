@@ -144,7 +144,7 @@ type AutomationActionEventHub struct {
 	ActionType AutomationActionEventHub_ActionType `json:"actionType,omitempty"`
 
 	// ConnectionString: The target Event Hub connection string (it will not be included in any response).
-	ConnectionString *string `json:"connectionString,omitempty"`
+	ConnectionString *string `json:"connectionString,omitempty" optionalSecretPair:"ConnectionString"`
 
 	// EventHubResourceId: The target Event Hub Azure Resource ID.
 	EventHubResourceId *string `json:"eventHubResourceId,omitempty"`
@@ -162,7 +162,7 @@ type AutomationActionLogicApp struct {
 	LogicAppResourceId *string `json:"logicAppResourceId,omitempty"`
 
 	// Uri: The Logic App trigger URI endpoint (it will not be included in any response).
-	Uri *string `json:"uri,omitempty"`
+	Uri *string `json:"uri,omitempty" optionalSecretPair:"Uri"`
 }
 
 type AutomationActionWorkspace struct {

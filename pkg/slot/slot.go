@@ -167,7 +167,13 @@ func (rt *roundTripper) RoundTrip(req *http.Request) (*http.Response, error) {
 			w.Holder = holder
 			return refusal(req, rt.guard.Message(holder)), nil
 		}
-		if req.Method != http.MethodDelete && req.Body != nil {
+		switch {
+		case changesTags(req):
+			var refused *http.Response
+			if req, refused, err = rt.tagTags(req, target, holder); err != nil || refused != nil {
+				return refused, err
+			}
+		case req.Method != http.MethodDelete && req.Body != nil:
 			if req, err = rt.tagBody(req); err != nil {
 				return nil, err
 			}
@@ -198,6 +204,13 @@ func guardedTarget(req *http.Request) (string, bool) {
 		}
 	}
 	return "", false
+}
+
+// changesTags is whether the request changes a resource's tags through
+// Azure's tag API. Its body is no resource: tags are under its properties.
+func changesTags(req *http.Request) bool {
+	return req.Method == http.MethodPatch &&
+		strings.HasSuffix(strings.ToLower(req.URL.Path), "/providers/microsoft.resources/tags/default")
 }
 
 // holder reads the slot tag of the resource at target. A response is
@@ -232,33 +245,106 @@ func (rt *roundTripper) holder(req *http.Request, target string) (string, *http.
 		return "", resp, nil
 	}
 	var body struct {
-		Tags map[string]string `json:"tags"`
+		Tags       map[string]string `json:"tags"`
+		Properties json.RawMessage   `json:"properties"`
 	}
 	if err := json.Unmarshal(raw, &body); err != nil {
 		return "", nil, eris.Wrapf(err, "reading the slot tag of %s", target)
 	}
+	if changesTags(req) {
+		// The tag API shows the resource's tags under properties.
+		var set struct {
+			Tags map[string]string `json:"tags"`
+		}
+		if err := json.Unmarshal(body.Properties, &set); err != nil {
+			return "", nil, eris.Wrapf(err, "reading the slot tag of %s", target)
+		}
+		return set.Tags[Tag], nil, nil
+	}
 	return body.Tags[Tag], nil, nil
+}
+
+// tagTags makes a change of the tags give the resource this slot's tag, as any
+// other write does: in the tags it merges or replaces, or, when it only takes
+// tags off, with a merge sent first unless the resource has it. A response is
+// returned when Azure refused that merge.
+func (rt *roundTripper) tagTags(req *http.Request, target, holder string) (*http.Request, *http.Response, error) {
+	body, err := readBody(req)
+	if err != nil {
+		return nil, nil, err
+	}
+	if operation, _ := body["operation"].(string); !strings.EqualFold(operation, "Delete") {
+		properties, _ := body["properties"].(map[string]any)
+		if properties == nil {
+			properties = map[string]any{}
+		}
+		rt.addTag(properties)
+		body["properties"] = properties
+	} else if holder != rt.guard.Slot {
+		merge, err := http.NewRequestWithContext(req.Context(), http.MethodPatch, target, nil)
+		if err != nil {
+			return nil, nil, err
+		}
+		merge.Header = req.Header.Clone()
+		merge, err = withBody(merge, map[string]any{"operation": "Merge", "properties": map[string]any{"tags": map[string]any{Tag: rt.guard.Slot}}})
+		if err != nil {
+			return nil, nil, err
+		}
+		resp, err := rt.next.RoundTrip(merge)
+		if err != nil {
+			return nil, nil, err
+		}
+		if resp.StatusCode >= 300 {
+			return nil, resp, nil
+		}
+		_, _ = io.Copy(io.Discard, resp.Body)
+		_ = resp.Body.Close()
+	}
+	req, err = withBody(req, body)
+	return req, nil, err
+}
+
+// addTag adds this slot's tag to the tags of object.
+func (rt *roundTripper) addTag(object map[string]any) {
+	tags, _ := object["tags"].(map[string]any)
+	if tags == nil {
+		tags = map[string]any{}
+	}
+	tags[Tag] = rt.guard.Slot
+	object["tags"] = tags
 }
 
 // tagBody adds this slot's tag to a write's JSON body.
 func (rt *roundTripper) tagBody(req *http.Request) (*http.Request, error) {
+	body, err := readBody(req)
+	if err != nil {
+		return nil, err
+	}
+	rt.addTag(body)
+	return withBody(req, body)
+}
+
+// readBody is a request's JSON body, which it uses up.
+func readBody(req *http.Request) (map[string]any, error) {
+	body := map[string]any{}
+	if req.Body == nil {
+		return body, nil
+	}
 	raw, err := io.ReadAll(req.Body)
 	if err != nil {
 		return nil, err
 	}
 	_ = req.Body.Close()
-	body := map[string]any{}
 	if len(bytes.TrimSpace(raw)) > 0 {
 		if err := json.Unmarshal(raw, &body); err != nil {
 			return nil, eris.Wrap(err, "adding the slot tag to a request body that is not a JSON object")
 		}
 	}
-	tags, _ := body["tags"].(map[string]any)
-	if tags == nil {
-		tags = map[string]any{}
-	}
-	tags[Tag] = rt.guard.Slot
-	body["tags"] = tags
+	return body, nil
+}
+
+// withBody is a copy of req with another JSON body.
+func withBody(req *http.Request, body map[string]any) (*http.Request, error) {
 	out, err := json.Marshal(body)
 	if err != nil {
 		return nil, err

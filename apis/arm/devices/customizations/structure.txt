@@ -3,6 +3,8 @@ github.com/highfivelabs/aso-extensions/apis/arm/devices/customizations
 ----------------------------------------------------------------------
 IotHubsCertificateExtension: Object (0 properties)
 
+IotHubsConsumerGroupExtension: Object (0 properties)
+
 IotHubsPrivateEndpointConnectionExtension: Object (0 properties)
 
 ProvisioningServiceExtension: Object (0 properties)

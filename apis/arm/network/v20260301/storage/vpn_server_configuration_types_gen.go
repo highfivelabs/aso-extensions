@@ -403,24 +403,6 @@ type VpnServerConfigVpnClientRootCertificate_STATUS struct {
 	PublicCertData *string                `json:"publicCertData,omitempty"`
 }
 
-// Storage version of v20260301.VpnServerConfigurationPolicyGroupMember
-// VpnServerConfiguration PolicyGroup member
-type VpnServerConfigurationPolicyGroupMember struct {
-	AttributeType  *string                `json:"attributeType,omitempty"`
-	AttributeValue *string                `json:"attributeValue,omitempty"`
-	Name           *string                `json:"name,omitempty"`
-	PropertyBag    genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-}
-
-// Storage version of v20260301.VpnServerConfigurationPolicyGroupMember_STATUS
-// VpnServerConfiguration PolicyGroup member
-type VpnServerConfigurationPolicyGroupMember_STATUS struct {
-	AttributeType  *string                `json:"attributeType,omitempty"`
-	AttributeValue *string                `json:"attributeValue,omitempty"`
-	Name           *string                `json:"name,omitempty"`
-	PropertyBag    genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-}
-
 func init() {
 	SchemeBuilder.Register(&VpnServerConfiguration{}, &VpnServerConfigurationList{})
 }

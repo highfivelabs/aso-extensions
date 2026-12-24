@@ -30,12 +30,3 @@ func (backend *StaticSitesLinkedBackend_Spec) GetName() string {
 func (backend *StaticSitesLinkedBackend_Spec) GetType() string {
 	return "Microsoft.Web/staticSites/linkedBackends"
 }
-
-// StaticSiteLinkedBackendARMResource resource specific properties
-type StaticSiteLinkedBackendARMResourceProperties struct {
-	// BackendResourceId: The resource id of the backend linked to the static site
-	BackendResourceId *string `json:"backendResourceId,omitempty"`
-
-	// Region: The region of the backend linked to the static site
-	Region *string `json:"region,omitempty"`
-}

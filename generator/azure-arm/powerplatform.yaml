@@ -1,0 +1,42 @@
+# Power Platform accounts and enterprise policies: a customer's key, lockbox
+# and virtual network for Power Platform environments (Microsoft.PowerPlatform,
+# 2020-10-30-preview, the newest version; no stable one). Azure Service Operator has none of it
+# (docs/plan.md f162). Owned by a resource group and our EnterprisePolicy.
+typeFilters:
+  - action: include
+    group: powerplatform
+    version: v20201030preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f162)
+  - action: prune
+    group: powerplatform
+    because: every other version is left alone
+typeTransformers:
+  - group: powerplatform
+    version: v20201030preview
+    name: PropertiesEncryption
+    property: State
+    remove: true
+    because: set by Azure (it only appears in the response, the specification says)
+  - group: powerplatform
+    version: v20201030preview
+    name: Properties
+    property: HealthStatus
+    remove: true
+    because: set by Azure; should be marked readOnly
+groupModelConfiguration:
+  2020-10-30-preview:
+    Account:
+      $exportAs: Account
+      $supportedFrom: v0.1.0
+    EnterprisePolicy:
+      $exportAs: EnterprisePolicy
+      $supportedFrom: v0.1.0
+    EnterprisePolicies_PrivateEndpointConnection:
+      $exportAs: EnterprisePoliciesPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    KeyVaultProperties:
+      Id:
+        $referenceType: arm # ASO's Vault
+    VirtualNetworkProperties:
+      Id:
+        $referenceType: arm # ASO's VirtualNetwork

@@ -1,0 +1,1193 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: enterprisemcccustomersenterprisemcccachenodes.connectedcache.azure.hfl.dev
+spec:
+  group: connectedcache.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - connectedcache
+    kind: EnterpriseMccCustomersEnterpriseMccCacheNode
+    listKind: EnterpriseMccCustomersEnterpriseMccCacheNodeList
+    plural: enterprisemcccustomersenterprisemcccachenodes
+    singular: enterprisemcccustomersenterprisemcccachenode
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20260601
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /connectedcache/resource-manager/Microsoft.ConnectedCache/ConnectedCache/stable/2026-06-01/ConnectedCache.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ConnectedCache/enterpriseMccCustomers/{customerResourceName}/enterpriseMccCacheNodes/{cacheNodeResourceName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                maxLength: 90
+                minLength: 1
+                pattern: ^[a-zA-Z0-9\_\-]*
+                type: string
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a connectedcache.azure.hfl.dev/EnterpriseMccCustomer resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              properties:
+                description: 'Properties: The resource-specific properties for this
+                  resource.'
+                properties:
+                  additionalCacheNodeProperties:
+                    description: 'AdditionalCacheNodeProperties: Mcc cache node resource
+                      additional properties.'
+                    properties:
+                      autoUpdateVersion:
+                        description: 'AutoUpdateVersion: Auto update or fast update
+                          version'
+                        type: string
+                      bgpConfiguration:
+                        description: 'BgpConfiguration: Cache node resource Bgp configuration.'
+                        properties:
+                          asnToIpAddressMapping:
+                            description: 'AsnToIpAddressMapping: Asn to ip address
+                              mapping'
+                            type: string
+                        type: object
+                      cacheNodePropertiesDetailsIssuesList:
+                        description: 'CacheNodePropertiesDetailsIssuesList: issues
+                          list to return the issues as part of the additional cache
+                          node properties'
+                        items:
+                          type: string
+                        type: array
+                      creationMethod:
+                        description: 'CreationMethod: Resource creation method of
+                          mcc cache node resource, cli or portal'
+                        maximum: 5
+                        minimum: 0
+                        type: integer
+                      driveConfiguration:
+                        description: 'DriveConfiguration: Cache node resource drive
+                          configurations.'
+                        items:
+                          description: Drive configuration for cache node
+                          properties:
+                            cacheNumber:
+                              description: 'CacheNumber: corresponding nginx cache
+                                number. Valid cache numbers are 1 - 20'
+                              maximum: 20
+                              minimum: 1
+                              type: integer
+                            nginxMapping:
+                              description: 'NginxMapping: full binding for corresponding
+                                nginx cache drive'
+                              type: string
+                            physicalPath:
+                              description: 'PhysicalPath: physical path location of
+                                the folder used for caching content'
+                              type: string
+                            sizeInGb:
+                              description: 'SizeInGb: physical size of the drive used
+                                for caching content'
+                              type: integer
+                          type: object
+                        type: array
+                      isProxyRequired:
+                        description: 'IsProxyRequired: Cache node resource requires
+                          a proxy'
+                        enum:
+                        - None
+                        - Required
+                        type: string
+                      optionalProperty1:
+                        description: 'OptionalProperty1: Optional property #1 of Mcc
+                          response object'
+                        type: string
+                      optionalProperty2:
+                        description: 'OptionalProperty2: Optional property #2 of Mcc
+                          response object'
+                        type: string
+                      optionalProperty3:
+                        description: 'OptionalProperty3: Optional property #3 of Mcc
+                          response object'
+                        type: string
+                      optionalProperty4:
+                        description: 'OptionalProperty4: Optional property #4 of Mcc
+                          response object'
+                        type: string
+                      optionalProperty5:
+                        description: 'OptionalProperty5: Optional property #5 of Mcc
+                          response object'
+                        type: string
+                      osType:
+                        description: 'OsType: Operating system of the cache node'
+                        enum:
+                        - Eflow
+                        - Linux
+                        - Windows
+                        type: string
+                      proxyUrlConfiguration:
+                        description: 'ProxyUrlConfiguration: proxyUrl configuration
+                          of the cache node'
+                        properties:
+                          proxyUrl:
+                            description: |-
+                              ProxyUrl: Host Proxy Address configuration along with port number. This can be a proxy or ip address. ex:
+                              xx.xx.xx.xxxx:80 or host name http://exampleproxy.com:80
+                            type: string
+                          proxyUrlFromSecret:
+                            description: |-
+                              ProxyUrlFromSecret: Host Proxy Address configuration along with port number. This can be a proxy or ip address. ex:
+                              xx.xx.xx.xxxx:80 or host name http://exampleproxy.com:80
+                            properties:
+                              key:
+                                description: Key is the key in the Kubernetes secret
+                                  being referenced
+                                type: string
+                              name:
+                                description: |-
+                                  Name is the name of the Kubernetes secret being referenced.
+                                  The secret must be in the same namespace as the resource
+                                type: string
+                            required:
+                            - key
+                            - name
+                            type: object
+                        type: object
+                      updateInfoDetails:
+                        description: 'UpdateInfoDetails: Update related information
+                          details'
+                        type: string
+                      updateRequestedDateTime:
+                        description: 'UpdateRequestedDateTime: customer requested
+                          date time for mcc install of update cycle'
+                        type: string
+                    type: object
+                  cacheNode:
+                    description: 'CacheNode: Mcc cache node resource (cache node entity).'
+                    properties:
+                      autoUpdateRequestedDay:
+                        description: |-
+                          AutoUpdateRequestedDay: Customer requested day of week for mcc install of auto update cycle. 0 is default no selection.
+                          1-7 are days of week, 1 is Sunday, 2 is Monday, etc.
+                        maximum: 7
+                        minimum: 0
+                        type: integer
+                      autoUpdateRequestedTime:
+                        description: 'AutoUpdateRequestedTime: Customer requested
+                          time of the day for mcc install of auto update cycle, should
+                          be hh:mm'
+                        pattern: ^(0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$
+                        type: string
+                      autoUpdateRequestedWeek:
+                        description: |-
+                          AutoUpdateRequestedWeek: Customer requested week of month for mcc install of auto update cycle. 0 is default no
+                          selection. 1-5 are valid weeks of month, 1 is first week, 2 is second week, etc.
+                        maximum: 5
+                        minimum: 0
+                        type: integer
+                      autoUpdateRingType:
+                        description: |-
+                          AutoUpdateRingType: Auto Update Ring Type which is stable or beta as new values. slow or fast are legacy from version
+                          2026-06-01.
+                        enum:
+                        - Beta
+                        - Fast
+                        - Preview
+                        - Slow
+                        - Stable
+                        type: string
+                      bgpNetworkInterface:
+                        description: 'BgpNetworkInterface: Cache node resource Bgp
+                          network interface.'
+                        type: string
+                      cacheNodeId:
+                        description: 'CacheNodeId: Cache node resource identifier
+                          of the cache node'
+                        type: string
+                      cacheNodeName:
+                        description: 'CacheNodeName: Cache node resource name.'
+                        type: string
+                      cidrCsv:
+                        description: 'CidrCsv: Cache node resource comma separated
+                          values of Cidrs.'
+                        items:
+                          type: string
+                        type: array
+                      cidrSelectionType:
+                        description: 'CidrSelectionType: Cache node resource current
+                          Cidr range precedence selection type.'
+                        type: integer
+                      customerAsn:
+                        description: 'CustomerAsn: Cache node resource customer resource
+                          Asn (autonomous system number)'
+                        type: integer
+                      customerIndex:
+                        description: 'CustomerIndex: Cache node resource customer
+                          index as string.'
+                        type: string
+                      customerName:
+                        description: 'CustomerName: Cache node resource customer resource
+                          name.'
+                        type: string
+                      fullyQualifiedDomainName:
+                        description: 'FullyQualifiedDomainName: FQDN(fully qualified
+                          domain name) value of the mcc cache node'
+                        type: string
+                      fullyQualifiedResourceId:
+                        description: 'FullyQualifiedResourceId: Cache node resource
+                          Azure fully qualified resource Id.'
+                        type: string
+                      ipAddress:
+                        description: 'IpAddress: Cache node resource Ip address.'
+                        type: string
+                      isEnabled:
+                        description: 'IsEnabled: Cache node resource flag for indicating
+                          if cache node is enabled.'
+                        type: boolean
+                      isEnterpriseManaged:
+                        description: 'IsEnterpriseManaged: Cache node resource flag
+                          for determining if managed by enterprise as boolean.'
+                        type: boolean
+                      maxAllowableEgressInMbps:
+                        description: 'MaxAllowableEgressInMbps: Cache node resource
+                          maximum allowed egress in Mbps.'
+                        type: integer
+                      openFirewallPort80:
+                        description: 'OpenFirewallPort80: Cache node port firewall
+                          rule creation opt-in for port 80 property'
+                        type: boolean
+                      openFirewallPort443:
+                        description: 'OpenFirewallPort443: Cache node port firewall
+                          rule creation opt-in for port 443 property'
+                        type: boolean
+                      openFirewallPort5000:
+                        description: 'OpenFirewallPort5000: Cache node port firewall
+                          rule creation opt-in for port 5000 property'
+                        type: boolean
+                      openFirewallPort5001:
+                        description: 'OpenFirewallPort5001: Cache node port firewall
+                          rule creation opt-in for port 5001 property'
+                        type: boolean
+                      runtimeAccountType:
+                        description: 'RuntimeAccountType: Connected Cache runtime
+                          account type'
+                        type: string
+                      shouldMigrate:
+                        description: 'ShouldMigrate: Cache node resource flag for
+                          determining if customer will be migrated.'
+                        type: boolean
+                    type: object
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+            required:
+            - location
+            - owner
+            type: object
+          status:
+            properties:
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. E.g.
+                  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
+                type: string
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              properties:
+                description: 'Properties: The resource-specific properties for this
+                  resource.'
+                properties:
+                  additionalCacheNodeProperties:
+                    description: 'AdditionalCacheNodeProperties: Mcc cache node resource
+                      additional properties.'
+                    properties:
+                      aggregatedStatusCode:
+                        description: 'AggregatedStatusCode: Cache node resource aggregated
+                          status code.'
+                        type: integer
+                      aggregatedStatusDetails:
+                        description: 'AggregatedStatusDetails: Cache node resource
+                          aggregated status details.'
+                        type: string
+                      aggregatedStatusText:
+                        description: 'AggregatedStatusText: Cache node resource aggregated
+                          status text.'
+                        type: string
+                      appVersionWsl:
+                        description: |-
+                          AppVersionWsl: Version of the Windows Subsystem for Linux application version used to run the cache node on the Windows
+                          host machine
+                        type: string
+                      autoUpdateAppliedVersion:
+                        description: 'AutoUpdateAppliedVersion: Auto update version
+                          that is the applied to update on mcc cache node'
+                        type: string
+                      autoUpdateLastAppliedDateTime:
+                        description: 'AutoUpdateLastAppliedDateTime: Auto update last
+                          applied date time of mcc install'
+                        type: string
+                      autoUpdateLastAppliedDetails:
+                        description: 'AutoUpdateLastAppliedDetails: Auto Update status
+                          details from the backend after applying the new version
+                          details'
+                        type: string
+                      autoUpdateLastAppliedState:
+                        description: 'AutoUpdateLastAppliedState: Last applied auto
+                          update state for mcc install of auto update cycle'
+                        type: string
+                      autoUpdateLastTriggeredDateTime:
+                        description: 'AutoUpdateLastTriggeredDateTime: Auto update
+                          last triggered date time of mcc install'
+                        type: string
+                      autoUpdateNextAvailableDateTime:
+                        description: 'AutoUpdateNextAvailableDateTime: Auto update
+                          last applied date time of mcc install'
+                        type: string
+                      autoUpdateNextAvailableVersion:
+                        description: 'AutoUpdateNextAvailableVersion: Auto update
+                          version that is the Next available version to update on
+                          mcc cache node'
+                        type: string
+                      autoUpdateVersion:
+                        description: 'AutoUpdateVersion: Auto update or fast update
+                          version'
+                        type: string
+                      bgpConfiguration:
+                        description: 'BgpConfiguration: Cache node resource Bgp configuration.'
+                        properties:
+                          asnToIpAddressMapping:
+                            description: 'AsnToIpAddressMapping: Asn to ip address
+                              mapping'
+                            type: string
+                        type: object
+                      cacheNodePropertiesDetailsIssuesList:
+                        description: 'CacheNodePropertiesDetailsIssuesList: issues
+                          list to return the issues as part of the additional cache
+                          node properties'
+                        items:
+                          type: string
+                        type: array
+                      cacheNodeState:
+                        description: 'CacheNodeState: Cache node resource state as
+                          integer.'
+                        type: integer
+                      cacheNodeStateDetailedText:
+                        description: 'CacheNodeStateDetailedText: Cache node resource
+                          detailed state text.'
+                        type: string
+                      cacheNodeStateShortText:
+                        description: 'CacheNodeStateShortText: Cache node resource
+                          short state text.'
+                        type: string
+                      containerOsBuild:
+                        description: 'ContainerOsBuild: Operating system build of
+                          the container used to run the cache node'
+                        type: string
+                      containerOsEdition:
+                        description: 'ContainerOsEdition: Operating system edition
+                          of container used to run the cache node'
+                        type: string
+                      containerOsVersion:
+                        description: 'ContainerOsVersion: Operating system version
+                          of the container used to run the cache node'
+                        type: string
+                      creationMethod:
+                        description: 'CreationMethod: Resource creation method of
+                          mcc cache node resource, cli or portal'
+                        type: integer
+                      currentTlsCertificate:
+                        description: 'CurrentTlsCertificate: cache node current tls
+                          certificate.'
+                        properties:
+                          actionRequired:
+                            description: 'ActionRequired: Mcc cache node Tls certificate
+                              status.'
+                            type: string
+                          certType:
+                            description: 'CertType: Mcc cache node Tls certificate
+                              Type.'
+                            type: string
+                          certificateFileName:
+                            description: 'CertificateFileName: Mcc cache node Tls
+                              certificate file name.'
+                            type: string
+                          expiryDate:
+                            description: 'ExpiryDate: Mcc cache node Tls certificate
+                              expiry date.'
+                            type: string
+                          notBeforeDate:
+                            description: 'NotBeforeDate: Mcc cache node Tls certificate
+                              not before date.'
+                            type: string
+                          subject:
+                            description: 'Subject: Mcc cache node Tls certificate
+                              subject name.'
+                            type: string
+                          subjectAltName:
+                            description: 'SubjectAltName: Mcc cache node Tls certificate
+                              subject alternate name.'
+                            type: string
+                          thumbprint:
+                            description: 'Thumbprint: Mcc cache node Tls certificate
+                              thumbprint.'
+                            type: string
+                        type: object
+                      distroOsBuildWsl:
+                        description: |-
+                          DistroOsBuildWsl: Operating system build of the WSL Linux distribution used to run the cache node on Windows host
+                          machines
+                        type: string
+                      distroOsEditionWsl:
+                        description: |-
+                          DistroOsEditionWsl: Operating system edition of the WSL Linux distribution used to run the cache node on Windows host
+                          machines
+                        type: string
+                      distroOsVersionWsl:
+                        description: |-
+                          DistroOsVersionWsl: Operating system version of the WSL Linux distribution used to run the cache node on Windows host
+                          machines
+                        type: string
+                      driveConfiguration:
+                        description: 'DriveConfiguration: Cache node resource drive
+                          configurations.'
+                        items:
+                          description: Drive configuration for cache node
+                          properties:
+                            cacheNumber:
+                              description: 'CacheNumber: corresponding nginx cache
+                                number. Valid cache numbers are 1 - 20'
+                              type: integer
+                            nginxMapping:
+                              description: 'NginxMapping: full binding for corresponding
+                                nginx cache drive'
+                              type: string
+                            physicalPath:
+                              description: 'PhysicalPath: physical path location of
+                                the folder used for caching content'
+                              type: string
+                            sizeInGb:
+                              description: 'SizeInGb: physical size of the drive used
+                                for caching content'
+                              type: integer
+                          type: object
+                        type: array
+                      hostOsBuild:
+                        description: 'HostOsBuild: Operating system build of the cache
+                          node host machine'
+                        type: string
+                      hostOsEdition:
+                        description: 'HostOsEdition: Operating system edition of the
+                          cache node host machine'
+                        type: string
+                      hostOsVersion:
+                        description: 'HostOsVersion: Operating system version of the
+                          cache node host machine'
+                        type: string
+                      installVersionMsix:
+                        description: 'InstallVersionMsix: Version of the Windows deployment
+                          application used to deploy the cache node'
+                        type: string
+                      installVersionScript:
+                        description: 'InstallVersionScript: Version of the installation
+                          scripts used to deploy the cache node'
+                        type: string
+                      isProvisioned:
+                        description: |-
+                          IsProvisioned: Cache node resource flag indicating if cache node has been physically installed or provisioned on their
+                          physical lab.
+                        type: boolean
+                      isProxyRequired:
+                        description: 'IsProxyRequired: Cache node resource requires
+                          a proxy'
+                        type: string
+                      issuesCount:
+                        description: 'IssuesCount: Number of cache node issues.'
+                        type: integer
+                      issuesList:
+                        description: 'IssuesList: current cache node issue list.'
+                        items:
+                          type: string
+                        type: array
+                      lastAutoUpdateInfo:
+                        description: 'LastAutoUpdateInfo: cache node last auto update
+                          information.'
+                        properties:
+                          autoUpdateLastAppliedStatus:
+                            description: 'AutoUpdateLastAppliedStatus: Auto update
+                              last applied status.'
+                            type: integer
+                          autoUpdateLastAppliedStatusDetailedText:
+                            description: 'AutoUpdateLastAppliedStatusDetailedText:
+                              Auto update last applied detailed status text.'
+                            type: string
+                          autoUpdateLastAppliedStatusText:
+                            description: 'AutoUpdateLastAppliedStatusText: Auto update
+                              last applied status text.'
+                            type: string
+                          autoUpdateRingType:
+                            description: 'AutoUpdateRingType: Auto update Ring Type.'
+                            type: integer
+                          createdDateTimeUtc:
+                            description: 'CreatedDateTimeUtc: Auto update entity created
+                              datetime.'
+                            type: string
+                          imageUriBeforeUpdate:
+                            description: 'ImageUriBeforeUpdate: Auto update image
+                              uri before update.'
+                            type: string
+                          imageUriTargeted:
+                            description: 'ImageUriTargeted: Auto update image uri
+                              targetted to update.'
+                            type: string
+                          imageUriTerminal:
+                            description: 'ImageUriTerminal: Auto update image uri
+                              at Terminal.'
+                            type: string
+                          movedToTerminalStateDateTime:
+                            description: 'MovedToTerminalStateDateTime: Auto update
+                              image uri after update.'
+                            type: string
+                          planChangeLogText:
+                            description: 'PlanChangeLogText: This text describing
+                              the purpose of the plan of auto update.'
+                            type: string
+                          planId:
+                            description: 'PlanId: Auto update planId.'
+                            type: integer
+                          ruleRequestedDay:
+                            description: 'RuleRequestedDay: Auto update image uri
+                              after update.'
+                            type: integer
+                          ruleRequestedHour:
+                            description: 'RuleRequestedHour: Auto update rule requested
+                              hour.'
+                            type: string
+                          ruleRequestedMinute:
+                            description: 'RuleRequestedMinute: Auto update rule requested
+                              minute.'
+                            type: string
+                          ruleRequestedWeek:
+                            description: 'RuleRequestedWeek: Auto update image uri
+                              before update.'
+                            type: integer
+                          timeToGoLiveDateTime:
+                            description: 'TimeToGoLiveDateTime: Auto update time to
+                              go live date time.'
+                            type: string
+                          updatedRegistryDateTimeUtc:
+                            description: 'UpdatedRegistryDateTimeUtc: Auto update
+                              entity last updated datetime.'
+                            type: string
+                        type: object
+                      optionalProperty1:
+                        description: 'OptionalProperty1: Optional property #1 of Mcc
+                          response object'
+                        type: string
+                      optionalProperty2:
+                        description: 'OptionalProperty2: Optional property #2 of Mcc
+                          response object'
+                        type: string
+                      optionalProperty3:
+                        description: 'OptionalProperty3: Optional property #3 of Mcc
+                          response object'
+                        type: string
+                      optionalProperty4:
+                        description: 'OptionalProperty4: Optional property #4 of Mcc
+                          response object'
+                        type: string
+                      optionalProperty5:
+                        description: 'OptionalProperty5: Optional property #5 of Mcc
+                          response object'
+                        type: string
+                      osType:
+                        description: 'OsType: Operating system of the cache node'
+                        type: string
+                      productVersion:
+                        description: 'ProductVersion: Cache node resource Mcc product
+                          version.'
+                        type: string
+                      tlsStatus:
+                        description: 'TlsStatus: Cache node tls certificate status.'
+                        type: string
+                      updateInfoDetails:
+                        description: 'UpdateInfoDetails: Update related information
+                          details'
+                        type: string
+                      updateRequestedDateTime:
+                        description: 'UpdateRequestedDateTime: customer requested
+                          date time for mcc install of update cycle'
+                        type: string
+                    type: object
+                  cacheNode:
+                    description: 'CacheNode: Mcc cache node resource (cache node entity).'
+                    properties:
+                      addressSpace:
+                        description: 'AddressSpace: Cache node resource total addressable
+                          space defined by the Cidr Csv block.'
+                        type: integer
+                      autoUpdateRequestedDay:
+                        description: |-
+                          AutoUpdateRequestedDay: Customer requested day of week for mcc install of auto update cycle. 0 is default no selection.
+                          1-7 are days of week, 1 is Sunday, 2 is Monday, etc.
+                        type: integer
+                      autoUpdateRequestedTime:
+                        description: 'AutoUpdateRequestedTime: Customer requested
+                          time of the day for mcc install of auto update cycle, should
+                          be hh:mm'
+                        type: string
+                      autoUpdateRequestedWeek:
+                        description: |-
+                          AutoUpdateRequestedWeek: Customer requested week of month for mcc install of auto update cycle. 0 is default no
+                          selection. 1-5 are valid weeks of month, 1 is first week, 2 is second week, etc.
+                        type: integer
+                      autoUpdateRingType:
+                        description: |-
+                          AutoUpdateRingType: Auto Update Ring Type which is stable or beta as new values. slow or fast are legacy from version
+                          2026-06-01.
+                        type: string
+                      bgpAddressSpace:
+                        description: 'BgpAddressSpace: Cache node resource total addressable
+                          space defined by Bgp and Cidr Csv blocks.'
+                        type: integer
+                      bgpCidrBlocksCount:
+                        description: 'BgpCidrBlocksCount: Cache node resource Bgp
+                          block count.'
+                        type: integer
+                      bgpCidrCsvLastUpdateTime:
+                        description: 'BgpCidrCsvLastUpdateTime: Cache node resource
+                          last Bgp Cidr Csv update timestamp'
+                        type: string
+                      bgpFileBytesTruncated:
+                        description: 'BgpFileBytesTruncated: Cache node resource bytes
+                          truncated from Bgp output file.'
+                        type: integer
+                      bgpLastReportedTime:
+                        description: 'BgpLastReportedTime: Cache node resource last
+                          Bgp report timestamp.'
+                        type: string
+                      bgpNetworkInterface:
+                        description: 'BgpNetworkInterface: Cache node resource Bgp
+                          network interface.'
+                        type: string
+                      bgpNumberOfRecords:
+                        description: 'BgpNumberOfRecords: Cache node resource Bgp
+                          record count.'
+                        type: integer
+                      bgpNumberOfTimesUpdated:
+                        description: 'BgpNumberOfTimesUpdated: Cache node resource
+                          Bgp update count.'
+                        type: integer
+                      bgpReviewFeedback:
+                        description: 'BgpReviewFeedback: Cache node resource Bgp review
+                          feedback text.'
+                        type: string
+                      bgpReviewState:
+                        description: 'BgpReviewState: Cache node resource Bgp review
+                          state string text.'
+                        type: string
+                      bgpReviewStateText:
+                        description: 'BgpReviewStateText: Cache node resource Bgp
+                          review state string text in detail.'
+                        type: string
+                      cacheNodeId:
+                        description: 'CacheNodeId: Cache node resource identifier
+                          of the cache node'
+                        type: string
+                      cacheNodeName:
+                        description: 'CacheNodeName: Cache node resource name.'
+                        type: string
+                      category:
+                        description: 'Category: Cache node resource category.'
+                        type: string
+                      cidrCsv:
+                        description: 'CidrCsv: Cache node resource comma separated
+                          values of Cidrs.'
+                        items:
+                          type: string
+                        type: array
+                      cidrCsvLastUpdateTime:
+                        description: 'CidrCsvLastUpdateTime: Cache node resource last
+                          Cidr Csv update timestamp'
+                        type: string
+                      cidrSelectionType:
+                        description: 'CidrSelectionType: Cache node resource current
+                          Cidr range precedence selection type.'
+                        type: integer
+                      clientTenantId:
+                        description: 'ClientTenantId: Cache node resource customer
+                          resource client tenant Id of subscription.'
+                        type: string
+                      configurationState:
+                        description: 'ConfigurationState: Cache node resource configuration
+                          state.'
+                        type: string
+                      configurationStateText:
+                        description: 'ConfigurationStateText: Cache node resource
+                          configuration state text.'
+                        type: string
+                      containerConfigurations:
+                        description: 'ContainerConfigurations: Cache node resource
+                          container configuration details.'
+                        type: string
+                      containerResyncTrigger:
+                        description: 'ContainerResyncTrigger: Cache node resource
+                          Mcc container configuration details re-sync trigger.'
+                        type: integer
+                      createAsyncOperationId:
+                        description: 'CreateAsyncOperationId: Cache node resource
+                          create async operation Id.'
+                        type: string
+                      customerAsn:
+                        description: 'CustomerAsn: Cache node resource customer resource
+                          Asn (autonomous system number)'
+                        type: integer
+                      customerId:
+                        description: 'CustomerId: Cache node resource customer resource
+                          GUID Id.'
+                        type: string
+                      customerIndex:
+                        description: 'CustomerIndex: Cache node resource customer
+                          index as string.'
+                        type: string
+                      customerName:
+                        description: 'CustomerName: Cache node resource customer resource
+                          name.'
+                        type: string
+                      deleteAsyncOperationId:
+                        description: 'DeleteAsyncOperationId: Cache node resource
+                          deletion async operation Id.'
+                        type: string
+                      fullyQualifiedDomainName:
+                        description: 'FullyQualifiedDomainName: FQDN(fully qualified
+                          domain name) value of the mcc cache node'
+                        type: string
+                      fullyQualifiedResourceId:
+                        description: 'FullyQualifiedResourceId: Cache node resource
+                          Azure fully qualified resource Id.'
+                        type: string
+                      imageUri:
+                        description: 'ImageUri: Cache node resource Mcc Container
+                          Id Uri.'
+                        type: string
+                      ipAddress:
+                        description: 'IpAddress: Cache node resource Ip address.'
+                        type: string
+                      isEnabled:
+                        description: 'IsEnabled: Cache node resource flag for indicating
+                          if cache node is enabled.'
+                        type: boolean
+                      isEnterpriseManaged:
+                        description: 'IsEnterpriseManaged: Cache node resource flag
+                          for determining if managed by enterprise as boolean.'
+                        type: boolean
+                      isFrozen:
+                        description: 'IsFrozen: Cache node resource flag for indicating
+                          the cache node resource is frozen (not selectable, not editable
+                          in UI).'
+                        type: boolean
+                      lastSyncWithAzureTimestamp:
+                        description: 'LastSyncWithAzureTimestamp: Cache node resource
+                          last sync timestamp.'
+                        type: string
+                      lastUpdatedTimestamp:
+                        description: 'LastUpdatedTimestamp: Cache node resource last
+                          backend updated timestamp.'
+                        type: string
+                      maxAllowableEgressInMbps:
+                        description: 'MaxAllowableEgressInMbps: Cache node resource
+                          maximum allowed egress in Mbps.'
+                        type: integer
+                      maxAllowableProbability:
+                        description: 'MaxAllowableProbability: Cache node resource
+                          maximum allowed probability of egress.'
+                        type: number
+                      openFirewallPort80:
+                        description: 'OpenFirewallPort80: Cache node port firewall
+                          rule creation opt-in for port 80 property'
+                        type: boolean
+                      openFirewallPort443:
+                        description: 'OpenFirewallPort443: Cache node port firewall
+                          rule creation opt-in for port 443 property'
+                        type: boolean
+                      openFirewallPort5000:
+                        description: 'OpenFirewallPort5000: Cache node port firewall
+                          rule creation opt-in for port 5000 property'
+                        type: boolean
+                      openFirewallPort5001:
+                        description: 'OpenFirewallPort5001: Cache node port firewall
+                          rule creation opt-in for port 5001 property'
+                        type: boolean
+                      releaseVersion:
+                        description: 'ReleaseVersion: Cache node resource release
+                          version.'
+                        type: integer
+                      reviewFeedback:
+                        description: 'ReviewFeedback: Cache node resource review feedback
+                          text.'
+                        type: string
+                      reviewState:
+                        description: 'ReviewState: Cache node resource review process
+                          state as integer'
+                        type: integer
+                      reviewStateText:
+                        description: 'ReviewStateText: Cache node resource review
+                          state text.'
+                        type: string
+                      runtimeAccountType:
+                        description: 'RuntimeAccountType: Connected Cache runtime
+                          account type'
+                        type: string
+                      shouldMigrate:
+                        description: 'ShouldMigrate: Cache node resource flag for
+                          determining if customer will be migrated.'
+                        type: boolean
+                      synchWithAzureAttemptsCount:
+                        description: 'SynchWithAzureAttemptsCount: Cache node resource
+                          attempts to sync with Azure.'
+                        type: integer
+                      workerConnections:
+                        description: 'WorkerConnections: Cache node resource Mcc container
+                          deployment worker connection count.'
+                        type: integer
+                      workerConnectionsLastUpdatedDateTime:
+                        description: |-
+                          WorkerConnectionsLastUpdatedDateTime: Cache node resource last updated Mcc container deployment worker connection count
+                          timestamp.
+                        type: string
+                      xCid:
+                        description: 'XCid: Cache node resource Azure XCid.'
+                        type: string
+                    type: object
+                  error:
+                    description: 'Error: Mcc response error details.'
+                    properties:
+                      additionalInfo:
+                        description: 'AdditionalInfo: The error additional info.'
+                        items:
+                          description: The resource management error additional info.
+                          properties:
+                            info:
+                              additionalProperties:
+                                x-kubernetes-preserve-unknown-fields: true
+                              description: 'Info: The additional info.'
+                              type: object
+                            type:
+                              description: 'Type: The additional info type.'
+                              type: string
+                          type: object
+                        type: array
+                      code:
+                        description: 'Code: The error code.'
+                        type: string
+                      details:
+                        description: 'Details: The error details.'
+                        items:
+                          properties:
+                            additionalInfo:
+                              description: 'AdditionalInfo: The error additional info.'
+                              items:
+                                description: The resource management error additional
+                                  info.
+                                properties:
+                                  info:
+                                    additionalProperties:
+                                      x-kubernetes-preserve-unknown-fields: true
+                                    description: 'Info: The additional info.'
+                                    type: object
+                                  type:
+                                    description: 'Type: The additional info type.'
+                                    type: string
+                                type: object
+                              type: array
+                            code:
+                              description: 'Code: The error code.'
+                              type: string
+                            message:
+                              description: 'Message: The error message.'
+                              type: string
+                            target:
+                              description: 'Target: The error target.'
+                              type: string
+                          type: object
+                        type: array
+                      message:
+                        description: 'Message: The error message.'
+                        type: string
+                      target:
+                        description: 'Target: The error target.'
+                        type: string
+                    type: object
+                  provisioningState:
+                    description: 'ProvisioningState: The provisioned state of the
+                      resource'
+                    type: string
+                  status:
+                    description: 'Status: HTTP error status code.'
+                    type: string
+                  statusCode:
+                    description: 'StatusCode: Mcc response status code.'
+                    type: string
+                  statusDetails:
+                    description: 'StatusDetails: Mcc response status details for retrieving
+                      response inner details.'
+                    type: string
+                  statusText:
+                    description: 'StatusText: Mcc response status text as string for
+                      retrieving status details.'
+                    type: string
+                type: object
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

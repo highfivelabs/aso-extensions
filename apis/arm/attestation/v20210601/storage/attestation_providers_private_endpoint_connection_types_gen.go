@@ -186,7 +186,6 @@ type AttestationProvidersPrivateEndpointConnection_Spec struct {
 	Owner                             *genruntime.KnownResourceReference `group:"attestation.azure.hfl.dev" json:"owner,omitempty" kind:"AttestationProvider"`
 	PrivateLinkServiceConnectionState *PrivateLinkServiceConnectionState `json:"privateLinkServiceConnectionState,omitempty"`
 	PropertyBag                       genruntime.PropertyBag             `json:"$propertyBag,omitempty"`
-	ProvisioningState                 *string                            `json:"provisioningState,omitempty"`
 }
 
 var _ genruntime.ConvertibleSpec = &AttestationProvidersPrivateEndpointConnection_Spec{}

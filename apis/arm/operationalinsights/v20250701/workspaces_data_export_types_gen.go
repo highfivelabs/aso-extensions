@@ -997,24 +997,24 @@ type Destination struct {
 var _ genruntime.ARMTransformer = &Destination{}
 
 // ConvertToARM converts from a Kubernetes CRD object to an ARM object
-func (destination *Destination) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
-	if destination == nil {
+func (destinationValue *Destination) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if destinationValue == nil {
 		return nil, nil
 	}
 	result := &arm.Destination{}
 
 	// Set property "MetaData":
-	if destination.EventHubName != nil {
+	if destinationValue.EventHubName != nil {
 		result.MetaData = &arm.DestinationMetaData{}
 	}
-	if destination.EventHubName != nil {
-		eventHubName := *destination.EventHubName
+	if destinationValue.EventHubName != nil {
+		eventHubName := *destinationValue.EventHubName
 		result.MetaData.EventHubName = &eventHubName
 	}
 
 	// Set property "ResourceId":
-	if destination.ResourceReference != nil {
-		resourceReferenceARMID, err := resolved.ResolvedReferences.Lookup(*destination.ResourceReference)
+	if destinationValue.ResourceReference != nil {
+		resourceReferenceARMID, err := resolved.ResolvedReferences.Lookup(*destinationValue.ResourceReference)
 		if err != nil {
 			return nil, err
 		}
@@ -1025,12 +1025,12 @@ func (destination *Destination) ConvertToARM(resolved genruntime.ConvertToARMRes
 }
 
 // NewEmptyARMValue returns an empty ARM value suitable for deserializing into
-func (destination *Destination) NewEmptyARMValue() genruntime.ARMResourceStatus {
+func (destinationValue *Destination) NewEmptyARMValue() genruntime.ARMResourceStatus {
 	return &arm.Destination{}
 }
 
 // PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
-func (destination *Destination) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+func (destinationValue *Destination) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
 	typedInput, ok := armInput.(arm.Destination)
 	if !ok {
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.Destination, got %T", armInput)
@@ -1041,7 +1041,7 @@ func (destination *Destination) PopulateFromARM(owner genruntime.ArbitraryOwnerR
 	if typedInput.MetaData != nil {
 		if typedInput.MetaData.EventHubName != nil {
 			eventHubName := *typedInput.MetaData.EventHubName
-			destination.EventHubName = &eventHubName
+			destinationValue.EventHubName = &eventHubName
 		}
 	}
 
@@ -1052,17 +1052,17 @@ func (destination *Destination) PopulateFromARM(owner genruntime.ArbitraryOwnerR
 }
 
 // AssignProperties_From_Destination populates our Destination from the provided source Destination
-func (destination *Destination) AssignProperties_From_Destination(source *storage.Destination) error {
+func (destinationValue *Destination) AssignProperties_From_Destination(source *storage.Destination) error {
 
 	// EventHubName
-	destination.EventHubName = genruntime.ClonePointerToString(source.EventHubName)
+	destinationValue.EventHubName = genruntime.ClonePointerToString(source.EventHubName)
 
 	// ResourceReference
 	if source.ResourceReference != nil {
 		resourceReference := source.ResourceReference.Copy()
-		destination.ResourceReference = &resourceReference
+		destinationValue.ResourceReference = &resourceReference
 	} else {
-		destination.ResourceReference = nil
+		destinationValue.ResourceReference = nil
 	}
 
 	// No error
@@ -1070,26 +1070,26 @@ func (destination *Destination) AssignProperties_From_Destination(source *storag
 }
 
 // AssignProperties_To_Destination populates the provided destination Destination from our Destination
-func (destination *Destination) AssignProperties_To_Destination(target *storage.Destination) error {
+func (destinationValue *Destination) AssignProperties_To_Destination(destination *storage.Destination) error {
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
 
 	// EventHubName
-	target.EventHubName = genruntime.ClonePointerToString(destination.EventHubName)
+	destination.EventHubName = genruntime.ClonePointerToString(destinationValue.EventHubName)
 
 	// ResourceReference
-	if destination.ResourceReference != nil {
-		resourceReference := destination.ResourceReference.Copy()
-		target.ResourceReference = &resourceReference
+	if destinationValue.ResourceReference != nil {
+		resourceReference := destinationValue.ResourceReference.Copy()
+		destination.ResourceReference = &resourceReference
 	} else {
-		target.ResourceReference = nil
+		destination.ResourceReference = nil
 	}
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
-		target.PropertyBag = propertyBag
+		destination.PropertyBag = propertyBag
 	} else {
-		target.PropertyBag = nil
+		destination.PropertyBag = nil
 	}
 
 	// No error
@@ -1097,17 +1097,17 @@ func (destination *Destination) AssignProperties_To_Destination(target *storage.
 }
 
 // Initialize_From_Destination_STATUS populates our Destination from the provided source Destination_STATUS
-func (destination *Destination) Initialize_From_Destination_STATUS(source *Destination_STATUS) error {
+func (destinationValue *Destination) Initialize_From_Destination_STATUS(source *Destination_STATUS) error {
 
 	// EventHubName
-	destination.EventHubName = genruntime.ClonePointerToString(source.EventHubName)
+	destinationValue.EventHubName = genruntime.ClonePointerToString(source.EventHubName)
 
 	// ResourceReference
 	if source.ResourceId != nil {
 		resourceReference := genruntime.CreateResourceReferenceFromARMID(*source.ResourceId)
-		destination.ResourceReference = &resourceReference
+		destinationValue.ResourceReference = &resourceReference
 	} else {
-		destination.ResourceReference = nil
+		destinationValue.ResourceReference = nil
 	}
 
 	// No error
@@ -1130,12 +1130,12 @@ type Destination_STATUS struct {
 var _ genruntime.FromARMConverter = &Destination_STATUS{}
 
 // NewEmptyARMValue returns an empty ARM value suitable for deserializing into
-func (destination *Destination_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+func (destinationValue *Destination_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
 	return &arm.Destination_STATUS{}
 }
 
 // PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
-func (destination *Destination_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+func (destinationValue *Destination_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
 	typedInput, ok := armInput.(arm.Destination_STATUS)
 	if !ok {
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.Destination_STATUS, got %T", armInput)
@@ -1146,14 +1146,14 @@ func (destination *Destination_STATUS) PopulateFromARM(owner genruntime.Arbitrar
 	if typedInput.MetaData != nil {
 		if typedInput.MetaData.EventHubName != nil {
 			eventHubName := *typedInput.MetaData.EventHubName
-			destination.EventHubName = &eventHubName
+			destinationValue.EventHubName = &eventHubName
 		}
 	}
 
 	// Set property "ResourceId":
 	if typedInput.ResourceId != nil {
 		resourceId := *typedInput.ResourceId
-		destination.ResourceId = &resourceId
+		destinationValue.ResourceId = &resourceId
 	}
 
 	// Set property "Type":
@@ -1161,7 +1161,7 @@ func (destination *Destination_STATUS) PopulateFromARM(owner genruntime.Arbitrar
 		var temp string
 		temp = string(*typedInput.Type)
 		typeVar := Type_STATUS(temp)
-		destination.Type = &typeVar
+		destinationValue.Type = &typeVar
 	}
 
 	// No error
@@ -1169,21 +1169,21 @@ func (destination *Destination_STATUS) PopulateFromARM(owner genruntime.Arbitrar
 }
 
 // AssignProperties_From_Destination_STATUS populates our Destination_STATUS from the provided source Destination_STATUS
-func (destination *Destination_STATUS) AssignProperties_From_Destination_STATUS(source *storage.Destination_STATUS) error {
+func (destinationValue *Destination_STATUS) AssignProperties_From_Destination_STATUS(source *storage.Destination_STATUS) error {
 
 	// EventHubName
-	destination.EventHubName = genruntime.ClonePointerToString(source.EventHubName)
+	destinationValue.EventHubName = genruntime.ClonePointerToString(source.EventHubName)
 
 	// ResourceId
-	destination.ResourceId = genruntime.ClonePointerToString(source.ResourceId)
+	destinationValue.ResourceId = genruntime.ClonePointerToString(source.ResourceId)
 
 	// Type
 	if source.Type != nil {
 		typeVar := *source.Type
 		typeTemp := genruntime.ToEnum(typeVar, type_STATUS_Values)
-		destination.Type = &typeTemp
+		destinationValue.Type = &typeTemp
 	} else {
-		destination.Type = nil
+		destinationValue.Type = nil
 	}
 
 	// No error
@@ -1191,29 +1191,29 @@ func (destination *Destination_STATUS) AssignProperties_From_Destination_STATUS(
 }
 
 // AssignProperties_To_Destination_STATUS populates the provided destination Destination_STATUS from our Destination_STATUS
-func (destination *Destination_STATUS) AssignProperties_To_Destination_STATUS(target *storage.Destination_STATUS) error {
+func (destinationValue *Destination_STATUS) AssignProperties_To_Destination_STATUS(destination *storage.Destination_STATUS) error {
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
 
 	// EventHubName
-	target.EventHubName = genruntime.ClonePointerToString(destination.EventHubName)
+	destination.EventHubName = genruntime.ClonePointerToString(destinationValue.EventHubName)
 
 	// ResourceId
-	target.ResourceId = genruntime.ClonePointerToString(destination.ResourceId)
+	destination.ResourceId = genruntime.ClonePointerToString(destinationValue.ResourceId)
 
 	// Type
-	if destination.Type != nil {
-		typeVar := string(*destination.Type)
-		target.Type = &typeVar
+	if destinationValue.Type != nil {
+		typeVar := string(*destinationValue.Type)
+		destination.Type = &typeVar
 	} else {
-		target.Type = nil
+		destination.Type = nil
 	}
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
-		target.PropertyBag = propertyBag
+		destination.PropertyBag = propertyBag
 	} else {
-		target.PropertyBag = nil
+		destination.PropertyBag = nil
 	}
 
 	// No error

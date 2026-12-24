@@ -1,0 +1,23 @@
+# Arize AX organizations (ArizeAi.ObservabilityEval, 2024-10-01, the newest
+# stable version).
+# Azure Service Operator has none of it (docs/plan.md f122). Owned by a
+# resource group.
+typeFilters:
+  - action: include
+    group: arize
+    version: v20241001
+    because: the newest stable version
+  - action: prune
+    group: arize
+    because: every other version is left alone
+groupModelConfiguration:
+  2024-10-01:
+    Organization:
+      $exportAs: Organization
+      $supportedFrom: v0.1.0
+    LiftrBaseMarketplaceDetails:
+      SubscriptionId:
+        $referenceType: simple # a subscription ID
+    LiftrBaseSingleSignOnPropertiesV2:
+      EnterpriseAppId:
+        $referenceType: simple # an enterprise application's ID in Microsoft Entra

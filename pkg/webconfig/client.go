@@ -4,8 +4,9 @@
 // Package webconfig is a small Resource Manager client for an App Service
 // app's app settings and connection strings (Microsoft.Web
 // sites/config/appsettings and .../connectionstrings, and the same under a
-// slot): a PUT that replaces the whole set, and the POST .../list that reads
-// it back (the sections have no GET). It signs requests with a bearer token
+// slot), and a static web app's app settings (staticSites/config/appsettings
+// and the same under a build): a PUT that replaces the whole set, and the POST
+// that reads it back (the sections have no GET). It signs requests with a bearer token
 // for Resource Manager's audience from the credential it is given.
 // https://learn.microsoft.com/rest/api/appservice/web-apps/update-application-settings
 package webconfig
@@ -82,6 +83,19 @@ func (c *Client) ListAppSettings(ctx context.Context, id string) (map[string]str
 		Properties map[string]string `json:"properties"`
 	}
 	if err := c.do(ctx, http.MethodPost, id+"/list", nil, &out); err != nil {
+		return nil, err
+	}
+	return out.Properties, nil
+}
+
+// ListStaticSiteAppSettings reads the app settings of the section id of a
+// static web app or of one of its builds (.../config/appsettings), with the
+// POST Azure has beside the section.
+func (c *Client) ListStaticSiteAppSettings(ctx context.Context, id string) (map[string]string, error) {
+	var out struct {
+		Properties map[string]string `json:"properties"`
+	}
+	if err := c.do(ctx, http.MethodPost, strings.TrimSuffix(id, "/config/appsettings")+"/listAppSettings", nil, &out); err != nil {
 		return nil, err
 	}
 	return out.Properties, nil

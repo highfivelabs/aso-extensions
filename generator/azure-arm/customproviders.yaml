@@ -1,0 +1,29 @@
+# Azure Custom Resource Providers (Microsoft.CustomProviders, 2018-09-01-preview,
+# its only version): a provider of custom actions and resource types, and the
+# association of a resource with it. Azure Service Operator has neither
+# (docs/plan.md f157). An association is an extension resource of any scope.
+typeFilters:
+  - action: include
+    group: customproviders
+    version: v20180901preview
+    because: the only versions are previews
+  - action: prune
+    group: customproviders
+    because: every other version is left alone
+groupModelConfiguration:
+  2018-09-01-preview:
+    ResourceProvider:
+      $exportAs: ResourceProvider
+      $supportedFrom: v0.1.0
+    Association:
+      $exportAs: Association
+      $supportedFrom: v0.1.0
+    Association_Properties_Spec:
+      TargetResourceId:
+        $referenceType: arm # the custom provider or resource associated
+    CustomRPActionRouteDefinition:
+      Name:
+        $referenceType: simple # the name of an action or resource type
+    CustomRPResourceTypeRouteDefinition:
+      Name:
+        $referenceType: simple # the name of an action or resource type

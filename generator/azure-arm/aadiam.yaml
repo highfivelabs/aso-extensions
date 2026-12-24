@@ -8,6 +8,10 @@
 typeFilters:
   - action: include
     group: aadiam
+    version: v20200701preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f163)
+  - action: include
+    group: aadiam
     version: v20170401
     because: the newest stable version of its resources
   - action: include
@@ -41,3 +45,8 @@ groupModelConfiguration:
     PrivateEndpoint:
       Id:
         $referenceType: arm # the private endpoint's ARM ID
+  2020-07-01-preview:
+    # Microsoft Entra metrics sent to Azure Monitor. Preview only (f163).
+    AzureADMetric:
+      $exportAs: AzureADMetrics
+      $supportedFrom: v0.1.0

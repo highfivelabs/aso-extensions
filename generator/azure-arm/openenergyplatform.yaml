@@ -1,0 +1,19 @@
+# Azure Data Manager for Energy (Microsoft.OpenEnergyPlatform,
+# 2022-04-04-preview, the newest version; no stable one). Azure Service Operator has none of it
+# (docs/plan.md f163). Owned by a resource group.
+typeFilters:
+  - action: include
+    group: openenergyplatform
+    version: v20220404preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f163)
+  - action: prune
+    group: openenergyplatform
+    because: every other version is left alone
+groupModelConfiguration:
+  2022-04-04-preview:
+    EnergyService:
+      $exportAs: EnergyService
+      $supportedFrom: v0.1.0
+    EnergyServiceProperties:
+      AuthAppId:
+        $referenceType: simple # a Microsoft Entra application

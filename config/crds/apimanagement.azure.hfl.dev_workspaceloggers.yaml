@@ -276,13 +276,6 @@ spec:
                   - type
                   type: object
                 type: array
-              credentials:
-                additionalProperties:
-                  type: string
-                description: |-
-                  Credentials: The name and SendRule connection string of the event hub for azureEventHub logger.
-                  Instrumentation key for applicationInsights logger.
-                type: object
               description:
                 description: 'Description: Logger description.'
                 type: string

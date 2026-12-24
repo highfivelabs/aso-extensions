@@ -39,6 +39,8 @@ CommitmentPlanExtension: Object (0 properties)
 
 CommitmentPlansAccountAssociationExtension: Object (0 properties)
 
+QuotaTierExtension: Object (0 properties)
+
 RaiExternalSafetyProviderExtension: Object (0 properties)
 
 RaiPolicyExtension: Object (0 properties)

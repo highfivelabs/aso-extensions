@@ -483,11 +483,10 @@ RestorePointCollectionsRestorePoint_STATUS: Object (5 properties)
 │   │   │   └── "V2"
 │   │   ├── LicenseType: *string
 │   │   ├── Location: *string
-│   │   ├── OsProfile: *Object (8 properties)
+│   │   ├── OsProfile: *Object (7 properties)
 │   │   │   ├── AdminUsername: *string
 │   │   │   ├── AllowExtensionOperations: *bool
 │   │   │   ├── ComputerName: *string
-│   │   │   ├── CustomData: *string
 │   │   │   ├── LinuxConfiguration: *Object (5 properties)
 │   │   │   │   ├── DisablePasswordAuthentication: *bool
 │   │   │   │   ├── EnableVMAgentPlatformUpdates: *bool
@@ -518,10 +517,9 @@ RestorePointCollectionsRestorePoint_STATUS: Object (5 properties)
 │   │   │   │       ├── CertificateStore: *string
 │   │   │   │       └── CertificateUrl: *string
 │   │   │   └── WindowsConfiguration: *Object (7 properties)
-│   │   │       ├── AdditionalUnattendContent: Object (4 properties)[]
+│   │   │       ├── AdditionalUnattendContent: Object (3 properties)[]
 │   │   │       │   ├── ComponentName: *Enum (1 value)
 │   │   │       │   │   └── "Microsoft-Windows-Shell-Setup"
-│   │   │       │   ├── Content: *string
 │   │   │       │   ├── PassName: *Enum (1 value)
 │   │   │       │   │   └── "OobeSystem"
 │   │   │       │   └── SettingName: *Enum (2 values)
@@ -1310,11 +1308,10 @@ VirtualMachine_STATUS: Object (15 properties)
 │   │           │   ├── "Delete"
 │   │           │   └── "Detach"
 │   │           └── Primary: *bool
-│   ├── OsProfile: *Object (8 properties)
+│   ├── OsProfile: *Object (7 properties)
 │   │   ├── AdminUsername: *string
 │   │   ├── AllowExtensionOperations: *bool
 │   │   ├── ComputerName: *string
-│   │   ├── CustomData: *string
 │   │   ├── LinuxConfiguration: *Object (5 properties)
 │   │   │   ├── DisablePasswordAuthentication: *bool
 │   │   │   ├── EnableVMAgentPlatformUpdates: *bool
@@ -1345,10 +1342,9 @@ VirtualMachine_STATUS: Object (15 properties)
 │   │   │       ├── CertificateStore: *string
 │   │   │       └── CertificateUrl: *string
 │   │   └── WindowsConfiguration: *Object (7 properties)
-│   │       ├── AdditionalUnattendContent: Object (4 properties)[]
+│   │       ├── AdditionalUnattendContent: Object (3 properties)[]
 │   │       │   ├── ComponentName: *Enum (1 value)
 │   │       │   │   └── "Microsoft-Windows-Shell-Setup"
-│   │       │   ├── Content: *string
 │   │       │   ├── PassName: *Enum (1 value)
 │   │       │   │   └── "OobeSystem"
 │   │       │   └── SettingName: *Enum (2 values)
@@ -1566,7 +1562,7 @@ VirtualMachine_STATUS: Object (15 properties)
 │   ├── Id: *string
 │   ├── Location: *string
 │   ├── Name: *string
-│   ├── Properties: *Object (13 properties)
+│   ├── Properties: *Object (12 properties)
 │   │   ├── AutoUpgradeMinorVersion: *bool
 │   │   ├── EnableAutomaticUpgrade: *bool
 │   │   ├── ForceUpdateTag: *string
@@ -1592,7 +1588,6 @@ VirtualMachine_STATUS: Object (15 properties)
 │   │   │   │   └── Time: *string
 │   │   │   ├── Type: *string
 │   │   │   └── TypeHandlerVersion: *string
-│   │   ├── ProtectedSettings: *v1.JSON
 │   │   ├── ProtectedSettingsFromKeyVault: *Object (2 properties)
 │   │   │   ├── SecretUrl: *string
 │   │   │   └── SourceVault: *Object (1 property)

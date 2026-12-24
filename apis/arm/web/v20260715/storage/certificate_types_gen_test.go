@@ -229,7 +229,6 @@ func AddIndependentPropertyGeneratorsForCertificate_STATUS(gens map[string]gopte
 	gens["Kind"] = gen.PtrOf(gen.AlphaString())
 	gens["Location"] = gen.PtrOf(gen.AlphaString())
 	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Password"] = gen.PtrOf(gen.AlphaString())
 	gens["PublicKeyHash"] = gen.PtrOf(gen.AlphaString())
 	gens["SelfLink"] = gen.PtrOf(gen.AlphaString())
 	gens["ServerFarmId"] = gen.PtrOf(gen.AlphaString())

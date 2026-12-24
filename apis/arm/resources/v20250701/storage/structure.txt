@@ -68,10 +68,11 @@ DeploymentStack: Resource
 │   ├── PropertyBag: genruntime.PropertyBag
 │   ├── Tags: map[string]string
 │   ├── Template: map[string]v1.JSON
-│   ├── TemplateLink: *Object (6 properties)
+│   ├── TemplateLink: *Object (7 properties)
 │   │   ├── ContentVersion: *string
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   ├── QueryString: *string
+│   │   ├── QueryStringFromSecret: *genruntime.SecretReference
 │   │   ├── Reference: *genruntime.ResourceReference
 │   │   ├── RelativePath: *string
 │   │   └── Uri: *string
@@ -291,11 +292,10 @@ DeploymentStack: Resource
     │   └── PropertyBag: genruntime.PropertyBag
     ├── Tags: map[string]string
     ├── Template: map[string]v1.JSON
-    ├── TemplateLink: *Object (6 properties)
+    ├── TemplateLink: *Object (5 properties)
     │   ├── ContentVersion: *string
     │   ├── Id: *string
     │   ├── PropertyBag: genruntime.PropertyBag
-    │   ├── QueryString: *string
     │   ├── RelativePath: *string
     │   └── Uri: *string
     ├── Type: *string

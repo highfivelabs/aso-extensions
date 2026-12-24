@@ -1,1361 +1,1502 @@
-| Type Definitions in package "network"                                                                  | v20180501 | v20240601 | v20250501 | v20260301 |
-|--------------------------------------------------------------------------------------------------------|-----------|-----------|-----------|-----------|
-| APIVersion                                                                                             | v20180501 | v20240601 | v20250501 | v20260301 |
-| ARecord                                                                                                | v20180501 | v20240601 |           |           |
-| ARecord_STATUS                                                                                         | v20180501 | v20240601 |           |           |
-| AaaaRecord                                                                                             | v20180501 | v20240601 |           |           |
-| AaaaRecord_STATUS                                                                                      | v20180501 | v20240601 |           |           |
-| AadAuthenticationParameters                                                                            |           |           |           | v20260301 |
-| AadAuthenticationParameters_STATUS                                                                     |           |           |           | v20260301 |
-| Access                                                                                                 |           |           |           | v20260301 |
-| AccessRuleDirection                                                                                    |           |           | v20250501 |           |
-| AccessRuleDirection_STATUS                                                                             |           |           | v20250501 |           |
-| Access_STATUS                                                                                          |           |           |           | v20260301 |
-| Action                                                                                                 |           |           |           | v20260301 |
-| Action_STATUS                                                                                          |           |           |           | v20260301 |
-| AddressPrefixItem                                                                                      |           |           |           | v20260301 |
-| AddressPrefixItem_STATUS                                                                               |           |           |           | v20260301 |
-| AddressPrefixSetPropertiesFormat                                                                       |           |           |           | v20260301 |
-| AddressPrefixSetPropertiesFormat_STATUS                                                                |           |           |           | v20260301 |
-| AddressPrefixType                                                                                      |           |           |           | v20260301 |
-| AddressPrefixType_STATUS                                                                               |           |           |           | v20260301 |
-| AddressSpace                                                                                           |           |           |           | v20260301 |
-| AddressSpaceAggregationOption                                                                          |           |           |           | v20260301 |
-| AddressSpaceAggregationOption_STATUS                                                                   |           |           |           | v20260301 |
-| AddressSpace_STATUS                                                                                    |           |           |           | v20260301 |
-| AdminPropertiesFormat                                                                                  |           |           |           | v20260301 |
-| AdminPropertiesFormat_STATUS                                                                           |           |           |           | v20260301 |
-| AdminRule                                                                                              |           |           |           | v20260301 |
-| AdminRuleCollectionPropertiesFormat                                                                    |           |           |           | v20260301 |
-| AdminRuleCollectionPropertiesFormat_STATUS                                                             |           |           |           | v20260301 |
-| AdminRule_Kind                                                                                         |           |           |           | v20260301 |
-| AdminRule_Kind_STATUS                                                                                  |           |           |           | v20260301 |
-| AdminRule_STATUS                                                                                       |           |           |           | v20260301 |
-| AdvertisedPublicPrefixProperties                                                                       |           |           |           | v20260301 |
-| AdvertisedPublicPrefixPropertiesValidationState_STATUS                                                 |           |           |           | v20260301 |
-| AdvertisedPublicPrefixProperties_STATUS                                                                |           |           |           | v20260301 |
-| ApplicationGateway                                                                                     |           |           |           | v20260301 |
-| ApplicationGatewayAdvancedRoutingCondition                                                             |           |           |           | v20260301 |
-| ApplicationGatewayAdvancedRoutingConditionSet                                                          |           |           |           | v20260301 |
-| ApplicationGatewayAdvancedRoutingConditionSetPropertiesFormat                                          |           |           |           | v20260301 |
-| ApplicationGatewayAdvancedRoutingConditionSetPropertiesFormat_STATUS                                   |           |           |           | v20260301 |
-| ApplicationGatewayAdvancedRoutingConditionSet_STATUS                                                   |           |           |           | v20260301 |
-| ApplicationGatewayAdvancedRoutingConditionType                                                         |           |           |           | v20260301 |
-| ApplicationGatewayAdvancedRoutingConditionType_STATUS                                                  |           |           |           | v20260301 |
-| ApplicationGatewayAdvancedRoutingCondition_STATUS                                                      |           |           |           | v20260301 |
-| ApplicationGatewayAdvancedRoutingMap                                                                   |           |           |           | v20260301 |
-| ApplicationGatewayAdvancedRoutingMapPropertiesFormat                                                   |           |           |           | v20260301 |
-| ApplicationGatewayAdvancedRoutingMapPropertiesFormat_STATUS                                            |           |           |           | v20260301 |
-| ApplicationGatewayAdvancedRoutingMap_STATUS                                                            |           |           |           | v20260301 |
-| ApplicationGatewayAdvancedRoutingPropertyValueMatcher                                                  |           |           |           | v20260301 |
-| ApplicationGatewayAdvancedRoutingPropertyValueMatcher_STATUS                                           |           |           |           | v20260301 |
-| ApplicationGatewayAdvancedRoutingRule                                                                  |           |           |           | v20260301 |
-| ApplicationGatewayAdvancedRoutingRulePropertiesFormat                                                  |           |           |           | v20260301 |
-| ApplicationGatewayAdvancedRoutingRulePropertiesFormat_STATUS                                           |           |           |           | v20260301 |
-| ApplicationGatewayAdvancedRoutingRule_STATUS                                                           |           |           |           | v20260301 |
-| ApplicationGatewayAuthConfig                                                                           |           |           |           | v20260301 |
-| ApplicationGatewayAuthConfig_STATUS                                                                    |           |           |           | v20260301 |
-| ApplicationGatewayAuthenticationCertificate                                                            |           |           |           | v20260301 |
-| ApplicationGatewayAuthenticationCertificatePropertiesFormat                                            |           |           |           | v20260301 |
-| ApplicationGatewayAuthenticationCertificatePropertiesFormat_STATUS                                     |           |           |           | v20260301 |
-| ApplicationGatewayAuthenticationCertificate_STATUS                                                     |           |           |           | v20260301 |
-| ApplicationGatewayAutoscaleConfiguration                                                               |           |           |           | v20260301 |
-| ApplicationGatewayAutoscaleConfiguration_STATUS                                                        |           |           |           | v20260301 |
-| ApplicationGatewayBackendAddress                                                                       |           |           |           | v20260301 |
-| ApplicationGatewayBackendAddressPool                                                                   |           |           |           | v20260301 |
-| ApplicationGatewayBackendAddressPoolPropertiesFormat                                                   |           |           |           | v20260301 |
-| ApplicationGatewayBackendAddressPoolPropertiesFormat_STATUS                                            |           |           |           | v20260301 |
-| ApplicationGatewayBackendAddressPool_STATUS                                                            |           |           |           | v20260301 |
-| ApplicationGatewayBackendAddress_STATUS                                                                |           |           |           | v20260301 |
-| ApplicationGatewayBackendHttpSettings                                                                  |           |           |           | v20260301 |
-| ApplicationGatewayBackendHttpSettingsPropertiesFormat                                                  |           |           |           | v20260301 |
-| ApplicationGatewayBackendHttpSettingsPropertiesFormat_STATUS                                           |           |           |           | v20260301 |
-| ApplicationGatewayBackendHttpSettings_STATUS                                                           |           |           |           | v20260301 |
-| ApplicationGatewayBackendSettings                                                                      |           |           |           | v20260301 |
-| ApplicationGatewayBackendSettingsPropertiesFormat                                                      |           |           |           | v20260301 |
-| ApplicationGatewayBackendSettingsPropertiesFormat_STATUS                                               |           |           |           | v20260301 |
-| ApplicationGatewayBackendSettings_STATUS                                                               |           |           |           | v20260301 |
-| ApplicationGatewayClientAuthConfiguration                                                              |           |           |           | v20260301 |
-| ApplicationGatewayClientAuthConfiguration_STATUS                                                       |           |           |           | v20260301 |
-| ApplicationGatewayClientAuthVerificationModes                                                          |           |           |           | v20260301 |
-| ApplicationGatewayClientAuthVerificationModes_STATUS                                                   |           |           |           | v20260301 |
-| ApplicationGatewayClientRevocationOptions                                                              |           |           |           | v20260301 |
-| ApplicationGatewayClientRevocationOptions_STATUS                                                       |           |           |           | v20260301 |
-| ApplicationGatewayConnectionDraining                                                                   |           |           |           | v20260301 |
-| ApplicationGatewayConnectionDraining_STATUS                                                            |           |           |           | v20260301 |
-| ApplicationGatewayCookieBasedAffinity                                                                  |           |           |           | v20260301 |
-| ApplicationGatewayCookieBasedAffinity_STATUS                                                           |           |           |           | v20260301 |
-| ApplicationGatewayCustomError                                                                          |           |           |           | v20260301 |
-| ApplicationGatewayCustomErrorStatusCode                                                                |           |           |           | v20260301 |
-| ApplicationGatewayCustomErrorStatusCode_STATUS                                                         |           |           |           | v20260301 |
-| ApplicationGatewayCustomError_STATUS                                                                   |           |           |           | v20260301 |
-| ApplicationGatewayEntraJWTValidationConfig                                                             |           |           |           | v20260301 |
-| ApplicationGatewayEntraJWTValidationConfigPropertiesFormat                                             |           |           |           | v20260301 |
-| ApplicationGatewayEntraJWTValidationConfigPropertiesFormat_STATUS                                      |           |           |           | v20260301 |
-| ApplicationGatewayEntraJWTValidationConfig_STATUS                                                      |           |           |           | v20260301 |
-| ApplicationGatewayFirewallDisabledRuleGroup                                                            |           |           |           | v20260301 |
-| ApplicationGatewayFirewallDisabledRuleGroup_STATUS                                                     |           |           |           | v20260301 |
-| ApplicationGatewayFirewallExclusion                                                                    |           |           |           | v20260301 |
-| ApplicationGatewayFirewallExclusion_STATUS                                                             |           |           |           | v20260301 |
-| ApplicationGatewayFirewallMode                                                                         |           |           |           | v20260301 |
-| ApplicationGatewayFirewallMode_STATUS                                                                  |           |           |           | v20260301 |
-| ApplicationGatewayFrontendIPConfiguration                                                              |           |           |           | v20260301 |
-| ApplicationGatewayFrontendIPConfigurationPropertiesFormat                                              |           |           |           | v20260301 |
-| ApplicationGatewayFrontendIPConfigurationPropertiesFormat_STATUS                                       |           |           |           | v20260301 |
-| ApplicationGatewayFrontendIPConfiguration_STATUS                                                       |           |           |           | v20260301 |
-| ApplicationGatewayFrontendPort                                                                         |           |           |           | v20260301 |
-| ApplicationGatewayFrontendPortPropertiesFormat                                                         |           |           |           | v20260301 |
-| ApplicationGatewayFrontendPortPropertiesFormat_STATUS                                                  |           |           |           | v20260301 |
-| ApplicationGatewayFrontendPort_STATUS                                                                  |           |           |           | v20260301 |
-| ApplicationGatewayGlobalConfiguration                                                                  |           |           |           | v20260301 |
-| ApplicationGatewayGlobalConfiguration_STATUS                                                           |           |           |           | v20260301 |
-| ApplicationGatewayHeaderConfiguration                                                                  |           |           |           | v20260301 |
-| ApplicationGatewayHeaderConfiguration_STATUS                                                           |           |           |           | v20260301 |
-| ApplicationGatewayHttpListener                                                                         |           |           |           | v20260301 |
-| ApplicationGatewayHttpListenerPropertiesFormat                                                         |           |           |           | v20260301 |
-| ApplicationGatewayHttpListenerPropertiesFormat_STATUS                                                  |           |           |           | v20260301 |
-| ApplicationGatewayHttpListener_STATUS                                                                  |           |           |           | v20260301 |
-| ApplicationGatewayIPConfiguration                                                                      |           |           |           | v20260301 |
-| ApplicationGatewayIPConfigurationPropertiesFormat                                                      |           |           |           | v20260301 |
-| ApplicationGatewayIPConfigurationPropertiesFormat_STATUS                                               |           |           |           | v20260301 |
-| ApplicationGatewayIPConfiguration_STATUS                                                               |           |           |           | v20260301 |
-| ApplicationGatewayListener                                                                             |           |           |           | v20260301 |
-| ApplicationGatewayListenerPropertiesFormat                                                             |           |           |           | v20260301 |
-| ApplicationGatewayListenerPropertiesFormat_STATUS                                                      |           |           |           | v20260301 |
-| ApplicationGatewayListener_STATUS                                                                      |           |           |           | v20260301 |
-| ApplicationGatewayLoadDistributionAlgorithm                                                            |           |           |           | v20260301 |
-| ApplicationGatewayLoadDistributionAlgorithm_STATUS                                                     |           |           |           | v20260301 |
-| ApplicationGatewayLoadDistributionPolicy                                                               |           |           |           | v20260301 |
-| ApplicationGatewayLoadDistributionPolicyPropertiesFormat                                               |           |           |           | v20260301 |
-| ApplicationGatewayLoadDistributionPolicyPropertiesFormat_STATUS                                        |           |           |           | v20260301 |
-| ApplicationGatewayLoadDistributionPolicy_STATUS                                                        |           |           |           | v20260301 |
-| ApplicationGatewayLoadDistributionTarget                                                               |           |           |           | v20260301 |
-| ApplicationGatewayLoadDistributionTargetPropertiesFormat                                               |           |           |           | v20260301 |
-| ApplicationGatewayLoadDistributionTargetPropertiesFormat_STATUS                                        |           |           |           | v20260301 |
-| ApplicationGatewayLoadDistributionTarget_STATUS                                                        |           |           |           | v20260301 |
-| ApplicationGatewayManagedHsm                                                                           |           |           |           | v20260301 |
-| ApplicationGatewayManagedHsm_STATUS                                                                    |           |           |           | v20260301 |
-| ApplicationGatewayOperationalState_STATUS                                                              |           |           |           | v20260301 |
-| ApplicationGatewayPathRule                                                                             |           |           |           | v20260301 |
-| ApplicationGatewayPathRulePropertiesFormat                                                             |           |           |           | v20260301 |
-| ApplicationGatewayPathRulePropertiesFormat_STATUS                                                      |           |           |           | v20260301 |
-| ApplicationGatewayPathRule_STATUS                                                                      |           |           |           | v20260301 |
-| ApplicationGatewayPrivateEndpointConnection_STATUS                                                     |           |           |           | v20260301 |
-| ApplicationGatewayPrivateLinkConfiguration                                                             |           |           |           | v20260301 |
-| ApplicationGatewayPrivateLinkConfigurationProperties                                                   |           |           |           | v20260301 |
-| ApplicationGatewayPrivateLinkConfigurationProperties_STATUS                                            |           |           |           | v20260301 |
-| ApplicationGatewayPrivateLinkConfiguration_STATUS                                                      |           |           |           | v20260301 |
-| ApplicationGatewayPrivateLinkIpConfiguration                                                           |           |           |           | v20260301 |
-| ApplicationGatewayPrivateLinkIpConfigurationProperties                                                 |           |           |           | v20260301 |
-| ApplicationGatewayPrivateLinkIpConfigurationProperties_STATUS                                          |           |           |           | v20260301 |
-| ApplicationGatewayPrivateLinkIpConfiguration_STATUS                                                    |           |           |           | v20260301 |
-| ApplicationGatewayProbe                                                                                |           |           |           | v20260301 |
-| ApplicationGatewayProbeHealthResponseMatch                                                             |           |           |           | v20260301 |
-| ApplicationGatewayProbeHealthResponseMatch_STATUS                                                      |           |           |           | v20260301 |
-| ApplicationGatewayProbePropertiesFormat                                                                |           |           |           | v20260301 |
-| ApplicationGatewayProbePropertiesFormat_STATUS                                                         |           |           |           | v20260301 |
-| ApplicationGatewayProbe_STATUS                                                                         |           |           |           | v20260301 |
-| ApplicationGatewayPropertiesFormat                                                                     |           |           |           | v20260301 |
-| ApplicationGatewayPropertiesFormat_STATUS                                                              |           |           |           | v20260301 |
-| ApplicationGatewayProtocol                                                                             |           |           |           | v20260301 |
-| ApplicationGatewayProtocol_STATUS                                                                      |           |           |           | v20260301 |
-| ApplicationGatewayRedirectConfiguration                                                                |           |           |           | v20260301 |
-| ApplicationGatewayRedirectConfigurationPropertiesFormat                                                |           |           |           | v20260301 |
-| ApplicationGatewayRedirectConfigurationPropertiesFormat_STATUS                                         |           |           |           | v20260301 |
-| ApplicationGatewayRedirectConfiguration_STATUS                                                         |           |           |           | v20260301 |
-| ApplicationGatewayRedirectType                                                                         |           |           |           | v20260301 |
-| ApplicationGatewayRedirectType_STATUS                                                                  |           |           |           | v20260301 |
-| ApplicationGatewayRequestRoutingRule                                                                   |           |           |           | v20260301 |
-| ApplicationGatewayRequestRoutingRulePropertiesFormat                                                   |           |           |           | v20260301 |
-| ApplicationGatewayRequestRoutingRulePropertiesFormat_STATUS                                            |           |           |           | v20260301 |
-| ApplicationGatewayRequestRoutingRuleType                                                               |           |           |           | v20260301 |
-| ApplicationGatewayRequestRoutingRuleType_STATUS                                                        |           |           |           | v20260301 |
-| ApplicationGatewayRequestRoutingRule_STATUS                                                            |           |           |           | v20260301 |
-| ApplicationGatewayRewriteRule                                                                          |           |           |           | v20260301 |
-| ApplicationGatewayRewriteRuleActionSet                                                                 |           |           |           | v20260301 |
-| ApplicationGatewayRewriteRuleActionSet_STATUS                                                          |           |           |           | v20260301 |
-| ApplicationGatewayRewriteRuleCondition                                                                 |           |           |           | v20260301 |
-| ApplicationGatewayRewriteRuleCondition_STATUS                                                          |           |           |           | v20260301 |
-| ApplicationGatewayRewriteRuleSet                                                                       |           |           |           | v20260301 |
-| ApplicationGatewayRewriteRuleSetPropertiesFormat                                                       |           |           |           | v20260301 |
-| ApplicationGatewayRewriteRuleSetPropertiesFormat_STATUS                                                |           |           |           | v20260301 |
-| ApplicationGatewayRewriteRuleSet_STATUS                                                                |           |           |           | v20260301 |
-| ApplicationGatewayRewriteRule_STATUS                                                                   |           |           |           | v20260301 |
-| ApplicationGatewayRoutingRule                                                                          |           |           |           | v20260301 |
-| ApplicationGatewayRoutingRulePropertiesFormat                                                          |           |           |           | v20260301 |
-| ApplicationGatewayRoutingRulePropertiesFormat_STATUS                                                   |           |           |           | v20260301 |
-| ApplicationGatewayRoutingRule_STATUS                                                                   |           |           |           | v20260301 |
-| ApplicationGatewaySku                                                                                  |           |           |           | v20260301 |
-| ApplicationGatewaySkuFamily                                                                            |           |           |           | v20260301 |
-| ApplicationGatewaySkuFamily_STATUS                                                                     |           |           |           | v20260301 |
-| ApplicationGatewaySkuName                                                                              |           |           |           | v20260301 |
-| ApplicationGatewaySkuName_STATUS                                                                       |           |           |           | v20260301 |
-| ApplicationGatewaySku_STATUS                                                                           |           |           |           | v20260301 |
-| ApplicationGatewaySslCertificate                                                                       |           |           |           | v20260301 |
-| ApplicationGatewaySslCertificatePropertiesFormat                                                       |           |           |           | v20260301 |
-| ApplicationGatewaySslCertificatePropertiesFormat_STATUS                                                |           |           |           | v20260301 |
-| ApplicationGatewaySslCertificate_STATUS                                                                |           |           |           | v20260301 |
-| ApplicationGatewaySslCipherSuite                                                                       |           |           |           | v20260301 |
-| ApplicationGatewaySslCipherSuite_STATUS                                                                |           |           |           | v20260301 |
-| ApplicationGatewaySslPolicy                                                                            |           |           |           | v20260301 |
-| ApplicationGatewaySslPolicyName                                                                        |           |           |           | v20260301 |
-| ApplicationGatewaySslPolicyName_STATUS                                                                 |           |           |           | v20260301 |
-| ApplicationGatewaySslPolicyType                                                                        |           |           |           | v20260301 |
-| ApplicationGatewaySslPolicyType_STATUS                                                                 |           |           |           | v20260301 |
-| ApplicationGatewaySslPolicy_STATUS                                                                     |           |           |           | v20260301 |
-| ApplicationGatewaySslProfile                                                                           |           |           |           | v20260301 |
-| ApplicationGatewaySslProfilePropertiesFormat                                                           |           |           |           | v20260301 |
-| ApplicationGatewaySslProfilePropertiesFormat_STATUS                                                    |           |           |           | v20260301 |
-| ApplicationGatewaySslProfile_STATUS                                                                    |           |           |           | v20260301 |
-| ApplicationGatewaySslProtocol                                                                          |           |           |           | v20260301 |
-| ApplicationGatewaySslProtocol_STATUS                                                                   |           |           |           | v20260301 |
-| ApplicationGatewayTier                                                                                 |           |           |           | v20260301 |
-| ApplicationGatewayTier_STATUS                                                                          |           |           |           | v20260301 |
-| ApplicationGatewayTrustedClientCertificate                                                             |           |           |           | v20260301 |
-| ApplicationGatewayTrustedClientCertificatePropertiesFormat                                             |           |           |           | v20260301 |
-| ApplicationGatewayTrustedClientCertificatePropertiesFormat_STATUS                                      |           |           |           | v20260301 |
-| ApplicationGatewayTrustedClientCertificate_STATUS                                                      |           |           |           | v20260301 |
-| ApplicationGatewayTrustedRootCertificate                                                               |           |           |           | v20260301 |
-| ApplicationGatewayTrustedRootCertificatePropertiesFormat                                               |           |           |           | v20260301 |
-| ApplicationGatewayTrustedRootCertificatePropertiesFormat_STATUS                                        |           |           |           | v20260301 |
-| ApplicationGatewayTrustedRootCertificate_STATUS                                                        |           |           |           | v20260301 |
-| ApplicationGatewayUnAuthorizedRequestAction                                                            |           |           |           | v20260301 |
-| ApplicationGatewayUnAuthorizedRequestAction_STATUS                                                     |           |           |           | v20260301 |
-| ApplicationGatewayUrlConfiguration                                                                     |           |           |           | v20260301 |
-| ApplicationGatewayUrlConfiguration_STATUS                                                              |           |           |           | v20260301 |
-| ApplicationGatewayUrlPathMap                                                                           |           |           |           | v20260301 |
-| ApplicationGatewayUrlPathMapPropertiesFormat                                                           |           |           |           | v20260301 |
-| ApplicationGatewayUrlPathMapPropertiesFormat_STATUS                                                    |           |           |           | v20260301 |
-| ApplicationGatewayUrlPathMap_STATUS                                                                    |           |           |           | v20260301 |
-| ApplicationGatewayWebApplicationFirewallConfiguration                                                  |           |           |           | v20260301 |
-| ApplicationGatewayWebApplicationFirewallConfiguration_STATUS                                           |           |           |           | v20260301 |
-| ApplicationGateway_STATUS                                                                              |           |           |           | v20260301 |
-| ApplicationGateway_Spec                                                                                |           |           |           | v20260301 |
-| ApplicationRule                                                                                        |           |           |           | v20260301 |
-| ApplicationRule_RuleType                                                                               |           |           |           | v20260301 |
-| ApplicationRule_RuleType_STATUS                                                                        |           |           |           | v20260301 |
-| ApplicationRule_STATUS                                                                                 |           |           |           | v20260301 |
-| ApplicationSecurityGroupsAddressPrefixSet                                                              |           |           |           | v20260301 |
-| ApplicationSecurityGroupsAddressPrefixSet_STATUS                                                       |           |           |           | v20260301 |
-| ApplicationSecurityGroupsAddressPrefixSet_Spec                                                         |           |           |           | v20260301 |
-| AssociationAccessMode                                                                                  |           |           | v20250501 |           |
-| AssociationAccessMode_STATUS                                                                           |           |           | v20250501 |           |
-| AuthorizationPropertiesFormat                                                                          |           |           |           | v20260301 |
-| AuthorizationPropertiesFormat_STATUS                                                                   |           |           |           | v20260301 |
-| AuthorizationUseStatus                                                                                 |           |           |           | v20260301 |
-| AuthorizationUseStatus_STATUS                                                                          |           |           |           | v20260301 |
-| AutoLearnPrivateRangesMode                                                                             |           |           |           | v20260301 |
-| AutoLearnPrivateRangesMode_STATUS                                                                      |           |           |           | v20260301 |
-| AzureFirewallThreatIntelMode                                                                           |           |           |           | v20260301 |
-| AzureFirewallThreatIntelMode_STATUS                                                                    |           |           |           | v20260301 |
-| BgpConnectionProperties                                                                                |           |           |           | v20260301 |
-| BgpConnectionProperties_STATUS                                                                         |           |           |           | v20260301 |
-| BgpSettings                                                                                            |           |           |           | v20260301 |
-| BgpSettings_STATUS                                                                                     |           |           |           | v20260301 |
-| BreakOutCategoryPolicies                                                                               |           |           |           | v20260301 |
-| BreakOutCategoryPolicies_STATUS                                                                        |           |           |           | v20260301 |
-| CaaRecord                                                                                              | v20180501 |           |           |           |
-| CaaRecord_STATUS                                                                                       | v20180501 |           |           |           |
-| CertificateAuthentication                                                                              |           |           |           | v20260301 |
-| CertificateAuthentication_STATUS                                                                       |           |           |           | v20260301 |
-| CircuitConnectionStatus_STATUS                                                                         |           |           |           | v20260301 |
-| CnameRecord                                                                                            | v20180501 | v20240601 |           |           |
-| CnameRecord_STATUS                                                                                     | v20180501 | v20240601 |           |           |
-| CommissionedState                                                                                      |           |           |           | v20260301 |
-| CommissionedState_STATUS                                                                               |           |           |           | v20260301 |
-| CommitProperties                                                                                       |           |           |           | v20260301 |
-| CommitProperties_STATUS                                                                                |           |           |           | v20260301 |
-| ConfigurationType                                                                                      |           |           |           | v20260301 |
-| ConfigurationType_STATUS                                                                               |           |           |           | v20260301 |
-| ConnectionAnalyzerEndpoint                                                                             |           |           |           | v20260301 |
-| ConnectionAnalyzerEndpointType                                                                         |           |           |           | v20260301 |
-| ConnectionAnalyzerEndpointType_STATUS                                                                  |           |           |           | v20260301 |
-| ConnectionAnalyzerEndpoint_STATUS                                                                      |           |           |           | v20260301 |
-| ConnectionAnalyzerProperties                                                                           |           |           |           | v20260301 |
-| ConnectionAnalyzerProperties_STATUS                                                                    |           |           |           | v20260301 |
-| ConnectionAnalyzerStatus_STATUS                                                                        |           |           |           | v20260301 |
-| ConnectionAuthenticationType                                                                           |           |           |           | v20260301 |
-| ConnectionAuthenticationType_STATUS                                                                    |           |           |           | v20260301 |
-| ConnectionMonitorDestination                                                                           |           |           |           | v20260301 |
-| ConnectionMonitorDestination_STATUS                                                                    |           |           |           | v20260301 |
-| ConnectionMonitorEndpoint                                                                              |           |           |           | v20260301 |
-| ConnectionMonitorEndpointFilter                                                                        |           |           |           | v20260301 |
-| ConnectionMonitorEndpointFilterItem                                                                    |           |           |           | v20260301 |
-| ConnectionMonitorEndpointFilterItemType                                                                |           |           |           | v20260301 |
-| ConnectionMonitorEndpointFilterItemType_STATUS                                                         |           |           |           | v20260301 |
-| ConnectionMonitorEndpointFilterItem_STATUS                                                             |           |           |           | v20260301 |
-| ConnectionMonitorEndpointFilterType                                                                    |           |           |           | v20260301 |
-| ConnectionMonitorEndpointFilterType_STATUS                                                             |           |           |           | v20260301 |
-| ConnectionMonitorEndpointFilter_STATUS                                                                 |           |           |           | v20260301 |
-| ConnectionMonitorEndpointLocationDetails                                                               |           |           |           | v20260301 |
-| ConnectionMonitorEndpointLocationDetails_STATUS                                                        |           |           |           | v20260301 |
-| ConnectionMonitorEndpointScope                                                                         |           |           |           | v20260301 |
-| ConnectionMonitorEndpointScopeItem                                                                     |           |           |           | v20260301 |
-| ConnectionMonitorEndpointScopeItem_STATUS                                                              |           |           |           | v20260301 |
-| ConnectionMonitorEndpointScope_STATUS                                                                  |           |           |           | v20260301 |
-| ConnectionMonitorEndpoint_STATUS                                                                       |           |           |           | v20260301 |
-| ConnectionMonitorHttpConfiguration                                                                     |           |           |           | v20260301 |
-| ConnectionMonitorHttpConfiguration_STATUS                                                              |           |           |           | v20260301 |
-| ConnectionMonitorIcmpConfiguration                                                                     |           |           |           | v20260301 |
-| ConnectionMonitorIcmpConfiguration_STATUS                                                              |           |           |           | v20260301 |
-| ConnectionMonitorOutput                                                                                |           |           |           | v20260301 |
-| ConnectionMonitorOutput_STATUS                                                                         |           |           |           | v20260301 |
-| ConnectionMonitorParameters                                                                            |           |           |           | v20260301 |
-| ConnectionMonitorResultProperties_STATUS                                                               |           |           |           | v20260301 |
-| ConnectionMonitorSource                                                                                |           |           |           | v20260301 |
-| ConnectionMonitorSource_STATUS                                                                         |           |           |           | v20260301 |
-| ConnectionMonitorSuccessThreshold                                                                      |           |           |           | v20260301 |
-| ConnectionMonitorSuccessThreshold_STATUS                                                               |           |           |           | v20260301 |
-| ConnectionMonitorTcpConfiguration                                                                      |           |           |           | v20260301 |
-| ConnectionMonitorTcpConfiguration_STATUS                                                               |           |           |           | v20260301 |
-| ConnectionMonitorTestConfiguration                                                                     |           |           |           | v20260301 |
-| ConnectionMonitorTestConfigurationProtocol                                                             |           |           |           | v20260301 |
-| ConnectionMonitorTestConfigurationProtocol_STATUS                                                      |           |           |           | v20260301 |
-| ConnectionMonitorTestConfiguration_STATUS                                                              |           |           |           | v20260301 |
-| ConnectionMonitorTestGroup                                                                             |           |           |           | v20260301 |
-| ConnectionMonitorTestGroup_STATUS                                                                      |           |           |           | v20260301 |
-| ConnectionMonitorType_STATUS                                                                           |           |           |           | v20260301 |
-| ConnectionMonitorWorkspaceSettings                                                                     |           |           |           | v20260301 |
-| ConnectionMonitorWorkspaceSettings_STATUS                                                              |           |           |           | v20260301 |
-| ConnectionPolicyProperties                                                                             |           |           |           | v20260301 |
-| ConnectionPolicyProperties_STATUS                                                                      |           |           |           | v20260301 |
-| ConnectivityCheckSettings                                                                              |           |           |           | v20260301 |
-| ConnectivityCheckSettings_STATUS                                                                       |           |           |           | v20260301 |
-| ConnectivityConfigurationProperties                                                                    |           |           |           | v20260301 |
-| ConnectivityConfigurationPropertiesConnectivityCapabilities                                            |           |           |           | v20260301 |
-| ConnectivityConfigurationPropertiesConnectivityCapabilities_ConnectedGroupAddressOverlap               |           |           |           | v20260301 |
-| ConnectivityConfigurationPropertiesConnectivityCapabilities_ConnectedGroupAddressOverlap_STATUS        |           |           |           | v20260301 |
-| ConnectivityConfigurationPropertiesConnectivityCapabilities_ConnectedGroupPrivateEndpointsScale        |           |           |           | v20260301 |
-| ConnectivityConfigurationPropertiesConnectivityCapabilities_ConnectedGroupPrivateEndpointsScale_STATUS |           |           |           | v20260301 |
-| ConnectivityConfigurationPropertiesConnectivityCapabilities_PeeringEnforcement                         |           |           |           | v20260301 |
-| ConnectivityConfigurationPropertiesConnectivityCapabilities_PeeringEnforcement_STATUS                  |           |           |           | v20260301 |
-| ConnectivityConfigurationPropertiesConnectivityCapabilities_STATUS                                     |           |           |           | v20260301 |
-| ConnectivityConfigurationProperties_STATUS                                                             |           |           |           | v20260301 |
-| ConnectivityGroupItem                                                                                  |           |           |           | v20260301 |
-| ConnectivityGroupItem_STATUS                                                                           |           |           |           | v20260301 |
-| ConnectivityTopology                                                                                   |           |           |           | v20260301 |
-| ConnectivityTopology_STATUS                                                                            |           |           |           | v20260301 |
-| ContainerNetworkInterfaceConfiguration                                                                 |           |           |           | v20260301 |
-| ContainerNetworkInterfaceConfigurationPropertiesFormat                                                 |           |           |           | v20260301 |
-| ContainerNetworkInterfaceConfigurationPropertiesFormat_STATUS                                          |           |           |           | v20260301 |
-| ContainerNetworkInterfaceConfiguration_STATUS                                                          |           |           |           | v20260301 |
-| ContainerNetworkInterfaceIpConfigurationPropertiesFormat_STATUS                                        |           |           |           | v20260301 |
-| ContainerNetworkInterfaceIpConfiguration_STATUS                                                        |           |           |           | v20260301 |
-| ContainerNetworkInterfacePropertiesFormat_STATUS                                                       |           |           |           | v20260301 |
-| ContainerNetworkInterface_STATUS                                                                       |           |           |           | v20260301 |
-| CoverageLevel                                                                                          |           |           |           | v20260301 |
-| CoverageLevel_STATUS                                                                                   |           |           |           | v20260301 |
-| Criterion                                                                                              |           |           |           | v20260301 |
-| Criterion_STATUS                                                                                       |           |           |           | v20260301 |
-| CrossTenantScopes_STATUS                                                                               |           |           |           | v20260301 |
-| CustomIpPrefix                                                                                         |           |           |           | v20260301 |
-| CustomIpPrefixPropertiesFormat                                                                         |           |           |           | v20260301 |
-| CustomIpPrefixPropertiesFormat_STATUS                                                                  |           |           |           | v20260301 |
-| CustomIpPrefixType                                                                                     |           |           |           | v20260301 |
-| CustomIpPrefixType_STATUS                                                                              |           |           |           | v20260301 |
-| CustomIpPrefix_STATUS                                                                                  |           |           |           | v20260301 |
-| CustomIpPrefix_Spec                                                                                    |           |           |           | v20260301 |
-| DdosContinent                                                                                          |           |           |           | v20260301 |
-| DdosContinent_STATUS                                                                                   |           |           |           | v20260301 |
-| DdosCustomPolicy                                                                                       |           |           |           | v20260301 |
-| DdosCustomPolicyPropertiesFormat                                                                       |           |           |           | v20260301 |
-| DdosCustomPolicyPropertiesFormat_STATUS                                                                |           |           |           | v20260301 |
-| DdosCustomPolicy_STATUS                                                                                |           |           |           | v20260301 |
-| DdosCustomPolicy_Spec                                                                                  |           |           |           | v20260301 |
-| DdosDetectionMode                                                                                      |           |           |           | v20260301 |
-| DdosDetectionMode_STATUS                                                                               |           |           |           | v20260301 |
-| DdosDetectionRule                                                                                      |           |           |           | v20260301 |
-| DdosDetectionRulePropertiesFormat                                                                      |           |           |           | v20260301 |
-| DdosDetectionRulePropertiesFormat_STATUS                                                               |           |           |           | v20260301 |
-| DdosDetectionRule_STATUS                                                                               |           |           |           | v20260301 |
-| DdosGeoMatch                                                                                           |           |           |           | v20260301 |
-| DdosGeoMatch_STATUS                                                                                    |           |           |           | v20260301 |
-| DdosMitigationRule                                                                                     |           |           |           | v20260301 |
-| DdosMitigationRulePropertiesFormat                                                                     |           |           |           | v20260301 |
-| DdosMitigationRulePropertiesFormat_STATUS                                                              |           |           |           | v20260301 |
-| DdosMitigationRule_STATUS                                                                              |           |           |           | v20260301 |
-| DdosMitigationTrafficScope                                                                             |           |           |           | v20260301 |
-| DdosMitigationTrafficScope_STATUS                                                                      |           |           |           | v20260301 |
-| DdosSourceMatchConditions                                                                              |           |           |           | v20260301 |
-| DdosSourceMatchConditions_STATUS                                                                       |           |           |           | v20260301 |
-| DdosSourcePolicyAction                                                                                 |           |           |           | v20260301 |
-| DdosSourcePolicyActionType                                                                             |           |           |           | v20260301 |
-| DdosSourcePolicyActionType_STATUS                                                                      |           |           |           | v20260301 |
-| DdosSourcePolicyAction_STATUS                                                                          |           |           |           | v20260301 |
-| DdosSourcePolicyOverride                                                                               |           |           |           | v20260301 |
-| DdosSourcePolicyOverride_STATUS                                                                        |           |           |           | v20260301 |
-| DdosTcpDefaultMitigations                                                                              |           |           |           | v20260301 |
-| DdosTcpDefaultMitigations_STATUS                                                                       |           |           |           | v20260301 |
-| DdosTcpPerSourceConnectionRateLimitPolicy                                                              |           |           |           | v20260301 |
-| DdosTcpPerSourceConnectionRateLimitPolicy_STATUS                                                       |           |           |           | v20260301 |
-| DdosTcpPerSourceRateLimitPolicy                                                                        |           |           |           | v20260301 |
-| DdosTcpPerSourceRateLimitPolicy_STATUS                                                                 |           |           |           | v20260301 |
-| DdosTrafficType                                                                                        |           |           |           | v20260301 |
-| DdosTrafficType_STATUS                                                                                 |           |           |           | v20260301 |
-| DdosUdpDefaultMitigations                                                                              |           |           |           | v20260301 |
-| DdosUdpDefaultMitigations_STATUS                                                                       |           |           |           | v20260301 |
-| DdosUdpPerSourceRateLimitPolicy                                                                        |           |           |           | v20260301 |
-| DdosUdpPerSourceRateLimitPolicy_STATUS                                                                 |           |           |           | v20260301 |
-| DefaultAdminPropertiesFormat                                                                           |           |           |           | v20260301 |
-| DefaultAdminPropertiesFormat_STATUS                                                                    |           |           |           | v20260301 |
-| DefaultAdminRule                                                                                       |           |           |           | v20260301 |
-| DefaultAdminRule_Kind                                                                                  |           |           |           | v20260301 |
-| DefaultAdminRule_Kind_STATUS                                                                           |           |           |           | v20260301 |
-| DefaultAdminRule_STATUS                                                                                |           |           |           | v20260301 |
-| DelegationProperties                                                                                   |           |           |           | v20260301 |
-| DelegationProperties_STATUS                                                                            |           |           |           | v20260301 |
-| DeleteExistingPeering                                                                                  |           |           |           | v20260301 |
-| DeleteExistingPeering_STATUS                                                                           |           |           |           | v20260301 |
-| DestinationPortBehavior                                                                                |           |           |           | v20260301 |
-| DestinationPortBehavior_STATUS                                                                         |           |           |           | v20260301 |
-| DeviceProperties                                                                                       |           |           |           | v20260301 |
-| DeviceProperties_STATUS                                                                                |           |           |           | v20260301 |
-| DhGroup                                                                                                |           |           |           | v20260301 |
-| DhGroup_STATUS                                                                                         |           |           |           | v20260301 |
-| DiagnosticOperation                                                                                    |           |           |           | v20260301 |
-| DiagnosticOperation_STATUS                                                                             |           |           |           | v20260301 |
-| DiagnosticOperationsSettings                                                                           |           |           |           | v20260301 |
-| DiagnosticOperationsSettings_STATUS                                                                    |           |           |           | v20260301 |
-| DisableBgpRoutePropagation                                                                             |           |           |           | v20260301 |
-| DisableBgpRoutePropagation_STATUS                                                                      |           |           |           | v20260301 |
-| DnsResolverDomainList                                                                                  |           |           | v20250501 |           |
-| DnsResolverDomainListProperties                                                                        |           |           | v20250501 |           |
-| DnsResolverDomainListProperties_STATUS                                                                 |           |           | v20250501 |           |
-| DnsResolverDomainList_STATUS                                                                           |           |           | v20250501 |           |
-| DnsResolverDomainList_Spec                                                                             |           |           | v20250501 |           |
-| DnsResolverPoliciesDnsSecurityRule                                                                     |           |           | v20250501 |           |
-| DnsResolverPoliciesDnsSecurityRule_STATUS                                                              |           |           | v20250501 |           |
-| DnsResolverPoliciesDnsSecurityRule_Spec                                                                |           |           | v20250501 |           |
-| DnsResolverPoliciesVirtualNetworkLink                                                                  |           |           | v20250501 |           |
-| DnsResolverPoliciesVirtualNetworkLink_STATUS                                                           |           |           | v20250501 |           |
-| DnsResolverPoliciesVirtualNetworkLink_Spec                                                             |           |           | v20250501 |           |
-| DnsResolverPolicy                                                                                      |           |           | v20250501 |           |
-| DnsResolverPolicyProperties_STATUS                                                                     |           |           | v20250501 |           |
-| DnsResolverPolicyVirtualNetworkLinkProperties                                                          |           |           | v20250501 |           |
-| DnsResolverPolicyVirtualNetworkLinkProperties_STATUS                                                   |           |           | v20250501 |           |
-| DnsResolverPolicy_STATUS                                                                               |           |           | v20250501 |           |
-| DnsResolverPolicy_Spec                                                                                 |           |           | v20250501 |           |
-| DnsSecurityRuleAction                                                                                  |           |           | v20250501 |           |
-| DnsSecurityRuleAction_STATUS                                                                           |           |           | v20250501 |           |
-| DnsSecurityRuleProperties                                                                              |           |           | v20250501 |           |
-| DnsSecurityRuleProperties_STATUS                                                                       |           |           | v20250501 |           |
-| DnsSecurityRuleState                                                                                   |           |           | v20250501 |           |
-| DnsSecurityRuleState_STATUS                                                                            |           |           | v20250501 |           |
-| DnsSettings                                                                                            |           |           |           | v20260301 |
-| DnsSettings_STATUS                                                                                     |           |           |           | v20260301 |
-| DnsZonesSOARecord                                                                                      | v20180501 |           |           |           |
-| DnsZonesSOARecord_STATUS                                                                               | v20180501 |           |           |           |
-| DnsZonesSOARecord_Spec                                                                                 | v20180501 |           |           |           |
-| DscpConfiguration                                                                                      |           |           |           | v20260301 |
-| DscpConfigurationPropertiesFormat                                                                      |           |           |           | v20260301 |
-| DscpConfigurationPropertiesFormat_STATUS                                                               |           |           |           | v20260301 |
-| DscpConfiguration_STATUS                                                                               |           |           |           | v20260301 |
-| DscpConfiguration_Spec                                                                                 |           |           |           | v20260301 |
-| EndpointType                                                                                           |           |           |           | v20260301 |
-| EndpointType_STATUS                                                                                    |           |           |           | v20260301 |
-| ExplicitProxy                                                                                          |           |           |           | v20260301 |
-| ExplicitProxy_STATUS                                                                                   |           |           |           | v20260301 |
-| ExpressRouteCircuit                                                                                    |           |           |           | v20260301 |
-| ExpressRouteCircuitAuthorization                                                                       |           |           |           | v20260301 |
-| ExpressRouteCircuitAuthorization_STATUS                                                                |           |           |           | v20260301 |
-| ExpressRouteCircuitConnection                                                                          |           |           |           | v20260301 |
-| ExpressRouteCircuitConnectionPropertiesFormat                                                          |           |           |           | v20260301 |
-| ExpressRouteCircuitConnectionPropertiesFormat_STATUS                                                   |           |           |           | v20260301 |
-| ExpressRouteCircuitConnection_STATUS                                                                   |           |           |           | v20260301 |
-| ExpressRouteCircuitConnection_SubResourceEmbedded                                                      |           |           |           | v20260301 |
-| ExpressRouteCircuitPeering                                                                             |           |           |           | v20260301 |
-| ExpressRouteCircuitPeeringAdvertisedPublicPrefixState_STATUS                                           |           |           |           | v20260301 |
-| ExpressRouteCircuitPeeringConfig                                                                       |           |           |           | v20260301 |
-| ExpressRouteCircuitPeeringConfig_STATUS                                                                |           |           |           | v20260301 |
-| ExpressRouteCircuitPeeringId                                                                           |           |           |           | v20260301 |
-| ExpressRouteCircuitPeeringId_STATUS                                                                    |           |           |           | v20260301 |
-| ExpressRouteCircuitPeeringPropertiesFormat                                                             |           |           |           | v20260301 |
-| ExpressRouteCircuitPeeringPropertiesFormat_STATUS                                                      |           |           |           | v20260301 |
-| ExpressRouteCircuitPeeringPropertiesFormat_SubResourceEmbedded                                         |           |           |           | v20260301 |
-| ExpressRouteCircuitPeeringState                                                                        |           |           |           | v20260301 |
-| ExpressRouteCircuitPeeringState_STATUS                                                                 |           |           |           | v20260301 |
-| ExpressRouteCircuitPeering_STATUS_ExpressRouteCircuit_SubResourceEmbedded                              |           |           |           | v20260301 |
-| ExpressRouteCircuitPeering_STATUS_RouteFilter_SubResourceEmbedded                                      |           |           |           | v20260301 |
-| ExpressRouteCircuitPropertiesFormat                                                                    |           |           |           | v20260301 |
-| ExpressRouteCircuitPropertiesFormat_STATUS                                                             |           |           |           | v20260301 |
-| ExpressRouteCircuitServiceProviderProperties                                                           |           |           |           | v20260301 |
-| ExpressRouteCircuitServiceProviderProperties_STATUS                                                    |           |           |           | v20260301 |
-| ExpressRouteCircuitSku                                                                                 |           |           |           | v20260301 |
-| ExpressRouteCircuitSkuFamily                                                                           |           |           |           | v20260301 |
-| ExpressRouteCircuitSkuFamily_STATUS                                                                    |           |           |           | v20260301 |
-| ExpressRouteCircuitSkuTier                                                                             |           |           |           | v20260301 |
-| ExpressRouteCircuitSkuTier_STATUS                                                                      |           |           |           | v20260301 |
-| ExpressRouteCircuitSku_STATUS                                                                          |           |           |           | v20260301 |
-| ExpressRouteCircuitStats                                                                               |           |           |           | v20260301 |
-| ExpressRouteCircuitStats_STATUS                                                                        |           |           |           | v20260301 |
-| ExpressRouteCircuit_STATUS                                                                             |           |           |           | v20260301 |
-| ExpressRouteCircuit_Spec                                                                               |           |           |           | v20260301 |
-| ExpressRouteCircuitsAuthorization                                                                      |           |           |           | v20260301 |
-| ExpressRouteCircuitsAuthorization_STATUS                                                               |           |           |           | v20260301 |
-| ExpressRouteCircuitsAuthorization_Spec                                                                 |           |           |           | v20260301 |
-| ExpressRouteCircuitsPeering                                                                            |           |           |           | v20260301 |
-| ExpressRouteCircuitsPeering_STATUS                                                                     |           |           |           | v20260301 |
-| ExpressRouteCircuitsPeering_Spec                                                                       |           |           |           | v20260301 |
-| ExpressRouteCircuitsPeeringsConnection                                                                 |           |           |           | v20260301 |
-| ExpressRouteCircuitsPeeringsConnection_STATUS                                                          |           |           |           | v20260301 |
-| ExpressRouteCircuitsPeeringsConnection_Spec                                                            |           |           |           | v20260301 |
-| ExpressRouteConnection                                                                                 |           |           |           | v20260301 |
-| ExpressRouteConnectionId_STATUS                                                                        |           |           |           | v20260301 |
-| ExpressRouteConnectionProperties                                                                       |           |           |           | v20260301 |
-| ExpressRouteConnectionProperties_STATUS                                                                |           |           |           | v20260301 |
-| ExpressRouteConnection_STATUS                                                                          |           |           |           | v20260301 |
-| ExpressRouteDiagnosticsSettings                                                                        |           |           |           | v20260301 |
-| ExpressRouteDiagnosticsSettings_STATUS                                                                 |           |           |           | v20260301 |
-| ExpressRouteGateway                                                                                    |           |           |           | v20260301 |
-| ExpressRouteGatewayProperties                                                                          |           |           |           | v20260301 |
-| ExpressRouteGatewayPropertiesAutoScaleConfiguration                                                    |           |           |           | v20260301 |
-| ExpressRouteGatewayPropertiesAutoScaleConfigurationBounds                                              |           |           |           | v20260301 |
-| ExpressRouteGatewayPropertiesAutoScaleConfigurationBounds_STATUS                                       |           |           |           | v20260301 |
-| ExpressRouteGatewayPropertiesAutoScaleConfiguration_STATUS                                             |           |           |           | v20260301 |
-| ExpressRouteGatewayProperties_STATUS                                                                   |           |           |           | v20260301 |
-| ExpressRouteGateway_STATUS                                                                             |           |           |           | v20260301 |
-| ExpressRouteGateway_Spec                                                                               |           |           |           | v20260301 |
-| ExpressRouteGatewaysExpressRouteConnection                                                             |           |           |           | v20260301 |
-| ExpressRouteGatewaysExpressRouteConnection_STATUS                                                      |           |           |           | v20260301 |
-| ExpressRouteGatewaysExpressRouteConnection_Spec                                                        |           |           |           | v20260301 |
-| ExpressRouteLag                                                                                        |           |           |           | v20260301 |
-| ExpressRouteLagAuthorizationPropertiesFormat_STATUS                                                    |           |           |           | v20260301 |
-| ExpressRouteLagAuthorizationUseStatus_STATUS                                                           |           |           |           | v20260301 |
-| ExpressRouteLagAuthorization_STATUS                                                                    |           |           |           | v20260301 |
-| ExpressRouteLagBillingType                                                                             |           |           |           | v20260301 |
-| ExpressRouteLagBillingType_STATUS                                                                      |           |           |           | v20260301 |
-| ExpressRouteLagEncapsulation                                                                           |           |           |           | v20260301 |
-| ExpressRouteLagEncapsulation_STATUS                                                                    |           |           |           | v20260301 |
-| ExpressRouteLagLacpTimer                                                                               |           |           |           | v20260301 |
-| ExpressRouteLagLacpTimer_STATUS                                                                        |           |           |           | v20260301 |
-| ExpressRouteLagLink                                                                                    |           |           |           | v20260301 |
-| ExpressRouteLagLinkPropertiesFormat                                                                    |           |           |           | v20260301 |
-| ExpressRouteLagLinkPropertiesFormat_STATUS                                                             |           |           |           | v20260301 |
-| ExpressRouteLagLink_STATUS                                                                             |           |           |           | v20260301 |
-| ExpressRouteLagMember                                                                                  |           |           |           | v20260301 |
-| ExpressRouteLagMemberPropertiesFormat                                                                  |           |           |           | v20260301 |
-| ExpressRouteLagMemberPropertiesFormat_STATUS                                                           |           |           |           | v20260301 |
-| ExpressRouteLagMember_STATUS                                                                           |           |           |           | v20260301 |
-| ExpressRouteLagPropertiesFormat                                                                        |           |           |           | v20260301 |
-| ExpressRouteLagPropertiesFormat_STATUS                                                                 |           |           |           | v20260301 |
-| ExpressRouteLag_STATUS                                                                                 |           |           |           | v20260301 |
-| ExpressRouteLag_Spec                                                                                   |           |           |           | v20260301 |
-| ExpressRouteLagsAuthorization                                                                          |           |           |           | v20260301 |
-| ExpressRouteLagsAuthorization_STATUS                                                                   |           |           |           | v20260301 |
-| ExpressRouteLagsAuthorization_Spec                                                                     |           |           |           | v20260301 |
-| ExpressRouteLink                                                                                       |           |           |           | v20260301 |
-| ExpressRouteLinkAdminState                                                                             |           |           |           | v20260301 |
-| ExpressRouteLinkAdminState_STATUS                                                                      |           |           |           | v20260301 |
-| ExpressRouteLinkConnectorType_STATUS                                                                   |           |           |           | v20260301 |
-| ExpressRouteLinkMacSecCipher                                                                           |           |           |           | v20260301 |
-| ExpressRouteLinkMacSecCipher_STATUS                                                                    |           |           |           | v20260301 |
-| ExpressRouteLinkMacSecConfig                                                                           |           |           |           | v20260301 |
-| ExpressRouteLinkMacSecConfig_STATUS                                                                    |           |           |           | v20260301 |
-| ExpressRouteLinkMacSecSciState                                                                         |           |           |           | v20260301 |
-| ExpressRouteLinkMacSecSciState_STATUS                                                                  |           |           |           | v20260301 |
-| ExpressRouteLinkPropertiesFormat                                                                       |           |           |           | v20260301 |
-| ExpressRouteLinkPropertiesFormat_STATUS                                                                |           |           |           | v20260301 |
-| ExpressRouteLink_STATUS                                                                                |           |           |           | v20260301 |
-| ExpressRoutePeeringState                                                                               |           |           |           | v20260301 |
-| ExpressRoutePeeringState_STATUS                                                                        |           |           |           | v20260301 |
-| ExpressRoutePeeringType                                                                                |           |           |           | v20260301 |
-| ExpressRoutePeeringType_STATUS                                                                         |           |           |           | v20260301 |
-| ExpressRoutePort                                                                                       |           |           |           | v20260301 |
-| ExpressRoutePortAuthorizationPropertiesFormat_STATUS                                                   |           |           |           | v20260301 |
-| ExpressRoutePortAuthorizationUseStatus_STATUS                                                          |           |           |           | v20260301 |
-| ExpressRoutePortPropertiesFormat                                                                       |           |           |           | v20260301 |
-| ExpressRoutePortPropertiesFormat_STATUS                                                                |           |           |           | v20260301 |
-| ExpressRoutePort_STATUS                                                                                |           |           |           | v20260301 |
-| ExpressRoutePort_Spec                                                                                  |           |           |           | v20260301 |
-| ExpressRoutePortsAuthorization                                                                         |           |           |           | v20260301 |
-| ExpressRoutePortsAuthorization_STATUS                                                                  |           |           |           | v20260301 |
-| ExpressRoutePortsAuthorization_Spec                                                                    |           |           |           | v20260301 |
-| ExpressRoutePortsBillingType                                                                           |           |           |           | v20260301 |
-| ExpressRoutePortsBillingType_STATUS                                                                    |           |           |           | v20260301 |
-| ExpressRoutePortsEncapsulation                                                                         |           |           |           | v20260301 |
-| ExpressRoutePortsEncapsulation_STATUS                                                                  |           |           |           | v20260301 |
-| ExtendedLocation                                                                                       |           |           |           | v20260301 |
-| ExtendedLocationTypes                                                                                  |           |           |           | v20260301 |
-| ExtendedLocationTypes_STATUS                                                                           |           |           |           | v20260301 |
-| ExtendedLocation_STATUS                                                                                |           |           |           | v20260301 |
-| FirewallPoliciesFirewallPolicyDraft                                                                    |           |           |           | v20260301 |
-| FirewallPoliciesFirewallPolicyDraft_STATUS                                                             |           |           |           | v20260301 |
-| FirewallPoliciesFirewallPolicyDraft_Spec                                                               |           |           |           | v20260301 |
-| FirewallPoliciesKubeSelectorGroup                                                                      |           |           |           | v20260301 |
-| FirewallPoliciesKubeSelectorGroup_STATUS                                                               |           |           |           | v20260301 |
-| FirewallPoliciesKubeSelectorGroup_Spec                                                                 |           |           |           | v20260301 |
-| FirewallPoliciesRuleCollectionGroupDraft                                                               |           |           |           | v20260301 |
-| FirewallPoliciesRuleCollectionGroupDraft_STATUS                                                        |           |           |           | v20260301 |
-| FirewallPoliciesRuleCollectionGroupDraft_Spec                                                          |           |           |           | v20260301 |
-| FirewallPoliciesSignatureOverride                                                                      |           |           |           | v20260301 |
-| FirewallPoliciesSignatureOverride_STATUS                                                               |           |           |           | v20260301 |
-| FirewallPoliciesSignatureOverride_Spec                                                                 |           |           |           | v20260301 |
-| FirewallPolicies_FirewallPolicyDraft_Name_Spec                                                         |           |           |           | v20260301 |
-| FirewallPolicies_RuleCollectionGroups_RuleCollectionGroupDraft_Name_Spec                               |           |           |           | v20260301 |
-| FirewallPolicies_SignatureOverride_Name_Spec                                                           |           |           |           | v20260301 |
-| FirewallPolicyDraftProperties                                                                          |           |           |           | v20260301 |
-| FirewallPolicyDraftProperties_STATUS                                                                   |           |           |           | v20260301 |
-| FirewallPolicyFilterRuleCollection                                                                     |           |           |           | v20260301 |
-| FirewallPolicyFilterRuleCollectionAction                                                               |           |           |           | v20260301 |
-| FirewallPolicyFilterRuleCollectionActionType                                                           |           |           |           | v20260301 |
-| FirewallPolicyFilterRuleCollectionActionType_STATUS                                                    |           |           |           | v20260301 |
-| FirewallPolicyFilterRuleCollectionAction_STATUS                                                        |           |           |           | v20260301 |
-| FirewallPolicyFilterRuleCollection_RuleCollectionType                                                  |           |           |           | v20260301 |
-| FirewallPolicyFilterRuleCollection_RuleCollectionType_STATUS                                           |           |           |           | v20260301 |
-| FirewallPolicyFilterRuleCollection_STATUS                                                              |           |           |           | v20260301 |
-| FirewallPolicyHttpHeaderToInsert                                                                       |           |           |           | v20260301 |
-| FirewallPolicyHttpHeaderToInsert_STATUS                                                                |           |           |           | v20260301 |
-| FirewallPolicyInsights                                                                                 |           |           |           | v20260301 |
-| FirewallPolicyInsights_STATUS                                                                          |           |           |           | v20260301 |
-| FirewallPolicyIntrusionDetection                                                                       |           |           |           | v20260301 |
-| FirewallPolicyIntrusionDetectionBypassTrafficSpecifications                                            |           |           |           | v20260301 |
-| FirewallPolicyIntrusionDetectionBypassTrafficSpecifications_STATUS                                     |           |           |           | v20260301 |
-| FirewallPolicyIntrusionDetectionConfiguration                                                          |           |           |           | v20260301 |
-| FirewallPolicyIntrusionDetectionConfiguration_STATUS                                                   |           |           |           | v20260301 |
-| FirewallPolicyIntrusionDetectionProfileType                                                            |           |           |           | v20260301 |
-| FirewallPolicyIntrusionDetectionProfileType_STATUS                                                     |           |           |           | v20260301 |
-| FirewallPolicyIntrusionDetectionProtocol                                                               |           |           |           | v20260301 |
-| FirewallPolicyIntrusionDetectionProtocol_STATUS                                                        |           |           |           | v20260301 |
-| FirewallPolicyIntrusionDetectionSignatureSpecification                                                 |           |           |           | v20260301 |
-| FirewallPolicyIntrusionDetectionSignatureSpecification_STATUS                                          |           |           |           | v20260301 |
-| FirewallPolicyIntrusionDetectionStateType                                                              |           |           |           | v20260301 |
-| FirewallPolicyIntrusionDetectionStateType_STATUS                                                       |           |           |           | v20260301 |
-| FirewallPolicyIntrusionDetection_STATUS                                                                |           |           |           | v20260301 |
-| FirewallPolicyKubeSelectorGroupProperties                                                              |           |           |           | v20260301 |
-| FirewallPolicyKubeSelectorGroupProperties_STATUS                                                       |           |           |           | v20260301 |
-| FirewallPolicyLogAnalyticsResources                                                                    |           |           |           | v20260301 |
-| FirewallPolicyLogAnalyticsResources_STATUS                                                             |           |           |           | v20260301 |
-| FirewallPolicyLogAnalyticsWorkspace                                                                    |           |           |           | v20260301 |
-| FirewallPolicyLogAnalyticsWorkspace_STATUS                                                             |           |           |           | v20260301 |
-| FirewallPolicyNatRuleCollection                                                                        |           |           |           | v20260301 |
-| FirewallPolicyNatRuleCollectionAction                                                                  |           |           |           | v20260301 |
-| FirewallPolicyNatRuleCollectionActionType                                                              |           |           |           | v20260301 |
-| FirewallPolicyNatRuleCollectionActionType_STATUS                                                       |           |           |           | v20260301 |
-| FirewallPolicyNatRuleCollectionAction_STATUS                                                           |           |           |           | v20260301 |
-| FirewallPolicyNatRuleCollection_RuleCollectionType                                                     |           |           |           | v20260301 |
-| FirewallPolicyNatRuleCollection_RuleCollectionType_STATUS                                              |           |           |           | v20260301 |
-| FirewallPolicyNatRuleCollection_STATUS                                                                 |           |           |           | v20260301 |
-| FirewallPolicyRule                                                                                     |           |           |           | v20260301 |
-| FirewallPolicyRuleApplicationProtocol                                                                  |           |           |           | v20260301 |
-| FirewallPolicyRuleApplicationProtocolType                                                              |           |           |           | v20260301 |
-| FirewallPolicyRuleApplicationProtocolType_STATUS                                                       |           |           |           | v20260301 |
-| FirewallPolicyRuleApplicationProtocol_STATUS                                                           |           |           |           | v20260301 |
-| FirewallPolicyRuleCollection                                                                           |           |           |           | v20260301 |
-| FirewallPolicyRuleCollectionGroupDraftProperties                                                       |           |           |           | v20260301 |
-| FirewallPolicyRuleCollectionGroupDraftProperties_STATUS                                                |           |           |           | v20260301 |
-| FirewallPolicyRuleCollection_STATUS                                                                    |           |           |           | v20260301 |
-| FirewallPolicyRuleNetworkProtocol                                                                      |           |           |           | v20260301 |
-| FirewallPolicyRuleNetworkProtocol_STATUS                                                               |           |           |           | v20260301 |
-| FirewallPolicyRule_STATUS                                                                              |           |           |           | v20260301 |
-| FirewallPolicySNAT                                                                                     |           |           |           | v20260301 |
-| FirewallPolicySNAT_STATUS                                                                              |           |           |           | v20260301 |
-| FirewallPolicySQL                                                                                      |           |           |           | v20260301 |
-| FirewallPolicySQL_STATUS                                                                               |           |           |           | v20260301 |
-| FirewallPolicyThreatIntelWhitelist                                                                     |           |           |           | v20260301 |
-| FirewallPolicyThreatIntelWhitelist_STATUS                                                              |           |           |           | v20260301 |
-| FrontendIPConfiguration_STATUS_VirtualNetworkTap_SubResourceEmbedded                                   |           |           |           | v20260301 |
-| FrontendIPConfiguration_VirtualNetworkTap_SubResourceEmbedded                                          |           |           |           | v20260301 |
-| GatewayCustomBgpIpAddressIpConfiguration                                                               |           |           |           | v20260301 |
-| GatewayCustomBgpIpAddressIpConfiguration_STATUS                                                        |           |           |           | v20260301 |
-| Geo                                                                                                    |           |           |           | v20260301 |
-| Geo_STATUS                                                                                             |           |           |           | v20260301 |
-| GroupConnectivity                                                                                      |           |           |           | v20260301 |
-| GroupConnectivity_STATUS                                                                               |           |           |           | v20260301 |
-| GroupMemberType                                                                                        |           |           |           | v20260301 |
-| GroupMemberType_STATUS                                                                                 |           |           |           | v20260301 |
-| HTTPConfiguration                                                                                      |           |           |           | v20260301 |
-| HTTPConfigurationMethod                                                                                |           |           |           | v20260301 |
-| HTTPConfigurationMethod_STATUS                                                                         |           |           |           | v20260301 |
-| HTTPConfiguration_STATUS                                                                               |           |           |           | v20260301 |
-| HTTPHeader                                                                                             |           |           |           | v20260301 |
-| HTTPHeader_STATUS                                                                                      |           |           |           | v20260301 |
-| HTTPMethod                                                                                             |           |           |           | v20260301 |
-| HTTPMethod_STATUS                                                                                      |           |           |           | v20260301 |
-| HeaderValueMatcher                                                                                     |           |           |           | v20260301 |
-| HeaderValueMatcher_STATUS                                                                              |           |           |           | v20260301 |
-| Hub                                                                                                    |           |           |           | v20260301 |
-| HubBgpConnectionStatus_STATUS                                                                          |           |           |           | v20260301 |
-| HubIPConfigurationPropertiesFormat                                                                     |           |           |           | v20260301 |
-| HubIPConfigurationPropertiesFormat_STATUS                                                              |           |           |           | v20260301 |
-| HubRoute                                                                                               |           |           |           | v20260301 |
-| HubRouteTableProperties                                                                                |           |           |           | v20260301 |
-| HubRouteTableProperties_STATUS                                                                         |           |           |           | v20260301 |
-| HubRoute_STATUS                                                                                        |           |           |           | v20260301 |
-| HubRoutingPreference                                                                                   |           |           |           | v20260301 |
-| HubRoutingPreference_STATUS                                                                            |           |           |           | v20260301 |
-| HubVirtualNetworkConnectionProperties                                                                  |           |           |           | v20260301 |
-| HubVirtualNetworkConnectionProperties_STATUS                                                           |           |           |           | v20260301 |
-| Hub_STATUS                                                                                             |           |           |           | v20260301 |
-| IPAllocationMethod                                                                                     |           |           |           | v20260301 |
-| IPAllocationMethod_STATUS                                                                              |           |           |           | v20260301 |
-| IPConfigurationBgpPeeringAddress                                                                       |           |           |           | v20260301 |
-| IPConfigurationBgpPeeringAddress_STATUS                                                                |           |           |           | v20260301 |
-| IPConfigurationProfile                                                                                 |           |           |           | v20260301 |
-| IPConfigurationProfilePropertiesFormat                                                                 |           |           |           | v20260301 |
-| IPConfigurationProfilePropertiesFormat_STATUS_NetworkProfile_SubResourceEmbedded                       |           |           |           | v20260301 |
-| IPConfigurationProfile_STATUS_NetworkProfile_SubResourceEmbedded                                       |           |           |           | v20260301 |
-| IPTraffic                                                                                              |           |           |           | v20260301 |
-| IPTraffic_STATUS                                                                                       |           |           |           | v20260301 |
-| IPVersion                                                                                              |           |           |           | v20260301 |
-| IPVersion_STATUS                                                                                       |           |           |           | v20260301 |
-| IkeEncryption                                                                                          |           |           |           | v20260301 |
-| IkeEncryption_STATUS                                                                                   |           |           |           | v20260301 |
-| IkeIntegrity                                                                                           |           |           |           | v20260301 |
-| IkeIntegrity_STATUS                                                                                    |           |           |           | v20260301 |
-| InboundSecurityRuleProperties                                                                          |           |           |           | v20260301 |
-| InboundSecurityRuleProperties_STATUS                                                                   |           |           |           | v20260301 |
-| InboundSecurityRuleType                                                                                |           |           |           | v20260301 |
-| InboundSecurityRuleType_STATUS                                                                         |           |           |           | v20260301 |
-| InboundSecurityRules                                                                                   |           |           |           | v20260301 |
-| InboundSecurityRulesProtocol                                                                           |           |           |           | v20260301 |
-| InboundSecurityRulesProtocol_STATUS                                                                    |           |           |           | v20260301 |
-| InboundSecurityRules_STATUS                                                                            |           |           |           | v20260301 |
-| IntentContent_STATUS                                                                                   |           |           |           | v20260301 |
-| InterconnectGroup                                                                                      |           |           |           | v20260301 |
-| InterconnectGroupPropertiesFormat                                                                      |           |           |           | v20260301 |
-| InterconnectGroupPropertiesFormat_STATUS                                                               |           |           |           | v20260301 |
-| InterconnectGroupScope                                                                                 |           |           |           | v20260301 |
-| InterconnectGroupScope_STATUS                                                                          |           |           |           | v20260301 |
-| InterconnectGroup_STATUS                                                                               |           |           |           | v20260301 |
-| InterconnectGroup_Spec                                                                                 |           |           |           | v20260301 |
-| InternetIngressPublicIpsProperties                                                                     |           |           |           | v20260301 |
-| InternetIngressPublicIpsProperties_STATUS                                                              |           |           |           | v20260301 |
-| IpAllocation                                                                                           |           |           |           | v20260301 |
-| IpAllocationPropertiesFormat                                                                           |           |           |           | v20260301 |
-| IpAllocationPropertiesFormat_STATUS                                                                    |           |           |           | v20260301 |
-| IpAllocationType                                                                                       |           |           |           | v20260301 |
-| IpAllocationType_STATUS                                                                                |           |           |           | v20260301 |
-| IpAllocation_STATUS                                                                                    |           |           |           | v20260301 |
-| IpAllocation_Spec                                                                                      |           |           |           | v20260301 |
-| IpGroup                                                                                                |           |           |           | v20260301 |
-| IpGroupPropertiesFormat                                                                                |           |           |           | v20260301 |
-| IpGroupPropertiesFormat_STATUS                                                                         |           |           |           | v20260301 |
-| IpGroup_STATUS                                                                                         |           |           |           | v20260301 |
-| IpGroup_Spec                                                                                           |           |           |           | v20260301 |
-| IpType_STATUS                                                                                          |           |           |           | v20260301 |
-| IpamPoolPrefixAllocation                                                                               |           |           |           | v20260301 |
-| IpamPoolPrefixAllocationPool                                                                           |           |           |           | v20260301 |
-| IpamPoolPrefixAllocationPool_STATUS                                                                    |           |           |           | v20260301 |
-| IpamPoolPrefixAllocation_STATUS                                                                        |           |           |           | v20260301 |
-| IpamPoolProperties                                                                                     |           |           |           | v20260301 |
-| IpamPoolProperties_STATUS                                                                              |           |           |           | v20260301 |
-| IpsecEncryption                                                                                        |           |           |           | v20260301 |
-| IpsecEncryption_STATUS                                                                                 |           |           |           | v20260301 |
-| IpsecIntegrity                                                                                         |           |           |           | v20260301 |
-| IpsecIntegrity_STATUS                                                                                  |           |           |           | v20260301 |
-| IpsecPolicy                                                                                            |           |           |           | v20260301 |
-| IpsecPolicy_STATUS                                                                                     |           |           |           | v20260301 |
-| Ipv6CircuitConnectionConfig                                                                            |           |           |           | v20260301 |
-| Ipv6CircuitConnectionConfig_STATUS                                                                     |           |           |           | v20260301 |
-| Ipv6ExpressRouteCircuitPeeringConfig                                                                   |           |           |           | v20260301 |
-| Ipv6ExpressRouteCircuitPeeringConfig_STATUS                                                            |           |           |           | v20260301 |
-| IsGlobal                                                                                               |           |           |           | v20260301 |
-| IsGlobal_STATUS                                                                                        |           |           |           | v20260301 |
-| KubeLabelSelector                                                                                      |           |           |           | v20260301 |
-| KubeLabelSelector_STATUS                                                                               |           |           |           | v20260301 |
-| LabelSelectorExpression                                                                                |           |           |           | v20260301 |
-| LabelSelectorExpression_STATUS                                                                         |           |           |           | v20260301 |
-| LabelSelectorOperator                                                                                  |           |           |           | v20260301 |
-| LabelSelectorOperator_STATUS                                                                           |           |           |           | v20260301 |
-| LocalNetworkGateway                                                                                    |           |           |           | v20260301 |
-| LocalNetworkGatewayPropertiesFormat                                                                    |           |           |           | v20260301 |
-| LocalNetworkGatewayPropertiesFormat_STATUS                                                             |           |           |           | v20260301 |
-| LocalNetworkGatewaySpec                                                                                |           |           |           | v20260301 |
-| LocalNetworkGateway_STATUS                                                                             |           |           |           | v20260301 |
-| LocalNetworkGateway_STATUS_SubResourceEmbedded                                                         |           |           |           | v20260301 |
-| LocalNetworkGateway_Spec                                                                               |           |           |           | v20260301 |
-| ManagedServiceIdentity                                                                                 |           |           |           | v20260301 |
-| ManagedServiceIdentityUserAssignedIdentities_STATUS                                                    |           |           |           | v20260301 |
-| ManagedServiceIdentity_STATUS                                                                          |           |           |           | v20260301 |
-| MigrationType_STATUS                                                                                   |           |           |           | v20260301 |
-| MxRecord                                                                                               | v20180501 | v20240601 |           |           |
-| MxRecord_STATUS                                                                                        | v20180501 | v20240601 |           |           |
-| NatRule                                                                                                |           |           |           | v20260301 |
-| NatRule_RuleType                                                                                       |           |           |           | v20260301 |
-| NatRule_RuleType_STATUS                                                                                |           |           |           | v20260301 |
-| NatRule_STATUS                                                                                         |           |           |           | v20260301 |
-| NetworkGroupProperties                                                                                 |           |           |           | v20260301 |
-| NetworkGroupProperties_STATUS                                                                          |           |           |           | v20260301 |
-| NetworkIntentPolicyBasedService                                                                        |           |           |           | v20260301 |
-| NetworkIntentPolicyBasedService_STATUS                                                                 |           |           |           | v20260301 |
-| NetworkInterfaceIPConfiguration_STATUS_ApplicationGateway_SubResourceEmbedded                          |           |           |           | v20260301 |
-| NetworkInterfaceIPConfiguration_STATUS_VirtualNetworkTap_SubResourceEmbedded                           |           |           |           | v20260301 |
-| NetworkInterfaceIPConfiguration_VirtualNetworkTap_SubResourceEmbedded                                  |           |           |           | v20260301 |
-| NetworkInterfaceTapConfigurationPropertiesFormat                                                       |           |           |           | v20260301 |
-| NetworkInterfaceTapConfigurationPropertiesFormat_STATUS                                                |           |           |           | v20260301 |
-| NetworkInterfaceTapConfiguration_STATUS_VirtualNetworkTap_SubResourceEmbedded                          |           |           |           | v20260301 |
-| NetworkInterface_STATUS_DscpConfiguration_SubResourceEmbedded                                          |           |           |           | v20260301 |
-| NetworkInterfacesTapConfiguration                                                                      |           |           |           | v20260301 |
-| NetworkInterfacesTapConfiguration_STATUS                                                               |           |           |           | v20260301 |
-| NetworkInterfacesTapConfiguration_Spec                                                                 |           |           |           | v20260301 |
-| NetworkManager                                                                                         |           |           |           | v20260301 |
-| NetworkManagerConnection                                                                               |           |           |           | v20260301 |
-| NetworkManagerConnectionProperties                                                                     |           |           |           | v20260301 |
-| NetworkManagerConnectionProperties_STATUS                                                              |           |           |           | v20260301 |
-| NetworkManagerConnection_STATUS                                                                        |           |           |           | v20260301 |
-| NetworkManagerConnection_Spec                                                                          |           |           |           | v20260301 |
-| NetworkManagerProperties                                                                               |           |           |           | v20260301 |
-| NetworkManagerPropertiesNetworkManagerScopes                                                           |           |           |           | v20260301 |
-| NetworkManagerPropertiesNetworkManagerScopes_STATUS                                                    |           |           |           | v20260301 |
-| NetworkManagerProperties_STATUS                                                                        |           |           |           | v20260301 |
-| NetworkManagerRoutingConfigurationPropertiesFormat                                                     |           |           |           | v20260301 |
-| NetworkManagerRoutingConfigurationPropertiesFormat_RouteTableUsageMode                                 |           |           |           | v20260301 |
-| NetworkManagerRoutingConfigurationPropertiesFormat_RouteTableUsageMode_STATUS                          |           |           |           | v20260301 |
-| NetworkManagerRoutingConfigurationPropertiesFormat_STATUS                                              |           |           |           | v20260301 |
-| NetworkManagerRoutingGroupItem                                                                         |           |           |           | v20260301 |
-| NetworkManagerRoutingGroupItem_STATUS                                                                  |           |           |           | v20260301 |
-| NetworkManagerSecurityGroupItem                                                                        |           |           |           | v20260301 |
-| NetworkManagerSecurityGroupItem_STATUS                                                                 |           |           |           | v20260301 |
-| NetworkManager_STATUS                                                                                  |           |           |           | v20260301 |
-| NetworkManager_Spec                                                                                    |           |           |           | v20260301 |
-| NetworkManagersCommit                                                                                  |           |           |           | v20260301 |
-| NetworkManagersCommit_STATUS                                                                           |           |           |           | v20260301 |
-| NetworkManagersCommit_Spec                                                                             |           |           |           | v20260301 |
-| NetworkManagersConnectivityConfiguration                                                               |           |           |           | v20260301 |
-| NetworkManagersConnectivityConfiguration_STATUS                                                        |           |           |           | v20260301 |
-| NetworkManagersConnectivityConfiguration_Spec                                                          |           |           |           | v20260301 |
-| NetworkManagersIpamPool                                                                                |           |           |           | v20260301 |
-| NetworkManagersIpamPool_STATUS                                                                         |           |           |           | v20260301 |
-| NetworkManagersIpamPool_Spec                                                                           |           |           |           | v20260301 |
-| NetworkManagersIpamPoolsStaticCidr                                                                     |           |           |           | v20260301 |
-| NetworkManagersIpamPoolsStaticCidr_STATUS                                                              |           |           |           | v20260301 |
-| NetworkManagersIpamPoolsStaticCidr_Spec                                                                |           |           |           | v20260301 |
-| NetworkManagersNetworkGroup                                                                            |           |           |           | v20260301 |
-| NetworkManagersNetworkGroup_STATUS                                                                     |           |           |           | v20260301 |
-| NetworkManagersNetworkGroup_Spec                                                                       |           |           |           | v20260301 |
-| NetworkManagersNetworkGroupsStaticMember                                                               |           |           |           | v20260301 |
-| NetworkManagersNetworkGroupsStaticMember_STATUS                                                        |           |           |           | v20260301 |
-| NetworkManagersNetworkGroupsStaticMember_Spec                                                          |           |           |           | v20260301 |
-| NetworkManagersReachabilityAnalysisIntent                                                              |           |           |           | v20260301 |
-| NetworkManagersReachabilityAnalysisIntent_STATUS                                                       |           |           |           | v20260301 |
-| NetworkManagersReachabilityAnalysisIntent_Spec                                                         |           |           |           | v20260301 |
-| NetworkManagersReachabilityAnalysisRun                                                                 |           |           |           | v20260301 |
-| NetworkManagersReachabilityAnalysisRun_STATUS                                                          |           |           |           | v20260301 |
-| NetworkManagersReachabilityAnalysisRun_Spec                                                            |           |           |           | v20260301 |
-| NetworkManagersRoutingConfiguration                                                                    |           |           |           | v20260301 |
-| NetworkManagersRoutingConfiguration_STATUS                                                             |           |           |           | v20260301 |
-| NetworkManagersRoutingConfiguration_Spec                                                               |           |           |           | v20260301 |
-| NetworkManagersRoutingRule                                                                             |           |           |           | v20260301 |
-| NetworkManagersRoutingRuleCollection                                                                   |           |           |           | v20260301 |
-| NetworkManagersRoutingRuleCollection_STATUS                                                            |           |           |           | v20260301 |
-| NetworkManagersRoutingRuleCollection_Spec                                                              |           |           |           | v20260301 |
-| NetworkManagersRoutingRule_STATUS                                                                      |           |           |           | v20260301 |
-| NetworkManagersRoutingRule_Spec                                                                        |           |           |           | v20260301 |
-| NetworkManagersScopeConnection                                                                         |           |           |           | v20260301 |
-| NetworkManagersScopeConnection_STATUS                                                                  |           |           |           | v20260301 |
-| NetworkManagersScopeConnection_Spec                                                                    |           |           |           | v20260301 |
-| NetworkManagersSecurityAdminConfiguration                                                              |           |           |           | v20260301 |
-| NetworkManagersSecurityAdminConfiguration_STATUS                                                       |           |           |           | v20260301 |
-| NetworkManagersSecurityAdminConfiguration_Spec                                                         |           |           |           | v20260301 |
-| NetworkManagersSecurityAdminRule                                                                       |           |           |           | v20260301 |
-| NetworkManagersSecurityAdminRuleCollection                                                             |           |           |           | v20260301 |
-| NetworkManagersSecurityAdminRuleCollection_STATUS                                                      |           |           |           | v20260301 |
-| NetworkManagersSecurityAdminRuleCollection_Spec                                                        |           |           |           | v20260301 |
-| NetworkManagersSecurityAdminRule_STATUS                                                                |           |           |           | v20260301 |
-| NetworkManagersSecurityAdminRule_Spec                                                                  |           |           |           | v20260301 |
-| NetworkManagersSecurityUserConfiguration                                                               |           |           |           | v20260301 |
-| NetworkManagersSecurityUserConfiguration_STATUS                                                        |           |           |           | v20260301 |
-| NetworkManagersSecurityUserConfiguration_Spec                                                          |           |           |           | v20260301 |
-| NetworkManagersSecurityUserRule                                                                        |           |           |           | v20260301 |
-| NetworkManagersSecurityUserRuleCollection                                                              |           |           |           | v20260301 |
-| NetworkManagersSecurityUserRuleCollection_STATUS                                                       |           |           |           | v20260301 |
-| NetworkManagersSecurityUserRuleCollection_Spec                                                         |           |           |           | v20260301 |
-| NetworkManagersSecurityUserRule_STATUS                                                                 |           |           |           | v20260301 |
-| NetworkManagersSecurityUserRule_Spec                                                                   |           |           |           | v20260301 |
-| NetworkManagersVerifierWorkspace                                                                       |           |           |           | v20260301 |
-| NetworkManagersVerifierWorkspace_STATUS                                                                |           |           |           | v20260301 |
-| NetworkManagersVerifierWorkspace_Spec                                                                  |           |           |           | v20260301 |
-| NetworkProfile                                                                                         |           |           |           | v20260301 |
-| NetworkProfilePropertiesFormat                                                                         |           |           |           | v20260301 |
-| NetworkProfilePropertiesFormat_STATUS                                                                  |           |           |           | v20260301 |
-| NetworkProfile_STATUS                                                                                  |           |           |           | v20260301 |
-| NetworkProfile_Spec                                                                                    |           |           |           | v20260301 |
-| NetworkProtocol                                                                                        |           |           |           | v20260301 |
-| NetworkProtocol_STATUS                                                                                 |           |           |           | v20260301 |
-| NetworkRule                                                                                            |           |           |           | v20260301 |
-| NetworkRule_RuleType                                                                                   |           |           |           | v20260301 |
-| NetworkRule_RuleType_STATUS                                                                            |           |           |           | v20260301 |
-| NetworkRule_STATUS                                                                                     |           |           |           | v20260301 |
-| NetworkSecurityPerimeter                                                                               |           |           | v20250501 |           |
-| NetworkSecurityPerimeterProperties_STATUS                                                              |           |           | v20250501 |           |
-| NetworkSecurityPerimeterSubResource                                                                    |           |           | v20250501 |           |
-| NetworkSecurityPerimeterSubResource_STATUS                                                             |           |           | v20250501 |           |
-| NetworkSecurityPerimeter_STATUS                                                                        |           |           | v20250501 |           |
-| NetworkSecurityPerimeter_Spec                                                                          |           |           | v20250501 |           |
-| NetworkSecurityPerimetersLink                                                                          |           |           | v20250501 |           |
-| NetworkSecurityPerimetersLink_STATUS                                                                   |           |           | v20250501 |           |
-| NetworkSecurityPerimetersLink_Spec                                                                     |           |           | v20250501 |           |
-| NetworkSecurityPerimetersLoggingConfiguration                                                          |           |           | v20250501 |           |
-| NetworkSecurityPerimetersLoggingConfiguration_STATUS                                                   |           |           | v20250501 |           |
-| NetworkSecurityPerimetersLoggingConfiguration_Spec                                                     |           |           | v20250501 |           |
-| NetworkSecurityPerimetersProfile                                                                       |           |           | v20250501 |           |
-| NetworkSecurityPerimetersProfile_STATUS                                                                |           |           | v20250501 |           |
-| NetworkSecurityPerimetersProfile_Spec                                                                  |           |           | v20250501 |           |
-| NetworkSecurityPerimetersProfilesAccessRule                                                            |           |           | v20250501 |           |
-| NetworkSecurityPerimetersProfilesAccessRule_STATUS                                                     |           |           | v20250501 |           |
-| NetworkSecurityPerimetersProfilesAccessRule_Spec                                                       |           |           | v20250501 |           |
-| NetworkSecurityPerimetersResourceAssociation                                                           |           |           | v20250501 |           |
-| NetworkSecurityPerimetersResourceAssociation_STATUS                                                    |           |           | v20250501 |           |
-| NetworkSecurityPerimetersResourceAssociation_Spec                                                      |           |           | v20250501 |           |
-| NetworkVirtualAppliance                                                                                |           |           |           | v20260301 |
-| NetworkVirtualApplianceConnectionProperties                                                            |           |           |           | v20260301 |
-| NetworkVirtualApplianceConnectionProperties_STATUS                                                     |           |           |           | v20260301 |
-| NetworkVirtualApplianceMigrationStatus_STATUS                                                          |           |           |           | v20260301 |
-| NetworkVirtualAppliancePropertiesFormat                                                                |           |           |           | v20260301 |
-| NetworkVirtualAppliancePropertiesFormatNetworkProfile                                                  |           |           |           | v20260301 |
-| NetworkVirtualAppliancePropertiesFormatNetworkProfile_STATUS                                           |           |           |           | v20260301 |
-| NetworkVirtualAppliancePropertiesFormat_STATUS                                                         |           |           |           | v20260301 |
-| NetworkVirtualAppliance_STATUS                                                                         |           |           |           | v20260301 |
-| NetworkVirtualAppliance_Spec                                                                           |           |           |           | v20260301 |
-| NetworkVirtualAppliancesConnection                                                                     |           |           |           | v20260301 |
-| NetworkVirtualAppliancesConnection_STATUS                                                              |           |           |           | v20260301 |
-| NetworkVirtualAppliancesConnection_Spec                                                                |           |           |           | v20260301 |
-| NetworkVirtualAppliancesInboundSecurityRule                                                            |           |           |           | v20260301 |
-| NetworkVirtualAppliancesInboundSecurityRule_STATUS                                                     |           |           |           | v20260301 |
-| NetworkVirtualAppliancesInboundSecurityRule_Spec                                                       |           |           |           | v20260301 |
-| NetworkVirtualAppliancesVirtualApplianceSite                                                           |           |           |           | v20260301 |
-| NetworkVirtualAppliancesVirtualApplianceSite_STATUS                                                    |           |           |           | v20260301 |
-| NetworkVirtualAppliancesVirtualApplianceSite_Spec                                                      |           |           |           | v20260301 |
-| NetworkWatchersConnectionAnalyzer                                                                      |           |           |           | v20260301 |
-| NetworkWatchersConnectionAnalyzer_STATUS                                                               |           |           |           | v20260301 |
-| NetworkWatchersConnectionAnalyzer_Spec                                                                 |           |           |           | v20260301 |
-| NetworkWatchersConnectionMonitor                                                                       |           |           |           | v20260301 |
-| NetworkWatchersConnectionMonitor_STATUS                                                                |           |           |           | v20260301 |
-| NetworkWatchersConnectionMonitor_Spec                                                                  |           |           |           | v20260301 |
-| NetworkWatchersPacketCapture                                                                           |           |           |           | v20260301 |
-| NetworkWatchersPacketCapture_STATUS                                                                    |           |           |           | v20260301 |
-| NetworkWatchersPacketCapture_Spec                                                                      |           |           |           | v20260301 |
-| NextStep                                                                                               |           |           |           | v20260301 |
-| NextStep_STATUS                                                                                        |           |           |           | v20260301 |
-| NicTypeInRequest                                                                                       |           |           |           | v20260301 |
-| NicTypeInRequest_STATUS                                                                                |           |           |           | v20260301 |
-| NicTypeInResponse_STATUS                                                                               |           |           |           | v20260301 |
-| NsRecord                                                                                               | v20180501 |           |           |           |
-| NsRecord_STATUS                                                                                        | v20180501 |           |           |           |
-| NspAccessRuleProperties                                                                                |           |           | v20250501 |           |
-| NspAccessRuleProperties_STATUS                                                                         |           |           | v20250501 |           |
-| NspAssociationProperties                                                                               |           |           | v20250501 |           |
-| NspAssociationProperties_STATUS                                                                        |           |           | v20250501 |           |
-| NspLinkProperties                                                                                      |           |           | v20250501 |           |
-| NspLinkProperties_STATUS                                                                               |           |           | v20250501 |           |
-| NspLinkProvisioningState_STATUS                                                                        |           |           | v20250501 |           |
-| NspLinkStatus_STATUS                                                                                   |           |           | v20250501 |           |
-| NspLoggingConfigurationProperties                                                                      |           |           | v20250501 |           |
-| NspLoggingConfigurationProperties_STATUS                                                               |           |           | v20250501 |           |
-| NspProfileProperties_STATUS                                                                            |           |           | v20250501 |           |
-| NspProvisioningState_STATUS                                                                            |           |           | v20250501 |           |
-| NvaInVnetSubnetReferenceProperties                                                                     |           |           |           | v20260301 |
-| NvaInVnetSubnetReferenceProperties_STATUS                                                              |           |           |           | v20260301 |
-| NvaInterfaceConfigurationsProperties                                                                   |           |           |           | v20260301 |
-| NvaInterfaceConfigurationsProperties_STATUS                                                            |           |           |           | v20260301 |
-| NvaNicType                                                                                             |           |           |           | v20260301 |
-| NvaNicType_STATUS                                                                                      |           |           |           | v20260301 |
-| O365BreakOutCategoryPolicies                                                                           |           |           |           | v20260301 |
-| O365BreakOutCategoryPolicies_STATUS                                                                    |           |           |           | v20260301 |
-| O365PolicyProperties                                                                                   |           |           |           | v20260301 |
-| O365PolicyProperties_STATUS                                                                            |           |           |           | v20260301 |
-| Office365PolicyProperties                                                                              |           |           |           | v20260301 |
-| Office365PolicyProperties_STATUS                                                                       |           |           |           | v20260301 |
-| OfficeTrafficCategory_STATUS                                                                           |           |           |           | v20260301 |
-| OpenapiActionType                                                                                      |           |           | v20250501 |           |
-| OpenapiActionType_STATUS                                                                               |           |           | v20250501 |           |
-| OpenapiSubResource                                                                                     |           |           | v20250501 |           |
-| OpenapiSubResource_STATUS                                                                              |           |           | v20250501 |           |
-| OutputSettings                                                                                         |           |           |           | v20260301 |
-| OutputSettings_STATUS                                                                                  |           |           |           | v20260301 |
-| OutputType                                                                                             |           |           |           | v20260301 |
-| OutputType_STATUS                                                                                      |           |           |           | v20260301 |
-| P2SConnectionConfiguration                                                                             |           |           |           | v20260301 |
-| P2SConnectionConfigurationProperties                                                                   |           |           |           | v20260301 |
-| P2SConnectionConfigurationProperties_STATUS                                                            |           |           |           | v20260301 |
-| P2SConnectionConfiguration_STATUS                                                                      |           |           |           | v20260301 |
-| P2SVpnGatewayProperties                                                                                |           |           |           | v20260301 |
-| P2SVpnGatewayProperties_STATUS                                                                         |           |           |           | v20260301 |
-| P2sVpnGateway                                                                                          |           |           |           | v20260301 |
-| P2sVpnGateway_STATUS                                                                                   |           |           |           | v20260301 |
-| P2sVpnGateway_Spec                                                                                     |           |           |           | v20260301 |
-| PacketCaptureFilter                                                                                    |           |           |           | v20260301 |
-| PacketCaptureFilter_Protocol                                                                           |           |           |           | v20260301 |
-| PacketCaptureFilter_Protocol_STATUS                                                                    |           |           |           | v20260301 |
-| PacketCaptureFilter_STATUS                                                                             |           |           |           | v20260301 |
-| PacketCaptureMachineScope                                                                              |           |           |           | v20260301 |
-| PacketCaptureMachineScope_STATUS                                                                       |           |           |           | v20260301 |
-| PacketCaptureParameters                                                                                |           |           |           | v20260301 |
-| PacketCaptureResultProperties_STATUS                                                                   |           |           |           | v20260301 |
-| PacketCaptureSettings                                                                                  |           |           |           | v20260301 |
-| PacketCaptureSettings_STATUS                                                                           |           |           |           | v20260301 |
-| PacketCaptureStorageLocation                                                                           |           |           |           | v20260301 |
-| PacketCaptureStorageLocation_STATUS                                                                    |           |           |           | v20260301 |
-| PacketCaptureTargetType                                                                                |           |           |           | v20260301 |
-| PacketCaptureTargetType_STATUS                                                                         |           |           |           | v20260301 |
-| Parameter                                                                                              |           |           |           | v20260301 |
-| Parameter_STATUS                                                                                       |           |           |           | v20260301 |
-| PartnerManagedResourceProperties_STATUS                                                                |           |           |           | v20260301 |
-| PeerExpressRouteCircuitConnection_STATUS                                                               |           |           |           | v20260301 |
-| PerimeterBasedAccessRule_STATUS                                                                        |           |           | v20250501 |           |
-| PfsGroup                                                                                               |           |           |           | v20260301 |
-| PfsGroup_STATUS                                                                                        |           |           |           | v20260301 |
-| PreferredIPVersion                                                                                     |           |           |           | v20260301 |
-| PreferredIPVersion_STATUS                                                                              |           |           |           | v20260301 |
-| PreferredRoutingGateway                                                                                |           |           |           | v20260301 |
-| PreferredRoutingGateway_STATUS                                                                         |           |           |           | v20260301 |
-| PrivateDnsZonesSOARecord                                                                               |           | v20240601 |           |           |
-| PrivateDnsZonesSOARecord_STATUS                                                                        |           | v20240601 |           |           |
-| PrivateDnsZonesSOARecord_Spec                                                                          |           | v20240601 |           |           |
-| PropagatedRouteTable                                                                                   |           |           |           | v20260301 |
-| PropagatedRouteTable_STATUS                                                                            |           |           |           | v20260301 |
-| Protocol                                                                                               |           |           |           | v20260301 |
-| ProtocolSettings                                                                                       |           |           |           | v20260301 |
-| ProtocolSettings_STATUS                                                                                |           |           |           | v20260301 |
-| ProtocolType                                                                                           |           |           |           | v20260301 |
-| ProtocolType_STATUS                                                                                    |           |           |           | v20260301 |
-| Protocol_STATUS                                                                                        |           |           |           | v20260301 |
-| ProvisioningState_STATUS                                                                               |           |           | v20250501 | v20260301 |
-| PtrRecord                                                                                              | v20180501 | v20240601 |           |           |
-| PtrRecord_STATUS                                                                                       | v20180501 | v20240601 |           |           |
-| PublicIPAddressSpec_VirtualHubs_IpConfiguration_SubResourceEmbedded                                    |           |           |           | v20260301 |
-| PublicIPAddress_STATUS_VirtualHubs_IpConfiguration_SubResourceEmbedded                                 |           |           |           | v20260301 |
-| QosDefinition                                                                                          |           |           |           | v20260301 |
-| QosDefinition_STATUS                                                                                   |           |           |           | v20260301 |
-| QosIpRange                                                                                             |           |           |           | v20260301 |
-| QosIpRange_STATUS                                                                                      |           |           |           | v20260301 |
-| QosPortRange                                                                                           |           |           |           | v20260301 |
-| QosPortRange_STATUS                                                                                    |           |           |           | v20260301 |
-| RadiusServer                                                                                           |           |           |           | v20260301 |
-| RadiusServer_STATUS                                                                                    |           |           |           | v20260301 |
-| ReachabilityAnalysisIntentProperties                                                                   |           |           |           | v20260301 |
-| ReachabilityAnalysisIntentProperties_STATUS                                                            |           |           |           | v20260301 |
-| ReachabilityAnalysisRunProperties                                                                      |           |           |           | v20260301 |
-| ReachabilityAnalysisRunProperties_STATUS                                                               |           |           |           | v20260301 |
-| RecordSetProperties                                                                                    | v20180501 | v20240601 |           |           |
-| RecordSetProperties_STATUS                                                                             | v20180501 | v20240601 |           |           |
-| ResiliencyLevel_STATUS                                                                                 |           |           |           | v20260301 |
-| ResourceIdentityType                                                                                   |           |           |           | v20260301 |
-| ResourceIdentityType_STATUS                                                                            |           |           |           | v20260301 |
-| RouteFilter                                                                                            |           |           |           | v20260301 |
-| RouteFilterPropertiesFormat                                                                            |           |           |           | v20260301 |
-| RouteFilterPropertiesFormat_STATUS                                                                     |           |           |           | v20260301 |
-| RouteFilterRule                                                                                        |           |           |           | v20260301 |
-| RouteFilterRulePropertiesFormat                                                                        |           |           |           | v20260301 |
-| RouteFilterRulePropertiesFormat_STATUS                                                                 |           |           |           | v20260301 |
-| RouteFilterRuleType                                                                                    |           |           |           | v20260301 |
-| RouteFilterRuleType_STATUS                                                                             |           |           |           | v20260301 |
-| RouteFilterRule_STATUS                                                                                 |           |           |           | v20260301 |
-| RouteFilter_STATUS                                                                                     |           |           |           | v20260301 |
-| RouteFilter_Spec                                                                                       |           |           |           | v20260301 |
-| RouteFiltersRouteFilterRule                                                                            |           |           |           | v20260301 |
-| RouteFiltersRouteFilterRule_STATUS                                                                     |           |           |           | v20260301 |
-| RouteFiltersRouteFilterRule_Spec                                                                       |           |           |           | v20260301 |
-| RouteMapActionType                                                                                     |           |           |           | v20260301 |
-| RouteMapActionType_STATUS                                                                              |           |           |           | v20260301 |
-| RouteMapMatchCondition                                                                                 |           |           |           | v20260301 |
-| RouteMapMatchCondition_STATUS                                                                          |           |           |           | v20260301 |
-| RouteMapProperties                                                                                     |           |           |           | v20260301 |
-| RouteMapProperties_STATUS                                                                              |           |           |           | v20260301 |
-| RouteMapRule                                                                                           |           |           |           | v20260301 |
-| RouteMapRule_STATUS                                                                                    |           |           |           | v20260301 |
-| RouteTargetAddressPropertiesFormat                                                                     |           |           |           | v20260301 |
-| RouteTargetAddressPropertiesFormat_STATUS                                                              |           |           |           | v20260301 |
-| RoutingConfiguration                                                                                   |           |           |           | v20260301 |
-| RoutingConfiguration_STATUS                                                                            |           |           |           | v20260301 |
-| RoutingIntentProperties                                                                                |           |           |           | v20260301 |
-| RoutingIntentProperties_STATUS                                                                         |           |           |           | v20260301 |
-| RoutingPolicy                                                                                          |           |           |           | v20260301 |
-| RoutingPolicy_STATUS                                                                                   |           |           |           | v20260301 |
-| RoutingRuleCollectionPropertiesFormat                                                                  |           |           |           | v20260301 |
-| RoutingRuleCollectionPropertiesFormat_STATUS                                                           |           |           |           | v20260301 |
-| RoutingRuleDestinationType                                                                             |           |           |           | v20260301 |
-| RoutingRuleDestinationType_STATUS                                                                      |           |           |           | v20260301 |
-| RoutingRuleNextHop                                                                                     |           |           |           | v20260301 |
-| RoutingRuleNextHopType                                                                                 |           |           |           | v20260301 |
-| RoutingRuleNextHopType_STATUS                                                                          |           |           |           | v20260301 |
-| RoutingRuleNextHop_STATUS                                                                              |           |           |           | v20260301 |
-| RoutingRulePropertiesFormat                                                                            |           |           |           | v20260301 |
-| RoutingRulePropertiesFormat_STATUS                                                                     |           |           |           | v20260301 |
-| RoutingRuleRouteDestination                                                                            |           |           |           | v20260301 |
-| RoutingRuleRouteDestination_STATUS                                                                     |           |           |           | v20260301 |
-| RoutingState_STATUS                                                                                    |           |           |           | v20260301 |
-| ScopeConnectionProperties                                                                              |           |           |           | v20260301 |
-| ScopeConnectionProperties_STATUS                                                                       |           |           |           | v20260301 |
-| ScopeConnectionState_STATUS                                                                            |           |           |           | v20260301 |
-| SecurityAdminConfigurationPropertiesFormat                                                             |           |           |           | v20260301 |
-| SecurityAdminConfigurationPropertiesFormat_STATUS                                                      |           |           |           | v20260301 |
-| SecurityConfigurationRuleAccess                                                                        |           |           |           | v20260301 |
-| SecurityConfigurationRuleAccess_STATUS                                                                 |           |           |           | v20260301 |
-| SecurityConfigurationRuleDirection                                                                     |           |           |           | v20260301 |
-| SecurityConfigurationRuleDirection_STATUS                                                              |           |           |           | v20260301 |
-| SecurityConfigurationRuleProtocol                                                                      |           |           |           | v20260301 |
-| SecurityConfigurationRuleProtocol_STATUS                                                               |           |           |           | v20260301 |
-| SecurityPartnerProvider                                                                                |           |           |           | v20260301 |
-| SecurityPartnerProviderConnectionStatus_STATUS                                                         |           |           |           | v20260301 |
-| SecurityPartnerProviderPropertiesFormat                                                                |           |           |           | v20260301 |
-| SecurityPartnerProviderPropertiesFormat_STATUS                                                         |           |           |           | v20260301 |
-| SecurityPartnerProvider_STATUS                                                                         |           |           |           | v20260301 |
-| SecurityPartnerProvider_Spec                                                                           |           |           |           | v20260301 |
-| SecurityProviderName                                                                                   |           |           |           | v20260301 |
-| SecurityProviderName_STATUS                                                                            |           |           |           | v20260301 |
-| SecurityUserConfigurationPropertiesFormat                                                              |           |           |           | v20260301 |
-| SecurityUserConfigurationPropertiesFormat_STATUS                                                       |           |           |           | v20260301 |
-| SecurityUserGroupItem                                                                                  |           |           |           | v20260301 |
-| SecurityUserGroupItem_STATUS                                                                           |           |           |           | v20260301 |
-| SecurityUserRuleCollectionPropertiesFormat                                                             |           |           |           | v20260301 |
-| SecurityUserRuleCollectionPropertiesFormat_STATUS                                                      |           |           |           | v20260301 |
-| SecurityUserRulePropertiesFormat                                                                       |           |           |           | v20260301 |
-| SecurityUserRulePropertiesFormat_STATUS                                                                |           |           |           | v20260301 |
-| ServiceEndpointPoliciesServiceEndpointPolicyDefinition                                                 |           |           |           | v20260301 |
-| ServiceEndpointPoliciesServiceEndpointPolicyDefinition_STATUS                                          |           |           |           | v20260301 |
-| ServiceEndpointPoliciesServiceEndpointPolicyDefinition_Spec                                            |           |           |           | v20260301 |
-| ServiceEndpointPolicy                                                                                  |           |           |           | v20260301 |
-| ServiceEndpointPolicyDefinition                                                                        |           |           |           | v20260301 |
-| ServiceEndpointPolicyDefinitionPropertiesFormat                                                        |           |           |           | v20260301 |
-| ServiceEndpointPolicyDefinitionPropertiesFormat_STATUS                                                 |           |           |           | v20260301 |
-| ServiceEndpointPolicyDefinition_STATUS                                                                 |           |           |           | v20260301 |
-| ServiceEndpointPolicyPropertiesFormat                                                                  |           |           |           | v20260301 |
-| ServiceEndpointPolicyPropertiesFormat_STATUS                                                           |           |           |           | v20260301 |
-| ServiceEndpointPolicy_STATUS                                                                           |           |           |           | v20260301 |
-| ServiceEndpointPolicy_Spec                                                                             |           |           |           | v20260301 |
-| ServiceGateway                                                                                         |           |           |           | v20260301 |
-| ServiceGatewayPropertiesFormat                                                                         |           |           |           | v20260301 |
-| ServiceGatewayPropertiesFormat_STATUS                                                                  |           |           |           | v20260301 |
-| ServiceGatewaySku                                                                                      |           |           |           | v20260301 |
-| ServiceGatewaySkuName                                                                                  |           |           |           | v20260301 |
-| ServiceGatewaySkuName_STATUS                                                                           |           |           |           | v20260301 |
-| ServiceGatewaySkuTier                                                                                  |           |           |           | v20260301 |
-| ServiceGatewaySkuTier_STATUS                                                                           |           |           |           | v20260301 |
-| ServiceGatewaySku_STATUS                                                                               |           |           |           | v20260301 |
-| ServiceGateway_STATUS                                                                                  |           |           |           | v20260301 |
-| ServiceGateway_Spec                                                                                    |           |           |           | v20260301 |
-| ServiceProviderProvisioningState                                                                       |           |           |           | v20260301 |
-| ServiceProviderProvisioningState_STATUS                                                                |           |           |           | v20260301 |
-| SignaturesOverridesProperties                                                                          |           |           |           | v20260301 |
-| SignaturesOverridesProperties_STATUS                                                                   |           |           |           | v20260301 |
-| SoaRecord                                                                                              | v20180501 | v20240601 |           |           |
-| SoaRecord_STATUS                                                                                       | v20180501 | v20240601 |           |           |
-| SrvRecord                                                                                              | v20180501 | v20240601 |           |           |
-| SrvRecord_STATUS                                                                                       | v20180501 | v20240601 |           |           |
-| StaticCidrProperties                                                                                   |           |           |           | v20260301 |
-| StaticCidrProperties_STATUS                                                                            |           |           |           | v20260301 |
-| StaticMemberProperties                                                                                 |           |           |           | v20260301 |
-| StaticMemberProperties_STATUS                                                                          |           |           |           | v20260301 |
-| StaticRoute                                                                                            |           |           |           | v20260301 |
-| StaticRoute_STATUS                                                                                     |           |           |           | v20260301 |
-| StaticRoutesConfig                                                                                     |           |           |           | v20260301 |
-| StaticRoutesConfig_STATUS                                                                              |           |           |           | v20260301 |
-| StorageAccountSettings                                                                                 |           |           |           | v20260301 |
-| StorageAccountSettings_STATUS                                                                          |           |           |           | v20260301 |
-| SubResource                                                                                            | v20180501 |           |           | v20260301 |
-| SubResource_STATUS                                                                                     | v20180501 |           |           | v20260301 |
-| SubgroupProfile                                                                                        |           |           |           | v20260301 |
-| SubgroupProfileScope                                                                                   |           |           |           | v20260301 |
-| SubgroupProfileScope_STATUS                                                                            |           |           |           | v20260301 |
-| SubgroupProfile_STATUS                                                                                 |           |           |           | v20260301 |
-| Subgroup_STATUS                                                                                        |           |           |           | v20260301 |
-| Subnet_NetworkProfile_SubResourceEmbedded                                                              |           |           |           | v20260301 |
-| Subnet_STATUS_NetworkProfile_SubResourceEmbedded                                                       |           |           |           | v20260301 |
-| Subnet_STATUS_ServiceEndpointPolicy_SubResourceEmbedded                                                |           |           |           | v20260301 |
-| Subnet_STATUS_ServiceGateway_SubResourceEmbedded                                                       |           |           |           | v20260301 |
-| Subnet_STATUS_VirtualHubs_IpConfiguration_SubResourceEmbedded                                          |           |           |           | v20260301 |
-| Subnet_STATUS_VirtualNetworkAppliance_SubResourceEmbedded                                              |           |           |           | v20260301 |
-| Subnet_ServiceGateway_SubResourceEmbedded                                                              |           |           |           | v20260301 |
-| Subnet_VirtualHubs_IpConfiguration_SubResourceEmbedded                                                 |           |           |           | v20260301 |
-| Subnet_VirtualNetworkAppliance_SubResourceEmbedded                                                     |           |           |           | v20260301 |
-| SubscriptionId                                                                                         |           |           | v20250501 |           |
-| SubscriptionId_STATUS                                                                                  |           |           | v20250501 |           |
-| SystemData_CreatedByType_STATUS                                                                        |           | v20240601 | v20250501 | v20260301 |
-| SystemData_LastModifiedByType_STATUS                                                                   |           | v20240601 | v20250501 | v20260301 |
-| SystemData_STATUS                                                                                      |           | v20240601 | v20250501 | v20260301 |
-| TrafficDetectionRule                                                                                   |           |           |           | v20260301 |
-| TrafficDetectionRule_STATUS                                                                            |           |           |           | v20260301 |
-| TrafficSelectorPolicy                                                                                  |           |           |           | v20260301 |
-| TrafficSelectorPolicy_STATUS                                                                           |           |           |           | v20260301 |
-| TunnelConnectionHealth_STATUS                                                                          |           |           |           | v20260301 |
-| TxtRecord                                                                                              | v20180501 | v20240601 |           |           |
-| TxtRecord_STATUS                                                                                       | v20180501 | v20240601 |           |           |
-| UseHubGateway                                                                                          |           |           |           | v20260301 |
-| UseHubGateway_STATUS                                                                                   |           |           |           | v20260301 |
-| UserAssignedIdentityDetails                                                                            |           |           |           | v20260301 |
-| VerifierWorkspaceProperties                                                                            |           |           |           | v20260301 |
-| VerifierWorkspaceProperties_STATUS                                                                     |           |           |           | v20260301 |
-| VirtualApplianceAdditionalNicProperties                                                                |           |           |           | v20260301 |
-| VirtualApplianceAdditionalNicProperties_STATUS                                                         |           |           |           | v20260301 |
-| VirtualApplianceIPConfiguration                                                                        |           |           |           | v20260301 |
-| VirtualApplianceIPConfigurationProperties                                                              |           |           |           | v20260301 |
-| VirtualApplianceIPConfigurationProperties_STATUS                                                       |           |           |           | v20260301 |
-| VirtualApplianceIPConfiguration_STATUS                                                                 |           |           |           | v20260301 |
-| VirtualApplianceNetworkInterfaceConfiguration                                                          |           |           |           | v20260301 |
-| VirtualApplianceNetworkInterfaceConfigurationProperties                                                |           |           |           | v20260301 |
-| VirtualApplianceNetworkInterfaceConfigurationProperties_STATUS                                         |           |           |           | v20260301 |
-| VirtualApplianceNetworkInterfaceConfiguration_STATUS                                                   |           |           |           | v20260301 |
-| VirtualApplianceNicProperties_STATUS                                                                   |           |           |           | v20260301 |
-| VirtualApplianceSiteProperties                                                                         |           |           |           | v20260301 |
-| VirtualApplianceSiteProperties_STATUS                                                                  |           |           |           | v20260301 |
-| VirtualApplianceSkuProperties                                                                          |           |           |           | v20260301 |
-| VirtualApplianceSkuProperties_STATUS                                                                   |           |           |           | v20260301 |
-| VirtualHub                                                                                             |           |           |           | v20260301 |
-| VirtualHubId                                                                                           |           |           |           | v20260301 |
-| VirtualHubId_STATUS                                                                                    |           |           |           | v20260301 |
-| VirtualHubProperties                                                                                   |           |           |           | v20260301 |
-| VirtualHubProperties_STATUS                                                                            |           |           |           | v20260301 |
-| VirtualHubRoute                                                                                        |           |           |           | v20260301 |
-| VirtualHubRouteTable                                                                                   |           |           |           | v20260301 |
-| VirtualHubRouteTableV2                                                                                 |           |           |           | v20260301 |
-| VirtualHubRouteTableV2Properties                                                                       |           |           |           | v20260301 |
-| VirtualHubRouteTableV2Properties_STATUS                                                                |           |           |           | v20260301 |
-| VirtualHubRouteTableV2_STATUS                                                                          |           |           |           | v20260301 |
-| VirtualHubRouteTable_STATUS                                                                            |           |           |           | v20260301 |
-| VirtualHubRouteV2                                                                                      |           |           |           | v20260301 |
-| VirtualHubRouteV2_STATUS                                                                               |           |           |           | v20260301 |
-| VirtualHubRoute_STATUS                                                                                 |           |           |           | v20260301 |
-| VirtualHub_STATUS                                                                                      |           |           |           | v20260301 |
-| VirtualHub_Spec                                                                                        |           |           |           | v20260301 |
-| VirtualHubsBgpConnection                                                                               |           |           |           | v20260301 |
-| VirtualHubsBgpConnection_STATUS                                                                        |           |           |           | v20260301 |
-| VirtualHubsBgpConnection_Spec                                                                          |           |           |           | v20260301 |
-| VirtualHubsConnectionPolicy                                                                            |           |           |           | v20260301 |
-| VirtualHubsConnectionPolicy_STATUS                                                                     |           |           |           | v20260301 |
-| VirtualHubsConnectionPolicy_Spec                                                                       |           |           |           | v20260301 |
-| VirtualHubsHubRouteTable                                                                               |           |           |           | v20260301 |
-| VirtualHubsHubRouteTable_STATUS                                                                        |           |           |           | v20260301 |
-| VirtualHubsHubRouteTable_Spec                                                                          |           |           |           | v20260301 |
-| VirtualHubsHubVirtualNetworkConnection                                                                 |           |           |           | v20260301 |
-| VirtualHubsHubVirtualNetworkConnection_STATUS                                                          |           |           |           | v20260301 |
-| VirtualHubsHubVirtualNetworkConnection_Spec                                                            |           |           |           | v20260301 |
-| VirtualHubsIpConfiguration                                                                             |           |           |           | v20260301 |
-| VirtualHubsIpConfiguration_STATUS                                                                      |           |           |           | v20260301 |
-| VirtualHubsIpConfiguration_Spec                                                                        |           |           |           | v20260301 |
-| VirtualHubsRouteMap                                                                                    |           |           |           | v20260301 |
-| VirtualHubsRouteMap_STATUS                                                                             |           |           |           | v20260301 |
-| VirtualHubsRouteMap_Spec                                                                               |           |           |           | v20260301 |
-| VirtualHubsRouteTable                                                                                  |           |           |           | v20260301 |
-| VirtualHubsRouteTable_STATUS                                                                           |           |           |           | v20260301 |
-| VirtualHubsRouteTable_Spec                                                                             |           |           |           | v20260301 |
-| VirtualHubsRoutingIntent                                                                               |           |           |           | v20260301 |
-| VirtualHubsRoutingIntent_STATUS                                                                        |           |           |           | v20260301 |
-| VirtualHubsRoutingIntent_Spec                                                                          |           |           |           | v20260301 |
-| VirtualNetworkAppliance                                                                                |           |           |           | v20260301 |
-| VirtualNetworkApplianceIpConfigurationProperties_STATUS                                                |           |           |           | v20260301 |
-| VirtualNetworkApplianceIpConfiguration_STATUS                                                          |           |           |           | v20260301 |
-| VirtualNetworkApplianceIpVersionType                                                                   |           |           |           | v20260301 |
-| VirtualNetworkApplianceIpVersionType_STATUS                                                            |           |           |           | v20260301 |
-| VirtualNetworkAppliancePropertiesFormat                                                                |           |           |           | v20260301 |
-| VirtualNetworkAppliancePropertiesFormat_STATUS                                                         |           |           |           | v20260301 |
-| VirtualNetworkAppliance_STATUS                                                                         |           |           |           | v20260301 |
-| VirtualNetworkAppliance_Spec                                                                           |           |           |           | v20260301 |
-| VirtualNetworkGatewayConnection                                                                        |           |           |           | v20260301 |
-| VirtualNetworkGatewayConnectionMode                                                                    |           |           |           | v20260301 |
-| VirtualNetworkGatewayConnectionMode_STATUS                                                             |           |           |           | v20260301 |
-| VirtualNetworkGatewayConnectionPropertiesFormat                                                        |           |           |           | v20260301 |
-| VirtualNetworkGatewayConnectionPropertiesFormat_STATUS                                                 |           |           |           | v20260301 |
-| VirtualNetworkGatewayConnectionProtocol                                                                |           |           |           | v20260301 |
-| VirtualNetworkGatewayConnectionProtocol_STATUS                                                         |           |           |           | v20260301 |
-| VirtualNetworkGatewayConnectionStatus_STATUS                                                           |           |           |           | v20260301 |
-| VirtualNetworkGatewayConnectionTunnelProperties                                                        |           |           |           | v20260301 |
-| VirtualNetworkGatewayConnectionTunnelProperties_STATUS                                                 |           |           |           | v20260301 |
-| VirtualNetworkGatewayConnectionType                                                                    |           |           |           | v20260301 |
-| VirtualNetworkGatewayConnectionType_STATUS                                                             |           |           |           | v20260301 |
-| VirtualNetworkGatewayConnection_STATUS                                                                 |           |           |           | v20260301 |
-| VirtualNetworkGatewayConnection_Spec                                                                   |           |           |           | v20260301 |
-| VirtualNetworkGatewaySpec                                                                              |           |           |           | v20260301 |
-| VirtualNetworkGateway_STATUS_Connection_SubResourceEmbedded                                            |           |           |           | v20260301 |
-| VirtualNetworkSpec                                                                                     |           |           |           | v20260301 |
-| VirtualNetworkTap                                                                                      |           |           |           | v20260301 |
-| VirtualNetworkTapPropertiesFormat                                                                      |           |           |           | v20260301 |
-| VirtualNetworkTapPropertiesFormat_STATUS                                                               |           |           |           | v20260301 |
-| VirtualNetworkTapSpec                                                                                  |           |           |           | v20260301 |
-| VirtualNetworkTap_STATUS                                                                               |           |           |           | v20260301 |
-| VirtualNetworkTap_STATUS_NetworkInterfaces_TapConfiguration_SubResourceEmbedded                        |           |           |           | v20260301 |
-| VirtualNetworkTap_Spec                                                                                 |           |           |           | v20260301 |
-| VirtualNetwork_STATUS_ServiceGateway_SubResourceEmbedded                                               |           |           |           | v20260301 |
-| VirtualRouter                                                                                          |           |           |           | v20260301 |
-| VirtualRouterAutoScaleConfiguration                                                                    |           |           |           | v20260301 |
-| VirtualRouterAutoScaleConfiguration_STATUS                                                             |           |           |           | v20260301 |
-| VirtualRouterPeeringProperties                                                                         |           |           |           | v20260301 |
-| VirtualRouterPeeringProperties_STATUS                                                                  |           |           |           | v20260301 |
-| VirtualRouterPropertiesFormat                                                                          |           |           |           | v20260301 |
-| VirtualRouterPropertiesFormat_STATUS                                                                   |           |           |           | v20260301 |
-| VirtualRouter_STATUS                                                                                   |           |           |           | v20260301 |
-| VirtualRouter_Spec                                                                                     |           |           |           | v20260301 |
-| VirtualRoutersPeering                                                                                  |           |           |           | v20260301 |
-| VirtualRoutersPeering_STATUS                                                                           |           |           |           | v20260301 |
-| VirtualRoutersPeering_Spec                                                                             |           |           |           | v20260301 |
-| VirtualWan                                                                                             |           |           |           | v20260301 |
-| VirtualWanProperties                                                                                   |           |           |           | v20260301 |
-| VirtualWanProperties_STATUS                                                                            |           |           |           | v20260301 |
-| VirtualWan_STATUS                                                                                      |           |           |           | v20260301 |
-| VirtualWan_Spec                                                                                        |           |           |           | v20260301 |
-| VnetLocalRouteOverrideCriteria                                                                         |           |           |           | v20260301 |
-| VnetLocalRouteOverrideCriteria_STATUS                                                                  |           |           |           | v20260301 |
-| VnetRoute                                                                                              |           |           |           | v20260301 |
-| VnetRoute_STATUS                                                                                       |           |           |           | v20260301 |
-| VpnAuthenticationType                                                                                  |           |           |           | v20260301 |
-| VpnAuthenticationType_STATUS                                                                           |           |           |           | v20260301 |
-| VpnClientConnectionHealth_STATUS                                                                       |           |           |           | v20260301 |
-| VpnConnection                                                                                          |           |           |           | v20260301 |
-| VpnConnectionProperties                                                                                |           |           |           | v20260301 |
-| VpnConnectionProperties_STATUS                                                                         |           |           |           | v20260301 |
-| VpnConnectionStatus_STATUS                                                                             |           |           |           | v20260301 |
-| VpnConnection_STATUS                                                                                   |           |           |           | v20260301 |
-| VpnGateway                                                                                             |           |           |           | v20260301 |
-| VpnGatewayIpConfiguration_STATUS                                                                       |           |           |           | v20260301 |
-| VpnGatewayNatRule                                                                                      |           |           |           | v20260301 |
-| VpnGatewayNatRuleProperties                                                                            |           |           |           | v20260301 |
-| VpnGatewayNatRuleProperties_STATUS                                                                     |           |           |           | v20260301 |
-| VpnGatewayNatRule_STATUS                                                                               |           |           |           | v20260301 |
-| VpnGatewayProperties                                                                                   |           |           |           | v20260301 |
-| VpnGatewayProperties_STATUS                                                                            |           |           |           | v20260301 |
-| VpnGatewayTunnelingProtocol                                                                            |           |           |           | v20260301 |
-| VpnGatewayTunnelingProtocol_STATUS                                                                     |           |           |           | v20260301 |
-| VpnGateway_STATUS                                                                                      |           |           |           | v20260301 |
-| VpnGateway_Spec                                                                                        |           |           |           | v20260301 |
-| VpnGatewaysNatRule                                                                                     |           |           |           | v20260301 |
-| VpnGatewaysNatRule_STATUS                                                                              |           |           |           | v20260301 |
-| VpnGatewaysNatRule_Spec                                                                                |           |           |           | v20260301 |
-| VpnGatewaysVpnConnection                                                                               |           |           |           | v20260301 |
-| VpnGatewaysVpnConnection_STATUS                                                                        |           |           |           | v20260301 |
-| VpnGatewaysVpnConnection_Spec                                                                          |           |           |           | v20260301 |
-| VpnLinkBgpSettings                                                                                     |           |           |           | v20260301 |
-| VpnLinkBgpSettings_STATUS                                                                              |           |           |           | v20260301 |
-| VpnLinkConnectionMode                                                                                  |           |           |           | v20260301 |
-| VpnLinkConnectionMode_STATUS                                                                           |           |           |           | v20260301 |
-| VpnLinkProviderProperties                                                                              |           |           |           | v20260301 |
-| VpnLinkProviderProperties_STATUS                                                                       |           |           |           | v20260301 |
-| VpnNatRuleMapping                                                                                      |           |           |           | v20260301 |
-| VpnNatRuleMapping_STATUS                                                                               |           |           |           | v20260301 |
-| VpnNatRuleMode                                                                                         |           |           |           | v20260301 |
-| VpnNatRuleMode_STATUS                                                                                  |           |           |           | v20260301 |
-| VpnNatRuleType                                                                                         |           |           |           | v20260301 |
-| VpnNatRuleType_STATUS                                                                                  |           |           |           | v20260301 |
-| VpnPolicyMemberAttributeType                                                                           |           |           |           | v20260301 |
-| VpnPolicyMemberAttributeType_STATUS                                                                    |           |           |           | v20260301 |
-| VpnServerConfigRadiusClientRootCertificate                                                             |           |           |           | v20260301 |
-| VpnServerConfigRadiusClientRootCertificate_STATUS                                                      |           |           |           | v20260301 |
-| VpnServerConfigRadiusServerRootCertificate                                                             |           |           |           | v20260301 |
-| VpnServerConfigRadiusServerRootCertificate_STATUS                                                      |           |           |           | v20260301 |
-| VpnServerConfigVpnClientRevokedCertificate                                                             |           |           |           | v20260301 |
-| VpnServerConfigVpnClientRevokedCertificate_STATUS                                                      |           |           |           | v20260301 |
-| VpnServerConfigVpnClientRootCertificate                                                                |           |           |           | v20260301 |
-| VpnServerConfigVpnClientRootCertificate_STATUS                                                         |           |           |           | v20260301 |
-| VpnServerConfiguration                                                                                 |           |           |           | v20260301 |
-| VpnServerConfigurationPolicyGroup                                                                      |           |           |           | v20260301 |
-| VpnServerConfigurationPolicyGroupMember                                                                |           |           |           | v20260301 |
-| VpnServerConfigurationPolicyGroupMember_STATUS                                                         |           |           |           | v20260301 |
-| VpnServerConfigurationPolicyGroupProperties                                                            |           |           |           | v20260301 |
-| VpnServerConfigurationPolicyGroupProperties_STATUS                                                     |           |           |           | v20260301 |
-| VpnServerConfigurationPolicyGroup_STATUS                                                               |           |           |           | v20260301 |
-| VpnServerConfigurationProperties                                                                       |           |           |           | v20260301 |
-| VpnServerConfigurationProperties_STATUS                                                                |           |           |           | v20260301 |
-| VpnServerConfiguration_STATUS                                                                          |           |           |           | v20260301 |
-| VpnServerConfiguration_Spec                                                                            |           |           |           | v20260301 |
-| VpnSite                                                                                                |           |           |           | v20260301 |
-| VpnSiteLink                                                                                            |           |           |           | v20260301 |
-| VpnSiteLinkConnection                                                                                  |           |           |           | v20260301 |
-| VpnSiteLinkConnectionProperties                                                                        |           |           |           | v20260301 |
-| VpnSiteLinkConnectionProperties_STATUS                                                                 |           |           |           | v20260301 |
-| VpnSiteLinkConnection_STATUS                                                                           |           |           |           | v20260301 |
-| VpnSiteLinkProperties                                                                                  |           |           |           | v20260301 |
-| VpnSiteLinkProperties_STATUS                                                                           |           |           |           | v20260301 |
-| VpnSiteLink_STATUS                                                                                     |           |           |           | v20260301 |
-| VpnSiteProperties                                                                                      |           |           |           | v20260301 |
-| VpnSiteProperties_STATUS                                                                               |           |           |           | v20260301 |
-| VpnSite_STATUS                                                                                         |           |           |           | v20260301 |
-| VpnSite_Spec                                                                                           |           |           |           | v20260301 |
+| Type Definitions in package "network"                                                                  | v20180501 | v20240601 | v20250501 | v20260301 | v20260901 | v20261001preview |
+|--------------------------------------------------------------------------------------------------------|-----------|-----------|-----------|-----------|-----------|------------------|
+| APIVersion                                                                                             | v20180501 | v20240601 | v20250501 | v20260301 | v20260901 | v20261001preview |
+| ARecord                                                                                                | v20180501 | v20240601 |           |           |           |                  |
+| ARecord_STATUS                                                                                         | v20180501 | v20240601 |           |           |           |                  |
+| AaaaRecord                                                                                             | v20180501 | v20240601 |           |           |           |                  |
+| AaaaRecord_STATUS                                                                                      | v20180501 | v20240601 |           |           |           |                  |
+| AadAuthenticationParameters                                                                            |           |           |           | v20260301 |           |                  |
+| AadAuthenticationParameters_STATUS                                                                     |           |           |           | v20260301 |           |                  |
+| Access                                                                                                 |           |           |           | v20260301 |           |                  |
+| AccessRuleDirection                                                                                    |           |           | v20250501 |           |           |                  |
+| AccessRuleDirection_STATUS                                                                             |           |           | v20250501 |           |           |                  |
+| Access_STATUS                                                                                          |           |           |           | v20260301 |           |                  |
+| Action                                                                                                 |           |           |           | v20260301 |           |                  |
+| Action_STATUS                                                                                          |           |           |           | v20260301 |           |                  |
+| AddressPrefixItem                                                                                      |           |           |           | v20260301 |           |                  |
+| AddressPrefixItem_STATUS                                                                               |           |           |           | v20260301 |           |                  |
+| AddressPrefixSetPropertiesFormat                                                                       |           |           |           | v20260301 |           |                  |
+| AddressPrefixSetPropertiesFormat_STATUS                                                                |           |           |           | v20260301 |           |                  |
+| AddressPrefixType                                                                                      |           |           |           | v20260301 |           |                  |
+| AddressPrefixType_STATUS                                                                               |           |           |           | v20260301 |           |                  |
+| AddressSpace                                                                                           |           |           |           | v20260301 |           |                  |
+| AddressSpaceAggregationOption                                                                          |           |           |           | v20260301 |           |                  |
+| AddressSpaceAggregationOption_STATUS                                                                   |           |           |           | v20260301 |           |                  |
+| AddressSpace_STATUS                                                                                    |           |           |           | v20260301 |           |                  |
+| AdminPropertiesFormat                                                                                  |           |           |           | v20260301 |           |                  |
+| AdminPropertiesFormat_STATUS                                                                           |           |           |           | v20260301 |           |                  |
+| AdminRule                                                                                              |           |           |           | v20260301 |           |                  |
+| AdminRuleCollectionPropertiesFormat                                                                    |           |           |           | v20260301 |           |                  |
+| AdminRuleCollectionPropertiesFormat_STATUS                                                             |           |           |           | v20260301 |           |                  |
+| AdminRule_Kind                                                                                         |           |           |           | v20260301 |           |                  |
+| AdminRule_Kind_STATUS                                                                                  |           |           |           | v20260301 |           |                  |
+| AdminRule_STATUS                                                                                       |           |           |           | v20260301 |           |                  |
+| AdministrativeStatus                                                                                   |           |           |           |           |           | v20261001preview |
+| AdministrativeStatus_STATUS                                                                            |           |           |           |           |           | v20261001preview |
+| AdvertisedPublicPrefixProperties                                                                       |           |           |           | v20260301 |           |                  |
+| AdvertisedPublicPrefixPropertiesValidationState_STATUS                                                 |           |           |           | v20260301 |           |                  |
+| AdvertisedPublicPrefixProperties_STATUS                                                                |           |           |           | v20260301 |           |                  |
+| AlwaysServe                                                                                            |           |           |           |           |           | v20261001preview |
+| AlwaysServe_STATUS                                                                                     |           |           |           |           |           | v20261001preview |
+| ApplicationGateway                                                                                     |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayAdvancedRoutingCondition                                                             |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayAdvancedRoutingConditionSet                                                          |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayAdvancedRoutingConditionSetPropertiesFormat                                          |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayAdvancedRoutingConditionSetPropertiesFormat_STATUS                                   |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayAdvancedRoutingConditionSet_STATUS                                                   |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayAdvancedRoutingConditionType                                                         |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayAdvancedRoutingConditionType_STATUS                                                  |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayAdvancedRoutingCondition_STATUS                                                      |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayAdvancedRoutingMap                                                                   |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayAdvancedRoutingMapPropertiesFormat                                                   |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayAdvancedRoutingMapPropertiesFormat_STATUS                                            |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayAdvancedRoutingMap_STATUS                                                            |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayAdvancedRoutingPropertyValueMatcher                                                  |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayAdvancedRoutingPropertyValueMatcher_STATUS                                           |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayAdvancedRoutingRule                                                                  |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayAdvancedRoutingRulePropertiesFormat                                                  |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayAdvancedRoutingRulePropertiesFormat_STATUS                                           |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayAdvancedRoutingRule_STATUS                                                           |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayAuthConfig                                                                           |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayAuthConfig_STATUS                                                                    |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayAuthenticationCertificate                                                            |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayAuthenticationCertificatePropertiesFormat                                            |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayAuthenticationCertificatePropertiesFormat_STATUS                                     |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayAuthenticationCertificate_STATUS                                                     |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayAutoscaleConfiguration                                                               |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayAutoscaleConfiguration_STATUS                                                        |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayBackendAddress                                                                       |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayBackendAddressPool                                                                   |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayBackendAddressPoolPropertiesFormat                                                   |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayBackendAddressPoolPropertiesFormat_STATUS                                            |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayBackendAddressPool_STATUS                                                            |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayBackendAddress_STATUS                                                                |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayBackendHttpSettings                                                                  |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayBackendHttpSettingsPropertiesFormat                                                  |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayBackendHttpSettingsPropertiesFormat_STATUS                                           |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayBackendHttpSettings_STATUS                                                           |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayBackendSettings                                                                      |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayBackendSettingsPropertiesFormat                                                      |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayBackendSettingsPropertiesFormat_STATUS                                               |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayBackendSettings_STATUS                                                               |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayClientAuthConfiguration                                                              |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayClientAuthConfiguration_STATUS                                                       |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayClientAuthVerificationModes                                                          |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayClientAuthVerificationModes_STATUS                                                   |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayClientRevocationOptions                                                              |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayClientRevocationOptions_STATUS                                                       |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayConnectionDraining                                                                   |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayConnectionDraining_STATUS                                                            |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayCookieBasedAffinity                                                                  |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayCookieBasedAffinity_STATUS                                                           |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayCustomError                                                                          |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayCustomErrorStatusCode                                                                |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayCustomErrorStatusCode_STATUS                                                         |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayCustomError_STATUS                                                                   |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayEntraJWTValidationConfig                                                             |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayEntraJWTValidationConfigPropertiesFormat                                             |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayEntraJWTValidationConfigPropertiesFormat_STATUS                                      |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayEntraJWTValidationConfig_STATUS                                                      |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayFirewallDisabledRuleGroup                                                            |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayFirewallDisabledRuleGroup_STATUS                                                     |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayFirewallExclusion                                                                    |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayFirewallExclusion_STATUS                                                             |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayFirewallMode                                                                         |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayFirewallMode_STATUS                                                                  |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayFrontendIPConfiguration                                                              |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayFrontendIPConfigurationPropertiesFormat                                              |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayFrontendIPConfigurationPropertiesFormat_STATUS                                       |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayFrontendIPConfiguration_STATUS                                                       |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayFrontendPort                                                                         |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayFrontendPortPropertiesFormat                                                         |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayFrontendPortPropertiesFormat_STATUS                                                  |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayFrontendPort_STATUS                                                                  |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayGlobalConfiguration                                                                  |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayGlobalConfiguration_STATUS                                                           |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayHeaderConfiguration                                                                  |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayHeaderConfiguration_STATUS                                                           |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayHttpListener                                                                         |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayHttpListenerPropertiesFormat                                                         |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayHttpListenerPropertiesFormat_STATUS                                                  |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayHttpListener_STATUS                                                                  |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayIPConfiguration                                                                      |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayIPConfigurationPropertiesFormat                                                      |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayIPConfigurationPropertiesFormat_STATUS                                               |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayIPConfiguration_STATUS                                                               |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayListener                                                                             |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayListenerPropertiesFormat                                                             |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayListenerPropertiesFormat_STATUS                                                      |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayListener_STATUS                                                                      |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayLoadDistributionAlgorithm                                                            |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayLoadDistributionAlgorithm_STATUS                                                     |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayLoadDistributionPolicy                                                               |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayLoadDistributionPolicyPropertiesFormat                                               |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayLoadDistributionPolicyPropertiesFormat_STATUS                                        |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayLoadDistributionPolicy_STATUS                                                        |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayLoadDistributionTarget                                                               |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayLoadDistributionTargetPropertiesFormat                                               |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayLoadDistributionTargetPropertiesFormat_STATUS                                        |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayLoadDistributionTarget_STATUS                                                        |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayManagedHsm                                                                           |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayManagedHsm_STATUS                                                                    |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayOperationalState_STATUS                                                              |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayPathRule                                                                             |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayPathRulePropertiesFormat                                                             |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayPathRulePropertiesFormat_STATUS                                                      |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayPathRule_STATUS                                                                      |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayPrivateEndpointConnectionProperties                                                  |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayPrivateEndpointConnectionProperties_STATUS                                           |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayPrivateEndpointConnection_STATUS                                                     |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayPrivateLinkConfiguration                                                             |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayPrivateLinkConfigurationProperties                                                   |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayPrivateLinkConfigurationProperties_STATUS                                            |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayPrivateLinkConfiguration_STATUS                                                      |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayPrivateLinkIpConfiguration                                                           |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayPrivateLinkIpConfigurationProperties                                                 |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayPrivateLinkIpConfigurationProperties_STATUS                                          |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayPrivateLinkIpConfiguration_STATUS                                                    |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayProbe                                                                                |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayProbeHealthResponseMatch                                                             |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayProbeHealthResponseMatch_STATUS                                                      |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayProbePropertiesFormat                                                                |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayProbePropertiesFormat_STATUS                                                         |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayProbe_STATUS                                                                         |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayPropertiesFormat                                                                     |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayPropertiesFormat_STATUS                                                              |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayProtocol                                                                             |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayProtocol_STATUS                                                                      |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayRedirectConfiguration                                                                |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayRedirectConfigurationPropertiesFormat                                                |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayRedirectConfigurationPropertiesFormat_STATUS                                         |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayRedirectConfiguration_STATUS                                                         |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayRedirectType                                                                         |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayRedirectType_STATUS                                                                  |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayRequestRoutingRule                                                                   |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayRequestRoutingRulePropertiesFormat                                                   |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayRequestRoutingRulePropertiesFormat_STATUS                                            |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayRequestRoutingRuleType                                                               |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayRequestRoutingRuleType_STATUS                                                        |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayRequestRoutingRule_STATUS                                                            |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayRewriteRule                                                                          |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayRewriteRuleActionSet                                                                 |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayRewriteRuleActionSet_STATUS                                                          |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayRewriteRuleCondition                                                                 |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayRewriteRuleCondition_STATUS                                                          |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayRewriteRuleSet                                                                       |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayRewriteRuleSetPropertiesFormat                                                       |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayRewriteRuleSetPropertiesFormat_STATUS                                                |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayRewriteRuleSet_STATUS                                                                |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayRewriteRule_STATUS                                                                   |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayRoutingRule                                                                          |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayRoutingRulePropertiesFormat                                                          |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayRoutingRulePropertiesFormat_STATUS                                                   |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayRoutingRule_STATUS                                                                   |           |           |           | v20260301 |           |                  |
+| ApplicationGatewaySku                                                                                  |           |           |           | v20260301 |           |                  |
+| ApplicationGatewaySkuFamily                                                                            |           |           |           | v20260301 |           |                  |
+| ApplicationGatewaySkuFamily_STATUS                                                                     |           |           |           | v20260301 |           |                  |
+| ApplicationGatewaySkuName                                                                              |           |           |           | v20260301 |           |                  |
+| ApplicationGatewaySkuName_STATUS                                                                       |           |           |           | v20260301 |           |                  |
+| ApplicationGatewaySku_STATUS                                                                           |           |           |           | v20260301 |           |                  |
+| ApplicationGatewaySslCertificate                                                                       |           |           |           | v20260301 |           |                  |
+| ApplicationGatewaySslCertificatePropertiesFormat                                                       |           |           |           | v20260301 |           |                  |
+| ApplicationGatewaySslCertificatePropertiesFormat_STATUS                                                |           |           |           | v20260301 |           |                  |
+| ApplicationGatewaySslCertificate_STATUS                                                                |           |           |           | v20260301 |           |                  |
+| ApplicationGatewaySslCipherSuite                                                                       |           |           |           | v20260301 |           |                  |
+| ApplicationGatewaySslCipherSuite_STATUS                                                                |           |           |           | v20260301 |           |                  |
+| ApplicationGatewaySslPolicy                                                                            |           |           |           | v20260301 |           |                  |
+| ApplicationGatewaySslPolicyName                                                                        |           |           |           | v20260301 |           |                  |
+| ApplicationGatewaySslPolicyName_STATUS                                                                 |           |           |           | v20260301 |           |                  |
+| ApplicationGatewaySslPolicyType                                                                        |           |           |           | v20260301 |           |                  |
+| ApplicationGatewaySslPolicyType_STATUS                                                                 |           |           |           | v20260301 |           |                  |
+| ApplicationGatewaySslPolicy_STATUS                                                                     |           |           |           | v20260301 |           |                  |
+| ApplicationGatewaySslProfile                                                                           |           |           |           | v20260301 |           |                  |
+| ApplicationGatewaySslProfilePropertiesFormat                                                           |           |           |           | v20260301 |           |                  |
+| ApplicationGatewaySslProfilePropertiesFormat_STATUS                                                    |           |           |           | v20260301 |           |                  |
+| ApplicationGatewaySslProfile_STATUS                                                                    |           |           |           | v20260301 |           |                  |
+| ApplicationGatewaySslProtocol                                                                          |           |           |           | v20260301 |           |                  |
+| ApplicationGatewaySslProtocol_STATUS                                                                   |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayTier                                                                                 |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayTier_STATUS                                                                          |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayTrustedClientCertificate                                                             |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayTrustedClientCertificatePropertiesFormat                                             |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayTrustedClientCertificatePropertiesFormat_STATUS                                      |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayTrustedClientCertificate_STATUS                                                      |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayTrustedRootCertificate                                                               |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayTrustedRootCertificatePropertiesFormat                                               |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayTrustedRootCertificatePropertiesFormat_STATUS                                        |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayTrustedRootCertificate_STATUS                                                        |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayUnAuthorizedRequestAction                                                            |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayUnAuthorizedRequestAction_STATUS                                                     |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayUrlConfiguration                                                                     |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayUrlConfiguration_STATUS                                                              |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayUrlPathMap                                                                           |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayUrlPathMapPropertiesFormat                                                           |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayUrlPathMapPropertiesFormat_STATUS                                                    |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayUrlPathMap_STATUS                                                                    |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayWebApplicationFirewallConfiguration                                                  |           |           |           | v20260301 |           |                  |
+| ApplicationGatewayWebApplicationFirewallConfiguration_STATUS                                           |           |           |           | v20260301 |           |                  |
+| ApplicationGateway_STATUS                                                                              |           |           |           | v20260301 |           |                  |
+| ApplicationGateway_Spec                                                                                |           |           |           | v20260301 |           |                  |
+| ApplicationGatewaysPrivateEndpointConnection                                                           |           |           |           | v20260301 |           |                  |
+| ApplicationGatewaysPrivateEndpointConnection_STATUS                                                    |           |           |           | v20260301 |           |                  |
+| ApplicationGatewaysPrivateEndpointConnection_Spec                                                      |           |           |           | v20260301 |           |                  |
+| ApplicationRule                                                                                        |           |           |           | v20260301 |           |                  |
+| ApplicationRule_RuleType                                                                               |           |           |           | v20260301 |           |                  |
+| ApplicationRule_RuleType_STATUS                                                                        |           |           |           | v20260301 |           |                  |
+| ApplicationRule_STATUS                                                                                 |           |           |           | v20260301 |           |                  |
+| ApplicationSecurityGroupsAddressPrefixSet                                                              |           |           |           | v20260301 |           |                  |
+| ApplicationSecurityGroupsAddressPrefixSet_STATUS                                                       |           |           |           | v20260301 |           |                  |
+| ApplicationSecurityGroupsAddressPrefixSet_Spec                                                         |           |           |           | v20260301 |           |                  |
+| AssociationAccessMode                                                                                  |           |           | v20250501 |           |           |                  |
+| AssociationAccessMode_STATUS                                                                           |           |           | v20250501 |           |           |                  |
+| AuthenticationPolicy                                                                                   |           |           |           | v20260301 |           |                  |
+| AuthenticationPolicyPropertiesFormat                                                                   |           |           |           | v20260301 |           |                  |
+| AuthenticationPolicyPropertiesFormat_STATUS                                                            |           |           |           | v20260301 |           |                  |
+| AuthenticationPolicy_STATUS                                                                            |           |           |           | v20260301 |           |                  |
+| AuthenticationPolicy_Spec                                                                              |           |           |           | v20260301 |           |                  |
+| AuthenticationProviderProperties                                                                       |           |           |           | v20260301 |           |                  |
+| AuthenticationProviderProperties_STATUS                                                                |           |           |           | v20260301 |           |                  |
+| AuthenticationScope                                                                                    |           |           |           | v20260301 |           |                  |
+| AuthenticationScope_STATUS                                                                             |           |           |           | v20260301 |           |                  |
+| AuthorizationPropertiesFormat                                                                          |           |           |           | v20260301 |           |                  |
+| AuthorizationPropertiesFormat_STATUS                                                                   |           |           |           | v20260301 |           |                  |
+| AuthorizationUseStatus                                                                                 |           |           |           | v20260301 |           |                  |
+| AuthorizationUseStatus_STATUS                                                                          |           |           |           | v20260301 |           |                  |
+| AutoLearnPrivateRangesMode                                                                             |           |           |           | v20260301 |           |                  |
+| AutoLearnPrivateRangesMode_STATUS                                                                      |           |           |           | v20260301 |           |                  |
+| AzureFirewallThreatIntelMode                                                                           |           |           |           | v20260301 |           |                  |
+| AzureFirewallThreatIntelMode_STATUS                                                                    |           |           |           | v20260301 |           |                  |
+| BgpConnectionProperties                                                                                |           |           |           | v20260301 |           |                  |
+| BgpConnectionProperties_STATUS                                                                         |           |           |           | v20260301 |           |                  |
+| BgpSettings                                                                                            |           |           |           | v20260301 |           |                  |
+| BgpSettings_STATUS                                                                                     |           |           |           | v20260301 |           |                  |
+| BreakOutCategoryPolicies                                                                               |           |           |           | v20260301 |           |                  |
+| BreakOutCategoryPolicies_STATUS                                                                        |           |           |           | v20260301 |           |                  |
+| CaaRecord                                                                                              | v20180501 |           |           |           |           |                  |
+| CaaRecord_STATUS                                                                                       | v20180501 |           |           |           |           |                  |
+| CertificateAuthentication                                                                              |           |           |           | v20260301 |           |                  |
+| CertificateAuthentication_STATUS                                                                       |           |           |           | v20260301 |           |                  |
+| CircuitConnectionStatus_STATUS                                                                         |           |           |           | v20260301 |           |                  |
+| CnameRecord                                                                                            | v20180501 | v20240601 |           |           |           |                  |
+| CnameRecord_STATUS                                                                                     | v20180501 | v20240601 |           |           |           |                  |
+| CommissionedState                                                                                      |           |           |           | v20260301 |           |                  |
+| CommissionedState_STATUS                                                                               |           |           |           | v20260301 |           |                  |
+| CommitProperties                                                                                       |           |           |           | v20260301 |           |                  |
+| CommitProperties_STATUS                                                                                |           |           |           | v20260301 |           |                  |
+| ConfigurationType                                                                                      |           |           |           | v20260301 |           |                  |
+| ConfigurationType_STATUS                                                                               |           |           |           | v20260301 |           |                  |
+| ConnectionAnalyzerEndpoint                                                                             |           |           |           | v20260301 |           |                  |
+| ConnectionAnalyzerEndpointType                                                                         |           |           |           | v20260301 |           |                  |
+| ConnectionAnalyzerEndpointType_STATUS                                                                  |           |           |           | v20260301 |           |                  |
+| ConnectionAnalyzerEndpoint_STATUS                                                                      |           |           |           | v20260301 |           |                  |
+| ConnectionAnalyzerProperties                                                                           |           |           |           | v20260301 |           |                  |
+| ConnectionAnalyzerProperties_STATUS                                                                    |           |           |           | v20260301 |           |                  |
+| ConnectionAnalyzerStatus_STATUS                                                                        |           |           |           | v20260301 |           |                  |
+| ConnectionAuthenticationType                                                                           |           |           |           | v20260301 |           |                  |
+| ConnectionAuthenticationType_STATUS                                                                    |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorDestination                                                                           |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorDestination_STATUS                                                                    |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorEndpoint                                                                              |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorEndpointFilter                                                                        |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorEndpointFilterItem                                                                    |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorEndpointFilterItemType                                                                |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorEndpointFilterItemType_STATUS                                                         |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorEndpointFilterItem_STATUS                                                             |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorEndpointFilterType                                                                    |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorEndpointFilterType_STATUS                                                             |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorEndpointFilter_STATUS                                                                 |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorEndpointLocationDetails                                                               |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorEndpointLocationDetails_STATUS                                                        |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorEndpointScope                                                                         |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorEndpointScopeItem                                                                     |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorEndpointScopeItem_STATUS                                                              |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorEndpointScope_STATUS                                                                  |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorEndpoint_STATUS                                                                       |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorHttpConfiguration                                                                     |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorHttpConfiguration_STATUS                                                              |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorIcmpConfiguration                                                                     |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorIcmpConfiguration_STATUS                                                              |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorOutput                                                                                |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorOutput_STATUS                                                                         |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorParameters                                                                            |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorResultProperties_STATUS                                                               |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorSource                                                                                |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorSource_STATUS                                                                         |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorSuccessThreshold                                                                      |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorSuccessThreshold_STATUS                                                               |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorTcpConfiguration                                                                      |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorTcpConfiguration_STATUS                                                               |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorTestConfiguration                                                                     |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorTestConfigurationProtocol                                                             |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorTestConfigurationProtocol_STATUS                                                      |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorTestConfiguration_STATUS                                                              |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorTestGroup                                                                             |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorTestGroup_STATUS                                                                      |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorType_STATUS                                                                           |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorWorkspaceSettings                                                                     |           |           |           | v20260301 |           |                  |
+| ConnectionMonitorWorkspaceSettings_STATUS                                                              |           |           |           | v20260301 |           |                  |
+| ConnectionPolicyProperties                                                                             |           |           |           | v20260301 |           |                  |
+| ConnectionPolicyProperties_STATUS                                                                      |           |           |           | v20260301 |           |                  |
+| ConnectivityCheckSettings                                                                              |           |           |           | v20260301 |           |                  |
+| ConnectivityCheckSettings_STATUS                                                                       |           |           |           | v20260301 |           |                  |
+| ConnectivityConfigurationProperties                                                                    |           |           |           | v20260301 |           |                  |
+| ConnectivityConfigurationPropertiesConnectivityCapabilities                                            |           |           |           | v20260301 |           |                  |
+| ConnectivityConfigurationPropertiesConnectivityCapabilities_ConnectedGroupAddressOverlap               |           |           |           | v20260301 |           |                  |
+| ConnectivityConfigurationPropertiesConnectivityCapabilities_ConnectedGroupAddressOverlap_STATUS        |           |           |           | v20260301 |           |                  |
+| ConnectivityConfigurationPropertiesConnectivityCapabilities_ConnectedGroupPrivateEndpointsScale        |           |           |           | v20260301 |           |                  |
+| ConnectivityConfigurationPropertiesConnectivityCapabilities_ConnectedGroupPrivateEndpointsScale_STATUS |           |           |           | v20260301 |           |                  |
+| ConnectivityConfigurationPropertiesConnectivityCapabilities_PeeringEnforcement                         |           |           |           | v20260301 |           |                  |
+| ConnectivityConfigurationPropertiesConnectivityCapabilities_PeeringEnforcement_STATUS                  |           |           |           | v20260301 |           |                  |
+| ConnectivityConfigurationPropertiesConnectivityCapabilities_STATUS                                     |           |           |           | v20260301 |           |                  |
+| ConnectivityConfigurationProperties_STATUS                                                             |           |           |           | v20260301 |           |                  |
+| ConnectivityGroupItem                                                                                  |           |           |           | v20260301 |           |                  |
+| ConnectivityGroupItem_STATUS                                                                           |           |           |           | v20260301 |           |                  |
+| ConnectivityTopology                                                                                   |           |           |           | v20260301 |           |                  |
+| ConnectivityTopology_STATUS                                                                            |           |           |           | v20260301 |           |                  |
+| ContainerNetworkInterfaceConfiguration                                                                 |           |           |           | v20260301 |           |                  |
+| ContainerNetworkInterfaceConfigurationPropertiesFormat                                                 |           |           |           | v20260301 |           |                  |
+| ContainerNetworkInterfaceConfigurationPropertiesFormat_STATUS                                          |           |           |           | v20260301 |           |                  |
+| ContainerNetworkInterfaceConfiguration_STATUS                                                          |           |           |           | v20260301 |           |                  |
+| ContainerNetworkInterfaceIpConfigurationPropertiesFormat_STATUS                                        |           |           |           | v20260301 |           |                  |
+| ContainerNetworkInterfaceIpConfiguration_STATUS                                                        |           |           |           | v20260301 |           |                  |
+| ContainerNetworkInterfacePropertiesFormat_STATUS                                                       |           |           |           | v20260301 |           |                  |
+| ContainerNetworkInterface_STATUS                                                                       |           |           |           | v20260301 |           |                  |
+| CoverageLevel                                                                                          |           |           |           | v20260301 |           |                  |
+| CoverageLevel_STATUS                                                                                   |           |           |           | v20260301 |           |                  |
+| Criterion                                                                                              |           |           |           | v20260301 |           |                  |
+| Criterion_STATUS                                                                                       |           |           |           | v20260301 |           |                  |
+| CrossTenantScopes_STATUS                                                                               |           |           |           | v20260301 |           |                  |
+| CustomHeader                                                                                           |           |           |           |           |           | v20261001preview |
+| CustomHeader_STATUS                                                                                    |           |           |           |           |           | v20261001preview |
+| CustomIpPrefix                                                                                         |           |           |           | v20260301 |           |                  |
+| CustomIpPrefixPropertiesFormat                                                                         |           |           |           | v20260301 |           |                  |
+| CustomIpPrefixPropertiesFormat_STATUS                                                                  |           |           |           | v20260301 |           |                  |
+| CustomIpPrefixType                                                                                     |           |           |           | v20260301 |           |                  |
+| CustomIpPrefixType_STATUS                                                                              |           |           |           | v20260301 |           |                  |
+| CustomIpPrefix_STATUS                                                                                  |           |           |           | v20260301 |           |                  |
+| CustomIpPrefix_Spec                                                                                    |           |           |           | v20260301 |           |                  |
+| CustomTopologyMapMode                                                                                  |           |           |           |           |           | v20261001preview |
+| CustomTopologyMapMode_STATUS                                                                           |           |           |           |           |           | v20261001preview |
+| DdosContinent                                                                                          |           |           |           | v20260301 |           |                  |
+| DdosContinent_STATUS                                                                                   |           |           |           | v20260301 |           |                  |
+| DdosCustomPolicy                                                                                       |           |           |           | v20260301 |           |                  |
+| DdosCustomPolicyPropertiesFormat                                                                       |           |           |           | v20260301 |           |                  |
+| DdosCustomPolicyPropertiesFormat_STATUS                                                                |           |           |           | v20260301 |           |                  |
+| DdosCustomPolicy_STATUS                                                                                |           |           |           | v20260301 |           |                  |
+| DdosCustomPolicy_Spec                                                                                  |           |           |           | v20260301 |           |                  |
+| DdosDetectionMode                                                                                      |           |           |           | v20260301 |           |                  |
+| DdosDetectionMode_STATUS                                                                               |           |           |           | v20260301 |           |                  |
+| DdosDetectionRule                                                                                      |           |           |           | v20260301 |           |                  |
+| DdosDetectionRulePropertiesFormat                                                                      |           |           |           | v20260301 |           |                  |
+| DdosDetectionRulePropertiesFormat_STATUS                                                               |           |           |           | v20260301 |           |                  |
+| DdosDetectionRule_STATUS                                                                               |           |           |           | v20260301 |           |                  |
+| DdosGeoMatch                                                                                           |           |           |           | v20260301 |           |                  |
+| DdosGeoMatch_STATUS                                                                                    |           |           |           | v20260301 |           |                  |
+| DdosMitigationRule                                                                                     |           |           |           | v20260301 |           |                  |
+| DdosMitigationRulePropertiesFormat                                                                     |           |           |           | v20260301 |           |                  |
+| DdosMitigationRulePropertiesFormat_STATUS                                                              |           |           |           | v20260301 |           |                  |
+| DdosMitigationRule_STATUS                                                                              |           |           |           | v20260301 |           |                  |
+| DdosMitigationTrafficScope                                                                             |           |           |           | v20260301 |           |                  |
+| DdosMitigationTrafficScope_STATUS                                                                      |           |           |           | v20260301 |           |                  |
+| DdosSourceMatchConditions                                                                              |           |           |           | v20260301 |           |                  |
+| DdosSourceMatchConditions_STATUS                                                                       |           |           |           | v20260301 |           |                  |
+| DdosSourcePolicyAction                                                                                 |           |           |           | v20260301 |           |                  |
+| DdosSourcePolicyActionType                                                                             |           |           |           | v20260301 |           |                  |
+| DdosSourcePolicyActionType_STATUS                                                                      |           |           |           | v20260301 |           |                  |
+| DdosSourcePolicyAction_STATUS                                                                          |           |           |           | v20260301 |           |                  |
+| DdosSourcePolicyOverride                                                                               |           |           |           | v20260301 |           |                  |
+| DdosSourcePolicyOverride_STATUS                                                                        |           |           |           | v20260301 |           |                  |
+| DdosTcpDefaultMitigations                                                                              |           |           |           | v20260301 |           |                  |
+| DdosTcpDefaultMitigations_STATUS                                                                       |           |           |           | v20260301 |           |                  |
+| DdosTcpPerSourceConnectionRateLimitPolicy                                                              |           |           |           | v20260301 |           |                  |
+| DdosTcpPerSourceConnectionRateLimitPolicy_STATUS                                                       |           |           |           | v20260301 |           |                  |
+| DdosTcpPerSourceRateLimitPolicy                                                                        |           |           |           | v20260301 |           |                  |
+| DdosTcpPerSourceRateLimitPolicy_STATUS                                                                 |           |           |           | v20260301 |           |                  |
+| DdosTrafficType                                                                                        |           |           |           | v20260301 |           |                  |
+| DdosTrafficType_STATUS                                                                                 |           |           |           | v20260301 |           |                  |
+| DdosUdpDefaultMitigations                                                                              |           |           |           | v20260301 |           |                  |
+| DdosUdpDefaultMitigations_STATUS                                                                       |           |           |           | v20260301 |           |                  |
+| DdosUdpPerSourceRateLimitPolicy                                                                        |           |           |           | v20260301 |           |                  |
+| DdosUdpPerSourceRateLimitPolicy_STATUS                                                                 |           |           |           | v20260301 |           |                  |
+| DefaultAdminPropertiesFormat                                                                           |           |           |           | v20260301 |           |                  |
+| DefaultAdminPropertiesFormat_STATUS                                                                    |           |           |           | v20260301 |           |                  |
+| DefaultAdminRule                                                                                       |           |           |           | v20260301 |           |                  |
+| DefaultAdminRule_Kind                                                                                  |           |           |           | v20260301 |           |                  |
+| DefaultAdminRule_Kind_STATUS                                                                           |           |           |           | v20260301 |           |                  |
+| DefaultAdminRule_STATUS                                                                                |           |           |           | v20260301 |           |                  |
+| DelegationProperties                                                                                   |           |           |           | v20260301 |           |                  |
+| DelegationProperties_STATUS                                                                            |           |           |           | v20260301 |           |                  |
+| DeleteExistingPeering                                                                                  |           |           |           | v20260301 |           |                  |
+| DeleteExistingPeering_STATUS                                                                           |           |           |           | v20260301 |           |                  |
+| DestinationPortBehavior                                                                                |           |           |           | v20260301 |           |                  |
+| DestinationPortBehavior_STATUS                                                                         |           |           |           | v20260301 |           |                  |
+| DeviceProperties                                                                                       |           |           |           | v20260301 |           |                  |
+| DeviceProperties_STATUS                                                                                |           |           |           | v20260301 |           |                  |
+| DhGroup                                                                                                |           |           |           | v20260301 |           |                  |
+| DhGroup_STATUS                                                                                         |           |           |           | v20260301 |           |                  |
+| DiagnosticOperation                                                                                    |           |           |           | v20260301 |           |                  |
+| DiagnosticOperation_STATUS                                                                             |           |           |           | v20260301 |           |                  |
+| DiagnosticOperationsSettings                                                                           |           |           |           | v20260301 |           |                  |
+| DiagnosticOperationsSettings_STATUS                                                                    |           |           |           | v20260301 |           |                  |
+| DisableBgpRoutePropagation                                                                             |           |           |           | v20260301 |           |                  |
+| DisableBgpRoutePropagation_STATUS                                                                      |           |           |           | v20260301 |           |                  |
+| DnsConfig                                                                                              |           |           |           |           |           | v20261001preview |
+| DnsConfig_STATUS                                                                                       |           |           |           |           |           | v20261001preview |
+| DnsResolverDomainList                                                                                  |           |           | v20250501 |           |           |                  |
+| DnsResolverDomainListProperties                                                                        |           |           | v20250501 |           |           |                  |
+| DnsResolverDomainListProperties_STATUS                                                                 |           |           | v20250501 |           |           |                  |
+| DnsResolverDomainList_STATUS                                                                           |           |           | v20250501 |           |           |                  |
+| DnsResolverDomainList_Spec                                                                             |           |           | v20250501 |           |           |                  |
+| DnsResolverPoliciesDnsSecurityRule                                                                     |           |           | v20250501 |           |           |                  |
+| DnsResolverPoliciesDnsSecurityRule_STATUS                                                              |           |           | v20250501 |           |           |                  |
+| DnsResolverPoliciesDnsSecurityRule_Spec                                                                |           |           | v20250501 |           |           |                  |
+| DnsResolverPoliciesVirtualNetworkLink                                                                  |           |           | v20250501 |           |           |                  |
+| DnsResolverPoliciesVirtualNetworkLink_STATUS                                                           |           |           | v20250501 |           |           |                  |
+| DnsResolverPoliciesVirtualNetworkLink_Spec                                                             |           |           | v20250501 |           |           |                  |
+| DnsResolverPolicy                                                                                      |           |           | v20250501 |           |           |                  |
+| DnsResolverPolicyProperties_STATUS                                                                     |           |           | v20250501 |           |           |                  |
+| DnsResolverPolicyVirtualNetworkLinkProperties                                                          |           |           | v20250501 |           |           |                  |
+| DnsResolverPolicyVirtualNetworkLinkProperties_STATUS                                                   |           |           | v20250501 |           |           |                  |
+| DnsResolverPolicy_STATUS                                                                               |           |           | v20250501 |           |           |                  |
+| DnsResolverPolicy_Spec                                                                                 |           |           | v20250501 |           |           |                  |
+| DnsSecurityRuleAction                                                                                  |           |           | v20250501 |           |           |                  |
+| DnsSecurityRuleAction_STATUS                                                                           |           |           | v20250501 |           |           |                  |
+| DnsSecurityRuleProperties                                                                              |           |           | v20250501 |           |           |                  |
+| DnsSecurityRuleProperties_STATUS                                                                       |           |           | v20250501 |           |           |                  |
+| DnsSecurityRuleState                                                                                   |           |           | v20250501 |           |           |                  |
+| DnsSecurityRuleState_STATUS                                                                            |           |           | v20250501 |           |           |                  |
+| DnsSettings                                                                                            |           |           |           | v20260301 |           |                  |
+| DnsSettings_STATUS                                                                                     |           |           |           | v20260301 |           |                  |
+| DnsZonesSOARecord                                                                                      | v20180501 |           |           |           |           |                  |
+| DnsZonesSOARecord_STATUS                                                                               | v20180501 |           |           |           |           |                  |
+| DnsZonesSOARecord_Spec                                                                                 | v20180501 |           |           |           |           |                  |
+| DscpConfiguration                                                                                      |           |           |           | v20260301 |           |                  |
+| DscpConfigurationPropertiesFormat                                                                      |           |           |           | v20260301 |           |                  |
+| DscpConfigurationPropertiesFormat_STATUS                                                               |           |           |           | v20260301 |           |                  |
+| DscpConfiguration_STATUS                                                                               |           |           |           | v20260301 |           |                  |
+| DscpConfiguration_Spec                                                                                 |           |           |           | v20260301 |           |                  |
+| EndpointProperties                                                                                     |           |           |           |           |           | v20261001preview |
+| EndpointProperties_STATUS                                                                              |           |           |           |           |           | v20261001preview |
+| EndpointType                                                                                           |           |           |           | v20260301 |           |                  |
+| EndpointType_STATUS                                                                                    |           |           |           | v20260301 |           |                  |
+| EndpointsKind                                                                                          |           |           |           |           |           | v20261001preview |
+| EndpointsKind_STATUS                                                                                   |           |           |           |           |           | v20261001preview |
+| ExpectedStatusCodeRange                                                                                |           |           |           |           |           | v20261001preview |
+| ExpectedStatusCodeRange_STATUS                                                                         |           |           |           |           |           | v20261001preview |
+| ExplicitProxy                                                                                          |           |           |           | v20260301 |           |                  |
+| ExplicitProxy_STATUS                                                                                   |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuit                                                                                    |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitAuthorization                                                                       |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitAuthorization_STATUS                                                                |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitConnection                                                                          |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitConnectionPropertiesFormat                                                          |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitConnectionPropertiesFormat_STATUS                                                   |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitConnection_STATUS                                                                   |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitConnection_SubResourceEmbedded                                                      |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitPeering                                                                             |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitPeeringAdvertisedPublicPrefixState_STATUS                                           |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitPeeringConfig                                                                       |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitPeeringConfig_STATUS                                                                |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitPeeringId                                                                           |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitPeeringId_STATUS                                                                    |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitPeeringPropertiesFormat                                                             |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitPeeringPropertiesFormat_STATUS                                                      |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitPeeringPropertiesFormat_SubResourceEmbedded                                         |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitPeeringState                                                                        |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitPeeringState_STATUS                                                                 |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitPeering_STATUS_ExpressRouteCircuit_SubResourceEmbedded                              |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitPeering_STATUS_RouteFilter_SubResourceEmbedded                                      |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitPropertiesFormat                                                                    |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitPropertiesFormat_STATUS                                                             |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitReference                                                                           |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitReference_STATUS                                                                    |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitServiceProviderProperties                                                           |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitServiceProviderProperties_STATUS                                                    |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitSku                                                                                 |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitSkuFamily                                                                           |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitSkuFamily_STATUS                                                                    |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitSkuTier                                                                             |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitSkuTier_STATUS                                                                      |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitSku_STATUS                                                                          |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitStats                                                                               |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitStats_STATUS                                                                        |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuit_STATUS                                                                             |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuit_Spec                                                                               |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitsAuthorization                                                                      |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitsAuthorization_STATUS                                                               |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitsAuthorization_Spec                                                                 |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitsPeering                                                                            |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitsPeering_STATUS                                                                     |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitsPeering_Spec                                                                       |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitsPeeringsConnection                                                                 |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitsPeeringsConnection_STATUS                                                          |           |           |           | v20260301 |           |                  |
+| ExpressRouteCircuitsPeeringsConnection_Spec                                                            |           |           |           | v20260301 |           |                  |
+| ExpressRouteConnection                                                                                 |           |           |           | v20260301 |           |                  |
+| ExpressRouteConnectionId_STATUS                                                                        |           |           |           | v20260301 |           |                  |
+| ExpressRouteConnectionProperties                                                                       |           |           |           | v20260301 |           |                  |
+| ExpressRouteConnectionProperties_STATUS                                                                |           |           |           | v20260301 |           |                  |
+| ExpressRouteConnection_STATUS                                                                          |           |           |           | v20260301 |           |                  |
+| ExpressRouteCrossConnection                                                                            |           |           |           | v20260301 |           |                  |
+| ExpressRouteCrossConnectionPeering                                                                     |           |           |           | v20260301 |           |                  |
+| ExpressRouteCrossConnectionPeeringProperties                                                           |           |           |           | v20260301 |           |                  |
+| ExpressRouteCrossConnectionPeeringProperties_STATUS                                                    |           |           |           | v20260301 |           |                  |
+| ExpressRouteCrossConnectionPeering_STATUS                                                              |           |           |           | v20260301 |           |                  |
+| ExpressRouteCrossConnectionProperties                                                                  |           |           |           | v20260301 |           |                  |
+| ExpressRouteCrossConnectionProperties_STATUS                                                           |           |           |           | v20260301 |           |                  |
+| ExpressRouteCrossConnection_STATUS                                                                     |           |           |           | v20260301 |           |                  |
+| ExpressRouteCrossConnection_Spec                                                                       |           |           |           | v20260301 |           |                  |
+| ExpressRouteCrossConnectionsPeering                                                                    |           |           |           | v20260301 |           |                  |
+| ExpressRouteCrossConnectionsPeering_STATUS                                                             |           |           |           | v20260301 |           |                  |
+| ExpressRouteCrossConnectionsPeering_Spec                                                               |           |           |           | v20260301 |           |                  |
+| ExpressRouteDiagnosticsSettings                                                                        |           |           |           | v20260301 |           |                  |
+| ExpressRouteDiagnosticsSettings_STATUS                                                                 |           |           |           | v20260301 |           |                  |
+| ExpressRouteGateway                                                                                    |           |           |           | v20260301 |           |                  |
+| ExpressRouteGatewayProperties                                                                          |           |           |           | v20260301 |           |                  |
+| ExpressRouteGatewayPropertiesAutoScaleConfiguration                                                    |           |           |           | v20260301 |           |                  |
+| ExpressRouteGatewayPropertiesAutoScaleConfigurationBounds                                              |           |           |           | v20260301 |           |                  |
+| ExpressRouteGatewayPropertiesAutoScaleConfigurationBounds_STATUS                                       |           |           |           | v20260301 |           |                  |
+| ExpressRouteGatewayPropertiesAutoScaleConfiguration_STATUS                                             |           |           |           | v20260301 |           |                  |
+| ExpressRouteGatewayProperties_STATUS                                                                   |           |           |           | v20260301 |           |                  |
+| ExpressRouteGateway_STATUS                                                                             |           |           |           | v20260301 |           |                  |
+| ExpressRouteGateway_Spec                                                                               |           |           |           | v20260301 |           |                  |
+| ExpressRouteGatewaysExpressRouteConnection                                                             |           |           |           | v20260301 |           |                  |
+| ExpressRouteGatewaysExpressRouteConnection_STATUS                                                      |           |           |           | v20260301 |           |                  |
+| ExpressRouteGatewaysExpressRouteConnection_Spec                                                        |           |           |           | v20260301 |           |                  |
+| ExpressRouteLag                                                                                        |           |           |           | v20260301 |           |                  |
+| ExpressRouteLagAuthorizationPropertiesFormat_STATUS                                                    |           |           |           | v20260301 |           |                  |
+| ExpressRouteLagAuthorizationUseStatus_STATUS                                                           |           |           |           | v20260301 |           |                  |
+| ExpressRouteLagAuthorization_STATUS                                                                    |           |           |           | v20260301 |           |                  |
+| ExpressRouteLagBillingType                                                                             |           |           |           | v20260301 |           |                  |
+| ExpressRouteLagBillingType_STATUS                                                                      |           |           |           | v20260301 |           |                  |
+| ExpressRouteLagEncapsulation                                                                           |           |           |           | v20260301 |           |                  |
+| ExpressRouteLagEncapsulation_STATUS                                                                    |           |           |           | v20260301 |           |                  |
+| ExpressRouteLagLacpTimer                                                                               |           |           |           | v20260301 |           |                  |
+| ExpressRouteLagLacpTimer_STATUS                                                                        |           |           |           | v20260301 |           |                  |
+| ExpressRouteLagLink                                                                                    |           |           |           | v20260301 |           |                  |
+| ExpressRouteLagLinkPropertiesFormat                                                                    |           |           |           | v20260301 |           |                  |
+| ExpressRouteLagLinkPropertiesFormat_STATUS                                                             |           |           |           | v20260301 |           |                  |
+| ExpressRouteLagLink_STATUS                                                                             |           |           |           | v20260301 |           |                  |
+| ExpressRouteLagMember                                                                                  |           |           |           | v20260301 |           |                  |
+| ExpressRouteLagMemberPropertiesFormat                                                                  |           |           |           | v20260301 |           |                  |
+| ExpressRouteLagMemberPropertiesFormat_STATUS                                                           |           |           |           | v20260301 |           |                  |
+| ExpressRouteLagMember_STATUS                                                                           |           |           |           | v20260301 |           |                  |
+| ExpressRouteLagPropertiesFormat                                                                        |           |           |           | v20260301 |           |                  |
+| ExpressRouteLagPropertiesFormat_STATUS                                                                 |           |           |           | v20260301 |           |                  |
+| ExpressRouteLag_STATUS                                                                                 |           |           |           | v20260301 |           |                  |
+| ExpressRouteLag_Spec                                                                                   |           |           |           | v20260301 |           |                  |
+| ExpressRouteLagsAuthorization                                                                          |           |           |           | v20260301 |           |                  |
+| ExpressRouteLagsAuthorization_STATUS                                                                   |           |           |           | v20260301 |           |                  |
+| ExpressRouteLagsAuthorization_Spec                                                                     |           |           |           | v20260301 |           |                  |
+| ExpressRouteLink                                                                                       |           |           |           | v20260301 |           |                  |
+| ExpressRouteLinkAdminState                                                                             |           |           |           | v20260301 |           |                  |
+| ExpressRouteLinkAdminState_STATUS                                                                      |           |           |           | v20260301 |           |                  |
+| ExpressRouteLinkConnectorType_STATUS                                                                   |           |           |           | v20260301 |           |                  |
+| ExpressRouteLinkMacSecCipher                                                                           |           |           |           | v20260301 |           |                  |
+| ExpressRouteLinkMacSecCipher_STATUS                                                                    |           |           |           | v20260301 |           |                  |
+| ExpressRouteLinkMacSecConfig                                                                           |           |           |           | v20260301 |           |                  |
+| ExpressRouteLinkMacSecConfig_STATUS                                                                    |           |           |           | v20260301 |           |                  |
+| ExpressRouteLinkMacSecSciState                                                                         |           |           |           | v20260301 |           |                  |
+| ExpressRouteLinkMacSecSciState_STATUS                                                                  |           |           |           | v20260301 |           |                  |
+| ExpressRouteLinkPropertiesFormat                                                                       |           |           |           | v20260301 |           |                  |
+| ExpressRouteLinkPropertiesFormat_STATUS                                                                |           |           |           | v20260301 |           |                  |
+| ExpressRouteLink_STATUS                                                                                |           |           |           | v20260301 |           |                  |
+| ExpressRoutePeeringState                                                                               |           |           |           | v20260301 |           |                  |
+| ExpressRoutePeeringState_STATUS                                                                        |           |           |           | v20260301 |           |                  |
+| ExpressRoutePeeringType                                                                                |           |           |           | v20260301 |           |                  |
+| ExpressRoutePeeringType_STATUS                                                                         |           |           |           | v20260301 |           |                  |
+| ExpressRoutePort                                                                                       |           |           |           | v20260301 |           |                  |
+| ExpressRoutePortAuthorizationPropertiesFormat_STATUS                                                   |           |           |           | v20260301 |           |                  |
+| ExpressRoutePortAuthorizationUseStatus_STATUS                                                          |           |           |           | v20260301 |           |                  |
+| ExpressRoutePortPropertiesFormat                                                                       |           |           |           | v20260301 |           |                  |
+| ExpressRoutePortPropertiesFormat_STATUS                                                                |           |           |           | v20260301 |           |                  |
+| ExpressRoutePort_STATUS                                                                                |           |           |           | v20260301 |           |                  |
+| ExpressRoutePort_Spec                                                                                  |           |           |           | v20260301 |           |                  |
+| ExpressRoutePortsAuthorization                                                                         |           |           |           | v20260301 |           |                  |
+| ExpressRoutePortsAuthorization_STATUS                                                                  |           |           |           | v20260301 |           |                  |
+| ExpressRoutePortsAuthorization_Spec                                                                    |           |           |           | v20260301 |           |                  |
+| ExpressRoutePortsBillingType                                                                           |           |           |           | v20260301 |           |                  |
+| ExpressRoutePortsBillingType_STATUS                                                                    |           |           |           | v20260301 |           |                  |
+| ExpressRoutePortsEncapsulation                                                                         |           |           |           | v20260301 |           |                  |
+| ExpressRoutePortsEncapsulation_STATUS                                                                  |           |           |           | v20260301 |           |                  |
+| ExtendedLocation                                                                                       |           |           |           | v20260301 |           |                  |
+| ExtendedLocationTypes                                                                                  |           |           |           | v20260301 |           |                  |
+| ExtendedLocationTypes_STATUS                                                                           |           |           |           | v20260301 |           |                  |
+| ExtendedLocation_STATUS                                                                                |           |           |           | v20260301 |           |                  |
+| FirewallPoliciesFirewallPolicyDraft                                                                    |           |           |           | v20260301 |           |                  |
+| FirewallPoliciesFirewallPolicyDraft_STATUS                                                             |           |           |           | v20260301 |           |                  |
+| FirewallPoliciesFirewallPolicyDraft_Spec                                                               |           |           |           | v20260301 |           |                  |
+| FirewallPoliciesKubeSelectorGroup                                                                      |           |           |           | v20260301 |           |                  |
+| FirewallPoliciesKubeSelectorGroup_STATUS                                                               |           |           |           | v20260301 |           |                  |
+| FirewallPoliciesKubeSelectorGroup_Spec                                                                 |           |           |           | v20260301 |           |                  |
+| FirewallPoliciesRuleCollectionGroupDraft                                                               |           |           |           | v20260301 |           |                  |
+| FirewallPoliciesRuleCollectionGroupDraft_STATUS                                                        |           |           |           | v20260301 |           |                  |
+| FirewallPoliciesRuleCollectionGroupDraft_Spec                                                          |           |           |           | v20260301 |           |                  |
+| FirewallPoliciesSignatureOverride                                                                      |           |           |           | v20260301 |           |                  |
+| FirewallPoliciesSignatureOverride_STATUS                                                               |           |           |           | v20260301 |           |                  |
+| FirewallPoliciesSignatureOverride_Spec                                                                 |           |           |           | v20260301 |           |                  |
+| FirewallPolicies_FirewallPolicyDraft_Name_Spec                                                         |           |           |           | v20260301 |           |                  |
+| FirewallPolicies_RuleCollectionGroups_RuleCollectionGroupDraft_Name_Spec                               |           |           |           | v20260301 |           |                  |
+| FirewallPolicies_SignatureOverride_Name_Spec                                                           |           |           |           | v20260301 |           |                  |
+| FirewallPolicyDraftProperties                                                                          |           |           |           | v20260301 |           |                  |
+| FirewallPolicyDraftProperties_STATUS                                                                   |           |           |           | v20260301 |           |                  |
+| FirewallPolicyFilterRuleCollection                                                                     |           |           |           | v20260301 |           |                  |
+| FirewallPolicyFilterRuleCollectionAction                                                               |           |           |           | v20260301 |           |                  |
+| FirewallPolicyFilterRuleCollectionActionType                                                           |           |           |           | v20260301 |           |                  |
+| FirewallPolicyFilterRuleCollectionActionType_STATUS                                                    |           |           |           | v20260301 |           |                  |
+| FirewallPolicyFilterRuleCollectionAction_STATUS                                                        |           |           |           | v20260301 |           |                  |
+| FirewallPolicyFilterRuleCollection_RuleCollectionType                                                  |           |           |           | v20260301 |           |                  |
+| FirewallPolicyFilterRuleCollection_RuleCollectionType_STATUS                                           |           |           |           | v20260301 |           |                  |
+| FirewallPolicyFilterRuleCollection_STATUS                                                              |           |           |           | v20260301 |           |                  |
+| FirewallPolicyHttpHeaderToInsert                                                                       |           |           |           | v20260301 |           |                  |
+| FirewallPolicyHttpHeaderToInsert_STATUS                                                                |           |           |           | v20260301 |           |                  |
+| FirewallPolicyInsights                                                                                 |           |           |           | v20260301 |           |                  |
+| FirewallPolicyInsights_STATUS                                                                          |           |           |           | v20260301 |           |                  |
+| FirewallPolicyIntrusionDetection                                                                       |           |           |           | v20260301 |           |                  |
+| FirewallPolicyIntrusionDetectionBypassTrafficSpecifications                                            |           |           |           | v20260301 |           |                  |
+| FirewallPolicyIntrusionDetectionBypassTrafficSpecifications_STATUS                                     |           |           |           | v20260301 |           |                  |
+| FirewallPolicyIntrusionDetectionConfiguration                                                          |           |           |           | v20260301 |           |                  |
+| FirewallPolicyIntrusionDetectionConfiguration_STATUS                                                   |           |           |           | v20260301 |           |                  |
+| FirewallPolicyIntrusionDetectionProfileType                                                            |           |           |           | v20260301 |           |                  |
+| FirewallPolicyIntrusionDetectionProfileType_STATUS                                                     |           |           |           | v20260301 |           |                  |
+| FirewallPolicyIntrusionDetectionProtocol                                                               |           |           |           | v20260301 |           |                  |
+| FirewallPolicyIntrusionDetectionProtocol_STATUS                                                        |           |           |           | v20260301 |           |                  |
+| FirewallPolicyIntrusionDetectionSignatureSpecification                                                 |           |           |           | v20260301 |           |                  |
+| FirewallPolicyIntrusionDetectionSignatureSpecification_STATUS                                          |           |           |           | v20260301 |           |                  |
+| FirewallPolicyIntrusionDetectionStateType                                                              |           |           |           | v20260301 |           |                  |
+| FirewallPolicyIntrusionDetectionStateType_STATUS                                                       |           |           |           | v20260301 |           |                  |
+| FirewallPolicyIntrusionDetection_STATUS                                                                |           |           |           | v20260301 |           |                  |
+| FirewallPolicyKubeSelectorGroupProperties                                                              |           |           |           | v20260301 |           |                  |
+| FirewallPolicyKubeSelectorGroupProperties_STATUS                                                       |           |           |           | v20260301 |           |                  |
+| FirewallPolicyLogAnalyticsResources                                                                    |           |           |           | v20260301 |           |                  |
+| FirewallPolicyLogAnalyticsResources_STATUS                                                             |           |           |           | v20260301 |           |                  |
+| FirewallPolicyLogAnalyticsWorkspace                                                                    |           |           |           | v20260301 |           |                  |
+| FirewallPolicyLogAnalyticsWorkspace_STATUS                                                             |           |           |           | v20260301 |           |                  |
+| FirewallPolicyNatRuleCollection                                                                        |           |           |           | v20260301 |           |                  |
+| FirewallPolicyNatRuleCollectionAction                                                                  |           |           |           | v20260301 |           |                  |
+| FirewallPolicyNatRuleCollectionActionType                                                              |           |           |           | v20260301 |           |                  |
+| FirewallPolicyNatRuleCollectionActionType_STATUS                                                       |           |           |           | v20260301 |           |                  |
+| FirewallPolicyNatRuleCollectionAction_STATUS                                                           |           |           |           | v20260301 |           |                  |
+| FirewallPolicyNatRuleCollection_RuleCollectionType                                                     |           |           |           | v20260301 |           |                  |
+| FirewallPolicyNatRuleCollection_RuleCollectionType_STATUS                                              |           |           |           | v20260301 |           |                  |
+| FirewallPolicyNatRuleCollection_STATUS                                                                 |           |           |           | v20260301 |           |                  |
+| FirewallPolicyRule                                                                                     |           |           |           | v20260301 |           |                  |
+| FirewallPolicyRuleApplicationProtocol                                                                  |           |           |           | v20260301 |           |                  |
+| FirewallPolicyRuleApplicationProtocolType                                                              |           |           |           | v20260301 |           |                  |
+| FirewallPolicyRuleApplicationProtocolType_STATUS                                                       |           |           |           | v20260301 |           |                  |
+| FirewallPolicyRuleApplicationProtocol_STATUS                                                           |           |           |           | v20260301 |           |                  |
+| FirewallPolicyRuleCollection                                                                           |           |           |           | v20260301 |           |                  |
+| FirewallPolicyRuleCollectionGroupDraftProperties                                                       |           |           |           | v20260301 |           |                  |
+| FirewallPolicyRuleCollectionGroupDraftProperties_STATUS                                                |           |           |           | v20260301 |           |                  |
+| FirewallPolicyRuleCollection_STATUS                                                                    |           |           |           | v20260301 |           |                  |
+| FirewallPolicyRuleNetworkProtocol                                                                      |           |           |           | v20260301 |           |                  |
+| FirewallPolicyRuleNetworkProtocol_STATUS                                                               |           |           |           | v20260301 |           |                  |
+| FirewallPolicyRule_STATUS                                                                              |           |           |           | v20260301 |           |                  |
+| FirewallPolicySNAT                                                                                     |           |           |           | v20260301 |           |                  |
+| FirewallPolicySNAT_STATUS                                                                              |           |           |           | v20260301 |           |                  |
+| FirewallPolicySQL                                                                                      |           |           |           | v20260301 |           |                  |
+| FirewallPolicySQL_STATUS                                                                               |           |           |           | v20260301 |           |                  |
+| FirewallPolicyThreatIntelWhitelist                                                                     |           |           |           | v20260301 |           |                  |
+| FirewallPolicyThreatIntelWhitelist_STATUS                                                              |           |           |           | v20260301 |           |                  |
+| FirstPartyServiceTag                                                                                   |           |           |           | v20260301 |           |                  |
+| FirstPartyServiceTagPropertiesFormat                                                                   |           |           |           | v20260301 |           |                  |
+| FirstPartyServiceTagPropertiesFormat_STATUS                                                            |           |           |           | v20260301 |           |                  |
+| FirstPartyServiceTag_STATUS                                                                            |           |           |           | v20260301 |           |                  |
+| FirstPartyServiceTag_Spec                                                                              |           |           |           | v20260301 |           |                  |
+| FrontendIPConfiguration_STATUS_VirtualNetworkTap_SubResourceEmbedded                                   |           |           |           | v20260301 |           |                  |
+| FrontendIPConfiguration_VirtualNetworkTap_SubResourceEmbedded                                          |           |           |           | v20260301 |           |                  |
+| GatewayCustomBgpIpAddressIpConfiguration                                                               |           |           |           | v20260301 |           |                  |
+| GatewayCustomBgpIpAddressIpConfiguration_STATUS                                                        |           |           |           | v20260301 |           |                  |
+| Geo                                                                                                    |           |           |           | v20260301 |           |                  |
+| Geo_STATUS                                                                                             |           |           |           | v20260301 |           |                  |
+| GroupConnectivity                                                                                      |           |           |           | v20260301 |           |                  |
+| GroupConnectivity_STATUS                                                                               |           |           |           | v20260301 |           |                  |
+| GroupMemberType                                                                                        |           |           |           | v20260301 |           |                  |
+| GroupMemberType_STATUS                                                                                 |           |           |           | v20260301 |           |                  |
+| HTTPConfiguration                                                                                      |           |           |           | v20260301 |           |                  |
+| HTTPConfigurationMethod                                                                                |           |           |           | v20260301 |           |                  |
+| HTTPConfigurationMethod_STATUS                                                                         |           |           |           | v20260301 |           |                  |
+| HTTPConfiguration_STATUS                                                                               |           |           |           | v20260301 |           |                  |
+| HTTPHeader                                                                                             |           |           |           | v20260301 |           |                  |
+| HTTPHeader_STATUS                                                                                      |           |           |           | v20260301 |           |                  |
+| HTTPMethod                                                                                             |           |           |           | v20260301 |           |                  |
+| HTTPMethod_STATUS                                                                                      |           |           |           | v20260301 |           |                  |
+| HeaderValueMatcher                                                                                     |           |           |           | v20260301 |           |                  |
+| HeaderValueMatcher_STATUS                                                                              |           |           |           | v20260301 |           |                  |
+| HealthPolicyKind                                                                                       |           |           |           |           |           | v20261001preview |
+| HealthPolicyKind_STATUS                                                                                |           |           |           |           |           | v20261001preview |
+| HealthPolicyProperties                                                                                 |           |           |           |           |           | v20261001preview |
+| HealthPolicyProperties_STATUS                                                                          |           |           |           |           |           | v20261001preview |
+| Hub                                                                                                    |           |           |           | v20260301 |           |                  |
+| HubBgpConnectionStatus_STATUS                                                                          |           |           |           | v20260301 |           |                  |
+| HubIPConfigurationPropertiesFormat                                                                     |           |           |           | v20260301 |           |                  |
+| HubIPConfigurationPropertiesFormat_STATUS                                                              |           |           |           | v20260301 |           |                  |
+| HubRoute                                                                                               |           |           |           | v20260301 |           |                  |
+| HubRouteTableProperties                                                                                |           |           |           | v20260301 |           |                  |
+| HubRouteTableProperties_STATUS                                                                         |           |           |           | v20260301 |           |                  |
+| HubRoute_STATUS                                                                                        |           |           |           | v20260301 |           |                  |
+| HubRoutingPreference                                                                                   |           |           |           | v20260301 |           |                  |
+| HubRoutingPreference_STATUS                                                                            |           |           |           | v20260301 |           |                  |
+| HubVirtualNetworkConnectionProperties                                                                  |           |           |           | v20260301 |           |                  |
+| HubVirtualNetworkConnectionProperties_STATUS                                                           |           |           |           | v20260301 |           |                  |
+| Hub_STATUS                                                                                             |           |           |           | v20260301 |           |                  |
+| IPAllocationMethod                                                                                     |           |           |           | v20260301 |           |                  |
+| IPAllocationMethod_STATUS                                                                              |           |           |           | v20260301 |           |                  |
+| IPConfigurationBgpPeeringAddress                                                                       |           |           |           | v20260301 |           |                  |
+| IPConfigurationBgpPeeringAddress_STATUS                                                                |           |           |           | v20260301 |           |                  |
+| IPConfigurationProfile                                                                                 |           |           |           | v20260301 |           |                  |
+| IPConfigurationProfilePropertiesFormat                                                                 |           |           |           | v20260301 |           |                  |
+| IPConfigurationProfilePropertiesFormat_STATUS_NetworkProfile_SubResourceEmbedded                       |           |           |           | v20260301 |           |                  |
+| IPConfigurationProfile_STATUS_NetworkProfile_SubResourceEmbedded                                       |           |           |           | v20260301 |           |                  |
+| IPTraffic                                                                                              |           |           |           | v20260301 |           |                  |
+| IPTraffic_STATUS                                                                                       |           |           |           | v20260301 |           |                  |
+| IPVersion                                                                                              |           |           |           | v20260301 |           |                  |
+| IPVersion_STATUS                                                                                       |           |           |           | v20260301 |           |                  |
+| IkeEncryption                                                                                          |           |           |           | v20260301 |           |                  |
+| IkeEncryption_STATUS                                                                                   |           |           |           | v20260301 |           |                  |
+| IkeIntegrity                                                                                           |           |           |           | v20260301 |           |                  |
+| IkeIntegrity_STATUS                                                                                    |           |           |           | v20260301 |           |                  |
+| InboundSecurityRuleProperties                                                                          |           |           |           | v20260301 |           |                  |
+| InboundSecurityRuleProperties_STATUS                                                                   |           |           |           | v20260301 |           |                  |
+| InboundSecurityRuleType                                                                                |           |           |           | v20260301 |           |                  |
+| InboundSecurityRuleType_STATUS                                                                         |           |           |           | v20260301 |           |                  |
+| InboundSecurityRules                                                                                   |           |           |           | v20260301 |           |                  |
+| InboundSecurityRulesProtocol                                                                           |           |           |           | v20260301 |           |                  |
+| InboundSecurityRulesProtocol_STATUS                                                                    |           |           |           | v20260301 |           |                  |
+| InboundSecurityRules_STATUS                                                                            |           |           |           | v20260301 |           |                  |
+| IntentContent_STATUS                                                                                   |           |           |           | v20260301 |           |                  |
+| InterconnectGroup                                                                                      |           |           |           | v20260301 |           |                  |
+| InterconnectGroupPropertiesFormat                                                                      |           |           |           | v20260301 |           |                  |
+| InterconnectGroupPropertiesFormat_STATUS                                                               |           |           |           | v20260301 |           |                  |
+| InterconnectGroupScope                                                                                 |           |           |           | v20260301 |           |                  |
+| InterconnectGroupScope_STATUS                                                                          |           |           |           | v20260301 |           |                  |
+| InterconnectGroup_STATUS                                                                               |           |           |           | v20260301 |           |                  |
+| InterconnectGroup_Spec                                                                                 |           |           |           | v20260301 |           |                  |
+| InternetIngressPublicIpsProperties                                                                     |           |           |           | v20260301 |           |                  |
+| InternetIngressPublicIpsProperties_STATUS                                                              |           |           |           | v20260301 |           |                  |
+| IpAllocation                                                                                           |           |           |           | v20260301 |           |                  |
+| IpAllocationPropertiesFormat                                                                           |           |           |           | v20260301 |           |                  |
+| IpAllocationPropertiesFormat_STATUS                                                                    |           |           |           | v20260301 |           |                  |
+| IpAllocationType                                                                                       |           |           |           | v20260301 |           |                  |
+| IpAllocationType_STATUS                                                                                |           |           |           | v20260301 |           |                  |
+| IpAllocation_STATUS                                                                                    |           |           |           | v20260301 |           |                  |
+| IpAllocation_Spec                                                                                      |           |           |           | v20260301 |           |                  |
+| IpGroup                                                                                                |           |           |           | v20260301 |           |                  |
+| IpGroupPropertiesFormat                                                                                |           |           |           | v20260301 |           |                  |
+| IpGroupPropertiesFormat_STATUS                                                                         |           |           |           | v20260301 |           |                  |
+| IpGroup_STATUS                                                                                         |           |           |           | v20260301 |           |                  |
+| IpGroup_Spec                                                                                           |           |           |           | v20260301 |           |                  |
+| IpType_STATUS                                                                                          |           |           |           | v20260301 |           |                  |
+| IpamPoolPrefixAllocation                                                                               |           |           |           | v20260301 |           |                  |
+| IpamPoolPrefixAllocationPool                                                                           |           |           |           | v20260301 |           |                  |
+| IpamPoolPrefixAllocationPool_STATUS                                                                    |           |           |           | v20260301 |           |                  |
+| IpamPoolPrefixAllocation_STATUS                                                                        |           |           |           | v20260301 |           |                  |
+| IpamPoolProperties                                                                                     |           |           |           | v20260301 |           |                  |
+| IpamPoolProperties_STATUS                                                                              |           |           |           | v20260301 |           |                  |
+| IpsecEncryption                                                                                        |           |           |           | v20260301 |           |                  |
+| IpsecEncryption_STATUS                                                                                 |           |           |           | v20260301 |           |                  |
+| IpsecIntegrity                                                                                         |           |           |           | v20260301 |           |                  |
+| IpsecIntegrity_STATUS                                                                                  |           |           |           | v20260301 |           |                  |
+| IpsecPolicy                                                                                            |           |           |           | v20260301 |           |                  |
+| IpsecPolicy_STATUS                                                                                     |           |           |           | v20260301 |           |                  |
+| Ipv6CircuitConnectionConfig                                                                            |           |           |           | v20260301 |           |                  |
+| Ipv6CircuitConnectionConfig_STATUS                                                                     |           |           |           | v20260301 |           |                  |
+| Ipv6ExpressRouteCircuitPeeringConfig                                                                   |           |           |           | v20260301 |           |                  |
+| Ipv6ExpressRouteCircuitPeeringConfig_STATUS                                                            |           |           |           | v20260301 |           |                  |
+| IsGlobal                                                                                               |           |           |           | v20260301 |           |                  |
+| IsGlobal_STATUS                                                                                        |           |           |           | v20260301 |           |                  |
+| KubeLabelSelector                                                                                      |           |           |           | v20260301 |           |                  |
+| KubeLabelSelector_STATUS                                                                               |           |           |           | v20260301 |           |                  |
+| LabelSelectorExpression                                                                                |           |           |           | v20260301 |           |                  |
+| LabelSelectorExpression_STATUS                                                                         |           |           |           | v20260301 |           |                  |
+| LabelSelectorOperator                                                                                  |           |           |           | v20260301 |           |                  |
+| LabelSelectorOperator_STATUS                                                                           |           |           |           | v20260301 |           |                  |
+| LocalNetworkGateway                                                                                    |           |           |           | v20260301 |           |                  |
+| LocalNetworkGatewayPropertiesFormat                                                                    |           |           |           | v20260301 |           |                  |
+| LocalNetworkGatewayPropertiesFormat_STATUS                                                             |           |           |           | v20260301 |           |                  |
+| LocalNetworkGatewaySpec                                                                                |           |           |           | v20260301 |           |                  |
+| LocalNetworkGateway_STATUS                                                                             |           |           |           | v20260301 |           |                  |
+| LocalNetworkGateway_STATUS_SubResourceEmbedded                                                         |           |           |           | v20260301 |           |                  |
+| LocalNetworkGateway_Spec                                                                               |           |           |           | v20260301 |           |                  |
+| ManagedServiceIdentity                                                                                 |           |           |           | v20260301 |           |                  |
+| ManagedServiceIdentityUserAssignedIdentities_STATUS                                                    |           |           |           | v20260301 |           |                  |
+| ManagedServiceIdentity_STATUS                                                                          |           |           |           | v20260301 |           |                  |
+| MigrationType_STATUS                                                                                   |           |           |           | v20260301 |           |                  |
+| MxRecord                                                                                               | v20180501 | v20240601 |           |           |           |                  |
+| MxRecord_STATUS                                                                                        | v20180501 | v20240601 |           |           |           |                  |
+| Nat64Capability                                                                                        |           |           |           | v20260301 |           |                  |
+| Nat64Capability_Kind                                                                                   |           |           |           | v20260301 |           |                  |
+| Nat64Capability_Kind_STATUS                                                                            |           |           |           | v20260301 |           |                  |
+| Nat64Capability_STATUS                                                                                 |           |           |           | v20260301 |           |                  |
+| NatRule                                                                                                |           |           |           | v20260301 |           |                  |
+| NatRule_RuleType                                                                                       |           |           |           | v20260301 |           |                  |
+| NatRule_RuleType_STATUS                                                                                |           |           |           | v20260301 |           |                  |
+| NatRule_STATUS                                                                                         |           |           |           | v20260301 |           |                  |
+| NetworkGroupProperties                                                                                 |           |           |           | v20260301 |           |                  |
+| NetworkGroupProperties_STATUS                                                                          |           |           |           | v20260301 |           |                  |
+| NetworkIntentPolicyBasedService                                                                        |           |           |           | v20260301 |           |                  |
+| NetworkIntentPolicyBasedService_STATUS                                                                 |           |           |           | v20260301 |           |                  |
+| NetworkInterfaceIPConfiguration_STATUS_ApplicationGateway_SubResourceEmbedded                          |           |           |           | v20260301 |           |                  |
+| NetworkInterfaceIPConfiguration_STATUS_VirtualNetworkTap_SubResourceEmbedded                           |           |           |           | v20260301 |           |                  |
+| NetworkInterfaceIPConfiguration_VirtualNetworkTap_SubResourceEmbedded                                  |           |           |           | v20260301 |           |                  |
+| NetworkInterfaceTapConfigurationPropertiesFormat                                                       |           |           |           | v20260301 |           |                  |
+| NetworkInterfaceTapConfigurationPropertiesFormat_STATUS                                                |           |           |           | v20260301 |           |                  |
+| NetworkInterfaceTapConfiguration_STATUS_VirtualNetworkTap_SubResourceEmbedded                          |           |           |           | v20260301 |           |                  |
+| NetworkInterface_STATUS_DscpConfiguration_SubResourceEmbedded                                          |           |           |           | v20260301 |           |                  |
+| NetworkInterfacesTapConfiguration                                                                      |           |           |           | v20260301 |           |                  |
+| NetworkInterfacesTapConfiguration_STATUS                                                               |           |           |           | v20260301 |           |                  |
+| NetworkInterfacesTapConfiguration_Spec                                                                 |           |           |           | v20260301 |           |                  |
+| NetworkManager                                                                                         |           |           |           | v20260301 |           |                  |
+| NetworkManagerConnection                                                                               |           |           |           | v20260301 |           |                  |
+| NetworkManagerConnectionProperties                                                                     |           |           |           | v20260301 |           |                  |
+| NetworkManagerConnectionProperties_STATUS                                                              |           |           |           | v20260301 |           |                  |
+| NetworkManagerConnection_STATUS                                                                        |           |           |           | v20260301 |           |                  |
+| NetworkManagerConnection_Spec                                                                          |           |           |           | v20260301 |           |                  |
+| NetworkManagerProperties                                                                               |           |           |           | v20260301 |           |                  |
+| NetworkManagerPropertiesNetworkManagerScopes                                                           |           |           |           | v20260301 |           |                  |
+| NetworkManagerPropertiesNetworkManagerScopes_STATUS                                                    |           |           |           | v20260301 |           |                  |
+| NetworkManagerProperties_STATUS                                                                        |           |           |           | v20260301 |           |                  |
+| NetworkManagerRoutingConfigurationPropertiesFormat                                                     |           |           |           | v20260301 |           |                  |
+| NetworkManagerRoutingConfigurationPropertiesFormat_RouteTableUsageMode                                 |           |           |           | v20260301 |           |                  |
+| NetworkManagerRoutingConfigurationPropertiesFormat_RouteTableUsageMode_STATUS                          |           |           |           | v20260301 |           |                  |
+| NetworkManagerRoutingConfigurationPropertiesFormat_STATUS                                              |           |           |           | v20260301 |           |                  |
+| NetworkManagerRoutingGroupItem                                                                         |           |           |           | v20260301 |           |                  |
+| NetworkManagerRoutingGroupItem_STATUS                                                                  |           |           |           | v20260301 |           |                  |
+| NetworkManagerSecurityGroupItem                                                                        |           |           |           | v20260301 |           |                  |
+| NetworkManagerSecurityGroupItem_STATUS                                                                 |           |           |           | v20260301 |           |                  |
+| NetworkManager_STATUS                                                                                  |           |           |           | v20260301 |           |                  |
+| NetworkManager_Spec                                                                                    |           |           |           | v20260301 |           |                  |
+| NetworkManagersCommit                                                                                  |           |           |           | v20260301 |           |                  |
+| NetworkManagersCommit_STATUS                                                                           |           |           |           | v20260301 |           |                  |
+| NetworkManagersCommit_Spec                                                                             |           |           |           | v20260301 |           |                  |
+| NetworkManagersConnectivityConfiguration                                                               |           |           |           | v20260301 |           |                  |
+| NetworkManagersConnectivityConfiguration_STATUS                                                        |           |           |           | v20260301 |           |                  |
+| NetworkManagersConnectivityConfiguration_Spec                                                          |           |           |           | v20260301 |           |                  |
+| NetworkManagersIpamPool                                                                                |           |           |           | v20260301 |           |                  |
+| NetworkManagersIpamPool_STATUS                                                                         |           |           |           | v20260301 |           |                  |
+| NetworkManagersIpamPool_Spec                                                                           |           |           |           | v20260301 |           |                  |
+| NetworkManagersIpamPoolsStaticCidr                                                                     |           |           |           | v20260301 |           |                  |
+| NetworkManagersIpamPoolsStaticCidr_STATUS                                                              |           |           |           | v20260301 |           |                  |
+| NetworkManagersIpamPoolsStaticCidr_Spec                                                                |           |           |           | v20260301 |           |                  |
+| NetworkManagersNetworkGroup                                                                            |           |           |           | v20260301 |           |                  |
+| NetworkManagersNetworkGroup_STATUS                                                                     |           |           |           | v20260301 |           |                  |
+| NetworkManagersNetworkGroup_Spec                                                                       |           |           |           | v20260301 |           |                  |
+| NetworkManagersNetworkGroupsStaticMember                                                               |           |           |           | v20260301 |           |                  |
+| NetworkManagersNetworkGroupsStaticMember_STATUS                                                        |           |           |           | v20260301 |           |                  |
+| NetworkManagersNetworkGroupsStaticMember_Spec                                                          |           |           |           | v20260301 |           |                  |
+| NetworkManagersReachabilityAnalysisIntent                                                              |           |           |           | v20260301 |           |                  |
+| NetworkManagersReachabilityAnalysisIntent_STATUS                                                       |           |           |           | v20260301 |           |                  |
+| NetworkManagersReachabilityAnalysisIntent_Spec                                                         |           |           |           | v20260301 |           |                  |
+| NetworkManagersReachabilityAnalysisRun                                                                 |           |           |           | v20260301 |           |                  |
+| NetworkManagersReachabilityAnalysisRun_STATUS                                                          |           |           |           | v20260301 |           |                  |
+| NetworkManagersReachabilityAnalysisRun_Spec                                                            |           |           |           | v20260301 |           |                  |
+| NetworkManagersRoutingConfiguration                                                                    |           |           |           | v20260301 |           |                  |
+| NetworkManagersRoutingConfiguration_STATUS                                                             |           |           |           | v20260301 |           |                  |
+| NetworkManagersRoutingConfiguration_Spec                                                               |           |           |           | v20260301 |           |                  |
+| NetworkManagersRoutingRule                                                                             |           |           |           | v20260301 |           |                  |
+| NetworkManagersRoutingRuleCollection                                                                   |           |           |           | v20260301 |           |                  |
+| NetworkManagersRoutingRuleCollection_STATUS                                                            |           |           |           | v20260301 |           |                  |
+| NetworkManagersRoutingRuleCollection_Spec                                                              |           |           |           | v20260301 |           |                  |
+| NetworkManagersRoutingRule_STATUS                                                                      |           |           |           | v20260301 |           |                  |
+| NetworkManagersRoutingRule_Spec                                                                        |           |           |           | v20260301 |           |                  |
+| NetworkManagersScopeConnection                                                                         |           |           |           | v20260301 |           |                  |
+| NetworkManagersScopeConnection_STATUS                                                                  |           |           |           | v20260301 |           |                  |
+| NetworkManagersScopeConnection_Spec                                                                    |           |           |           | v20260301 |           |                  |
+| NetworkManagersSecurityAdminConfiguration                                                              |           |           |           | v20260301 |           |                  |
+| NetworkManagersSecurityAdminConfiguration_STATUS                                                       |           |           |           | v20260301 |           |                  |
+| NetworkManagersSecurityAdminConfiguration_Spec                                                         |           |           |           | v20260301 |           |                  |
+| NetworkManagersSecurityAdminRule                                                                       |           |           |           | v20260301 |           |                  |
+| NetworkManagersSecurityAdminRuleCollection                                                             |           |           |           | v20260301 |           |                  |
+| NetworkManagersSecurityAdminRuleCollection_STATUS                                                      |           |           |           | v20260301 |           |                  |
+| NetworkManagersSecurityAdminRuleCollection_Spec                                                        |           |           |           | v20260301 |           |                  |
+| NetworkManagersSecurityAdminRule_STATUS                                                                |           |           |           | v20260301 |           |                  |
+| NetworkManagersSecurityAdminRule_Spec                                                                  |           |           |           | v20260301 |           |                  |
+| NetworkManagersSecurityUserConfiguration                                                               |           |           |           | v20260301 |           |                  |
+| NetworkManagersSecurityUserConfiguration_STATUS                                                        |           |           |           | v20260301 |           |                  |
+| NetworkManagersSecurityUserConfiguration_Spec                                                          |           |           |           | v20260301 |           |                  |
+| NetworkManagersSecurityUserRule                                                                        |           |           |           | v20260301 |           |                  |
+| NetworkManagersSecurityUserRuleCollection                                                              |           |           |           | v20260301 |           |                  |
+| NetworkManagersSecurityUserRuleCollection_STATUS                                                       |           |           |           | v20260301 |           |                  |
+| NetworkManagersSecurityUserRuleCollection_Spec                                                         |           |           |           | v20260301 |           |                  |
+| NetworkManagersSecurityUserRule_STATUS                                                                 |           |           |           | v20260301 |           |                  |
+| NetworkManagersSecurityUserRule_Spec                                                                   |           |           |           | v20260301 |           |                  |
+| NetworkManagersVerifierWorkspace                                                                       |           |           |           | v20260301 |           |                  |
+| NetworkManagersVerifierWorkspace_STATUS                                                                |           |           |           | v20260301 |           |                  |
+| NetworkManagersVerifierWorkspace_Spec                                                                  |           |           |           | v20260301 |           |                  |
+| NetworkProfile                                                                                         |           |           |           | v20260301 |           |                  |
+| NetworkProfilePropertiesFormat                                                                         |           |           |           | v20260301 |           |                  |
+| NetworkProfilePropertiesFormat_STATUS                                                                  |           |           |           | v20260301 |           |                  |
+| NetworkProfile_STATUS                                                                                  |           |           |           | v20260301 |           |                  |
+| NetworkProfile_Spec                                                                                    |           |           |           | v20260301 |           |                  |
+| NetworkProtocol                                                                                        |           |           |           | v20260301 |           |                  |
+| NetworkProtocol_STATUS                                                                                 |           |           |           | v20260301 |           |                  |
+| NetworkRule                                                                                            |           |           |           | v20260301 |           |                  |
+| NetworkRule_RuleType                                                                                   |           |           |           | v20260301 |           |                  |
+| NetworkRule_RuleType_STATUS                                                                            |           |           |           | v20260301 |           |                  |
+| NetworkRule_STATUS                                                                                     |           |           |           | v20260301 |           |                  |
+| NetworkSecurityPerimeter                                                                               |           |           | v20250501 |           |           |                  |
+| NetworkSecurityPerimeterProperties_STATUS                                                              |           |           | v20250501 |           |           |                  |
+| NetworkSecurityPerimeterSubResource                                                                    |           |           | v20250501 |           |           |                  |
+| NetworkSecurityPerimeterSubResource_STATUS                                                             |           |           | v20250501 |           |           |                  |
+| NetworkSecurityPerimeter_STATUS                                                                        |           |           | v20250501 |           |           |                  |
+| NetworkSecurityPerimeter_Spec                                                                          |           |           | v20250501 |           |           |                  |
+| NetworkSecurityPerimetersLink                                                                          |           |           | v20250501 |           |           |                  |
+| NetworkSecurityPerimetersLink_STATUS                                                                   |           |           | v20250501 |           |           |                  |
+| NetworkSecurityPerimetersLink_Spec                                                                     |           |           | v20250501 |           |           |                  |
+| NetworkSecurityPerimetersLoggingConfiguration                                                          |           |           | v20250501 |           |           |                  |
+| NetworkSecurityPerimetersLoggingConfiguration_STATUS                                                   |           |           | v20250501 |           |           |                  |
+| NetworkSecurityPerimetersLoggingConfiguration_Spec                                                     |           |           | v20250501 |           |           |                  |
+| NetworkSecurityPerimetersProfile                                                                       |           |           | v20250501 |           |           |                  |
+| NetworkSecurityPerimetersProfile_STATUS                                                                |           |           | v20250501 |           |           |                  |
+| NetworkSecurityPerimetersProfile_Spec                                                                  |           |           | v20250501 |           |           |                  |
+| NetworkSecurityPerimetersProfilesAccessRule                                                            |           |           | v20250501 |           |           |                  |
+| NetworkSecurityPerimetersProfilesAccessRule_STATUS                                                     |           |           | v20250501 |           |           |                  |
+| NetworkSecurityPerimetersProfilesAccessRule_Spec                                                       |           |           | v20250501 |           |           |                  |
+| NetworkSecurityPerimetersResourceAssociation                                                           |           |           | v20250501 |           |           |                  |
+| NetworkSecurityPerimetersResourceAssociation_STATUS                                                    |           |           | v20250501 |           |           |                  |
+| NetworkSecurityPerimetersResourceAssociation_Spec                                                      |           |           | v20250501 |           |           |                  |
+| NetworkVirtualAppliance                                                                                |           |           |           | v20260301 |           |                  |
+| NetworkVirtualApplianceConnectionProperties                                                            |           |           |           | v20260301 |           |                  |
+| NetworkVirtualApplianceConnectionProperties_STATUS                                                     |           |           |           | v20260301 |           |                  |
+| NetworkVirtualApplianceMigrationStatus_STATUS                                                          |           |           |           | v20260301 |           |                  |
+| NetworkVirtualAppliancePropertiesFormat                                                                |           |           |           | v20260301 |           |                  |
+| NetworkVirtualAppliancePropertiesFormatNetworkProfile                                                  |           |           |           | v20260301 |           |                  |
+| NetworkVirtualAppliancePropertiesFormatNetworkProfile_STATUS                                           |           |           |           | v20260301 |           |                  |
+| NetworkVirtualAppliancePropertiesFormat_STATUS                                                         |           |           |           | v20260301 |           |                  |
+| NetworkVirtualAppliance_STATUS                                                                         |           |           |           | v20260301 |           |                  |
+| NetworkVirtualAppliance_Spec                                                                           |           |           |           | v20260301 |           |                  |
+| NetworkVirtualAppliancesConnection                                                                     |           |           |           | v20260301 |           |                  |
+| NetworkVirtualAppliancesConnection_STATUS                                                              |           |           |           | v20260301 |           |                  |
+| NetworkVirtualAppliancesConnection_Spec                                                                |           |           |           | v20260301 |           |                  |
+| NetworkVirtualAppliancesInboundSecurityRule                                                            |           |           |           | v20260301 |           |                  |
+| NetworkVirtualAppliancesInboundSecurityRule_STATUS                                                     |           |           |           | v20260301 |           |                  |
+| NetworkVirtualAppliancesInboundSecurityRule_Spec                                                       |           |           |           | v20260301 |           |                  |
+| NetworkVirtualAppliancesVirtualApplianceSite                                                           |           |           |           | v20260301 |           |                  |
+| NetworkVirtualAppliancesVirtualApplianceSite_STATUS                                                    |           |           |           | v20260301 |           |                  |
+| NetworkVirtualAppliancesVirtualApplianceSite_Spec                                                      |           |           |           | v20260301 |           |                  |
+| NetworkWatchersConnectionAnalyzer                                                                      |           |           |           | v20260301 |           |                  |
+| NetworkWatchersConnectionAnalyzer_STATUS                                                               |           |           |           | v20260301 |           |                  |
+| NetworkWatchersConnectionAnalyzer_Spec                                                                 |           |           |           | v20260301 |           |                  |
+| NetworkWatchersConnectionMonitor                                                                       |           |           |           | v20260301 |           |                  |
+| NetworkWatchersConnectionMonitor_STATUS                                                                |           |           |           | v20260301 |           |                  |
+| NetworkWatchersConnectionMonitor_Spec                                                                  |           |           |           | v20260301 |           |                  |
+| NetworkWatchersPacketCapture                                                                           |           |           |           | v20260301 |           |                  |
+| NetworkWatchersPacketCapture_STATUS                                                                    |           |           |           | v20260301 |           |                  |
+| NetworkWatchersPacketCapture_Spec                                                                      |           |           |           | v20260301 |           |                  |
+| NextStep                                                                                               |           |           |           | v20260301 |           |                  |
+| NextStep_STATUS                                                                                        |           |           |           | v20260301 |           |                  |
+| NicTypeInRequest                                                                                       |           |           |           | v20260301 |           |                  |
+| NicTypeInRequest_STATUS                                                                                |           |           |           | v20260301 |           |                  |
+| NicTypeInResponse_STATUS                                                                               |           |           |           | v20260301 |           |                  |
+| NsRecord                                                                                               | v20180501 |           |           |           |           |                  |
+| NsRecord_STATUS                                                                                        | v20180501 |           |           |           |           |                  |
+| NspAccessRuleProperties                                                                                |           |           | v20250501 |           |           |                  |
+| NspAccessRuleProperties_STATUS                                                                         |           |           | v20250501 |           |           |                  |
+| NspAssociationProperties                                                                               |           |           | v20250501 |           |           |                  |
+| NspAssociationProperties_STATUS                                                                        |           |           | v20250501 |           |           |                  |
+| NspLinkProperties                                                                                      |           |           | v20250501 |           |           |                  |
+| NspLinkProperties_STATUS                                                                               |           |           | v20250501 |           |           |                  |
+| NspLinkProvisioningState_STATUS                                                                        |           |           | v20250501 |           |           |                  |
+| NspLinkStatus_STATUS                                                                                   |           |           | v20250501 |           |           |                  |
+| NspLoggingConfigurationProperties                                                                      |           |           | v20250501 |           |           |                  |
+| NspLoggingConfigurationProperties_STATUS                                                               |           |           | v20250501 |           |           |                  |
+| NspProfileProperties_STATUS                                                                            |           |           | v20250501 |           |           |                  |
+| NspProvisioningState_STATUS                                                                            |           |           | v20250501 |           |           |                  |
+| NvaInVnetSubnetReferenceProperties                                                                     |           |           |           | v20260301 |           |                  |
+| NvaInVnetSubnetReferenceProperties_STATUS                                                              |           |           |           | v20260301 |           |                  |
+| NvaInterfaceConfigurationsProperties                                                                   |           |           |           | v20260301 |           |                  |
+| NvaInterfaceConfigurationsProperties_STATUS                                                            |           |           |           | v20260301 |           |                  |
+| NvaNicType                                                                                             |           |           |           | v20260301 |           |                  |
+| NvaNicType_STATUS                                                                                      |           |           |           | v20260301 |           |                  |
+| O365BreakOutCategoryPolicies                                                                           |           |           |           | v20260301 |           |                  |
+| O365BreakOutCategoryPolicies_STATUS                                                                    |           |           |           | v20260301 |           |                  |
+| O365PolicyProperties                                                                                   |           |           |           | v20260301 |           |                  |
+| O365PolicyProperties_STATUS                                                                            |           |           |           | v20260301 |           |                  |
+| Office365PolicyProperties                                                                              |           |           |           | v20260301 |           |                  |
+| Office365PolicyProperties_STATUS                                                                       |           |           |           | v20260301 |           |                  |
+| OfficeTrafficCategory_STATUS                                                                           |           |           |           | v20260301 |           |                  |
+| OnUnauthenticatedRequest                                                                               |           |           |           | v20260301 |           |                  |
+| OnUnauthenticatedRequest_STATUS                                                                        |           |           |           | v20260301 |           |                  |
+| OpenapiActionType                                                                                      |           |           | v20250501 |           |           |                  |
+| OpenapiActionType_STATUS                                                                               |           |           | v20250501 |           |           |                  |
+| OpenapiSubResource                                                                                     |           |           | v20250501 |           |           |                  |
+| OpenapiSubResource_STATUS                                                                              |           |           | v20250501 |           |           |                  |
+| OutputSettings                                                                                         |           |           |           | v20260301 |           |                  |
+| OutputSettings_STATUS                                                                                  |           |           |           | v20260301 |           |                  |
+| OutputType                                                                                             |           |           |           | v20260301 |           |                  |
+| OutputType_STATUS                                                                                      |           |           |           | v20260301 |           |                  |
+| P2SConnectionConfiguration                                                                             |           |           |           | v20260301 |           |                  |
+| P2SConnectionConfigurationProperties                                                                   |           |           |           | v20260301 |           |                  |
+| P2SConnectionConfigurationProperties_STATUS                                                            |           |           |           | v20260301 |           |                  |
+| P2SConnectionConfiguration_STATUS                                                                      |           |           |           | v20260301 |           |                  |
+| P2SVpnGatewayProperties                                                                                |           |           |           | v20260301 |           |                  |
+| P2SVpnGatewayProperties_STATUS                                                                         |           |           |           | v20260301 |           |                  |
+| P2sVpnGateway                                                                                          |           |           |           | v20260301 |           |                  |
+| P2sVpnGateway_STATUS                                                                                   |           |           |           | v20260301 |           |                  |
+| P2sVpnGateway_Spec                                                                                     |           |           |           | v20260301 |           |                  |
+| PLGatewayCapability                                                                                    |           |           |           | v20260301 |           |                  |
+| PLGatewayCapability_Kind                                                                               |           |           |           | v20260301 |           |                  |
+| PLGatewayCapability_Kind_STATUS                                                                        |           |           |           | v20260301 |           |                  |
+| PLGatewayCapability_STATUS                                                                             |           |           |           | v20260301 |           |                  |
+| PLGatewayFastpathCapability                                                                            |           |           |           | v20260301 |           |                  |
+| PLGatewayFastpathCapability_Kind                                                                       |           |           |           | v20260301 |           |                  |
+| PLGatewayFastpathCapability_Kind_STATUS                                                                |           |           |           | v20260301 |           |                  |
+| PLGatewayFastpathCapability_STATUS                                                                     |           |           |           | v20260301 |           |                  |
+| PLIPForwardersCapability                                                                               |           |           |           | v20260301 |           |                  |
+| PLIPForwardersCapability_Kind                                                                          |           |           |           | v20260301 |           |                  |
+| PLIPForwardersCapability_Kind_STATUS                                                                   |           |           |           | v20260301 |           |                  |
+| PLIPForwardersCapability_STATUS                                                                        |           |           |           | v20260301 |           |                  |
+| PacketCaptureFilter                                                                                    |           |           |           | v20260301 |           |                  |
+| PacketCaptureFilter_Protocol                                                                           |           |           |           | v20260301 |           |                  |
+| PacketCaptureFilter_Protocol_STATUS                                                                    |           |           |           | v20260301 |           |                  |
+| PacketCaptureFilter_STATUS                                                                             |           |           |           | v20260301 |           |                  |
+| PacketCaptureMachineScope                                                                              |           |           |           | v20260301 |           |                  |
+| PacketCaptureMachineScope_STATUS                                                                       |           |           |           | v20260301 |           |                  |
+| PacketCaptureParameters                                                                                |           |           |           | v20260301 |           |                  |
+| PacketCaptureResultProperties_STATUS                                                                   |           |           |           | v20260301 |           |                  |
+| PacketCaptureSettings                                                                                  |           |           |           | v20260301 |           |                  |
+| PacketCaptureSettings_STATUS                                                                           |           |           |           | v20260301 |           |                  |
+| PacketCaptureStorageLocation                                                                           |           |           |           | v20260301 |           |                  |
+| PacketCaptureStorageLocation_STATUS                                                                    |           |           |           | v20260301 |           |                  |
+| PacketCaptureTargetType                                                                                |           |           |           | v20260301 |           |                  |
+| PacketCaptureTargetType_STATUS                                                                         |           |           |           | v20260301 |           |                  |
+| Parameter                                                                                              |           |           |           | v20260301 |           |                  |
+| Parameter_STATUS                                                                                       |           |           |           | v20260301 |           |                  |
+| PartnerManagedResourceProperties_STATUS                                                                |           |           |           | v20260301 |           |                  |
+| PeerExpressRouteCircuitConnection_STATUS                                                               |           |           |           | v20260301 |           |                  |
+| PerimeterBasedAccessRule_STATUS                                                                        |           |           | v20250501 |           |           |                  |
+| PfsGroup                                                                                               |           |           |           | v20260301 |           |                  |
+| PfsGroup_STATUS                                                                                        |           |           |           | v20260301 |           |                  |
+| PreferredIPVersion                                                                                     |           |           |           | v20260301 |           |                  |
+| PreferredIPVersion_STATUS                                                                              |           |           |           | v20260301 |           |                  |
+| PreferredRoutingGateway                                                                                |           |           |           | v20260301 |           |                  |
+| PreferredRoutingGateway_STATUS                                                                         |           |           |           | v20260301 |           |                  |
+| PrivateDnsZonesSOARecord                                                                               |           | v20240601 |           |           |           |                  |
+| PrivateDnsZonesSOARecord_STATUS                                                                        |           | v20240601 |           |           |           |                  |
+| PrivateDnsZonesSOARecord_Spec                                                                          |           | v20240601 |           |           |           |                  |
+| PrivateEndpointConnectionProperties                                                                    |           |           |           | v20260301 |           |                  |
+| PrivateEndpointConnectionProperties_STATUS                                                             |           |           |           | v20260301 |           |                  |
+| PrivateEndpoint_STATUS_ApplicationGateways_PrivateEndpointConnection_SubResourceEmbedded               |           |           |           | v20260301 |           |                  |
+| PrivateEndpoint_STATUS_PrivateLinkServices_PrivateEndpointConnection_SubResourceEmbedded               |           |           |           | v20260301 |           |                  |
+| PrivateLinkServiceConnectionState                                                                      |           |           |           | v20260301 |           |                  |
+| PrivateLinkServiceConnectionState_STATUS                                                               |           |           |           | v20260301 |           |                  |
+| PrivateLinkServicesPrivateEndpointConnection                                                           |           |           |           | v20260301 |           |                  |
+| PrivateLinkServicesPrivateEndpointConnection_STATUS                                                    |           |           |           | v20260301 |           |                  |
+| PrivateLinkServicesPrivateEndpointConnection_Spec                                                      |           |           |           | v20260301 |           |                  |
+| PrivateTrafficManagerProfile                                                                           |           |           |           |           |           | v20261001preview |
+| PrivateTrafficManagerProfile_STATUS                                                                    |           |           |           |           |           | v20261001preview |
+| PrivateTrafficManagerProfile_Spec                                                                      |           |           |           |           |           | v20261001preview |
+| PrivateTrafficManagerProfilesEndpoint                                                                  |           |           |           |           |           | v20261001preview |
+| PrivateTrafficManagerProfilesEndpoint_STATUS                                                           |           |           |           |           |           | v20261001preview |
+| PrivateTrafficManagerProfilesEndpoint_Spec                                                             |           |           |           |           |           | v20261001preview |
+| PrivateTrafficManagerProfilesHealthPolicy                                                              |           |           |           |           |           | v20261001preview |
+| PrivateTrafficManagerProfilesHealthPolicy_STATUS                                                       |           |           |           |           |           | v20261001preview |
+| PrivateTrafficManagerProfilesHealthPolicy_Spec                                                         |           |           |           |           |           | v20261001preview |
+| PrivateTrafficManagerProfilesProbingGateway                                                            |           |           |           |           |           | v20261001preview |
+| PrivateTrafficManagerProfilesProbingGateway_STATUS                                                     |           |           |           |           |           | v20261001preview |
+| PrivateTrafficManagerProfilesProbingGateway_Spec                                                       |           |           |           |           |           | v20261001preview |
+| ProbeConfig                                                                                            |           |           |           |           |           | v20261001preview |
+| ProbeConfig_STATUS                                                                                     |           |           |           |           |           | v20261001preview |
+| ProbeHealthPolicy_STATUS                                                                               |           |           |           |           |           | v20261001preview |
+| ProfileEndpoint                                                                                        |           |           |           |           |           | v20261001preview |
+| ProfileEndpoint_STATUS                                                                                 |           |           |           |           |           | v20261001preview |
+| ProfileProbingGatewayProperties                                                                        |           |           |           |           |           | v20261001preview |
+| ProfileProbingGatewayProperties_STATUS                                                                 |           |           |           |           |           | v20261001preview |
+| ProfileProperties                                                                                      |           |           |           |           |           | v20261001preview |
+| ProfileProperties_STATUS                                                                               |           |           |           |           |           | v20261001preview |
+| ProfileStatus                                                                                          |           |           |           |           |           | v20261001preview |
+| ProfileStatus_STATUS                                                                                   |           |           |           |           |           | v20261001preview |
+| PropagatedRouteTable                                                                                   |           |           |           | v20260301 |           |                  |
+| PropagatedRouteTable_STATUS                                                                            |           |           |           | v20260301 |           |                  |
+| Protocol                                                                                               |           |           |           | v20260301 |           | v20261001preview |
+| ProtocolSettings                                                                                       |           |           |           | v20260301 |           |                  |
+| ProtocolSettings_STATUS                                                                                |           |           |           | v20260301 |           |                  |
+| ProtocolType                                                                                           |           |           |           | v20260301 |           |                  |
+| ProtocolType_STATUS                                                                                    |           |           |           | v20260301 |           |                  |
+| Protocol_STATUS                                                                                        |           |           |           | v20260301 |           | v20261001preview |
+| ProvisioningState_STATUS                                                                               |           |           | v20250501 | v20260301 |           | v20261001preview |
+| PtrRecord                                                                                              | v20180501 | v20240601 |           |           |           |                  |
+| PtrRecord_STATUS                                                                                       | v20180501 | v20240601 |           |           |           |                  |
+| PublicIPAddressSpec_VirtualHubs_IpConfiguration_SubResourceEmbedded                                    |           |           |           | v20260301 |           |                  |
+| PublicIPAddress_STATUS_VirtualHubs_IpConfiguration_SubResourceEmbedded                                 |           |           |           | v20260301 |           |                  |
+| QosDefinition                                                                                          |           |           |           | v20260301 |           |                  |
+| QosDefinition_STATUS                                                                                   |           |           |           | v20260301 |           |                  |
+| QosIpRange                                                                                             |           |           |           | v20260301 |           |                  |
+| QosIpRange_STATUS                                                                                      |           |           |           | v20260301 |           |                  |
+| QosPortRange                                                                                           |           |           |           | v20260301 |           |                  |
+| QosPortRange_STATUS                                                                                    |           |           |           | v20260301 |           |                  |
+| RadiusServer                                                                                           |           |           |           | v20260301 |           |                  |
+| RadiusServer_STATUS                                                                                    |           |           |           | v20260301 |           |                  |
+| ReachabilityAnalysisIntentProperties                                                                   |           |           |           | v20260301 |           |                  |
+| ReachabilityAnalysisIntentProperties_STATUS                                                            |           |           |           | v20260301 |           |                  |
+| ReachabilityAnalysisRunProperties                                                                      |           |           |           | v20260301 |           |                  |
+| ReachabilityAnalysisRunProperties_STATUS                                                               |           |           |           | v20260301 |           |                  |
+| RecordSetProperties                                                                                    | v20180501 | v20240601 |           |           |           |                  |
+| RecordSetProperties_STATUS                                                                             | v20180501 | v20240601 |           |           |           |                  |
+| RecordType                                                                                             |           |           |           |           |           | v20261001preview |
+| RecordType_STATUS                                                                                      |           |           |           |           |           | v20261001preview |
+| ResiliencyLevel_STATUS                                                                                 |           |           |           | v20260301 |           |                  |
+| ResourceIdentityType                                                                                   |           |           |           | v20260301 |           |                  |
+| ResourceIdentityType_STATUS                                                                            |           |           |           | v20260301 |           |                  |
+| RouteFilter                                                                                            |           |           |           | v20260301 |           |                  |
+| RouteFilterPropertiesFormat                                                                            |           |           |           | v20260301 |           |                  |
+| RouteFilterPropertiesFormat_STATUS                                                                     |           |           |           | v20260301 |           |                  |
+| RouteFilterRule                                                                                        |           |           |           | v20260301 |           |                  |
+| RouteFilterRulePropertiesFormat                                                                        |           |           |           | v20260301 |           |                  |
+| RouteFilterRulePropertiesFormat_STATUS                                                                 |           |           |           | v20260301 |           |                  |
+| RouteFilterRuleType                                                                                    |           |           |           | v20260301 |           |                  |
+| RouteFilterRuleType_STATUS                                                                             |           |           |           | v20260301 |           |                  |
+| RouteFilterRule_STATUS                                                                                 |           |           |           | v20260301 |           |                  |
+| RouteFilter_STATUS                                                                                     |           |           |           | v20260301 |           |                  |
+| RouteFilter_Spec                                                                                       |           |           |           | v20260301 |           |                  |
+| RouteFiltersRouteFilterRule                                                                            |           |           |           | v20260301 |           |                  |
+| RouteFiltersRouteFilterRule_STATUS                                                                     |           |           |           | v20260301 |           |                  |
+| RouteFiltersRouteFilterRule_Spec                                                                       |           |           |           | v20260301 |           |                  |
+| RouteMapActionType                                                                                     |           |           |           | v20260301 |           |                  |
+| RouteMapActionType_STATUS                                                                              |           |           |           | v20260301 |           |                  |
+| RouteMapMatchCondition                                                                                 |           |           |           | v20260301 |           |                  |
+| RouteMapMatchCondition_STATUS                                                                          |           |           |           | v20260301 |           |                  |
+| RouteMapProperties                                                                                     |           |           |           | v20260301 |           |                  |
+| RouteMapProperties_STATUS                                                                              |           |           |           | v20260301 |           |                  |
+| RouteMapRule                                                                                           |           |           |           | v20260301 |           |                  |
+| RouteMapRule_STATUS                                                                                    |           |           |           | v20260301 |           |                  |
+| RouteTargetAddressPropertiesFormat                                                                     |           |           |           | v20260301 |           |                  |
+| RouteTargetAddressPropertiesFormat_STATUS                                                              |           |           |           | v20260301 |           |                  |
+| RoutingConfiguration                                                                                   |           |           |           | v20260301 |           |                  |
+| RoutingConfiguration_STATUS                                                                            |           |           |           | v20260301 |           |                  |
+| RoutingIntentProperties                                                                                |           |           |           | v20260301 |           |                  |
+| RoutingIntentProperties_STATUS                                                                         |           |           |           | v20260301 |           |                  |
+| RoutingPolicy                                                                                          |           |           |           | v20260301 |           |                  |
+| RoutingPolicy_STATUS                                                                                   |           |           |           | v20260301 |           |                  |
+| RoutingRuleCollectionPropertiesFormat                                                                  |           |           |           | v20260301 |           |                  |
+| RoutingRuleCollectionPropertiesFormat_STATUS                                                           |           |           |           | v20260301 |           |                  |
+| RoutingRuleDestinationType                                                                             |           |           |           | v20260301 |           |                  |
+| RoutingRuleDestinationType_STATUS                                                                      |           |           |           | v20260301 |           |                  |
+| RoutingRuleNextHop                                                                                     |           |           |           | v20260301 |           |                  |
+| RoutingRuleNextHopType                                                                                 |           |           |           | v20260301 |           |                  |
+| RoutingRuleNextHopType_STATUS                                                                          |           |           |           | v20260301 |           |                  |
+| RoutingRuleNextHop_STATUS                                                                              |           |           |           | v20260301 |           |                  |
+| RoutingRulePropertiesFormat                                                                            |           |           |           | v20260301 |           |                  |
+| RoutingRulePropertiesFormat_STATUS                                                                     |           |           |           | v20260301 |           |                  |
+| RoutingRuleRouteDestination                                                                            |           |           |           | v20260301 |           |                  |
+| RoutingRuleRouteDestination_STATUS                                                                     |           |           |           | v20260301 |           |                  |
+| RoutingState_STATUS                                                                                    |           |           |           | v20260301 |           |                  |
+| ScopeConnectionProperties                                                                              |           |           |           | v20260301 |           |                  |
+| ScopeConnectionProperties_STATUS                                                                       |           |           |           | v20260301 |           |                  |
+| ScopeConnectionState_STATUS                                                                            |           |           |           | v20260301 |           |                  |
+| SecurityAdminConfigurationPropertiesFormat                                                             |           |           |           | v20260301 |           |                  |
+| SecurityAdminConfigurationPropertiesFormat_STATUS                                                      |           |           |           | v20260301 |           |                  |
+| SecurityConfigurationRuleAccess                                                                        |           |           |           | v20260301 |           |                  |
+| SecurityConfigurationRuleAccess_STATUS                                                                 |           |           |           | v20260301 |           |                  |
+| SecurityConfigurationRuleDirection                                                                     |           |           |           | v20260301 |           |                  |
+| SecurityConfigurationRuleDirection_STATUS                                                              |           |           |           | v20260301 |           |                  |
+| SecurityConfigurationRuleProtocol                                                                      |           |           |           | v20260301 |           |                  |
+| SecurityConfigurationRuleProtocol_STATUS                                                               |           |           |           | v20260301 |           |                  |
+| SecurityPartnerProvider                                                                                |           |           |           | v20260301 |           |                  |
+| SecurityPartnerProviderConnectionStatus_STATUS                                                         |           |           |           | v20260301 |           |                  |
+| SecurityPartnerProviderPropertiesFormat                                                                |           |           |           | v20260301 |           |                  |
+| SecurityPartnerProviderPropertiesFormat_STATUS                                                         |           |           |           | v20260301 |           |                  |
+| SecurityPartnerProvider_STATUS                                                                         |           |           |           | v20260301 |           |                  |
+| SecurityPartnerProvider_Spec                                                                           |           |           |           | v20260301 |           |                  |
+| SecurityProviderName                                                                                   |           |           |           | v20260301 |           |                  |
+| SecurityProviderName_STATUS                                                                            |           |           |           | v20260301 |           |                  |
+| SecurityUserConfigurationPropertiesFormat                                                              |           |           |           | v20260301 |           |                  |
+| SecurityUserConfigurationPropertiesFormat_STATUS                                                       |           |           |           | v20260301 |           |                  |
+| SecurityUserGroupItem                                                                                  |           |           |           | v20260301 |           |                  |
+| SecurityUserGroupItem_STATUS                                                                           |           |           |           | v20260301 |           |                  |
+| SecurityUserRuleCollectionPropertiesFormat                                                             |           |           |           | v20260301 |           |                  |
+| SecurityUserRuleCollectionPropertiesFormat_STATUS                                                      |           |           |           | v20260301 |           |                  |
+| SecurityUserRulePropertiesFormat                                                                       |           |           |           | v20260301 |           |                  |
+| SecurityUserRulePropertiesFormat_STATUS                                                                |           |           |           | v20260301 |           |                  |
+| ServiceEndpointPoliciesServiceEndpointPolicyDefinition                                                 |           |           |           | v20260301 |           |                  |
+| ServiceEndpointPoliciesServiceEndpointPolicyDefinition_STATUS                                          |           |           |           | v20260301 |           |                  |
+| ServiceEndpointPoliciesServiceEndpointPolicyDefinition_Spec                                            |           |           |           | v20260301 |           |                  |
+| ServiceEndpointPolicy                                                                                  |           |           |           | v20260301 |           |                  |
+| ServiceEndpointPolicyDefinition                                                                        |           |           |           | v20260301 |           |                  |
+| ServiceEndpointPolicyDefinitionPropertiesFormat                                                        |           |           |           | v20260301 |           |                  |
+| ServiceEndpointPolicyDefinitionPropertiesFormat_STATUS                                                 |           |           |           | v20260301 |           |                  |
+| ServiceEndpointPolicyDefinition_STATUS                                                                 |           |           |           | v20260301 |           |                  |
+| ServiceEndpointPolicyPropertiesFormat                                                                  |           |           |           | v20260301 |           |                  |
+| ServiceEndpointPolicyPropertiesFormat_STATUS                                                           |           |           |           | v20260301 |           |                  |
+| ServiceEndpointPolicy_STATUS                                                                           |           |           |           | v20260301 |           |                  |
+| ServiceEndpointPolicy_Spec                                                                             |           |           |           | v20260301 |           |                  |
+| ServiceGateway                                                                                         |           |           |           | v20260301 |           |                  |
+| ServiceGatewayPropertiesFormat                                                                         |           |           |           | v20260301 |           |                  |
+| ServiceGatewayPropertiesFormat_STATUS                                                                  |           |           |           | v20260301 |           |                  |
+| ServiceGatewaySku                                                                                      |           |           |           | v20260301 |           |                  |
+| ServiceGatewaySkuName                                                                                  |           |           |           | v20260301 |           |                  |
+| ServiceGatewaySkuName_STATUS                                                                           |           |           |           | v20260301 |           |                  |
+| ServiceGatewaySkuTier                                                                                  |           |           |           | v20260301 |           |                  |
+| ServiceGatewaySkuTier_STATUS                                                                           |           |           |           | v20260301 |           |                  |
+| ServiceGatewaySku_STATUS                                                                               |           |           |           | v20260301 |           |                  |
+| ServiceGateway_STATUS                                                                                  |           |           |           | v20260301 |           |                  |
+| ServiceGateway_Spec                                                                                    |           |           |           | v20260301 |           |                  |
+| ServiceProviderProvisioningState                                                                       |           |           |           | v20260301 |           |                  |
+| ServiceProviderProvisioningState_STATUS                                                                |           |           |           | v20260301 |           |                  |
+| SharedKeyProperties                                                                                    |           |           |           | v20260301 |           |                  |
+| SharedKeyProperties_STATUS                                                                             |           |           |           | v20260301 |           |                  |
+| SignaturesOverridesProperties                                                                          |           |           |           | v20260301 |           |                  |
+| SignaturesOverridesProperties_STATUS                                                                   |           |           |           | v20260301 |           |                  |
+| SiteProperties                                                                                         |           |           |           |           |           | v20261001preview |
+| SiteProperties_STATUS                                                                                  |           |           |           |           |           | v20261001preview |
+| SoaRecord                                                                                              | v20180501 | v20240601 |           |           |           |                  |
+| SoaRecord_STATUS                                                                                       | v20180501 | v20240601 |           |           |           |                  |
+| SrvRecord                                                                                              | v20180501 | v20240601 |           |           |           |                  |
+| SrvRecord_STATUS                                                                                       | v20180501 | v20240601 |           |           |           |                  |
+| StaticCidrProperties                                                                                   |           |           |           | v20260301 |           |                  |
+| StaticCidrProperties_STATUS                                                                            |           |           |           | v20260301 |           |                  |
+| StaticMemberProperties                                                                                 |           |           |           | v20260301 |           |                  |
+| StaticMemberProperties_STATUS                                                                          |           |           |           | v20260301 |           |                  |
+| StaticRoute                                                                                            |           |           |           | v20260301 |           |                  |
+| StaticRoute_STATUS                                                                                     |           |           |           | v20260301 |           |                  |
+| StaticRoutesConfig                                                                                     |           |           |           | v20260301 |           |                  |
+| StaticRoutesConfig_STATUS                                                                              |           |           |           | v20260301 |           |                  |
+| StorageAccountSettings                                                                                 |           |           |           | v20260301 |           |                  |
+| StorageAccountSettings_STATUS                                                                          |           |           |           | v20260301 |           |                  |
+| SubResource                                                                                            | v20180501 |           |           | v20260301 |           |                  |
+| SubResource_STATUS                                                                                     | v20180501 |           |           | v20260301 |           |                  |
+| SubgroupProfile                                                                                        |           |           |           | v20260301 |           |                  |
+| SubgroupProfileScope                                                                                   |           |           |           | v20260301 |           |                  |
+| SubgroupProfileScope_STATUS                                                                            |           |           |           | v20260301 |           |                  |
+| SubgroupProfile_STATUS                                                                                 |           |           |           | v20260301 |           |                  |
+| Subgroup_STATUS                                                                                        |           |           |           | v20260301 |           |                  |
+| Subnet_NetworkProfile_SubResourceEmbedded                                                              |           |           |           | v20260301 |           |                  |
+| Subnet_STATUS_NetworkProfile_SubResourceEmbedded                                                       |           |           |           | v20260301 |           |                  |
+| Subnet_STATUS_ServiceEndpointPolicy_SubResourceEmbedded                                                |           |           |           | v20260301 |           |                  |
+| Subnet_STATUS_ServiceGateway_SubResourceEmbedded                                                       |           |           |           | v20260301 |           |                  |
+| Subnet_STATUS_VirtualHubs_IpConfiguration_SubResourceEmbedded                                          |           |           |           | v20260301 |           |                  |
+| Subnet_STATUS_VirtualNetworkAppliance_SubResourceEmbedded                                              |           |           |           | v20260301 |           |                  |
+| Subnet_ServiceGateway_SubResourceEmbedded                                                              |           |           |           | v20260301 |           |                  |
+| Subnet_VirtualHubs_IpConfiguration_SubResourceEmbedded                                                 |           |           |           | v20260301 |           |                  |
+| Subnet_VirtualNetworkAppliance_SubResourceEmbedded                                                     |           |           |           | v20260301 |           |                  |
+| SubscriptionId                                                                                         |           |           | v20250501 |           |           |                  |
+| SubscriptionId_STATUS                                                                                  |           |           | v20250501 |           |           |                  |
+| SystemData_CreatedByType_STATUS                                                                        |           | v20240601 | v20250501 | v20260301 |           | v20261001preview |
+| SystemData_LastModifiedByType_STATUS                                                                   |           | v20240601 | v20250501 | v20260301 |           | v20261001preview |
+| SystemData_STATUS                                                                                      |           | v20240601 | v20250501 | v20260301 |           | v20261001preview |
+| TopologyMap                                                                                            |           |           |           |           |           | v20261001preview |
+| TopologyMapInlineSite                                                                                  |           |           |           |           |           | v20261001preview |
+| TopologyMapInlineSite_STATUS                                                                           |           |           |           |           |           | v20261001preview |
+| TopologyMapProperties                                                                                  |           |           |           |           |           | v20261001preview |
+| TopologyMapProperties_STATUS                                                                           |           |           |           |           |           | v20261001preview |
+| TopologyMap_STATUS                                                                                     |           |           |           |           |           | v20261001preview |
+| TopologyMap_Spec                                                                                       |           |           |           |           |           | v20261001preview |
+| TopologyMapsSite                                                                                       |           |           |           |           |           | v20261001preview |
+| TopologyMapsSite_STATUS                                                                                |           |           |           |           |           | v20261001preview |
+| TopologyMapsSite_Spec                                                                                  |           |           |           |           |           | v20261001preview |
+| TrafficDetectionRule                                                                                   |           |           |           | v20260301 |           |                  |
+| TrafficDetectionRule_STATUS                                                                            |           |           |           | v20260301 |           |                  |
+| TrafficManagerUserMetricsKey                                                                           |           |           |           |           | v20260901 |                  |
+| TrafficManagerUserMetricsKey_Name_Spec                                                                 |           |           |           |           | v20260901 |                  |
+| TrafficManagerUserMetricsKey_STATUS                                                                    |           |           |           |           | v20260901 |                  |
+| TrafficManagerUserMetricsKey_Spec                                                                      |           |           |           |           | v20260901 |                  |
+| TrafficRoutingMethod                                                                                   |           |           |           |           |           | v20261001preview |
+| TrafficRoutingMethod_STATUS                                                                            |           |           |           |           |           | v20261001preview |
+| TrafficSelectorPolicy                                                                                  |           |           |           | v20260301 |           |                  |
+| TrafficSelectorPolicy_STATUS                                                                           |           |           |           | v20260301 |           |                  |
+| TunnelConnectionHealth_STATUS                                                                          |           |           |           | v20260301 |           |                  |
+| TxtRecord                                                                                              | v20180501 | v20240601 |           |           |           |                  |
+| TxtRecord_STATUS                                                                                       | v20180501 | v20240601 |           |           |           |                  |
+| UseHubGateway                                                                                          |           |           |           | v20260301 |           |                  |
+| UseHubGateway_STATUS                                                                                   |           |           |           | v20260301 |           |                  |
+| UserAssignedIdentityDetails                                                                            |           |           |           | v20260301 |           |                  |
+| UserTrustProviderType                                                                                  |           |           |           | v20260301 |           |                  |
+| UserTrustProviderType_STATUS                                                                           |           |           |           | v20260301 |           |                  |
+| VerifierWorkspaceProperties                                                                            |           |           |           | v20260301 |           |                  |
+| VerifierWorkspaceProperties_STATUS                                                                     |           |           |           | v20260301 |           |                  |
+| VirtualApplianceAdditionalNicProperties                                                                |           |           |           | v20260301 |           |                  |
+| VirtualApplianceAdditionalNicProperties_STATUS                                                         |           |           |           | v20260301 |           |                  |
+| VirtualApplianceIPConfiguration                                                                        |           |           |           | v20260301 |           |                  |
+| VirtualApplianceIPConfigurationProperties                                                              |           |           |           | v20260301 |           |                  |
+| VirtualApplianceIPConfigurationProperties_STATUS                                                       |           |           |           | v20260301 |           |                  |
+| VirtualApplianceIPConfiguration_STATUS                                                                 |           |           |           | v20260301 |           |                  |
+| VirtualApplianceNetworkInterfaceConfiguration                                                          |           |           |           | v20260301 |           |                  |
+| VirtualApplianceNetworkInterfaceConfigurationProperties                                                |           |           |           | v20260301 |           |                  |
+| VirtualApplianceNetworkInterfaceConfigurationProperties_STATUS                                         |           |           |           | v20260301 |           |                  |
+| VirtualApplianceNetworkInterfaceConfiguration_STATUS                                                   |           |           |           | v20260301 |           |                  |
+| VirtualApplianceNicProperties_STATUS                                                                   |           |           |           | v20260301 |           |                  |
+| VirtualApplianceSiteProperties                                                                         |           |           |           | v20260301 |           |                  |
+| VirtualApplianceSiteProperties_STATUS                                                                  |           |           |           | v20260301 |           |                  |
+| VirtualApplianceSkuProperties                                                                          |           |           |           | v20260301 |           |                  |
+| VirtualApplianceSkuProperties_STATUS                                                                   |           |           |           | v20260301 |           |                  |
+| VirtualHub                                                                                             |           |           |           | v20260301 |           |                  |
+| VirtualHubId                                                                                           |           |           |           | v20260301 |           |                  |
+| VirtualHubId_STATUS                                                                                    |           |           |           | v20260301 |           |                  |
+| VirtualHubProperties                                                                                   |           |           |           | v20260301 |           |                  |
+| VirtualHubProperties_STATUS                                                                            |           |           |           | v20260301 |           |                  |
+| VirtualHubRoute                                                                                        |           |           |           | v20260301 |           |                  |
+| VirtualHubRouteTable                                                                                   |           |           |           | v20260301 |           |                  |
+| VirtualHubRouteTableV2                                                                                 |           |           |           | v20260301 |           |                  |
+| VirtualHubRouteTableV2Properties                                                                       |           |           |           | v20260301 |           |                  |
+| VirtualHubRouteTableV2Properties_STATUS                                                                |           |           |           | v20260301 |           |                  |
+| VirtualHubRouteTableV2_STATUS                                                                          |           |           |           | v20260301 |           |                  |
+| VirtualHubRouteTable_STATUS                                                                            |           |           |           | v20260301 |           |                  |
+| VirtualHubRouteV2                                                                                      |           |           |           | v20260301 |           |                  |
+| VirtualHubRouteV2_STATUS                                                                               |           |           |           | v20260301 |           |                  |
+| VirtualHubRoute_STATUS                                                                                 |           |           |           | v20260301 |           |                  |
+| VirtualHub_STATUS                                                                                      |           |           |           | v20260301 |           |                  |
+| VirtualHub_Spec                                                                                        |           |           |           | v20260301 |           |                  |
+| VirtualHubsBgpConnection                                                                               |           |           |           | v20260301 |           |                  |
+| VirtualHubsBgpConnection_STATUS                                                                        |           |           |           | v20260301 |           |                  |
+| VirtualHubsBgpConnection_Spec                                                                          |           |           |           | v20260301 |           |                  |
+| VirtualHubsConnectionPolicy                                                                            |           |           |           | v20260301 |           |                  |
+| VirtualHubsConnectionPolicy_STATUS                                                                     |           |           |           | v20260301 |           |                  |
+| VirtualHubsConnectionPolicy_Spec                                                                       |           |           |           | v20260301 |           |                  |
+| VirtualHubsHubRouteTable                                                                               |           |           |           | v20260301 |           |                  |
+| VirtualHubsHubRouteTable_STATUS                                                                        |           |           |           | v20260301 |           |                  |
+| VirtualHubsHubRouteTable_Spec                                                                          |           |           |           | v20260301 |           |                  |
+| VirtualHubsHubVirtualNetworkConnection                                                                 |           |           |           | v20260301 |           |                  |
+| VirtualHubsHubVirtualNetworkConnection_STATUS                                                          |           |           |           | v20260301 |           |                  |
+| VirtualHubsHubVirtualNetworkConnection_Spec                                                            |           |           |           | v20260301 |           |                  |
+| VirtualHubsIpConfiguration                                                                             |           |           |           | v20260301 |           |                  |
+| VirtualHubsIpConfiguration_STATUS                                                                      |           |           |           | v20260301 |           |                  |
+| VirtualHubsIpConfiguration_Spec                                                                        |           |           |           | v20260301 |           |                  |
+| VirtualHubsRouteMap                                                                                    |           |           |           | v20260301 |           |                  |
+| VirtualHubsRouteMap_STATUS                                                                             |           |           |           | v20260301 |           |                  |
+| VirtualHubsRouteMap_Spec                                                                               |           |           |           | v20260301 |           |                  |
+| VirtualHubsRouteTable                                                                                  |           |           |           | v20260301 |           |                  |
+| VirtualHubsRouteTable_STATUS                                                                           |           |           |           | v20260301 |           |                  |
+| VirtualHubsRouteTable_Spec                                                                             |           |           |           | v20260301 |           |                  |
+| VirtualHubsRoutingIntent                                                                               |           |           |           | v20260301 |           |                  |
+| VirtualHubsRoutingIntent_STATUS                                                                        |           |           |           | v20260301 |           |                  |
+| VirtualHubsRoutingIntent_Spec                                                                          |           |           |           | v20260301 |           |                  |
+| VirtualNetworkAppliance                                                                                |           |           |           | v20260301 |           |                  |
+| VirtualNetworkApplianceCapabilityIpVersion                                                             |           |           |           | v20260301 |           |                  |
+| VirtualNetworkApplianceCapabilityIpVersion_STATUS                                                      |           |           |           | v20260301 |           |                  |
+| VirtualNetworkApplianceCapabilityProperties                                                            |           |           |           | v20260301 |           |                  |
+| VirtualNetworkApplianceCapabilityProperties_STATUS                                                     |           |           |           | v20260301 |           |                  |
+| VirtualNetworkApplianceIpConfigurationProperties_STATUS                                                |           |           |           | v20260301 |           |                  |
+| VirtualNetworkApplianceIpConfiguration_STATUS                                                          |           |           |           | v20260301 |           |                  |
+| VirtualNetworkApplianceIpVersionType                                                                   |           |           |           | v20260301 |           |                  |
+| VirtualNetworkApplianceIpVersionType_STATUS                                                            |           |           |           | v20260301 |           |                  |
+| VirtualNetworkAppliancePropertiesFormat                                                                |           |           |           | v20260301 |           |                  |
+| VirtualNetworkAppliancePropertiesFormat_STATUS                                                         |           |           |           | v20260301 |           |                  |
+| VirtualNetworkAppliance_STATUS                                                                         |           |           |           | v20260301 |           |                  |
+| VirtualNetworkAppliance_Spec                                                                           |           |           |           | v20260301 |           |                  |
+| VirtualNetworkAppliancesCapability                                                                     |           |           |           | v20260301 |           |                  |
+| VirtualNetworkAppliancesCapability_STATUS                                                              |           |           |           | v20260301 |           |                  |
+| VirtualNetworkAppliancesCapability_Spec                                                                |           |           |           | v20260301 |           |                  |
+| VirtualNetworkGatewayConnection                                                                        |           |           |           | v20260301 |           |                  |
+| VirtualNetworkGatewayConnectionMode                                                                    |           |           |           | v20260301 |           |                  |
+| VirtualNetworkGatewayConnectionMode_STATUS                                                             |           |           |           | v20260301 |           |                  |
+| VirtualNetworkGatewayConnectionPropertiesFormat                                                        |           |           |           | v20260301 |           |                  |
+| VirtualNetworkGatewayConnectionPropertiesFormat_STATUS                                                 |           |           |           | v20260301 |           |                  |
+| VirtualNetworkGatewayConnectionProtocol                                                                |           |           |           | v20260301 |           |                  |
+| VirtualNetworkGatewayConnectionProtocol_STATUS                                                         |           |           |           | v20260301 |           |                  |
+| VirtualNetworkGatewayConnectionStatus_STATUS                                                           |           |           |           | v20260301 |           |                  |
+| VirtualNetworkGatewayConnectionTunnelProperties                                                        |           |           |           | v20260301 |           |                  |
+| VirtualNetworkGatewayConnectionTunnelProperties_STATUS                                                 |           |           |           | v20260301 |           |                  |
+| VirtualNetworkGatewayConnectionType                                                                    |           |           |           | v20260301 |           |                  |
+| VirtualNetworkGatewayConnectionType_STATUS                                                             |           |           |           | v20260301 |           |                  |
+| VirtualNetworkGatewayConnection_STATUS                                                                 |           |           |           | v20260301 |           |                  |
+| VirtualNetworkGatewayConnection_Spec                                                                   |           |           |           | v20260301 |           |                  |
+| VirtualNetworkGatewaySpec                                                                              |           |           |           | v20260301 |           |                  |
+| VirtualNetworkGateway_STATUS_Connection_SubResourceEmbedded                                            |           |           |           | v20260301 |           |                  |
+| VirtualNetworkSpec                                                                                     |           |           |           | v20260301 |           |                  |
+| VirtualNetworkTap                                                                                      |           |           |           | v20260301 |           |                  |
+| VirtualNetworkTapPropertiesFormat                                                                      |           |           |           | v20260301 |           |                  |
+| VirtualNetworkTapPropertiesFormat_STATUS                                                               |           |           |           | v20260301 |           |                  |
+| VirtualNetworkTapSpec                                                                                  |           |           |           | v20260301 |           |                  |
+| VirtualNetworkTap_STATUS                                                                               |           |           |           | v20260301 |           |                  |
+| VirtualNetworkTap_STATUS_NetworkInterfaces_TapConfiguration_SubResourceEmbedded                        |           |           |           | v20260301 |           |                  |
+| VirtualNetworkTap_Spec                                                                                 |           |           |           | v20260301 |           |                  |
+| VirtualNetwork_STATUS_ServiceGateway_SubResourceEmbedded                                               |           |           |           | v20260301 |           |                  |
+| VirtualRouter                                                                                          |           |           |           | v20260301 |           |                  |
+| VirtualRouterAutoScaleConfiguration                                                                    |           |           |           | v20260301 |           |                  |
+| VirtualRouterAutoScaleConfiguration_STATUS                                                             |           |           |           | v20260301 |           |                  |
+| VirtualRouterPeeringProperties                                                                         |           |           |           | v20260301 |           |                  |
+| VirtualRouterPeeringProperties_STATUS                                                                  |           |           |           | v20260301 |           |                  |
+| VirtualRouterPropertiesFormat                                                                          |           |           |           | v20260301 |           |                  |
+| VirtualRouterPropertiesFormat_STATUS                                                                   |           |           |           | v20260301 |           |                  |
+| VirtualRouter_STATUS                                                                                   |           |           |           | v20260301 |           |                  |
+| VirtualRouter_Spec                                                                                     |           |           |           | v20260301 |           |                  |
+| VirtualRoutersPeering                                                                                  |           |           |           | v20260301 |           |                  |
+| VirtualRoutersPeering_STATUS                                                                           |           |           |           | v20260301 |           |                  |
+| VirtualRoutersPeering_Spec                                                                             |           |           |           | v20260301 |           |                  |
+| VirtualWan                                                                                             |           |           |           | v20260301 |           |                  |
+| VirtualWanProperties                                                                                   |           |           |           | v20260301 |           |                  |
+| VirtualWanProperties_STATUS                                                                            |           |           |           | v20260301 |           |                  |
+| VirtualWan_STATUS                                                                                      |           |           |           | v20260301 |           |                  |
+| VirtualWan_Spec                                                                                        |           |           |           | v20260301 |           |                  |
+| VnetLocalRouteOverrideCriteria                                                                         |           |           |           | v20260301 |           |                  |
+| VnetLocalRouteOverrideCriteria_STATUS                                                                  |           |           |           | v20260301 |           |                  |
+| VnetRoute                                                                                              |           |           |           | v20260301 |           |                  |
+| VnetRoute_STATUS                                                                                       |           |           |           | v20260301 |           |                  |
+| VpnAuthenticationType                                                                                  |           |           |           | v20260301 |           |                  |
+| VpnAuthenticationType_STATUS                                                                           |           |           |           | v20260301 |           |                  |
+| VpnClientConnectionHealth_STATUS                                                                       |           |           |           | v20260301 |           |                  |
+| VpnConnection                                                                                          |           |           |           | v20260301 |           |                  |
+| VpnConnectionProperties                                                                                |           |           |           | v20260301 |           |                  |
+| VpnConnectionProperties_STATUS                                                                         |           |           |           | v20260301 |           |                  |
+| VpnConnectionStatus_STATUS                                                                             |           |           |           | v20260301 |           |                  |
+| VpnConnection_STATUS                                                                                   |           |           |           | v20260301 |           |                  |
+| VpnGateway                                                                                             |           |           |           | v20260301 |           |                  |
+| VpnGatewayIpConfiguration_STATUS                                                                       |           |           |           | v20260301 |           |                  |
+| VpnGatewayNatRule                                                                                      |           |           |           | v20260301 |           |                  |
+| VpnGatewayNatRuleProperties                                                                            |           |           |           | v20260301 |           |                  |
+| VpnGatewayNatRuleProperties_STATUS                                                                     |           |           |           | v20260301 |           |                  |
+| VpnGatewayNatRule_STATUS                                                                               |           |           |           | v20260301 |           |                  |
+| VpnGatewayProperties                                                                                   |           |           |           | v20260301 |           |                  |
+| VpnGatewayProperties_STATUS                                                                            |           |           |           | v20260301 |           |                  |
+| VpnGatewayTunnelingProtocol                                                                            |           |           |           | v20260301 |           |                  |
+| VpnGatewayTunnelingProtocol_STATUS                                                                     |           |           |           | v20260301 |           |                  |
+| VpnGateway_STATUS                                                                                      |           |           |           | v20260301 |           |                  |
+| VpnGateway_Spec                                                                                        |           |           |           | v20260301 |           |                  |
+| VpnGatewaysNatRule                                                                                     |           |           |           | v20260301 |           |                  |
+| VpnGatewaysNatRule_STATUS                                                                              |           |           |           | v20260301 |           |                  |
+| VpnGatewaysNatRule_Spec                                                                                |           |           |           | v20260301 |           |                  |
+| VpnGatewaysVpnConnection                                                                               |           |           |           | v20260301 |           |                  |
+| VpnGatewaysVpnConnection_STATUS                                                                        |           |           |           | v20260301 |           |                  |
+| VpnGatewaysVpnConnection_Spec                                                                          |           |           |           | v20260301 |           |                  |
+| VpnGatewaysVpnConnectionsLinkSharedKey                                                                 |           |           |           | v20260301 |           |                  |
+| VpnGatewaysVpnConnectionsLinkSharedKey_STATUS                                                          |           |           |           | v20260301 |           |                  |
+| VpnGatewaysVpnConnectionsLinkSharedKey_Spec                                                            |           |           |           | v20260301 |           |                  |
+| VpnGateways_VpnConnections_VpnLinkConnections_SharedKey_Name_Spec                                      |           |           |           | v20260301 |           |                  |
+| VpnLinkBgpSettings                                                                                     |           |           |           | v20260301 |           |                  |
+| VpnLinkBgpSettings_STATUS                                                                              |           |           |           | v20260301 |           |                  |
+| VpnLinkConnectionMode                                                                                  |           |           |           | v20260301 |           |                  |
+| VpnLinkConnectionMode_STATUS                                                                           |           |           |           | v20260301 |           |                  |
+| VpnLinkProviderProperties                                                                              |           |           |           | v20260301 |           |                  |
+| VpnLinkProviderProperties_STATUS                                                                       |           |           |           | v20260301 |           |                  |
+| VpnNatRuleMapping                                                                                      |           |           |           | v20260301 |           |                  |
+| VpnNatRuleMapping_STATUS                                                                               |           |           |           | v20260301 |           |                  |
+| VpnNatRuleMode                                                                                         |           |           |           | v20260301 |           |                  |
+| VpnNatRuleMode_STATUS                                                                                  |           |           |           | v20260301 |           |                  |
+| VpnNatRuleType                                                                                         |           |           |           | v20260301 |           |                  |
+| VpnNatRuleType_STATUS                                                                                  |           |           |           | v20260301 |           |                  |
+| VpnPolicyMemberAttributeType                                                                           |           |           |           | v20260301 |           |                  |
+| VpnPolicyMemberAttributeType_STATUS                                                                    |           |           |           | v20260301 |           |                  |
+| VpnServerConfigRadiusClientRootCertificate                                                             |           |           |           | v20260301 |           |                  |
+| VpnServerConfigRadiusClientRootCertificate_STATUS                                                      |           |           |           | v20260301 |           |                  |
+| VpnServerConfigRadiusServerRootCertificate                                                             |           |           |           | v20260301 |           |                  |
+| VpnServerConfigRadiusServerRootCertificate_STATUS                                                      |           |           |           | v20260301 |           |                  |
+| VpnServerConfigVpnClientRevokedCertificate                                                             |           |           |           | v20260301 |           |                  |
+| VpnServerConfigVpnClientRevokedCertificate_STATUS                                                      |           |           |           | v20260301 |           |                  |
+| VpnServerConfigVpnClientRootCertificate                                                                |           |           |           | v20260301 |           |                  |
+| VpnServerConfigVpnClientRootCertificate_STATUS                                                         |           |           |           | v20260301 |           |                  |
+| VpnServerConfiguration                                                                                 |           |           |           | v20260301 |           |                  |
+| VpnServerConfigurationPolicyGroup                                                                      |           |           |           | v20260301 |           |                  |
+| VpnServerConfigurationPolicyGroupMember                                                                |           |           |           | v20260301 |           |                  |
+| VpnServerConfigurationPolicyGroupMember_STATUS                                                         |           |           |           | v20260301 |           |                  |
+| VpnServerConfigurationPolicyGroupProperties                                                            |           |           |           | v20260301 |           |                  |
+| VpnServerConfigurationPolicyGroupProperties_STATUS                                                     |           |           |           | v20260301 |           |                  |
+| VpnServerConfigurationPolicyGroup_STATUS                                                               |           |           |           | v20260301 |           |                  |
+| VpnServerConfigurationProperties                                                                       |           |           |           | v20260301 |           |                  |
+| VpnServerConfigurationProperties_STATUS                                                                |           |           |           | v20260301 |           |                  |
+| VpnServerConfiguration_STATUS                                                                          |           |           |           | v20260301 |           |                  |
+| VpnServerConfiguration_Spec                                                                            |           |           |           | v20260301 |           |                  |
+| VpnServerConfigurationsConfigurationPolicyGroup                                                        |           |           |           | v20260301 |           |                  |
+| VpnServerConfigurationsConfigurationPolicyGroup_STATUS                                                 |           |           |           | v20260301 |           |                  |
+| VpnServerConfigurationsConfigurationPolicyGroup_Spec                                                   |           |           |           | v20260301 |           |                  |
+| VpnSite                                                                                                |           |           |           | v20260301 |           |                  |
+| VpnSiteLink                                                                                            |           |           |           | v20260301 |           |                  |
+| VpnSiteLinkConnection                                                                                  |           |           |           | v20260301 |           |                  |
+| VpnSiteLinkConnectionProperties                                                                        |           |           |           | v20260301 |           |                  |
+| VpnSiteLinkConnectionProperties_STATUS                                                                 |           |           |           | v20260301 |           |                  |
+| VpnSiteLinkConnection_STATUS                                                                           |           |           |           | v20260301 |           |                  |
+| VpnSiteLinkProperties                                                                                  |           |           |           | v20260301 |           |                  |
+| VpnSiteLinkProperties_STATUS                                                                           |           |           |           | v20260301 |           |                  |
+| VpnSiteLink_STATUS                                                                                     |           |           |           | v20260301 |           |                  |
+| VpnSiteProperties                                                                                      |           |           |           | v20260301 |           |                  |
+| VpnSiteProperties_STATUS                                                                               |           |           |           | v20260301 |           |                  |
+| VpnSite_STATUS                                                                                         |           |           |           | v20260301 |           |                  |
+| VpnSite_Spec                                                                                           |           |           |           | v20260301 |           |                  |

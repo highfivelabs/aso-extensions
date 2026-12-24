@@ -415,7 +415,6 @@ func SchedulersPrivateEndpointConnection_SpecGenerator() *rapid.Generator[Schedu
 	genString := rapid.String()
 	operatorSpec := rapid.Ptr(SchedulersPrivateEndpointConnectionOperatorSpecGenerator(), true)
 	privateLinkServiceConnectionState := rapid.Ptr(PrivateLinkServiceConnectionStateGenerator(), true)
-	provisioningState := rapid.Ptr(rapid.String(), true)
 
 	schedulersPrivateEndpointConnection_SpecGenerator = rapid.Custom(func(t *rapid.T) SchedulersPrivateEndpointConnection_Spec {
 		var result SchedulersPrivateEndpointConnection_Spec
@@ -423,7 +422,6 @@ func SchedulersPrivateEndpointConnection_SpecGenerator() *rapid.Generator[Schedu
 		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
 		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
 		result.PrivateLinkServiceConnectionState = privateLinkServiceConnectionState.Draw(t, "PrivateLinkServiceConnectionState")
-		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
 		return result
 	})
 

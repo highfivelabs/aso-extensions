@@ -149,7 +149,6 @@ func AdditionalUnattendContent_STATUSGenerator() gopter.Gen {
 // AddIndependentPropertyGeneratorsForAdditionalUnattendContent_STATUS is a factory method for creating gopter generators
 func AddIndependentPropertyGeneratorsForAdditionalUnattendContent_STATUS(gens map[string]gopter.Gen) {
 	gens["ComponentName"] = gen.PtrOf(gen.OneConstOf(ComponentNames_STATUS_MicrosoftWindowsShellSetup))
-	gens["Content"] = gen.PtrOf(gen.AlphaString())
 	gens["PassName"] = gen.PtrOf(gen.OneConstOf(PassNames_STATUS_OobeSystem))
 	gens["SettingName"] = gen.PtrOf(gen.OneConstOf(SettingNames_STATUS_AutoLogon, SettingNames_STATUS_FirstLogonCommands))
 }
@@ -3035,7 +3034,6 @@ func AddIndependentPropertyGeneratorsForOSProfile_STATUS(gens map[string]gopter.
 	gens["AdminUsername"] = gen.PtrOf(gen.AlphaString())
 	gens["AllowExtensionOperations"] = gen.PtrOf(gen.Bool())
 	gens["ComputerName"] = gen.PtrOf(gen.AlphaString())
-	gens["CustomData"] = gen.PtrOf(gen.AlphaString())
 	gens["RequireGuestProvisionSignal"] = gen.PtrOf(gen.Bool())
 }
 

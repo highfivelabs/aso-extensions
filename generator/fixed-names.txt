@@ -24,3 +24,11 @@ vaults/backupstorageconfig/vaultstorageconfig
 vaults/backupEncryptionConfigs/backupResourceEncryptionConfig
 workspaces/administrators/activeDirectory
 workspaces/sqlAdministrators/activeDirectory
+service/portalsettings/delegation
+service/portalsettings/signin
+service/portalsettings/signup
+sites/networkConfig/virtualNetwork
+sites/slots/networkConfig/virtualNetwork
+clusters/authentications/microsoftEntra
+clusters/authentications/passwordMethod
+networkConfigurations/current

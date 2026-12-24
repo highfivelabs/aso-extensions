@@ -1,0 +1,138 @@
+# Azure Operator Nexus clusters (Microsoft.NetworkCloud, 2026-07-01, the newest
+# stable version): clusters and their managers and key sets, Kubernetes clusters,
+# networks, virtual machines and volumes. Azure Service Operator has none of it
+# (docs/plan.md f135). Owned by a resource group and our Cluster,
+# KubernetesCluster and VirtualMachine.
+#
+# Not here: bareMetalMachines, racks and storageAppliances, which the cluster
+# makes (Azure's specification says it rejects a customer's PUT), and
+# kubernetesVersions, which Azure manages.
+typeFilters:
+  - action: include
+    group: networkcloud
+    version: v20260701
+    because: the newest stable version
+  - action: prune
+    group: networkcloud
+    because: every other version is left alone
+typeTransformers:
+  - name: AccessBridge_Name_Spec
+    group: networkcloud
+    version: v20260701
+    target:
+      name: string
+    because: >-
+      An access bridge's name is one of three (Bastion, PrivateVault, StorageDashboard). ASO's generator
+      keeps such an enum in the storage version, which then imports the API
+      version that imports it, an import cycle (as operationalinsights.yaml
+      says). A string it is; Azure refuses any other name.
+  - group: networkcloud
+    version: v20260701
+    name: AdministrativeCredentials_STATUS
+    property: Password
+    remove: true
+    because: a credential; not shown in the status
+  - group: networkcloud
+    version: v20260701
+    name: ServicePrincipalInformation_STATUS
+    property: Password
+    remove: true
+    because: a credential; not shown in the status
+  - group: networkcloud
+    version: v20260701
+    name: ImageRepositoryCredentials_STATUS
+    property: Password
+    remove: true
+    because: a credential; not shown in the status
+  - group: networkcloud
+    version: v20260701
+    name: VirtualMachineProperties_STATUS
+    property: NetworkDataContent;NetworkData
+    remove: true
+    because: a credential; not shown in the status
+  - group: networkcloud
+    version: v20260701
+    name: VirtualMachineProperties_STATUS
+    property: UserDataContent;UserData
+    remove: true
+    because: a credential; not shown in the status
+groupModelConfiguration:
+  2026-07-01:
+    AccessBridge:
+      $exportAs: AccessBridge
+      $supportedFrom: v0.1.0
+    CloudServicesNetwork:
+      $exportAs: CloudServicesNetwork
+      $supportedFrom: v0.1.0
+    Cluster:
+      $exportAs: Cluster
+      $supportedFrom: v0.1.0
+    Clusters_BareMetalMachineKeySet:
+      $exportAs: ClustersBareMetalMachineKeySet
+      $supportedFrom: v0.1.0
+    Clusters_BmcKeySet:
+      $exportAs: ClustersBmcKeySet
+      $supportedFrom: v0.1.0
+    Clusters_MetricsConfiguration:
+      $exportAs: ClustersMetricsConfiguration
+      $supportedFrom: v0.1.0
+    ClusterManager:
+      $exportAs: ClusterManager
+      $supportedFrom: v0.1.0
+    KubernetesCluster:
+      $exportAs: KubernetesCluster
+      $supportedFrom: v0.1.0
+    KubernetesClusters_AgentPool:
+      $exportAs: KubernetesClustersAgentPool
+      $supportedFrom: v0.1.0
+    KubernetesClusters_Feature:
+      $exportAs: KubernetesClustersFeature
+      $supportedFrom: v0.1.0
+    L2Network:
+      $exportAs: L2Network
+      $supportedFrom: v0.1.0
+    L3Network:
+      $exportAs: L3Network
+      $supportedFrom: v0.1.0
+    TrunkedNetwork:
+      $exportAs: TrunkedNetwork
+      $supportedFrom: v0.1.0
+    VirtualMachine:
+      $exportAs: VirtualMachine
+      $supportedFrom: v0.1.0
+    VirtualMachines_Console:
+      $exportAs: VirtualMachinesConsole
+      $supportedFrom: v0.1.0
+    Volume:
+      $exportAs: Volume
+      $supportedFrom: v0.1.0
+    AdministrativeCredentials:
+      Password:
+        $importSecretMode: required # a device administrator's password
+    ServicePrincipalInformation:
+      Password:
+        $importSecretMode: required # the service principal's password
+    ImageRepositoryCredentials:
+      Password:
+        $importSecretMode: required # the registry's password or token
+    ServiceLoadBalancerBgpPeer:
+      Password:
+        $importSecretMode: required # the peer's password
+    VirtualMachineProperties:
+      NetworkDataContent:
+        $importSecretMode: required # cloud-init data, which may hold a credential
+      UserDataContent:
+        $importSecretMode: required # cloud-init data, which may hold a credential
+      NetworkData:
+        $importSecretMode: required # the same data, under its older name
+      UserData:
+        $importSecretMode: required # the same data, under its older name
+    StorageProfile:
+      VolumeAttachments:
+        $referenceType: arm # our Volume
+    TrunkedNetworkProperties:
+      IsolationDomainIds:
+        $referenceType: arm # our L2IsolationDomain and L3IsolationDomain
+    SshPublicKey:
+      KeyData:
+        $importSecretMode: never # a public key

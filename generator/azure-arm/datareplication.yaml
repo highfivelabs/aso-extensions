@@ -1,0 +1,89 @@
+# Azure Site Recovery's data replication (Microsoft.DataReplication, 2026-05-01,
+# the newest stable version): vaults with their policies, extensions, alerts and
+# protected items, and fabrics with their agents, which move virtual machines to
+# Azure Local. Azure Service Operator has none of it (docs/plan.md f136). Owned by
+# a resource group and our ReplicationVault and ReplicationFabric.
+typeFilters:
+  - action: include
+    group: datareplication
+    version: v20260501
+    because: the newest stable version
+  - action: prune
+    group: datareplication
+    because: every other version is left alone
+typeTransformers:
+  - group: datareplication
+    version: v20260501
+    name: HyperVToAzStackHCIReplicationExtensionModelCustomProperties_STATUS
+    property: StorageAccountSasSecretName
+    remove: true
+    because: may be the token itself; not shown in the status
+  - group: datareplication
+    version: v20260501
+    name: VMwareToAzStackHCIReplicationExtensionModelCustomProperties_STATUS
+    property: StorageAccountSasSecretName
+    remove: true
+    because: may be the token itself; not shown in the status
+groupModelConfiguration:
+  2026-05-01:
+    ReplicationFabric:
+      $exportAs: ReplicationFabric
+      $supportedFrom: v0.1.0
+    ReplicationFabrics_FabricAgent:
+      $exportAs: ReplicationFabricsFabricAgent
+      $supportedFrom: v0.1.0
+    ReplicationVault:
+      $exportAs: ReplicationVault
+      $supportedFrom: v0.1.0
+    ReplicationVaults_AlertSetting:
+      $exportAs: ReplicationVaultsAlertSetting
+      $supportedFrom: v0.1.0
+    ReplicationVaults_PrivateEndpointConnection:
+      $exportAs: ReplicationVaultsPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    ReplicationVaults_ProtectedItem:
+      $exportAs: ReplicationVaultsProtectedItem
+      $supportedFrom: v0.1.0
+    ReplicationVaults_ReplicationExtension:
+      $exportAs: ReplicationVaultsReplicationExtension
+      $supportedFrom: v0.1.0
+    ReplicationVaults_ReplicationPolicy:
+      $exportAs: ReplicationVaultsReplicationPolicy
+      $supportedFrom: v0.1.0
+    PrivateEndpoint:
+      Id:
+        $referenceType: arm # the private endpoint
+    HyperVToAzStackHCINicInput:
+      TargetNetworkId:
+        $referenceType: arm # an Azure Local logical network
+      TestNetworkId:
+        $referenceType: arm # an Azure Local logical network
+    HyperVToAzStackHCIProtectedItemModelCustomProperties:
+      TargetNetworkId:
+        $referenceType: arm # an Azure Local logical network
+      TestNetworkId:
+        $referenceType: arm # an Azure Local logical network
+      RunAsAccountId:
+        $referenceType: arm # the site's run as account
+    HyperVToAzStackHCIReplicationExtensionModelCustomProperties:
+      StorageAccountId:
+        $referenceType: arm # the storage account that holds replicated data
+      StorageAccountSasSecretName:
+        $importSecretMode: optional # named as a secret, described as the token itself
+    VMwareToAzStackHCINicInput:
+      TargetNetworkId:
+        $referenceType: arm # an Azure Local logical network
+      TestNetworkId:
+        $referenceType: arm # an Azure Local logical network
+    VMwareToAzStackHCIProtectedItemModelCustomProperties:
+      TargetNetworkId:
+        $referenceType: arm # an Azure Local logical network
+      TestNetworkId:
+        $referenceType: arm # an Azure Local logical network
+      RunAsAccountId:
+        $referenceType: arm # the site's run as account
+    VMwareToAzStackHCIReplicationExtensionModelCustomProperties:
+      StorageAccountId:
+        $referenceType: arm # the storage account that holds replicated data
+      StorageAccountSasSecretName:
+        $importSecretMode: optional # named as a secret, described as the token itself

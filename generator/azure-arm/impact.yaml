@@ -1,0 +1,35 @@
+# Azure Impact Reporting (Microsoft.Impact, 2026-01-01-preview, the newest
+# version; no stable one): connectors that send alerts to Azure and reports of
+# an impact on a workload. Azure Service Operator has none of it
+# (docs/plan.md f161).
+# In a subscription. Not here: an impact's insights, which the specification
+# says only Azure's administrators may create.
+typeFilters:
+  - action: include
+    group: impact
+    version: v20260101preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f161)
+  - action: prune
+    group: impact
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-01-01-preview:
+    Connector:
+      $exportAs: Connector
+      $supportedFrom: v0.1.0
+    WorkloadImpact:
+      $exportAs: WorkloadImpact
+      $supportedFrom: v0.1.0
+    WorkloadImpactProperties:
+      ImpactedResourceId:
+        $referenceType: arm # the resource affected
+      ArmCorrelationIds:
+        $referenceType: simple # of requests to Azure
+      ImpactGroupId:
+        $referenceType: simple # a name that groups impacts
+    ClientIncidentDetails:
+      ClientIncidentId:
+        $referenceType: simple # an incident in the customer's own system
+    SourceOrTarget:
+      AzureResourceId:
+        $referenceType: arm # a resource at one end

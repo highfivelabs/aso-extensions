@@ -432,14 +432,12 @@ func FileSharesPrivateEndpointConnection_SpecGenerator() *rapid.Generator[FileSh
 	azureName := rapid.String()
 	operatorSpec := rapid.Ptr(FileSharesPrivateEndpointConnectionOperatorSpecGenerator(), true)
 	privateLinkServiceConnectionState := rapid.Ptr(PrivateLinkServiceConnectionStateGenerator(), true)
-	provisioningState := rapid.Ptr(rapid.SampledFrom([]PrivateEndpointConnectionProvisioningState{PrivateEndpointConnectionProvisioningState_Creating, PrivateEndpointConnectionProvisioningState_Deleting, PrivateEndpointConnectionProvisioningState_Failed, PrivateEndpointConnectionProvisioningState_Succeeded}), true)
 
 	fileSharesPrivateEndpointConnection_SpecGenerator = rapid.Custom(func(t *rapid.T) FileSharesPrivateEndpointConnection_Spec {
 		var result FileSharesPrivateEndpointConnection_Spec
 		result.AzureName = azureName.Draw(t, "AzureName")
 		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
 		result.PrivateLinkServiceConnectionState = privateLinkServiceConnectionState.Draw(t, "PrivateLinkServiceConnectionState")
-		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
 		return result
 	})
 

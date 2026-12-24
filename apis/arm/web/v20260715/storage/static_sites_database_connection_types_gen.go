@@ -250,15 +250,6 @@ func (connection *StaticSitesDatabaseConnection_STATUS) ConvertStatusTo(destinat
 	return destination.ConvertStatusFrom(connection)
 }
 
-// Storage version of v20260715.StaticSiteDatabaseConnectionConfigurationFileOverview_STATUS
-// A database connection configuration file
-type StaticSiteDatabaseConnectionConfigurationFileOverview_STATUS struct {
-	Contents    *string                `json:"contents,omitempty"`
-	FileName    *string                `json:"fileName,omitempty"`
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Type        *string                `json:"type,omitempty"`
-}
-
 // Storage version of v20260715.StaticSitesDatabaseConnectionOperatorSpec
 // Details for configuring operator behavior. Fields in this struct are interpreted by the operator directly rather than being passed to Azure
 type StaticSitesDatabaseConnectionOperatorSpec struct {

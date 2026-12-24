@@ -1,0 +1,67 @@
+# Azure Virtual Enclaves (Microsoft.Mission, 2026-04-01, the newest stable
+# version): communities with their endpoints and hubs, virtual enclaves with
+# their endpoints and workloads, connections between them, and approvals. Azure
+# Service Operator has none of it (docs/plan.md f128). Owned by a resource group
+# and our Community and VirtualEnclave; an approval is an extension resource.
+typeFilters:
+  - action: include
+    group: mission
+    version: v20260401
+    because: the newest stable version
+  - action: prune
+    group: mission
+    because: every other version is left alone
+typeTransformers:
+  - group: mission
+    version: v20260401
+    name: ApprovalProperties
+    property: CreatedAt
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: mission
+    version: v20260401
+    name: ApprovalProperties
+    property: StateChangedAt
+    remove: true
+    because: set by Azure; should be marked readOnly
+groupModelConfiguration:
+  2026-04-01:
+    Community:
+      $exportAs: Community
+      $supportedFrom: v0.1.0
+    Communities_CommunityEndpoint:
+      $exportAs: CommunitiesCommunityEndpoint
+      $supportedFrom: v0.1.0
+    Communities_DedicatedHub:
+      $exportAs: CommunitiesDedicatedHub
+      $supportedFrom: v0.1.0
+    Communities_TransitHub:
+      $exportAs: CommunitiesTransitHub
+      $supportedFrom: v0.1.0
+    VirtualEnclafe: # the generator's singular of virtualEnclaves
+      $exportAs: VirtualEnclave
+      $supportedFrom: v0.1.0
+    VirtualEnclaves_EnclaveEndpoint:
+      $exportAs: VirtualEnclavesEnclaveEndpoint
+      $supportedFrom: v0.1.0
+    VirtualEnclaves_Workload:
+      $exportAs: VirtualEnclavesWorkload
+      $supportedFrom: v0.1.0
+    EnclaveConnection:
+      $exportAs: EnclaveConnection
+      $supportedFrom: v0.1.0
+    Approval:
+      $exportAs: Approval
+      $supportedFrom: v0.1.0
+    ApprovalProperties:
+      TicketId:
+        $referenceType: simple # the ticket's number
+    Approver:
+      ApproverEntraId:
+        $referenceType: simple # a person's Microsoft Entra object ID
+    Principal:
+      Id:
+        $referenceType: simple # a Microsoft Entra object ID
+    RoleAssignmentItem:
+      RoleDefinitionId:
+        $referenceType: simple # a role definition's GUID

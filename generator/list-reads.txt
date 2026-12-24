@@ -1,0 +1,11 @@
+# Resources Azure returns only in the list of their siblings: the spec has a
+# PUT for one, and neither a GET nor a HEAD (patch 0090,
+# ASO_GENERATOR_LIST_READS), one spec path a line. The kind is still chosen in
+# generator/azure-arm/ (docs/plan.md f171).
+/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/servers/{serverName}/databases/{databaseName}/dataMaskingPolicies/{dataMaskingPolicyName}/rules/{dataMaskingRuleName}
+/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/configurations/{configurationName}
+/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Advisor/configurations/{configurationName}
+/providers/Microsoft.Intune/locations/{hostName}/androidPolicies/{policyName}/apps/{appName}
+/providers/Microsoft.Intune/locations/{hostName}/androidPolicies/{policyName}/groups/{groupId}
+/providers/Microsoft.Intune/locations/{hostName}/iosPolicies/{policyName}/apps/{appName}
+/providers/Microsoft.Intune/locations/{hostName}/iosPolicies/{policyName}/groups/{groupId}

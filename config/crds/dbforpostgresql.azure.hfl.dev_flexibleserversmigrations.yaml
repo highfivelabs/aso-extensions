@@ -1,0 +1,1039 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: flexibleserversmigrations.dbforpostgresql.azure.hfl.dev
+spec:
+  group: dbforpostgresql.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - dbforpostgresql
+    kind: FlexibleServersMigration
+    listKind: FlexibleServersMigrationList
+    plural: flexibleserversmigrations
+    singular: flexibleserversmigration
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20250801
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /postgresql/resource-manager/Microsoft.DBforPostgreSQL/PostgreSql/stable/2025-08-01/openapi.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforPostgreSQL/flexibleServers/{serverName}/migrations/{migrationName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                pattern: ^[a-z][a-z0-9]*$
+                type: string
+              cancel:
+                description: 'Cancel: Indicates if cancel must be triggered for the
+                  entire migration.'
+                enum:
+                - "False"
+                - "True"
+                type: string
+              dbsToCancelMigrationOn:
+                description: |-
+                  DbsToCancelMigrationOn: When you want to trigger cancel for specific databases set 'triggerCutover' to 'True' and the
+                  names of the specific databases in this array.
+                items:
+                  type: string
+                type: array
+              dbsToMigrate:
+                description: 'DbsToMigrate: Names of databases to migrate.'
+                items:
+                  type: string
+                maxItems: 50
+                type: array
+              dbsToTriggerCutoverOn:
+                description: |-
+                  DbsToTriggerCutoverOn: When you want to trigger cutover for specific databases set 'triggerCutover' to 'True' and the
+                  names of the specific databases in this array.
+                items:
+                  type: string
+                type: array
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              migrateRoles:
+                description: 'MigrateRoles: Indicates if roles and permissions must
+                  be migrated.'
+                enum:
+                - "False"
+                - "True"
+                type: string
+              migrationInstanceResourceReference:
+                description: 'MigrationInstanceResourceReference: Identifier of the
+                  private endpoint migration instance.'
+                properties:
+                  armId:
+                    description: |-
+                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  group:
+                    description: Group is the Kubernetes group of the resource.
+                    type: string
+                  kind:
+                    description: Kind is the Kubernetes kind of the resource.
+                    type: string
+                  name:
+                    description: Name is the Kubernetes name of the resource.
+                    type: string
+                type: object
+              migrationMode:
+                description: 'MigrationMode: Mode used to perform the migration: Online
+                  or Offline.'
+                enum:
+                - Offline
+                - Online
+                type: string
+              migrationOption:
+                description: 'MigrationOption: Supported option for a migration.'
+                enum:
+                - Migrate
+                - Validate
+                - ValidateAndMigrate
+                type: string
+              migrationWindowEndTimeInUtc:
+                description: 'MigrationWindowEndTimeInUtc: End time (UTC) for migration
+                  window.'
+                type: string
+              migrationWindowStartTimeInUtc:
+                description: 'MigrationWindowStartTimeInUtc: Start time (UTC) for
+                  migration window.'
+                type: string
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              overwriteDbsInTarget:
+                description: |-
+                  OverwriteDbsInTarget: Indicates if databases on the target server can be overwritten when already present. If set to
+                  'False', when the migration workflow detects that the database already exists on the target server, it will wait for a
+                  confirmation.
+                enum:
+                - "False"
+                - "True"
+                type: string
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a dbforpostgresql.azure.com/FlexibleServer resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              secretParameters:
+                description: 'SecretParameters: Migration secret parameters.'
+                properties:
+                  adminCredentials:
+                    description: 'AdminCredentials: Credentials of administrator users
+                      for source and target servers.'
+                    properties:
+                      sourceServerPassword:
+                        description: 'SourceServerPassword: Password for the user
+                          of the source server.'
+                        properties:
+                          key:
+                            description: Key is the key in the Kubernetes secret being
+                              referenced
+                            type: string
+                          name:
+                            description: |-
+                              Name is the name of the Kubernetes secret being referenced.
+                              The secret must be in the same namespace as the resource
+                            type: string
+                        required:
+                        - key
+                        - name
+                        type: object
+                      targetServerPassword:
+                        description: 'TargetServerPassword: Password for the user
+                          of the target server.'
+                        properties:
+                          key:
+                            description: Key is the key in the Kubernetes secret being
+                              referenced
+                            type: string
+                          name:
+                            description: |-
+                              Name is the name of the Kubernetes secret being referenced.
+                              The secret must be in the same namespace as the resource
+                            type: string
+                        required:
+                        - key
+                        - name
+                        type: object
+                    required:
+                    - sourceServerPassword
+                    - targetServerPassword
+                    type: object
+                  sourceServerUsername:
+                    description: |-
+                      SourceServerUsername: Gets or sets the name of the user for the source server. This user doesn't need to be an
+                      administrator.
+                    type: string
+                  targetServerUsername:
+                    description: |-
+                      TargetServerUsername: Gets or sets the name of the user for the target server. This user doesn't need to be an
+                      administrator.
+                    type: string
+                required:
+                - adminCredentials
+                type: object
+              setupLogicalReplicationOnSourceDbIfNeeded:
+                description: 'SetupLogicalReplicationOnSourceDbIfNeeded: Indicates
+                  whether to setup logical replication on source server, if needed.'
+                enum:
+                - "False"
+                - "True"
+                type: string
+              sourceDbServerFullyQualifiedDomainName:
+                description: |-
+                  SourceDbServerFullyQualifiedDomainName: Fully qualified domain name (FQDN) or IP address of the source server. This
+                  property is optional. When provided, the migration service will always use it to connect to the source server.
+                type: string
+              sourceDbServerResourceId:
+                description: |-
+                  SourceDbServerResourceId: Identifier of the source database server resource, when 'sourceType' is
+                  'PostgreSQLSingleServer'. For other source types this must be set to ipaddress:port@username or hostname:port@username.
+                type: string
+              sourceType:
+                description: |-
+                  SourceType: Source server type used for the migration: ApsaraDB_RDS, AWS, AWS_AURORA, AWS_EC2, AWS_RDS, AzureVM,
+                  Crunchy_PostgreSQL, Digital_Ocean_Droplets, Digital_Ocean_PostgreSQL, EDB, EDB_Oracle_Server, EDB_PostgreSQL, GCP,
+                  GCP_AlloyDB, GCP_CloudSQL, GCP_Compute, Heroku_PostgreSQL, Huawei_Compute, Huawei_RDS, OnPremises, PostgreSQLCosmosDB,
+                  PostgreSQLFlexibleServer, PostgreSQLSingleServer, or Supabase_PostgreSQL
+                enum:
+                - AWS
+                - AWS_AURORA
+                - AWS_EC2
+                - AWS_RDS
+                - ApsaraDB_RDS
+                - AzureVM
+                - Crunchy_PostgreSQL
+                - Digital_Ocean_Droplets
+                - Digital_Ocean_PostgreSQL
+                - EDB
+                - EDB_Oracle_Server
+                - EDB_PostgreSQL
+                - GCP
+                - GCP_AlloyDB
+                - GCP_CloudSQL
+                - GCP_Compute
+                - Heroku_PostgreSQL
+                - Huawei_Compute
+                - Huawei_RDS
+                - OnPremises
+                - PostgreSQLCosmosDB
+                - PostgreSQLFlexibleServer
+                - PostgreSQLSingleServer
+                - Supabase_PostgreSQL
+                type: string
+              sslMode:
+                description: |-
+                  SslMode: SSL mode used by a migration. Default SSL mode for 'PostgreSQLSingleServer' is 'VerifyFull'. Default SSL mode
+                  for other source types is 'Prefer'.
+                enum:
+                - Prefer
+                - Require
+                - VerifyCA
+                - VerifyFull
+                type: string
+              startDataMigration:
+                description: 'StartDataMigration: Indicates if data migration must
+                  start right away.'
+                enum:
+                - "False"
+                - "True"
+                type: string
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              targetDbServerFullyQualifiedDomainName:
+                description: |-
+                  TargetDbServerFullyQualifiedDomainName: Fully qualified domain name (FQDN) or IP address of the target server. This
+                  property is optional. When provided, the migration service will always use it to connect to the target server.
+                type: string
+              triggerCutover:
+                description: 'TriggerCutover: Indicates if cutover must be triggered
+                  for the entire migration.'
+                enum:
+                - "False"
+                - "True"
+                type: string
+            required:
+            - location
+            - owner
+            type: object
+          status:
+            properties:
+              cancel:
+                description: 'Cancel: Indicates if cancel must be triggered for the
+                  entire migration.'
+                type: string
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              currentStatus:
+                description: 'CurrentStatus: Current status of a migration.'
+                properties:
+                  currentSubStateDetails:
+                    description: 'CurrentSubStateDetails: Current migration sub state
+                      details.'
+                    properties:
+                      currentSubState:
+                        description: 'CurrentSubState: Substate of migration.'
+                        type: string
+                      dbDetails:
+                        additionalProperties:
+                          description: Migration state of a database.
+                          properties:
+                            appliedChanges:
+                              description: 'AppliedChanges: Change Data Capture applied
+                                changes counter.'
+                              type: integer
+                            cdcDeleteCounter:
+                              description: 'CdcDeleteCounter: Change Data Capture
+                                delete counter.'
+                              type: integer
+                            cdcInsertCounter:
+                              description: 'CdcInsertCounter: Change Data Capture
+                                insert counter.'
+                              type: integer
+                            cdcUpdateCounter:
+                              description: 'CdcUpdateCounter: Change Data Capture
+                                update counter.'
+                              type: integer
+                            databaseName:
+                              description: 'DatabaseName: Name of database.'
+                              type: string
+                            endedOn:
+                              description: 'EndedOn: End time of a migration state.'
+                              type: string
+                            fullLoadCompletedTables:
+                              description: 'FullLoadCompletedTables: Number of tables
+                                loaded during the migration of a database.'
+                              type: integer
+                            fullLoadErroredTables:
+                              description: 'FullLoadErroredTables: Number of tables
+                                encountering errors during the migration of a database.'
+                              type: integer
+                            fullLoadLoadingTables:
+                              description: 'FullLoadLoadingTables: Number of tables
+                                loading during the migration of a database.'
+                              type: integer
+                            fullLoadQueuedTables:
+                              description: 'FullLoadQueuedTables: Number of tables
+                                queued for the migration of a database.'
+                              type: integer
+                            incomingChanges:
+                              description: 'IncomingChanges: Change Data Capture incoming
+                                changes counter.'
+                              type: integer
+                            latency:
+                              description: 'Latency: Lag in seconds between source
+                                and target during online phase.'
+                              type: integer
+                            message:
+                              description: 'Message: Error message, if any, for the
+                                migration state.'
+                              type: string
+                            migrationOperation:
+                              description: 'MigrationOperation: Migration operation
+                                of a database.'
+                              type: string
+                            migrationState:
+                              description: 'MigrationState: Migration state of a database.'
+                              type: string
+                            startedOn:
+                              description: 'StartedOn: Start time of a migration state.'
+                              type: string
+                          type: object
+                        type: object
+                      validationDetails:
+                        description: 'ValidationDetails: Details for the validation
+                          for migration.'
+                        properties:
+                          dbLevelValidationDetails:
+                            description: 'DbLevelValidationDetails: Details of server
+                              level validations.'
+                            items:
+                              description: Validation status summary for a database.
+                              properties:
+                                databaseName:
+                                  description: 'DatabaseName: Name of database.'
+                                  type: string
+                                endedOn:
+                                  description: 'EndedOn: End time of a database level
+                                    validation.'
+                                  type: string
+                                startedOn:
+                                  description: 'StartedOn: Start time of a database
+                                    level validation.'
+                                  type: string
+                                summary:
+                                  description: 'Summary: Summary of database level
+                                    validations.'
+                                  items:
+                                    description: Validation summary object.
+                                    properties:
+                                      messages:
+                                        description: 'Messages: Validation messages.'
+                                        items:
+                                          description: Validation message object.
+                                          properties:
+                                            message:
+                                              description: 'Message: Validation message
+                                                string.'
+                                              type: string
+                                            state:
+                                              description: 'State: Severity of validation
+                                                message.'
+                                              type: string
+                                          type: object
+                                        type: array
+                                      state:
+                                        description: 'State: Validation status for
+                                          migration.'
+                                        type: string
+                                      type:
+                                        description: 'Type: Validation type.'
+                                        type: string
+                                    type: object
+                                  type: array
+                              type: object
+                            type: array
+                          serverLevelValidationDetails:
+                            description: 'ServerLevelValidationDetails: Details of
+                              server level validations.'
+                            items:
+                              description: Validation summary object.
+                              properties:
+                                messages:
+                                  description: 'Messages: Validation messages.'
+                                  items:
+                                    description: Validation message object.
+                                    properties:
+                                      message:
+                                        description: 'Message: Validation message
+                                          string.'
+                                        type: string
+                                      state:
+                                        description: 'State: Severity of validation
+                                          message.'
+                                        type: string
+                                    type: object
+                                  type: array
+                                state:
+                                  description: 'State: Validation status for migration.'
+                                  type: string
+                                type:
+                                  description: 'Type: Validation type.'
+                                  type: string
+                              type: object
+                            type: array
+                          status:
+                            description: 'Status: Validation status for migration.'
+                            type: string
+                          validationEndTimeInUtc:
+                            description: 'ValidationEndTimeInUtc: End time (UTC) for
+                              validation.'
+                            type: string
+                          validationStartTimeInUtc:
+                            description: 'ValidationStartTimeInUtc: Start time (UTC)
+                              for validation.'
+                            type: string
+                        type: object
+                    type: object
+                  error:
+                    description: 'Error: Error message, if any, for the migration
+                      state.'
+                    type: string
+                  state:
+                    description: 'State: State of migration.'
+                    type: string
+                type: object
+              dbsToCancelMigrationOn:
+                description: |-
+                  DbsToCancelMigrationOn: When you want to trigger cancel for specific databases set 'triggerCutover' to 'True' and the
+                  names of the specific databases in this array.
+                items:
+                  type: string
+                type: array
+              dbsToMigrate:
+                description: 'DbsToMigrate: Names of databases to migrate.'
+                items:
+                  type: string
+                type: array
+              dbsToTriggerCutoverOn:
+                description: |-
+                  DbsToTriggerCutoverOn: When you want to trigger cutover for specific databases set 'triggerCutover' to 'True' and the
+                  names of the specific databases in this array.
+                items:
+                  type: string
+                type: array
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. E.g.
+                  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
+                type: string
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              migrateRoles:
+                description: 'MigrateRoles: Indicates if roles and permissions must
+                  be migrated.'
+                type: string
+              migrationId:
+                description: 'MigrationId: Identifier of a migration.'
+                type: string
+              migrationInstanceResourceId:
+                description: 'MigrationInstanceResourceId: Identifier of the private
+                  endpoint migration instance.'
+                type: string
+              migrationMode:
+                description: 'MigrationMode: Mode used to perform the migration: Online
+                  or Offline.'
+                type: string
+              migrationOption:
+                description: 'MigrationOption: Supported option for a migration.'
+                type: string
+              migrationWindowEndTimeInUtc:
+                description: 'MigrationWindowEndTimeInUtc: End time (UTC) for migration
+                  window.'
+                type: string
+              migrationWindowStartTimeInUtc:
+                description: 'MigrationWindowStartTimeInUtc: Start time (UTC) for
+                  migration window.'
+                type: string
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              overwriteDbsInTarget:
+                description: |-
+                  OverwriteDbsInTarget: Indicates if databases on the target server can be overwritten when already present. If set to
+                  'False', when the migration workflow detects that the database already exists on the target server, it will wait for a
+                  confirmation.
+                type: string
+              secretParameters:
+                description: 'SecretParameters: Migration secret parameters.'
+                properties:
+                  sourceServerUsername:
+                    description: |-
+                      SourceServerUsername: Gets or sets the name of the user for the source server. This user doesn't need to be an
+                      administrator.
+                    type: string
+                  targetServerUsername:
+                    description: |-
+                      TargetServerUsername: Gets or sets the name of the user for the target server. This user doesn't need to be an
+                      administrator.
+                    type: string
+                type: object
+              setupLogicalReplicationOnSourceDbIfNeeded:
+                description: 'SetupLogicalReplicationOnSourceDbIfNeeded: Indicates
+                  whether to setup logical replication on source server, if needed.'
+                type: string
+              sourceDbServerFullyQualifiedDomainName:
+                description: |-
+                  SourceDbServerFullyQualifiedDomainName: Fully qualified domain name (FQDN) or IP address of the source server. This
+                  property is optional. When provided, the migration service will always use it to connect to the source server.
+                type: string
+              sourceDbServerMetadata:
+                description: 'SourceDbServerMetadata: Metadata of source database
+                  server.'
+                properties:
+                  location:
+                    description: 'Location: Location of database server.'
+                    type: string
+                  sku:
+                    description: |-
+                      Sku: Compute tier and size of the database server. This object is empty for an Azure Database for PostgreSQL single
+                      server.
+                    properties:
+                      name:
+                        description: |-
+                          Name: Compute tier and size of the database server. This object is empty for an Azure Database for PostgreSQL single
+                          server.
+                        type: string
+                      tier:
+                        description: 'Tier: Tier of the compute assigned to a server.'
+                        type: string
+                    type: object
+                  storageMb:
+                    description: 'StorageMb: Storage size (in MB) for database server.'
+                    type: integer
+                  version:
+                    description: 'Version: Major version of PostgreSQL database engine.'
+                    type: string
+                type: object
+              sourceDbServerResourceId:
+                description: |-
+                  SourceDbServerResourceId: Identifier of the source database server resource, when 'sourceType' is
+                  'PostgreSQLSingleServer'. For other source types this must be set to ipaddress:port@username or hostname:port@username.
+                type: string
+              sourceType:
+                description: |-
+                  SourceType: Source server type used for the migration: ApsaraDB_RDS, AWS, AWS_AURORA, AWS_EC2, AWS_RDS, AzureVM,
+                  Crunchy_PostgreSQL, Digital_Ocean_Droplets, Digital_Ocean_PostgreSQL, EDB, EDB_Oracle_Server, EDB_PostgreSQL, GCP,
+                  GCP_AlloyDB, GCP_CloudSQL, GCP_Compute, Heroku_PostgreSQL, Huawei_Compute, Huawei_RDS, OnPremises, PostgreSQLCosmosDB,
+                  PostgreSQLFlexibleServer, PostgreSQLSingleServer, or Supabase_PostgreSQL
+                type: string
+              sslMode:
+                description: |-
+                  SslMode: SSL mode used by a migration. Default SSL mode for 'PostgreSQLSingleServer' is 'VerifyFull'. Default SSL mode
+                  for other source types is 'Prefer'.
+                type: string
+              startDataMigration:
+                description: 'StartDataMigration: Indicates if data migration must
+                  start right away.'
+                type: string
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              targetDbServerFullyQualifiedDomainName:
+                description: |-
+                  TargetDbServerFullyQualifiedDomainName: Fully qualified domain name (FQDN) or IP address of the target server. This
+                  property is optional. When provided, the migration service will always use it to connect to the target server.
+                type: string
+              targetDbServerMetadata:
+                description: 'TargetDbServerMetadata: Metadata of target database
+                  server.'
+                properties:
+                  location:
+                    description: 'Location: Location of database server.'
+                    type: string
+                  sku:
+                    description: |-
+                      Sku: Compute tier and size of the database server. This object is empty for an Azure Database for PostgreSQL single
+                      server.
+                    properties:
+                      name:
+                        description: |-
+                          Name: Compute tier and size of the database server. This object is empty for an Azure Database for PostgreSQL single
+                          server.
+                        type: string
+                      tier:
+                        description: 'Tier: Tier of the compute assigned to a server.'
+                        type: string
+                    type: object
+                  storageMb:
+                    description: 'StorageMb: Storage size (in MB) for database server.'
+                    type: integer
+                  version:
+                    description: 'Version: Major version of PostgreSQL database engine.'
+                    type: string
+                type: object
+              targetDbServerResourceId:
+                description: 'TargetDbServerResourceId: Identifier of the target database
+                  server resource.'
+                type: string
+              triggerCutover:
+                description: 'TriggerCutover: Indicates if cutover must be triggered
+                  for the entire migration.'
+                type: string
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+        - fieldPath: .spec.cancel
+          message: 'spec.cancel cannot be changed, added or removed after create:
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.cancel) ==
+            has(oldSelf.spec.cancel) && (!has(self.spec.cancel) || self.spec.cancel
+            == oldSelf.spec.cancel))'
+        - fieldPath: .spec.dbsToCancelMigrationOn
+          message: 'spec.dbsToCancelMigrationOn cannot be changed, added or removed
+            after create: this kind is sent to Azure once, and deleting the object
+            deletes what it made'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.dbsToCancelMigrationOn)
+            == has(oldSelf.spec.dbsToCancelMigrationOn) && (!has(self.spec.dbsToCancelMigrationOn)
+            || self.spec.dbsToCancelMigrationOn == oldSelf.spec.dbsToCancelMigrationOn))'
+        - fieldPath: .spec.dbsToMigrate
+          message: 'spec.dbsToMigrate cannot be changed, added or removed after create:
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.dbsToMigrate)
+            == has(oldSelf.spec.dbsToMigrate) && (!has(self.spec.dbsToMigrate) ||
+            self.spec.dbsToMigrate == oldSelf.spec.dbsToMigrate))'
+        - fieldPath: .spec.dbsToTriggerCutoverOn
+          message: 'spec.dbsToTriggerCutoverOn cannot be changed, added or removed
+            after create: this kind is sent to Azure once, and deleting the object
+            deletes what it made'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.dbsToTriggerCutoverOn)
+            == has(oldSelf.spec.dbsToTriggerCutoverOn) && (!has(self.spec.dbsToTriggerCutoverOn)
+            || self.spec.dbsToTriggerCutoverOn == oldSelf.spec.dbsToTriggerCutoverOn))'
+        - fieldPath: .spec.location
+          message: 'spec.location cannot be changed, added or removed after create:
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.location)
+            == has(oldSelf.spec.location) && (!has(self.spec.location) || self.spec.location
+            == oldSelf.spec.location))'
+        - fieldPath: .spec.migrateRoles
+          message: 'spec.migrateRoles cannot be changed, added or removed after create:
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.migrateRoles)
+            == has(oldSelf.spec.migrateRoles) && (!has(self.spec.migrateRoles) ||
+            self.spec.migrateRoles == oldSelf.spec.migrateRoles))'
+        - fieldPath: .spec.migrationInstanceResourceReference
+          message: 'spec.migrationInstanceResourceReference cannot be changed, added
+            or removed after create: this kind is sent to Azure once, and deleting
+            the object deletes what it made'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.migrationInstanceResourceReference)
+            == has(oldSelf.spec.migrationInstanceResourceReference) && (!has(self.spec.migrationInstanceResourceReference)
+            || self.spec.migrationInstanceResourceReference == oldSelf.spec.migrationInstanceResourceReference))'
+        - fieldPath: .spec.migrationMode
+          message: 'spec.migrationMode cannot be changed, added or removed after create:
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.migrationMode)
+            == has(oldSelf.spec.migrationMode) && (!has(self.spec.migrationMode) ||
+            self.spec.migrationMode == oldSelf.spec.migrationMode))'
+        - fieldPath: .spec.migrationOption
+          message: 'spec.migrationOption cannot be changed, added or removed after
+            create: this kind is sent to Azure once, and deleting the object deletes
+            what it made'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.migrationOption)
+            == has(oldSelf.spec.migrationOption) && (!has(self.spec.migrationOption)
+            || self.spec.migrationOption == oldSelf.spec.migrationOption))'
+        - fieldPath: .spec.migrationWindowEndTimeInUtc
+          message: 'spec.migrationWindowEndTimeInUtc cannot be changed, added or removed
+            after create: this kind is sent to Azure once, and deleting the object
+            deletes what it made'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.migrationWindowEndTimeInUtc)
+            == has(oldSelf.spec.migrationWindowEndTimeInUtc) && (!has(self.spec.migrationWindowEndTimeInUtc)
+            || self.spec.migrationWindowEndTimeInUtc == oldSelf.spec.migrationWindowEndTimeInUtc))'
+        - fieldPath: .spec.migrationWindowStartTimeInUtc
+          message: 'spec.migrationWindowStartTimeInUtc cannot be changed, added or
+            removed after create: this kind is sent to Azure once, and deleting the
+            object deletes what it made'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.migrationWindowStartTimeInUtc)
+            == has(oldSelf.spec.migrationWindowStartTimeInUtc) && (!has(self.spec.migrationWindowStartTimeInUtc)
+            || self.spec.migrationWindowStartTimeInUtc == oldSelf.spec.migrationWindowStartTimeInUtc))'
+        - fieldPath: .spec.overwriteDbsInTarget
+          message: 'spec.overwriteDbsInTarget cannot be changed, added or removed
+            after create: this kind is sent to Azure once, and deleting the object
+            deletes what it made'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.overwriteDbsInTarget)
+            == has(oldSelf.spec.overwriteDbsInTarget) && (!has(self.spec.overwriteDbsInTarget)
+            || self.spec.overwriteDbsInTarget == oldSelf.spec.overwriteDbsInTarget))'
+        - fieldPath: .spec.secretParameters
+          message: 'spec.secretParameters cannot be changed, added or removed after
+            create: this kind is sent to Azure once, and deleting the object deletes
+            what it made'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.secretParameters)
+            == has(oldSelf.spec.secretParameters) && (!has(self.spec.secretParameters)
+            || self.spec.secretParameters == oldSelf.spec.secretParameters))'
+        - fieldPath: .spec.setupLogicalReplicationOnSourceDbIfNeeded
+          message: 'spec.setupLogicalReplicationOnSourceDbIfNeeded cannot be changed,
+            added or removed after create: this kind is sent to Azure once, and deleting
+            the object deletes what it made'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.setupLogicalReplicationOnSourceDbIfNeeded)
+            == has(oldSelf.spec.setupLogicalReplicationOnSourceDbIfNeeded) && (!has(self.spec.setupLogicalReplicationOnSourceDbIfNeeded)
+            || self.spec.setupLogicalReplicationOnSourceDbIfNeeded == oldSelf.spec.setupLogicalReplicationOnSourceDbIfNeeded))'
+        - fieldPath: .spec.sourceDbServerFullyQualifiedDomainName
+          message: 'spec.sourceDbServerFullyQualifiedDomainName cannot be changed,
+            added or removed after create: this kind is sent to Azure once, and deleting
+            the object deletes what it made'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.sourceDbServerFullyQualifiedDomainName)
+            == has(oldSelf.spec.sourceDbServerFullyQualifiedDomainName) && (!has(self.spec.sourceDbServerFullyQualifiedDomainName)
+            || self.spec.sourceDbServerFullyQualifiedDomainName == oldSelf.spec.sourceDbServerFullyQualifiedDomainName))'
+        - fieldPath: .spec.sourceDbServerResourceId
+          message: 'spec.sourceDbServerResourceId cannot be changed, added or removed
+            after create: this kind is sent to Azure once, and deleting the object
+            deletes what it made'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.sourceDbServerResourceId)
+            == has(oldSelf.spec.sourceDbServerResourceId) && (!has(self.spec.sourceDbServerResourceId)
+            || self.spec.sourceDbServerResourceId == oldSelf.spec.sourceDbServerResourceId))'
+        - fieldPath: .spec.sourceType
+          message: 'spec.sourceType cannot be changed, added or removed after create:
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.sourceType)
+            == has(oldSelf.spec.sourceType) && (!has(self.spec.sourceType) || self.spec.sourceType
+            == oldSelf.spec.sourceType))'
+        - fieldPath: .spec.sslMode
+          message: 'spec.sslMode cannot be changed, added or removed after create:
+            this kind is sent to Azure once, and deleting the object deletes what
+            it made'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.sslMode) ==
+            has(oldSelf.spec.sslMode) && (!has(self.spec.sslMode) || self.spec.sslMode
+            == oldSelf.spec.sslMode))'
+        - fieldPath: .spec.startDataMigration
+          message: 'spec.startDataMigration cannot be changed, added or removed after
+            create: this kind is sent to Azure once, and deleting the object deletes
+            what it made'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.startDataMigration)
+            == has(oldSelf.spec.startDataMigration) && (!has(self.spec.startDataMigration)
+            || self.spec.startDataMigration == oldSelf.spec.startDataMigration))'
+        - fieldPath: .spec.targetDbServerFullyQualifiedDomainName
+          message: 'spec.targetDbServerFullyQualifiedDomainName cannot be changed,
+            added or removed after create: this kind is sent to Azure once, and deleting
+            the object deletes what it made'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.targetDbServerFullyQualifiedDomainName)
+            == has(oldSelf.spec.targetDbServerFullyQualifiedDomainName) && (!has(self.spec.targetDbServerFullyQualifiedDomainName)
+            || self.spec.targetDbServerFullyQualifiedDomainName == oldSelf.spec.targetDbServerFullyQualifiedDomainName))'
+        - fieldPath: .spec.triggerCutover
+          message: 'spec.triggerCutover cannot be changed, added or removed after
+            create: this kind is sent to Azure once, and deleting the object deletes
+            what it made'
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || (has(self.spec) && has(self.spec.triggerCutover)
+            == has(oldSelf.spec.triggerCutover) && (!has(self.spec.triggerCutover)
+            || self.spec.triggerCutover == oldSelf.spec.triggerCutover))'
+    served: true
+    storage: true
+    subresources:
+      status: {}

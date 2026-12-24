@@ -37,7 +37,7 @@ func (filter *RouteFilter_Spec) GetType() string {
 // Route Filter Resource.
 type RouteFilterPropertiesFormat struct {
 	// Rules: Collection of RouteFilterRules contained within a route filter.
-	Rules []RouteFilterRule `json:"rules,omitempty"`
+	Rules []RouteFilterRule `conversion:"noarmconversion" json:"rules,omitempty"`
 }
 
 // Route Filter Rule Resource.

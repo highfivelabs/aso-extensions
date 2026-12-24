@@ -1,0 +1,61 @@
+diff --git a/v2/tools/generator/internal/codegen/pipeline/determine_resource_ownership.go b/v2/tools/generator/internal/codegen/pipeline/determine_resource_ownership.go
+index d8398b0..506931b 100644
+--- a/v2/tools/generator/internal/codegen/pipeline/determine_resource_ownership.go
++++ b/v2/tools/generator/internal/codegen/pipeline/determine_resource_ownership.go
+@@ -209,7 +209,12 @@ func (o *ownershipStage) updateChildResourceDefinitionsWithOwner(
+ 
+ 	for _, typeName := range childResourceTypeNames {
+ 		// Use the singular form of the name
+-		typeName = typeName.Singular()
++		// Modified by High Five Labs: only where a resource has that name. The extractor has made the name singular
++		// already, and a second time can give another word (Edge's configTemplateMetadatas is a ConfigTemplateMetadata,
++		// whose singular would be ConfigTemplateMetadatum).
++		if singular := typeName.Singular(); updatedDefs.Contains(singular) || o.definitions.Contains(singular) {
++			typeName = singular
++		}
+ 
+ 		// Confirm the child type really exists by finding its definition.
+ 		// Look in updatedDefs first, as we may have already modified it
+diff --git a/v2/tools/generator/internal/codegen/pipeline/ownership_singular_name_test.go b/v2/tools/generator/internal/codegen/pipeline/ownership_singular_name_test.go
+new file mode 100644
+index 0000000..054e154
+--- /dev/null
++++ b/v2/tools/generator/internal/codegen/pipeline/ownership_singular_name_test.go
+@@ -0,0 +1,37 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++package pipeline
++
++import (
++	"testing"
++
++	. "github.com/onsi/gomega"
++
++	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/astmodel"
++	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/config"
++)
++
++// Modified by High Five Labs: a child whose singular name has another singular form (Metadata, Metadatum) gets its
++// owner.
++func Test_UpdateChildResourceDefinitionsWithOwner_WhenNameIsSingularAlready_SetsOwner(t *testing.T) {
++	t.Parallel()
++	g := NewGomegaWithT(t)
++
++	ownerName := astmodel.MakeInternalTypeName(pr, "ConfigTemplate")
++	childName := astmodel.MakeInternalTypeName(pr, "ConfigTemplates_ConfigTemplateMetadata")
++	child := astmodel.MakeTypeDefinition(childName, astmodel.NewResourceType(nil, nil))
++	defs := make(astmodel.TypeDefinitionSet)
++	defs.Add(child)
++
++	updated := make(astmodel.TypeDefinitionSet)
++	stage := newOwnershipStage(config.NewConfiguration(), defs)
++	err := stage.updateChildResourceDefinitionsWithOwner([]astmodel.InternalTypeName{childName}, ownerName, updated)
++	g.Expect(err).NotTo(HaveOccurred())
++
++	resource, ok := astmodel.AsResourceType(updated[childName].Type())
++	g.Expect(ok).To(BeTrue())
++	g.Expect(resource.Owner()).To(Equal(ownerName))
++}

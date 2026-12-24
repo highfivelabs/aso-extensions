@@ -29,6 +29,8 @@ WorkspacesSecurityAlertPolicyExtension: Object (0 properties)
 
 WorkspacesSqlAdministratorExtension: Object (0 properties)
 
+WorkspacesSqlDatabaseExtension: Object (0 properties)
+
 WorkspacesSqlPoolExtension: Object (0 properties)
 
 WorkspacesSqlPoolsAuditingSettingExtension: Object (0 properties)
@@ -45,9 +47,13 @@ WorkspacesSqlPoolsMaintenanceWindowExtension: Object (0 properties)
 
 WorkspacesSqlPoolsSecurityAlertPolicyExtension: Object (0 properties)
 
+WorkspacesSqlPoolsSensitivityLabelExtension: Object (0 properties)
+
 WorkspacesSqlPoolsTransparentDataEncryptionExtension: Object (0 properties)
 
 WorkspacesSqlPoolsVulnerabilityAssessmentExtension: Object (0 properties)
+
+WorkspacesSqlPoolsVulnerabilityAssessmentsBaselineExtension: Object (0 properties)
 
 WorkspacesSqlPoolsWorkloadGroupClassifierExtension: Object (0 properties)
 

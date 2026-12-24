@@ -23,28 +23,14 @@ func (s appSettings) object() genruntime.ARMOwnedMetaObject { return s.SitesConf
 
 func (s appSettings) setID(id string) { s.Status.Id = id }
 
+func (s appSettings) id(ownerID string) (string, error) { return appSection(ownerID, s.AzureName()) }
+
 func (s appSettings) reconcile(ctx context.Context, log logr.Logger, c *webconfig.Client, id string, v values, observe bool) error {
-	desired := make(map[string]string, len(s.Spec.Settings))
-	for _, setting := range s.Spec.Settings {
-		value, err := v.value(setting.Name, setting.Value, setting.ValueFromSecret, setting.ValueFromConfig, setting.Template)
-		if err != nil {
-			return err
-		}
-		desired[setting.Name] = value
+	names, err := reconcileSettings(ctx, log, c, c.ListAppSettings, id, s.Spec.Settings, v, observe)
+	if names != nil {
+		s.Status.Names = names
 	}
-	current, err := c.ListAppSettings(ctx, id)
-	if err != nil {
-		return err
-	}
-	if observe {
-		s.Status.Names = sortedKeys(current)
-		return policy.Drifted(changedSettings("spec.settings", current, desired)...)
-	}
-	if maps.Equal(current, desired) {
-		return nil
-	}
-	log.V(0).Info("Writing the app settings", "names", sortedKeys(desired))
-	return c.PutAppSettings(ctx, id, desired)
+	return err
 }
 
 func (s appSettings) read(ctx context.Context, c *webconfig.Client, id string) error {
@@ -54,6 +40,73 @@ func (s appSettings) read(ctx context.Context, c *webconfig.Client, id string) e
 	}
 	s.Status.Names = sortedKeys(current)
 	return nil
+}
+
+// staticSiteAppSettings is a StaticSitesConfigAppSettings as a section.
+type staticSiteAppSettings struct {
+	*webv1.StaticSitesConfigAppSettings
+}
+
+func (s staticSiteAppSettings) object() genruntime.ARMOwnedMetaObject {
+	return s.StaticSitesConfigAppSettings
+}
+
+func (s staticSiteAppSettings) setID(id string) { s.Status.Id = id }
+
+func (s staticSiteAppSettings) id(ownerID string) (string, error) {
+	return staticSiteSection(ownerID, s.Spec.BuildName, s.AzureName())
+}
+
+func (s staticSiteAppSettings) reconcile(ctx context.Context, log logr.Logger, c *webconfig.Client, id string, v values, observe bool) error {
+	names, err := reconcileSettings(ctx, log, c, c.ListStaticSiteAppSettings, id, s.Spec.Settings, v, observe)
+	if names != nil {
+		s.Status.Names = names
+	}
+	return err
+}
+
+func (s staticSiteAppSettings) read(ctx context.Context, c *webconfig.Client, id string) error {
+	current, err := c.ListStaticSiteAppSettings(ctx, id)
+	if err != nil {
+		return err
+	}
+	s.Status.Names = sortedKeys(current)
+	return nil
+}
+
+// reconcileSettings reads the app settings of the section id with list and
+// PUTs the desired set when it differs. When it only observes, it returns the
+// names Azure has, and what differs as an error.
+func reconcileSettings(
+	ctx context.Context,
+	log logr.Logger,
+	c *webconfig.Client,
+	list func(context.Context, string) (map[string]string, error),
+	id string,
+	settings []webv1.AppSetting,
+	v values,
+	observe bool,
+) ([]string, error) {
+	desired := make(map[string]string, len(settings))
+	for _, setting := range settings {
+		value, err := v.value(setting.Name, setting.Value, setting.ValueFromSecret, setting.ValueFromConfig, setting.Template)
+		if err != nil {
+			return nil, err
+		}
+		desired[setting.Name] = value
+	}
+	current, err := list(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+	if observe {
+		return sortedKeys(current), policy.Drifted(changedSettings("spec.settings", current, desired)...)
+	}
+	if maps.Equal(current, desired) {
+		return nil, nil
+	}
+	log.V(0).Info("Writing the app settings", "names", sortedKeys(desired))
+	return nil, c.PutAppSettings(ctx, id, desired)
 }
 
 // connectionStrings is a SitesConfigConnectionStrings as a section.
@@ -66,6 +119,10 @@ func (s connectionStrings) object() genruntime.ARMOwnedMetaObject {
 }
 
 func (s connectionStrings) setID(id string) { s.Status.Id = id }
+
+func (s connectionStrings) id(ownerID string) (string, error) {
+	return appSection(ownerID, s.AzureName())
+}
 
 func (s connectionStrings) reconcile(ctx context.Context, log logr.Logger, c *webconfig.Client, id string, v values, observe bool) error {
 	desired := make(map[string]webconfig.ConnectionString, len(s.Spec.ConnectionStrings))

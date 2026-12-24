@@ -2,6 +2,46 @@
 # has no kind, so the owner kind the generator names is served by nobody
 # (patches/azure-service-operator/0041, ASO_GENERATOR_ARMID_OWNERS; a CEL
 # rule). A scale set instance is made by its scale set, not declared
-# (docs/plan.md f98).
+# (docs/plan.md f98). A billing account, a department and an enrollment account
+# come from an agreement, not a PUT (f141).
 Microsoft.Compute/virtualMachineScaleSets/virtualMachines/runCommands
 Microsoft.Compute/virtualMachineScaleSets/virtualMachines/diagnosticRunCommands
+Microsoft.Billing/billingAccounts/associatedTenants
+Microsoft.Billing/billingAccounts/billingProfiles
+Microsoft.Billing/billingAccounts/billingRoleAssignments
+Microsoft.Billing/billingAccounts/departments/billingRoleAssignments
+Microsoft.Billing/billingAccounts/enrollmentAccounts/billingRoleAssignments
+# A database watcher is ASO's: read by name, it would need the manager to list and
+# watch another API group (f142).
+Microsoft.DatabaseWatcher/watchers/alertRuleResources
+# A database's vulnerability assessment is ASO's: read by name, it would need the
+# manager to list and watch another kind (f144).
+Microsoft.Sql/servers/databases/vulnerabilityAssessments/rules/baselines
+# Our Dapr component is a kind of an older API version, whose name the generator does not
+# connect with the newer version's child (docs/plan.md f49), so this owner has a kind and
+# still has to be given by its ARM ID.
+Microsoft.App/managedEnvironments/daprComponents/resiliencyPolicies
+# An Azure Monitor workspace is ASO's Account: read by name, it would need the
+# manager to list and watch another API group (f148).
+Microsoft.Monitor/accounts/issues
+Microsoft.Monitor/accounts/metricsContainers
+Microsoft.Billing/billingAccounts/policies
+Microsoft.Billing/billingAccounts/customers/policies
+Microsoft.Billing/billingAccounts/billingProfiles/customers/policies
+Microsoft.Billing/billingAccounts/billingSubscriptionAliases
+# An AI Search service and an email domain are ASO's: as a workspace above.
+Microsoft.Search/searchServices/privateEndpointConnections
+Microsoft.Search/searchServices/sharedPrivateLinkResources
+Microsoft.Communication/communicationServices/smtpUsernames
+Microsoft.Communication/emailServices/domains/suppressionLists
+# A private link service is ASO's: read by name, the manager would need one more rule.
+Microsoft.Network/privateLinkServices/privateEndpointConnections
+Microsoft.EventGrid/domains/privateEndpointConnections
+Microsoft.EventGrid/topics/privateEndpointConnections
+Microsoft.ProviderHub/providerRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/endpoints
+Microsoft.ProviderHub/providerRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/skus
+Microsoft.ProviderHub/providerRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/endpoints
+Microsoft.ProviderHub/providerRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/skus
+Microsoft.ApiManagement/service/groups/users
+# An extension of an instance of a scale set, as its run commands (docs/plan.md f168).
+Microsoft.Compute/virtualMachineScaleSets/virtualMachines/extensions

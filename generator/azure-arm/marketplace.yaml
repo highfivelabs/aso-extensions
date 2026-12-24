@@ -1,0 +1,26 @@
+# Private Azure Marketplace (Microsoft.Marketplace, 2025-01-01, the newest
+# stable version): a tenant's private store,
+# its collections and their offers. Azure Service Operator has none of it (docs/plan.md f140).
+# The tenant's; children are owned by our PrivateStore and its collection.
+#
+# Not here: requestApprovals and adminRequestApprovals, which are requests with no
+# DELETE.
+typeFilters:
+  - action: include
+    group: marketplace
+    version: v20250101
+    because: the newest stable version
+  - action: prune
+    group: marketplace
+    because: every other version is left alone
+groupModelConfiguration:
+  2025-01-01:
+    PrivateStore:
+      $exportAs: PrivateStore
+      $supportedFrom: v0.1.0
+    PrivateStores_Collection:
+      $exportAs: PrivateStoresCollection
+      $supportedFrom: v0.1.0
+    PrivateStores_Collections_Offer:
+      $exportAs: PrivateStoresCollectionsOffer
+      $supportedFrom: v0.1.0

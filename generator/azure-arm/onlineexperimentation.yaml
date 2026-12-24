@@ -1,0 +1,22 @@
+# Online experimentation workspaces (Microsoft.OnlineExperimentation,
+# 2025-08-01-preview, the newest version; no stable one). Azure Service Operator has none of it
+# (docs/plan.md f162). Owned by a resource group and our Workspace.
+typeFilters:
+  - action: include
+    group: onlineexperimentation
+    version: v20250801preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f162)
+  - action: prune
+    group: onlineexperimentation
+    because: every other version is left alone
+groupModelConfiguration:
+  2025-08-01-preview:
+    Workspace:
+      $exportAs: Workspace
+      $supportedFrom: v0.1.0
+    Workspaces_PrivateEndpointConnection:
+      $exportAs: WorkspacesPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    KeyEncryptionKeyIdentity:
+      FederatedClientId:
+        $referenceType: simple # a Microsoft Entra application

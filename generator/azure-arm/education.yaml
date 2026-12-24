@@ -1,0 +1,31 @@
+# Azure Education Hub: a course's lab, on an invoice section of a billing
+# account, and its students with their budgets (Microsoft.Education,
+# 2021-12-01-preview, the newest version; no stable one). Azure Service Operator has none of it
+# (docs/plan.md f166). Owned by an invoice section
+# and our Lab.
+typeFilters:
+  - action: include
+    group: education
+    version: v20211201preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f166)
+  - action: prune
+    group: education
+    because: every other version is left alone
+typeTransformers:
+  - group: education
+    version: v20211201preview
+    name: LabProperties_STATUS
+    property: InvitationCode
+    remove: true
+    because: the code that lets a person into the lab; not shown in the status
+groupModelConfiguration:
+  2021-12-01-preview:
+    Lab:
+      $exportAs: Lab
+      $supportedFrom: v0.1.0
+    Labs_Student:
+      $exportAs: LabsStudent
+      $supportedFrom: v0.1.0
+    StudentProperties:
+      SubscriptionAlias:
+        $referenceType: simple # a name

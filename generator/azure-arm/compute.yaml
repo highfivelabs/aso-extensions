@@ -1,5 +1,134 @@
 typeTransformers:
   - group: compute
+    version: v20260401
+    name: VirtualMachineRunCommandProperties_STATUS
+    property: ProtectedParameters
+    remove: true
+    because: a credential; not shown in the status
+  - group: compute
+    version: v20220301
+    name: VirtualMachineRunCommandProperties_STATUS
+    property: ProtectedParameters
+    remove: true
+    because: a credential; not shown in the status
+  - group: compute
+    version: v20250401
+    name: VirtualMachineExtensionProperties_STATUS
+    property: ProtectedSettings
+    remove: true
+    because: a credential; not shown in the status
+  - group: compute
+    version: v20250401
+    name: AdditionalUnattendContent_STATUS
+    property: Content
+    remove: true
+    because: may hold a password (the AutoLogon setting)
+  - group: compute
+    version: v20260401
+    name: VirtualMachineExtensionProperties
+    property: ProtectedSettings
+    target:
+      map:
+        key:
+          name: string
+        value:
+          name: string
+    because: a credential, read from a Secret, as ASO has a scale set extension's
+  - group: compute
+    version: v20260401
+    name: VirtualMachineExtensionProperties_STATUS
+    property: ProtectedSettings
+    remove: true
+    because: a credential; not shown in the status
+  - group: compute
+    version: v20260401
+    name: VirtualMachineRunCommandProperties_STATUS
+    property: OutputBlobUri
+    remove: true
+    because: may hold a SAS token (HFL-1765)
+  - group: compute
+    version: v20260401
+    name: VirtualMachineRunCommandProperties_STATUS
+    property: ErrorBlobUri
+    remove: true
+    because: may hold a SAS token (HFL-1765)
+  - group: compute
+    version: v20260401
+    name: VirtualMachineRunCommandScriptSource_STATUS
+    property: ScriptUri
+    remove: true
+    because: may hold a SAS token (HFL-1765)
+  - group: compute
+    version: v20220301
+    name: VirtualMachineRunCommandProperties_STATUS
+    property: OutputBlobUri
+    remove: true
+    because: may hold a SAS token (HFL-1765)
+  - group: compute
+    version: v20220301
+    name: VirtualMachineRunCommandProperties_STATUS
+    property: ErrorBlobUri
+    remove: true
+    because: may hold a SAS token (HFL-1765)
+  - group: compute
+    version: v20220301
+    name: VirtualMachineRunCommandScriptSource_STATUS
+    property: ScriptUri
+    remove: true
+    because: may hold a SAS token (HFL-1765)
+  - group: compute
+    version: v20260303
+    name: ScriptSource_STATUS
+    property: ScriptLink
+    remove: true
+    because: may hold a SAS token (HFL-1765)
+  - group: compute
+    version: v20250401
+    name: OSProfile_STATUS
+    property: CustomData
+    remove: true
+    because: a credential; not shown in the status (HFL-1765)
+  - group: compute
+    version: v20260401
+    name: VirtualMachineRunCommandProperties_STATUS
+    property: RunAsPassword
+    remove: true
+    because: a credential; not shown in the status (HFL-1765)
+  - group: compute
+    version: v20220301
+    name: VirtualMachineRunCommandProperties_STATUS
+    property: RunAsPassword
+    remove: true
+    because: a credential; not shown in the status (HFL-1765)
+  - group: compute
+    version: v20241104
+    name: CloudServiceExtensionProperties
+    property: ProtectedSettings
+    target:
+      name: string
+      optional: true
+    because: an XML document, as Azure's examples send it; the spec calls it an object
+  - group: compute
+    version: v20241104
+    name: CloudServiceExtensionProperties;CloudServiceExtensionProperties_STATUS
+    property: Settings
+    target:
+      name: string
+      optional: true
+    because: an XML document, as Azure's examples send it; the spec calls it an object
+  - group: compute
+    version: v20241104
+    name: CloudServiceProperties_STATUS
+    property: PackageUrl;ConfigurationUrl;Configuration
+    remove: true
+    because: a credential; not shown in the status
+  - group: compute
+    version: v20241104
+    name: CloudServiceExtensionProperties_STATUS
+    property: ProtectedSettings
+    remove: true
+    because: a credential; not shown in the status
+  - group: compute
     version: v20250401
     name: HardwareProfile
     property: VmSize
@@ -8,6 +137,14 @@ typeTransformers:
       optional: true
     because: as ASO's compute.yaml, the size enum is incomplete; a plain string takes every size
 typeFilters:
+  - action: include
+    group: compute
+    version: v20261101preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f157)
+  - action: include
+    group: compute
+    version: v20241104
+    because: the newest stable version of Cloud Services (extended support)
   - action: include
     group: compute
     version: v20220301
@@ -59,6 +196,9 @@ groupModelConfiguration:
     Galleries_Scripts_Version:
       $exportAs: GalleriesScriptsVersion
       $supportedFrom: v0.1.0
+    ScriptSource:
+      ScriptLink:
+        $importSecretMode: optional # a URL, or one with a SAS token from a Secret
     Galleries_InVMAccessControlProfile:
       $exportAs: GalleriesInVMAccessControlProfile
       $supportedFrom: v0.1.0
@@ -100,12 +240,36 @@ groupModelConfiguration:
     VirtualMachineRunCommandProperties:
       RunAsPassword:
         $importSecretMode: optional # the password of the account the script runs as, from a Secret
-    VirtualMachineRunCommandProperties_STATUS:
-      RunAsPassword:
-        $importSecretMode: never
+      OutputBlobUri:
+        $importSecretMode: optional # a URL, or one with a SAS token from a Secret
+      ErrorBlobUri:
+        $importSecretMode: optional # the same
+    RunCommandInputParameter:
+      Value:
+        $importSecretMode: optional # a parameter's value; a protected one's from a Secret (both lists have this type)
     VirtualMachineRunCommandScriptSource:
       GalleryScriptReferenceId:
         $referenceType: arm # a gallery script version, our GalleriesScriptsVersion (autolabel wrote simple; reviewed)
+      ScriptUri:
+        $importSecretMode: optional # a URL, or one with a SAS token from a Secret
+    # Reserved capacity with a fast interconnect (f147).
+    InterconnectBlock:
+      $exportAs: InterconnectBlock
+      $supportedFrom: v0.1.0
+    ApiEntityReference:
+      Id:
+        $referenceType: arm # the subnet or health probe of a scale set, by its ARM ID
+    # An extension of one instance of a scale set, owned by its ARM ID as the
+    # instance's run commands are (f168).
+    VirtualMachineScaleSets_VirtualMachines_Extension:
+      $exportAs: VirtualMachineScaleSetsVirtualMachinesExtension
+      $supportedFrom: v0.1.0
+    VirtualMachineExtensionProperties:
+      ProtectedSettings:
+        $importSecretMode: required # an extension's credentials
+    SubResource:
+      Id:
+        $referenceType: arm # the Key Vault of protected settings
   2022-03-01:
     VirtualMachines_RunCommand:
       $exportAs: VirtualMachinesRunCommand
@@ -113,9 +277,16 @@ groupModelConfiguration:
     VirtualMachineRunCommandProperties:
       RunAsPassword:
         $importSecretMode: optional # the password of the account the script runs as, from a Secret
-    VirtualMachineRunCommandProperties_STATUS:
-      RunAsPassword:
-        $importSecretMode: never
+      OutputBlobUri:
+        $importSecretMode: optional # a URL, or one with a SAS token from a Secret
+      ErrorBlobUri:
+        $importSecretMode: optional # the same
+    RunCommandInputParameter:
+      Value:
+        $importSecretMode: optional # a parameter's value; a protected one's from a Secret (both lists have this type)
+    VirtualMachineRunCommandScriptSource:
+      ScriptUri:
+        $importSecretMode: optional # a URL, or one with a SAS token from a Secret
   2025-04-01:
     # Our VirtualMachine beside ASO's (2022-03-01), 2026-11-13. Labels as
     # ASO's compute.yaml has them for its 2022-03-01 VirtualMachine.
@@ -195,3 +366,44 @@ groupModelConfiguration:
     RestorePointCollectionSourceProperties:
       Id:
         $referenceType: arm # the source virtual machine: ASO's or our VirtualMachine, or an ARM ID (autolabel, reviewed)
+    AdditionalUnattendContent:
+      Content:
+        $importSecretMode: optional # may hold a password (the AutoLogon setting): from a Secret (contentFromSecret)
+    OSProfile:
+      CustomData:
+        $importSecretMode: optional # cloud-init data, which may hold a credential: from a Secret (customDataFromSecret)
+  2024-11-04:
+    # Cloud Services (extended support), which Microsoft retires on 2027-03-31 (f151).
+    CloudService:
+      $exportAs: CloudService
+      $supportedFrom: v0.1.0
+    SubResource:
+      Id:
+        $referenceType: arm # a load balancer part, a subnet, a vault or another cloud service
+    CloudServiceProperties:
+      PackageUrl:
+        $importSecretMode: required # a link that may carry a SAS token
+      ConfigurationUrl:
+        $importSecretMode: required # a link that may carry a SAS token
+      Configuration:
+        $importSecretMode: required # an XML that may hold connection strings
+    CloudServiceExtensionProperties:
+      ProtectedSettings:
+        $importSecretMode: required # credentials
+    LoadBalancerConfiguration:
+      Id:
+        $referenceType: simple # the configuration's own ID
+  2026-11-01-preview:
+    # Workload spaces: where agent and batch runtimes run. Preview only (f157).
+    WorkloadSpace:
+      $exportAs: WorkloadSpace
+      $supportedFrom: v0.1.0
+    WorkloadSpaces_Capability:
+      $exportAs: WorkloadSpacesCapability
+      $supportedFrom: v0.1.0
+    WorkloadSpaces_RuntimeBinding:
+      $exportAs: WorkloadSpacesRuntimeBinding
+      $supportedFrom: v0.1.0
+    WorkloadSpaces_RuntimeLink:
+      $exportAs: WorkloadSpacesRuntimeLink
+      $supportedFrom: v0.1.0

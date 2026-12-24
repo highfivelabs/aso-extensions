@@ -679,7 +679,6 @@ type SiteConfig_STATUS struct {
 	LoadBalancing                          *string                                 `json:"loadBalancing,omitempty"`
 	LocalMySqlEnabled                      *bool                                   `json:"localMySqlEnabled,omitempty"`
 	LogsDirectorySizeLimit                 *int                                    `json:"logsDirectorySizeLimit,omitempty"`
-	MachineKey                             *SiteMachineKey_STATUS                  `json:"machineKey,omitempty"`
 	ManagedPipelineMode                    *string                                 `json:"managedPipelineMode,omitempty"`
 	ManagedServiceIdentityId               *int                                    `json:"managedServiceIdentityId,omitempty"`
 	Metadata                               []NameValuePair_STATUS                  `json:"metadata,omitempty"`
@@ -829,19 +828,19 @@ type AzureStorageInfoValue_STATUS struct {
 // Storage version of v20260715.ConnStringInfo
 // Database connection string information.
 type ConnStringInfo struct {
-	ConnectionString *string                `json:"connectionString,omitempty"`
-	Name             *string                `json:"name,omitempty"`
-	PropertyBag      genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Type             *string                `json:"type,omitempty"`
+	ConnectionString           *string                     `json:"connectionString,omitempty" optionalSecretPair:"ConnectionString"`
+	ConnectionStringFromSecret *genruntime.SecretReference `json:"connectionStringFromSecret,omitempty" optionalSecretPair:"ConnectionString"`
+	Name                       *string                     `json:"name,omitempty"`
+	PropertyBag                genruntime.PropertyBag      `json:"$propertyBag,omitempty"`
+	Type                       *string                     `json:"type,omitempty"`
 }
 
 // Storage version of v20260715.ConnStringInfo_STATUS
 // Database connection string information.
 type ConnStringInfo_STATUS struct {
-	ConnectionString *string                `json:"connectionString,omitempty"`
-	Name             *string                `json:"name,omitempty"`
-	PropertyBag      genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Type             *string                `json:"type,omitempty"`
+	Name        *string                `json:"name,omitempty"`
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	Type        *string                `json:"type,omitempty"`
 }
 
 // Storage version of v20260715.CorsSettings
@@ -1077,16 +1076,6 @@ type SiteLimits_STATUS struct {
 	MaxMemoryInMb    *int                   `json:"maxMemoryInMb,omitempty"`
 	MaxPercentageCpu *float64               `json:"maxPercentageCpu,omitempty"`
 	PropertyBag      genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-}
-
-// Storage version of v20260715.SiteMachineKey_STATUS
-// MachineKey of an app.
-type SiteMachineKey_STATUS struct {
-	Decryption    *string                `json:"decryption,omitempty"`
-	DecryptionKey *string                `json:"decryptionKey,omitempty"`
-	PropertyBag   genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Validation    *string                `json:"validation,omitempty"`
-	ValidationKey *string                `json:"validationKey,omitempty"`
 }
 
 // Storage version of v20260715.UserAssignedIdentity_STATUS

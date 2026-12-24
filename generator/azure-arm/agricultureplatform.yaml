@@ -1,0 +1,30 @@
+# Azure agriculture services (Microsoft.AgriculturePlatform, 2024-06-01-preview,
+# the newest version; no stable one). Credentials are named by their Key Vault
+# key. Azure Service Operator has none of it
+# (docs/plan.md f163). Owned by a
+# resource group.
+typeFilters:
+  - action: include
+    group: agricultureplatform
+    version: v20240601preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f163)
+  - action: prune
+    group: agricultureplatform
+    because: every other version is left alone
+groupModelConfiguration:
+  2024-06-01-preview:
+    AgriService:
+      $exportAs: AgriService
+      $supportedFrom: v0.1.0
+    Solution:
+      PartnerId:
+        $referenceType: simple # of a marketplace partner
+      MarketPlacePublisherId:
+        $referenceType: simple # of a marketplace offer
+      SaasSubscriptionId:
+        $referenceType: simple # of the marketplace subscription
+      PlanId:
+        $referenceType: simple # of a marketplace offer
+    DataConnectorCredentials:
+      ClientId:
+        $referenceType: simple # a Microsoft Entra application

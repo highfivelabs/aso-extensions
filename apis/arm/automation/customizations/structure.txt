@@ -21,7 +21,15 @@ AutomationAccountsJobScheduleExtension: Object (0 properties)
 
 AutomationAccountsModuleExtension: Object (0 properties)
 
+AutomationAccountsNodeConfigurationExtension: Object (0 properties)
+
+AutomationAccountsPowerShell72ModuleExtension: Object (0 properties)
+
 AutomationAccountsPrivateEndpointConnectionExtension: Object (0 properties)
+
+AutomationAccountsPython2PackageExtension: Object (0 properties)
+
+AutomationAccountsPython3PackageExtension: Object (0 properties)
 
 AutomationAccountsRunbookExtension: Object (0 properties)
 

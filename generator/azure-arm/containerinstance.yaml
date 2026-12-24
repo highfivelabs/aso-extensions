@@ -17,6 +17,23 @@ typeFilters:
 typeTransformers:
   - group: containerinstance
     version: v20260701
+    name: DeploymentExtensionSpecProperties
+    property: ProtectedSettings
+    target:
+      map:
+        key:
+          name: string
+        value:
+          name: string
+    because: a credential, read from a Secret, as ASO has a scale set extension's
+  - group: containerinstance
+    version: v20260701
+    name: DeploymentExtensionSpecProperties_STATUS
+    property: ProtectedSettings
+    remove: true
+    because: a credential; not shown in the status
+  - group: containerinstance
+    version: v20260701
     name: Volume_STATUS
     property: Secret
     remove: true
@@ -51,6 +68,9 @@ groupModelConfiguration:
     LoadBalancerBackendAddressPool:
       Resource:
         $referenceType: arm # an NGroup's load balancer backend pool (an ARM ID: ASO keeps the pools inside the load balancer)
+    DeploymentExtensionSpecProperties:
+      ProtectedSettings:
+        $importSecretMode: required # an extension's credentials
     ImageRegistryCredential:
       PasswordReference:
         $importSecretMode: never # names one of the profile's secretReferences (a Key Vault secret), not the password itself

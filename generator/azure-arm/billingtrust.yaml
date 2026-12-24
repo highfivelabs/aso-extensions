@@ -1,0 +1,21 @@
+# Trust assessments of a billing account, such as the check that it is a school's
+# (Microsoft.BillingTrust, 2026-03-17-preview, the newest version; no stable
+# one). Azure Service Operator has none of it
+# (docs/plan.md f166). Owned by the resource
+# it is about.
+#
+# Not here: assessments/default/rules. Azure makes them with the assessment and,
+# the specification says, refuses every customer's PUT.
+typeFilters:
+  - action: include
+    group: billingtrust
+    version: v20260317preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f166)
+  - action: prune
+    group: billingtrust
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-03-17-preview:
+    Assessment:
+      $exportAs: Assessment
+      $supportedFrom: v0.1.0

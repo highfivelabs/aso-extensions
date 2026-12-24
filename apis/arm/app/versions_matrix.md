@@ -31,6 +31,8 @@
 | AppInsightsConfiguration_STATUS                                                  |           | v20251002preview |           |                  |           |
 | AppLogsConfiguration                                                             |           | v20251002preview |           |                  |           |
 | AppLogsConfiguration_STATUS                                                      |           | v20251002preview |           |                  |           |
+| AppResiliencyProperties                                                          |           |                  |           | v20260302preview |           |
+| AppResiliencyProperties_STATUS                                                   |           |                  |           | v20260302preview |           |
 | ApplicationInsightsConfiguration                                                 |           |                  |           |                  | v20260701 |
 | ApplicationInsightsConfiguration_STATUS                                          |           |                  |           |                  | v20260701 |
 | AzureCredentials                                                                 |           |                  | v20260101 |                  |           |
@@ -41,11 +43,28 @@
 | BaseContainer_STATUS                                                             |           |                  |           |                  | v20260701 |
 | BindingType                                                                      |           |                  | v20260101 |                  | v20260701 |
 | BindingType_STATUS                                                               |           |                  | v20260101 |                  | v20260701 |
+| BuildConfiguration                                                               |           |                  |           | v20260302preview |           |
+| BuildConfiguration_STATUS                                                        |           |                  |           | v20260302preview |           |
+| BuildProperties                                                                  |           |                  |           | v20260302preview |           |
+| BuildProperties_STATUS                                                           |           |                  |           | v20260302preview |           |
+| BuildProvisioningState_STATUS                                                    |           |                  |           | v20260302preview |           |
+| BuildStatus_STATUS                                                               |           |                  |           | v20260302preview |           |
+| Builder                                                                          |           |                  |           | v20260302preview |           |
+| BuilderProperties                                                                |           |                  |           | v20260302preview |           |
+| BuilderProperties_STATUS                                                         |           |                  |           | v20260302preview |           |
+| BuilderProvisioningState_STATUS                                                  |           |                  |           | v20260302preview |           |
+| Builder_STATUS                                                                   |           |                  |           | v20260302preview |           |
+| Builder_Spec                                                                     |           |                  |           | v20260302preview |           |
+| BuildersBuild                                                                    |           |                  |           | v20260302preview |           |
+| BuildersBuild_STATUS                                                             |           |                  |           | v20260302preview |           |
+| BuildersBuild_Spec                                                               |           |                  |           | v20260302preview |           |
 | CertificateKeyVaultProperties                                                    | v20250101 | v20251002preview | v20260101 |                  |           |
 | CertificateKeyVaultProperties_STATUS                                             | v20250101 | v20251002preview | v20260101 |                  |           |
 | CertificateProperties                                                            |           |                  | v20260101 |                  |           |
 | CertificateProperties_STATUS                                                     |           |                  | v20260101 |                  |           |
 | CertificateProvisioningState_STATUS                                              |           |                  | v20260101 |                  |           |
+| CircuitBreakerPolicy                                                             |           |                  |           | v20260302preview |           |
+| CircuitBreakerPolicy_STATUS                                                      |           |                  |           | v20260302preview |           |
 | Configuration                                                                    |           |                  |           |                  | v20260701 |
 | Configuration_ActiveRevisionsMode                                                |           |                  |           |                  | v20260701 |
 | Configuration_ActiveRevisionsMode_STATUS                                         |           |                  |           |                  | v20260701 |
@@ -87,12 +106,22 @@
 | ContainerAppRunningStatus_STATUS                                                 |           |                  |           |                  | v20260701 |
 | ContainerApp_STATUS                                                              |           |                  |           |                  | v20260701 |
 | ContainerApp_Spec                                                                |           |                  |           |                  | v20260701 |
+| ContainerAppsLogicApp                                                            |           |                  |           |                  | v20260701 |
+| ContainerAppsLogicApp_STATUS                                                     |           |                  |           |                  | v20260701 |
+| ContainerAppsLogicApp_Spec                                                       |           |                  |           |                  | v20260701 |
 | ContainerAppsPrivateEndpointConnection                                           |           |                  |           |                  | v20260701 |
 | ContainerAppsPrivateEndpointConnection_STATUS                                    |           |                  |           |                  | v20260701 |
 | ContainerAppsPrivateEndpointConnection_Spec                                      |           |                  |           |                  | v20260701 |
+| ContainerAppsResiliencyPolicy                                                    |           |                  |           | v20260302preview |           |
+| ContainerAppsResiliencyPolicy_STATUS                                             |           |                  |           | v20260302preview |           |
+| ContainerAppsResiliencyPolicy_Spec                                               |           |                  |           | v20260302preview |           |
 | ContainerAppsSourceControl                                                       |           |                  | v20260101 |                  |           |
 | ContainerAppsSourceControl_STATUS                                                |           |                  | v20260101 |                  |           |
 | ContainerAppsSourceControl_Spec                                                  |           |                  | v20260101 |                  |           |
+| ContainerRegistry                                                                |           |                  |           | v20260302preview |           |
+| ContainerRegistryWithCustomImage                                                 |           |                  |           | v20260302preview |           |
+| ContainerRegistryWithCustomImage_STATUS                                          |           |                  |           | v20260302preview |           |
+| ContainerRegistry_STATUS                                                         |           |                  |           | v20260302preview |           |
 | ContainerResources                                                               |           |                  |           |                  | v20260701 |
 | ContainerResources_STATUS                                                        |           |                  |           |                  | v20260701 |
 | ContainerType                                                                    |           |                  | v20260101 |                  |           |
@@ -114,6 +143,18 @@
 | DaprComponentProperties                                                          |           |                  | v20260101 |                  |           |
 | DaprComponentProperties_STATUS                                                   |           |                  | v20260101 |                  |           |
 | DaprComponentProvisioningState_STATUS                                            |           |                  | v20260101 |                  |           |
+| DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration                   |           |                  |           |                  | v20260701 |
+| DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS            |           |                  |           |                  | v20260701 |
+| DaprComponentResiliencyPolicyConfiguration                                       |           |                  |           |                  | v20260701 |
+| DaprComponentResiliencyPolicyConfiguration_STATUS                                |           |                  |           |                  | v20260701 |
+| DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration                       |           |                  |           |                  | v20260701 |
+| DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS                |           |                  |           |                  | v20260701 |
+| DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration                        |           |                  |           |                  | v20260701 |
+| DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS                 |           |                  |           |                  | v20260701 |
+| DaprComponentResiliencyPolicyProperties                                          |           |                  |           |                  | v20260701 |
+| DaprComponentResiliencyPolicyProperties_STATUS                                   |           |                  |           |                  | v20260701 |
+| DaprComponentResiliencyPolicyTimeoutPolicyConfiguration                          |           |                  |           |                  | v20260701 |
+| DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS                   |           |                  |           |                  | v20260701 |
 | DaprConfiguration_STATUS                                                         |           | v20251002preview |           |                  |           |
 | DaprMetadata                                                                     | v20250101 |                  | v20260101 |                  |           |
 | DaprMetadata_STATUS                                                              | v20250101 |                  | v20260101 |                  |           |
@@ -154,6 +195,8 @@
 | EnvironmentProvisioningState_STATUS                                              |           | v20251002preview |           |                  |           |
 | EnvironmentVar                                                                   |           |                  | v20260101 |                  | v20260701 |
 | EnvironmentVar_STATUS                                                            |           |                  | v20260101 |                  | v20260701 |
+| EnvironmentVariable                                                              |           |                  |           | v20260302preview |           |
+| EnvironmentVariable_STATUS                                                       |           |                  |           | v20260302preview |           |
 | ExtendedLocation                                                                 |           |                  | v20260101 |                  | v20260701 |
 | ExtendedLocationTypes                                                            |           |                  | v20260101 |                  | v20260701 |
 | ExtendedLocationTypes_STATUS                                                     |           |                  | v20260101 |                  | v20260701 |
@@ -161,7 +204,21 @@
 | GithubActionConfiguration                                                        |           |                  | v20260101 |                  |           |
 | GithubActionConfiguration_STATUS                                                 |           |                  | v20260101 |                  |           |
 | Header                                                                           |           | v20251002preview |           |                  |           |
+| HeaderMatch                                                                      |           |                  |           | v20260302preview |           |
+| HeaderMatchMatch                                                                 |           |                  |           | v20260302preview |           |
+| HeaderMatchMatch_STATUS                                                          |           |                  |           | v20260302preview |           |
+| HeaderMatch_STATUS                                                               |           |                  |           | v20260302preview |           |
 | Header_STATUS                                                                    |           | v20251002preview |           |                  |           |
+| HttpConnectionPool                                                               |           |                  |           | v20260302preview |           |
+| HttpConnectionPool_STATUS                                                        |           |                  |           | v20260302preview |           |
+| HttpGet                                                                          |           |                  |           | v20260302preview |           |
+| HttpGet_STATUS                                                                   |           |                  |           | v20260302preview |           |
+| HttpRetryPolicy                                                                  |           |                  |           | v20260302preview |           |
+| HttpRetryPolicyMatches                                                           |           |                  |           | v20260302preview |           |
+| HttpRetryPolicyMatches_STATUS                                                    |           |                  |           | v20260302preview |           |
+| HttpRetryPolicyRetryBackOff                                                      |           |                  |           | v20260302preview |           |
+| HttpRetryPolicyRetryBackOff_STATUS                                               |           |                  |           | v20260302preview |           |
+| HttpRetryPolicy_STATUS                                                           |           |                  |           | v20260302preview |           |
 | HttpRoute                                                                        |           |                  | v20260101 |                  |           |
 | HttpRouteAction                                                                  |           |                  | v20260101 |                  |           |
 | HttpRouteAction_STATUS                                                           |           |                  | v20260101 |                  |           |
@@ -244,6 +301,9 @@
 | ManagedEnvironmentsDaprComponent                                                 | v20250101 |                  |           |                  |           |
 | ManagedEnvironmentsDaprComponent_STATUS                                          | v20250101 |                  |           |                  |           |
 | ManagedEnvironmentsDaprComponent_Spec                                            | v20250101 |                  |           |                  |           |
+| ManagedEnvironmentsDaprComponentsResiliencyPolicy                                |           |                  |           |                  | v20260701 |
+| ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS                         |           |                  |           |                  | v20260701 |
+| ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec                           |           |                  |           |                  | v20260701 |
 | ManagedEnvironmentsDaprSubscription                                              |           |                  |           | v20260302preview |           |
 | ManagedEnvironmentsDaprSubscription_STATUS                                       |           |                  |           | v20260302preview |           |
 | ManagedEnvironmentsDaprSubscription_Spec                                         |           |                  |           | v20260302preview |           |
@@ -282,10 +342,10 @@
 | ManagedIdentitySetting_Lifecycle                                                 |           |                  | v20260101 |                  |           |
 | ManagedIdentitySetting_Lifecycle_STATUS                                          |           |                  | v20260101 |                  |           |
 | ManagedIdentitySetting_STATUS                                                    |           |                  | v20260101 |                  |           |
-| ManagedServiceIdentity                                                           |           | v20251002preview | v20260101 |                  | v20260701 |
-| ManagedServiceIdentityType                                                       |           | v20251002preview | v20260101 |                  | v20260701 |
-| ManagedServiceIdentityType_STATUS                                                |           | v20251002preview | v20260101 |                  | v20260701 |
-| ManagedServiceIdentity_STATUS                                                    |           | v20251002preview | v20260101 |                  | v20260701 |
+| ManagedServiceIdentity                                                           |           | v20251002preview | v20260101 | v20260302preview | v20260701 |
+| ManagedServiceIdentityType                                                       |           | v20251002preview | v20260101 | v20260302preview | v20260701 |
+| ManagedServiceIdentityType_STATUS                                                |           | v20251002preview | v20260101 | v20260302preview | v20260701 |
+| ManagedServiceIdentity_STATUS                                                    |           | v20251002preview | v20260101 | v20260302preview | v20260701 |
 | MetricsConfiguration                                                             |           | v20251002preview |           |                  |           |
 | MetricsConfiguration_STATUS                                                      |           | v20251002preview |           |                  |           |
 | Mtls                                                                             |           | v20251002preview |           |                  |           |
@@ -302,6 +362,8 @@
 | OtlpConfiguration_STATUS                                                         |           | v20251002preview |           |                  |           |
 | PoolManagementType                                                               |           |                  | v20260101 |                  |           |
 | PoolManagementType_STATUS                                                        |           |                  | v20260101 |                  |           |
+| PreBuildStep                                                                     |           |                  |           | v20260302preview |           |
+| PreBuildStep_STATUS                                                              |           |                  |           | v20260302preview |           |
 | PrivateEndpointConnectionProperties                                              |           |                  | v20260101 |                  | v20260701 |
 | PrivateEndpointConnectionProperties_STATUS                                       |           |                  | v20260101 |                  | v20260701 |
 | PrivateEndpointConnectionProvisioningState_STATUS                                |           |                  | v20260101 |                  | v20260701 |
@@ -419,10 +481,16 @@
 | SystemData_CreatedByType_STATUS                                                  | v20250101 | v20251002preview | v20260101 | v20260302preview | v20260701 |
 | SystemData_LastModifiedByType_STATUS                                             | v20250101 | v20251002preview | v20260101 | v20260302preview | v20260701 |
 | SystemData_STATUS                                                                | v20250101 | v20251002preview | v20260101 | v20260302preview | v20260701 |
+| TcpConnectionPool                                                                |           |                  |           | v20260302preview |           |
+| TcpConnectionPool_STATUS                                                         |           |                  |           | v20260302preview |           |
+| TcpRetryPolicy                                                                   |           |                  |           | v20260302preview |           |
+| TcpRetryPolicy_STATUS                                                            |           |                  |           | v20260302preview |           |
 | TcpScaleRule                                                                     |           |                  |           |                  | v20260701 |
 | TcpScaleRule_STATUS                                                              |           |                  |           |                  | v20260701 |
 | Template                                                                         |           |                  |           |                  | v20260701 |
 | Template_STATUS                                                                  |           |                  |           |                  | v20260701 |
+| TimeoutPolicy                                                                    |           |                  |           | v20260302preview |           |
+| TimeoutPolicy_STATUS                                                             |           |                  |           | v20260302preview |           |
 | TracesConfiguration                                                              |           | v20251002preview |           |                  |           |
 | TracesConfiguration_STATUS                                                       |           | v20251002preview |           |                  |           |
 | TrafficWeight                                                                    |           |                  |           |                  | v20260701 |
@@ -431,8 +499,8 @@
 | Type_STATUS                                                                      |           |                  |           |                  | v20260701 |
 | UpgradeChannel                                                                   |           |                  |           |                  | v20260701 |
 | UpgradeChannel_STATUS                                                            |           |                  |           |                  | v20260701 |
-| UserAssignedIdentityDetails                                                      |           | v20251002preview | v20260101 |                  | v20260701 |
-| UserAssignedIdentity_STATUS                                                      |           | v20251002preview | v20260101 |                  | v20260701 |
+| UserAssignedIdentityDetails                                                      |           | v20251002preview | v20260101 | v20260302preview | v20260701 |
+| UserAssignedIdentity_STATUS                                                      |           | v20251002preview | v20260101 | v20260302preview | v20260701 |
 | VnetConfiguration                                                                |           | v20251002preview |           |                  |           |
 | VnetConfiguration_STATUS                                                         |           | v20251002preview |           |                  |           |
 | VnetConnectionProperties                                                         |           |                  |           |                  | v20260701 |

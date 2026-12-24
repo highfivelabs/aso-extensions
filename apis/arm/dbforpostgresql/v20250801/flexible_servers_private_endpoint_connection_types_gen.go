@@ -251,11 +251,6 @@ type FlexibleServersPrivateEndpointConnectionList struct {
 	Items           []FlexibleServersPrivateEndpointConnection `json:"items"`
 }
 
-// +kubebuilder:validation:Enum={"2025-08-01"}
-type APIVersion string
-
-const APIVersion_Value = APIVersion("2025-08-01")
-
 type FlexibleServersPrivateEndpointConnection_Spec struct {
 	// AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
 	// doesn't have to be.
@@ -275,9 +270,6 @@ type FlexibleServersPrivateEndpointConnection_Spec struct {
 	// PrivateLinkServiceConnectionState: A collection of information about the state of the connection between service
 	// consumer and provider.
 	PrivateLinkServiceConnectionState *PrivateLinkServiceConnectionState `json:"privateLinkServiceConnectionState,omitempty"`
-
-	// ProvisioningState: The provisioning state of the private endpoint connection resource.
-	ProvisioningState *PrivateEndpointConnectionProvisioningState `json:"provisioningState,omitempty"`
 }
 
 var _ genruntime.ARMTransformer = &FlexibleServersPrivateEndpointConnection_Spec{}
@@ -293,7 +285,7 @@ func (connection *FlexibleServersPrivateEndpointConnection_Spec) ConvertToARM(re
 	result.Name = resolved.Name
 
 	// Set property "Properties":
-	if connection.PrivateLinkServiceConnectionState != nil || connection.ProvisioningState != nil {
+	if connection.PrivateLinkServiceConnectionState != nil {
 		result.Properties = &arm.PrivateEndpointConnectionProperties{}
 	}
 	if connection.PrivateLinkServiceConnectionState != nil {
@@ -303,12 +295,6 @@ func (connection *FlexibleServersPrivateEndpointConnection_Spec) ConvertToARM(re
 		}
 		privateLinkServiceConnectionState := *privateLinkServiceConnectionState_ARM.(*arm.PrivateLinkServiceConnectionState)
 		result.Properties.PrivateLinkServiceConnectionState = &privateLinkServiceConnectionState
-	}
-	if connection.ProvisioningState != nil {
-		var temp string
-		temp = string(*connection.ProvisioningState)
-		provisioningState := arm.PrivateEndpointConnectionProvisioningState(temp)
-		result.Properties.ProvisioningState = &provisioningState
 	}
 	return result, nil
 }
@@ -347,17 +333,6 @@ func (connection *FlexibleServersPrivateEndpointConnection_Spec) PopulateFromARM
 			}
 			privateLinkServiceConnectionState := privateLinkServiceConnectionState1
 			connection.PrivateLinkServiceConnectionState = &privateLinkServiceConnectionState
-		}
-	}
-
-	// Set property "ProvisioningState":
-	// copying flattened property:
-	if typedInput.Properties != nil {
-		if typedInput.Properties.ProvisioningState != nil {
-			var temp string
-			temp = string(*typedInput.Properties.ProvisioningState)
-			provisioningState := PrivateEndpointConnectionProvisioningState(temp)
-			connection.ProvisioningState = &provisioningState
 		}
 	}
 
@@ -453,15 +428,6 @@ func (connection *FlexibleServersPrivateEndpointConnection_Spec) AssignPropertie
 		connection.PrivateLinkServiceConnectionState = nil
 	}
 
-	// ProvisioningState
-	if source.ProvisioningState != nil {
-		provisioningState := *source.ProvisioningState
-		provisioningStateTemp := genruntime.ToEnum(provisioningState, privateEndpointConnectionProvisioningState_Values)
-		connection.ProvisioningState = &provisioningStateTemp
-	} else {
-		connection.ProvisioningState = nil
-	}
-
 	// No error
 	return nil
 }
@@ -509,14 +475,6 @@ func (connection *FlexibleServersPrivateEndpointConnection_Spec) AssignPropertie
 		destination.PrivateLinkServiceConnectionState = nil
 	}
 
-	// ProvisioningState
-	if connection.ProvisioningState != nil {
-		provisioningState := string(*connection.ProvisioningState)
-		destination.ProvisioningState = &provisioningState
-	} else {
-		destination.ProvisioningState = nil
-	}
-
 	// Update the property bag
 	if len(propertyBag) > 0 {
 		destination.PropertyBag = propertyBag
@@ -541,14 +499,6 @@ func (connection *FlexibleServersPrivateEndpointConnection_Spec) Initialize_From
 		connection.PrivateLinkServiceConnectionState = &privateLinkServiceConnectionState
 	} else {
 		connection.PrivateLinkServiceConnectionState = nil
-	}
-
-	// ProvisioningState
-	if source.ProvisioningState != nil {
-		provisioningState := genruntime.ToEnum(string(*source.ProvisioningState), privateEndpointConnectionProvisioningState_Values)
-		connection.ProvisioningState = &provisioningState
-	} else {
-		connection.ProvisioningState = nil
 	}
 
 	// No error
@@ -1040,25 +990,6 @@ func (endpoint *PrivateEndpoint_STATUS) AssignProperties_To_PrivateEndpoint_STAT
 }
 
 // The current provisioning state.
-// +kubebuilder:validation:Enum={"Creating","Deleting","Failed","Succeeded"}
-type PrivateEndpointConnectionProvisioningState string
-
-const (
-	PrivateEndpointConnectionProvisioningState_Creating  = PrivateEndpointConnectionProvisioningState("Creating")
-	PrivateEndpointConnectionProvisioningState_Deleting  = PrivateEndpointConnectionProvisioningState("Deleting")
-	PrivateEndpointConnectionProvisioningState_Failed    = PrivateEndpointConnectionProvisioningState("Failed")
-	PrivateEndpointConnectionProvisioningState_Succeeded = PrivateEndpointConnectionProvisioningState("Succeeded")
-)
-
-// Mapping from string to PrivateEndpointConnectionProvisioningState
-var privateEndpointConnectionProvisioningState_Values = map[string]PrivateEndpointConnectionProvisioningState{
-	"creating":  PrivateEndpointConnectionProvisioningState_Creating,
-	"deleting":  PrivateEndpointConnectionProvisioningState_Deleting,
-	"failed":    PrivateEndpointConnectionProvisioningState_Failed,
-	"succeeded": PrivateEndpointConnectionProvisioningState_Succeeded,
-}
-
-// The current provisioning state.
 type PrivateEndpointConnectionProvisioningState_STATUS string
 
 const (
@@ -1330,166 +1261,6 @@ func (state *PrivateLinkServiceConnectionState_STATUS) AssignProperties_To_Priva
 	return nil
 }
 
-// Metadata pertaining to creation and last modification of the resource.
-type SystemData_STATUS struct {
-	// CreatedAt: The timestamp of resource creation (UTC).
-	CreatedAt *string `json:"createdAt,omitempty"`
-
-	// CreatedBy: The identity that created the resource.
-	CreatedBy *string `json:"createdBy,omitempty"`
-
-	// CreatedByType: The type of identity that created the resource.
-	CreatedByType *SystemData_CreatedByType_STATUS `json:"createdByType,omitempty"`
-
-	// LastModifiedAt: The timestamp of resource last modification (UTC)
-	LastModifiedAt *string `json:"lastModifiedAt,omitempty"`
-
-	// LastModifiedBy: The identity that last modified the resource.
-	LastModifiedBy *string `json:"lastModifiedBy,omitempty"`
-
-	// LastModifiedByType: The type of identity that last modified the resource.
-	LastModifiedByType *SystemData_LastModifiedByType_STATUS `json:"lastModifiedByType,omitempty"`
-}
-
-var _ genruntime.FromARMConverter = &SystemData_STATUS{}
-
-// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
-func (data *SystemData_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
-	return &arm.SystemData_STATUS{}
-}
-
-// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
-func (data *SystemData_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
-	typedInput, ok := armInput.(arm.SystemData_STATUS)
-	if !ok {
-		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.SystemData_STATUS, got %T", armInput)
-	}
-
-	// Set property "CreatedAt":
-	if typedInput.CreatedAt != nil {
-		createdAt := *typedInput.CreatedAt
-		data.CreatedAt = &createdAt
-	}
-
-	// Set property "CreatedBy":
-	if typedInput.CreatedBy != nil {
-		createdBy := *typedInput.CreatedBy
-		data.CreatedBy = &createdBy
-	}
-
-	// Set property "CreatedByType":
-	if typedInput.CreatedByType != nil {
-		var temp string
-		temp = string(*typedInput.CreatedByType)
-		createdByType := SystemData_CreatedByType_STATUS(temp)
-		data.CreatedByType = &createdByType
-	}
-
-	// Set property "LastModifiedAt":
-	if typedInput.LastModifiedAt != nil {
-		lastModifiedAt := *typedInput.LastModifiedAt
-		data.LastModifiedAt = &lastModifiedAt
-	}
-
-	// Set property "LastModifiedBy":
-	if typedInput.LastModifiedBy != nil {
-		lastModifiedBy := *typedInput.LastModifiedBy
-		data.LastModifiedBy = &lastModifiedBy
-	}
-
-	// Set property "LastModifiedByType":
-	if typedInput.LastModifiedByType != nil {
-		var temp string
-		temp = string(*typedInput.LastModifiedByType)
-		lastModifiedByType := SystemData_LastModifiedByType_STATUS(temp)
-		data.LastModifiedByType = &lastModifiedByType
-	}
-
-	// No error
-	return nil
-}
-
-// AssignProperties_From_SystemData_STATUS populates our SystemData_STATUS from the provided source SystemData_STATUS
-func (data *SystemData_STATUS) AssignProperties_From_SystemData_STATUS(source *storage.SystemData_STATUS) error {
-
-	// CreatedAt
-	data.CreatedAt = genruntime.ClonePointerToString(source.CreatedAt)
-
-	// CreatedBy
-	data.CreatedBy = genruntime.ClonePointerToString(source.CreatedBy)
-
-	// CreatedByType
-	if source.CreatedByType != nil {
-		createdByType := *source.CreatedByType
-		createdByTypeTemp := genruntime.ToEnum(createdByType, systemData_CreatedByType_STATUS_Values)
-		data.CreatedByType = &createdByTypeTemp
-	} else {
-		data.CreatedByType = nil
-	}
-
-	// LastModifiedAt
-	data.LastModifiedAt = genruntime.ClonePointerToString(source.LastModifiedAt)
-
-	// LastModifiedBy
-	data.LastModifiedBy = genruntime.ClonePointerToString(source.LastModifiedBy)
-
-	// LastModifiedByType
-	if source.LastModifiedByType != nil {
-		lastModifiedByType := *source.LastModifiedByType
-		lastModifiedByTypeTemp := genruntime.ToEnum(lastModifiedByType, systemData_LastModifiedByType_STATUS_Values)
-		data.LastModifiedByType = &lastModifiedByTypeTemp
-	} else {
-		data.LastModifiedByType = nil
-	}
-
-	// No error
-	return nil
-}
-
-// AssignProperties_To_SystemData_STATUS populates the provided destination SystemData_STATUS from our SystemData_STATUS
-func (data *SystemData_STATUS) AssignProperties_To_SystemData_STATUS(destination *storage.SystemData_STATUS) error {
-	// Create a new property bag
-	propertyBag := genruntime.NewPropertyBag()
-
-	// CreatedAt
-	destination.CreatedAt = genruntime.ClonePointerToString(data.CreatedAt)
-
-	// CreatedBy
-	destination.CreatedBy = genruntime.ClonePointerToString(data.CreatedBy)
-
-	// CreatedByType
-	if data.CreatedByType != nil {
-		createdByType := string(*data.CreatedByType)
-		destination.CreatedByType = &createdByType
-	} else {
-		destination.CreatedByType = nil
-	}
-
-	// LastModifiedAt
-	destination.LastModifiedAt = genruntime.ClonePointerToString(data.LastModifiedAt)
-
-	// LastModifiedBy
-	destination.LastModifiedBy = genruntime.ClonePointerToString(data.LastModifiedBy)
-
-	// LastModifiedByType
-	if data.LastModifiedByType != nil {
-		lastModifiedByType := string(*data.LastModifiedByType)
-		destination.LastModifiedByType = &lastModifiedByType
-	} else {
-		destination.LastModifiedByType = nil
-	}
-
-	// Update the property bag
-	if len(propertyBag) > 0 {
-		destination.PropertyBag = propertyBag
-	} else {
-		destination.PropertyBag = nil
-	}
-
-	// No error
-	return nil
-}
-
 // The private endpoint connection status.
 // +kubebuilder:validation:Enum={"Approved","Pending","Rejected"}
 type PrivateEndpointServiceConnectionStatus string
@@ -1521,40 +1292,6 @@ var privateEndpointServiceConnectionStatus_STATUS_Values = map[string]PrivateEnd
 	"approved": PrivateEndpointServiceConnectionStatus_STATUS_Approved,
 	"pending":  PrivateEndpointServiceConnectionStatus_STATUS_Pending,
 	"rejected": PrivateEndpointServiceConnectionStatus_STATUS_Rejected,
-}
-
-type SystemData_CreatedByType_STATUS string
-
-const (
-	SystemData_CreatedByType_STATUS_Application     = SystemData_CreatedByType_STATUS("Application")
-	SystemData_CreatedByType_STATUS_Key             = SystemData_CreatedByType_STATUS("Key")
-	SystemData_CreatedByType_STATUS_ManagedIdentity = SystemData_CreatedByType_STATUS("ManagedIdentity")
-	SystemData_CreatedByType_STATUS_User            = SystemData_CreatedByType_STATUS("User")
-)
-
-// Mapping from string to SystemData_CreatedByType_STATUS
-var systemData_CreatedByType_STATUS_Values = map[string]SystemData_CreatedByType_STATUS{
-	"application":     SystemData_CreatedByType_STATUS_Application,
-	"key":             SystemData_CreatedByType_STATUS_Key,
-	"managedidentity": SystemData_CreatedByType_STATUS_ManagedIdentity,
-	"user":            SystemData_CreatedByType_STATUS_User,
-}
-
-type SystemData_LastModifiedByType_STATUS string
-
-const (
-	SystemData_LastModifiedByType_STATUS_Application     = SystemData_LastModifiedByType_STATUS("Application")
-	SystemData_LastModifiedByType_STATUS_Key             = SystemData_LastModifiedByType_STATUS("Key")
-	SystemData_LastModifiedByType_STATUS_ManagedIdentity = SystemData_LastModifiedByType_STATUS("ManagedIdentity")
-	SystemData_LastModifiedByType_STATUS_User            = SystemData_LastModifiedByType_STATUS("User")
-)
-
-// Mapping from string to SystemData_LastModifiedByType_STATUS
-var systemData_LastModifiedByType_STATUS_Values = map[string]SystemData_LastModifiedByType_STATUS{
-	"application":     SystemData_LastModifiedByType_STATUS_Application,
-	"key":             SystemData_LastModifiedByType_STATUS_Key,
-	"managedidentity": SystemData_LastModifiedByType_STATUS_ManagedIdentity,
-	"user":            SystemData_LastModifiedByType_STATUS_User,
 }
 
 func init() {

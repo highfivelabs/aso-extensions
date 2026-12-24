@@ -444,7 +444,6 @@ type CustomKeysConnectionProperties_STATUS struct {
 	AuthType                    *string                `json:"authType,omitempty"`
 	Category                    *string                `json:"category,omitempty"`
 	CreatedByWorkspaceArmId     *string                `json:"createdByWorkspaceArmId,omitempty"`
-	Credentials                 *CustomKeys_STATUS     `json:"credentials,omitempty"`
 	Error                       *string                `json:"error,omitempty"`
 	ExpiryTime                  *string                `json:"expiryTime,omitempty"`
 	Group                       *string                `json:"group,omitempty"`
@@ -845,13 +844,6 @@ type ConnectionUsernamePassword_STATUS struct {
 type CustomKeys struct {
 	Keys        *genruntime.SecretMapReference `json:"keys,omitempty"`
 	PropertyBag genruntime.PropertyBag         `json:"$propertyBag,omitempty"`
-}
-
-// Storage version of v20250601.CustomKeys_STATUS
-// Custom Keys credential object
-type CustomKeys_STATUS struct {
-	Keys        map[string]string      `json:"keys,omitempty"`
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 }
 
 func init() {

@@ -8,108 +8,225 @@ rules:
 - apiGroups:
   - aad.azure.hfl.dev
   - aadiam.azure.hfl.dev
+  - addons.azure.hfl.dev
+  - advisor.azure.hfl.dev
+  - agricultureplatform.azure.hfl.dev
   - alertsmanagement.azure.hfl.dev
   - analysisservices.azure.hfl.dev
+  - anyscale.azure.hfl.dev
   - apicenter.azure.hfl.dev
   - apimanagement.azure.hfl.dev
   - app.azure.hfl.dev
+  - appcomplianceautomation.azure.hfl.dev
   - appconfiguration.azure.hfl.dev
+  - applink.azure.hfl.dev
+  - appplatform.azure.hfl.dev
+  - arize.azure.hfl.dev
   - attestation.azure.hfl.dev
   - authorization.azure.hfl.dev
+  - automanage.azure.hfl.dev
   - automation.azure.hfl.dev
   - avs.azure.hfl.dev
+  - azureactivedirectory.azure.hfl.dev
+  - azurearcdata.azure.hfl.dev
+  - azuredata.azure.hfl.dev
+  - azuredatatransfer.azure.hfl.dev
   - azurefleet.azure.hfl.dev
+  - azureresiliencemanagement.azure.hfl.dev
+  - azuresphere.azure.hfl.dev
+  - azurestack.azure.hfl.dev
   - azurestackhci.azure.hfl.dev
   - azurestackhcivm.azure.hfl.dev
+  - baremetalinfrastructure.azure.hfl.dev
   - batch.azure.hfl.dev
+  - billing.azure.hfl.dev
+  - billingbenefits.azure.hfl.dev
+  - billingtrust.azure.hfl.dev
+  - botservice.azure.hfl.dev
   - cache.azure.hfl.dev
+  - capacity.azure.hfl.dev
   - cdn.azure.hfl.dev
+  - certificateregistration.azure.hfl.dev
   - chaos.azure.hfl.dev
+  - cloudhealth.azure.hfl.dev
   - cloudngfw.azure.hfl.dev
   - codesigning.azure.hfl.dev
   - cognitiveservices.azure.hfl.dev
+  - communication.azure.hfl.dev
+  - community.azure.hfl.dev
+  - commvault.azure.hfl.dev
   - compute.azure.hfl.dev
+  - computebulkactions.azure.hfl.dev
+  - computelimit.azure.hfl.dev
   - confidentialledger.azure.hfl.dev
+  - confluent.azure.hfl.dev
+  - connectedcache.azure.hfl.dev
+  - connectedvmwarevsphere.azure.hfl.dev
   - consumption.azure.hfl.dev
   - containerinstance.azure.hfl.dev
   - containerregistry.azure.hfl.dev
   - containerservice.azure.hfl.dev
+  - containerstorage.azure.hfl.dev
   - costmanagement.azure.hfl.dev
+  - customerinsights.azure.hfl.dev
+  - customproviders.azure.hfl.dev
   - dashboard.azure.hfl.dev
+  - databasefleetmanager.azure.hfl.dev
+  - databasewatcher.azure.hfl.dev
+  - databox.azure.hfl.dev
+  - databoxedge.azure.hfl.dev
   - databricks.azure.hfl.dev
   - datadog.azure.hfl.dev
   - datafactory.azure.hfl.dev
+  - datamigration.azure.hfl.dev
   - dataprotection.azure.hfl.dev
+  - datareplication.azure.hfl.dev
   - datashare.azure.hfl.dev
   - dbformysql.azure.hfl.dev
   - dbforpostgresql.azure.hfl.dev
+  - delegatednetwork.azure.hfl.dev
+  - dell.azure.hfl.dev
+  - dependencymap.azure.hfl.dev
   - desktopvirtualization.azure.hfl.dev
   - devcenter.azure.hfl.dev
+  - devhub.azure.hfl.dev
+  - deviceregistry.azure.hfl.dev
   - devices.azure.hfl.dev
   - deviceupdate.azure.hfl.dev
   - devopsinfrastructure.azure.hfl.dev
   - devtestlab.azure.hfl.dev
   - digitaltwins.azure.hfl.dev
+  - discovery.azure.hfl.dev
   - documentdb.azure.hfl.dev
+  - domainregistration.azure.hfl.dev
   - durabletask.azure.hfl.dev
   - dynatrace.azure.hfl.dev
+  - easm.azure.hfl.dev
+  - edge.azure.hfl.dev
+  - edgeactions.azure.hfl.dev
+  - edgeoperator.azure.hfl.dev
+  - edgeorder.azure.hfl.dev
+  - education.azure.hfl.dev
   - elastic.azure.hfl.dev
   - elasticsan.azure.hfl.dev
+  - engagementfabric.azure.hfl.dev
+  - enterpriseknowledgegraph.azure.hfl.dev
   - eventgrid.azure.hfl.dev
   - eventhub.azure.hfl.dev
   - extendedlocation.azure.hfl.dev
   - fabric.azure.hfl.dev
+  - features.azure.hfl.dev
   - fileshares.azure.hfl.dev
+  - fluidrelay.azure.hfl.dev
+  - frontdoor.azure.hfl.dev
+  - github.azure.hfl.dev
   - graphservices.azure.hfl.dev
   - guestconfiguration.azure.hfl.dev
   - hardwaresecuritymodules.azure.hfl.dev
+  - hdinsight.azure.hfl.dev
   - healthbot.azure.hfl.dev
   - healthcareapis.azure.hfl.dev
   - healthdataaiservices.azure.hfl.dev
+  - horizondb.azure.hfl.dev
+  - hybridcloud.azure.hfl.dev
   - hybridcompute.azure.hfl.dev
   - hybridconnectivity.azure.hfl.dev
   - hybridcontainerservice.azure.hfl.dev
+  - hybridnetwork.azure.hfl.dev
+  - impact.azure.hfl.dev
+  - importexport.azure.hfl.dev
+  - informatica.azure.hfl.dev
   - insights.azure.hfl.dev
+  - integrationspaces.azure.hfl.dev
+  - intune.azure.hfl.dev
   - iotcentral.azure.hfl.dev
+  - iotfirmwaredefense.azure.hfl.dev
+  - iotoperations.azure.hfl.dev
   - keyvault.azure.hfl.dev
+  - kore.azure.hfl.dev
   - kubernetes.azure.hfl.dev
   - kubernetesconfiguration.azure.hfl.dev
+  - kubernetesruntime.azure.hfl.dev
   - kusto.azure.hfl.dev
+  - labservices.azure.hfl.dev
+  - lambdatest.azure.hfl.dev
   - loadtestservice.azure.hfl.dev
   - logic.azure.hfl.dev
+  - m365securityandcompliance.azure.hfl.dev
   - machinelearningservices.azure.hfl.dev
   - maintenance.azure.hfl.dev
   - managedidentity.azure.hfl.dev
+  - managednetwork.azure.hfl.dev
+  - managednetworkfabric.azure.hfl.dev
+  - managedops.azure.hfl.dev
   - managedservices.azure.hfl.dev
   - management.azure.hfl.dev
+  - manufacturingplatform.azure.hfl.dev
   - maps.azure.hfl.dev
+  - marketplace.azure.hfl.dev
+  - marketplaceordering.azure.hfl.dev
+  - migrate.azure.hfl.dev
+  - mission.azure.hfl.dev
+  - mongodb.azure.hfl.dev
   - monitor.azure.hfl.dev
+  - mysqldiscovery.azure.hfl.dev
+  - napster.azure.hfl.dev
   - netapp.azure.hfl.dev
   - network.azure.hfl.dev
+  - networkcloud.azure.hfl.dev
   - networkfunction.azure.hfl.dev
   - newrelic.azure.hfl.dev
   - nginx.azure.hfl.dev
   - notificationhubs.azure.hfl.dev
+  - offazure.azure.hfl.dev
+  - offazurespringboot.azure.hfl.dev
+  - onlineexperimentation.azure.hfl.dev
+  - openenergyplatform.azure.hfl.dev
   - operationalinsights.azure.hfl.dev
   - operationsmanagement.azure.hfl.dev
   - oracle.azure.hfl.dev
+  - peering.azure.hfl.dev
+  - pinecone.azure.hfl.dev
+  - platformvalidation.azure.hfl.dev
   - policyinsights.azure.hfl.dev
+  - portal.azure.hfl.dev
+  - portalservices.azure.hfl.dev
   - powerbidedicated.azure.hfl.dev
+  - powerplatform.azure.hfl.dev
+  - professionalservice.azure.hfl.dev
+  - programenrollment.azure.hfl.dev
+  - programmableconnectivity.azure.hfl.dev
+  - providerhub.azure.hfl.dev
+  - purestorage.azure.hfl.dev
   - purview.azure.hfl.dev
+  - quantum.azure.hfl.dev
   - qumulo.azure.hfl.dev
+  - quota.azure.hfl.dev
+  - recommendationsservice.azure.hfl.dev
   - recoveryservices.azure.hfl.dev
+  - relationships.azure.hfl.dev
   - relay.azure.hfl.dev
   - resourceconnector.azure.hfl.dev
+  - resourcegraph.azure.hfl.dev
   - resources.azure.hfl.dev
+  - saas.azure.hfl.dev
   - scvmm.azure.hfl.dev
+  - search.azure.hfl.dev
+  - secretsynccontroller.azure.hfl.dev
   - security.azure.hfl.dev
+  - securityandcompliance.azure.hfl.dev
   - securityinsights.azure.hfl.dev
+  - serialconsole.azure.hfl.dev
   - servicebus.azure.hfl.dev
   - servicefabric.azure.hfl.dev
   - servicefabricmanagedclusters.azure.hfl.dev
+  - servicelinker.azure.hfl.dev
   - servicenetworking.azure.hfl.dev
   - signalrservice.azure.hfl.dev
+  - softwareplan.azure.hfl.dev
   - solutions.azure.hfl.dev
+  - sovereign.azure.hfl.dev
+  - splitio.azure.hfl.dev
   - sql.azure.hfl.dev
   - sqlvirtualmachine.azure.hfl.dev
   - standbypool.azure.hfl.dev
@@ -118,120 +235,244 @@ rules:
   - storagecache.azure.hfl.dev
   - storagediscovery.azure.hfl.dev
   - storagemover.azure.hfl.dev
+  - storagepool.azure.hfl.dev
   - storagesync.azure.hfl.dev
   - streamanalytics.azure.hfl.dev
   - subscription.azure.hfl.dev
   - synapse.azure.hfl.dev
+  - syntex.azure.hfl.dev
+  - verifiedid.azure.hfl.dev
   - videoindexer.azure.hfl.dev
   - virtualmachineimages.azure.hfl.dev
+  - vmwarecloudsimple.azure.hfl.dev
   - web.azure.hfl.dev
+  - weightsandbiases.azure.hfl.dev
+  - windowsiot.azure.hfl.dev
+  - workloads.azure.hfl.dev
   resources: ["*"]
   verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
 - apiGroups:
   - aad.azure.hfl.dev
   - aadiam.azure.hfl.dev
+  - addons.azure.hfl.dev
+  - advisor.azure.hfl.dev
+  - agricultureplatform.azure.hfl.dev
   - alertsmanagement.azure.hfl.dev
   - analysisservices.azure.hfl.dev
+  - anyscale.azure.hfl.dev
   - apicenter.azure.hfl.dev
   - apimanagement.azure.hfl.dev
   - app.azure.hfl.dev
+  - appcomplianceautomation.azure.hfl.dev
   - appconfiguration.azure.hfl.dev
+  - applink.azure.hfl.dev
+  - appplatform.azure.hfl.dev
+  - arize.azure.hfl.dev
   - attestation.azure.hfl.dev
   - authorization.azure.hfl.dev
+  - automanage.azure.hfl.dev
   - automation.azure.hfl.dev
   - avs.azure.hfl.dev
+  - azureactivedirectory.azure.hfl.dev
+  - azurearcdata.azure.hfl.dev
+  - azuredata.azure.hfl.dev
+  - azuredatatransfer.azure.hfl.dev
   - azurefleet.azure.hfl.dev
+  - azureresiliencemanagement.azure.hfl.dev
+  - azuresphere.azure.hfl.dev
+  - azurestack.azure.hfl.dev
   - azurestackhci.azure.hfl.dev
   - azurestackhcivm.azure.hfl.dev
+  - baremetalinfrastructure.azure.hfl.dev
   - batch.azure.hfl.dev
+  - billing.azure.hfl.dev
+  - billingbenefits.azure.hfl.dev
+  - billingtrust.azure.hfl.dev
+  - botservice.azure.hfl.dev
   - cache.azure.hfl.dev
+  - capacity.azure.hfl.dev
   - cdn.azure.hfl.dev
+  - certificateregistration.azure.hfl.dev
   - chaos.azure.hfl.dev
+  - cloudhealth.azure.hfl.dev
   - cloudngfw.azure.hfl.dev
   - codesigning.azure.hfl.dev
   - cognitiveservices.azure.hfl.dev
+  - communication.azure.hfl.dev
+  - community.azure.hfl.dev
+  - commvault.azure.hfl.dev
   - compute.azure.hfl.dev
+  - computebulkactions.azure.hfl.dev
+  - computelimit.azure.hfl.dev
   - confidentialledger.azure.hfl.dev
+  - confluent.azure.hfl.dev
+  - connectedcache.azure.hfl.dev
+  - connectedvmwarevsphere.azure.hfl.dev
   - consumption.azure.hfl.dev
   - containerinstance.azure.hfl.dev
   - containerregistry.azure.hfl.dev
   - containerservice.azure.hfl.dev
+  - containerstorage.azure.hfl.dev
   - costmanagement.azure.hfl.dev
+  - customerinsights.azure.hfl.dev
+  - customproviders.azure.hfl.dev
   - dashboard.azure.hfl.dev
+  - databasefleetmanager.azure.hfl.dev
+  - databasewatcher.azure.hfl.dev
+  - databox.azure.hfl.dev
+  - databoxedge.azure.hfl.dev
   - databricks.azure.hfl.dev
   - datadog.azure.hfl.dev
   - datafactory.azure.hfl.dev
+  - datamigration.azure.hfl.dev
   - dataprotection.azure.hfl.dev
+  - datareplication.azure.hfl.dev
   - datashare.azure.hfl.dev
   - dbformysql.azure.hfl.dev
   - dbforpostgresql.azure.hfl.dev
+  - delegatednetwork.azure.hfl.dev
+  - dell.azure.hfl.dev
+  - dependencymap.azure.hfl.dev
   - desktopvirtualization.azure.hfl.dev
   - devcenter.azure.hfl.dev
+  - devhub.azure.hfl.dev
+  - deviceregistry.azure.hfl.dev
   - devices.azure.hfl.dev
   - deviceupdate.azure.hfl.dev
   - devopsinfrastructure.azure.hfl.dev
   - devtestlab.azure.hfl.dev
   - digitaltwins.azure.hfl.dev
+  - discovery.azure.hfl.dev
   - documentdb.azure.hfl.dev
+  - domainregistration.azure.hfl.dev
   - durabletask.azure.hfl.dev
   - dynatrace.azure.hfl.dev
+  - easm.azure.hfl.dev
+  - edge.azure.hfl.dev
+  - edgeactions.azure.hfl.dev
+  - edgeoperator.azure.hfl.dev
+  - edgeorder.azure.hfl.dev
+  - education.azure.hfl.dev
   - elastic.azure.hfl.dev
   - elasticsan.azure.hfl.dev
+  - engagementfabric.azure.hfl.dev
+  - enterpriseknowledgegraph.azure.hfl.dev
   - eventgrid.azure.hfl.dev
   - eventhub.azure.hfl.dev
   - extendedlocation.azure.hfl.dev
   - fabric.azure.hfl.dev
+  - features.azure.hfl.dev
   - fileshares.azure.hfl.dev
+  - fluidrelay.azure.hfl.dev
+  - frontdoor.azure.hfl.dev
+  - github.azure.hfl.dev
   - graphservices.azure.hfl.dev
   - guestconfiguration.azure.hfl.dev
   - hardwaresecuritymodules.azure.hfl.dev
+  - hdinsight.azure.hfl.dev
   - healthbot.azure.hfl.dev
   - healthcareapis.azure.hfl.dev
   - healthdataaiservices.azure.hfl.dev
+  - horizondb.azure.hfl.dev
+  - hybridcloud.azure.hfl.dev
   - hybridcompute.azure.hfl.dev
   - hybridconnectivity.azure.hfl.dev
   - hybridcontainerservice.azure.hfl.dev
+  - hybridnetwork.azure.hfl.dev
+  - impact.azure.hfl.dev
+  - importexport.azure.hfl.dev
+  - informatica.azure.hfl.dev
   - insights.azure.hfl.dev
+  - integrationspaces.azure.hfl.dev
+  - intune.azure.hfl.dev
   - iotcentral.azure.hfl.dev
+  - iotfirmwaredefense.azure.hfl.dev
+  - iotoperations.azure.hfl.dev
   - keyvault.azure.hfl.dev
+  - kore.azure.hfl.dev
   - kubernetes.azure.hfl.dev
   - kubernetesconfiguration.azure.hfl.dev
+  - kubernetesruntime.azure.hfl.dev
   - kusto.azure.hfl.dev
+  - labservices.azure.hfl.dev
+  - lambdatest.azure.hfl.dev
   - loadtestservice.azure.hfl.dev
   - logic.azure.hfl.dev
+  - m365securityandcompliance.azure.hfl.dev
   - machinelearningservices.azure.hfl.dev
   - maintenance.azure.hfl.dev
   - managedidentity.azure.hfl.dev
+  - managednetwork.azure.hfl.dev
+  - managednetworkfabric.azure.hfl.dev
+  - managedops.azure.hfl.dev
   - managedservices.azure.hfl.dev
   - management.azure.hfl.dev
+  - manufacturingplatform.azure.hfl.dev
   - maps.azure.hfl.dev
+  - marketplace.azure.hfl.dev
+  - marketplaceordering.azure.hfl.dev
+  - migrate.azure.hfl.dev
+  - mission.azure.hfl.dev
+  - mongodb.azure.hfl.dev
   - monitor.azure.hfl.dev
+  - mysqldiscovery.azure.hfl.dev
+  - napster.azure.hfl.dev
   - netapp.azure.hfl.dev
   - network.azure.hfl.dev
+  - networkcloud.azure.hfl.dev
   - networkfunction.azure.hfl.dev
   - newrelic.azure.hfl.dev
   - nginx.azure.hfl.dev
   - notificationhubs.azure.hfl.dev
+  - offazure.azure.hfl.dev
+  - offazurespringboot.azure.hfl.dev
+  - onlineexperimentation.azure.hfl.dev
+  - openenergyplatform.azure.hfl.dev
   - operationalinsights.azure.hfl.dev
   - operationsmanagement.azure.hfl.dev
   - oracle.azure.hfl.dev
+  - peering.azure.hfl.dev
+  - pinecone.azure.hfl.dev
+  - platformvalidation.azure.hfl.dev
   - policyinsights.azure.hfl.dev
+  - portal.azure.hfl.dev
+  - portalservices.azure.hfl.dev
   - powerbidedicated.azure.hfl.dev
+  - powerplatform.azure.hfl.dev
+  - professionalservice.azure.hfl.dev
+  - programenrollment.azure.hfl.dev
+  - programmableconnectivity.azure.hfl.dev
+  - providerhub.azure.hfl.dev
+  - purestorage.azure.hfl.dev
   - purview.azure.hfl.dev
+  - quantum.azure.hfl.dev
   - qumulo.azure.hfl.dev
+  - quota.azure.hfl.dev
+  - recommendationsservice.azure.hfl.dev
   - recoveryservices.azure.hfl.dev
+  - relationships.azure.hfl.dev
   - relay.azure.hfl.dev
   - resourceconnector.azure.hfl.dev
+  - resourcegraph.azure.hfl.dev
   - resources.azure.hfl.dev
+  - saas.azure.hfl.dev
   - scvmm.azure.hfl.dev
+  - search.azure.hfl.dev
+  - secretsynccontroller.azure.hfl.dev
   - security.azure.hfl.dev
+  - securityandcompliance.azure.hfl.dev
   - securityinsights.azure.hfl.dev
+  - serialconsole.azure.hfl.dev
   - servicebus.azure.hfl.dev
   - servicefabric.azure.hfl.dev
   - servicefabricmanagedclusters.azure.hfl.dev
+  - servicelinker.azure.hfl.dev
   - servicenetworking.azure.hfl.dev
   - signalrservice.azure.hfl.dev
+  - softwareplan.azure.hfl.dev
   - solutions.azure.hfl.dev
+  - sovereign.azure.hfl.dev
+  - splitio.azure.hfl.dev
   - sql.azure.hfl.dev
   - sqlvirtualmachine.azure.hfl.dev
   - standbypool.azure.hfl.dev
@@ -240,13 +481,20 @@ rules:
   - storagecache.azure.hfl.dev
   - storagediscovery.azure.hfl.dev
   - storagemover.azure.hfl.dev
+  - storagepool.azure.hfl.dev
   - storagesync.azure.hfl.dev
   - streamanalytics.azure.hfl.dev
   - subscription.azure.hfl.dev
   - synapse.azure.hfl.dev
+  - syntex.azure.hfl.dev
+  - verifiedid.azure.hfl.dev
   - videoindexer.azure.hfl.dev
   - virtualmachineimages.azure.hfl.dev
+  - vmwarecloudsimple.azure.hfl.dev
   - web.azure.hfl.dev
+  - weightsandbiases.azure.hfl.dev
+  - windowsiot.azure.hfl.dev
+  - workloads.azure.hfl.dev
   resources: ["*/status", "*/finalizers"]
   verbs: ["get", "update", "patch"]
 ---

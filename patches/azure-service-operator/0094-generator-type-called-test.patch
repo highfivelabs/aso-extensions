@@ -1,0 +1,61 @@
+diff --git a/v2/tools/generator/internal/testcases/shared.go b/v2/tools/generator/internal/testcases/shared.go
+index 5abfd62..fcf5630 100644
+--- a/v2/tools/generator/internal/testcases/shared.go
++++ b/v2/tools/generator/internal/testcases/shared.go
+@@ -7,6 +7,7 @@ package testcases
+ 
+ import (
+ 	"fmt"
++	"strings"
+ 
+ 	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/astmodel"
+ )
+@@ -17,5 +18,12 @@ func idOfGeneratorMethod(typeName astmodel.TypeName, idFactory astmodel.Identifi
+ 		fmt.Sprintf("%sGenerator", typeName.Name()),
+ 		astmodel.Exported,
+ 	)
++
++	// Modified by High Five Labs: Go takes a function called Test... in a test file for a test, and refuses one with
++	// another signature (platformvalidation's TestRunSummary).
++	if strings.HasPrefix(name, "Test") {
++		return "GeneratorOf" + strings.TrimSuffix(name, "Generator")
++	}
++
+ 	return name
+ }
+diff --git a/v2/tools/generator/internal/testcases/shared_test.go b/v2/tools/generator/internal/testcases/shared_test.go
+new file mode 100644
+index 0000000..c28ba23
+--- /dev/null
++++ b/v2/tools/generator/internal/testcases/shared_test.go
+@@ -0,0 +1,30 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++package testcases
++
++import (
++	"testing"
++
++	. "github.com/onsi/gomega"
++
++	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/astmodel"
++	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/test"
++)
++
++// Modified by High Five Labs: a generator's name is never a test's.
++func Test_IDOfGeneratorMethod_IsNoTest(t *testing.T) {
++	t.Parallel()
++
++	pkg := test.MakeLocalPackageReference("group", "2020-06-01")
++	for typeName, want := range map[string]string{
++		"RunSummary_STATUS":     "RunSummary_STATUSGenerator",
++		"TestRunSummary_STATUS": "GeneratorOfTestRunSummary_STATUS",
++	} {
++		g := NewGomegaWithT(t)
++		name := astmodel.MakeInternalTypeName(pkg, typeName)
++		g.Expect(idOfGeneratorMethod(name, astmodel.NewIdentifierFactory())).To(Equal(want))
++	}
++}

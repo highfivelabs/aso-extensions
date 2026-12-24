@@ -1,0 +1,34 @@
+| Type Definitions in package "offazurespringboot"          | v20240401preview |
+|-----------------------------------------------------------|------------------|
+| APIVersion                                                | v20240401preview |
+| Error                                                     | v20240401preview |
+| Error_STATUS                                              | v20240401preview |
+| SpringBootSite                                            | v20240401preview |
+| SpringBootSite_STATUS                                     | v20240401preview |
+| SpringBootSite_Spec                                       | v20240401preview |
+| SpringBootSitesApp                                        | v20240401preview |
+| SpringBootSitesApp_STATUS                                 | v20240401preview |
+| SpringBootSitesApp_Spec                                   | v20240401preview |
+| SpringBootSitesServer                                     | v20240401preview |
+| SpringBootSitesServer_STATUS                              | v20240401preview |
+| SpringBootSitesServer_Spec                                | v20240401preview |
+| SpringbootappsProperties                                  | v20240401preview |
+| SpringbootappsProperties_ApplicationConfigurations        | v20240401preview |
+| SpringbootappsProperties_ApplicationConfigurations_STATUS | v20240401preview |
+| SpringbootappsProperties_Instances                        | v20240401preview |
+| SpringbootappsProperties_Instances_STATUS                 | v20240401preview |
+| SpringbootappsProperties_Miscs                            | v20240401preview |
+| SpringbootappsProperties_Miscs_STATUS                     | v20240401preview |
+| SpringbootappsProperties_ProvisioningState_STATUS         | v20240401preview |
+| SpringbootappsProperties_STATUS                           | v20240401preview |
+| SpringbootserversProperties                               | v20240401preview |
+| SpringbootserversProperties_ProvisioningState_STATUS      | v20240401preview |
+| SpringbootserversProperties_STATUS                        | v20240401preview |
+| Springbootsite_ExtendedLocation_STATUS                    | v20240401preview |
+| Springbootsite_ExtendedLocation_Spec                      | v20240401preview |
+| SpringbootsitesProperties                                 | v20240401preview |
+| SpringbootsitesProperties_ProvisioningState_STATUS        | v20240401preview |
+| SpringbootsitesProperties_STATUS                          | v20240401preview |
+| SystemData_CreatedByType_STATUS                           | v20240401preview |
+| SystemData_LastModifiedByType_STATUS                      | v20240401preview |
+| SystemData_STATUS                                         | v20240401preview |

@@ -1180,7 +1180,10 @@ type ContentLink struct {
 	ContentHash *ContentHash `json:"contentHash,omitempty"`
 
 	// Uri: Gets or sets the uri of content.
-	Uri *string `json:"uri,omitempty"`
+	Uri *string `json:"uri,omitempty" optionalSecretPair:"Uri"`
+
+	// UriFromSecret: Gets or sets the uri of content.
+	UriFromSecret *genruntime.SecretReference `json:"uriFromSecret,omitempty" optionalSecretPair:"Uri"`
 
 	// Version: Gets or sets the version of the content.
 	Version *string `json:"version,omitempty"`
@@ -1208,6 +1211,14 @@ func (link *ContentLink) ConvertToARM(resolved genruntime.ConvertToARMResolvedDe
 	// Set property "Uri":
 	if link.Uri != nil {
 		uri := *link.Uri
+		result.Uri = &uri
+	}
+	if link.UriFromSecret != nil {
+		uriSecret, err := resolved.ResolvedSecrets.Lookup(*link.UriFromSecret)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property Uri")
+		}
+		uri := uriSecret
 		result.Uri = &uri
 	}
 
@@ -1248,6 +1259,8 @@ func (link *ContentLink) PopulateFromARM(owner genruntime.ArbitraryOwnerReferenc
 		link.Uri = &uri
 	}
 
+	// no assignment for property "UriFromSecret"
+
 	// Set property "Version":
 	if typedInput.Version != nil {
 		version := *typedInput.Version
@@ -1276,6 +1289,14 @@ func (link *ContentLink) AssignProperties_From_ContentLink(source *storage.Conte
 	// Uri
 	link.Uri = genruntime.ClonePointerToString(source.Uri)
 
+	// UriFromSecret
+	if source.UriFromSecret != nil {
+		uriFromSecret := source.UriFromSecret.Copy()
+		link.UriFromSecret = &uriFromSecret
+	} else {
+		link.UriFromSecret = nil
+	}
+
 	// Version
 	link.Version = genruntime.ClonePointerToString(source.Version)
 
@@ -1302,6 +1323,14 @@ func (link *ContentLink) AssignProperties_To_ContentLink(destination *storage.Co
 
 	// Uri
 	destination.Uri = genruntime.ClonePointerToString(link.Uri)
+
+	// UriFromSecret
+	if link.UriFromSecret != nil {
+		uriFromSecret := link.UriFromSecret.Copy()
+		destination.UriFromSecret = &uriFromSecret
+	} else {
+		destination.UriFromSecret = nil
+	}
 
 	// Version
 	destination.Version = genruntime.ClonePointerToString(link.Version)
@@ -1332,9 +1361,6 @@ func (link *ContentLink) Initialize_From_ContentLink_STATUS(source *ContentLink_
 		link.ContentHash = nil
 	}
 
-	// Uri
-	link.Uri = genruntime.ClonePointerToString(source.Uri)
-
 	// Version
 	link.Version = genruntime.ClonePointerToString(source.Version)
 
@@ -1346,9 +1372,6 @@ func (link *ContentLink) Initialize_From_ContentLink_STATUS(source *ContentLink_
 type ContentLink_STATUS struct {
 	// ContentHash: Gets or sets the hash.
 	ContentHash *ContentHash_STATUS `json:"contentHash,omitempty"`
-
-	// Uri: Gets or sets the uri of content.
-	Uri *string `json:"uri,omitempty"`
 
 	// Version: Gets or sets the version of the content.
 	Version *string `json:"version,omitempty"`
@@ -1379,12 +1402,6 @@ func (link *ContentLink_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerR
 		link.ContentHash = &contentHash
 	}
 
-	// Set property "Uri":
-	if typedInput.Uri != nil {
-		uri := *typedInput.Uri
-		link.Uri = &uri
-	}
-
 	// Set property "Version":
 	if typedInput.Version != nil {
 		version := *typedInput.Version
@@ -1410,9 +1427,6 @@ func (link *ContentLink_STATUS) AssignProperties_From_ContentLink_STATUS(source 
 		link.ContentHash = nil
 	}
 
-	// Uri
-	link.Uri = genruntime.ClonePointerToString(source.Uri)
-
 	// Version
 	link.Version = genruntime.ClonePointerToString(source.Version)
 
@@ -1436,9 +1450,6 @@ func (link *ContentLink_STATUS) AssignProperties_To_ContentLink_STATUS(destinati
 	} else {
 		destination.ContentHash = nil
 	}
-
-	// Uri
-	destination.Uri = genruntime.ClonePointerToString(link.Uri)
 
 	// Version
 	destination.Version = genruntime.ClonePointerToString(link.Version)

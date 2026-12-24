@@ -1,0 +1,269 @@
+# SAP on Azure (Microsoft.Workloads): virtual instances for SAP solutions
+# (2024-09-01) and Azure Monitor for SAP solutions (2023-04-01), each at its
+# newest stable version. Azure Service Operator has none of it (docs/plan.md
+# f126). Owned by a resource group and our Monitor. A virtual instance either
+# deploys an SAP system or registers one that runs.
+#
+# Not here: a virtual instance's applicationInstances, centralInstances and
+# databaseInstances: Azure's specification says that only the service may PUT
+# them and refuses anyone else.
+typeFilters:
+  - action: include
+    group: workloads
+    version: v20211201preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f161)
+  - action: include
+    group: workloads
+    version: v20240201preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f161)
+  - action: include
+    group: workloads
+    version: v20231001preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f161)
+  - action: include
+    group: workloads
+    version: v20240901
+    because: the newest stable version
+  - action: include
+    group: workloads
+    version: v20230401
+    because: the newest stable version
+  - action: prune
+    group: workloads
+    because: every other version is left alone
+typeTransformers:
+  - group: workloads
+    version: v20230401
+    name: Error_InnerError_STATUS
+    property: InnerError
+    remove: true
+    because: an error in an error in an error; a CRD's schema cannot nest itself
+  - group: workloads
+    version: v20240901
+    name: ServiceInitiatedSoftwareConfiguration_STATUS
+    property: SshPrivateKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: workloads
+    version: v20240901
+    name: HighAvailabilitySoftwareConfiguration_STATUS
+    property: FencingClientPassword
+    remove: true
+    because: a credential; not shown in the status
+  - group: workloads
+    version: v20240901
+    name: OSProfile_STATUS
+    property: AdminPassword
+    remove: true
+    because: a credential; not shown in the status
+  - group: workloads
+    version: v20240901
+    name: SshKeyPair_STATUS
+    property: PrivateKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: workloads
+    version: v20230401
+    name: HanaDbProviderInstanceProperties_STATUS
+    property: DbPassword
+    remove: true
+    because: a credential; not shown in the status
+  - group: workloads
+    version: v20230401
+    name: HanaDbProviderInstanceProperties_STATUS
+    property: SslCertificateUri
+    remove: true
+    because: may be a link with a SAS token; not shown in the status
+  - group: workloads
+    version: v20230401
+    name: SapNetWeaverProviderInstanceProperties_STATUS
+    property: SapPassword
+    remove: true
+    because: a credential; not shown in the status
+  - group: workloads
+    version: v20230401
+    name: SapNetWeaverProviderInstanceProperties_STATUS
+    property: SslCertificateUri
+    remove: true
+    because: may be a link with a SAS token; not shown in the status
+  - group: workloads
+    version: v20230401
+    name: DB2ProviderInstanceProperties_STATUS
+    property: DbPassword
+    remove: true
+    because: a credential; not shown in the status
+  - group: workloads
+    version: v20230401
+    name: DB2ProviderInstanceProperties_STATUS
+    property: SslCertificateUri
+    remove: true
+    because: may be a link with a SAS token; not shown in the status
+  - group: workloads
+    version: v20230401
+    name: MsSqlServerProviderInstanceProperties_STATUS
+    property: DbPassword
+    remove: true
+    because: a credential; not shown in the status
+  - group: workloads
+    version: v20230401
+    name: MsSqlServerProviderInstanceProperties_STATUS
+    property: SslCertificateUri
+    remove: true
+    because: may be a link with a SAS token; not shown in the status
+  - group: workloads
+    version: v20230401
+    name: PrometheusOSProviderInstanceProperties_STATUS
+    property: SslCertificateUri
+    remove: true
+    because: may be a link with a SAS token; not shown in the status
+  - group: workloads
+    version: v20230401
+    name: PrometheusHaClusterProviderInstanceProperties_STATUS
+    property: SslCertificateUri
+    remove: true
+    because: may be a link with a SAS token; not shown in the status
+groupModelConfiguration:
+  2024-09-01:
+    SapVirtualInstance:
+      $exportAs: SapVirtualInstance
+      $supportedFrom: v0.1.0
+    DiscoveryConfiguration:
+      CentralServerVmId:
+        $referenceType: arm # the machine that runs the central instance
+    ExternalInstallationSoftwareConfiguration:
+      CentralServerVmId:
+        $referenceType: arm # the machine that runs the central instance
+    SAPInstallWithoutOSConfigSoftwareConfiguration:
+      SapBitsStorageAccountId:
+        $referenceType: arm # the storage account with SAP's software
+    ServiceInitiatedSoftwareConfiguration:
+      SapBitsStorageAccountId:
+        $referenceType: arm # the storage account with SAP's software
+      SshPrivateKey:
+        $importSecretMode: required # a private key
+    HighAvailabilitySoftwareConfiguration:
+      FencingClientId:
+        $referenceType: simple # a Microsoft Entra application ID
+      FencingClientPassword:
+        $importSecretMode: required # the application's secret
+    OSProfile:
+      AdminPassword:
+        $importSecretMode: required # the administrator's password
+    SshKeyPair:
+      PrivateKey:
+        $importSecretMode: required # a private key
+    SshPublicKey:
+      KeyData:
+        $importSecretMode: never # a public key
+    SingleServerConfiguration:
+      SubnetId:
+        $referenceType: arm # the subnet of these machines (ASO's VirtualNetworksSubnet)
+    CentralServerConfiguration:
+      SubnetId:
+        $referenceType: arm # the subnet of these machines (ASO's VirtualNetworksSubnet)
+    ApplicationServerConfiguration:
+      SubnetId:
+        $referenceType: arm # the subnet of these machines (ASO's VirtualNetworksSubnet)
+    DatabaseConfiguration:
+      SubnetId:
+        $referenceType: arm # the subnet of these machines (ASO's VirtualNetworksSubnet)
+    DeployerVmPackages:
+      StorageAccountId:
+        $referenceType: arm # the storage account with the packages
+    MountFileShareConfiguration:
+      Id:
+        $referenceType: arm # the file share
+      PrivateEndpointId:
+        $referenceType: arm # the share's private endpoint
+  2023-04-01:
+    Monitor:
+      $exportAs: Monitor
+      $supportedFrom: v0.1.0
+    Monitors_ProviderInstance:
+      $exportAs: MonitorsProviderInstance
+      $supportedFrom: v0.1.0
+    Monitors_SapLandscapeMonitor:
+      $exportAs: MonitorsSapLandscapeMonitor
+      $supportedFrom: v0.1.0
+    HanaDbProviderInstanceProperties:
+      DbPassword:
+        $importSecretMode: required # the login's password
+      DbPasswordUri:
+        $importSecretMode: never # the URI of a Key Vault secret, not the secret
+      SslCertificateUri:
+        $importSecretMode: optional # a public link, or one with a SAS token
+    SapNetWeaverProviderInstanceProperties:
+      SapPassword:
+        $importSecretMode: required # the login's password
+      SapPasswordUri:
+        $importSecretMode: never # the URI of a Key Vault secret, not the secret
+      SslCertificateUri:
+        $importSecretMode: optional # a public link, or one with a SAS token
+      SapClientId:
+        $referenceType: simple # SAP's client number
+    DB2ProviderInstanceProperties:
+      DbPassword:
+        $importSecretMode: required # the login's password
+      DbPasswordUri:
+        $importSecretMode: never # the URI of a Key Vault secret, not the secret
+      SslCertificateUri:
+        $importSecretMode: optional # a public link, or one with a SAS token
+    MsSqlServerProviderInstanceProperties:
+      DbPassword:
+        $importSecretMode: required # the login's password
+      DbPasswordUri:
+        $importSecretMode: never # the URI of a Key Vault secret, not the secret
+      SslCertificateUri:
+        $importSecretMode: optional # a public link, or one with a SAS token
+    PrometheusOSProviderInstanceProperties:
+      SslCertificateUri:
+        $importSecretMode: optional # a public link, or one with a SAS token
+    PrometheusHaClusterProviderInstanceProperties:
+      SslCertificateUri:
+        $importSecretMode: optional # a public link, or one with a SAS token
+    MonitorProperties:
+      LogAnalyticsWorkspaceArmId:
+        $referenceType: arm # ASO's Log Analytics Workspace
+      MonitorSubnet:
+        $referenceType: arm # the subnet to monitor from (ASO's VirtualNetworksSubnet)
+  2023-10-01-preview:
+    # Connectors that back up an SAP system, and SAP discovery sites. Preview only
+    # (f161). A site's sapInstances and their serverInstances have no kind: the
+    # specification says that only the service may PUT them.
+    Connector:
+      $exportAs: Connector
+      $supportedFrom: v0.1.0
+    Connectors_AcssBackup:
+      $exportAs: ConnectorsAcssBackup
+      $supportedFrom: v0.1.0
+    SapDiscoverySite:
+      $exportAs: SapDiscoverySite
+      $supportedFrom: v0.1.0
+    ConnectorProperties:
+      SourceResourceId:
+        $referenceType: arm # our SapVirtualInstance
+    SAPDiscoverySiteProperties:
+      MasterSiteId:
+        $referenceType: arm # our MasterSite
+      MigrateProjectId:
+        $referenceType: arm # our MigrateProject
+    ExistingRecoveryServicesVault:
+      Id:
+        $referenceType: arm # our Vault of recoveryservices
+    UserAssignedManagedIdentityDetails:
+      IdentityArmId:
+        $referenceType: arm # ASO's UserAssignedIdentity
+  2024-02-01-preview:
+    # Alerts of Azure Monitor for SAP solutions. Preview only (f161).
+    Monitors_Alert:
+      $exportAs: MonitorsAlert
+      $supportedFrom: v0.1.0
+  2021-12-01-preview:
+    # WordPress and other PHP applications. Preview only (f161).
+    PhpWorkload:
+      $exportAs: PhpWorkload
+      $supportedFrom: v0.1.0
+    # The WordPress a PHP workload runs (f166).
+    PhpWorkloads_WordpressInstance:
+      $exportAs: PhpWorkloadsWordpressInstance
+      $supportedFrom: v0.1.0

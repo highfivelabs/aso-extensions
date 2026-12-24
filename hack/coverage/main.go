@@ -125,6 +125,11 @@ func run(root string, check, verbose bool) error {
 	if err != nil {
 		return err
 	}
+	reasons, err := readNoKind(root, rows)
+	if err != nil {
+		return err
+	}
+	reasons.note(rows)
 	tiers := tierRollup(svcs, prio)
 	cats := categoryRollup(rows, prio)
 	files := outputs(rows, svcs, tiers, cats, tf)
@@ -145,6 +150,7 @@ func run(root string, check, verbose bool) error {
 		{coverageDir + "/foundation.md", "<!-- upjet-gaps:start -->", "<!-- upjet-gaps:end -->", upjetGapTable(up, 25)},
 		{"README.md", startMarker, endMarker, readmeSection(svcs, tiers, cats, prio, tf)},
 		{coverageDir + "/foundation.md", "<!-- foundation:start -->", "<!-- foundation:end -->", foundationTable(rows, res, prio, avm, distinctCats(cats))},
+		{coverageDir + "/README.md", "<!-- no-kind:start -->", "<!-- no-kind:end -->", reasons.block(rows)},
 		{coverageDir + "/README.md", "<!-- numbers:start -->", "<!-- numbers:end -->", numbersBlock(&src, stats, docs, res, rows, svcs, tiers, cats, official, ours, tf)},
 	})
 }
@@ -174,6 +180,32 @@ type block struct {
 	file       string // relative to the repository root
 	start, end string
 	body       string
+}
+
+// editBlocks gives the new content of each file that a block changes. A file
+// may have several blocks, and each is put into what the one before it made.
+func editBlocks(root string, blocks []block) (map[string][]byte, error) {
+	before, after := map[string][]byte{}, map[string][]byte{}
+	for _, bl := range blocks {
+		if _, ok := after[bl.file]; !ok {
+			b, err := os.ReadFile(filepath.Join(root, bl.file))
+			if err != nil {
+				return nil, err
+			}
+			before[bl.file], after[bl.file] = b, b
+		}
+		b, err := replaceBetween(after[bl.file], bl.start, bl.end, bl.body)
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", bl.file, err)
+		}
+		after[bl.file] = b
+	}
+	for f := range before {
+		if bytes.Equal(before[f], after[f]) {
+			delete(after, f)
+		}
+	}
+	return after, nil
 }
 
 // finish writes the outputs, or in check mode compares them with the disk.
@@ -208,24 +240,9 @@ func finish(root string, check bool, files map[string][]byte, blocks []block) er
 		}
 	}
 	sort.Strings(stale)
-	type edit struct {
-		file string
-		old  []byte
-		new  []byte
-	}
-	var edits []edit
-	for _, bl := range blocks {
-		old, err := os.ReadFile(filepath.Join(root, bl.file))
-		if err != nil {
-			return err
-		}
-		nb, err := replaceBetween(old, bl.start, bl.end, bl.body)
-		if err != nil {
-			return fmt.Errorf("%s: %w", bl.file, err)
-		}
-		if !bytes.Equal(old, nb) {
-			edits = append(edits, edit{bl.file, old, nb})
-		}
+	edits, err := editBlocks(root, blocks)
+	if err != nil {
+		return err
 	}
 	if check {
 		if len(diffs) == 0 && len(stale) == 0 && len(edits) == 0 {
@@ -239,8 +256,8 @@ func finish(root string, check bool, files map[string][]byte, blocks []block) er
 		for _, s := range stale {
 			msg = append(msg, "stale: docs/coverage/"+s)
 		}
-		for _, e := range edits {
-			msg = append(msg, "differs: "+e.file+" (generated section)")
+		for _, e := range sortedKeys(edits) {
+			msg = append(msg, "differs: "+e+" (generated section)")
 		}
 		return fmt.Errorf("committed outputs are out of date; run hack/coverage/run.sh and commit:\n  %s", strings.Join(msg, "\n  "))
 	}
@@ -258,12 +275,12 @@ func finish(root string, check bool, files map[string][]byte, blocks []block) er
 			return err
 		}
 	}
-	for _, e := range edits {
-		if err := os.WriteFile(filepath.Join(root, e.file), e.new, 0o644); err != nil {
+	for _, e := range sortedKeys(edits) {
+		if err := os.WriteFile(filepath.Join(root, e), edits[e], 0o644); err != nil {
 			return err
 		}
 	}
-	fmt.Printf("coverage: %d files in %s (%d changed), %d generated sections of hand-written files changed\n",
+	fmt.Printf("coverage: %d files in %s (%d changed), %d hand-written files with a changed section\n",
 		len(files), coverageDir, len(diffs)+len(stale), len(edits))
 	return nil
 }

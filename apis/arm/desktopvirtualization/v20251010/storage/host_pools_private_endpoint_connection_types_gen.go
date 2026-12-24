@@ -186,7 +186,6 @@ type HostPoolsPrivateEndpointConnection_Spec struct {
 	Owner                             *genruntime.KnownResourceReference `group:"desktopvirtualization.azure.hfl.dev" json:"owner,omitempty" kind:"HostPool"`
 	PrivateLinkServiceConnectionState *PrivateLinkServiceConnectionState `json:"privateLinkServiceConnectionState,omitempty"`
 	PropertyBag                       genruntime.PropertyBag             `json:"$propertyBag,omitempty"`
-	ProvisioningState                 *string                            `json:"provisioningState,omitempty"`
 }
 
 var _ genruntime.ConvertibleSpec = &HostPoolsPrivateEndpointConnection_Spec{}

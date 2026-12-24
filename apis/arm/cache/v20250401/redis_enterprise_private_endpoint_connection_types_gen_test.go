@@ -885,11 +885,6 @@ func RedisEnterprisePrivateEndpointConnection_SpecGenerator() gopter.Gen {
 // AddIndependentPropertyGeneratorsForRedisEnterprisePrivateEndpointConnection_Spec is a factory method for creating gopter generators
 func AddIndependentPropertyGeneratorsForRedisEnterprisePrivateEndpointConnection_Spec(gens map[string]gopter.Gen) {
 	gens["AzureName"] = gen.AlphaString()
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		PrivateEndpointConnectionProvisioningState_Creating,
-		PrivateEndpointConnectionProvisioningState_Deleting,
-		PrivateEndpointConnectionProvisioningState_Failed,
-		PrivateEndpointConnectionProvisioningState_Succeeded))
 }
 
 // AddRelatedPropertyGeneratorsForRedisEnterprisePrivateEndpointConnection_Spec is a factory method for creating gopter generators

@@ -1,0 +1,47 @@
+# App Compliance Automation (Microsoft.AppComplianceAutomation, 2024-06-27, the newest
+# stable version): reports
+# and their evidence, scoping answers and webhooks. Azure Service Operator has none of it (docs/plan.md f137).
+# The tenant's; children are owned by our Report.
+typeFilters:
+  - action: include
+    group: appcomplianceautomation
+    version: v20240627
+    because: the newest stable version
+  - action: prune
+    group: appcomplianceautomation
+    because: every other version is left alone
+typeTransformers:
+  - group: appcomplianceautomation
+    version: v20240627
+    name: WebhookProperties_STATUS
+    property: WebhookKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: appcomplianceautomation
+    version: v20240627
+    name: WebhookProperties_STATUS
+    property: PayloadUrl
+    remove: true
+    because: may carry a token; not shown in the status
+groupModelConfiguration:
+  2024-06-27:
+    Report:
+      $exportAs: Report
+      $supportedFrom: v0.1.0
+    Reports_Evidence:
+      $exportAs: ReportsEvidence
+      $supportedFrom: v0.1.0
+    Reports_ScopingConfiguration:
+      $exportAs: ReportsScopingConfiguration
+      $supportedFrom: v0.1.0
+    Reports_Webhook:
+      $exportAs: ReportsWebhook
+      $supportedFrom: v0.1.0
+    ResourceMetadata:
+      ResourceId:
+        $referenceType: simple # a resource of Azure or of another cloud
+    WebhookProperties:
+      WebhookKey:
+        $importSecretMode: required # signs what the webhook sends
+      PayloadUrl:
+        $importSecretMode: optional # may carry a token

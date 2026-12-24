@@ -877,7 +877,7 @@ type TIDataConnectorDataTypes struct {
 
 type ApiKeyAuthModel struct {
 	// ApiKey: API Key for the user secret key credential
-	ApiKey *string `json:"apiKey,omitempty"`
+	ApiKey *string `json:"apiKey,omitempty" optionalSecretPair:"ApiKey"`
 
 	// ApiKeyIdentifier: API Key Identifier
 	ApiKeyIdentifier *string `json:"apiKeyIdentifier,omitempty"`

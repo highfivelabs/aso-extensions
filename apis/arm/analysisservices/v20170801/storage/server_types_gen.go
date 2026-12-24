@@ -29,7 +29,7 @@ import (
 // +kubebuilder:printcolumn:name="Message",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].message"
 // Storage version of v20170801.Server
 // Generator information:
-// - Generated from: /analysisservices/resource-manager/Microsoft.AnalysisServices/AnalysisServices/preview/2017-08-01-beta/analysisservices.json
+// - Generated from: /analysisservices/resource-manager/Microsoft.AnalysisServices/AnalysisServices/stable/2017-08-01/analysisservices.json
 // - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AnalysisServices/servers/{serverName}
 type Server struct {
 	metav1.TypeMeta   `json:",inline"`
@@ -163,7 +163,7 @@ func (server *Server) OriginalGVK() *schema.GroupVersionKind {
 // +kubebuilder:object:root=true
 // Storage version of v20170801.Server
 // Generator information:
-// - Generated from: /analysisservices/resource-manager/Microsoft.AnalysisServices/AnalysisServices/preview/2017-08-01-beta/analysisservices.json
+// - Generated from: /analysisservices/resource-manager/Microsoft.AnalysisServices/AnalysisServices/stable/2017-08-01/analysisservices.json
 // - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AnalysisServices/servers/{serverName}
 type ServerList struct {
 	metav1.TypeMeta `json:",inline"`

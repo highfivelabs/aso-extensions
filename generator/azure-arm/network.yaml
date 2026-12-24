@@ -1,6 +1,14 @@
 typeFilters:
   - action: include
     group: network
+    version: v20261001preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f156)
+  - action: include
+    group: network
+    version: v20260901
+    because: the newest stable version of Traffic Manager, for its user metrics key
+  - action: include
+    group: network
     version: v20250501
     because: a stable version of the network security perimeter (2025-03-01, the version of ASO's network kinds, loses the spec side of these)
   - action: include
@@ -74,6 +82,13 @@ groupModelConfiguration:
       Id:
         $referenceType: arm # a DNS security rule's domain lists, a policy link's virtual network
   2026-03-01:
+    # Sign-in in front of an application gateway (docs/plan.md f142).
+    AuthenticationPolicy:
+      $exportAs: AuthenticationPolicy
+      $supportedFrom: v0.1.0
+    AuthenticationProviderProperties:
+      ClientSecret:
+        $importSecretMode: never # the Key Vault address of the secret, not the secret
     # Our ApplicationGateway beside ASO's (2022-07-01), for
     # entraJWTValidationConfigs (the catalog's avm-res-network-applicationgateway,
     # 2026-11-13). ASO's 2022-07-01 marks its
@@ -385,6 +400,9 @@ groupModelConfiguration:
     FirewallPolicies_SignatureOverride:
       $exportAs: FirewallPoliciesSignatureOverride
       $supportedFrom: v0.1.0
+    ExplicitProxy:
+      PacFile:
+        $importSecretMode: optional # a URL, or one with a SAS token from a Secret
     FirewallPolicyIntrusionDetectionSignatureSpecification:
       Id:
         $referenceType: simple # an IDPS signature's ID (a number), not an ARM ID; as ASO's network.yaml labels it
@@ -685,7 +703,139 @@ groupModelConfiguration:
     ConnectionMonitorDestination:
       ResourceId:
         $referenceType: arm # the destination resource of a v1 connection monitor (autolabel, reviewed)
+    # The last of the network kinds (docs/plan.md f150): answers to private endpoint
+    # connections, a provider's side of an ExpressRoute circuit with its peerings, a
+    # Microsoft service's tag, a virtual network appliance's capabilities, and who
+    # gets which addresses on a point-to-site VPN. A cross connection has no DELETE:
+    # detach-on-delete.
+    ApplicationGateways_PrivateEndpointConnection:
+      $exportAs: ApplicationGatewaysPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    PrivateLinkServices_PrivateEndpointConnection:
+      $exportAs: PrivateLinkServicesPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    ExpressRouteCrossConnection:
+      $exportAs: ExpressRouteCrossConnection
+      $supportedFrom: v0.1.0
+    ExpressRouteCrossConnections_Peering:
+      $exportAs: ExpressRouteCrossConnectionsPeering
+      $supportedFrom: v0.1.0
+    FirstPartyServiceTag:
+      $exportAs: FirstPartyServiceTag
+      $supportedFrom: v0.1.0
+    VirtualNetworkAppliances_Capability:
+      $exportAs: VirtualNetworkAppliancesCapability
+      $supportedFrom: v0.1.0
+    VpnServerConfigurations_ConfigurationPolicyGroup:
+      $exportAs: VpnServerConfigurationsConfigurationPolicyGroup
+      $supportedFrom: v0.1.0
+    ExpressRouteCrossConnectionPeering:
+      Id:
+        $referenceType: simple # a peering's own ID, in the cross connection's ARM payload only (copied from Azure by its extension)
+    ExpressRouteCrossConnectionPeeringProperties:
+      SharedKey:
+        $importSecretMode: required # the BGP session's MD5 key
+    ExpressRouteCircuitReference:
+      Id:
+        $referenceType: arm # the circuit
+    VpnGateways_VpnConnections_VpnLinkConnections_SharedKey:
+      $exportAs: VpnGatewaysVpnConnectionsLinkSharedKey
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: LinkConnectionName
+          type: string
+          description: 'The link connection in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    ExpressRouteCrossConnectionProperties:
+      Peerings:
+        $resourceLifecycleOwnedByParent: ExpressRouteCrossConnection # kept on its PUT by its extension, as a circuit keeps its own
+    # Polymorphic: the resource's own body has one property per variant below,
+    # exactly one set.
+    Nat64Capability:
+      $resourceEmbeddedInParent: VirtualNetworkAppliances_Capability
+    Nat64Capability_STATUS:
+      $resourceEmbeddedInParent: VirtualNetworkAppliances_Capability
+    PLGatewayCapability:
+      $resourceEmbeddedInParent: VirtualNetworkAppliances_Capability
+    PLGatewayCapability_STATUS:
+      $resourceEmbeddedInParent: VirtualNetworkAppliances_Capability
+    PLGatewayFastpathCapability:
+      $resourceEmbeddedInParent: VirtualNetworkAppliances_Capability
+    PLGatewayFastpathCapability_STATUS:
+      $resourceEmbeddedInParent: VirtualNetworkAppliances_Capability
+    PLIPForwardersCapability:
+      $resourceEmbeddedInParent: VirtualNetworkAppliances_Capability
+    PLIPForwardersCapability_STATUS:
+      $resourceEmbeddedInParent: VirtualNetworkAppliances_Capability
+  2026-09-01:
+    # The key a web page reports Real User Measurements to Traffic Manager with (f154).
+    TrafficManagerUserMetricsKey:
+      $exportAs: TrafficManagerUserMetricsKey
+      $supportedFrom: v0.1.0
+      $azureGeneratedSecrets:
+        - Key # made by Azure; a page sends it with its measurements
+
+  2026-10-01-preview:
+    # Traffic Manager for private networks. Preview only (f156).
+    PrivateTrafficManagerProfile:
+      $exportAs: PrivateTrafficManagerProfile
+      $supportedFrom: v0.1.0
+    PrivateTrafficManagerProfiles_Endpoint:
+      $exportAs: PrivateTrafficManagerProfilesEndpoint
+      $supportedFrom: v0.1.0
+    PrivateTrafficManagerProfiles_HealthPolicy:
+      $exportAs: PrivateTrafficManagerProfilesHealthPolicy
+      $supportedFrom: v0.1.0
+    PrivateTrafficManagerProfiles_ProbingGateway:
+      $exportAs: PrivateTrafficManagerProfilesProbingGateway
+      $supportedFrom: v0.1.0
+    TopologyMap:
+      $exportAs: TopologyMap
+      $supportedFrom: v0.1.0
+    TopologyMaps_Site:
+      $exportAs: TopologyMapsSite
+      $supportedFrom: v0.1.0
+    ProfileProperties:
+      Endpoints:
+        $resourceLifecycleOwnedByParent: PrivateTrafficManagerProfile # endpoints, kept on a profile's PUT by its extension, as a circuit keeps its peerings
+    TopologyMapProperties:
+      Sites:
+        $resourceLifecycleOwnedByParent: TopologyMap # sites, kept on a map's PUT by its extension
+    # The one variant of a health policy, no resource of its own.
+    ProbeHealthPolicy:
+      $resourceEmbeddedInParent: PrivateTrafficManagerProfiles_HealthPolicy
+    ProbeHealthPolicy_STATUS:
+      $resourceEmbeddedInParent: PrivateTrafficManagerProfiles_HealthPolicy
 typeTransformers:
+  - group: network
+    version: v20260901
+    name: UserMetricsProperties_STATUS
+    property: Key
+    remove: true
+    because: a credential; not shown in the status
+  - group: network
+    version: v20260301
+    name: ExplicitProxy_STATUS
+    property: PacFile
+    remove: true
+    because: may hold a SAS token (HFL-1765)
+  - group: network
+    version: v20260301
+    name: ExpressRouteCrossConnectionPeeringProperties_STATUS
+    property: SharedKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: network
+    version: v20260301
+    name: ApplicationGateways_PrivateEndpointConnection_Spec;PrivateLinkServices_PrivateEndpointConnection_Spec;VpnGateways_VpnConnections_VpnLinkConnections_SharedKey_Spec;VpnServerConfigurations_ConfigurationPolicyGroup_Spec;ExpressRouteCrossConnections_Peering_Spec;ExpressRouteCrossConnection_Spec
+    property: Id
+    remove: true
+    because: the resource's own ARM ID, which Azure sets
+  - group: network
+    version: v20260301
+    name: SharedKeyProperties_STATUS
+    property: SharedKey
+    remove: true
+    because: a credential; not shown in the status
   - group: network
     version: v20180501
     name: DnsZones_SOA_Spec

@@ -1,0 +1,41 @@
+# Azure SQL Database Fleet Manager (Microsoft.DatabaseFleetManager,
+# 2025-02-01-preview, the newest version; no stable one): a fleet, its tiers,
+# fleetspaces and their databases. Azure Service Operator has none of it
+# (docs/plan.md f160). Owned by a resource group and our Fleet.
+typeFilters:
+  - action: include
+    group: databasefleetmanager
+    version: v20250201preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f160)
+  - action: prune
+    group: databasefleetmanager
+    because: every other version is left alone
+typeTransformers:
+  - group: databasefleetmanager
+    version: v20250201preview
+    name: FleetDatabaseProperties_STATUS
+    property: ConnectionString
+    remove: true
+    because: may hold a credential; not shown in the status
+groupModelConfiguration:
+  2025-02-01-preview:
+    Fleet:
+      $exportAs: Fleet
+      $supportedFrom: v0.1.0
+    Fleets_Tier:
+      $exportAs: FleetsTier
+      $supportedFrom: v0.1.0
+    Fleets_Fleetspace:
+      $exportAs: FleetsFleetspace
+      $supportedFrom: v0.1.0
+    Fleets_Fleetspaces_Database:
+      $exportAs: FleetsFleetspacesDatabase
+      $supportedFrom: v0.1.0
+    Fleets_Fleetspaces_FirewallRule:
+      $exportAs: FleetsFleetspacesFirewallRule
+      $supportedFrom: v0.1.0
+    DatabaseIdentity:
+      PrincipalId:
+        $referenceType: simple # of the identity
+      ClientId:
+        $referenceType: simple # of the identity

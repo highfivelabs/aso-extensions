@@ -361,6 +361,72 @@ ManagedInstancesDatabasesSecurityAlertPolicy: Resource
     │       └── "User"
     └── Type: *string
 
+ManagedInstancesDatabasesSensitivityLabel: Resource
+├── Owner: ManagedInstances_Database
+├── Spec: Object (8 properties)
+│   ├── ClientClassificationSource: *Enum (4 values)
+│   │   ├── "MIP"
+│   │   ├── "Native"
+│   │   ├── "None"
+│   │   └── "Recommended"
+│   ├── InformationType: *string
+│   ├── InformationTypeId: *string
+│   ├── LabelId: *string
+│   ├── LabelName: *string
+│   ├── OperatorSpec: *Object (5 properties)
+│   │   ├── ColumnName: *string
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── SchemaName: *string
+│   │   ├── SecretExpressions: *core.DestinationExpression[]
+│   │   └── TableName: *string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Rank: *Enum (5 values)
+│       ├── "Critical"
+│       ├── "High"
+│       ├── "Low"
+│       ├── "Medium"
+│       └── "None"
+└── Status: Object (16 properties)
+    ├── ClientClassificationSource: *Enum (4 values)
+    │   ├── "MIP"
+    │   ├── "Native"
+    │   ├── "None"
+    │   └── "Recommended"
+    ├── ColumnName: *string
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── InformationType: *string
+    ├── InformationTypeId: *string
+    ├── IsDisabled: *bool
+    ├── LabelId: *string
+    ├── LabelName: *string
+    ├── ManagedBy: *string
+    ├── Name: *string
+    ├── Rank: *Enum (5 values)
+    │   ├── "Critical"
+    │   ├── "High"
+    │   ├── "Low"
+    │   ├── "Medium"
+    │   └── "None"
+    ├── SchemaName: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── TableName: *string
+    └── Type: *string
+
 ManagedInstancesDatabasesVulnerabilityAssessment: Resource
 ├── Owner: ManagedInstances_Database
 ├── Spec: Object (7 properties)
@@ -385,6 +451,40 @@ ManagedInstancesDatabasesVulnerabilityAssessment: Resource
     │   ├── Emails: string[]
     │   └── IsEnabled: *bool
     ├── StorageContainerPath: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+ManagedInstancesDatabasesVulnerabilityAssessmentsBaseline: Resource
+├── Owner: ManagedInstancesDatabasesVulnerabilityAssessment
+├── Spec: Object (4 properties)
+│   ├── AzureName: string
+│   ├── BaselineResults: Object (1 property)[]
+│   │   └── Result: string[]
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── RuleId: *string
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   └── Owner: *genruntime.KnownResourceReference
+└── Status: Object (6 properties)
+    ├── BaselineResults: Object (1 property)[]
+    │   └── Result: string[]
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
     ├── SystemData: *Object (6 properties)
     │   ├── CreatedAt: *string
     │   ├── CreatedBy: *string
@@ -512,6 +612,37 @@ ManagedInstancesDnsAlias: Resource
     ├── Id: *string
     ├── Name: *string
     ├── PublicAzureDnsRecord: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+ManagedInstancesDroppedDatabasesShortTermRetentionPolicy: Resource
+├── Owner: ManagedInstance
+├── Spec: Object (3 properties)
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── RestorableDroppedDatabaseId: *string
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── RetentionDays: *int
+└── Status: Object (6 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── RetentionDays: *int
     ├── SystemData: *Object (6 properties)
     │   ├── CreatedAt: *string
     │   ├── CreatedBy: *string
@@ -971,6 +1102,46 @@ ManagedInstancesVulnerabilityAssessment: Resource
     │       └── "User"
     └── Type: *string
 
+ServerTrustGroup: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (5 properties)
+│   ├── AzureName: string
+│   ├── GroupMembers: Object (1 property)[]
+│   │   └── ServerReference: *genruntime.ResourceReference
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── Location: *string
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── TrustScopes: Enum (2 values)[]
+│       ├── "GlobalTransactions"
+│       └── "ServiceBroker"
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── GroupMembers: Object (1 property)[]
+    │   └── ServerId: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── TrustScopes: Enum (2 values)[]
+    │   ├── "GlobalTransactions"
+    │   └── "ServiceBroker"
+    └── Type: *string
+
 ServersDatabasesDataMaskingPolicy: Resource
 ├── Owner: Servers_Database
 ├── Spec: Object (4 properties)
@@ -994,6 +1165,127 @@ ServersDatabasesDataMaskingPolicy: Resource
     ├── Location: *string
     ├── MaskingLevel: *string
     ├── Name: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+ServersDatabasesDataMaskingPolicyRule: Resource
+├── Owner: ServersDatabasesDataMaskingPolicy
+├── Spec: Object (13 properties)
+│   ├── AliasName: *string
+│   ├── AzureName: string
+│   ├── ColumnName: *string
+│   ├── MaskingFunction: *Enum (6 values)
+│   │   ├── "CCN"
+│   │   ├── "Default"
+│   │   ├── "Email"
+│   │   ├── "Number"
+│   │   ├── "SSN"
+│   │   └── "Text"
+│   ├── NumberFrom: *string
+│   ├── NumberTo: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PrefixSize: *string
+│   ├── ReplacementString: *string
+│   ├── SchemaName: *string
+│   ├── SuffixSize: *string
+│   └── TableName: *string
+└── Status: Object (19 properties)
+    ├── AliasName: *string
+    ├── ColumnName: *string
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Kind: *string
+    ├── Location: *string
+    ├── MaskingFunction: *Enum (6 values)
+    │   ├── "CCN"
+    │   ├── "Default"
+    │   ├── "Email"
+    │   ├── "Number"
+    │   ├── "SSN"
+    │   └── "Text"
+    ├── Name: *string
+    ├── NumberFrom: *string
+    ├── NumberTo: *string
+    ├── PrefixSize: *string
+    ├── PropertiesId: *string
+    ├── ReplacementString: *string
+    ├── RuleState: *Enum (2 values)
+    │   ├── "Disabled"
+    │   └── "Enabled"
+    ├── SchemaName: *string
+    ├── SuffixSize: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── TableName: *string
+    └── Type: *string
+
+ServersDatabasesExtendedAuditingSetting: Resource
+├── Owner: Servers_Database
+├── Spec: Object (13 properties)
+│   ├── AuditActionsAndGroups: string[]
+│   ├── IsAzureMonitorTargetEnabled: *bool
+│   ├── IsManagedIdentityInUse: *bool
+│   ├── IsStorageSecondaryKeyInUse: *bool
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PredicateExpression: *string
+│   ├── QueueDelayMs: *int
+│   ├── RetentionDays: *int
+│   ├── State: *Enum (2 values)
+│   │   ├── "Disabled"
+│   │   └── "Enabled"
+│   ├── StorageAccountAccessKey: *genruntime.SecretReference
+│   ├── StorageAccountSubscriptionId: *Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$"
+│   └── StorageEndpoint: *string
+└── Status: Object (15 properties)
+    ├── AuditActionsAndGroups: string[]
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── IsAzureMonitorTargetEnabled: *bool
+    ├── IsManagedIdentityInUse: *bool
+    ├── IsStorageSecondaryKeyInUse: *bool
+    ├── Name: *string
+    ├── PredicateExpression: *string
+    ├── QueueDelayMs: *int
+    ├── RetentionDays: *int
+    ├── State: *Enum (2 values)
+    │   ├── "Disabled"
+    │   └── "Enabled"
+    ├── StorageAccountSubscriptionId: *string
+    ├── StorageEndpoint: *string
     ├── SystemData: *Object (6 properties)
     │   ├── CreatedAt: *string
     │   ├── CreatedBy: *string
@@ -1129,6 +1421,394 @@ ServersDatabasesMaintenanceWindow: Resource
     │   │   └── "Wednesday"
     │   ├── Duration: *string
     │   └── StartTime: *string
+    └── Type: *string
+
+ServersDatabasesReplicationLink: Resource
+├── Owner: Servers_Database
+├── Spec: Object (4 properties)
+│   ├── AzureName: string
+│   ├── LinkType: *Enum (3 values)
+│   │   ├── "GEO"
+│   │   ├── "NAMED"
+│   │   └── "STANDBY"
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   └── Owner: *genruntime.KnownResourceReference
+└── Status: Object (17 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── IsTerminationAllowed: *bool
+    ├── LinkType: *Enum (3 values)
+    │   ├── "GEO"
+    │   ├── "NAMED"
+    │   └── "STANDBY"
+    ├── Name: *string
+    ├── PartnerDatabase: *string
+    ├── PartnerDatabaseId: *string
+    ├── PartnerLocation: *string
+    ├── PartnerRole: *Enum (5 values)
+    │   ├── "Copy"
+    │   ├── "NonReadableSecondary"
+    │   ├── "Primary"
+    │   ├── "Secondary"
+    │   └── "Source"
+    ├── PartnerServer: *string
+    ├── PercentComplete: *int
+    ├── ReplicationMode: *string
+    ├── ReplicationState: *Enum (4 values)
+    │   ├── "CATCH_UP"
+    │   ├── "PENDING"
+    │   ├── "SEEDING"
+    │   └── "SUSPENDED"
+    ├── Role: *Enum (5 values)
+    │   ├── "Copy"
+    │   ├── "NonReadableSecondary"
+    │   ├── "Primary"
+    │   ├── "Secondary"
+    │   └── "Source"
+    ├── StartTime: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+ServersDatabasesSensitivityLabel: Resource
+├── Owner: Servers_Database
+├── Spec: Object (8 properties)
+│   ├── ClientClassificationSource: *Enum (4 values)
+│   │   ├── "MIP"
+│   │   ├── "Native"
+│   │   ├── "None"
+│   │   └── "Recommended"
+│   ├── InformationType: *string
+│   ├── InformationTypeId: *string
+│   ├── LabelId: *string
+│   ├── LabelName: *string
+│   ├── OperatorSpec: *Object (5 properties)
+│   │   ├── ColumnName: *string
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── SchemaName: *string
+│   │   ├── SecretExpressions: *core.DestinationExpression[]
+│   │   └── TableName: *string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Rank: *Enum (5 values)
+│       ├── "Critical"
+│       ├── "High"
+│       ├── "Low"
+│       ├── "Medium"
+│       └── "None"
+└── Status: Object (16 properties)
+    ├── ClientClassificationSource: *Enum (4 values)
+    │   ├── "MIP"
+    │   ├── "Native"
+    │   ├── "None"
+    │   └── "Recommended"
+    ├── ColumnName: *string
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── InformationType: *string
+    ├── InformationTypeId: *string
+    ├── IsDisabled: *bool
+    ├── LabelId: *string
+    ├── LabelName: *string
+    ├── ManagedBy: *string
+    ├── Name: *string
+    ├── Rank: *Enum (5 values)
+    │   ├── "Critical"
+    │   ├── "High"
+    │   ├── "Low"
+    │   ├── "Medium"
+    │   └── "None"
+    ├── SchemaName: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── TableName: *string
+    └── Type: *string
+
+ServersDatabasesSqlVulnerabilityAssessmentsBaseline: Resource
+├── Owner: Servers_Database
+├── Spec: Object (4 properties)
+│   ├── LatestScan: *bool
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Results: map[string]string[][]
+└── Status: Object (6 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Results: map[string]string[][]
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+ServersDatabasesSqlVulnerabilityAssessmentsBaselinesRule: Resource
+├── Owner: ServersDatabasesSqlVulnerabilityAssessmentsBaseline
+├── Spec: Object (5 properties)
+│   ├── AzureName: string
+│   ├── LatestScan: *bool
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Results: string[][]
+└── Status: Object (6 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Results: string[][]
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+ServersDatabasesSyncGroup: Resource
+├── Owner: Servers_Database
+├── Spec: Object (13 properties)
+│   ├── AzureName: string
+│   ├── ConflictLoggingRetentionInDays: *int
+│   ├── ConflictResolutionPolicy: *Enum (2 values)
+│   │   ├── "HubWin"
+│   │   └── "MemberWin"
+│   ├── EnableConflictLogging: *bool
+│   ├── HubDatabasePassword: *genruntime.SecretReference
+│   ├── HubDatabaseUserName: *string
+│   ├── Interval: *int
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Schema: *Object (2 properties)
+│   │   ├── MasterSyncMemberName: *string
+│   │   └── Tables: Object (2 properties)[]
+│   │       ├── Columns: Object (3 properties)[]
+│   │       │   ├── DataSize: *string
+│   │       │   ├── DataType: *string
+│   │       │   └── QuotedName: *string
+│   │       └── QuotedName: *string
+│   ├── Sku: *Object (5 properties)
+│   │   ├── Capacity: *int
+│   │   ├── Family: *string
+│   │   ├── Name: *string
+│   │   ├── Size: *string
+│   │   └── Tier: *string
+│   ├── SyncDatabaseReference: *genruntime.ResourceReference
+│   └── UsePrivateLinkConnection: *bool
+└── Status: Object (17 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ConflictLoggingRetentionInDays: *int
+    ├── ConflictResolutionPolicy: *Enum (2 values)
+    │   ├── "HubWin"
+    │   └── "MemberWin"
+    ├── EnableConflictLogging: *bool
+    ├── HubDatabaseUserName: *string
+    ├── Id: *string
+    ├── Interval: *int
+    ├── LastSyncTime: *string
+    ├── Name: *string
+    ├── PrivateEndpointName: *string
+    ├── Schema: *Object (2 properties)
+    │   ├── MasterSyncMemberName: *string
+    │   └── Tables: Object (2 properties)[]
+    │       ├── Columns: Object (3 properties)[]
+    │       │   ├── DataSize: *string
+    │       │   ├── DataType: *string
+    │       │   └── QuotedName: *string
+    │       └── QuotedName: *string
+    ├── Sku: *Object (5 properties)
+    │   ├── Capacity: *int
+    │   ├── Family: *string
+    │   ├── Name: *string
+    │   ├── Size: *string
+    │   └── Tier: *string
+    ├── SyncDatabaseId: *string
+    ├── SyncState: *Enum (5 values)
+    │   ├── "Error"
+    │   ├── "Good"
+    │   ├── "NotReady"
+    │   ├── "Progressing"
+    │   └── "Warning"
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Type: *string
+    └── UsePrivateLinkConnection: *bool
+
+ServersDatabasesSyncGroupsSyncMember: Resource
+├── Owner: ServersDatabasesSyncGroup
+├── Spec: Object (13 properties)
+│   ├── AzureName: string
+│   ├── DatabaseName: *string
+│   ├── DatabaseType: *Enum (2 values)
+│   │   ├── "AzureSqlDatabase"
+│   │   └── "SqlServerDatabase"
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Password: *genruntime.SecretReference
+│   ├── ServerName: *string
+│   ├── SqlServerDatabaseId: *Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$"
+│   ├── SyncAgentReference: *genruntime.ResourceReference
+│   ├── SyncDirection: *Enum (3 values)
+│   │   ├── "Bidirectional"
+│   │   ├── "OneWayHubToMember"
+│   │   └── "OneWayMemberToHub"
+│   ├── SyncMemberAzureDatabaseResourceReference: *genruntime.ResourceReference
+│   ├── UsePrivateLinkConnection: *bool
+│   └── UserName: *string
+└── Status: Object (16 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── DatabaseName: *string
+    ├── DatabaseType: *Enum (2 values)
+    │   ├── "AzureSqlDatabase"
+    │   └── "SqlServerDatabase"
+    ├── Id: *string
+    ├── Name: *string
+    ├── PrivateEndpointName: *string
+    ├── ServerName: *string
+    ├── SqlServerDatabaseId: *string
+    ├── SyncAgentId: *string
+    ├── SyncDirection: *Enum (3 values)
+    │   ├── "Bidirectional"
+    │   ├── "OneWayHubToMember"
+    │   └── "OneWayMemberToHub"
+    ├── SyncMemberAzureDatabaseResourceId: *string
+    ├── SyncState: *Enum (18 values)
+    │   ├── "DeProvisionFailed"
+    │   ├── "DeProvisioned"
+    │   ├── "DeProvisioning"
+    │   ├── "DisabledBackupRestore"
+    │   ├── "DisabledTombstoneCleanup"
+    │   ├── "ProvisionFailed"
+    │   ├── "Provisioned"
+    │   ├── "Provisioning"
+    │   ├── "ReprovisionFailed"
+    │   ├── "Reprovisioning"
+    │   ├── "SyncCancelled"
+    │   ├── "SyncCancelling"
+    │   ├── "SyncFailed"
+    │   ├── "SyncInProgress"
+    │   ├── "SyncSucceeded"
+    │   ├── "SyncSucceededWithWarnings"
+    │   ├── "UnProvisioned"
+    │   └── "UnReprovisioned"
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Type: *string
+    ├── UsePrivateLinkConnection: *bool
+    └── UserName: *string
+
+ServersDatabasesVulnerabilityAssessmentsBaseline: Resource
+├── Owner: Servers_Databases_VulnerabilityAssessment
+├── Spec: Object (4 properties)
+│   ├── AzureName: string
+│   ├── BaselineResults: Object (1 property)[]
+│   │   └── Result: string[]
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── RuleId: *string
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   └── Owner: *genruntime.KnownResourceReference
+└── Status: Object (6 properties)
+    ├── BaselineResults: Object (1 property)[]
+    │   └── Result: string[]
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
     └── Type: *string
 
 ServersDatabasesWorkloadGroup: Resource
@@ -1270,6 +1950,62 @@ ServersDnsAlias: Resource
     ├── Conditions: conditions.Condition[]
     ├── Id: *string
     ├── Name: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+ServersExtendedAuditingSetting: Resource
+├── Owner: Server
+├── Spec: Object (14 properties)
+│   ├── AuditActionsAndGroups: string[]
+│   ├── IsAzureMonitorTargetEnabled: *bool
+│   ├── IsDevopsAuditEnabled: *bool
+│   ├── IsManagedIdentityInUse: *bool
+│   ├── IsStorageSecondaryKeyInUse: *bool
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PredicateExpression: *string
+│   ├── QueueDelayMs: *int
+│   ├── RetentionDays: *int
+│   ├── State: *Enum (2 values)
+│   │   ├── "Disabled"
+│   │   └── "Enabled"
+│   ├── StorageAccountAccessKey: *genruntime.SecretReference
+│   ├── StorageAccountSubscriptionId: *Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$"
+│   └── StorageEndpoint: *string
+└── Status: Object (16 properties)
+    ├── AuditActionsAndGroups: string[]
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── IsAzureMonitorTargetEnabled: *bool
+    ├── IsDevopsAuditEnabled: *bool
+    ├── IsManagedIdentityInUse: *bool
+    ├── IsStorageSecondaryKeyInUse: *bool
+    ├── Name: *string
+    ├── PredicateExpression: *string
+    ├── QueueDelayMs: *int
+    ├── RetentionDays: *int
+    ├── State: *Enum (2 values)
+    │   ├── "Disabled"
+    │   └── "Enabled"
+    ├── StorageAccountSubscriptionId: *string
+    ├── StorageEndpoint: *string
     ├── SystemData: *Object (6 properties)
     │   ├── CreatedAt: *string
     │   ├── CreatedBy: *string
@@ -1763,4 +2499,81 @@ ServersSqlVulnerabilityAssessmentsBaselinesRule: Resource
     │       ├── "ManagedIdentity"
     │       └── "User"
     └── Type: *string
+
+ServersSyncAgent: Resource
+├── Owner: Server
+├── Spec: Object (4 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── SyncDatabaseReference: *genruntime.ResourceReference
+└── Status: Object (12 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ExpiryTime: *string
+    ├── Id: *string
+    ├── IsUpToDate: *bool
+    ├── LastAliveTime: *string
+    ├── Name: *string
+    ├── PropertiesName: *string
+    ├── State: *Enum (3 values)
+    │   ├── "NeverConnected"
+    │   ├── "Offline"
+    │   └── "Online"
+    ├── SyncDatabaseId: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Type: *string
+    └── Version: *string
+
+VirtualCluster: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Tags: map[string]string
+│   └── Version: *string
+└── Status: Object (10 properties)
+    ├── ChildResources: string[]
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── SubnetId: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Tags: map[string]string
+    ├── Type: *string
+    └── Version: *string
 

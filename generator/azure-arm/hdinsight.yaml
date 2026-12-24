@@ -1,0 +1,148 @@
+# Azure HDInsight (Microsoft.HDInsight, 2021-06-01, the newest stable version):
+# Hadoop, Spark, HBase, Kafka and Interactive Query clusters, and a cluster's
+# edge node applications, extensions and private endpoint connections. Azure
+# Service Operator has none of it (docs/plan.md f165). A PUT makes a cluster or an
+# application and does not change one, so each is sent once
+# (generator/write-once.txt).
+#
+# A cluster's configurations hold the gateway's password beside plain settings, in
+# an object with no type. They come from a Secret: a key for each section (gateway,
+# core-site), whose value is the section as JSON. The extension puts the sections
+# into the body as objects.
+# Owned by a resource group and our Cluster.
+typeFilters:
+  - action: include
+    group: hdinsight
+    version: v20210601
+    because: the newest stable version
+  - action: prune
+    group: hdinsight
+    because: every other version is left alone
+typeTransformers:
+  - group: hdinsight
+    version: v20210601
+    name: ClusterDefinition
+    property: Configurations
+    target:
+      map:
+        key:
+          name: string
+        value:
+          name: string
+    because: a section for each key, from a Secret; the specification gives an object with no type
+  - group: hdinsight
+    version: v20210601
+    name: StorageAccount_STATUS
+    property: Key
+    remove: true
+    because: a credential; not shown in the status
+  - group: hdinsight
+    version: v20210601
+    name: StorageAccount_STATUS
+    property: Saskey
+    remove: true
+    because: a credential; not shown in the status
+  - group: hdinsight
+    version: v20210601
+    name: LinuxOperatingSystemProfile_STATUS
+    property: Password
+    remove: true
+    because: a credential; not shown in the status
+  - group: hdinsight
+    version: v20210601
+    name: ClusterDefinition_STATUS
+    property: Configurations
+    remove: true
+    because: holds credentials; not shown in the status
+  - group: hdinsight
+    version: v20210601
+    name: SecurityProfile_STATUS
+    property: DomainUserPassword
+    remove: true
+    because: a credential; not shown in the status
+  - group: hdinsight
+    version: v20210601
+    name: ScriptAction_STATUS
+    property: Parameters
+    remove: true
+    because: may hold a password; not shown in the status
+  - group: hdinsight
+    version: v20210601
+    name: RuntimeScriptAction_STATUS
+    property: Parameters
+    remove: true
+    because: may hold a password; not shown in the status
+groupModelConfiguration:
+  2021-06-01:
+    Cluster:
+      $exportAs: Cluster
+      $supportedFrom: v0.1.0
+    Clusters_Application:
+      $exportAs: ClustersApplication
+      $supportedFrom: v0.1.0
+    Clusters_Extension:
+      $exportAs: ClustersExtension
+      $supportedFrom: v0.1.0
+    Clusters_PrivateEndpointConnection:
+      $exportAs: ClustersPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    ClusterDefinition:
+      Configurations:
+        $importSecretMode: required # a section for each key; the gateway section holds a password
+    ScriptAction:
+      Parameters:
+        $importSecretMode: optional # a script may be given a password
+    RuntimeScriptAction:
+      Parameters:
+        $importSecretMode: optional # a script may be given a password
+    Role:
+      MinInstanceCount:
+        $importSecretMode: never # a number; the specification gives it the format password
+      ScriptActions:
+        $importSecretMode: never # a list of scripts; the specification marks the whole list as secret
+    LinuxOperatingSystemProfile:
+      SshProfile:
+        $importSecretMode: never # public keys
+      Password:
+        $importSecretMode: required # the SSH password
+    SshPublicKey:
+      CertificateData:
+        $importSecretMode: never # a public key
+    SecurityProfile:
+      DomainUserPassword:
+        $importSecretMode: required # the domain administrator's password
+      AaddsResourceId:
+        $referenceType: arm # our DomainService
+      MsiResourceId:
+        $referenceType: arm # ASO's UserAssignedIdentity
+    StorageAccount:
+      Key:
+        $importSecretMode: required # an access key
+      Saskey:
+        $importSecretMode: required # a shared access signature
+      ResourceId:
+        $referenceType: arm # ASO's StorageAccount
+      MsiResourceId:
+        $referenceType: arm # ASO's UserAssignedIdentity
+    DiskEncryptionProperties:
+      MsiResourceId:
+        $referenceType: arm # ASO's UserAssignedIdentity
+    VirtualNetworkProfile:
+      Id:
+        $referenceType: arm # ASO's VirtualNetwork
+      Subnet:
+        $referenceType: arm # ASO's VirtualNetworksSubnet
+    ClientGroupInfo:
+      GroupId:
+        $referenceType: simple # a Microsoft Entra group
+    ResourceId:
+      Id:
+        $referenceType: arm # ASO's VirtualNetworksSubnet
+    PrivateLinkConfigurationProperties:
+      GroupId:
+        $referenceType: simple # a name such as gateway
+    Clusters_Extension_Spec: # its PUT takes these itself
+      PrimaryKey:
+        $importSecretMode: required # the workspace's key
+      WorkspaceId:
+        $referenceType: simple # the Log Analytics workspace's own ID, a GUID

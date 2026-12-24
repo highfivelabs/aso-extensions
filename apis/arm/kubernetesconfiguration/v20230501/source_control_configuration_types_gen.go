@@ -818,9 +818,6 @@ type SourceControlConfiguration_STATUS struct {
 	// Conditions: The observed state of the resource
 	Conditions []conditions.Condition `json:"conditions,omitempty"`
 
-	// ConfigurationProtectedSettings: Name-value pairs of protected configuration settings for the configuration
-	ConfigurationProtectedSettings map[string]string `json:"configurationProtectedSettings,omitempty"`
-
 	// EnableHelmOperator: Option to enable Helm Operator for this git configuration.
 	EnableHelmOperator *bool `json:"enableHelmOperator,omitempty"`
 
@@ -951,17 +948,6 @@ func (configuration *SourceControlConfiguration_STATUS) PopulateFromARM(owner ge
 	}
 
 	// no assignment for property "Conditions"
-
-	// Set property "ConfigurationProtectedSettings":
-	// copying flattened property:
-	if typedInput.Properties != nil {
-		if typedInput.Properties.ConfigurationProtectedSettings != nil {
-			configuration.ConfigurationProtectedSettings = make(map[string]string, len(typedInput.Properties.ConfigurationProtectedSettings))
-			for key, value := range typedInput.Properties.ConfigurationProtectedSettings {
-				configuration.ConfigurationProtectedSettings[key] = value
-			}
-		}
-	}
 
 	// Set property "EnableHelmOperator":
 	// copying flattened property:
@@ -1124,9 +1110,6 @@ func (configuration *SourceControlConfiguration_STATUS) AssignProperties_From_So
 	// Conditions
 	configuration.Conditions = genruntime.CloneSliceOfCondition(source.Conditions)
 
-	// ConfigurationProtectedSettings
-	configuration.ConfigurationProtectedSettings = genruntime.CloneMapOfStringToString(source.ConfigurationProtectedSettings)
-
 	// EnableHelmOperator
 	if source.EnableHelmOperator != nil {
 		enableHelmOperator := *source.EnableHelmOperator
@@ -1236,9 +1219,6 @@ func (configuration *SourceControlConfiguration_STATUS) AssignProperties_To_Sour
 
 	// Conditions
 	destination.Conditions = genruntime.CloneSliceOfCondition(configuration.Conditions)
-
-	// ConfigurationProtectedSettings
-	destination.ConfigurationProtectedSettings = genruntime.CloneMapOfStringToString(configuration.ConfigurationProtectedSettings)
 
 	// EnableHelmOperator
 	if configuration.EnableHelmOperator != nil {

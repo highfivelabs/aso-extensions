@@ -3,3 +3,7 @@ github.com/highfivelabs/aso-extensions/apis/arm/alertsmanagement/customizations
 -------------------------------------------------------------------------------
 ActionRuleExtension: Object (0 properties)
 
+IssueExtension: Object (0 properties)
+
+TenantActivityLogAlertExtension: Object (0 properties)
+

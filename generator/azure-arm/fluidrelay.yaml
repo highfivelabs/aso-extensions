@@ -1,0 +1,27 @@
+# Azure Fluid Relay (Microsoft.FluidRelay, 2022-06-01, the newest
+# stable version): a server. Azure retires
+# the service on 2027-06-02. Azure Service Operator has none of it (docs/plan.md f140).
+# Owned by a resource group.
+typeFilters:
+  - action: include
+    group: fluidrelay
+    version: v20220601
+    because: the newest stable version
+  - action: prune
+    group: fluidrelay
+    because: every other version is left alone
+typeTransformers:
+  - group: fluidrelay
+    version: v20220601
+    name: FluidRelayServerProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+groupModelConfiguration:
+  2022-06-01:
+    FluidRelayServer:
+      $exportAs: FluidRelayServer
+      $supportedFrom: v0.1.0
+    CustomerManagedKeyEncryptionProperties_KeyEncryptionKeyIdentity:
+      UserAssignedIdentityResourceId:
+        $referenceType: arm # ASO's UserAssignedIdentity

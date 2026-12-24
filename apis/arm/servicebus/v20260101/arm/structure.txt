@@ -40,6 +40,39 @@ NamespacesDisasterRecoveryConfig_Spec: Object (2 properties)
     ├── AlternateName: *string
     └── PartnerNamespace: *string
 
+NamespacesMigrationConfiguration_STATUS: Object (6 properties)
+├── Id: *string
+├── Location: *string
+├── Name: *string
+├── Properties: *Object (5 properties)
+│   ├── MigrationState: *string
+│   ├── PendingReplicationOperationsCount: *int
+│   ├── PostMigrationName: *string
+│   ├── ProvisioningState: *string
+│   └── TargetNamespace: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+NamespacesMigrationConfiguration_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (2 properties)
+    ├── PostMigrationName: *string
+    └── TargetNamespace: *string
+
 NamespacesNetworkRuleSet_STATUS: Object (6 properties)
 ├── Id: *string
 ├── Location: *string

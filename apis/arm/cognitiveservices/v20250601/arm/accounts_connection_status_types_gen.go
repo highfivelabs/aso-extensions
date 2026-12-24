@@ -313,9 +313,6 @@ type CustomKeysConnectionProperties_STATUS struct {
 	Category                *ConnectionCategory_STATUS `json:"category,omitempty"`
 	CreatedByWorkspaceArmId *string                    `json:"createdByWorkspaceArmId,omitempty"`
 
-	// Credentials: Custom Keys credential object
-	Credentials *CustomKeys_STATUS `json:"credentials,omitempty"`
-
 	// Error: Provides the error message if the connection fails
 	Error      *string `json:"error,omitempty"`
 	ExpiryTime *string `json:"expiryTime,omitempty"`
@@ -901,11 +898,6 @@ type ConnectionSharedAccessSignature_STATUS struct {
 
 type ConnectionUsernamePassword_STATUS struct {
 	Username *string `json:"username,omitempty"`
-}
-
-// Custom Keys credential object
-type CustomKeys_STATUS struct {
-	Keys map[string]string `json:"keys,omitempty"`
 }
 
 type CustomKeysConnectionProperties_AuthType_STATUS string

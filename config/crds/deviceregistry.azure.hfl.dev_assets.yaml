@@ -1,0 +1,816 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: assets.deviceregistry.azure.hfl.dev
+spec:
+  group: deviceregistry.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - deviceregistry
+    kind: Asset
+    listKind: AssetList
+    plural: assets
+    singular: asset
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20261101
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /deviceregistry/resource-manager/Microsoft.DeviceRegistry/DeviceRegistry/stable/2026-11-01/deviceregistry.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/assets/{assetName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              assetEndpointProfileRef:
+                description: |-
+                  AssetEndpointProfileRef: A reference to the asset endpoint profile (connection information) used by brokers to connect
+                  to an endpoint that provides data points for this asset. Must provide asset endpoint profile name.
+                type: string
+              attributes:
+                additionalProperties:
+                  x-kubernetes-preserve-unknown-fields: true
+                description: 'Attributes: A set of key-value pairs that contain custom
+                  attributes set by the customer.'
+                type: object
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                maxLength: 63
+                minLength: 3
+                pattern: ^[a-z0-9][a-z0-9-]*[a-z0-9]$
+                type: string
+              datasets:
+                description: 'Datasets: Array of datasets that are part of the asset.
+                  Each dataset describes the data points that make up the set.'
+                items:
+                  description: Defines the dataset properties.
+                  properties:
+                    dataPoints:
+                      description: 'DataPoints: Array of data points that are part
+                        of the dataset. Each data point can have per-data point configuration.'
+                      items:
+                        description: Defines the data point properties.
+                        properties:
+                          dataPointConfiguration:
+                            description: |-
+                              DataPointConfiguration: Stringified JSON that contains connector-specific configuration for the data point. For OPC UA,
+                              this could include configuration like, publishingInterval, samplingInterval, and queueSize.
+                            type: string
+                          dataSource:
+                            description: |-
+                              DataSource: The address of the source of the data in the asset (e.g. URL) so that a client can access the data source on
+                              the asset.
+                            type: string
+                          name:
+                            description: 'Name: The name of the data point.'
+                            type: string
+                          observabilityMode:
+                            description: 'ObservabilityMode: An indication of how
+                              the data point should be mapped to OpenTelemetry.'
+                            enum:
+                            - Counter
+                            - Gauge
+                            - Histogram
+                            - Log
+                            - None
+                            type: string
+                        required:
+                        - dataSource
+                        - name
+                        type: object
+                      type: array
+                    datasetConfiguration:
+                      description: |-
+                        DatasetConfiguration: Stringified JSON that contains connector-specific JSON string that describes configuration for the
+                        specific dataset.
+                      type: string
+                    name:
+                      description: 'Name: Name of the dataset.'
+                      type: string
+                    topic:
+                      description: 'Topic: Object that describes the topic information
+                        for the specific dataset.'
+                      properties:
+                        path:
+                          description: 'Path: The topic path for messages published
+                            to an MQTT broker.'
+                          type: string
+                        retain:
+                          description: 'Retain: When set to ''Keep'', messages published
+                            to an MQTT broker will have the retain flag set. Default:
+                            ''Never''.'
+                          enum:
+                          - Keep
+                          - Never
+                          type: string
+                      required:
+                      - path
+                      type: object
+                  required:
+                  - name
+                  type: object
+                type: array
+              defaultDatasetsConfiguration:
+                description: |-
+                  DefaultDatasetsConfiguration: Stringified JSON that contains connector-specific default configuration for all datasets.
+                  Each dataset can have its own configuration that overrides the default settings here.
+                type: string
+              defaultEventsConfiguration:
+                description: |-
+                  DefaultEventsConfiguration: Stringified JSON that contains connector-specific default configuration for all events. Each
+                  event can have its own configuration that overrides the default settings here.
+                type: string
+              defaultTopic:
+                description: 'DefaultTopic: Object that describes the default topic
+                  information for the asset.'
+                properties:
+                  path:
+                    description: 'Path: The topic path for messages published to an
+                      MQTT broker.'
+                    type: string
+                  retain:
+                    description: 'Retain: When set to ''Keep'', messages published
+                      to an MQTT broker will have the retain flag set. Default: ''Never''.'
+                    enum:
+                    - Keep
+                    - Never
+                    type: string
+                required:
+                - path
+                type: object
+              description:
+                description: 'Description: Human-readable description of the asset.'
+                type: string
+              discoveredAssetRefs:
+                description: |-
+                  DiscoveredAssetRefs: Reference to a list of discovered assets. Populated only if the asset has been created from
+                  discovery flow. Discovered asset names must be provided.
+                items:
+                  type: string
+                type: array
+              displayName:
+                description: 'DisplayName: Human-readable display name.'
+                type: string
+              documentationUri:
+                description: 'DocumentationUri: Reference to the documentation.'
+                type: string
+              enabled:
+                description: 'Enabled: Enabled/Disabled status of the asset.'
+                type: boolean
+              events:
+                description: 'Events: Array of events that are part of the asset.
+                  Each event can have per-event configuration.'
+                items:
+                  description: Defines the event properties.
+                  properties:
+                    eventConfiguration:
+                      description: |-
+                        EventConfiguration: Stringified JSON that contains connector-specific configuration for the event. For OPC UA, this
+                        could include configuration like, publishingInterval, samplingInterval, and queueSize.
+                      type: string
+                    eventNotifier:
+                      description: |-
+                        EventNotifier: The address of the notifier of the event in the asset (e.g. URL) so that a client can access the event on
+                        the asset.
+                      type: string
+                    name:
+                      description: 'Name: The name of the event.'
+                      type: string
+                    observabilityMode:
+                      description: 'ObservabilityMode: An indication of how the event
+                        should be mapped to OpenTelemetry.'
+                      enum:
+                      - Log
+                      - None
+                      type: string
+                    topic:
+                      description: 'Topic: Object that describes the topic information
+                        for the specific event.'
+                      properties:
+                        path:
+                          description: 'Path: The topic path for messages published
+                            to an MQTT broker.'
+                          type: string
+                        retain:
+                          description: 'Retain: When set to ''Keep'', messages published
+                            to an MQTT broker will have the retain flag set. Default:
+                            ''Never''.'
+                          enum:
+                          - Keep
+                          - Never
+                          type: string
+                      required:
+                      - path
+                      type: object
+                  required:
+                  - eventNotifier
+                  - name
+                  type: object
+                type: array
+              extendedLocation:
+                description: 'ExtendedLocation: The extended location.'
+                properties:
+                  nameReference:
+                    description: 'NameReference: The extended location name.'
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                  type:
+                    description: 'Type: The extended location type.'
+                    type: string
+                required:
+                - nameReference
+                - type
+                type: object
+              externalAssetId:
+                description: 'ExternalAssetId: Asset id provided by the customer.'
+                type: string
+              hardwareRevision:
+                description: 'HardwareRevision: Revision number of the hardware.'
+                type: string
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              manufacturer:
+                description: 'Manufacturer: Asset manufacturer name.'
+                type: string
+              manufacturerUri:
+                description: 'ManufacturerUri: Asset manufacturer URI.'
+                type: string
+              model:
+                description: 'Model: Asset model name.'
+                type: string
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a resources.azure.com/ResourceGroup resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              productCode:
+                description: 'ProductCode: Asset product code.'
+                type: string
+              serialNumber:
+                description: 'SerialNumber: Asset serial number.'
+                type: string
+              softwareRevision:
+                description: 'SoftwareRevision: Revision number of the software.'
+                type: string
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+            required:
+            - assetEndpointProfileRef
+            - extendedLocation
+            - location
+            - owner
+            type: object
+          status:
+            description: Asset definition.
+            properties:
+              assetEndpointProfileRef:
+                description: |-
+                  AssetEndpointProfileRef: A reference to the asset endpoint profile (connection information) used by brokers to connect
+                  to an endpoint that provides data points for this asset. Must provide asset endpoint profile name.
+                type: string
+              attributes:
+                additionalProperties:
+                  x-kubernetes-preserve-unknown-fields: true
+                description: 'Attributes: A set of key-value pairs that contain custom
+                  attributes set by the customer.'
+                type: object
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              datasets:
+                description: 'Datasets: Array of datasets that are part of the asset.
+                  Each dataset describes the data points that make up the set.'
+                items:
+                  description: Defines the dataset properties.
+                  properties:
+                    dataPoints:
+                      description: 'DataPoints: Array of data points that are part
+                        of the dataset. Each data point can have per-data point configuration.'
+                      items:
+                        description: Defines the data point properties.
+                        properties:
+                          dataPointConfiguration:
+                            description: |-
+                              DataPointConfiguration: Stringified JSON that contains connector-specific configuration for the data point. For OPC UA,
+                              this could include configuration like, publishingInterval, samplingInterval, and queueSize.
+                            type: string
+                          dataSource:
+                            description: |-
+                              DataSource: The address of the source of the data in the asset (e.g. URL) so that a client can access the data source on
+                              the asset.
+                            type: string
+                          name:
+                            description: 'Name: The name of the data point.'
+                            type: string
+                          observabilityMode:
+                            description: 'ObservabilityMode: An indication of how
+                              the data point should be mapped to OpenTelemetry.'
+                            type: string
+                        type: object
+                      type: array
+                    datasetConfiguration:
+                      description: |-
+                        DatasetConfiguration: Stringified JSON that contains connector-specific JSON string that describes configuration for the
+                        specific dataset.
+                      type: string
+                    name:
+                      description: 'Name: Name of the dataset.'
+                      type: string
+                    topic:
+                      description: 'Topic: Object that describes the topic information
+                        for the specific dataset.'
+                      properties:
+                        path:
+                          description: 'Path: The topic path for messages published
+                            to an MQTT broker.'
+                          type: string
+                        retain:
+                          description: 'Retain: When set to ''Keep'', messages published
+                            to an MQTT broker will have the retain flag set. Default:
+                            ''Never''.'
+                          type: string
+                      type: object
+                  type: object
+                type: array
+              defaultDatasetsConfiguration:
+                description: |-
+                  DefaultDatasetsConfiguration: Stringified JSON that contains connector-specific default configuration for all datasets.
+                  Each dataset can have its own configuration that overrides the default settings here.
+                type: string
+              defaultEventsConfiguration:
+                description: |-
+                  DefaultEventsConfiguration: Stringified JSON that contains connector-specific default configuration for all events. Each
+                  event can have its own configuration that overrides the default settings here.
+                type: string
+              defaultTopic:
+                description: 'DefaultTopic: Object that describes the default topic
+                  information for the asset.'
+                properties:
+                  path:
+                    description: 'Path: The topic path for messages published to an
+                      MQTT broker.'
+                    type: string
+                  retain:
+                    description: 'Retain: When set to ''Keep'', messages published
+                      to an MQTT broker will have the retain flag set. Default: ''Never''.'
+                    type: string
+                type: object
+              description:
+                description: 'Description: Human-readable description of the asset.'
+                type: string
+              discoveredAssetRefs:
+                description: |-
+                  DiscoveredAssetRefs: Reference to a list of discovered assets. Populated only if the asset has been created from
+                  discovery flow. Discovered asset names must be provided.
+                items:
+                  type: string
+                type: array
+              displayName:
+                description: 'DisplayName: Human-readable display name.'
+                type: string
+              documentationUri:
+                description: 'DocumentationUri: Reference to the documentation.'
+                type: string
+              enabled:
+                description: 'Enabled: Enabled/Disabled status of the asset.'
+                type: boolean
+              events:
+                description: 'Events: Array of events that are part of the asset.
+                  Each event can have per-event configuration.'
+                items:
+                  description: Defines the event properties.
+                  properties:
+                    eventConfiguration:
+                      description: |-
+                        EventConfiguration: Stringified JSON that contains connector-specific configuration for the event. For OPC UA, this
+                        could include configuration like, publishingInterval, samplingInterval, and queueSize.
+                      type: string
+                    eventNotifier:
+                      description: |-
+                        EventNotifier: The address of the notifier of the event in the asset (e.g. URL) so that a client can access the event on
+                        the asset.
+                      type: string
+                    name:
+                      description: 'Name: The name of the event.'
+                      type: string
+                    observabilityMode:
+                      description: 'ObservabilityMode: An indication of how the event
+                        should be mapped to OpenTelemetry.'
+                      type: string
+                    topic:
+                      description: 'Topic: Object that describes the topic information
+                        for the specific event.'
+                      properties:
+                        path:
+                          description: 'Path: The topic path for messages published
+                            to an MQTT broker.'
+                          type: string
+                        retain:
+                          description: 'Retain: When set to ''Keep'', messages published
+                            to an MQTT broker will have the retain flag set. Default:
+                            ''Never''.'
+                          type: string
+                      type: object
+                  type: object
+                type: array
+              extendedLocation:
+                description: 'ExtendedLocation: The extended location.'
+                properties:
+                  name:
+                    description: 'Name: The extended location name.'
+                    type: string
+                  type:
+                    description: 'Type: The extended location type.'
+                    type: string
+                type: object
+              externalAssetId:
+                description: 'ExternalAssetId: Asset id provided by the customer.'
+                type: string
+              hardwareRevision:
+                description: 'HardwareRevision: Revision number of the hardware.'
+                type: string
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. E.g.
+                  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
+                type: string
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              manufacturer:
+                description: 'Manufacturer: Asset manufacturer name.'
+                type: string
+              manufacturerUri:
+                description: 'ManufacturerUri: Asset manufacturer URI.'
+                type: string
+              model:
+                description: 'Model: Asset model name.'
+                type: string
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              productCode:
+                description: 'ProductCode: Asset product code.'
+                type: string
+              provisioningState:
+                description: 'ProvisioningState: Provisioning state of the resource.'
+                type: string
+              serialNumber:
+                description: 'SerialNumber: Asset serial number.'
+                type: string
+              softwareRevision:
+                description: 'SoftwareRevision: Revision number of the software.'
+                type: string
+              status:
+                description: |-
+                  Status: Read only object to reflect changes that have occurred on the Edge. Similar to Kubernetes status property for
+                  custom resources.
+                properties:
+                  datasets:
+                    description: 'Datasets: Array of dataset statuses that describe
+                      the status of each dataset.'
+                    items:
+                      description: Defines the asset status dataset properties.
+                      properties:
+                        messageSchemaReference:
+                          description: 'MessageSchemaReference: The message schema
+                            reference object.'
+                          properties:
+                            schemaName:
+                              description: 'SchemaName: The message schema name.'
+                              type: string
+                            schemaRegistryNamespace:
+                              description: 'SchemaRegistryNamespace: The message schema
+                                registry namespace.'
+                              type: string
+                            schemaVersion:
+                              description: 'SchemaVersion: The message schema version.'
+                              type: string
+                          type: object
+                        name:
+                          description: |-
+                            Name: The name of the dataset. Must be unique within the status.datasets array. This name is used to correlate between
+                            the spec and status dataset information.
+                          type: string
+                      type: object
+                    type: array
+                  errors:
+                    description: 'Errors: Array object to transfer and persist errors
+                      that originate from the Edge.'
+                    items:
+                      description: Defines the asset status error properties.
+                      properties:
+                        code:
+                          description: 'Code: Error code for classification of errors
+                            (ex: 400, 404, 500, etc.).'
+                          type: integer
+                        message:
+                          description: |-
+                            Message: Human readable helpful error message to provide additional context for error (ex: “capability Id 'foo' does
+                            not exist”).
+                          type: string
+                      type: object
+                    type: array
+                  events:
+                    description: 'Events: Array of event statuses that describe the
+                      status of each event.'
+                    items:
+                      description: Defines the asset status event properties.
+                      properties:
+                        messageSchemaReference:
+                          description: 'MessageSchemaReference: The message schema
+                            reference object.'
+                          properties:
+                            schemaName:
+                              description: 'SchemaName: The message schema name.'
+                              type: string
+                            schemaRegistryNamespace:
+                              description: 'SchemaRegistryNamespace: The message schema
+                                registry namespace.'
+                              type: string
+                            schemaVersion:
+                              description: 'SchemaVersion: The message schema version.'
+                              type: string
+                          type: object
+                        name:
+                          description: |-
+                            Name: The name of the event. Must be unique within the status.events array. This name is used to correlate between the
+                            spec and status event information.
+                          type: string
+                      type: object
+                    type: array
+                  version:
+                    description: |-
+                      Version: A read only incremental counter indicating the number of times the configuration has been modified from the
+                      perspective of the current actual (Edge) state of the Asset. Edge would be the only writer of this value and would sync
+                      back up to the cloud. In steady state, this should equal version.
+                    type: integer
+                type: object
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+              uuid:
+                description: 'Uuid: Globally unique, immutable, non-reusable id.'
+                type: string
+              version:
+                description: 'Version: An integer that is incremented each time the
+                  resource is modified.'
+                type: integer
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

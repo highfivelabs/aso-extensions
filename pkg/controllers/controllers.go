@@ -249,8 +249,9 @@ type Reconcilers struct {
 	AzureSQLUser     *sqlreconciler.AzureSQLUserReconciler
 	// DirectoryRoleAssignment reaches Microsoft Graph through its Clients.
 	DirectoryRoleAssignment *entrareconciler.DirectoryRoleAssignmentReconciler
-	// SiteConfig reconciles SitesConfigAppSettings and
-	// SitesConfigConnectionStrings through Resource Manager.
+	// SiteConfig reconciles SitesConfigAppSettings,
+	// SitesConfigConnectionStrings and StaticSitesConfigAppSettings through
+	// Resource Manager.
 	SiteConfig *webreconciler.SiteConfigReconciler
 	// VaultsProtectedItem reaches Resource Manager through the generated
 	// kinds' ARM connection factory.
@@ -385,6 +386,20 @@ func StorageTypes(
 			Watches: []registration.Watch{
 				{Type: &corev1.Secret{}, MakeEventHandler: watchSecretsFactory([]string{".spec.connectionStrings.valueFromSecret"}, &webv1.SitesConfigConnectionStringsList{})},
 				{Type: &corev1.ConfigMap{}, MakeEventHandler: watchConfigMapsFactory([]string{".spec.connectionStrings.valueFromConfig"}, &webv1.SitesConfigConnectionStringsList{})},
+			},
+		},
+		{
+			Obj:        &webv1.StaticSitesConfigAppSettings{},
+			Name:       "hfl_web_staticsitesconfigappsettings",
+			Reconciler: policy.HandWritten(rs.SiteConfig),
+			Predicate:  standardPredicate(),
+			Indexes: []registration.Index{
+				{Key: ".spec.settings.valueFromSecret", Func: indexAppSettingsSecrets},
+				{Key: ".spec.settings.valueFromConfig", Func: indexAppSettingsConfigMaps},
+			},
+			Watches: []registration.Watch{
+				{Type: &corev1.Secret{}, MakeEventHandler: watchSecretsFactory([]string{".spec.settings.valueFromSecret"}, &webv1.StaticSitesConfigAppSettingsList{})},
+				{Type: &corev1.ConfigMap{}, MakeEventHandler: watchConfigMapsFactory([]string{".spec.settings.valueFromConfig"}, &webv1.StaticSitesConfigAppSettingsList{})},
 			},
 		},
 		{
@@ -544,16 +559,24 @@ func indexVaultCertificatePrivateKey(rawObj client.Object) []string {
 	return []string{obj.Spec.PrivateKey.Name}
 }
 
+// appSettingsOf are the app settings of an app's, a slot's or a static web
+// app's settings object.
+func appSettingsOf(rawObj client.Object) []webv1.AppSetting {
+	switch obj := rawObj.(type) {
+	case *webv1.SitesConfigAppSettings:
+		return obj.Spec.Settings
+	case *webv1.StaticSitesConfigAppSettings:
+		return obj.Spec.Settings
+	}
+	return nil
+}
+
 // indexAppSettingsSecrets and the three below index the Secrets and
 // ConfigMaps an App Service config section reads, so a change to one
 // reconciles the section again.
 func indexAppSettingsSecrets(rawObj client.Object) []string {
-	obj, ok := rawObj.(*webv1.SitesConfigAppSettings)
-	if !ok {
-		return nil
-	}
 	var out []string
-	for _, s := range obj.Spec.Settings {
+	for _, s := range appSettingsOf(rawObj) {
 		if s.ValueFromSecret != nil {
 			out = append(out, s.ValueFromSecret.Name)
 		}
@@ -562,12 +585,8 @@ func indexAppSettingsSecrets(rawObj client.Object) []string {
 }
 
 func indexAppSettingsConfigMaps(rawObj client.Object) []string {
-	obj, ok := rawObj.(*webv1.SitesConfigAppSettings)
-	if !ok {
-		return nil
-	}
 	var out []string
-	for _, s := range obj.Spec.Settings {
+	for _, s := range appSettingsOf(rawObj) {
 		if s.ValueFromConfig != nil {
 			out = append(out, s.ValueFromConfig.Name)
 		}

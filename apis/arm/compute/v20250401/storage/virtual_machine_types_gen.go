@@ -9,7 +9,8 @@ import (
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/configmaps"
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/core"
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/secrets"
-	storage "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20260303/storage"
+	v20260303s "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20260303/storage"
+	v20260401s "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20260401/storage"
 	"github.com/rotisserie/eris"
 	"k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
@@ -440,7 +441,8 @@ type OSProfile struct {
 	AdminUsername               *string                     `json:"adminUsername,omitempty"`
 	AllowExtensionOperations    *bool                       `json:"allowExtensionOperations,omitempty"`
 	ComputerName                *string                     `json:"computerName,omitempty"`
-	CustomData                  *string                     `json:"customData,omitempty"`
+	CustomData                  *string                     `json:"customData,omitempty" optionalSecretPair:"CustomData"`
+	CustomDataFromSecret        *genruntime.SecretReference `json:"customDataFromSecret,omitempty" optionalSecretPair:"CustomData"`
 	LinuxConfiguration          *LinuxConfiguration         `json:"linuxConfiguration,omitempty"`
 	PropertyBag                 genruntime.PropertyBag      `json:"$propertyBag,omitempty"`
 	RequireGuestProvisionSignal *bool                       `json:"requireGuestProvisionSignal,omitempty"`
@@ -455,7 +457,6 @@ type OSProfile_STATUS struct {
 	AdminUsername               *string                      `json:"adminUsername,omitempty"`
 	AllowExtensionOperations    *bool                        `json:"allowExtensionOperations,omitempty"`
 	ComputerName                *string                      `json:"computerName,omitempty"`
-	CustomData                  *string                      `json:"customData,omitempty"`
 	LinuxConfiguration          *LinuxConfiguration_STATUS   `json:"linuxConfiguration,omitempty"`
 	PropertyBag                 genruntime.PropertyBag       `json:"$propertyBag,omitempty"`
 	RequireGuestProvisionSignal *bool                        `json:"requireGuestProvisionSignal,omitempty"`
@@ -472,6 +473,74 @@ type Placement struct {
 	ZonePlacementPolicy *string                `json:"zonePlacementPolicy,omitempty"`
 }
 
+// AssignProperties_From_Placement populates our Placement from the provided source Placement
+func (placement *Placement) AssignProperties_From_Placement(source *v20260401s.Placement) error {
+	// Clone the existing property bag
+	propertyBag := genruntime.NewPropertyBag(source.PropertyBag)
+
+	// ExcludeZones
+	placement.ExcludeZones = genruntime.CloneSliceOfString(source.ExcludeZones)
+
+	// IncludeZones
+	placement.IncludeZones = genruntime.CloneSliceOfString(source.IncludeZones)
+
+	// ZonePlacementPolicy
+	placement.ZonePlacementPolicy = genruntime.ClonePointerToString(source.ZonePlacementPolicy)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		placement.PropertyBag = propertyBag
+	} else {
+		placement.PropertyBag = nil
+	}
+
+	// Invoke the augmentConversionForPlacement interface (if implemented) to customize the conversion
+	var placementAsAny any = placement
+	if augmentedPlacement, ok := placementAsAny.(augmentConversionForPlacement); ok {
+		err := augmentedPlacement.AssignPropertiesFrom(source)
+		if err != nil {
+			return eris.Wrap(err, "calling augmented AssignPropertiesFrom() for conversion")
+		}
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_Placement populates the provided destination Placement from our Placement
+func (placement *Placement) AssignProperties_To_Placement(destination *v20260401s.Placement) error {
+	// Clone the existing property bag
+	propertyBag := genruntime.NewPropertyBag(placement.PropertyBag)
+
+	// ExcludeZones
+	destination.ExcludeZones = genruntime.CloneSliceOfString(placement.ExcludeZones)
+
+	// IncludeZones
+	destination.IncludeZones = genruntime.CloneSliceOfString(placement.IncludeZones)
+
+	// ZonePlacementPolicy
+	destination.ZonePlacementPolicy = genruntime.ClonePointerToString(placement.ZonePlacementPolicy)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// Invoke the augmentConversionForPlacement interface (if implemented) to customize the conversion
+	var placementAsAny any = placement
+	if augmentedPlacement, ok := placementAsAny.(augmentConversionForPlacement); ok {
+		err := augmentedPlacement.AssignPropertiesTo(destination)
+		if err != nil {
+			return eris.Wrap(err, "calling augmented AssignPropertiesTo() for conversion")
+		}
+	}
+
+	// No error
+	return nil
+}
+
 // Storage version of v20250401.Placement_STATUS
 // Describes the user-defined constraints for resource hardware placement.
 type Placement_STATUS struct {
@@ -479,6 +548,74 @@ type Placement_STATUS struct {
 	IncludeZones        []string               `json:"includeZones,omitempty"`
 	PropertyBag         genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 	ZonePlacementPolicy *string                `json:"zonePlacementPolicy,omitempty"`
+}
+
+// AssignProperties_From_Placement_STATUS populates our Placement_STATUS from the provided source Placement_STATUS
+func (placement *Placement_STATUS) AssignProperties_From_Placement_STATUS(source *v20260401s.Placement_STATUS) error {
+	// Clone the existing property bag
+	propertyBag := genruntime.NewPropertyBag(source.PropertyBag)
+
+	// ExcludeZones
+	placement.ExcludeZones = genruntime.CloneSliceOfString(source.ExcludeZones)
+
+	// IncludeZones
+	placement.IncludeZones = genruntime.CloneSliceOfString(source.IncludeZones)
+
+	// ZonePlacementPolicy
+	placement.ZonePlacementPolicy = genruntime.ClonePointerToString(source.ZonePlacementPolicy)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		placement.PropertyBag = propertyBag
+	} else {
+		placement.PropertyBag = nil
+	}
+
+	// Invoke the augmentConversionForPlacement_STATUS interface (if implemented) to customize the conversion
+	var placementAsAny any = placement
+	if augmentedPlacement, ok := placementAsAny.(augmentConversionForPlacement_STATUS); ok {
+		err := augmentedPlacement.AssignPropertiesFrom(source)
+		if err != nil {
+			return eris.Wrap(err, "calling augmented AssignPropertiesFrom() for conversion")
+		}
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_Placement_STATUS populates the provided destination Placement_STATUS from our Placement_STATUS
+func (placement *Placement_STATUS) AssignProperties_To_Placement_STATUS(destination *v20260401s.Placement_STATUS) error {
+	// Clone the existing property bag
+	propertyBag := genruntime.NewPropertyBag(placement.PropertyBag)
+
+	// ExcludeZones
+	destination.ExcludeZones = genruntime.CloneSliceOfString(placement.ExcludeZones)
+
+	// IncludeZones
+	destination.IncludeZones = genruntime.CloneSliceOfString(placement.IncludeZones)
+
+	// ZonePlacementPolicy
+	destination.ZonePlacementPolicy = genruntime.ClonePointerToString(placement.ZonePlacementPolicy)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// Invoke the augmentConversionForPlacement_STATUS interface (if implemented) to customize the conversion
+	var placementAsAny any = placement
+	if augmentedPlacement, ok := placementAsAny.(augmentConversionForPlacement_STATUS); ok {
+		err := augmentedPlacement.AssignPropertiesTo(destination)
+		if err != nil {
+			return eris.Wrap(err, "calling augmented AssignPropertiesTo() for conversion")
+		}
+	}
+
+	// No error
+	return nil
 }
 
 // Storage version of v20250401.Plan
@@ -593,10 +730,132 @@ type SubResource struct {
 	Reference *genruntime.ResourceReference `armReference:"Id" json:"reference,omitempty"`
 }
 
+// AssignProperties_From_SubResource populates our SubResource from the provided source SubResource
+func (resource *SubResource) AssignProperties_From_SubResource(source *v20260401s.SubResource) error {
+	// Clone the existing property bag
+	propertyBag := genruntime.NewPropertyBag(source.PropertyBag)
+
+	// Reference
+	if source.Reference != nil {
+		reference := source.Reference.Copy()
+		resource.Reference = &reference
+	} else {
+		resource.Reference = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		resource.PropertyBag = propertyBag
+	} else {
+		resource.PropertyBag = nil
+	}
+
+	// Invoke the augmentConversionForSubResource interface (if implemented) to customize the conversion
+	var resourceAsAny any = resource
+	if augmentedResource, ok := resourceAsAny.(augmentConversionForSubResource); ok {
+		err := augmentedResource.AssignPropertiesFrom(source)
+		if err != nil {
+			return eris.Wrap(err, "calling augmented AssignPropertiesFrom() for conversion")
+		}
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_SubResource populates the provided destination SubResource from our SubResource
+func (resource *SubResource) AssignProperties_To_SubResource(destination *v20260401s.SubResource) error {
+	// Clone the existing property bag
+	propertyBag := genruntime.NewPropertyBag(resource.PropertyBag)
+
+	// Reference
+	if resource.Reference != nil {
+		reference := resource.Reference.Copy()
+		destination.Reference = &reference
+	} else {
+		destination.Reference = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// Invoke the augmentConversionForSubResource interface (if implemented) to customize the conversion
+	var resourceAsAny any = resource
+	if augmentedResource, ok := resourceAsAny.(augmentConversionForSubResource); ok {
+		err := augmentedResource.AssignPropertiesTo(destination)
+		if err != nil {
+			return eris.Wrap(err, "calling augmented AssignPropertiesTo() for conversion")
+		}
+	}
+
+	// No error
+	return nil
+}
+
 // Storage version of v20250401.SubResource_STATUS
 type SubResource_STATUS struct {
 	Id          *string                `json:"id,omitempty"`
 	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+}
+
+// AssignProperties_From_SubResource_STATUS populates our SubResource_STATUS from the provided source SubResource_STATUS
+func (resource *SubResource_STATUS) AssignProperties_From_SubResource_STATUS(source *v20260401s.SubResource_STATUS) error {
+	// Clone the existing property bag
+	propertyBag := genruntime.NewPropertyBag(source.PropertyBag)
+
+	// Id
+	resource.Id = genruntime.ClonePointerToString(source.Id)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		resource.PropertyBag = propertyBag
+	} else {
+		resource.PropertyBag = nil
+	}
+
+	// Invoke the augmentConversionForSubResource_STATUS interface (if implemented) to customize the conversion
+	var resourceAsAny any = resource
+	if augmentedResource, ok := resourceAsAny.(augmentConversionForSubResource_STATUS); ok {
+		err := augmentedResource.AssignPropertiesFrom(source)
+		if err != nil {
+			return eris.Wrap(err, "calling augmented AssignPropertiesFrom() for conversion")
+		}
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_SubResource_STATUS populates the provided destination SubResource_STATUS from our SubResource_STATUS
+func (resource *SubResource_STATUS) AssignProperties_To_SubResource_STATUS(destination *v20260401s.SubResource_STATUS) error {
+	// Clone the existing property bag
+	propertyBag := genruntime.NewPropertyBag(resource.PropertyBag)
+
+	// Id
+	destination.Id = genruntime.ClonePointerToString(resource.Id)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// Invoke the augmentConversionForSubResource_STATUS interface (if implemented) to customize the conversion
+	var resourceAsAny any = resource
+	if augmentedResource, ok := resourceAsAny.(augmentConversionForSubResource_STATUS); ok {
+		err := augmentedResource.AssignPropertiesTo(destination)
+		if err != nil {
+			return eris.Wrap(err, "calling augmented AssignPropertiesTo() for conversion")
+		}
+	}
+
+	// No error
+	return nil
 }
 
 // Storage version of v20250401.VirtualMachineExtension_STATUS
@@ -611,7 +870,6 @@ type VirtualMachineExtension_STATUS struct {
 	Name                          *string                                     `json:"name,omitempty"`
 	PropertiesType                *string                                     `json:"properties_type,omitempty"`
 	PropertyBag                   genruntime.PropertyBag                      `json:"$propertyBag,omitempty"`
-	ProtectedSettings             *v1.JSON                                    `json:"protectedSettings,omitempty"`
 	ProtectedSettingsFromKeyVault *KeyVaultSecretReference_STATUS             `json:"protectedSettingsFromKeyVault,omitempty"`
 	ProvisionAfterExtensions      []string                                    `json:"provisionAfterExtensions,omitempty"`
 	ProvisioningState             *string                                     `json:"provisioningState,omitempty"`
@@ -687,6 +945,26 @@ type AllInstancesDown_STATUS struct {
 	PropertyBag          genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 }
 
+type augmentConversionForPlacement interface {
+	AssignPropertiesFrom(src *v20260401s.Placement) error
+	AssignPropertiesTo(dst *v20260401s.Placement) error
+}
+
+type augmentConversionForPlacement_STATUS interface {
+	AssignPropertiesFrom(src *v20260401s.Placement_STATUS) error
+	AssignPropertiesTo(dst *v20260401s.Placement_STATUS) error
+}
+
+type augmentConversionForSubResource interface {
+	AssignPropertiesFrom(src *v20260401s.SubResource) error
+	AssignPropertiesTo(dst *v20260401s.SubResource) error
+}
+
+type augmentConversionForSubResource_STATUS interface {
+	AssignPropertiesFrom(src *v20260401s.SubResource_STATUS) error
+	AssignPropertiesTo(dst *v20260401s.SubResource_STATUS) error
+}
+
 // Storage version of v20250401.BootDiagnostics
 // Boot Diagnostics is a debugging feature which allows you to view Console Output and Screenshot to diagnose VM status.
 // You can easily view the output of your console log. Azure also enables you to see a screenshot of the VM from the
@@ -724,7 +1002,7 @@ type CommonUserAssignedIdentitiesValue_STATUS struct {
 }
 
 // AssignProperties_From_CommonUserAssignedIdentitiesValue_STATUS populates our CommonUserAssignedIdentitiesValue_STATUS from the provided source CommonUserAssignedIdentitiesValue_STATUS
-func (value *CommonUserAssignedIdentitiesValue_STATUS) AssignProperties_From_CommonUserAssignedIdentitiesValue_STATUS(source *storage.CommonUserAssignedIdentitiesValue_STATUS) error {
+func (value *CommonUserAssignedIdentitiesValue_STATUS) AssignProperties_From_CommonUserAssignedIdentitiesValue_STATUS(source *v20260303s.CommonUserAssignedIdentitiesValue_STATUS) error {
 	// Clone the existing property bag
 	propertyBag := genruntime.NewPropertyBag(source.PropertyBag)
 
@@ -755,7 +1033,7 @@ func (value *CommonUserAssignedIdentitiesValue_STATUS) AssignProperties_From_Com
 }
 
 // AssignProperties_To_CommonUserAssignedIdentitiesValue_STATUS populates the provided destination CommonUserAssignedIdentitiesValue_STATUS from our CommonUserAssignedIdentitiesValue_STATUS
-func (value *CommonUserAssignedIdentitiesValue_STATUS) AssignProperties_To_CommonUserAssignedIdentitiesValue_STATUS(destination *storage.CommonUserAssignedIdentitiesValue_STATUS) error {
+func (value *CommonUserAssignedIdentitiesValue_STATUS) AssignProperties_To_CommonUserAssignedIdentitiesValue_STATUS(destination *v20260303s.CommonUserAssignedIdentitiesValue_STATUS) error {
 	// Clone the existing property bag
 	propertyBag := genruntime.NewPropertyBag(value.PropertyBag)
 
@@ -893,6 +1171,86 @@ type KeyVaultSecretReference_STATUS struct {
 	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 	SecretUrl   *string                `json:"secretUrl,omitempty"`
 	SourceVault *SubResource_STATUS    `json:"sourceVault,omitempty"`
+}
+
+// AssignProperties_From_KeyVaultSecretReference_STATUS populates our KeyVaultSecretReference_STATUS from the provided source KeyVaultSecretReference_STATUS
+func (reference *KeyVaultSecretReference_STATUS) AssignProperties_From_KeyVaultSecretReference_STATUS(source *v20260401s.KeyVaultSecretReference_STATUS) error {
+	// Clone the existing property bag
+	propertyBag := genruntime.NewPropertyBag(source.PropertyBag)
+
+	// SecretUrl
+	reference.SecretUrl = genruntime.ClonePointerToString(source.SecretUrl)
+
+	// SourceVault
+	if source.SourceVault != nil {
+		var sourceVault SubResource_STATUS
+		err := sourceVault.AssignProperties_From_SubResource_STATUS(source.SourceVault)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_SubResource_STATUS() to populate field SourceVault")
+		}
+		reference.SourceVault = &sourceVault
+	} else {
+		reference.SourceVault = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		reference.PropertyBag = propertyBag
+	} else {
+		reference.PropertyBag = nil
+	}
+
+	// Invoke the augmentConversionForKeyVaultSecretReference_STATUS interface (if implemented) to customize the conversion
+	var referenceAsAny any = reference
+	if augmentedReference, ok := referenceAsAny.(augmentConversionForKeyVaultSecretReference_STATUS); ok {
+		err := augmentedReference.AssignPropertiesFrom(source)
+		if err != nil {
+			return eris.Wrap(err, "calling augmented AssignPropertiesFrom() for conversion")
+		}
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_KeyVaultSecretReference_STATUS populates the provided destination KeyVaultSecretReference_STATUS from our KeyVaultSecretReference_STATUS
+func (reference *KeyVaultSecretReference_STATUS) AssignProperties_To_KeyVaultSecretReference_STATUS(destination *v20260401s.KeyVaultSecretReference_STATUS) error {
+	// Clone the existing property bag
+	propertyBag := genruntime.NewPropertyBag(reference.PropertyBag)
+
+	// SecretUrl
+	destination.SecretUrl = genruntime.ClonePointerToString(reference.SecretUrl)
+
+	// SourceVault
+	if reference.SourceVault != nil {
+		var sourceVault v20260401s.SubResource_STATUS
+		err := reference.SourceVault.AssignProperties_To_SubResource_STATUS(&sourceVault)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_SubResource_STATUS() to populate field SourceVault")
+		}
+		destination.SourceVault = &sourceVault
+	} else {
+		destination.SourceVault = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// Invoke the augmentConversionForKeyVaultSecretReference_STATUS interface (if implemented) to customize the conversion
+	var referenceAsAny any = reference
+	if augmentedReference, ok := referenceAsAny.(augmentConversionForKeyVaultSecretReference_STATUS); ok {
+		err := augmentedReference.AssignPropertiesTo(destination)
+		if err != nil {
+			return eris.Wrap(err, "calling augmented AssignPropertiesTo() for conversion")
+		}
+	}
+
+	// No error
+	return nil
 }
 
 // Storage version of v20250401.LinuxConfiguration
@@ -1082,7 +1440,7 @@ type UserAssignedIdentityDetails struct {
 }
 
 // AssignProperties_From_UserAssignedIdentityDetails populates our UserAssignedIdentityDetails from the provided source UserAssignedIdentityDetails
-func (details *UserAssignedIdentityDetails) AssignProperties_From_UserAssignedIdentityDetails(source *storage.UserAssignedIdentityDetails) error {
+func (details *UserAssignedIdentityDetails) AssignProperties_From_UserAssignedIdentityDetails(source *v20260303s.UserAssignedIdentityDetails) error {
 	// Clone the existing property bag
 	propertyBag := genruntime.NewPropertyBag(source.PropertyBag)
 
@@ -1110,7 +1468,7 @@ func (details *UserAssignedIdentityDetails) AssignProperties_From_UserAssignedId
 }
 
 // AssignProperties_To_UserAssignedIdentityDetails populates the provided destination UserAssignedIdentityDetails from our UserAssignedIdentityDetails
-func (details *UserAssignedIdentityDetails) AssignProperties_To_UserAssignedIdentityDetails(destination *storage.UserAssignedIdentityDetails) error {
+func (details *UserAssignedIdentityDetails) AssignProperties_To_UserAssignedIdentityDetails(destination *v20260303s.UserAssignedIdentityDetails) error {
 	// Clone the existing property bag
 	propertyBag := genruntime.NewPropertyBag(details.PropertyBag)
 
@@ -1199,6 +1557,138 @@ type VirtualMachineExtensionInstanceView_STATUS struct {
 	Substatuses        []InstanceViewStatus_STATUS `json:"substatuses,omitempty"`
 	Type               *string                     `json:"type,omitempty"`
 	TypeHandlerVersion *string                     `json:"typeHandlerVersion,omitempty"`
+}
+
+// AssignProperties_From_VirtualMachineExtensionInstanceView_STATUS populates our VirtualMachineExtensionInstanceView_STATUS from the provided source VirtualMachineExtensionInstanceView_STATUS
+func (view *VirtualMachineExtensionInstanceView_STATUS) AssignProperties_From_VirtualMachineExtensionInstanceView_STATUS(source *v20260401s.VirtualMachineExtensionInstanceView_STATUS) error {
+	// Clone the existing property bag
+	propertyBag := genruntime.NewPropertyBag(source.PropertyBag)
+
+	// Name
+	view.Name = genruntime.ClonePointerToString(source.Name)
+
+	// Statuses
+	if source.Statuses != nil {
+		statusList := make([]InstanceViewStatus_STATUS, len(source.Statuses))
+		for statusIndex, statusItem := range source.Statuses {
+			var status InstanceViewStatus_STATUS
+			err := status.AssignProperties_From_InstanceViewStatus_STATUS(&statusItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_InstanceViewStatus_STATUS() to populate field Statuses")
+			}
+			statusList[statusIndex] = status
+		}
+		view.Statuses = statusList
+	} else {
+		view.Statuses = nil
+	}
+
+	// Substatuses
+	if source.Substatuses != nil {
+		substatusList := make([]InstanceViewStatus_STATUS, len(source.Substatuses))
+		for substatusIndex, substatusItem := range source.Substatuses {
+			var substatus InstanceViewStatus_STATUS
+			err := substatus.AssignProperties_From_InstanceViewStatus_STATUS(&substatusItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_InstanceViewStatus_STATUS() to populate field Substatuses")
+			}
+			substatusList[substatusIndex] = substatus
+		}
+		view.Substatuses = substatusList
+	} else {
+		view.Substatuses = nil
+	}
+
+	// Type
+	view.Type = genruntime.ClonePointerToString(source.Type)
+
+	// TypeHandlerVersion
+	view.TypeHandlerVersion = genruntime.ClonePointerToString(source.TypeHandlerVersion)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		view.PropertyBag = propertyBag
+	} else {
+		view.PropertyBag = nil
+	}
+
+	// Invoke the augmentConversionForVirtualMachineExtensionInstanceView_STATUS interface (if implemented) to customize the conversion
+	var viewAsAny any = view
+	if augmentedView, ok := viewAsAny.(augmentConversionForVirtualMachineExtensionInstanceView_STATUS); ok {
+		err := augmentedView.AssignPropertiesFrom(source)
+		if err != nil {
+			return eris.Wrap(err, "calling augmented AssignPropertiesFrom() for conversion")
+		}
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_VirtualMachineExtensionInstanceView_STATUS populates the provided destination VirtualMachineExtensionInstanceView_STATUS from our VirtualMachineExtensionInstanceView_STATUS
+func (view *VirtualMachineExtensionInstanceView_STATUS) AssignProperties_To_VirtualMachineExtensionInstanceView_STATUS(destination *v20260401s.VirtualMachineExtensionInstanceView_STATUS) error {
+	// Clone the existing property bag
+	propertyBag := genruntime.NewPropertyBag(view.PropertyBag)
+
+	// Name
+	destination.Name = genruntime.ClonePointerToString(view.Name)
+
+	// Statuses
+	if view.Statuses != nil {
+		statusList := make([]v20260401s.InstanceViewStatus_STATUS, len(view.Statuses))
+		for statusIndex, statusItem := range view.Statuses {
+			var status v20260401s.InstanceViewStatus_STATUS
+			err := statusItem.AssignProperties_To_InstanceViewStatus_STATUS(&status)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_InstanceViewStatus_STATUS() to populate field Statuses")
+			}
+			statusList[statusIndex] = status
+		}
+		destination.Statuses = statusList
+	} else {
+		destination.Statuses = nil
+	}
+
+	// Substatuses
+	if view.Substatuses != nil {
+		substatusList := make([]v20260401s.InstanceViewStatus_STATUS, len(view.Substatuses))
+		for substatusIndex, substatusItem := range view.Substatuses {
+			var substatus v20260401s.InstanceViewStatus_STATUS
+			err := substatusItem.AssignProperties_To_InstanceViewStatus_STATUS(&substatus)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_InstanceViewStatus_STATUS() to populate field Substatuses")
+			}
+			substatusList[substatusIndex] = substatus
+		}
+		destination.Substatuses = substatusList
+	} else {
+		destination.Substatuses = nil
+	}
+
+	// Type
+	destination.Type = genruntime.ClonePointerToString(view.Type)
+
+	// TypeHandlerVersion
+	destination.TypeHandlerVersion = genruntime.ClonePointerToString(view.TypeHandlerVersion)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// Invoke the augmentConversionForVirtualMachineExtensionInstanceView_STATUS interface (if implemented) to customize the conversion
+	var viewAsAny any = view
+	if augmentedView, ok := viewAsAny.(augmentConversionForVirtualMachineExtensionInstanceView_STATUS); ok {
+		err := augmentedView.AssignPropertiesTo(destination)
+		if err != nil {
+			return eris.Wrap(err, "calling augmented AssignPropertiesTo() for conversion")
+		}
+	}
+
+	// No error
+	return nil
 }
 
 // Storage version of v20250401.VirtualMachineHealthStatus_STATUS
@@ -1330,11 +1820,12 @@ type WindowsConfiguration_STATUS struct {
 // Specifies additional XML formatted information that can be included in the Unattend.xml file, which is used by Windows
 // Setup. Contents are defined by setting name, component name, and the pass in which the content is applied.
 type AdditionalUnattendContent struct {
-	ComponentName *string                `json:"componentName,omitempty"`
-	Content       *string                `json:"content,omitempty"`
-	PassName      *string                `json:"passName,omitempty"`
-	PropertyBag   genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	SettingName   *string                `json:"settingName,omitempty"`
+	ComponentName     *string                     `json:"componentName,omitempty"`
+	Content           *string                     `json:"content,omitempty" optionalSecretPair:"Content"`
+	ContentFromSecret *genruntime.SecretReference `json:"contentFromSecret,omitempty" optionalSecretPair:"Content"`
+	PassName          *string                     `json:"passName,omitempty"`
+	PropertyBag       genruntime.PropertyBag      `json:"$propertyBag,omitempty"`
+	SettingName       *string                     `json:"settingName,omitempty"`
 }
 
 // Storage version of v20250401.AdditionalUnattendContent_STATUS
@@ -1342,20 +1833,29 @@ type AdditionalUnattendContent struct {
 // Setup. Contents are defined by setting name, component name, and the pass in which the content is applied.
 type AdditionalUnattendContent_STATUS struct {
 	ComponentName *string                `json:"componentName,omitempty"`
-	Content       *string                `json:"content,omitempty"`
 	PassName      *string                `json:"passName,omitempty"`
 	PropertyBag   genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 	SettingName   *string                `json:"settingName,omitempty"`
 }
 
 type augmentConversionForCommonUserAssignedIdentitiesValue_STATUS interface {
-	AssignPropertiesFrom(src *storage.CommonUserAssignedIdentitiesValue_STATUS) error
-	AssignPropertiesTo(dst *storage.CommonUserAssignedIdentitiesValue_STATUS) error
+	AssignPropertiesFrom(src *v20260303s.CommonUserAssignedIdentitiesValue_STATUS) error
+	AssignPropertiesTo(dst *v20260303s.CommonUserAssignedIdentitiesValue_STATUS) error
+}
+
+type augmentConversionForKeyVaultSecretReference_STATUS interface {
+	AssignPropertiesFrom(src *v20260401s.KeyVaultSecretReference_STATUS) error
+	AssignPropertiesTo(dst *v20260401s.KeyVaultSecretReference_STATUS) error
 }
 
 type augmentConversionForUserAssignedIdentityDetails interface {
-	AssignPropertiesFrom(src *storage.UserAssignedIdentityDetails) error
-	AssignPropertiesTo(dst *storage.UserAssignedIdentityDetails) error
+	AssignPropertiesFrom(src *v20260303s.UserAssignedIdentityDetails) error
+	AssignPropertiesTo(dst *v20260303s.UserAssignedIdentityDetails) error
+}
+
+type augmentConversionForVirtualMachineExtensionInstanceView_STATUS interface {
+	AssignPropertiesFrom(src *v20260401s.VirtualMachineExtensionInstanceView_STATUS) error
+	AssignPropertiesTo(dst *v20260401s.VirtualMachineExtensionInstanceView_STATUS) error
 }
 
 // Storage version of v20250401.AvailablePatchSummary_STATUS
@@ -1663,6 +2163,86 @@ type KeyVaultSecretReference struct {
 	SourceVault *SubResource           `json:"sourceVault,omitempty"`
 }
 
+// AssignProperties_From_KeyVaultSecretReference populates our KeyVaultSecretReference from the provided source KeyVaultSecretReference
+func (reference *KeyVaultSecretReference) AssignProperties_From_KeyVaultSecretReference(source *v20260401s.KeyVaultSecretReference) error {
+	// Clone the existing property bag
+	propertyBag := genruntime.NewPropertyBag(source.PropertyBag)
+
+	// SecretUrl
+	reference.SecretUrl = genruntime.ClonePointerToString(source.SecretUrl)
+
+	// SourceVault
+	if source.SourceVault != nil {
+		var sourceVault SubResource
+		err := sourceVault.AssignProperties_From_SubResource(source.SourceVault)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_SubResource() to populate field SourceVault")
+		}
+		reference.SourceVault = &sourceVault
+	} else {
+		reference.SourceVault = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		reference.PropertyBag = propertyBag
+	} else {
+		reference.PropertyBag = nil
+	}
+
+	// Invoke the augmentConversionForKeyVaultSecretReference interface (if implemented) to customize the conversion
+	var referenceAsAny any = reference
+	if augmentedReference, ok := referenceAsAny.(augmentConversionForKeyVaultSecretReference); ok {
+		err := augmentedReference.AssignPropertiesFrom(source)
+		if err != nil {
+			return eris.Wrap(err, "calling augmented AssignPropertiesFrom() for conversion")
+		}
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_KeyVaultSecretReference populates the provided destination KeyVaultSecretReference from our KeyVaultSecretReference
+func (reference *KeyVaultSecretReference) AssignProperties_To_KeyVaultSecretReference(destination *v20260401s.KeyVaultSecretReference) error {
+	// Clone the existing property bag
+	propertyBag := genruntime.NewPropertyBag(reference.PropertyBag)
+
+	// SecretUrl
+	destination.SecretUrl = genruntime.ClonePointerToString(reference.SecretUrl)
+
+	// SourceVault
+	if reference.SourceVault != nil {
+		var sourceVault v20260401s.SubResource
+		err := reference.SourceVault.AssignProperties_To_SubResource(&sourceVault)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_SubResource() to populate field SourceVault")
+		}
+		destination.SourceVault = &sourceVault
+	} else {
+		destination.SourceVault = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// Invoke the augmentConversionForKeyVaultSecretReference interface (if implemented) to customize the conversion
+	var referenceAsAny any = reference
+	if augmentedReference, ok := referenceAsAny.(augmentConversionForKeyVaultSecretReference); ok {
+		err := augmentedReference.AssignPropertiesTo(destination)
+		if err != nil {
+			return eris.Wrap(err, "calling augmented AssignPropertiesTo() for conversion")
+		}
+	}
+
+	// No error
+	return nil
+}
+
 // Storage version of v20250401.LinuxVMGuestPatchAutomaticByPlatformSettings
 // Specifies additional settings to be applied when patch mode AutomaticByPlatform is selected in Linux patch settings.
 type LinuxVMGuestPatchAutomaticByPlatformSettings struct {
@@ -1782,6 +2362,11 @@ type ApiErrorBase_STATUS struct {
 	Message     *string                `json:"message,omitempty"`
 	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 	Target      *string                `json:"target,omitempty"`
+}
+
+type augmentConversionForKeyVaultSecretReference interface {
+	AssignPropertiesFrom(src *v20260401s.KeyVaultSecretReference) error
+	AssignPropertiesTo(dst *v20260401s.KeyVaultSecretReference) error
 }
 
 // Storage version of v20250401.InnerError_STATUS

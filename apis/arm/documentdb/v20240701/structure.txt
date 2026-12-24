@@ -12,19 +12,14 @@ MongoClustersPrivateEndpointConnection: Resource
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── Owner: *genruntime.KnownResourceReference
-│   └── Properties: *Object (2 properties)
-│       ├── PrivateLinkServiceConnectionState: *Object (3 properties)
-│       │   ├── ActionsRequired: *string
-│       │   ├── Description: *string
-│       │   └── Status: *Enum (3 values)
-│       │       ├── "Approved"
-│       │       ├── "Pending"
-│       │       └── "Rejected"
-│       └── ProvisioningState: *Enum (4 values)
-│           ├── "Creating"
-│           ├── "Deleting"
-│           ├── "Failed"
-│           └── "Succeeded"
+│   └── Properties: *Object (1 property)
+│       └── PrivateLinkServiceConnectionState: *Object (3 properties)
+│           ├── ActionsRequired: *string
+│           ├── Description: *string
+│           └── Status: *Enum (3 values)
+│               ├── "Approved"
+│               ├── "Pending"
+│               └── "Rejected"
 └── Status: Object (6 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string

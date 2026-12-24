@@ -252,11 +252,6 @@ type VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommandList struct {
 	Items           []VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand `json:"items"`
 }
 
-// +kubebuilder:validation:Enum={"2026-04-01"}
-type APIVersion string
-
-const APIVersion_Value = APIVersion("2026-04-01")
-
 type VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_Spec struct {
 	// AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
 	// doesn't have to be.
@@ -824,166 +819,6 @@ func (command *VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS
 	return nil
 }
 
-// Metadata pertaining to creation and last modification of the resource.
-type SystemData_STATUS struct {
-	// CreatedAt: The timestamp of resource creation (UTC).
-	CreatedAt *string `json:"createdAt,omitempty"`
-
-	// CreatedBy: The identity that created the resource.
-	CreatedBy *string `json:"createdBy,omitempty"`
-
-	// CreatedByType: The type of identity that created the resource.
-	CreatedByType *SystemData_CreatedByType_STATUS `json:"createdByType,omitempty"`
-
-	// LastModifiedAt: The timestamp of resource last modification (UTC)
-	LastModifiedAt *string `json:"lastModifiedAt,omitempty"`
-
-	// LastModifiedBy: The identity that last modified the resource.
-	LastModifiedBy *string `json:"lastModifiedBy,omitempty"`
-
-	// LastModifiedByType: The type of identity that last modified the resource.
-	LastModifiedByType *SystemData_LastModifiedByType_STATUS `json:"lastModifiedByType,omitempty"`
-}
-
-var _ genruntime.FromARMConverter = &SystemData_STATUS{}
-
-// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
-func (data *SystemData_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
-	return &arm.SystemData_STATUS{}
-}
-
-// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
-func (data *SystemData_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
-	typedInput, ok := armInput.(arm.SystemData_STATUS)
-	if !ok {
-		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.SystemData_STATUS, got %T", armInput)
-	}
-
-	// Set property "CreatedAt":
-	if typedInput.CreatedAt != nil {
-		createdAt := *typedInput.CreatedAt
-		data.CreatedAt = &createdAt
-	}
-
-	// Set property "CreatedBy":
-	if typedInput.CreatedBy != nil {
-		createdBy := *typedInput.CreatedBy
-		data.CreatedBy = &createdBy
-	}
-
-	// Set property "CreatedByType":
-	if typedInput.CreatedByType != nil {
-		var temp string
-		temp = string(*typedInput.CreatedByType)
-		createdByType := SystemData_CreatedByType_STATUS(temp)
-		data.CreatedByType = &createdByType
-	}
-
-	// Set property "LastModifiedAt":
-	if typedInput.LastModifiedAt != nil {
-		lastModifiedAt := *typedInput.LastModifiedAt
-		data.LastModifiedAt = &lastModifiedAt
-	}
-
-	// Set property "LastModifiedBy":
-	if typedInput.LastModifiedBy != nil {
-		lastModifiedBy := *typedInput.LastModifiedBy
-		data.LastModifiedBy = &lastModifiedBy
-	}
-
-	// Set property "LastModifiedByType":
-	if typedInput.LastModifiedByType != nil {
-		var temp string
-		temp = string(*typedInput.LastModifiedByType)
-		lastModifiedByType := SystemData_LastModifiedByType_STATUS(temp)
-		data.LastModifiedByType = &lastModifiedByType
-	}
-
-	// No error
-	return nil
-}
-
-// AssignProperties_From_SystemData_STATUS populates our SystemData_STATUS from the provided source SystemData_STATUS
-func (data *SystemData_STATUS) AssignProperties_From_SystemData_STATUS(source *storage.SystemData_STATUS) error {
-
-	// CreatedAt
-	data.CreatedAt = genruntime.ClonePointerToString(source.CreatedAt)
-
-	// CreatedBy
-	data.CreatedBy = genruntime.ClonePointerToString(source.CreatedBy)
-
-	// CreatedByType
-	if source.CreatedByType != nil {
-		createdByType := *source.CreatedByType
-		createdByTypeTemp := genruntime.ToEnum(createdByType, systemData_CreatedByType_STATUS_Values)
-		data.CreatedByType = &createdByTypeTemp
-	} else {
-		data.CreatedByType = nil
-	}
-
-	// LastModifiedAt
-	data.LastModifiedAt = genruntime.ClonePointerToString(source.LastModifiedAt)
-
-	// LastModifiedBy
-	data.LastModifiedBy = genruntime.ClonePointerToString(source.LastModifiedBy)
-
-	// LastModifiedByType
-	if source.LastModifiedByType != nil {
-		lastModifiedByType := *source.LastModifiedByType
-		lastModifiedByTypeTemp := genruntime.ToEnum(lastModifiedByType, systemData_LastModifiedByType_STATUS_Values)
-		data.LastModifiedByType = &lastModifiedByTypeTemp
-	} else {
-		data.LastModifiedByType = nil
-	}
-
-	// No error
-	return nil
-}
-
-// AssignProperties_To_SystemData_STATUS populates the provided destination SystemData_STATUS from our SystemData_STATUS
-func (data *SystemData_STATUS) AssignProperties_To_SystemData_STATUS(destination *storage.SystemData_STATUS) error {
-	// Create a new property bag
-	propertyBag := genruntime.NewPropertyBag()
-
-	// CreatedAt
-	destination.CreatedAt = genruntime.ClonePointerToString(data.CreatedAt)
-
-	// CreatedBy
-	destination.CreatedBy = genruntime.ClonePointerToString(data.CreatedBy)
-
-	// CreatedByType
-	if data.CreatedByType != nil {
-		createdByType := string(*data.CreatedByType)
-		destination.CreatedByType = &createdByType
-	} else {
-		destination.CreatedByType = nil
-	}
-
-	// LastModifiedAt
-	destination.LastModifiedAt = genruntime.ClonePointerToString(data.LastModifiedAt)
-
-	// LastModifiedBy
-	destination.LastModifiedBy = genruntime.ClonePointerToString(data.LastModifiedBy)
-
-	// LastModifiedByType
-	if data.LastModifiedByType != nil {
-		lastModifiedByType := string(*data.LastModifiedByType)
-		destination.LastModifiedByType = &lastModifiedByType
-	} else {
-		destination.LastModifiedByType = nil
-	}
-
-	// Update the property bag
-	if len(propertyBag) > 0 {
-		destination.PropertyBag = propertyBag
-	} else {
-		destination.PropertyBag = nil
-	}
-
-	// No error
-	return nil
-}
-
 // Describes the properties of a Virtual Machine run command.
 type VirtualMachineRunCommandProperties struct {
 	// AsyncExecution: Optional. If set to true, provisioning will complete as soon as the script starts and will not wait for
@@ -1000,7 +835,12 @@ type VirtualMachineRunCommandProperties struct {
 	// ErrorBlobUri: Specifies the Azure storage blob where script error stream will be uploaded. Use a SAS URI with read,
 	// append, create, write access OR use managed identity to provide the VM access to the blob. Refer
 	// errorBlobManagedIdentity parameter.
-	ErrorBlobUri *string `json:"errorBlobUri,omitempty"`
+	ErrorBlobUri *string `json:"errorBlobUri,omitempty" optionalSecretPair:"ErrorBlobUri"`
+
+	// ErrorBlobUriFromSecret: Specifies the Azure storage blob where script error stream will be uploaded. Use a SAS URI with
+	// read, append, create, write access OR use managed identity to provide the VM access to the blob. Refer
+	// errorBlobManagedIdentity parameter.
+	ErrorBlobUriFromSecret *genruntime.SecretReference `json:"errorBlobUriFromSecret,omitempty" optionalSecretPair:"ErrorBlobUri"`
 
 	// OutputBlobManagedIdentity: User-assigned managed identity that has access to outputBlobUri storage blob. Use an empty
 	// object in case of system-assigned identity. Make sure managed identity has been given access to blob's container with
@@ -1012,7 +852,12 @@ type VirtualMachineRunCommandProperties struct {
 	// OutputBlobUri: Specifies the Azure storage blob where script output stream will be uploaded. Use a SAS URI with read,
 	// append, create, write access OR use managed identity to provide the VM access to the blob. Refer
 	// outputBlobManagedIdentity parameter.
-	OutputBlobUri *string `json:"outputBlobUri,omitempty"`
+	OutputBlobUri *string `json:"outputBlobUri,omitempty" optionalSecretPair:"OutputBlobUri"`
+
+	// OutputBlobUriFromSecret: Specifies the Azure storage blob where script output stream will be uploaded. Use a SAS URI
+	// with read, append, create, write access OR use managed identity to provide the VM access to the blob. Refer
+	// outputBlobManagedIdentity parameter.
+	OutputBlobUriFromSecret *genruntime.SecretReference `json:"outputBlobUriFromSecret,omitempty" optionalSecretPair:"OutputBlobUri"`
 
 	// Parameters: The parameters used by the script.
 	Parameters []RunCommandInputParameter `json:"parameters,omitempty"`
@@ -1073,6 +918,14 @@ func (properties *VirtualMachineRunCommandProperties) ConvertToARM(resolved genr
 		errorBlobUri := *properties.ErrorBlobUri
 		result.ErrorBlobUri = &errorBlobUri
 	}
+	if properties.ErrorBlobUriFromSecret != nil {
+		errorBlobUriSecret, err := resolved.ResolvedSecrets.Lookup(*properties.ErrorBlobUriFromSecret)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property ErrorBlobUri")
+		}
+		errorBlobUri := errorBlobUriSecret
+		result.ErrorBlobUri = &errorBlobUri
+	}
 
 	// Set property "OutputBlobManagedIdentity":
 	if properties.OutputBlobManagedIdentity != nil {
@@ -1087,6 +940,14 @@ func (properties *VirtualMachineRunCommandProperties) ConvertToARM(resolved genr
 	// Set property "OutputBlobUri":
 	if properties.OutputBlobUri != nil {
 		outputBlobUri := *properties.OutputBlobUri
+		result.OutputBlobUri = &outputBlobUri
+	}
+	if properties.OutputBlobUriFromSecret != nil {
+		outputBlobUriSecret, err := resolved.ResolvedSecrets.Lookup(*properties.OutputBlobUriFromSecret)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property OutputBlobUri")
+		}
+		outputBlobUri := outputBlobUriSecret
 		result.OutputBlobUri = &outputBlobUri
 	}
 
@@ -1187,6 +1048,8 @@ func (properties *VirtualMachineRunCommandProperties) PopulateFromARM(owner genr
 		properties.ErrorBlobUri = &errorBlobUri
 	}
 
+	// no assignment for property "ErrorBlobUriFromSecret"
+
 	// Set property "OutputBlobManagedIdentity":
 	if typedInput.OutputBlobManagedIdentity != nil {
 		var outputBlobManagedIdentity1 RunCommandManagedIdentity
@@ -1203,6 +1066,8 @@ func (properties *VirtualMachineRunCommandProperties) PopulateFromARM(owner genr
 		outputBlobUri := *typedInput.OutputBlobUri
 		properties.OutputBlobUri = &outputBlobUri
 	}
+
+	// no assignment for property "OutputBlobUriFromSecret"
 
 	// Set property "Parameters":
 	for _, item := range typedInput.Parameters {
@@ -1291,6 +1156,14 @@ func (properties *VirtualMachineRunCommandProperties) AssignProperties_From_Virt
 	// ErrorBlobUri
 	properties.ErrorBlobUri = genruntime.ClonePointerToString(source.ErrorBlobUri)
 
+	// ErrorBlobUriFromSecret
+	if source.ErrorBlobUriFromSecret != nil {
+		errorBlobUriFromSecret := source.ErrorBlobUriFromSecret.Copy()
+		properties.ErrorBlobUriFromSecret = &errorBlobUriFromSecret
+	} else {
+		properties.ErrorBlobUriFromSecret = nil
+	}
+
 	// OutputBlobManagedIdentity
 	if source.OutputBlobManagedIdentity != nil {
 		var outputBlobManagedIdentity RunCommandManagedIdentity
@@ -1305,6 +1178,14 @@ func (properties *VirtualMachineRunCommandProperties) AssignProperties_From_Virt
 
 	// OutputBlobUri
 	properties.OutputBlobUri = genruntime.ClonePointerToString(source.OutputBlobUri)
+
+	// OutputBlobUriFromSecret
+	if source.OutputBlobUriFromSecret != nil {
+		outputBlobUriFromSecret := source.OutputBlobUriFromSecret.Copy()
+		properties.OutputBlobUriFromSecret = &outputBlobUriFromSecret
+	} else {
+		properties.OutputBlobUriFromSecret = nil
+	}
 
 	// Parameters
 	if source.Parameters != nil {
@@ -1407,6 +1288,14 @@ func (properties *VirtualMachineRunCommandProperties) AssignProperties_To_Virtua
 	// ErrorBlobUri
 	destination.ErrorBlobUri = genruntime.ClonePointerToString(properties.ErrorBlobUri)
 
+	// ErrorBlobUriFromSecret
+	if properties.ErrorBlobUriFromSecret != nil {
+		errorBlobUriFromSecret := properties.ErrorBlobUriFromSecret.Copy()
+		destination.ErrorBlobUriFromSecret = &errorBlobUriFromSecret
+	} else {
+		destination.ErrorBlobUriFromSecret = nil
+	}
+
 	// OutputBlobManagedIdentity
 	if properties.OutputBlobManagedIdentity != nil {
 		var outputBlobManagedIdentity storage.RunCommandManagedIdentity
@@ -1421,6 +1310,14 @@ func (properties *VirtualMachineRunCommandProperties) AssignProperties_To_Virtua
 
 	// OutputBlobUri
 	destination.OutputBlobUri = genruntime.ClonePointerToString(properties.OutputBlobUri)
+
+	// OutputBlobUriFromSecret
+	if properties.OutputBlobUriFromSecret != nil {
+		outputBlobUriFromSecret := properties.OutputBlobUriFromSecret.Copy()
+		destination.OutputBlobUriFromSecret = &outputBlobUriFromSecret
+	} else {
+		destination.OutputBlobUriFromSecret = nil
+	}
 
 	// Parameters
 	if properties.Parameters != nil {
@@ -1525,9 +1422,6 @@ func (properties *VirtualMachineRunCommandProperties) Initialize_From_VirtualMac
 		properties.ErrorBlobManagedIdentity = nil
 	}
 
-	// ErrorBlobUri
-	properties.ErrorBlobUri = genruntime.ClonePointerToString(source.ErrorBlobUri)
-
 	// OutputBlobManagedIdentity
 	if source.OutputBlobManagedIdentity != nil {
 		var outputBlobManagedIdentity RunCommandManagedIdentity
@@ -1539,9 +1433,6 @@ func (properties *VirtualMachineRunCommandProperties) Initialize_From_VirtualMac
 	} else {
 		properties.OutputBlobManagedIdentity = nil
 	}
-
-	// OutputBlobUri
-	properties.OutputBlobUri = genruntime.ClonePointerToString(source.OutputBlobUri)
 
 	// Parameters
 	if source.Parameters != nil {
@@ -1558,25 +1449,6 @@ func (properties *VirtualMachineRunCommandProperties) Initialize_From_VirtualMac
 	} else {
 		properties.Parameters = nil
 	}
-
-	// ProtectedParameters
-	if source.ProtectedParameters != nil {
-		protectedParameterList := make([]RunCommandInputParameter, len(source.ProtectedParameters))
-		for protectedParameterIndex, protectedParameterItem := range source.ProtectedParameters {
-			var protectedParameter RunCommandInputParameter
-			err := protectedParameter.Initialize_From_RunCommandInputParameter_STATUS(&protectedParameterItem)
-			if err != nil {
-				return eris.Wrap(err, "calling Initialize_From_RunCommandInputParameter_STATUS() to populate field ProtectedParameters")
-			}
-			protectedParameterList[protectedParameterIndex] = protectedParameter
-		}
-		properties.ProtectedParameters = protectedParameterList
-	} else {
-		properties.ProtectedParameters = nil
-	}
-
-	// RunAsPassword
-	properties.RunAsPassword = genruntime.ClonePointerToString(source.RunAsPassword)
 
 	// RunAsUser
 	properties.RunAsUser = genruntime.ClonePointerToString(source.RunAsUser)
@@ -1621,11 +1493,6 @@ type VirtualMachineRunCommandProperties_STATUS struct {
 	// https://aka.ms/RunCommandManaged
 	ErrorBlobManagedIdentity *RunCommandManagedIdentity_STATUS `json:"errorBlobManagedIdentity,omitempty"`
 
-	// ErrorBlobUri: Specifies the Azure storage blob where script error stream will be uploaded. Use a SAS URI with read,
-	// append, create, write access OR use managed identity to provide the VM access to the blob. Refer
-	// errorBlobManagedIdentity parameter.
-	ErrorBlobUri *string `json:"errorBlobUri,omitempty"`
-
 	// InstanceView: The virtual machine run command instance view.
 	InstanceView *VirtualMachineRunCommandInstanceView_STATUS `json:"instanceView,omitempty"`
 
@@ -1636,16 +1503,8 @@ type VirtualMachineRunCommandProperties_STATUS struct {
 	// https://aka.ms/RunCommandManaged
 	OutputBlobManagedIdentity *RunCommandManagedIdentity_STATUS `json:"outputBlobManagedIdentity,omitempty"`
 
-	// OutputBlobUri: Specifies the Azure storage blob where script output stream will be uploaded. Use a SAS URI with read,
-	// append, create, write access OR use managed identity to provide the VM access to the blob. Refer
-	// outputBlobManagedIdentity parameter.
-	OutputBlobUri *string `json:"outputBlobUri,omitempty"`
-
 	// Parameters: The parameters used by the script.
 	Parameters []RunCommandInputParameter_STATUS `json:"parameters,omitempty"`
-
-	// ProtectedParameters: The parameters used by the script.
-	ProtectedParameters []RunCommandInputParameter_STATUS `json:"protectedParameters,omitempty"`
 
 	// ProvisioningState: The provisioning state, which only appears in the response. If treatFailureAsDeploymentFailure set to
 	// true, any failure in the script will fail the deployment and ProvisioningState will be marked as Failed. If
@@ -1654,9 +1513,6 @@ type VirtualMachineRunCommandProperties_STATUS struct {
 	// view of run command in case of script failures to see executionMessage, output, error:
 	// https://aka.ms/runcommandmanaged#get-execution-status-and-results
 	ProvisioningState *string `json:"provisioningState,omitempty"`
-
-	// RunAsPassword: Specifies the user account password on the VM when executing the run command.
-	RunAsPassword *string `json:"runAsPassword,omitempty"`
 
 	// RunAsUser: Specifies the user account on the VM when executing the run command.
 	RunAsUser *string `json:"runAsUser,omitempty"`
@@ -1706,12 +1562,6 @@ func (properties *VirtualMachineRunCommandProperties_STATUS) PopulateFromARM(own
 		properties.ErrorBlobManagedIdentity = &errorBlobManagedIdentity
 	}
 
-	// Set property "ErrorBlobUri":
-	if typedInput.ErrorBlobUri != nil {
-		errorBlobUri := *typedInput.ErrorBlobUri
-		properties.ErrorBlobUri = &errorBlobUri
-	}
-
 	// Set property "InstanceView":
 	if typedInput.InstanceView != nil {
 		var instanceView1 VirtualMachineRunCommandInstanceView_STATUS
@@ -1734,12 +1584,6 @@ func (properties *VirtualMachineRunCommandProperties_STATUS) PopulateFromARM(own
 		properties.OutputBlobManagedIdentity = &outputBlobManagedIdentity
 	}
 
-	// Set property "OutputBlobUri":
-	if typedInput.OutputBlobUri != nil {
-		outputBlobUri := *typedInput.OutputBlobUri
-		properties.OutputBlobUri = &outputBlobUri
-	}
-
 	// Set property "Parameters":
 	for _, item := range typedInput.Parameters {
 		var item1 RunCommandInputParameter_STATUS
@@ -1750,26 +1594,10 @@ func (properties *VirtualMachineRunCommandProperties_STATUS) PopulateFromARM(own
 		properties.Parameters = append(properties.Parameters, item1)
 	}
 
-	// Set property "ProtectedParameters":
-	for _, item := range typedInput.ProtectedParameters {
-		var item1 RunCommandInputParameter_STATUS
-		err := item1.PopulateFromARM(owner, item)
-		if err != nil {
-			return err
-		}
-		properties.ProtectedParameters = append(properties.ProtectedParameters, item1)
-	}
-
 	// Set property "ProvisioningState":
 	if typedInput.ProvisioningState != nil {
 		provisioningState := *typedInput.ProvisioningState
 		properties.ProvisioningState = &provisioningState
-	}
-
-	// Set property "RunAsPassword":
-	if typedInput.RunAsPassword != nil {
-		runAsPassword := *typedInput.RunAsPassword
-		properties.RunAsPassword = &runAsPassword
 	}
 
 	// Set property "RunAsUser":
@@ -1828,9 +1656,6 @@ func (properties *VirtualMachineRunCommandProperties_STATUS) AssignProperties_Fr
 		properties.ErrorBlobManagedIdentity = nil
 	}
 
-	// ErrorBlobUri
-	properties.ErrorBlobUri = genruntime.ClonePointerToString(source.ErrorBlobUri)
-
 	// InstanceView
 	if source.InstanceView != nil {
 		var instanceView VirtualMachineRunCommandInstanceView_STATUS
@@ -1855,9 +1680,6 @@ func (properties *VirtualMachineRunCommandProperties_STATUS) AssignProperties_Fr
 		properties.OutputBlobManagedIdentity = nil
 	}
 
-	// OutputBlobUri
-	properties.OutputBlobUri = genruntime.ClonePointerToString(source.OutputBlobUri)
-
 	// Parameters
 	if source.Parameters != nil {
 		parameterList := make([]RunCommandInputParameter_STATUS, len(source.Parameters))
@@ -1874,27 +1696,8 @@ func (properties *VirtualMachineRunCommandProperties_STATUS) AssignProperties_Fr
 		properties.Parameters = nil
 	}
 
-	// ProtectedParameters
-	if source.ProtectedParameters != nil {
-		protectedParameterList := make([]RunCommandInputParameter_STATUS, len(source.ProtectedParameters))
-		for protectedParameterIndex, protectedParameterItem := range source.ProtectedParameters {
-			var protectedParameter RunCommandInputParameter_STATUS
-			err := protectedParameter.AssignProperties_From_RunCommandInputParameter_STATUS(&protectedParameterItem)
-			if err != nil {
-				return eris.Wrap(err, "calling AssignProperties_From_RunCommandInputParameter_STATUS() to populate field ProtectedParameters")
-			}
-			protectedParameterList[protectedParameterIndex] = protectedParameter
-		}
-		properties.ProtectedParameters = protectedParameterList
-	} else {
-		properties.ProtectedParameters = nil
-	}
-
 	// ProvisioningState
 	properties.ProvisioningState = genruntime.ClonePointerToString(source.ProvisioningState)
-
-	// RunAsPassword
-	properties.RunAsPassword = genruntime.ClonePointerToString(source.RunAsPassword)
 
 	// RunAsUser
 	properties.RunAsUser = genruntime.ClonePointerToString(source.RunAsUser)
@@ -1951,9 +1754,6 @@ func (properties *VirtualMachineRunCommandProperties_STATUS) AssignProperties_To
 		destination.ErrorBlobManagedIdentity = nil
 	}
 
-	// ErrorBlobUri
-	destination.ErrorBlobUri = genruntime.ClonePointerToString(properties.ErrorBlobUri)
-
 	// InstanceView
 	if properties.InstanceView != nil {
 		var instanceView storage.VirtualMachineRunCommandInstanceView_STATUS
@@ -1978,9 +1778,6 @@ func (properties *VirtualMachineRunCommandProperties_STATUS) AssignProperties_To
 		destination.OutputBlobManagedIdentity = nil
 	}
 
-	// OutputBlobUri
-	destination.OutputBlobUri = genruntime.ClonePointerToString(properties.OutputBlobUri)
-
 	// Parameters
 	if properties.Parameters != nil {
 		parameterList := make([]storage.RunCommandInputParameter_STATUS, len(properties.Parameters))
@@ -1997,27 +1794,8 @@ func (properties *VirtualMachineRunCommandProperties_STATUS) AssignProperties_To
 		destination.Parameters = nil
 	}
 
-	// ProtectedParameters
-	if properties.ProtectedParameters != nil {
-		protectedParameterList := make([]storage.RunCommandInputParameter_STATUS, len(properties.ProtectedParameters))
-		for protectedParameterIndex, protectedParameterItem := range properties.ProtectedParameters {
-			var protectedParameter storage.RunCommandInputParameter_STATUS
-			err := protectedParameterItem.AssignProperties_To_RunCommandInputParameter_STATUS(&protectedParameter)
-			if err != nil {
-				return eris.Wrap(err, "calling AssignProperties_To_RunCommandInputParameter_STATUS() to populate field ProtectedParameters")
-			}
-			protectedParameterList[protectedParameterIndex] = protectedParameter
-		}
-		destination.ProtectedParameters = protectedParameterList
-	} else {
-		destination.ProtectedParameters = nil
-	}
-
 	// ProvisioningState
 	destination.ProvisioningState = genruntime.ClonePointerToString(properties.ProvisioningState)
-
-	// RunAsPassword
-	destination.RunAsPassword = genruntime.ClonePointerToString(properties.RunAsPassword)
 
 	// RunAsUser
 	destination.RunAsUser = genruntime.ClonePointerToString(properties.RunAsUser)
@@ -2150,40 +1928,6 @@ func (operator *VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommandOperat
 
 	// No error
 	return nil
-}
-
-type SystemData_CreatedByType_STATUS string
-
-const (
-	SystemData_CreatedByType_STATUS_Application     = SystemData_CreatedByType_STATUS("Application")
-	SystemData_CreatedByType_STATUS_Key             = SystemData_CreatedByType_STATUS("Key")
-	SystemData_CreatedByType_STATUS_ManagedIdentity = SystemData_CreatedByType_STATUS("ManagedIdentity")
-	SystemData_CreatedByType_STATUS_User            = SystemData_CreatedByType_STATUS("User")
-)
-
-// Mapping from string to SystemData_CreatedByType_STATUS
-var systemData_CreatedByType_STATUS_Values = map[string]SystemData_CreatedByType_STATUS{
-	"application":     SystemData_CreatedByType_STATUS_Application,
-	"key":             SystemData_CreatedByType_STATUS_Key,
-	"managedidentity": SystemData_CreatedByType_STATUS_ManagedIdentity,
-	"user":            SystemData_CreatedByType_STATUS_User,
-}
-
-type SystemData_LastModifiedByType_STATUS string
-
-const (
-	SystemData_LastModifiedByType_STATUS_Application     = SystemData_LastModifiedByType_STATUS("Application")
-	SystemData_LastModifiedByType_STATUS_Key             = SystemData_LastModifiedByType_STATUS("Key")
-	SystemData_LastModifiedByType_STATUS_ManagedIdentity = SystemData_LastModifiedByType_STATUS("ManagedIdentity")
-	SystemData_LastModifiedByType_STATUS_User            = SystemData_LastModifiedByType_STATUS("User")
-)
-
-// Mapping from string to SystemData_LastModifiedByType_STATUS
-var systemData_LastModifiedByType_STATUS_Values = map[string]SystemData_LastModifiedByType_STATUS{
-	"application":     SystemData_LastModifiedByType_STATUS_Application,
-	"key":             SystemData_LastModifiedByType_STATUS_Key,
-	"managedidentity": SystemData_LastModifiedByType_STATUS_ManagedIdentity,
-	"user":            SystemData_LastModifiedByType_STATUS_User,
 }
 
 func init() {

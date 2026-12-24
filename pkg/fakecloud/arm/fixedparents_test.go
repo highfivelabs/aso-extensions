@@ -27,4 +27,10 @@ func TestFixedParents(t *testing.T) {
 	put("an indicator in a missing workspace", indicator, `{"kind":"indicator","properties":{}}`, http.StatusNotFound)
 	a.AddResource(rg + "/providers/Microsoft.OperationalInsights/workspaces/law")
 	put("an indicator", indicator, `{"kind":"indicator","properties":{}}`, http.StatusCreated)
+	ontology := rg + "/providers/Microsoft.ResourceGraph/offerings/o1/ontologies/t1"
+	activation := ontology + "/locations/westeurope/activation/default"
+	put("an activation of a missing ontology", activation, `{"properties":{}}`, http.StatusNotFound)
+	a.AddResource(ontology)
+	put("an activation", activation, `{"properties":{}}`, http.StatusCreated)
+	put("a bulk launch", rg+"/providers/Microsoft.ComputeBulkActions/locations/westeurope/launchBulkInstancesOperations/b1", `{"properties":{}}`, http.StatusCreated)
 }

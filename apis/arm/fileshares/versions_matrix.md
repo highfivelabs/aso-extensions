@@ -23,7 +23,6 @@
 | NfsProtocolProperties_STATUS                      | v20260601 |
 | PrivateEndpointConnectionProperties               | v20260601 |
 | PrivateEndpointConnectionProperties_STATUS        | v20260601 |
-| PrivateEndpointConnectionProvisioningState        | v20260601 |
 | PrivateEndpointConnectionProvisioningState_STATUS | v20260601 |
 | PrivateEndpointConnection_STATUS                  | v20260601 |
 | PrivateEndpointServiceConnectionStatus            | v20260601 |

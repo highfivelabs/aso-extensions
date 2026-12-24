@@ -1,0 +1,207 @@
+diff --git a/v2/tools/generator/internal/jsonast/enum_variants_test.go b/v2/tools/generator/internal/jsonast/enum_variants_test.go
+new file mode 100644
+index 0000000..4ffe962
+--- /dev/null
++++ b/v2/tools/generator/internal/jsonast/enum_variants_test.go
+@@ -0,0 +1,95 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++package jsonast
++
++import (
++	"testing"
++
++	. "github.com/onsi/gomega"
++
++	"github.com/go-logr/logr"
++	"github.com/go-openapi/spec"
++
++	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/astmodel"
++	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/config"
++	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/test"
++)
++
++// policySwagger is a policy whose mode is All or Custom, with a definition for Custom only.
++func policySwagger() spec.Swagger {
++	mode := spec.StringProperty()
++	mode.Enum = []any{"All", "Custom"}
++
++	return spec.Swagger{SwaggerProps: spec.SwaggerProps{Definitions: spec.Definitions{
++		"Policy": spec.Schema{
++			SchemaProps: spec.SchemaProps{
++				Type:       spec.StringOrArray{"object"},
++				Properties: spec.SchemaProperties{"mode": *mode},
++			},
++			SwaggerSchemaProps: spec.SwaggerSchemaProps{Discriminator: "mode"},
++		},
++		"CustomPolicy": spec.Schema{
++			VendorExtensible: spec.VendorExtensible{Extensions: spec.Extensions{"x-ms-discriminator-value": "Custom"}},
++			SchemaProps: spec.SchemaProps{
++				Type:  spec.StringOrArray{"object"},
++				AllOf: []spec.Schema{{SchemaProps: spec.SchemaProps{Ref: spec.MustCreateRef("#/definitions/Policy")}}},
++			},
++		},
++		"Plain": spec.Schema{SchemaProps: spec.SchemaProps{Type: spec.StringOrArray{"object"}}},
++	}}}
++}
++
++// Modified by High Five Labs: a discriminator value listed in
++// ASO_GENERATOR_ENUM_VARIANTS gets a variant, and no other value does.
++func Test_ExtractTypes_ListedDiscriminatorValue_HasAVariant(t *testing.T) {
++	cases := map[string]struct {
++		listed string
++		all    bool
++	}{
++		"listed":           {listed: "test/Policy=All", all: true},
++		"not listed":       {listed: "", all: false},
++		"of another group": {listed: "other/Policy=All", all: false},
++	}
++
++	for name, c := range cases {
++		t.Run(name, func(t *testing.T) {
++			t.Setenv("ASO_GENERATOR_ENUM_VARIANTS", c.listed)
++			g := NewGomegaWithT(t)
++
++			swagger := policySwagger()
++			pkg := test.MakeLocalPackageReference("test", "v1")
++			extractor := NewSwaggerTypeExtractor(
++				config.NewConfiguration(), astmodel.NewIdentifierFactory(), swagger, schemaPath, pkg,
++				NewCachingFileLoader(map[string]PackageAndSwagger{schemaPath: {Package: &pkg, Swagger: swagger}}), logr.Discard())
++
++			types, err := extractor.ExtractTypes(t.Context())
++			g.Expect(err).NotTo(HaveOccurred())
++			g.Expect(types.OtherDefinitions.Contains(astmodel.MakeInternalTypeName(pkg, "CustomPolicy"))).To(BeTrue())
++			g.Expect(swagger.Definitions).To(HaveLen(3), "the shared definitions are not changed")
++
++			def, ok := types.OtherDefinitions[astmodel.MakeInternalTypeName(pkg, "PolicyAll")]
++			g.Expect(ok).To(Equal(c.all))
++			if c.all {
++				oneOf, isOneOf := astmodel.AsOneOfType(def.Type())
++				g.Expect(isOneOf).To(BeTrue())
++				g.Expect(oneOf.DiscriminatorValue()).To(Equal("All"))
++			}
++		})
++	}
++}
++
++// Modified by High Five Labs: an entry that cannot be used is an error, not silently ignored.
++func Test_ExtractTypes_UnusableVariant_IsAnError(t *testing.T) {
++	for _, listed := range []string{"test/Policy", "Policy=All", "test/Plain=All"} {
++		t.Run(listed, func(t *testing.T) {
++			t.Setenv("ASO_GENERATOR_ENUM_VARIANTS", listed)
++			g := NewGomegaWithT(t)
++
++			_, err := withListedVariants(policySwagger().Definitions, "test")
++			g.Expect(err).To(HaveOccurred())
++		})
++	}
++}
+diff --git a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
+index e9c5794..5a959a8 100644
+--- a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
++++ b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
+@@ -8,6 +8,7 @@ package jsonast
+ import (
+ 	"context"
+ 	"fmt"
++	"maps"
+ 	"os"
+ 	"path/filepath"
+ 	"regexp"
+@@ -325,7 +326,13 @@ func (extractor *SwaggerTypeExtractor) ExtractOneOfTypes(
+ 	result SwaggerTypes,
+ ) error {
+ 	var errs []error
+-	for name, def := range extractor.swagger.Definitions {
++	// Modified by High Five Labs: with the variants listed in ASO_GENERATOR_ENUM_VARIANTS.
++	definitions, err := withListedVariants(extractor.swagger.Definitions, extractor.outputPackage.Group())
++	if err != nil {
++		return err
++	}
++
++	for name, def := range definitions {
+ 		// Looking for definitions that either
+ 		//  o  specify discriminator property
+ 		//  o  contains a 'x-ms-discriminator-value' extension value
+@@ -368,7 +375,7 @@ func (extractor *SwaggerTypeExtractor) ExtractOneOfTypes(
+ 		result.OtherDefinitions[typeName] = astmodel.MakeTypeDefinition(typeName, t)
+ 	}
+ 
+-	err := kerrors.NewAggregate(errs)
++	err = kerrors.NewAggregate(errs)
+ 	return err
+ }
+ 
+@@ -1331,3 +1338,69 @@ func armTypeOfPath(operationPath string) string {
+ 
+ 	return strings.Join(parts, "/")
+ }
++
++// withListedVariants returns definitions with a variant added for each
++// discriminator value listed in ASO_GENERATOR_ENUM_VARIANTS: a value the
++// discriminator's enum allows and no definition describes, because it has no
++// properties of its own (IoT Operations' BrokerRetainMessagesPolicy has the
++// modes All, None and Custom, and a definition for Custom only). Without one
++// the union has no member for the value, and a user cannot ask for it. Each
++// entry (comma separated) is group/Definition=Value; the variant is named
++// DefinitionValue and has the properties of Definition. The definitions given
++// are shared with other extractors, and so are not changed (Modified by High
++// Five Labs).
++func withListedVariants(definitions spec.Definitions, group string) (spec.Definitions, error) {
++	var result spec.Definitions
++	for _, entry := range strings.Split(os.Getenv("ASO_GENERATOR_ENUM_VARIANTS"), ",") {
++		entry = strings.TrimSpace(entry)
++		if entry == "" {
++			continue
++		}
++
++		typePath, value, ok := strings.Cut(entry, "=")
++		entryGroup, base, ok2 := strings.Cut(typePath, "/")
++		if !ok || !ok2 || value == "" || base == "" {
++			return nil, eris.Errorf("ASO_GENERATOR_ENUM_VARIANTS: %q is not group/Definition=Value", entry)
++		}
++
++		def, found := definitions[base]
++		if !strings.EqualFold(entryGroup, group) || !found {
++			continue
++		}
++
++		if def.Discriminator == "" {
++			return nil, eris.Errorf("ASO_GENERATOR_ENUM_VARIANTS: %q: %s has no discriminator", entry, base)
++		}
++
++		ref, err := spec.NewRef("#/definitions/" + base)
++		if err != nil {
++			return nil, eris.Wrapf(err, "ASO_GENERATOR_ENUM_VARIANTS: %q", entry)
++		}
++
++		name := base + value
++		if _, exists := definitions[name]; exists {
++			return nil, eris.Errorf("ASO_GENERATOR_ENUM_VARIANTS: %q: the definition %s exists", entry, name)
++		}
++
++		if result == nil {
++			result = maps.Clone(definitions)
++		}
++
++		result[name] = spec.Schema{
++			VendorExtensible: spec.VendorExtensible{
++				Extensions: spec.Extensions{"x-ms-discriminator-value": value},
++			},
++			SchemaProps: spec.SchemaProps{
++				Description: def.Description,
++				Type:        spec.StringOrArray{"object"},
++				AllOf:       []spec.Schema{{SchemaProps: spec.SchemaProps{Ref: ref}}},
++			},
++		}
++	}
++
++	if result == nil {
++		return definitions, nil
++	}
++
++	return result, nil
++}

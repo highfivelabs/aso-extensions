@@ -1,0 +1,86 @@
+# Azure billing (Microsoft.Billing, 2024-04-01, the newest stable version):
+# associated tenants, billing profiles and their invoice sections, and role
+# assignments. Azure Service Operator has none of it (docs/plan.md f141). A
+# billing account, a department and an enrollment account are no kinds.
+#
+# Not here: transfers and billing requests, which ask another person for an
+# answer.
+typeFilters:
+  - action: include
+    group: billing
+    version: v20201101preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f164)
+  - action: include
+    group: billing
+    version: v20240401
+    because: the newest stable version
+  - action: prune
+    group: billing
+    because: every other version is left alone
+groupModelConfiguration:
+  2024-04-01:
+    BillingAccounts_AssociatedTenant:
+      $exportAs: BillingAccountsAssociatedTenant
+      $supportedFrom: v0.1.0
+    BillingAccounts_BillingProfile:
+      $exportAs: BillingAccountsBillingProfile
+      $supportedFrom: v0.1.0
+    BillingAccounts_BillingProfiles_InvoiceSection:
+      $exportAs: BillingAccountsBillingProfilesInvoiceSection
+      $supportedFrom: v0.1.0
+    BillingAccounts_BillingRoleAssignment:
+      $exportAs: BillingAccountsBillingRoleAssignment
+      $supportedFrom: v0.1.0
+    BillingAccounts_Departments_BillingRoleAssignment:
+      $exportAs: BillingAccountsDepartmentsBillingRoleAssignment
+      $supportedFrom: v0.1.0
+    BillingAccounts_EnrollmentAccounts_BillingRoleAssignment:
+      $exportAs: BillingAccountsEnrollmentAccountsBillingRoleAssignment
+      $supportedFrom: v0.1.0
+    # What an account, a profile and a customer allow, and the terms of a seat-based
+    # subscription (f149). None has a DELETE: detach-on-delete.
+    BillingAccounts_Policy:
+      $exportAs: BillingAccountsPolicy
+      $supportedFrom: v0.1.0
+    BillingAccounts_BillingProfiles_Policy:
+      $exportAs: BillingAccountsBillingProfilesPolicy
+      $supportedFrom: v0.1.0
+    BillingAccounts_Customers_Policy:
+      $exportAs: BillingAccountsCustomersPolicy
+      $supportedFrom: v0.1.0
+    BillingAccounts_BillingSubscriptionAlias:
+      $exportAs: BillingAccountsBillingSubscriptionAlias
+      $supportedFrom: v0.1.0
+    BillingSubscriptionAliasProperties:
+      BeneficiaryTenantId:
+        $referenceType: simple # a tenant's identifier
+      BillingProfileId:
+        $referenceType: arm # our BillingAccountsBillingProfile
+      CustomerId:
+        $referenceType: arm # a customer of the billing account
+      InvoiceSectionId:
+        $referenceType: arm # our BillingAccountsBillingProfilesInvoiceSection
+      ProductTypeId:
+        $referenceType: simple # a product's own identifier
+      SkuId:
+        $referenceType: simple # a SKU's own identifier
+      ProvisioningTenantId:
+        $referenceType: simple # a tenant's identifier
+    Beneficiary:
+      TenantId:
+        $referenceType: simple # a tenant's identifier
+      ObjectId:
+        $referenceType: simple # a user's identifier
+    # What a customer of a billing profile sees and may do (f155).
+    BillingAccounts_BillingProfiles_Customers_Policy:
+      $exportAs: BillingAccountsBillingProfilesCustomersPolicy
+      $supportedFrom: v0.1.0
+  2020-11-01-preview:
+    # A promotion for subscriptions. Preview only (f164). It has no DELETE:
+    # detach-on-delete.
+    Promotion:
+      $exportAs: Promotion
+      $supportedFrom: v0.1.0
+    PromotionCreateRequestProperties:
+      OrderId:
+        $referenceType: simple # the promotion order's

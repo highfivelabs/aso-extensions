@@ -9,6 +9,8 @@ VaultsBackupEncryptionConfigExtension: Object (0 properties)
 
 VaultsBackupPolicyExtension: Object (0 properties)
 
+VaultsBackupProtectionIntentExtension: Object (0 properties)
+
 VaultsBackupResourceGuardProxyExtension: Object (0 properties)
 
 VaultsBackupStorageConfigExtension: Object (0 properties)
@@ -36,6 +38,8 @@ VaultsReplicationProtectionIntentExtension: Object (0 properties)
 VaultsReplicationRecoveryPlanExtension: Object (0 properties)
 
 VaultsReplicationRecoveryServicesProviderExtension: Object (0 properties)
+
+VaultsReplicationStorageClassificationMappingExtension: Object (0 properties)
 
 VaultsReplicationVaultSettingExtension: Object (0 properties)
 

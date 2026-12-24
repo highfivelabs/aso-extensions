@@ -10,9 +10,7 @@
 #
 # Not exported: the typed event subscriptions of topics, domains and domain
 # topics (ASO's extension EventSubscription, owned by the topic or domain,
-# makes the same subscription); private endpoint connections (their path's
-# parent type is a parameter, {parentType}, which no generated kind's owner
-# can be).
+# makes the same subscription).
 #
 # The partner resources (docs/plan.md f77, row t3b): a SaaS partner's
 # registration, partner namespace and channels (the partner's side), and a
@@ -29,6 +27,12 @@ typeFilters:
     group: eventgrid
     because: every other version is left alone (ASO has topics, domains, namespaces, namespace topics and the extension event subscription)
 typeTransformers:
+  - group: eventgrid
+    version: v20250215
+    name: PrivateEndpointConnectionProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
   - group: eventgrid
     version: v20250215
     name: IdentityInfo
@@ -95,3 +99,20 @@ groupModelConfiguration:
     PartnerNamespaceProperties:
       PartnerRegistrationFullyQualifiedId:
         $referenceType: arm # the partner registration (our PartnerRegistration, or an ARM ID)
+    # Answers to private endpoint connections (f151). One path of the specification, whose
+    # parent type is a parameter, is four resources.
+    Domains_PrivateEndpointConnection:
+      $exportAs: DomainsPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    Namespaces_PrivateEndpointConnection:
+      $exportAs: NamespacesPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    PartnerNamespaces_PrivateEndpointConnection:
+      $exportAs: PartnerNamespacesPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    Topics_PrivateEndpointConnection:
+      $exportAs: TopicsPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    PrivateEndpoint:
+      Id:
+        $referenceType: arm # the private endpoint

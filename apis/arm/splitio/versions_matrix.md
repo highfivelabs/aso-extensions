@@ -1,0 +1,30 @@
+| Type Definitions in package "splitio"                | v20240701preview |
+|------------------------------------------------------|------------------|
+| APIVersion                                           | v20240701preview |
+| AccessPolicy                                         | v20240701preview |
+| AccessPolicy_STATUS                                  | v20240701preview |
+| AzureResourceManagerResourceProvisioningState_STATUS | v20240701preview |
+| DataPlaneRole                                        | v20240701preview |
+| DataPlaneRole_STATUS                                 | v20240701preview |
+| DataSource                                           | v20240701preview |
+| DataSource_STATUS                                    | v20240701preview |
+| ExperimentationWorkspace                             | v20240701preview |
+| ExperimentationWorkspaceProperties                   | v20240701preview |
+| ExperimentationWorkspaceProperties_STATUS            | v20240701preview |
+| ExperimentationWorkspace_STATUS                      | v20240701preview |
+| ExperimentationWorkspace_Spec                        | v20240701preview |
+| LogAnalytics                                         | v20240701preview |
+| LogAnalytics_STATUS                                  | v20240701preview |
+| ManagedServiceIdentity                               | v20240701preview |
+| ManagedServiceIdentityType                           | v20240701preview |
+| ManagedServiceIdentityType_STATUS                    | v20240701preview |
+| ManagedServiceIdentity_STATUS                        | v20240701preview |
+| Sku                                                  | v20240701preview |
+| SkuTier                                              | v20240701preview |
+| SkuTier_STATUS                                       | v20240701preview |
+| Sku_STATUS                                           | v20240701preview |
+| SystemData_CreatedByType_STATUS                      | v20240701preview |
+| SystemData_LastModifiedByType_STATUS                 | v20240701preview |
+| SystemData_STATUS                                    | v20240701preview |
+| UserAssignedIdentityDetails                          | v20240701preview |
+| UserAssignedIdentity_STATUS                          | v20240701preview |

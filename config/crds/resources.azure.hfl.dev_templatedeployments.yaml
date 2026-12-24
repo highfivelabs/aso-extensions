@@ -465,6 +465,23 @@ spec:
                         description: 'QueryString: The query string (for example,
                           a SAS token) to be used with the templateLink URI.'
                         type: string
+                      queryStringFromSecret:
+                        description: 'QueryStringFromSecret: The query string (for
+                          example, a SAS token) to be used with the templateLink URI.'
+                        properties:
+                          key:
+                            description: Key is the key in the Kubernetes secret being
+                              referenced
+                            type: string
+                          name:
+                            description: |-
+                              Name is the name of the Kubernetes secret being referenced.
+                              The secret must be in the same namespace as the resource
+                            type: string
+                        required:
+                        - key
+                        - name
+                        type: object
                       reference:
                         description: 'Reference: The resource id of a Template Spec.
                           Use either the id or uri property, but not both.'
@@ -1119,10 +1136,6 @@ spec:
                       id:
                         description: 'Id: The resource id of a Template Spec. Use
                           either the id or uri property, but not both.'
-                        type: string
-                      queryString:
-                        description: 'QueryString: The query string (for example,
-                          a SAS token) to be used with the templateLink URI.'
                         type: string
                       relativePath:
                         description: |-

@@ -1,0 +1,174 @@
+# Azure Arc-enabled data services (Microsoft.AzureArcData, 2026-01-01, the
+# newest stable version): SQL Server instances outside Azure with their
+# databases, availability groups and licenses, and data controllers with their
+# SQL managed instances, failover groups, PostgreSQL instances and Active
+# Directory connectors. Azure Service Operator has none of it (docs/plan.md
+# f120). Owned by a resource group, our SqlServerInstance, SqlManagedInstance
+# and DataController. The Azure extension for SQL Server on a machine connects
+# an instance: making a SqlServerInstance installs nothing.
+typeFilters:
+  - action: include
+    group: azurearcdata
+    version: v20260101
+    because: the newest stable version
+  - action: prune
+    group: azurearcdata
+    because: every other version is left alone
+typeTransformers:
+  - group: azurearcdata
+    version: v20260101
+    name: BasicLoginInformation_STATUS
+    property: Password
+    remove: true
+    because: a credential; not shown in the status
+  - group: azurearcdata
+    version: v20260101
+    name: KeytabInformation_STATUS
+    property: Keytab
+    remove: true
+    because: a credential; not shown in the status
+  - group: azurearcdata
+    version: v20260101
+    name: LogAnalyticsWorkspaceConfig_STATUS
+    property: PrimaryKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: azurearcdata
+    version: v20260101
+    name: UploadServicePrincipal_STATUS
+    property: ClientSecret
+    remove: true
+    because: a credential; not shown in the status
+  - group: azurearcdata
+    version: v20260101
+    name: ActiveDirectoryConnectorProperties
+    property: Status
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: azurearcdata
+    version: v20260101
+    name: FailoverGroupProperties
+    property: Status
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: azurearcdata
+    version: v20260101
+    name: MigrationAssessment
+    property: ServerAssessments
+    remove: true
+    because: a result Azure computes
+  - group: azurearcdata
+    version: v20260101
+    name: MigrationAssessment
+    property: SkuRecommendationResults
+    remove: true
+    because: a result Azure computes
+  - group: azurearcdata
+    version: v20260101
+    name: MigrationAssessment
+    property: ImpactedObjectsSummary
+    remove: true
+    because: a result Azure computes
+  - group: azurearcdata
+    version: v20260101
+    name: DataBaseMigrationAssessment
+    property: DatabaseAssessments
+    remove: true
+    because: a result Azure computes
+  - group: azurearcdata
+    version: v20260101
+    name: DataBaseMigrationAssessment
+    property: TargetReadiness
+    remove: true
+    because: a result Azure computes
+groupModelConfiguration:
+  2026-01-01:
+    DataController:
+      $exportAs: DataController
+      $supportedFrom: v0.1.0
+    DataControllers_ActiveDirectoryConnector:
+      $exportAs: DataControllersActiveDirectoryConnector
+      $supportedFrom: v0.1.0
+    PostgresInstance:
+      $exportAs: PostgresInstance
+      $supportedFrom: v0.1.0
+    SqlManagedInstance:
+      $exportAs: SqlManagedInstance
+      $supportedFrom: v0.1.0
+    SqlManagedInstances_FailoverGroup:
+      $exportAs: SqlManagedInstancesFailoverGroup
+      $supportedFrom: v0.1.0
+    SqlServerEsuLicense:
+      $exportAs: SqlServerEsuLicense
+      $supportedFrom: v0.1.0
+    SqlServerInstance:
+      $exportAs: SqlServerInstance
+      $supportedFrom: v0.1.0
+    SqlServerInstances_AvailabilityGroup:
+      $exportAs: SqlServerInstancesAvailabilityGroup
+      $supportedFrom: v0.1.0
+    SqlServerInstances_Database:
+      $exportAs: SqlServerInstancesDatabase
+      $supportedFrom: v0.1.0
+    SqlServerLicense:
+      $exportAs: SqlServerLicense
+      $supportedFrom: v0.1.0
+    BasicLoginInformation:
+      Password:
+        $importSecretMode: required # a login password
+    DataControllerProperties:
+      ClusterId:
+        $referenceType: arm # the connected cluster (our ConnectedCluster)
+      ExtensionId:
+        $referenceType: arm # the cluster's extension
+    EntraAuthentication:
+      ClientId:
+        $referenceType: simple # a managed identity's client ID
+    ExtendedLocation:
+      Name:
+        $referenceType: arm # the custom location (our CustomLocation)
+    FailoverGroupProperties:
+      PartnerManagedInstanceId:
+        $referenceType: arm # the partner (our SqlManagedInstance)
+    K8sActiveDirectory:
+      KeytabSecret:
+        $importSecretMode: never # a Kubernetes Secret's name in the cluster, not the secret
+    K8sSecurity:
+      AdminLoginSecret:
+        $importSecretMode: never # a Kubernetes Secret's name in the cluster, not the secret
+      ServiceCertificateSecret:
+        $importSecretMode: never # a Kubernetes Secret's name in the cluster, not the secret
+    K8stransparentDataEncryption:
+      ProtectorSecret:
+        $importSecretMode: never # a Kubernetes Secret's name in the cluster, not the secret
+    KeytabInformation:
+      Keytab:
+        $importSecretMode: required # a keytab, which signs in to Active Directory
+    LogAnalyticsWorkspaceConfig:
+      WorkspaceId:
+        $referenceType: simple # the workspace's own ID, a GUID
+      PrimaryKey:
+        $importSecretMode: required # the workspace's key
+    OnPremiseProperty:
+      Id:
+        $referenceType: simple # the Kubernetes cluster's ID, a GUID
+    PostgresInstanceProperties:
+      DataControllerId:
+        $referenceType: arm # our DataController
+    SqlManagedInstanceProperties:
+      DataControllerId:
+        $referenceType: arm # our DataController
+      ClusterId:
+        $referenceType: arm # the connected cluster (our ConnectedCluster)
+      ExtensionId:
+        $referenceType: arm # the cluster's extension
+    SqlServerDatabaseResourceProperties:
+      SourceDatabaseId:
+        $referenceType: simple # the source database's name
+    UploadServicePrincipal:
+      ClientId:
+        $referenceType: simple # the service principal's client ID
+      TenantId:
+        $referenceType: simple # a Microsoft Entra tenant ID
+      ClientSecret:
+        $importSecretMode: required # the service principal's secret

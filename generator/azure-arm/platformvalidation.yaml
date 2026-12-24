@@ -1,0 +1,23 @@
+# Validation plans and their runs (Microsoft.PlatformValidation,
+# 2026-08-01-preview, the newest version; no stable one). Azure Service Operator has none of it
+# (docs/plan.md f163). Owned by a resource group and our CloudValidation.
+# Making a run runs its plan.
+typeFilters:
+  - action: include
+    group: platformvalidation
+    version: v20260801preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f163)
+  - action: prune
+    group: platformvalidation
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-08-01-preview:
+    CloudValidation:
+      $exportAs: CloudValidation
+      $supportedFrom: v0.1.0
+    CloudValidations_ValidationExecutionPlan:
+      $exportAs: CloudValidationsValidationExecutionPlan
+      $supportedFrom: v0.1.0
+    CloudValidations_ValidationExecutionPlans_ExecutionPlanRun:
+      $exportAs: CloudValidationsValidationExecutionPlansExecutionPlanRun
+      $supportedFrom: v0.1.0

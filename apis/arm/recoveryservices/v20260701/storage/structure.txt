@@ -1825,6 +1825,126 @@ VaultsBackupPolicy: Resource
     ├── Tags: map[string]string
     └── Type: *string
 
+VaultsBackupProtectionIntent: Resource
+├── Owner: recoveryservices/v20260701.Vault
+├── Spec: Object (9 properties)
+│   ├── AzureName: string
+│   ├── ETag: *string
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (6 properties)
+│   │   ├── AzureResourceItem: *Object (8 properties)
+│   │   │   ├── BackupManagementType: *string
+│   │   │   ├── FriendlyName: *string
+│   │   │   ├── ItemReference: *genruntime.ResourceReference
+│   │   │   ├── PolicyReference: *genruntime.ResourceReference
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ProtectionIntentItemType: *string
+│   │   │   ├── ProtectionState: *string
+│   │   │   └── SourceResourceReference: *genruntime.ResourceReference
+│   │   ├── AzureWorkloadAutoProtectionIntent: *Object (7 properties)
+│   │   │   ├── BackupManagementType: *string
+│   │   │   ├── ItemReference: *genruntime.ResourceReference
+│   │   │   ├── PolicyReference: *genruntime.ResourceReference
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ProtectionIntentItemType: *string
+│   │   │   ├── ProtectionState: *string
+│   │   │   └── SourceResourceReference: *genruntime.ResourceReference
+│   │   ├── AzureWorkloadContainerAutoProtectionIntent: *Object (7 properties)
+│   │   │   ├── BackupManagementType: *string
+│   │   │   ├── ItemReference: *genruntime.ResourceReference
+│   │   │   ├── PolicyReference: *genruntime.ResourceReference
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ProtectionIntentItemType: *string
+│   │   │   ├── ProtectionState: *string
+│   │   │   └── SourceResourceReference: *genruntime.ResourceReference
+│   │   ├── AzureWorkloadSQLAutoProtectionIntent: *Object (8 properties)
+│   │   │   ├── BackupManagementType: *string
+│   │   │   ├── ItemReference: *genruntime.ResourceReference
+│   │   │   ├── PolicyReference: *genruntime.ResourceReference
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── ProtectionIntentItemType: *string
+│   │   │   ├── ProtectionState: *string
+│   │   │   ├── SourceResourceReference: *genruntime.ResourceReference
+│   │   │   └── WorkloadItemType: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── RecoveryServiceVaultItem: *Object (7 properties)
+│   │       ├── BackupManagementType: *string
+│   │       ├── ItemReference: *genruntime.ResourceReference
+│   │       ├── PolicyReference: *genruntime.ResourceReference
+│   │       ├── PropertyBag: genruntime.PropertyBag
+│   │       ├── ProtectionIntentItemType: *string
+│   │       ├── ProtectionState: *string
+│   │       └── SourceResourceReference: *genruntime.ResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Tags: map[string]string
+└── Status: Object (10 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ETag: *string
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── Properties: *Object (6 properties)
+    │   ├── AzureResourceItem: *Object (8 properties)
+    │   │   ├── BackupManagementType: *string
+    │   │   ├── FriendlyName: *string
+    │   │   ├── ItemId: *string
+    │   │   ├── PolicyId: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ProtectionIntentItemType: *string
+    │   │   ├── ProtectionState: *string
+    │   │   └── SourceResourceId: *string
+    │   ├── AzureWorkloadAutoProtectionIntent: *Object (7 properties)
+    │   │   ├── BackupManagementType: *string
+    │   │   ├── ItemId: *string
+    │   │   ├── PolicyId: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ProtectionIntentItemType: *string
+    │   │   ├── ProtectionState: *string
+    │   │   └── SourceResourceId: *string
+    │   ├── AzureWorkloadContainerAutoProtectionIntent: *Object (7 properties)
+    │   │   ├── BackupManagementType: *string
+    │   │   ├── ItemId: *string
+    │   │   ├── PolicyId: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ProtectionIntentItemType: *string
+    │   │   ├── ProtectionState: *string
+    │   │   └── SourceResourceId: *string
+    │   ├── AzureWorkloadSQLAutoProtectionIntent: *Object (8 properties)
+    │   │   ├── BackupManagementType: *string
+    │   │   ├── ItemId: *string
+    │   │   ├── PolicyId: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── ProtectionIntentItemType: *string
+    │   │   ├── ProtectionState: *string
+    │   │   ├── SourceResourceId: *string
+    │   │   └── WorkloadItemType: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── RecoveryServiceVaultItem: *Object (7 properties)
+    │       ├── BackupManagementType: *string
+    │       ├── ItemId: *string
+    │       ├── PolicyId: *string
+    │       ├── PropertyBag: genruntime.PropertyBag
+    │       ├── ProtectionIntentItemType: *string
+    │       ├── ProtectionState: *string
+    │       └── SourceResourceId: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    └── Type: *string
+
 VaultsBackupResourceGuardProxy: Resource
 ├── Owner: recoveryservices/v20260701.Vault
 ├── Spec: Object (9 properties)
@@ -5959,6 +6079,40 @@ VaultsReplicationRecoveryServicesProvider: Resource
     │   │   ├── PropertyBag: genruntime.PropertyBag
     │   │   └── TenantId: *string
     │   └── ServerVersion: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+VaultsReplicationStorageClassificationMapping: Resource
+├── Owner: recoveryservices/v20260701.VaultsReplicationFabric
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (4 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── SecretExpressions: *core.DestinationExpression[]
+│   │   └── StorageClassificationName: *string
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (2 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── TargetStorageClassificationReference: *genruntime.ResourceReference
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── Properties: *Object (2 properties)
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── TargetStorageClassificationId: *string
     ├── PropertyBag: genruntime.PropertyBag
     ├── SystemData: *Object (7 properties)
     │   ├── CreatedAt: *string

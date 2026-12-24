@@ -49,7 +49,7 @@ PrivateLinkScope: Resource
 
 PrivateLinkScopesPrivateEndpointConnection: Resource
 ├── Owner: kubernetesconfiguration/v20241101preview.PrivateLinkScope
-├── Spec: Object (7 properties)
+├── Spec: Object (6 properties)
 │   ├── AzureName: string
 │   ├── OperatorSpec: *Object (3 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
@@ -62,8 +62,7 @@ PrivateLinkScopesPrivateEndpointConnection: Resource
 │   │   ├── Description: *string
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   └── Status: *string
-│   ├── PropertyBag: genruntime.PropertyBag
-│   └── ProvisioningState: *string
+│   └── PropertyBag: genruntime.PropertyBag
 └── Status: Object (9 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string

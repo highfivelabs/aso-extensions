@@ -130,7 +130,7 @@ type PipelineDiagnosticSettings struct {
 // Sampling settings for Diagnostic.
 type SamplingSettings struct {
 	// Percentage: Rate of sampling for fixed-rate sampling.
-	Percentage *int `json:"percentage,omitempty"`
+	Percentage *float64 `json:"percentage,omitempty"`
 
 	// SamplingType: Sampling type.
 	SamplingType *SamplingSettings_SamplingType `json:"samplingType,omitempty"`

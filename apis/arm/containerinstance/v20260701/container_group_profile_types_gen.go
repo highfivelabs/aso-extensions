@@ -4116,7 +4116,7 @@ type DeploymentExtensionSpec struct {
 	Name *string `json:"name,omitempty"`
 
 	// ProtectedSettings: Protected settings for the extension.
-	ProtectedSettings *v1.JSON `json:"protectedSettings,omitempty"`
+	ProtectedSettings *genruntime.SecretMapReference `json:"protectedSettings,omitempty"`
 
 	// Settings: Settings for the extension.
 	Settings *v1.JSON `json:"settings,omitempty"`
@@ -4153,8 +4153,13 @@ func (extension *DeploymentExtensionSpec) ConvertToARM(resolved genruntime.Conve
 		result.Properties.ExtensionType = &extensionType
 	}
 	if extension.ProtectedSettings != nil {
-		protectedSettings := *extension.ProtectedSettings.DeepCopy()
-		result.Properties.ProtectedSettings = &protectedSettings
+		var temp map[string]string
+		tempSecret, err := resolved.ResolvedSecretMaps.Lookup(*extension.ProtectedSettings)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property temp")
+		}
+		temp = tempSecret
+		result.Properties.ProtectedSettings = temp
 	}
 	if extension.Settings != nil {
 		settings := *extension.Settings.DeepCopy()
@@ -4194,14 +4199,7 @@ func (extension *DeploymentExtensionSpec) PopulateFromARM(owner genruntime.Arbit
 		extension.Name = &name
 	}
 
-	// Set property "ProtectedSettings":
-	// copying flattened property:
-	if typedInput.Properties != nil {
-		if typedInput.Properties.ProtectedSettings != nil {
-			protectedSettings := *typedInput.Properties.ProtectedSettings.DeepCopy()
-			extension.ProtectedSettings = &protectedSettings
-		}
-	}
+	// no assignment for property "ProtectedSettings"
 
 	// Set property "Settings":
 	// copying flattened property:
@@ -4236,7 +4234,7 @@ func (extension *DeploymentExtensionSpec) AssignProperties_From_DeploymentExtens
 
 	// ProtectedSettings
 	if source.ProtectedSettings != nil {
-		protectedSetting := *source.ProtectedSettings.DeepCopy()
+		protectedSetting := source.ProtectedSettings.Copy()
 		extension.ProtectedSettings = &protectedSetting
 	} else {
 		extension.ProtectedSettings = nil
@@ -4270,7 +4268,7 @@ func (extension *DeploymentExtensionSpec) AssignProperties_To_DeploymentExtensio
 
 	// ProtectedSettings
 	if extension.ProtectedSettings != nil {
-		protectedSetting := *extension.ProtectedSettings.DeepCopy()
+		protectedSetting := extension.ProtectedSettings.Copy()
 		destination.ProtectedSettings = &protectedSetting
 	} else {
 		destination.ProtectedSettings = nil
@@ -4307,14 +4305,6 @@ func (extension *DeploymentExtensionSpec) Initialize_From_DeploymentExtensionSpe
 	// Name
 	extension.Name = genruntime.ClonePointerToString(source.Name)
 
-	// ProtectedSettings
-	if source.ProtectedSettings != nil {
-		protectedSetting := *source.ProtectedSettings.DeepCopy()
-		extension.ProtectedSettings = &protectedSetting
-	} else {
-		extension.ProtectedSettings = nil
-	}
-
 	// Settings
 	if source.Settings != nil {
 		setting := *source.Settings.DeepCopy()
@@ -4337,9 +4327,6 @@ type DeploymentExtensionSpec_STATUS struct {
 
 	// Name: Name of the extension.
 	Name *string `json:"name,omitempty"`
-
-	// ProtectedSettings: Protected settings for the extension.
-	ProtectedSettings *v1.JSON `json:"protectedSettings,omitempty"`
 
 	// Settings: Settings for the extension.
 	Settings *v1.JSON `json:"settings,omitempty"`
@@ -4377,15 +4364,6 @@ func (extension *DeploymentExtensionSpec_STATUS) PopulateFromARM(owner genruntim
 		extension.Name = &name
 	}
 
-	// Set property "ProtectedSettings":
-	// copying flattened property:
-	if typedInput.Properties != nil {
-		if typedInput.Properties.ProtectedSettings != nil {
-			protectedSettings := *typedInput.Properties.ProtectedSettings.DeepCopy()
-			extension.ProtectedSettings = &protectedSettings
-		}
-	}
-
 	// Set property "Settings":
 	// copying flattened property:
 	if typedInput.Properties != nil {
@@ -4417,14 +4395,6 @@ func (extension *DeploymentExtensionSpec_STATUS) AssignProperties_From_Deploymen
 	// Name
 	extension.Name = genruntime.ClonePointerToString(source.Name)
 
-	// ProtectedSettings
-	if source.ProtectedSettings != nil {
-		protectedSetting := *source.ProtectedSettings.DeepCopy()
-		extension.ProtectedSettings = &protectedSetting
-	} else {
-		extension.ProtectedSettings = nil
-	}
-
 	// Settings
 	if source.Settings != nil {
 		setting := *source.Settings.DeepCopy()
@@ -4450,14 +4420,6 @@ func (extension *DeploymentExtensionSpec_STATUS) AssignProperties_To_DeploymentE
 
 	// Name
 	destination.Name = genruntime.ClonePointerToString(extension.Name)
-
-	// ProtectedSettings
-	if extension.ProtectedSettings != nil {
-		protectedSetting := *extension.ProtectedSettings.DeepCopy()
-		destination.ProtectedSettings = &protectedSetting
-	} else {
-		destination.ProtectedSettings = nil
-	}
 
 	// Settings
 	if extension.Settings != nil {

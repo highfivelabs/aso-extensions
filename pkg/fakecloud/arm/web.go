@@ -24,7 +24,38 @@ import (
 // siteConfig.appSettings and siteConfig.connectionStrings, which Azure
 // writes to the same sections; here the Site keeps its body and the
 // sections are separate.
+//
+// A static web app's app settings (staticSites/config/appsettings, and the
+// same under a build) are the same but for the read, which is a POST
+// .../listAppSettings beside the section. A build is no resource here: Azure
+// makes one for a pull request, so any name will do.
 var webConfigPath = regexp.MustCompile(`(?i)^(/subscriptions/[^/]+/resourceGroups/[^/]+/providers/Microsoft\.Web/sites/[^/]+(?:/slots/[^/]+)?)/config/(appsettings|connectionstrings)(/list)?$`)
+
+var (
+	staticSiteConfigPath = regexp.MustCompile(`(?i)^((/subscriptions/[^/]+/resourceGroups/[^/]+/providers/Microsoft\.Web/staticSites/[^/]+)(?:/builds/[^/]+)?)/config/(appsettings)$`)
+	staticSiteListPath   = regexp.MustCompile(`(?i)^((/subscriptions/[^/]+/resourceGroups/[^/]+/providers/Microsoft\.Web/staticSites/[^/]+)(?:/builds/[^/]+)?)/listAppSettings$`)
+)
+
+// webSection is a request for a section: the app it belongs to, what the
+// section is under (the app, or a static web app's build), and whether the
+// request reads it.
+type webSection struct {
+	app, scope, name string
+	list             bool
+}
+
+func webSectionOf(path string) (webSection, bool) {
+	if m := webConfigPath.FindStringSubmatch(path); m != nil {
+		return webSection{app: m[1], scope: m[1], name: strings.ToLower(m[2]), list: m[3] != ""}, true
+	}
+	if m := staticSiteConfigPath.FindStringSubmatch(path); m != nil {
+		return webSection{app: m[2], scope: m[1], name: "appsettings"}, true
+	}
+	if m := staticSiteListPath.FindStringSubmatch(path); m != nil {
+		return webSection{app: m[2], scope: m[1], name: "appsettings", list: true}, true
+	}
+	return webSection{}, false
+}
 
 // connectionStringTypes are ConnectionStringType's values (2026-07-15).
 var connectionStringTypes = map[string]bool{
@@ -34,12 +65,12 @@ var connectionStringTypes = map[string]bool{
 
 // serveWebConfig serves the sections; false when path is none of them.
 func (a *ARM) serveWebConfig(w http.ResponseWriter, r *http.Request, path string) bool {
-	m := webConfigPath.FindStringSubmatch(path)
-	if m == nil {
+	s, ok := webSectionOf(path)
+	if !ok {
 		return false
 	}
-	app, section, list := m[1], strings.ToLower(m[2]), m[3] != ""
-	id := app + "/config/" + section
+	app, section, list := s.app, s.name, s.list
+	id := s.scope + "/config/" + section
 	key := strings.ToLower(id)
 	if !a.exists(app) {
 		writeError(w, http.StatusNotFound, "ResourceNotFound", "The resource "+app+" was not found.")
@@ -111,11 +142,16 @@ func webConfigBody(id string, props map[string]any) map[string]any {
 	}
 }
 
-// webConfigType is the section's type: a slot's sections are
-// Microsoft.Web/sites/slots/config.
+// webConfigType is the section's type, which says what it is under.
 func webConfigType(id string) string {
-	if strings.Contains(strings.ToLower(id), "/slots/") {
+	lower := strings.ToLower(id)
+	switch {
+	case strings.Contains(lower, "/slots/"):
 		return "Microsoft.Web/sites/slots/config"
+	case strings.Contains(lower, "/staticsites/") && strings.Contains(lower, "/builds/"):
+		return "Microsoft.Web/staticSites/builds/config"
+	case strings.Contains(lower, "/staticsites/"):
+		return "Microsoft.Web/staticSites/config"
 	}
 	return "Microsoft.Web/sites/config"
 }

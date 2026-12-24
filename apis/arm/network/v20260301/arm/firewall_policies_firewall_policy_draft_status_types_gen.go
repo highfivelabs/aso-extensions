@@ -94,9 +94,6 @@ type ExplicitProxy_STATUS struct {
 	// HttpsPort: Port number for explicit proxy https protocol, cannot be greater than 64000.
 	HttpsPort *int `json:"httpsPort,omitempty"`
 
-	// PacFile: SAS URL for PAC file.
-	PacFile *string `json:"pacFile,omitempty"`
-
 	// PacFilePort: Port number for firewall to serve PAC file.
 	PacFilePort *int `json:"pacFilePort,omitempty"`
 }

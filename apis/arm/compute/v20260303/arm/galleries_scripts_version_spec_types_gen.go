@@ -88,7 +88,7 @@ type ScriptSource struct {
 
 	// ScriptLink: Required. The link of the source script, it must be a readable storage blob with SAS URI or publicly
 	// accessible URI or managed identity enabled.
-	ScriptLink *string `json:"scriptLink,omitempty"`
+	ScriptLink *string `json:"scriptLink,omitempty" optionalSecretPair:"ScriptLink"`
 }
 
 // The definition of a parameter that can be passed to a script of a Gallery Script Version.

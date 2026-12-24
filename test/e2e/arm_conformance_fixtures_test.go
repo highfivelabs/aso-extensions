@@ -15,14 +15,23 @@ func init() {
 	f := map[string]conformanceFixture{
 		// These share a kind's name with another service's entry below, and need
 		// nothing of their own.
-		"hybridcompute.azure.hfl.dev/Setting": {},
-		"azurestackhci.azure.hfl.dev/Cluster": {},
+		"networkcloud.azure.hfl.dev/Cluster":           {},
+		"labservices.azure.hfl.dev/LabsSchedule":       {},
+		"hybridcompute.azure.hfl.dev/Setting":          {},
+		"azurestackhci.azure.hfl.dev/Cluster":          {},
+		"connectedvmwarevsphere.azure.hfl.dev/Cluster": {},
 
 		// Template deployments: the CRD refuses mode Complete (the
 		// smallest object's enum value), and a run needs a template. Its
 		// guardrails are TestTemplateDeployment's.
 		"TemplateDeployment": {spec: func(c *conformanceContext) map[string]any {
 			return map[string]any{"properties": map[string]any{"mode": "Incremental", "template": map[string]any{"resources": []any{}}}}
+		}},
+
+		// Azure shows every scope's tags, so an empty set is there already and
+		// is not sent.
+		"TagSet": {spec: func(c *conformanceContext) map[string]any {
+			return map[string]any{"properties": map[string]any{"tags": map[string]any{"conformance": "1"}}}
 		}},
 
 		// Log Analytics.
@@ -1027,10 +1036,25 @@ func init() {
 			owner: func(c *conformanceContext) string { return c.add(c.in("Microsoft.AVS/privateClouds/cloud")) },
 		}
 	}
+	// Billing: owned by a billing account, or a part of one, that is not made by
+	// a PUT; given by ARM ID (f141).
+	for kind, owner := range map[string]string{
+		"BillingAccountsAssociatedTenant":                        "",
+		"BillingAccountsBillingProfile":                          "",
+		"BillingAccountsBillingRoleAssignment":                   "",
+		"BillingAccountsDepartmentsBillingRoleAssignment":        "/departments/department",
+		"BillingAccountsEnrollmentAccountsBillingRoleAssignment": "/enrollmentAccounts/enrollment",
+	} {
+		f["billing.azure.hfl.dev/"+kind] = conformanceFixture{owner: func(c *conformanceContext) string {
+			return c.add("/providers/Microsoft.Billing/billingAccounts/account" + owner)
+		}}
+	}
 	// Dev Center (f103).
 	for _, kind := range []string{"DevCentersCatalog", "ProjectsCatalog", "ProjectsPoolsSchedule"} {
 		f["devcenter.azure.hfl.dev/"+kind] = conformanceFixture{propertyTags: true}
 	}
+	// Device Registry's schemas (f125).
+	f["deviceregistry.azure.hfl.dev/SchemaRegistriesSchema"] = conformanceFixture{propertyTags: true}
 	// Chaos Studio: a selector is one of two shapes, so the smallest spec
 	// has neither; this is one shutdown of one machine (f105).
 	f["chaos.azure.hfl.dev/Experiment"] = conformanceFixture{spec: func(c *conformanceContext) map[string]any {
@@ -1102,6 +1126,196 @@ func init() {
 	f["azurestackhci.azure.hfl.dev/EdgeDevice"] = conformanceFixture{spec: func(*conformanceContext) map[string]any {
 		return map[string]any{"hciEdgeDevice": map[string]any{"kind": "HCI"}}
 	}}
+	// A storage class is one of five kinds; this is an NFS share (f121).
+	f["kubernetesruntime.azure.hfl.dev/StorageClass"] = conformanceFixture{spec: func(*conformanceContext) map[string]any {
+		return map[string]any{"typeProperties": map[string]any{"nfs": map[string]any{"type": "NFS", "server": "10.0.0.4", "share": "/files"}}}
+	}}
+	// An SAP virtual instance deploys a system or registers one that runs; this
+	// registers one, by the machine of its central instance (f126).
+	f["workloads.azure.hfl.dev/SapVirtualInstance"] = conformanceFixture{spec: func(c *conformanceContext) map[string]any {
+		return map[string]any{"environment": "NonProd", "sapProduct": "S4HANA",
+			"configuration": map[string]any{"discovery": map[string]any{"configurationType": "Discovery",
+				"centralServerVmReference": armRef(c.in("Microsoft.Compute/virtualMachines/ascs"))}}}
+	}}
+	// A device's role, add-on and trigger are each one of several kinds (f127).
+	f["databoxedge.azure.hfl.dev/DataBoxEdgeDevicesRole"] = conformanceFixture{spec: func(*conformanceContext) map[string]any {
+		return map[string]any{"cloudEdgeManagementRole": map[string]any{"kind": "CloudEdgeManagement", "roleStatus": "Enabled"}}
+	}}
+	f["databoxedge.azure.hfl.dev/DataBoxEdgeDevicesRolesAddon"] = conformanceFixture{spec: func(*conformanceContext) map[string]any {
+		return map[string]any{"arcAddon": map[string]any{"kind": "ArcForKubernetes", "subscriptionId": "00000000-0000-0000-0000-0000000000a2",
+			"resourceGroupName": "edge", "resourceName": "edge-cluster", "resourceLocation": "westus"}}
+	}}
+	f["databoxedge.azure.hfl.dev/DataBoxEdgeDevicesTrigger"] = conformanceFixture{spec: func(c *conformanceContext) map[string]any {
+		return map[string]any{"periodicTimerEventTrigger": map[string]any{"kind": "PeriodicTimerEvent",
+			"sourceInfo": map[string]any{"startTime": "2027-01-01T00:00:00Z", "schedule": "0.1:0:0"},
+			"sinkInfo":   map[string]any{"roleReference": armRef(c.in("Microsoft.DataBoxEdge/dataBoxEdgeDevices/edge/roles/compute"))}}}
+	}}
+	// An address and an order are made by one PUT and updated by none (f137).
+	f["edgeorder.azure.hfl.dev/Address"] = conformanceFixture{once: true}
+	f["edgeorder.azure.hfl.dev/OrderItem"] = conformanceFixture{once: true}
+	// A Data Box job is made by one PUT and updated by none (f140).
+	f["databox.azure.hfl.dev/Job"] = conformanceFixture{once: true}
+	// Making a Service Bus migration starts it (f150).
+	f["servicebus.azure.hfl.dev/NamespacesMigrationConfiguration"] = conformanceFixture{once: true}
+	// Making a reservation or a savings plan buys it (f149).
+	f["billingbenefits.azure.hfl.dev/ReservationOrderAlias"] = conformanceFixture{once: true}
+	f["billingbenefits.azure.hfl.dev/SavingsPlanOrderAlias"] = conformanceFixture{once: true}
+	// A PostgreSQL migration starts when it is made (f147).
+	f["dbforpostgresql.azure.hfl.dev/FlexibleServersMigration"] = conformanceFixture{once: true}
+	// A PUT starts a move between caches (f151).
+	f["cache.azure.hfl.dev/RedisEnterpriseMigration"] = conformanceFixture{once: true}
+	// Making a backup backs the server up now (f151).
+	f["dbformysql.azure.hfl.dev/FlexibleServersBackup"] = conformanceFixture{once: true}
+	f["dbformysql.azure.hfl.dev/FlexibleServersBackupsV2"] = conformanceFixture{once: true}
+	f["dbforpostgresql.azure.hfl.dev/FlexibleServersBackup"] = conformanceFixture{once: true}
+	// Making a rollout starts it (f152).
+	f["providerhub.azure.hfl.dev/ProviderRegistrationsCustomRollout"] = conformanceFixture{once: true}
+	f["providerhub.azure.hfl.dev/ProviderRegistrationsDefaultRollout"] = conformanceFixture{once: true}
+	// A database migration starts when it is made (f155).
+	f["datamigration.azure.hfl.dev/ServersDatabaseMigration"] = conformanceFixture{once: true, spec: func(*conformanceContext) map[string]any {
+		return map[string]any{"properties": map[string]any{"kind": "SqlDb"}}
+	}}
+	f["datamigration.azure.hfl.dev/ManagedInstancesDatabaseMigration"] = conformanceFixture{once: true, spec: func(*conformanceContext) map[string]any {
+		return map[string]any{"properties": map[string]any{"kind": "SqlMi"}}
+	}}
+	f["datamigration.azure.hfl.dev/SqlVirtualMachinesDatabaseMigration"] = conformanceFixture{once: true, spec: func(*conformanceContext) map[string]any {
+		return map[string]any{"properties": map[string]any{"kind": "SqlVm"}}
+	}}
+	f["datamigration.azure.hfl.dev/MongoDatabaseMigration"] = conformanceFixture{once: true}
+	// A build runs when it is made (f157).
+	f["app.azure.hfl.dev/BuildersBuild"] = conformanceFixture{once: true}
+	// A validation run starts when it is made (f163).
+	f["platformvalidation.azure.hfl.dev/CloudValidationsValidationExecutionPlansExecutionPlanRun"] = conformanceFixture{once: true}
+	// An HDInsight cluster and its applications are made by one PUT and updated
+	// by none (f165).
+	f["hdinsight.azure.hfl.dev/Cluster"] = conformanceFixture{once: true}
+	f["hdinsight.azure.hfl.dev/ClustersApplication"] = conformanceFixture{once: true}
+	// Kinds whose ARM ID holds a name read from the spec, required for that
+	// (f144, generator/fixed-segments.txt).
+	inPath := func(names map[string]any) conformanceFixture {
+		return conformanceFixture{spec: func(*conformanceContext) map[string]any { return map[string]any{"operatorSpec": names} }}
+	}
+	region := map[string]any{"location": "westeurope"}
+	column := map[string]any{"schemaName": "dbo", "tableName": "customers", "columnName": "email"}
+	rule := map[string]any{"ruleId": "VA2065"}
+	for kind, names := range map[string]map[string]any{
+		"sql.azure.hfl.dev/ServerTrustGroup":                                          region,
+		"servicelinker.azure.hfl.dev/Connector":                                       region,
+		"resourcegraph.azure.hfl.dev/OfferingsOntologiesActivation":                   region,
+		"resourcegraph.azure.hfl.dev/OfferingsQueryEndpointsActivation":               region,
+		"computelimit.azure.hfl.dev/GuestSubscription":                                region,
+		"computelimit.azure.hfl.dev/SharedLimitCap":                                   region,
+		"computelimit.azure.hfl.dev/SharedLimitCapsMemberCapOverride":                 region,
+		"computelimit.azure.hfl.dev/SharedLimit":                                      region,
+		"computelimit.azure.hfl.dev/TrustedHostSubscription":                          region,
+		"features.azure.hfl.dev/SubscriptionFeatureRegistration":                      {"providerNamespace": "Microsoft.Compute"},
+		"sql.azure.hfl.dev/ServersDatabasesSensitivityLabel":                          column,
+		"sql.azure.hfl.dev/ManagedInstancesDatabasesSensitivityLabel":                 column,
+		"synapse.azure.hfl.dev/WorkspacesSqlPoolsSensitivityLabel":                    column,
+		"sql.azure.hfl.dev/ServersDatabasesVulnerabilityAssessmentsBaseline":          rule,
+		"sql.azure.hfl.dev/ManagedInstancesDatabasesVulnerabilityAssessmentsBaseline": rule,
+		"synapse.azure.hfl.dev/WorkspacesSqlPoolsVulnerabilityAssessmentsBaseline":    rule,
+	} {
+		f[kind] = inPath(names)
+	}
+	// A bulk launch makes virtual machines when it is made (f164).
+	launch := inPath(region)
+	launch.once = true
+	f["computebulkactions.azure.hfl.dev/LaunchBulkInstancesOperation"] = launch
+	// Governance (f148).
+	f["advisor.azure.hfl.dev/RecommendationsSuppression"] = inPath(map[string]any{"recommendationId": "00000000-0000-0000-0000-0000000000a2"})
+	f["quota.azure.hfl.dev/GroupQuotasLocationSetting"] = inPath(map[string]any{"resourceProviderName": "Microsoft.Compute"})
+	f["marketplaceordering.azure.hfl.dev/Agreement"] = conformanceFixture{coveredBy: "TestMarketplaceAgreement"}
+	f["azurestack.azure.hfl.dev/Registration"] = conformanceFixture{spec: func(*conformanceContext) map[string]any { return map[string]any{"location": "global"} }}
+	for _, kind := range []string{"AccountsIssue", "AccountsMetricsContainer"} {
+		f["monitor.azure.hfl.dev/"+kind] = conformanceFixture{owner: func(c *conformanceContext) string {
+			return c.add(c.in("Microsoft.Monitor/accounts/workspace"))
+		}}
+	}
+	// Billing settings, recovery, API Management recipients, and children of
+	// services the manager does not read by name (f149).
+	f["recoveryservices.azure.hfl.dev/VaultsReplicationStorageClassificationMapping"] = inPath(map[string]any{"storageClassificationName": "standard"})
+	for _, kind := range []string{"ServiceNotificationsRecipientEmail", "ServiceNotificationsRecipientUser", "ServiceWorkspacesNotificationsRecipientEmail", "ServiceWorkspacesNotificationsRecipientUser"} {
+		f["apimanagement.azure.hfl.dev/"+kind] = inPath(map[string]any{"notificationName": "RequestPublisherNotificationMessage"})
+	}
+	for kind, owner := range map[string]string{
+		"billing.azure.hfl.dev/BillingAccountsPolicy":                   "",
+		"billing.azure.hfl.dev/BillingAccountsCustomersPolicy":          "/customers/customer",
+		"billing.azure.hfl.dev/BillingAccountsBillingSubscriptionAlias": "",
+	} {
+		f[kind] = conformanceFixture{owner: func(c *conformanceContext) string {
+			return c.add("/providers/Microsoft.Billing/billingAccounts/account" + owner)
+		}}
+	}
+	for kind, owner := range map[string]string{
+		"search.azure.hfl.dev/SearchServicesPrivateEndpointConnection":    "Microsoft.Search/searchServices/search",
+		"search.azure.hfl.dev/SearchServicesSharedPrivateLinkResource":    "Microsoft.Search/searchServices/search",
+		"communication.azure.hfl.dev/CommunicationServicesSmtpUsername":   "Microsoft.Communication/communicationServices/service",
+		"communication.azure.hfl.dev/EmailServicesDomainsSuppressionList": "Microsoft.Communication/emailServices/mail/domains/contoso.example",
+	} {
+		f[kind] = conformanceFixture{owner: func(c *conformanceContext) string { return c.add(c.in(owner)) }}
+	}
+	// Network leftovers (f150).
+	f["network.azure.hfl.dev/VpnGatewaysVpnConnectionsLinkSharedKey"] = inPath(map[string]any{"linkConnectionName": "link"})
+	// A capability is one of the kinds of capability.
+	f["network.azure.hfl.dev/VirtualNetworkAppliancesCapability"] = conformanceFixture{spec: func(*conformanceContext) map[string]any {
+		return map[string]any{"nat64Capability": map[string]any{"kind": "NAT64"}}
+	}}
+	f["sql.azure.hfl.dev/ManagedInstancesDroppedDatabasesShortTermRetentionPolicy"] = inPath(map[string]any{"restorableDroppedDatabaseId": "orders,133000000000000000"})
+	// The last leftovers (f151).
+	for kind, owner := range map[string]string{
+		"DomainsPrivateEndpointConnection": "domains/domain",
+		"TopicsPrivateEndpointConnection":  "topics/topic",
+	} {
+		f["eventgrid.azure.hfl.dev/"+kind] = conformanceFixture{owner: func(c *conformanceContext) string {
+			return c.add(c.in("Microsoft.EventGrid/" + owner))
+		}}
+	}
+	f["serialconsole.azure.hfl.dev/SerialPort"] = conformanceFixture{owner: func(c *conformanceContext) string {
+		return c.add(c.in("Microsoft.Compute/virtualMachines/vm"))
+	}}
+	// The rest (f154).
+	subnet := func(c *conformanceContext) map[string]any {
+		return map[string]any{"subnetResourceReference": armRef(c.ref)}
+	}
+	f["web.azure.hfl.dev/SitesNetworkConfig"] = conformanceFixture{spec: subnet}
+	f["web.azure.hfl.dev/SitesSlotsNetworkConfig"] = conformanceFixture{spec: subnet}
+	for kind, field := range map[string]string{
+		"DatabaseConnection":      "resourceReference",
+		"LinkedBackend":           "backendResourceReference",
+		"UserProvidedFunctionApp": "functionAppResourceReference",
+	} {
+		f["web.azure.hfl.dev/StaticSitesBuilds"+kind] = conformanceFixture{spec: func(c *conformanceContext) map[string]any {
+			return map[string]any{"operatorSpec": map[string]any{"buildName": "default"}, field: armRef(c.ref)}
+		}}
+	}
+	f["apimanagement.azure.hfl.dev/ServiceGroupsUser"] = conformanceFixture{owner: func(c *conformanceContext) string {
+		return c.add(c.in("Microsoft.ApiManagement/service/api/groups/partners"))
+	}}
+	// Azure deletes a New Relic monitor with its user's address.
+	f["newrelic.azure.hfl.dev/Monitor"] = conformanceFixture{spec: func(*conformanceContext) map[string]any {
+		return map[string]any{"userInfo": map[string]any{"emailAddress": "someone@example.com"}}
+	}}
+	f["capacity.azure.hfl.dev/ServiceLimit"] = inPath(map[string]any{"resourceProviderName": "Microsoft.Compute", "location": "westeurope"})
+	relay := conformanceFixture{spec: func(*conformanceContext) map[string]any { return map[string]any{"serviceBusNamespace": "relay"} }}
+	f["web.azure.hfl.dev/SitesHybridConnectionNamespacesRelay"] = relay
+	f["web.azure.hfl.dev/SitesSlotsHybridConnectionNamespacesRelay"] = relay
+	f["addons.azure.hfl.dev/SupportPlanType"] = conformanceFixture{once: true, spec: func(*conformanceContext) map[string]any {
+		return map[string]any{"azureName": "Standard", "operatorSpec": map[string]any{"providerName": "Canonical"}}
+	}}
+	// Intune's policies are the tenant's, and so are their apps and groups.
+	const intuneHost = "fef.msua01.manage.microsoft.com"
+	for platform, policies := range map[string]string{"Android": "androidPolicies", "Ios": "iosPolicies"} {
+		policy := inPath(map[string]any{"hostName": intuneHost})
+		f["intune.azure.hfl.dev/"+platform+"Policy"] = policy
+		child := policy
+		child.owner = func(c *conformanceContext) string {
+			return c.add("/providers/Microsoft.Intune/locations/" + intuneHost + "/" + policies + "/protected")
+		}
+		f["intune.azure.hfl.dev/"+platform+"PoliciesApp"] = child
+		f["intune.azure.hfl.dev/"+platform+"PoliciesGroup"] = child
+	}
+	f["azurestack.azure.hfl.dev/LinkedSubscription"] = conformanceFixture{spec: func(*conformanceContext) map[string]any { return map[string]any{"location": "global"} }}
 	for k, v := range f {
 		conformanceFixtures[k] = v
 	}

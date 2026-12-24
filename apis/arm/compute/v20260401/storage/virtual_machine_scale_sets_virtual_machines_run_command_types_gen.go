@@ -180,12 +180,14 @@ type VirtualMachineScaleSetsVirtualMachinesRunCommand_Spec struct {
 	// doesn't have to be.
 	AzureName                 string                                                        `json:"azureName,omitempty"`
 	ErrorBlobManagedIdentity  *RunCommandManagedIdentity                                    `json:"errorBlobManagedIdentity,omitempty"`
-	ErrorBlobUri              *string                                                       `json:"errorBlobUri,omitempty"`
+	ErrorBlobUri              *string                                                       `json:"errorBlobUri,omitempty" optionalSecretPair:"ErrorBlobUri"`
+	ErrorBlobUriFromSecret    *genruntime.SecretReference                                   `json:"errorBlobUriFromSecret,omitempty" optionalSecretPair:"ErrorBlobUri"`
 	Location                  *string                                                       `json:"location,omitempty"`
 	OperatorSpec              *VirtualMachineScaleSetsVirtualMachinesRunCommandOperatorSpec `json:"operatorSpec,omitempty"`
 	OriginalVersion           string                                                        `json:"originalVersion,omitempty"`
 	OutputBlobManagedIdentity *RunCommandManagedIdentity                                    `json:"outputBlobManagedIdentity,omitempty"`
-	OutputBlobUri             *string                                                       `json:"outputBlobUri,omitempty"`
+	OutputBlobUri             *string                                                       `json:"outputBlobUri,omitempty" optionalSecretPair:"OutputBlobUri"`
+	OutputBlobUriFromSecret   *genruntime.SecretReference                                   `json:"outputBlobUriFromSecret,omitempty" optionalSecretPair:"OutputBlobUri"`
 
 	// +kubebuilder:validation:Required
 	// Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
@@ -229,18 +231,14 @@ type VirtualMachineScaleSetsVirtualMachinesRunCommand_STATUS struct {
 	AsyncExecution                  *bool                                        `json:"asyncExecution,omitempty"`
 	Conditions                      []conditions.Condition                       `json:"conditions,omitempty"`
 	ErrorBlobManagedIdentity        *RunCommandManagedIdentity_STATUS            `json:"errorBlobManagedIdentity,omitempty"`
-	ErrorBlobUri                    *string                                      `json:"errorBlobUri,omitempty"`
 	Id                              *string                                      `json:"id,omitempty"`
 	InstanceView                    *VirtualMachineRunCommandInstanceView_STATUS `json:"instanceView,omitempty"`
 	Location                        *string                                      `json:"location,omitempty"`
 	Name                            *string                                      `json:"name,omitempty"`
 	OutputBlobManagedIdentity       *RunCommandManagedIdentity_STATUS            `json:"outputBlobManagedIdentity,omitempty"`
-	OutputBlobUri                   *string                                      `json:"outputBlobUri,omitempty"`
 	Parameters                      []RunCommandInputParameter_STATUS            `json:"parameters,omitempty"`
 	PropertyBag                     genruntime.PropertyBag                       `json:"$propertyBag,omitempty"`
-	ProtectedParameters             []RunCommandInputParameter_STATUS            `json:"protectedParameters,omitempty"`
 	ProvisioningState               *string                                      `json:"provisioningState,omitempty"`
-	RunAsPassword                   *string                                      `json:"runAsPassword,omitempty"`
 	RunAsUser                       *string                                      `json:"runAsUser,omitempty"`
 	Source                          *VirtualMachineRunCommandScriptSource_STATUS `json:"source,omitempty"`
 	SystemData                      *SystemData_STATUS                           `json:"systemData,omitempty"`
@@ -273,9 +271,10 @@ func (command *VirtualMachineScaleSetsVirtualMachinesRunCommand_STATUS) ConvertS
 // Storage version of v20260401.RunCommandInputParameter
 // Describes the properties of a run command parameter.
 type RunCommandInputParameter struct {
-	Name        *string                `json:"name,omitempty"`
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Value       *string                `json:"value,omitempty"`
+	Name            *string                     `json:"name,omitempty"`
+	PropertyBag     genruntime.PropertyBag      `json:"$propertyBag,omitempty"`
+	Value           *string                     `json:"value,omitempty" optionalSecretPair:"Value"`
+	ValueFromSecret *genruntime.SecretReference `json:"valueFromSecret,omitempty" optionalSecretPair:"Value"`
 }
 
 // Storage version of v20260401.RunCommandInputParameter_STATUS
@@ -283,7 +282,6 @@ type RunCommandInputParameter struct {
 type RunCommandInputParameter_STATUS struct {
 	Name        *string                `json:"name,omitempty"`
 	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Value       *string                `json:"value,omitempty"`
 }
 
 // Storage version of v20260401.RunCommandManagedIdentity
@@ -339,7 +337,8 @@ type VirtualMachineRunCommandScriptSource struct {
 	PropertyBag                     genruntime.PropertyBag        `json:"$propertyBag,omitempty"`
 	Script                          *string                       `json:"script,omitempty"`
 	ScriptShell                     *string                       `json:"scriptShell,omitempty"`
-	ScriptUri                       *string                       `json:"scriptUri,omitempty"`
+	ScriptUri                       *string                       `json:"scriptUri,omitempty" optionalSecretPair:"ScriptUri"`
+	ScriptUriFromSecret             *genruntime.SecretReference   `json:"scriptUriFromSecret,omitempty" optionalSecretPair:"ScriptUri"`
 	ScriptUriManagedIdentity        *RunCommandManagedIdentity    `json:"scriptUriManagedIdentity,omitempty"`
 }
 
@@ -352,7 +351,6 @@ type VirtualMachineRunCommandScriptSource_STATUS struct {
 	PropertyBag              genruntime.PropertyBag            `json:"$propertyBag,omitempty"`
 	Script                   *string                           `json:"script,omitempty"`
 	ScriptShell              *string                           `json:"scriptShell,omitempty"`
-	ScriptUri                *string                           `json:"scriptUri,omitempty"`
 	ScriptUriManagedIdentity *RunCommandManagedIdentity_STATUS `json:"scriptUriManagedIdentity,omitempty"`
 }
 
@@ -362,17 +360,6 @@ type VirtualMachineScaleSetsVirtualMachinesRunCommandOperatorSpec struct {
 	ConfigMapExpressions []*core.DestinationExpression `json:"configMapExpressions,omitempty"`
 	PropertyBag          genruntime.PropertyBag        `json:"$propertyBag,omitempty"`
 	SecretExpressions    []*core.DestinationExpression `json:"secretExpressions,omitempty"`
-}
-
-// Storage version of v20260401.InstanceViewStatus_STATUS
-// Instance view status.
-type InstanceViewStatus_STATUS struct {
-	Code          *string                `json:"code,omitempty"`
-	DisplayStatus *string                `json:"displayStatus,omitempty"`
-	Level         *string                `json:"level,omitempty"`
-	Message       *string                `json:"message,omitempty"`
-	PropertyBag   genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Time          *string                `json:"time,omitempty"`
 }
 
 func init() {

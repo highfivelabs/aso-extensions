@@ -5,10 +5,9 @@
 # Service with its certificates and private endpoint connections
 # (iotdps.json 2026-11-01, the newest stable), in a resource group.
 #
-# Not exported: the built-in endpoint's consumer groups
-# (IotHubs/{hub}/eventHubEndpoints/{endpoint}/ConsumerGroups/{name}): the
-# eventHubEndpoints segment is no resource, so the generator owns the kind
-# by a resource group and cannot build its ID (docs/plan.md f75).
+# A consumer group of the hub's built-in endpoint is owned by the hub: the
+# segment between (eventHubEndpoints/events) is no resource of its own
+# (generator/fixed-segments.txt, docs/plan.md f144).
 typeFilters:
   - action: include
     group: devices
@@ -22,6 +21,12 @@ typeFilters:
     group: devices
     because: every other version is left alone (ASO has the IoT hub)
 typeTransformers:
+  - group: devices
+    version: v20230630
+    name: IotHubs_EventHubEndpoints_ConsumerGroup_STATUS
+    property: Properties
+    remove: true
+    because: free-form in the answer and typed in the request; it repeats the group's name
   # Copied from ASO's v2/azure-arm/devices.yaml (at the pin), where it is
   # done for the IoT hub's authorization rules: the keys of a provisioning
   # service's shared access policies are made by Azure.
@@ -59,6 +64,9 @@ groupModelConfiguration:
       $supportedFrom: v0.1.0
     IotHubs_PrivateEndpointConnection:
       $exportAs: IotHubsPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    IotHubs_EventHubEndpoints_ConsumerGroup:
+      $exportAs: IotHubsConsumerGroup
       $supportedFrom: v0.1.0
   2026-11-01:
     ProvisioningService:

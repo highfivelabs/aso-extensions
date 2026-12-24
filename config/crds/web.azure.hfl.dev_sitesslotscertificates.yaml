@@ -394,9 +394,6 @@ spec:
               name:
                 description: 'Name: The name of the resource'
                 type: string
-              password:
-                description: 'Password: Certificate password.'
-                type: string
               publicKeyHash:
                 description: 'PublicKeyHash: Public key hash.'
                 type: string

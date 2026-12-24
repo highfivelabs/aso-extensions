@@ -10,6 +10,10 @@
 typeFilters:
   - action: include
     group: cognitiveservices
+    version: v20260901
+    because: the newest stable version of the quota tier
+  - action: include
+    group: cognitiveservices
     version: v20250601
     because: the version of ASO's Account, Deployment and Project
   - action: include
@@ -19,6 +23,13 @@ typeFilters:
   - action: prune
     group: cognitiveservices
     because: every other version is left alone
+typeTransformers:
+  - group: cognitiveservices
+    version: v20250601
+    name: CustomKeys_STATUS
+    property: Keys
+    remove: true
+    because: a credential; not shown in the status (HFL-1765)
 groupModelConfiguration:
   2025-06-01:
     Accounts_RaiPolicy:
@@ -107,3 +118,7 @@ groupModelConfiguration:
     PrivateEndpointOutboundRuleDestination:
       ServiceResourceId:
         $referenceType: arm # the resource a private endpoint outbound rule reaches (autolabel, reviewed)
+    # Whether a subscription's quota tier rises by itself (f154).
+    QuotaTier:
+      $exportAs: QuotaTier
+      $supportedFrom: v0.1.0

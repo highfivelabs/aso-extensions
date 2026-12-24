@@ -1830,7 +1830,7 @@ type SamplingSettings struct {
 	// +kubebuilder:validation:Maximum=100
 	// +kubebuilder:validation:Minimum=0
 	// Percentage: Rate of sampling for fixed-rate sampling.
-	Percentage *int `json:"percentage,omitempty"`
+	Percentage *float64 `json:"percentage,omitempty"`
 
 	// SamplingType: Sampling type.
 	SamplingType *SamplingSettings_SamplingType `json:"samplingType,omitempty"`
@@ -1895,7 +1895,12 @@ func (settings *SamplingSettings) PopulateFromARM(owner genruntime.ArbitraryOwne
 func (settings *SamplingSettings) AssignProperties_From_SamplingSettings(source *storage.SamplingSettings) error {
 
 	// Percentage
-	settings.Percentage = genruntime.ClonePointerToInt(source.Percentage)
+	if source.Percentage != nil {
+		percentage := *source.Percentage
+		settings.Percentage = &percentage
+	} else {
+		settings.Percentage = nil
+	}
 
 	// SamplingType
 	if source.SamplingType != nil {
@@ -1916,7 +1921,12 @@ func (settings *SamplingSettings) AssignProperties_To_SamplingSettings(destinati
 	propertyBag := genruntime.NewPropertyBag()
 
 	// Percentage
-	destination.Percentage = genruntime.ClonePointerToInt(settings.Percentage)
+	if settings.Percentage != nil {
+		percentage := *settings.Percentage
+		destination.Percentage = &percentage
+	} else {
+		destination.Percentage = nil
+	}
 
 	// SamplingType
 	if settings.SamplingType != nil {
@@ -1942,7 +1952,7 @@ func (settings *SamplingSettings) Initialize_From_SamplingSettings_STATUS(source
 
 	// Percentage
 	if source.Percentage != nil {
-		percentage := genruntime.GetIntFromFloat(*source.Percentage)
+		percentage := *source.Percentage
 		settings.Percentage = &percentage
 	} else {
 		settings.Percentage = nil

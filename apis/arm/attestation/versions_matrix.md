@@ -15,7 +15,6 @@
 | JsonWebKeySet                                                         | v20210601 |
 | PrivateEndpointConnectionProperties                                   | v20210601 |
 | PrivateEndpointConnectionProperties_STATUS                            | v20210601 |
-| PrivateEndpointConnectionProvisioningState                            | v20210601 |
 | PrivateEndpointConnectionProvisioningState_STATUS                     | v20210601 |
 | PrivateEndpointConnection_STATUS                                      | v20210601 |
 | PrivateEndpointServiceConnectionStatus                                | v20210601 |

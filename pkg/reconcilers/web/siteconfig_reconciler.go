@@ -2,10 +2,11 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // Package web reconciles SitesConfigAppSettings and
-// SitesConfigConnectionStrings: an App Service app's (or slot's) app settings
-// and connection strings, whose values may come from Kubernetes Secrets.
+// SitesConfigConnectionStrings, an App Service app's (or slot's) app settings
+// and connection strings, and StaticSitesConfigAppSettings, a static web app's
+// app settings. The values may come from Kubernetes Secrets.
 // Azure writes them with a PUT of the whole set and reads them only with a
-// POST .../list (no GET, no DELETE), which ASO's generic ARM reconciler cannot
+// POST (no GET, no DELETE), which ASO's generic ARM reconciler cannot
 // do (it reads every resource back with a GET), so they run on ASO's generic
 // reconciler with this reconciler, as VaultSecret does: ASO's annotations
 // (reconcile-policy, credential-from) and conditions, and the credential
@@ -42,7 +43,7 @@ import (
 
 var _ genruntime.Reconciler = &SiteConfigReconciler{}
 
-// SiteConfigReconciler reconciles both kinds.
+// SiteConfigReconciler reconciles the three kinds.
 type SiteConfigReconciler struct {
 	outoftree.ARMOwnedResourceReconcilerCommon
 	ResourceResolver   *outoftree.Resolver
@@ -76,11 +77,13 @@ func NewSiteConfigReconciler(
 	}
 }
 
-// section is what differs between the two kinds.
+// section is what differs between the kinds.
 type section interface {
 	// object is the Kubernetes object.
 	object() genruntime.ARMOwnedMetaObject
 	AzureName() string
+	// id is the section's ARM ID below its owner's.
+	id(ownerID string) (string, error)
 	// reconcile reads the section and only management may PUT a differing set.
 	reconcile(ctx context.Context, log logr.Logger, c *webconfig.Client, id string, v values, observe bool) error
 	// read reads the section into the status.
@@ -94,6 +97,8 @@ func asSection(obj genruntime.MetaObject) (section, error) {
 		return appSettings{o}, nil
 	case *webv1.SitesConfigConnectionStrings:
 		return connectionStrings{o}, nil
+	case *webv1.StaticSitesConfigAppSettings:
+		return staticSiteAppSettings{o}, nil
 	}
 	return nil, eris.Errorf("cannot reconcile a %T as an App Service config section", obj)
 }
@@ -140,7 +145,7 @@ func (r *SiteConfigReconciler) Delete(_ context.Context, log logr.Logger, _ reco
 	if err != nil {
 		return ctrl.Result{}, err
 	}
-	log.V(0).Info("Azure has no DELETE for an App Service config section; leaving its last values on the app", "section", s.AzureName())
+	log.V(0).Info("Azure has no DELETE for a config section; leaving its last values on the app", "section", s.AzureName())
 	return ctrl.Result{}, nil
 }
 
@@ -190,29 +195,59 @@ func (r *SiteConfigReconciler) Observe(ctx context.Context, log logr.Logger, obj
 	return classify(s.reconcile(ctx, log, c, id, v, true))
 }
 
-// sectionID is the ARM ID of the section: the owning site's or slot's ID
-// and /config/<name>.
+// sectionID is the ARM ID of the section, below that of its owner.
 func (r *SiteConfigReconciler) sectionID(ctx context.Context, s section) (string, error) {
 	owner, err := r.ResourceResolver.ResolveOwner(ctx, s.object())
 	if err != nil {
 		return "", outoftree.ClassifyResolverError(err)
 	}
-	var appID string
+	var ownerID string
 	if owner.FoundKubernetesOwner() {
 		id, ok := genruntime.GetResourceID(owner.Owner)
 		if !ok || id == "" {
 			err := eris.Errorf("owner %q has no ARM ID yet", owner.Owner.GetName())
 			return "", conditions.NewReadyConditionImpactingError(err, conditions.ConditionSeverityWarning, conditions.ReasonWaitingForOwner)
 		}
-		appID = id
+		ownerID = id
 	} else {
-		appID = owner.ARMID
+		ownerID = owner.ARMID
 	}
-	if !isApp(appID) {
-		err := eris.Errorf("owner %q is not a Microsoft.Web site or slot", appID)
+	id, err := s.id(ownerID)
+	if err != nil {
 		return "", conditions.NewReadyConditionImpactingError(err, conditions.ConditionSeverityError, conditions.ReasonFailed)
 	}
-	return strings.TrimSuffix(appID, "/") + "/config/" + s.AzureName(), nil
+	return id, nil
+}
+
+// appSection is the ARM ID of the section name of a site or slot.
+func appSection(appID, name string) (string, error) {
+	if !isApp(appID) {
+		return "", eris.Errorf("owner %q is not a Microsoft.Web site or slot", appID)
+	}
+	return appID + "/config/" + name, nil
+}
+
+// staticSiteIDPattern and buildNamePattern match a static web app's ARM ID and
+// the name of one of its builds, as the CRD's rules do: like appIDPattern, with
+// nothing in them that could change the request they are put into.
+var (
+	staticSiteIDPattern = regexp.MustCompile(`(?i)^/subscriptions/[-0-9a-f]+/resourceGroups/[-._()a-z0-9]+/providers/Microsoft\.Web/staticSites/[-a-z0-9]+$`)
+	buildNamePattern    = regexp.MustCompile(`^[-A-Za-z0-9_]+$`)
+)
+
+// staticSiteSection is the ARM ID of the section name of a static web app, or
+// of one of its builds.
+func staticSiteSection(siteID string, build *string, name string) (string, error) {
+	if !staticSiteIDPattern.MatchString(siteID) || strings.Contains(siteID, "..") {
+		return "", eris.Errorf("owner %q is not a Microsoft.Web static site", siteID)
+	}
+	if build == nil {
+		return siteID + "/config/" + name, nil
+	}
+	if !buildNamePattern.MatchString(*build) {
+		return "", eris.Errorf("buildName %q is not the name of a build", *build)
+	}
+	return siteID + "/builds/" + *build + "/config/" + name, nil
 }
 
 // appIDPattern matches a site's or a slot's ARM ID with nothing in its segments

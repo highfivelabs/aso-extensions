@@ -1,0 +1,31 @@
+# Pinecone's vector database, an Azure Native Integration (Pinecone.VectorDb,
+# 2024-10-22-preview, the newest version; no stable one). Azure Service Operator has none of it
+# (docs/plan.md f163). Owned by a resource group.
+typeFilters:
+  - action: include
+    group: pinecone
+    version: v20241022preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f163)
+  - action: prune
+    group: pinecone
+    because: every other version is left alone
+groupModelConfiguration:
+  2024-10-22-preview:
+    Organization:
+      $exportAs: Organization
+      $supportedFrom: v0.1.0
+    LiftrBaseOfferDetails:
+      PublisherId:
+        $referenceType: simple # of a marketplace offer
+      OfferId:
+        $referenceType: simple # of a marketplace offer
+      PlanId:
+        $referenceType: simple # of a marketplace offer
+      TermId:
+        $referenceType: simple # of a marketplace offer
+    LiftrBaseMarketplaceDetails:
+      SubscriptionId:
+        $referenceType: simple # the subscription the offer is bought from
+    LiftrBaseSingleSignOnPropertiesV2:
+      EnterpriseAppId:
+        $referenceType: simple # a Microsoft Entra application

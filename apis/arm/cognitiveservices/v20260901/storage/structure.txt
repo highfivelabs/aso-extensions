@@ -537,6 +537,45 @@ AccountsRaiTopic: Resource
     ├── Tags: map[string]string
     └── Type: *string
 
+QuotaTier: Resource
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.ArbitraryOwnerReference
+│   ├── Properties: *Object (2 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── TierUpgradePolicy: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Properties: *Object (5 properties)
+    │   ├── AssignmentDate: *string
+    │   ├── CurrentTierName: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── TierUpgradeEligibilityInfo: *Object (5 properties)
+    │   │   ├── NextTierName: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── UpgradeApplicableDate: *string
+    │   │   ├── UpgradeAvailabilityStatus: *string
+    │   │   └── UpgradeUnavailabilityReason: *string
+    │   └── TierUpgradePolicy: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
 RaiExternalSafetyProvider: Resource
 ├── Spec: Object (6 properties)
 │   ├── AzureName: string

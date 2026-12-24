@@ -967,8 +967,9 @@ DataConnector: Resource
 │   ├── RestApiPollerDataConnector: *Object (12 properties)
 │   │   ├── AddOnAttributes: map[string]string
 │   │   ├── Auth: *Object (12 properties)
-│   │   │   ├── APIKey: *Object (6 properties)
+│   │   │   ├── APIKey: *Object (7 properties)
 │   │   │   │   ├── ApiKey: *string
+│   │   │   │   ├── ApiKeyFromSecret: *genruntime.SecretReference
 │   │   │   │   ├── ApiKeyIdentifier: *string
 │   │   │   │   ├── ApiKeyName: *string
 │   │   │   │   ├── IsApiKeyInPostPayload: *bool
@@ -1307,8 +1308,7 @@ DataConnector: Resource
     ├── RestApiPoller: *Object (15 properties)
     │   ├── AddOnAttributes: map[string]string
     │   ├── Auth: *Object (12 properties)
-    │   │   ├── APIKey: *Object (6 properties)
-    │   │   │   ├── ApiKey: *string
+    │   │   ├── APIKey: *Object (5 properties)
     │   │   │   ├── ApiKeyIdentifier: *string
     │   │   │   ├── ApiKeyName: *string
     │   │   │   ├── IsApiKeyInPostPayload: *bool
@@ -1333,11 +1333,10 @@ DataConnector: Resource
     │   │   │   ├── InstallationId: *string
     │   │   │   ├── PropertyBag: genruntime.PropertyBag
     │   │   │   └── Type: *string
-    │   │   ├── JwtToken: *Object (10 properties)
+    │   │   ├── JwtToken: *Object (9 properties)
     │   │   │   ├── Headers: map[string]string
     │   │   │   ├── IsCredentialsInHeaders: *bool
     │   │   │   ├── IsJsonRequest: *bool
-    │   │   │   ├── Password: map[string]string
     │   │   │   ├── PropertyBag: genruntime.PropertyBag
     │   │   │   ├── QueryParameters: map[string]string
     │   │   │   ├── RequestTimeoutInSeconds: *int
@@ -1376,10 +1375,9 @@ DataConnector: Resource
     │   │   │   ├── PropertyBag: genruntime.PropertyBag
     │   │   │   ├── StorageAccountCredentialsConfig: map[string]string
     │   │   │   └── Type: *string
-    │   │   └── Session: *Object (10 properties)
+    │   │   └── Session: *Object (9 properties)
     │   │       ├── Headers: map[string]string
     │   │       ├── IsPostPayloadJson: *bool
-    │   │       ├── Password: map[string]string
     │   │       ├── PropertyBag: genruntime.PropertyBag
     │   │       ├── QueryParameters: map[string]v1.JSON
     │   │       ├── SessionIdName: *string

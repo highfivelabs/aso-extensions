@@ -8,9 +8,10 @@ no_list: true
 
 ### Released
 
-| Resource                          | ARM Version | CRD Version | Supported From | Sample |
-|-----------------------------------|-------------|-------------|----------------|--------|
-| Account                           | 2023-07-01  | v20230701   | v0.1.0         | -      |
-| AccountsInstance                  | 2023-07-01  | v20230701   | v0.1.0         | -      |
-| AccountsPrivateEndpointConnection | 2023-07-01  | v20230701   | v0.1.0         | -      |
+| Resource                          | ARM Version        | CRD Version      | Supported From | Sample |
+|-----------------------------------|--------------------|------------------|----------------|--------|
+| Account                           | 2023-07-01         | v20230701        | v0.1.0         | -      |
+| AccountsInstance                  | 2023-07-01         | v20230701        | v0.1.0         | -      |
+| AccountsPrivateEndpointConnection | 2023-07-01         | v20230701        | v0.1.0         | -      |
+| UpdateInstance                    | 2026-11-02-preview | v20261102preview | v0.1.0         | -      |
 

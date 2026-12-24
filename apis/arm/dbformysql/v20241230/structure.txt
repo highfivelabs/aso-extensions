@@ -45,26 +45,99 @@ FlexibleServersAdvancedThreatProtectionSetting: Resource
     │       └── "User"
     └── Type: *string
 
+FlexibleServersBackup: Resource
+├── Owner: FlexibleServer
+├── Spec: Object (3 properties)
+│   ├── AzureName: Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[-\\w\\._]+$"
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   └── Owner: *genruntime.KnownResourceReference
+└── Status: Object (8 properties)
+    ├── BackupType: *string
+    ├── CompletedTime: *string
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── Source: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+FlexibleServersBackupsV2: Resource
+├── Owner: FlexibleServer
+├── Spec: Object (6 properties)
+│   ├── AzureName: Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[-\\w\\._]+$"
+│   ├── BackupNameV2: *string
+│   ├── BackupType: *Enum (1 value)
+│   │   └── "FULL"
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Source: *string
+└── Status: Object (10 properties)
+    ├── BackupNameV2: *string
+    ├── BackupType: *Enum (1 value)
+    │   └── "FULL"
+    ├── CompletedTime: *string
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── ProvisioningState: *Enum (5 values)
+    │   ├── "Canceled"
+    │   ├── "Creating"
+    │   ├── "Deleting"
+    │   ├── "Failed"
+    │   └── "Succeeded"
+    ├── Source: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
 FlexibleServersPrivateEndpointConnection: Resource
 ├── Owner: FlexibleServer
-├── Spec: Object (5 properties)
+├── Spec: Object (4 properties)
 │   ├── AzureName: string
 │   ├── OperatorSpec: *Object (2 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── Owner: *genruntime.KnownResourceReference
-│   ├── PrivateLinkServiceConnectionState: *Object (3 properties)
-│   │   ├── ActionsRequired: *string
-│   │   ├── Description: *string
-│   │   └── Status: *Enum (3 values)
-│   │       ├── "Approved"
-│   │       ├── "Pending"
-│   │       └── "Rejected"
-│   └── ProvisioningState: *Enum (4 values)
-│       ├── "Creating"
-│       ├── "Deleting"
-│       ├── "Failed"
-│       └── "Succeeded"
+│   └── PrivateLinkServiceConnectionState: *Object (3 properties)
+│       ├── ActionsRequired: *string
+│       ├── Description: *string
+│       └── Status: *Enum (3 values)
+│           ├── "Approved"
+│           ├── "Pending"
+│           └── "Rejected"
 └── Status: Object (9 properties)
     ├── Conditions: conditions.Condition[]
     ├── GroupIds: string[]

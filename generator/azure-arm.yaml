@@ -46,6 +46,7 @@ imports:
   eventhub: azure-arm/eventhub.yaml
   eventgrid: azure-arm/eventgrid.yaml
   apimanagement: azure-arm/apimanagement.yaml
+  appplatform: azure-arm/appplatform.yaml
   dbformysql: azure-arm/dbformysql.yaml
   containerinstance: azure-arm/containerinstance.yaml
   signalrservice: azure-arm/signalrservice.yaml
@@ -117,6 +118,125 @@ imports:
   azurestackhci: azure-arm/azurestackhci.yaml
   azurestackhcivm: azure-arm/azurestackhcivm.yaml
   hybridcontainerservice: azure-arm/hybridcontainerservice.yaml
+  azurearcdata: azure-arm/azurearcdata.yaml
+  azureactivedirectory: azure-arm/azureactivedirectory.yaml
+  connectedvmwarevsphere: azure-arm/connectedvmwarevsphere.yaml
+  kubernetesruntime: azure-arm/kubernetesruntime.yaml
+  confluent: azure-arm/confluent.yaml
+  mongodb: azure-arm/mongodb.yaml
+  informatica: azure-arm/informatica.yaml
+  purestorage: azure-arm/purestorage.yaml
+  dell: azure-arm/dell.yaml
+  arize: azure-arm/arize.yaml
+  lambdatest: azure-arm/lambdatest.yaml
+  weightsandbiases: azure-arm/weightsandbiases.yaml
+  napster: azure-arm/napster.yaml
+  commvault: azure-arm/commvault.yaml
+  github: azure-arm/github.yaml
+  anyscale: azure-arm/anyscale.yaml
+  domainregistration: azure-arm/domainregistration.yaml
+  certificateregistration: azure-arm/certificateregistration.yaml
+  peering: azure-arm/peering.yaml
+  deviceregistry: azure-arm/deviceregistry.yaml
+  cloudhealth: azure-arm/cloudhealth.yaml
+  iotoperations: azure-arm/iotoperations.yaml
+  botservice: azure-arm/botservice.yaml
+  datamigration: azure-arm/datamigration.yaml
+  workloads: azure-arm/workloads.yaml
+  databoxedge: azure-arm/databoxedge.yaml
+  automanage: azure-arm/automanage.yaml
+  resourcegraph: azure-arm/resourcegraph.yaml
+  labservices: azure-arm/labservices.yaml
+  mission: azure-arm/mission.yaml
+  azuresphere: azure-arm/azuresphere.yaml
+  azuredatatransfer: azure-arm/azuredatatransfer.yaml
+  connectedcache: azure-arm/connectedcache.yaml
+  relationships: azure-arm/relationships.yaml
+  edge: azure-arm/edge.yaml
+  edgeactions: azure-arm/edgeactions.yaml
+  discovery: azure-arm/discovery.yaml
+  managednetworkfabric: azure-arm/managednetworkfabric.yaml
+  networkcloud: azure-arm/networkcloud.yaml
+  hybridnetwork: azure-arm/hybridnetwork.yaml
+  datareplication: azure-arm/datareplication.yaml
+  community: azure-arm/community.yaml
+  delegatednetwork: azure-arm/delegatednetwork.yaml
+  edgeorder: azure-arm/edgeorder.yaml
+  iotfirmwaredefense: azure-arm/iotfirmwaredefense.yaml
+  manufacturingplatform: azure-arm/manufacturingplatform.yaml
+  recommendationsservice: azure-arm/recommendationsservice.yaml
+  appcomplianceautomation: azure-arm/appcomplianceautomation.yaml
+  offazure: azure-arm/offazure.yaml
+  migrate: azure-arm/migrate.yaml
+  quota: azure-arm/quota.yaml
+  advisor: azure-arm/advisor.yaml
+  softwareplan: azure-arm/softwareplan.yaml
+  azurestack: azure-arm/azurestack.yaml
+  marketplaceordering: azure-arm/marketplaceordering.yaml
+  billingbenefits: azure-arm/billingbenefits.yaml
+  marketplace: azure-arm/marketplace.yaml
+  databox: azure-arm/databox.yaml
+  importexport: azure-arm/importexport.yaml
+  devhub: azure-arm/devhub.yaml
+  fluidrelay: azure-arm/fluidrelay.yaml
+  baremetalinfrastructure: azure-arm/baremetalinfrastructure.yaml
+  securityandcompliance: azure-arm/securityandcompliance.yaml
+  m365securityandcompliance: azure-arm/m365securityandcompliance.yaml
+  horizondb: azure-arm/horizondb.yaml
+  databasefleetmanager: azure-arm/databasefleetmanager.yaml
+  containerstorage: azure-arm/containerstorage.yaml
+  applink: azure-arm/applink.yaml
+  secretsynccontroller: azure-arm/secretsynccontroller.yaml
+  impact: azure-arm/impact.yaml
+  offazurespringboot: azure-arm/offazurespringboot.yaml
+  mysqldiscovery: azure-arm/mysqldiscovery.yaml
+  dependencymap: azure-arm/dependencymap.yaml
+  easm: azure-arm/easm.yaml
+  powerplatform: azure-arm/powerplatform.yaml
+  sovereign: azure-arm/sovereign.yaml
+  onlineexperimentation: azure-arm/onlineexperimentation.yaml
+  programmableconnectivity: azure-arm/programmableconnectivity.yaml
+  kore: azure-arm/kore.yaml
+  pinecone: azure-arm/pinecone.yaml
+  splitio: azure-arm/splitio.yaml
+  integrationspaces: azure-arm/integrationspaces.yaml
+  platformvalidation: azure-arm/platformvalidation.yaml
+  agricultureplatform: azure-arm/agricultureplatform.yaml
+  openenergyplatform: azure-arm/openenergyplatform.yaml
+  education: azure-arm/education.yaml
+  edgeoperator: azure-arm/edgeoperator.yaml
+  billingtrust: azure-arm/billingtrust.yaml
+  professionalservice: azure-arm/professionalservice.yaml
+  enterpriseknowledgegraph: azure-arm/enterpriseknowledgegraph.yaml
+  azuredata: azure-arm/azuredata.yaml
+  addons: azure-arm/addons.yaml
+  customerinsights: azure-arm/customerinsights.yaml
+  windowsiot: azure-arm/windowsiot.yaml
+  vmwarecloudsimple: azure-arm/vmwarecloudsimple.yaml
+  storagepool: azure-arm/storagepool.yaml
+  engagementfabric: azure-arm/engagementfabric.yaml
+  intune: azure-arm/intune.yaml
+  managedops: azure-arm/managedops.yaml
+  portal: azure-arm/portal.yaml
+  programenrollment: azure-arm/programenrollment.yaml
+  quantum: azure-arm/quantum.yaml
+  saas: azure-arm/saas.yaml
+  syntex: azure-arm/syntex.yaml
+  verifiedid: azure-arm/verifiedid.yaml
+  computebulkactions: azure-arm/computebulkactions.yaml
+  hdinsight: azure-arm/hdinsight.yaml
+  billing: azure-arm/billing.yaml
+  serialconsole: azure-arm/serialconsole.yaml
+  capacity: azure-arm/capacity.yaml
+  providerhub: azure-arm/providerhub.yaml
+  customproviders: azure-arm/customproviders.yaml
+  managednetwork: azure-arm/managednetwork.yaml
+  hybridcloud: azure-arm/hybridcloud.yaml
+  frontdoor: azure-arm/frontdoor.yaml
+  search: azure-arm/search.yaml
+  communication: azure-arm/communication.yaml
+  databasewatcher: azure-arm/databasewatcher.yaml
+  azureresiliencemanagement: azure-arm/azureresiliencemanagement.yaml
   scvmm: azure-arm/scvmm.yaml
   loadtestservice: azure-arm/loadtestservice.yaml
   notificationhubs: azure-arm/notificationhubs.yaml
@@ -139,6 +259,9 @@ imports:
   keyvault: azure-arm/keyvault.yaml
   operationsmanagement: azure-arm/operationsmanagement.yaml
   security: azure-arm/security.yaml
+  servicelinker: azure-arm/servicelinker.yaml
+  computelimit: azure-arm/computelimit.yaml
+  features: azure-arm/features.yaml
   securityinsights: azure-arm/securityinsights.yaml
   hardwaresecuritymodules: azure-arm/hardwaresecuritymodules.yaml
   purview: azure-arm/purview.yaml
@@ -154,6 +277,7 @@ imports:
   cache: azure-arm/cache.yaml
   appconfiguration: azure-arm/appconfiguration.yaml
   dbforpostgresql: azure-arm/dbforpostgresql.yaml
+  portalservices: azure-arm/portalservices.yaml
 
 # Filters are applied in document order; the earliest match wins (as in ASO's
 # azure-arm.yaml, from which these are taken).
@@ -182,6 +306,13 @@ typeTransformers:
         value:
           name: string
     because: Tags is defined as map[string]interface{} when it should be map[string]string
+  # The shared types stay in a group of their own until a late stage: a rule on
+  # one names that group, and holds for every service.
+  - group: common
+    name: PrivateEndpointConnectionProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
 
 status:
   overrides: [
@@ -199,6 +330,16 @@ status:
       # a group of its own (azure-arm/azurestackhcivm.yaml)
       basePath: 'azurestackhci/resource-manager/Microsoft.AzureStackHCI/StackHCIVM',
       namespace: 'Microsoft.AzureStackHCIVM'
+    },
+    {
+      # a group of its own (azure-arm/frontdoor.yaml)
+      basePath: 'frontdoor/resource-manager',
+      namespace: 'Microsoft.FrontDoor'
+    },
+    {
+      # a group of its own (azure-arm/edgeactions.yaml)
+      basePath: 'cdn/resource-manager/Microsoft.Cdn/EdgeActions',
+      namespace: 'Microsoft.EdgeActions'
     },
     {
       # a partner's provider namespace (provider-namespaces.txt)
@@ -229,5 +370,70 @@ status:
       # a partner's provider namespace (provider-namespaces.txt)
       basePath: 'paloaltonetworks/resource-manager',
       namespace: 'Cloudngfw'
+    },
+    {
+      # a partner's provider namespace (provider-namespaces.txt)
+      basePath: 'liftrmongodb/resource-manager',
+      namespace: 'MongoDB'
+    },
+    {
+      # a partner's provider namespace (provider-namespaces.txt)
+      basePath: 'informatica/resource-manager',
+      namespace: 'Informatica'
+    },
+    {
+      # a partner's provider namespace (provider-namespaces.txt)
+      basePath: 'purestorage/resource-manager',
+      namespace: 'PureStorage'
+    },
+    {
+      # a partner's provider namespace (provider-namespaces.txt)
+      basePath: 'dell/resource-manager',
+      namespace: 'Dell'
+    },
+    {
+      # a partner's provider namespace (provider-namespaces.txt)
+      basePath: 'liftrarize/resource-manager',
+      namespace: 'Arize'
+    },
+    {
+      # a partner's provider namespace (provider-namespaces.txt)
+      basePath: 'liftrhyperexecute/resource-manager',
+      namespace: 'LambdaTest'
+    },
+    {
+      # a partner's provider namespace (provider-namespaces.txt)
+      basePath: 'napster/resource-manager',
+      namespace: 'Napster'
+    },
+    {
+      # a partner's provider namespace (provider-namespaces.txt)
+      basePath: 'liftrcommvault/resource-manager',
+      namespace: 'Commvault'
+    },
+    {
+      # a partner's provider namespace (provider-namespaces.txt)
+      basePath: 'github-network/resource-manager',
+      namespace: 'GitHub'
+    },
+    {
+      # a partner's provider namespace (provider-namespaces.txt)
+      basePath: 'anyscale/resource-manager',
+      namespace: 'Anyscale'
+    },
+    {
+      # a partner's provider namespace (provider-namespaces.txt)
+      basePath: 'azure-native-integrations/resource-manager/Kore.AgentPlatform',
+      namespace: 'Kore'
+    },
+    {
+      # a partner's provider namespace (provider-namespaces.txt)
+      basePath: 'liftrpinecone/resource-manager',
+      namespace: 'Pinecone'
+    },
+    {
+      # a partner's provider namespace (provider-namespaces.txt)
+      basePath: 'splitio/resource-manager',
+      namespace: 'SplitIO'
     },
   ]

@@ -1,13 +1,17 @@
-# Azure Arc-enabled servers (Microsoft.HybridCompute, 2026-09-01, the newest
-# stable version): machines outside Azure with their extensions, applications,
+# Azure Arc-enabled servers (Microsoft.HybridCompute, mostly 2026-09-01, the
+# newest stable version): machines outside Azure with their extensions, applications,
 # license profiles and run commands, and the licenses, gateways and private link
 # scopes they share. Azure Service
-# Operator has none of it (docs/plan.md f118). 
+# Operator has none of it (docs/plan.md f118).
 # Owned by a resource group, our Machine and PrivateLinkScope; a Setting is an
 # extension resource of a machine. The agent on a machine connects it: making a
-# Machine installs no agent. Not here: networkConfigurations (in
-# 2025-01-13, gone from the versions since).
+# Machine installs no agent. A machine's network configuration is generated at
+# 2025-01-13, the only version that has it (f168).
 typeFilters:
+  - action: include
+    group: hybridcompute
+    version: v20250113
+    because: the only version with network configurations (docs/plan.md f168)
   - action: include
     group: hybridcompute
     version: v20260901
@@ -125,3 +129,11 @@ groupModelConfiguration:
     PrivateEndpointProperty:
       Id:
         $referenceType: arm # the private endpoint's ARM ID
+  2025-01-13:
+    # The private link scope an Arc machine uses. Only this version has it (f168).
+    Machines_NetworkConfiguration:
+      $exportAs: MachinesNetworkConfiguration
+      $supportedFrom: v0.1.0
+    NetworkConfigurationProperties:
+      NetworkConfigurationScopeId:
+        $referenceType: simple # the scope's own GUID

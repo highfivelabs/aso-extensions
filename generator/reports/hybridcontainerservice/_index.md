@@ -10,8 +10,10 @@ no_list: true
 
 | Resource                                          | ARM Version | CRD Version | Supported From | Sample |
 |---------------------------------------------------|-------------|-------------|----------------|--------|
+| KubernetesVersion                                 | 2024-01-01  | v20240101   | v0.1.0         | -      |
 | ProvisionedClusterInstance                        | 2024-01-01  | v20240101   | v0.1.0         | -      |
 | ProvisionedClusterInstancesAgentPool              | 2024-01-01  | v20240101   | v0.1.0         | -      |
 | ProvisionedClusterInstancesHybridIdentityMetadata | 2024-01-01  | v20240101   | v0.1.0         | -      |
+| Skus                                              | 2024-01-01  | v20240101   | v0.1.0         | -      |
 | VirtualNetwork                                    | 2024-01-01  | v20240101   | v0.1.0         | -      |
 

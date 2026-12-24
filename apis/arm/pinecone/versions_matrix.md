@@ -1,0 +1,34 @@
+| Type Definitions in package "pinecone"               | v20241022preview |
+|------------------------------------------------------|------------------|
+| APIVersion                                           | v20241022preview |
+| AzureResourceManagerResourceProvisioningState_STATUS | v20241022preview |
+| LiftrBaseEmail                                       | v20241022preview |
+| LiftrBaseMarketplaceDetails                          | v20241022preview |
+| LiftrBaseMarketplaceDetails_STATUS                   | v20241022preview |
+| LiftrBaseMarketplaceSubscriptionStatus_STATUS        | v20241022preview |
+| LiftrBaseOfferDetails                                | v20241022preview |
+| LiftrBaseOfferDetails_STATUS                         | v20241022preview |
+| LiftrBaseSingleSignOnPropertiesV2                    | v20241022preview |
+| LiftrBaseSingleSignOnPropertiesV2_STATUS             | v20241022preview |
+| LiftrBaseSingleSignOnStates                          | v20241022preview |
+| LiftrBaseSingleSignOnStates_STATUS                   | v20241022preview |
+| LiftrBaseSingleSignOnType                            | v20241022preview |
+| LiftrBaseSingleSignOnType_STATUS                     | v20241022preview |
+| LiftrBaseUserDetails                                 | v20241022preview |
+| LiftrBaseUserDetails_STATUS                          | v20241022preview |
+| ManagedServiceIdentity                               | v20241022preview |
+| ManagedServiceIdentityType                           | v20241022preview |
+| ManagedServiceIdentityType_STATUS                    | v20241022preview |
+| ManagedServiceIdentity_STATUS                        | v20241022preview |
+| Organization                                         | v20241022preview |
+| OrganizationProperties                               | v20241022preview |
+| OrganizationProperties_STATUS                        | v20241022preview |
+| Organization_STATUS                                  | v20241022preview |
+| Organization_Spec                                    | v20241022preview |
+| PartnerProperties                                    | v20241022preview |
+| PartnerProperties_STATUS                             | v20241022preview |
+| SystemData_CreatedByType_STATUS                      | v20241022preview |
+| SystemData_LastModifiedByType_STATUS                 | v20241022preview |
+| SystemData_STATUS                                    | v20241022preview |
+| UserAssignedIdentityDetails                          | v20241022preview |
+| UserAssignedIdentity_STATUS                          | v20241022preview |

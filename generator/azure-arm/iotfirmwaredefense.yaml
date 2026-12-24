@@ -1,0 +1,27 @@
+# Firmware analysis (Microsoft.IoTFirmwareDefense, 2025-08-02, the newest
+# stable version): workspaces and firmware
+# images. Azure Service Operator has none of it (docs/plan.md f137).
+# Owned by a resource group and our Workspace.
+typeFilters:
+  - action: include
+    group: iotfirmwaredefense
+    version: v20250802
+    because: the newest stable version
+  - action: prune
+    group: iotfirmwaredefense
+    because: every other version is left alone
+typeTransformers:
+  - group: iotfirmwaredefense
+    version: v20250802
+    name: FirmwareProperties
+    property: Status;StatusMessages
+    remove: true
+    because: set by Azure; should be marked readOnly
+groupModelConfiguration:
+  2025-08-02:
+    Workspace:
+      $exportAs: Workspace
+      $supportedFrom: v0.1.0
+    Workspaces_Firmware:
+      $exportAs: WorkspacesFirmware
+      $supportedFrom: v0.1.0

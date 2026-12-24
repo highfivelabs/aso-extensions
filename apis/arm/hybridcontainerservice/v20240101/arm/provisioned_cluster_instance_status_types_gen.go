@@ -24,15 +24,6 @@ type ProvisionedClusterInstance_STATUS struct {
 	Type *string `json:"type,omitempty"`
 }
 
-// Extended location pointing to the underlying infrastructure
-type ExtendedLocation_STATUS struct {
-	// Name: ARM Id of the extended location.
-	Name *string `json:"name,omitempty"`
-
-	// Type: The extended location type. Allowed value: 'CustomLocation'
-	Type *ExtendedLocation_Type_STATUS `json:"type,omitempty"`
-}
-
 // Properties of the provisioned cluster.
 type ProvisionedClusterProperties_STATUS struct {
 	// AgentPoolProfiles: The agent pool properties for the provisioned cluster.
@@ -73,27 +64,6 @@ type ProvisionedClusterProperties_STATUS struct {
 	StorageProfile *StorageProfile_STATUS `json:"storageProfile,omitempty"`
 }
 
-// Metadata pertaining to creation and last modification of the resource.
-type SystemData_STATUS struct {
-	// CreatedAt: The timestamp of resource creation (UTC).
-	CreatedAt *string `json:"createdAt,omitempty"`
-
-	// CreatedBy: The identity that created the resource.
-	CreatedBy *string `json:"createdBy,omitempty"`
-
-	// CreatedByType: The type of identity that created the resource.
-	CreatedByType *SystemData_CreatedByType_STATUS `json:"createdByType,omitempty"`
-
-	// LastModifiedAt: The timestamp of resource last modification (UTC)
-	LastModifiedAt *string `json:"lastModifiedAt,omitempty"`
-
-	// LastModifiedBy: The identity that last modified the resource.
-	LastModifiedBy *string `json:"lastModifiedBy,omitempty"`
-
-	// LastModifiedByType: The type of identity that last modified the resource.
-	LastModifiedByType *SystemData_LastModifiedByType_STATUS `json:"lastModifiedByType,omitempty"`
-}
-
 // The profile for the underlying cloud infrastructure provider for the provisioned cluster.
 type CloudProviderProfile_STATUS struct {
 	// InfraNetworkProfile: The profile for the infrastructure networks used by the provisioned cluster
@@ -116,15 +86,6 @@ type ControlPlaneProfile_STATUS struct {
 
 	// VmSize: VM sku size of the control plane nodes
 	VmSize *string `json:"vmSize,omitempty"`
-}
-
-type ExtendedLocation_Type_STATUS string
-
-const ExtendedLocation_Type_STATUS_CustomLocation = ExtendedLocation_Type_STATUS("CustomLocation")
-
-// Mapping from string to ExtendedLocation_Type_STATUS
-var extendedLocation_Type_STATUS_Values = map[string]ExtendedLocation_Type_STATUS{
-	"customlocation": ExtendedLocation_Type_STATUS_CustomLocation,
 }
 
 // SSH profile for control plane and nodepool VMs of the provisioned cluster.
@@ -268,34 +229,6 @@ type ProvisionedClusterProperties_Status_STATUS struct {
 	ErrorMessage *string `json:"errorMessage,omitempty"`
 }
 
-// Provisioning state of the resource
-type ProvisioningState_STATUS string
-
-const (
-	ProvisioningState_STATUS_Accepted  = ProvisioningState_STATUS("Accepted")
-	ProvisioningState_STATUS_Canceled  = ProvisioningState_STATUS("Canceled")
-	ProvisioningState_STATUS_Creating  = ProvisioningState_STATUS("Creating")
-	ProvisioningState_STATUS_Deleting  = ProvisioningState_STATUS("Deleting")
-	ProvisioningState_STATUS_Failed    = ProvisioningState_STATUS("Failed")
-	ProvisioningState_STATUS_Pending   = ProvisioningState_STATUS("Pending")
-	ProvisioningState_STATUS_Succeeded = ProvisioningState_STATUS("Succeeded")
-	ProvisioningState_STATUS_Updating  = ProvisioningState_STATUS("Updating")
-	ProvisioningState_STATUS_Upgrading = ProvisioningState_STATUS("Upgrading")
-)
-
-// Mapping from string to ProvisioningState_STATUS
-var provisioningState_STATUS_Values = map[string]ProvisioningState_STATUS{
-	"accepted":  ProvisioningState_STATUS_Accepted,
-	"canceled":  ProvisioningState_STATUS_Canceled,
-	"creating":  ProvisioningState_STATUS_Creating,
-	"deleting":  ProvisioningState_STATUS_Deleting,
-	"failed":    ProvisioningState_STATUS_Failed,
-	"pending":   ProvisioningState_STATUS_Pending,
-	"succeeded": ProvisioningState_STATUS_Succeeded,
-	"updating":  ProvisioningState_STATUS_Updating,
-	"upgrading": ProvisioningState_STATUS_Upgrading,
-}
-
 // The storage configuration profile for the provisioned cluster.
 type StorageProfile_STATUS struct {
 	// NfsCsiDriver: NFS CSI Driver settings for the storage profile.
@@ -303,40 +236,6 @@ type StorageProfile_STATUS struct {
 
 	// SmbCsiDriver: SMB CSI Driver settings for the storage profile.
 	SmbCsiDriver *StorageProfileSmbCSIDriver_STATUS `json:"smbCsiDriver,omitempty"`
-}
-
-type SystemData_CreatedByType_STATUS string
-
-const (
-	SystemData_CreatedByType_STATUS_Application     = SystemData_CreatedByType_STATUS("Application")
-	SystemData_CreatedByType_STATUS_Key             = SystemData_CreatedByType_STATUS("Key")
-	SystemData_CreatedByType_STATUS_ManagedIdentity = SystemData_CreatedByType_STATUS("ManagedIdentity")
-	SystemData_CreatedByType_STATUS_User            = SystemData_CreatedByType_STATUS("User")
-)
-
-// Mapping from string to SystemData_CreatedByType_STATUS
-var systemData_CreatedByType_STATUS_Values = map[string]SystemData_CreatedByType_STATUS{
-	"application":     SystemData_CreatedByType_STATUS_Application,
-	"key":             SystemData_CreatedByType_STATUS_Key,
-	"managedidentity": SystemData_CreatedByType_STATUS_ManagedIdentity,
-	"user":            SystemData_CreatedByType_STATUS_User,
-}
-
-type SystemData_LastModifiedByType_STATUS string
-
-const (
-	SystemData_LastModifiedByType_STATUS_Application     = SystemData_LastModifiedByType_STATUS("Application")
-	SystemData_LastModifiedByType_STATUS_Key             = SystemData_LastModifiedByType_STATUS("Key")
-	SystemData_LastModifiedByType_STATUS_ManagedIdentity = SystemData_LastModifiedByType_STATUS("ManagedIdentity")
-	SystemData_LastModifiedByType_STATUS_User            = SystemData_LastModifiedByType_STATUS("User")
-)
-
-// Mapping from string to SystemData_LastModifiedByType_STATUS
-var systemData_LastModifiedByType_STATUS_Values = map[string]SystemData_LastModifiedByType_STATUS{
-	"application":     SystemData_LastModifiedByType_STATUS_Application,
-	"key":             SystemData_LastModifiedByType_STATUS_Key,
-	"managedidentity": SystemData_LastModifiedByType_STATUS_ManagedIdentity,
-	"user":            SystemData_LastModifiedByType_STATUS_User,
 }
 
 // The status profile of the addons and other kubernetes components

@@ -15,6 +15,10 @@
 typeFilters:
   - action: include
     group: logic
+    version: v20260401preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f164)
+  - action: include
+    group: logic
     version: v20190501
     because: the newest stable version
   - action: prune
@@ -125,3 +129,8 @@ groupModelConfiguration:
     AssemblyProperties:
       AssemblyPublicKeyToken:
         $importSecretMode: never # the public key token of a strong-named assembly, public by design
+  2026-04-01-preview:
+    # Automation projects. Preview only (f164).
+    AutomationProject:
+      $exportAs: AutomationProject
+      $supportedFrom: v0.1.0

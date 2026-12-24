@@ -8505,11 +8505,11 @@ func (details *UserAssignedIdentityDetails) AssignProperties_To_UserAssignedIden
 type VMAttributeMinMaxDouble struct {
 	// +kubebuilder:validation:Minimum=0
 	// Max: Maximum value. Double.MaxValue(1.7976931348623157E+308)
-	Max *int `json:"max,omitempty"`
+	Max *float64 `json:"max,omitempty"`
 
 	// +kubebuilder:validation:Minimum=0
 	// Min: Minimum value. default 0. Double.MinValue()
-	Min *int `json:"min,omitempty"`
+	Min *float64 `json:"min,omitempty"`
 }
 
 var _ genruntime.ARMTransformer = &VMAttributeMinMaxDouble{}
@@ -8567,10 +8567,20 @@ func (double *VMAttributeMinMaxDouble) PopulateFromARM(owner genruntime.Arbitrar
 func (double *VMAttributeMinMaxDouble) AssignProperties_From_VMAttributeMinMaxDouble(source *storage.VMAttributeMinMaxDouble) error {
 
 	// Max
-	double.Max = genruntime.ClonePointerToInt(source.Max)
+	if source.Max != nil {
+		max := *source.Max
+		double.Max = &max
+	} else {
+		double.Max = nil
+	}
 
 	// Min
-	double.Min = genruntime.ClonePointerToInt(source.Min)
+	if source.Min != nil {
+		min := *source.Min
+		double.Min = &min
+	} else {
+		double.Min = nil
+	}
 
 	// No error
 	return nil
@@ -8582,10 +8592,20 @@ func (double *VMAttributeMinMaxDouble) AssignProperties_To_VMAttributeMinMaxDoub
 	propertyBag := genruntime.NewPropertyBag()
 
 	// Max
-	destination.Max = genruntime.ClonePointerToInt(double.Max)
+	if double.Max != nil {
+		max := *double.Max
+		destination.Max = &max
+	} else {
+		destination.Max = nil
+	}
 
 	// Min
-	destination.Min = genruntime.ClonePointerToInt(double.Min)
+	if double.Min != nil {
+		min := *double.Min
+		destination.Min = &min
+	} else {
+		destination.Min = nil
+	}
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
@@ -8603,7 +8623,7 @@ func (double *VMAttributeMinMaxDouble) Initialize_From_VMAttributeMinMaxDouble_S
 
 	// Max
 	if source.Max != nil {
-		max := genruntime.GetIntFromFloat(*source.Max)
+		max := *source.Max
 		double.Max = &max
 	} else {
 		double.Max = nil
@@ -8611,7 +8631,7 @@ func (double *VMAttributeMinMaxDouble) Initialize_From_VMAttributeMinMaxDouble_S
 
 	// Min
 	if source.Min != nil {
-		min := genruntime.GetIntFromFloat(*source.Min)
+		min := *source.Min
 		double.Min = &min
 	} else {
 		double.Min = nil

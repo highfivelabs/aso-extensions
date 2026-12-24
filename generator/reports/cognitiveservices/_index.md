@@ -29,6 +29,7 @@ no_list: true
 | AccountsRaiTopic                            | 2026-09-01  | v20260901   | v0.1.0         | -      |
 | CommitmentPlan                              | 2025-06-01  | v20250601   | v0.1.0         | -      |
 | CommitmentPlansAccountAssociation           | 2025-06-01  | v20250601   | v0.1.0         | -      |
+| QuotaTier                                   | 2026-09-01  | v20260901   | v0.1.0         | -      |
 | RaiExternalSafetyProvider                   | 2026-09-01  | v20260901   | v0.1.0         | -      |
 | RaiPolicy                                   | 2026-09-01  | v20260901   | v0.1.0         | -      |
 

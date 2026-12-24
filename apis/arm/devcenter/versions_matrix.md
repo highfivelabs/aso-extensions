@@ -1,145 +1,171 @@
-| Type Definitions in package "devcenter"                                   | v20250201 |
-|---------------------------------------------------------------------------|-----------|
-| APIVersion                                                                | v20250201 |
-| AttachedNetworkConnectionProperties                                       | v20250201 |
-| AttachedNetworkConnectionProperties_STATUS                                | v20250201 |
-| CatalogItemSyncEnableStatus                                               | v20250201 |
-| CatalogItemSyncEnableStatus_STATUS                                        | v20250201 |
-| CatalogItemType                                                           | v20250201 |
-| CatalogItemType_STATUS                                                    | v20250201 |
-| CatalogProperties                                                         | v20250201 |
-| CatalogProperties_ConnectionState_STATUS                                  | v20250201 |
-| CatalogProperties_STATUS                                                  | v20250201 |
-| CatalogProperties_SyncState_STATUS                                        | v20250201 |
-| CatalogProperties_SyncType                                                | v20250201 |
-| CatalogProperties_SyncType_STATUS                                         | v20250201 |
-| CatalogResourceValidationStatus_STATUS                                    | v20250201 |
-| CustomerManagedKeyEncryption                                              | v20250201 |
-| CustomerManagedKeyEncryption_KeyEncryptionKeyIdentity                     | v20250201 |
-| CustomerManagedKeyEncryption_KeyEncryptionKeyIdentity_IdentityType        | v20250201 |
-| CustomerManagedKeyEncryption_KeyEncryptionKeyIdentity_IdentityType_STATUS | v20250201 |
-| CustomerManagedKeyEncryption_KeyEncryptionKeyIdentity_STATUS              | v20250201 |
-| CustomerManagedKeyEncryption_STATUS                                       | v20250201 |
-| DevBoxDefinitionProperties                                                | v20250201 |
-| DevBoxDefinitionProperties_STATUS                                         | v20250201 |
-| DevBoxProvisioningSettings                                                | v20250201 |
-| DevBoxProvisioningSettings_STATUS                                         | v20250201 |
-| DevCenter                                                                 | v20250201 |
-| DevCenterNetworkSettings                                                  | v20250201 |
-| DevCenterNetworkSettings_STATUS                                           | v20250201 |
-| DevCenterProjectCatalogSettings                                           | v20250201 |
-| DevCenterProjectCatalogSettings_STATUS                                    | v20250201 |
-| DevCenterProperties                                                       | v20250201 |
-| DevCenterProperties_STATUS                                                | v20250201 |
-| DevCenterResourceType                                                     | v20250201 |
-| DevCenterResourceType_STATUS                                              | v20250201 |
-| DevCenter_STATUS                                                          | v20250201 |
-| DevCenter_Spec                                                            | v20250201 |
-| DevCentersAttachedNetwork                                                 | v20250201 |
-| DevCentersAttachedNetwork_STATUS                                          | v20250201 |
-| DevCentersAttachedNetwork_Spec                                            | v20250201 |
-| DevCentersCatalog                                                         | v20250201 |
-| DevCentersCatalog_STATUS                                                  | v20250201 |
-| DevCentersCatalog_Spec                                                    | v20250201 |
-| DevCentersDevBoxDefinition                                                | v20250201 |
-| DevCentersDevBoxDefinition_STATUS                                         | v20250201 |
-| DevCentersDevBoxDefinition_Spec                                           | v20250201 |
-| DevCentersGallery                                                         | v20250201 |
-| DevCentersGallery_STATUS                                                  | v20250201 |
-| DevCentersGallery_Spec                                                    | v20250201 |
-| DevCentersProjectPolicy                                                   | v20250201 |
-| DevCentersProjectPolicy_STATUS                                            | v20250201 |
-| DevCentersProjectPolicy_Spec                                              | v20250201 |
-| DomainJoinType                                                            | v20250201 |
-| DomainJoinType_STATUS                                                     | v20250201 |
-| Encryption                                                                | v20250201 |
-| Encryption_STATUS                                                         | v20250201 |
-| GalleryProperties                                                         | v20250201 |
-| GalleryProperties_STATUS                                                  | v20250201 |
-| GitCatalog                                                                | v20250201 |
-| GitCatalog_STATUS                                                         | v20250201 |
-| HealthCheckStatus_STATUS                                                  | v20250201 |
-| HealthStatusDetail_STATUS                                                 | v20250201 |
-| HealthStatus_STATUS                                                       | v20250201 |
-| HibernateSupport                                                          | v20250201 |
-| HibernateSupport_STATUS                                                   | v20250201 |
-| ImageReference                                                            | v20250201 |
-| ImageReference_STATUS                                                     | v20250201 |
-| ImageValidationErrorDetails_STATUS                                        | v20250201 |
-| ImageValidationStatus_STATUS                                              | v20250201 |
-| InstallAzureMonitorAgentEnableStatus                                      | v20250201 |
-| InstallAzureMonitorAgentEnableStatus_STATUS                               | v20250201 |
-| LicenseType                                                               | v20250201 |
-| LicenseType_STATUS                                                        | v20250201 |
-| LocalAdminStatus                                                          | v20250201 |
-| LocalAdminStatus_STATUS                                                   | v20250201 |
-| ManagedServiceIdentity                                                    | v20250201 |
-| ManagedServiceIdentityType                                                | v20250201 |
-| ManagedServiceIdentityType_STATUS                                         | v20250201 |
-| ManagedServiceIdentity_STATUS                                             | v20250201 |
-| MicrosoftHostedNetworkEnableStatus                                        | v20250201 |
-| MicrosoftHostedNetworkEnableStatus_STATUS                                 | v20250201 |
-| NetworkConnection                                                         | v20250201 |
-| NetworkConnection_STATUS                                                  | v20250201 |
-| NetworkConnection_Spec                                                    | v20250201 |
-| NetworkProperties                                                         | v20250201 |
-| NetworkProperties_STATUS                                                  | v20250201 |
-| PolicyAction                                                              | v20250201 |
-| PolicyAction_STATUS                                                       | v20250201 |
-| PoolDevBoxDefinition                                                      | v20250201 |
-| PoolDevBoxDefinitionType                                                  | v20250201 |
-| PoolDevBoxDefinitionType_STATUS                                           | v20250201 |
-| PoolDevBoxDefinition_STATUS                                               | v20250201 |
-| PoolProperties                                                            | v20250201 |
-| PoolProperties_STATUS                                                     | v20250201 |
-| Project                                                                   | v20250201 |
-| ProjectCatalogSettings                                                    | v20250201 |
-| ProjectCatalogSettings_STATUS                                             | v20250201 |
-| ProjectPolicyProperties                                                   | v20250201 |
-| ProjectPolicyProperties_STATUS                                            | v20250201 |
-| ProjectProperties                                                         | v20250201 |
-| ProjectProperties_STATUS                                                  | v20250201 |
-| Project_STATUS                                                            | v20250201 |
-| Project_Spec                                                              | v20250201 |
-| ProjectsCatalog                                                           | v20250201 |
-| ProjectsCatalog_STATUS                                                    | v20250201 |
-| ProjectsCatalog_Spec                                                      | v20250201 |
-| ProjectsPool                                                              | v20250201 |
-| ProjectsPool_STATUS                                                       | v20250201 |
-| ProjectsPool_Spec                                                         | v20250201 |
-| ProjectsPoolsSchedule                                                     | v20250201 |
-| ProjectsPoolsSchedule_STATUS                                              | v20250201 |
-| ProjectsPoolsSchedule_Spec                                                | v20250201 |
-| ProvisioningState_STATUS                                                  | v20250201 |
-| ResourcePolicy                                                            | v20250201 |
-| ResourcePolicy_STATUS                                                     | v20250201 |
-| ScheduleEnableStatus                                                      | v20250201 |
-| ScheduleEnableStatus_STATUS                                               | v20250201 |
-| ScheduleProperties                                                        | v20250201 |
-| ScheduleProperties_STATUS                                                 | v20250201 |
-| ScheduledFrequency                                                        | v20250201 |
-| ScheduledFrequency_STATUS                                                 | v20250201 |
-| ScheduledType                                                             | v20250201 |
-| ScheduledType_STATUS                                                      | v20250201 |
-| SingleSignOnStatus                                                        | v20250201 |
-| SingleSignOnStatus_STATUS                                                 | v20250201 |
-| Sku                                                                       | v20250201 |
-| SkuTier                                                                   | v20250201 |
-| SkuTier_STATUS                                                            | v20250201 |
-| Sku_STATUS                                                                | v20250201 |
-| StopOnDisconnectConfiguration                                             | v20250201 |
-| StopOnDisconnectConfiguration_STATUS                                      | v20250201 |
-| StopOnDisconnectEnableStatus                                              | v20250201 |
-| StopOnDisconnectEnableStatus_STATUS                                       | v20250201 |
-| StopOnNoConnectConfiguration                                              | v20250201 |
-| StopOnNoConnectConfiguration_STATUS                                       | v20250201 |
-| StopOnNoConnectEnableStatus                                               | v20250201 |
-| StopOnNoConnectEnableStatus_STATUS                                        | v20250201 |
-| SyncStats_STATUS                                                          | v20250201 |
-| SystemData_CreatedByType_STATUS                                           | v20250201 |
-| SystemData_LastModifiedByType_STATUS                                      | v20250201 |
-| SystemData_STATUS                                                         | v20250201 |
-| UserAssignedIdentityDetails                                               | v20250201 |
-| UserAssignedIdentity_STATUS                                               | v20250201 |
-| VirtualNetworkType                                                        | v20250201 |
-| VirtualNetworkType_STATUS                                                 | v20250201 |
+| Type Definitions in package "devcenter"                                   | v20250201 | v20260101preview |
+|---------------------------------------------------------------------------|-----------|------------------|
+| APIVersion                                                                | v20250201 | v20260101preview |
+| AttachedNetworkConnectionProperties                                       | v20250201 |                  |
+| AttachedNetworkConnectionProperties_STATUS                                | v20250201 |                  |
+| CatalogItemSyncEnableStatus                                               | v20250201 |                  |
+| CatalogItemSyncEnableStatus_STATUS                                        | v20250201 |                  |
+| CatalogItemType                                                           | v20250201 |                  |
+| CatalogItemType_STATUS                                                    | v20250201 |                  |
+| CatalogProperties                                                         | v20250201 |                  |
+| CatalogProperties_ConnectionState_STATUS                                  | v20250201 |                  |
+| CatalogProperties_STATUS                                                  | v20250201 |                  |
+| CatalogProperties_SyncState_STATUS                                        | v20250201 |                  |
+| CatalogProperties_SyncType                                                | v20250201 |                  |
+| CatalogProperties_SyncType_STATUS                                         | v20250201 |                  |
+| CatalogResourceValidationStatus_STATUS                                    | v20250201 |                  |
+| CmkIdentityType                                                           |           | v20260101preview |
+| CmkIdentityType_STATUS                                                    |           | v20260101preview |
+| CustomerManagedKeyEncryption                                              | v20250201 |                  |
+| CustomerManagedKeyEncryption_KeyEncryptionKeyIdentity                     | v20250201 |                  |
+| CustomerManagedKeyEncryption_KeyEncryptionKeyIdentity_IdentityType        | v20250201 |                  |
+| CustomerManagedKeyEncryption_KeyEncryptionKeyIdentity_IdentityType_STATUS | v20250201 |                  |
+| CustomerManagedKeyEncryption_KeyEncryptionKeyIdentity_STATUS              | v20250201 |                  |
+| CustomerManagedKeyEncryption_STATUS                                       | v20250201 |                  |
+| DevBoxDefinitionProperties                                                | v20250201 |                  |
+| DevBoxDefinitionProperties_STATUS                                         | v20250201 |                  |
+| DevBoxProvisioningSettings                                                | v20250201 |                  |
+| DevBoxProvisioningSettings_STATUS                                         | v20250201 |                  |
+| DevCenter                                                                 | v20250201 |                  |
+| DevCenterEncryptionSetProperties                                          |           | v20260101preview |
+| DevCenterEncryptionSetProperties_STATUS                                   |           | v20260101preview |
+| DevCenterNetworkSettings                                                  | v20250201 |                  |
+| DevCenterNetworkSettings_STATUS                                           | v20250201 |                  |
+| DevCenterProjectCatalogSettings                                           | v20250201 |                  |
+| DevCenterProjectCatalogSettings_STATUS                                    | v20250201 |                  |
+| DevCenterProperties                                                       | v20250201 |                  |
+| DevCenterProperties_STATUS                                                | v20250201 |                  |
+| DevCenterResourceType                                                     | v20250201 |                  |
+| DevCenterResourceType_STATUS                                              | v20250201 |                  |
+| DevCenter_STATUS                                                          | v20250201 |                  |
+| DevCenter_Spec                                                            | v20250201 |                  |
+| DevCentersAttachedNetwork                                                 | v20250201 |                  |
+| DevCentersAttachedNetwork_STATUS                                          | v20250201 |                  |
+| DevCentersAttachedNetwork_Spec                                            | v20250201 |                  |
+| DevCentersCatalog                                                         | v20250201 |                  |
+| DevCentersCatalog_STATUS                                                  | v20250201 |                  |
+| DevCentersCatalog_Spec                                                    | v20250201 |                  |
+| DevCentersDevBoxDefinition                                                | v20250201 |                  |
+| DevCentersDevBoxDefinition_STATUS                                         | v20250201 |                  |
+| DevCentersDevBoxDefinition_Spec                                           | v20250201 |                  |
+| DevCentersEncryptionSet                                                   |           | v20260101preview |
+| DevCentersEncryptionSet_STATUS                                            |           | v20260101preview |
+| DevCentersEncryptionSet_Spec                                              |           | v20260101preview |
+| DevCentersEnvironmentType                                                 | v20250201 |                  |
+| DevCentersEnvironmentType_STATUS                                          | v20250201 |                  |
+| DevCentersEnvironmentType_Spec                                            | v20250201 |                  |
+| DevCentersGallery                                                         | v20250201 |                  |
+| DevCentersGallery_STATUS                                                  | v20250201 |                  |
+| DevCentersGallery_Spec                                                    | v20250201 |                  |
+| DevCentersProjectPolicy                                                   | v20250201 |                  |
+| DevCentersProjectPolicy_STATUS                                            | v20250201 |                  |
+| DevCentersProjectPolicy_Spec                                              | v20250201 |                  |
+| DevboxDisksEncryptionEnableStatus                                         |           | v20260101preview |
+| DevboxDisksEncryptionEnableStatus_STATUS                                  |           | v20260101preview |
+| DomainJoinType                                                            | v20250201 |                  |
+| DomainJoinType_STATUS                                                     | v20250201 |                  |
+| Encryption                                                                | v20250201 |                  |
+| Encryption_STATUS                                                         | v20250201 |                  |
+| EnvironmentRole_STATUS                                                    | v20250201 |                  |
+| EnvironmentTypeEnableStatus                                               | v20250201 |                  |
+| EnvironmentTypeEnableStatus_STATUS                                        | v20250201 |                  |
+| EnvironmentTypeProperties                                                 | v20250201 |                  |
+| EnvironmentTypeProperties_STATUS                                          | v20250201 |                  |
+| GalleryProperties                                                         | v20250201 |                  |
+| GalleryProperties_STATUS                                                  | v20250201 |                  |
+| GitCatalog                                                                | v20250201 |                  |
+| GitCatalog_STATUS                                                         | v20250201 |                  |
+| HealthCheckStatus_STATUS                                                  | v20250201 |                  |
+| HealthStatusDetail_STATUS                                                 | v20250201 |                  |
+| HealthStatus_STATUS                                                       | v20250201 |                  |
+| HibernateSupport                                                          | v20250201 |                  |
+| HibernateSupport_STATUS                                                   | v20250201 |                  |
+| ImageReference                                                            | v20250201 |                  |
+| ImageReference_STATUS                                                     | v20250201 |                  |
+| ImageValidationErrorDetails_STATUS                                        | v20250201 |                  |
+| ImageValidationStatus_STATUS                                              | v20250201 |                  |
+| InstallAzureMonitorAgentEnableStatus                                      | v20250201 |                  |
+| InstallAzureMonitorAgentEnableStatus_STATUS                               | v20250201 |                  |
+| KeyEncryptionKeyIdentityUpdate                                            |           | v20260101preview |
+| KeyEncryptionKeyIdentityUpdate_STATUS                                     |           | v20260101preview |
+| LicenseType                                                               | v20250201 |                  |
+| LicenseType_STATUS                                                        | v20250201 |                  |
+| LocalAdminStatus                                                          | v20250201 |                  |
+| LocalAdminStatus_STATUS                                                   | v20250201 |                  |
+| ManagedServiceIdentity                                                    | v20250201 | v20260101preview |
+| ManagedServiceIdentityType                                                | v20250201 | v20260101preview |
+| ManagedServiceIdentityType_STATUS                                         | v20250201 | v20260101preview |
+| ManagedServiceIdentity_STATUS                                             | v20250201 | v20260101preview |
+| MicrosoftHostedNetworkEnableStatus                                        | v20250201 |                  |
+| MicrosoftHostedNetworkEnableStatus_STATUS                                 | v20250201 |                  |
+| NetworkConnection                                                         | v20250201 |                  |
+| NetworkConnection_STATUS                                                  | v20250201 |                  |
+| NetworkConnection_Spec                                                    | v20250201 |                  |
+| NetworkProperties                                                         | v20250201 |                  |
+| NetworkProperties_STATUS                                                  | v20250201 |                  |
+| PolicyAction                                                              | v20250201 |                  |
+| PolicyAction_STATUS                                                       | v20250201 |                  |
+| PoolDevBoxDefinition                                                      | v20250201 |                  |
+| PoolDevBoxDefinitionType                                                  | v20250201 |                  |
+| PoolDevBoxDefinitionType_STATUS                                           | v20250201 |                  |
+| PoolDevBoxDefinition_STATUS                                               | v20250201 |                  |
+| PoolProperties                                                            | v20250201 |                  |
+| PoolProperties_STATUS                                                     | v20250201 |                  |
+| Project                                                                   | v20250201 |                  |
+| ProjectCatalogSettings                                                    | v20250201 |                  |
+| ProjectCatalogSettings_STATUS                                             | v20250201 |                  |
+| ProjectEnvironmentTypeProperties                                          | v20250201 |                  |
+| ProjectEnvironmentTypeProperties_CreatorRoleAssignment_STATUS             | v20250201 |                  |
+| ProjectEnvironmentTypeProperties_STATUS                                   | v20250201 |                  |
+| ProjectPolicyProperties                                                   | v20250201 |                  |
+| ProjectPolicyProperties_STATUS                                            | v20250201 |                  |
+| ProjectProperties                                                         | v20250201 |                  |
+| ProjectProperties_STATUS                                                  | v20250201 |                  |
+| Project_STATUS                                                            | v20250201 |                  |
+| Project_Spec                                                              | v20250201 |                  |
+| ProjectsCatalog                                                           | v20250201 |                  |
+| ProjectsCatalog_STATUS                                                    | v20250201 |                  |
+| ProjectsCatalog_Spec                                                      | v20250201 |                  |
+| ProjectsEnvironmentType                                                   | v20250201 |                  |
+| ProjectsEnvironmentType_STATUS                                            | v20250201 |                  |
+| ProjectsEnvironmentType_Spec                                              | v20250201 |                  |
+| ProjectsPool                                                              | v20250201 |                  |
+| ProjectsPool_STATUS                                                       | v20250201 |                  |
+| ProjectsPool_Spec                                                         | v20250201 |                  |
+| ProjectsPoolsSchedule                                                     | v20250201 |                  |
+| ProjectsPoolsSchedule_STATUS                                              | v20250201 |                  |
+| ProjectsPoolsSchedule_Spec                                                | v20250201 |                  |
+| ProvisioningState_STATUS                                                  | v20250201 | v20260101preview |
+| ResourcePolicy                                                            | v20250201 |                  |
+| ResourcePolicy_STATUS                                                     | v20250201 |                  |
+| ScheduleEnableStatus                                                      | v20250201 |                  |
+| ScheduleEnableStatus_STATUS                                               | v20250201 |                  |
+| ScheduleProperties                                                        | v20250201 |                  |
+| ScheduleProperties_STATUS                                                 | v20250201 |                  |
+| ScheduledFrequency                                                        | v20250201 |                  |
+| ScheduledFrequency_STATUS                                                 | v20250201 |                  |
+| ScheduledType                                                             | v20250201 |                  |
+| ScheduledType_STATUS                                                      | v20250201 |                  |
+| SingleSignOnStatus                                                        | v20250201 |                  |
+| SingleSignOnStatus_STATUS                                                 | v20250201 |                  |
+| Sku                                                                       | v20250201 |                  |
+| SkuTier                                                                   | v20250201 |                  |
+| SkuTier_STATUS                                                            | v20250201 |                  |
+| Sku_STATUS                                                                | v20250201 |                  |
+| StopOnDisconnectConfiguration                                             | v20250201 |                  |
+| StopOnDisconnectConfiguration_STATUS                                      | v20250201 |                  |
+| StopOnDisconnectEnableStatus                                              | v20250201 |                  |
+| StopOnDisconnectEnableStatus_STATUS                                       | v20250201 |                  |
+| StopOnNoConnectConfiguration                                              | v20250201 |                  |
+| StopOnNoConnectConfiguration_STATUS                                       | v20250201 |                  |
+| StopOnNoConnectEnableStatus                                               | v20250201 |                  |
+| StopOnNoConnectEnableStatus_STATUS                                        | v20250201 |                  |
+| SyncStats_STATUS                                                          | v20250201 |                  |
+| SystemData_CreatedByType_STATUS                                           | v20250201 | v20260101preview |
+| SystemData_LastModifiedByType_STATUS                                      | v20250201 | v20260101preview |
+| SystemData_STATUS                                                         | v20250201 | v20260101preview |
+| UserAssignedIdentityDetails                                               | v20250201 | v20260101preview |
+| UserAssignedIdentity_STATUS                                               | v20250201 | v20260101preview |
+| UserRoleAssignment_STATUS                                                 | v20250201 |                  |
+| VirtualNetworkType                                                        | v20250201 |                  |
+| VirtualNetworkType_STATUS                                                 | v20250201 |                  |

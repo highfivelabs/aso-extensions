@@ -1,0 +1,29 @@
+# Azure Communication Services (Microsoft.Communication, 2026-03-18, the newest
+# stable version): SMTP usernames, and the addresses an email domain does not
+# write to. Azure Service Operator has the services and the domain and none of
+# these (docs/plan.md f149). Owned by the service's or the domain's ARM ID, as a
+# search service's links are, and by our suppression list.
+typeFilters:
+  - action: include
+    group: communication
+    version: v20260318
+    because: the newest stable version
+  - action: prune
+    group: communication
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-03-18:
+    CommunicationServices_SmtpUsername:
+      $exportAs: CommunicationServicesSmtpUsername
+      $supportedFrom: v0.1.0
+    EmailServices_Domains_SuppressionList:
+      $exportAs: EmailServicesDomainsSuppressionList
+      $supportedFrom: v0.1.0
+    EmailServices_Domains_SuppressionLists_SuppressionListAddress:
+      $exportAs: EmailServicesDomainsSuppressionListsAddress
+      $supportedFrom: v0.1.0
+    SmtpUsernameProperties:
+      EntraApplicationId:
+        $referenceType: simple # an application's identifier
+      TenantId:
+        $referenceType: simple # a tenant's identifier

@@ -1,0 +1,423 @@
+diff --git a/v2/internal/genericarmclient/generic_client.go b/v2/internal/genericarmclient/generic_client.go
+index 6d96e45..3d312c2 100644
+--- a/v2/internal/genericarmclient/generic_client.go
++++ b/v2/internal/genericarmclient/generic_client.go
+@@ -7,6 +7,7 @@ package genericarmclient
+ 
+ import (
+ 	"context"
++	"encoding/json"
+ 	"net/http"
+ 	"strings"
+ 	"time"
+@@ -390,6 +391,69 @@ func (client *GenericClient) getByIDHandleResponse(resp *http.Response, resource
+ 	return nil
+ }
+ 
++// GetFromListByID reads a resource that Azure returns only in the list of the resources of its type under its parent
++// (genruntime.ResourceOperationList). The error of a resource that is not in the list is one IsNotFoundError knows.
++// Modified by High Five Labs: new.
++func (client *GenericClient) GetFromListByID(
++	ctx context.Context,
++	resourceID string,
++	apiVersion string,
++	resource interface{},
++) (time.Duration, error) {
++	i := strings.LastIndex(resourceID, "/")
++	if i <= 0 || i == len(resourceID)-1 {
++		return zeroDuration, eris.Errorf("%q is not the ID of a resource in a list", resourceID)
++	}
++	containerID, name := resourceID[:i], resourceID[i+1:]
++
++	items, err := ListByContainerID[json.RawMessage](ctx, client, containerID, apiVersion)
++	if err != nil {
++		return zeroDuration, err
++	}
++
++	var found json.RawMessage
++	for _, item := range items {
++		// The name may be left out of a list's items, and the ID may spell the parents in another way.
++		var identity struct {
++			ID   string `json:"id"`
++			Name string `json:"name"`
++		}
++		if err := json.Unmarshal(item, &identity); err != nil {
++			return zeroDuration, eris.Wrapf(err, "reading an item of the list %q", containerID)
++		}
++		if !strings.EqualFold(identity.Name, name) &&
++			!strings.EqualFold(identity.ID[strings.LastIndex(identity.ID, "/")+1:], name) {
++			continue
++		}
++		// A subscription's list may hold the resources of its resource groups too.
++		if identity.ID != "" && !strings.EqualFold(resourceGroupOf(identity.ID), resourceGroupOf(resourceID)) {
++			continue
++		}
++		if found != nil {
++			return zeroDuration, eris.Errorf("the list %q has more than one resource called %q", containerID, name)
++		}
++		found = item
++	}
++
++	if found == nil {
++		return zeroDuration, &azcore.ResponseError{StatusCode: http.StatusNotFound, ErrorCode: "ResourceNotFound"}
++	}
++
++	return zeroDuration, json.Unmarshal(found, resource)
++}
++
++// resourceGroupOf is the name of the resource group in an ARM ID, empty where it has none.
++func resourceGroupOf(id string) string {
++	segments := strings.Split(id, "/")
++	for i := 0; i+1 < len(segments); i++ {
++		if strings.EqualFold(segments[i], "resourceGroups") {
++			return segments[i+1]
++		}
++	}
++
++	return ""
++}
++
+ // CheckExistenceByID - Heads a resource by ID.
+ // If the operation fails it returns the *CloudError error type.
+ func (client *GenericClient) CheckExistenceByID(
+diff --git a/v2/internal/genericarmclient/get_from_list_test.go b/v2/internal/genericarmclient/get_from_list_test.go
+new file mode 100644
+index 0000000..95dd30b
+--- /dev/null
++++ b/v2/internal/genericarmclient/get_from_list_test.go
+@@ -0,0 +1,63 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++package genericarmclient_test
++
++import (
++	"context"
++	"fmt"
++	"net/http"
++	"net/http/httptest"
++	"testing"
++
++	. "github.com/onsi/gomega"
++
++	"github.com/Azure/azure-service-operator/v2/internal/genericarmclient"
++)
++
++// Modified by High Five Labs: a resource Azure returns only in a list, on any page of it, by its name or its ID.
++func Test_GetFromListByID(t *testing.T) {
++	t.Parallel()
++	g := NewGomegaWithT(t)
++	ctx := context.Background()
++
++	const container = "/subscriptions/12345/resourceGroups/myrg/providers/Microsoft.Fake/parents/p/rules"
++	var server *httptest.Server
++	server = httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		g.Expect(r.Method).To(Equal(http.MethodGet))
++		g.Expect(r.URL.Path).To(Equal(container))
++		w.WriteHeader(http.StatusOK)
++		if r.URL.Query().Get("page") == "2" {
++			_, _ = fmt.Fprintf(w, `{"value":[{"name":null,"id":"/x%s/Second","color":"blue"},{"name":"twice"},{"name":"twice"},{"name":"elsewhere","id":"/subscriptions/12345/resourceGroups/other/providers/Microsoft.Fake/parents/p/rules/elsewhere"}]}`, container)
++			return
++		}
++		_, _ = fmt.Fprintf(w, `{"value":[{"name":"first","color":"red"}],"nextLink":"%s%s?page=2"}`, server.URL, container)
++	}))
++	defer server.Close()
++	client := postActionClient(g, server)
++
++	for name, color := range map[string]string{"first": "red", "FIRST": "red", "second": "blue"} {
++		var got struct {
++			Color string `json:"color"`
++		}
++		_, err := client.GetFromListByID(ctx, container+"/"+name, postActionAPIVersion, &got)
++		g.Expect(err).ToNot(HaveOccurred())
++		g.Expect(got.Color).To(Equal(color))
++	}
++
++	var ignored map[string]any
++	_, err := client.GetFromListByID(ctx, container+"/third", postActionAPIVersion, &ignored)
++	g.Expect(genericarmclient.IsNotFoundError(err)).To(BeTrue())
++	g.Expect(err.Error()).To(ContainSubstring("ResourceNotFound"))
++
++	// Another resource group's resource of the same name is not this one, though the list has it.
++	_, err = client.GetFromListByID(ctx, container+"/elsewhere", postActionAPIVersion, &ignored)
++	g.Expect(genericarmclient.IsNotFoundError(err)).To(BeTrue())
++
++	// Two of one name: not a guess.
++	_, err = client.GetFromListByID(ctx, container+"/twice", postActionAPIVersion, &ignored)
++	g.Expect(err).To(MatchError(ContainSubstring("more than one")))
++	g.Expect(genericarmclient.IsNotFoundError(err)).To(BeFalse())
++}
+diff --git a/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go b/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
+index 0636bd4..a1ea32f 100644
+--- a/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
++++ b/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
+@@ -469,7 +469,7 @@ func (r *azureDeploymentReconcilerInstance) BeginCreateOrUpdateResource(
+ 	// the read alone decides.
+ 	// Not for a kind created once: it gets here only when Azure has none, or
+ 	// has one that ended without success, which matches and is not made.
+-	if r.Differ != nil && !createdOnce && genruntime.ResourceOperationGet.IsSupportedBy(r.Obj) {
++	if r.Differ != nil && !createdOnce && canRead(r.Obj) {
+ 		hash, hashErr := bodyHash(armResource)
+ 		if hashErr != nil {
+ 			return ctrl.Result{}, hashErr
+@@ -577,6 +577,28 @@ func endedWithoutSuccess(state string) bool {
+ 	}
+ }
+ 
++// canRead is whether Azure returns the resource, on its own or in a list.
++// Modified by High Five Labs: new.
++func canRead(obj genruntime.SupportedResourceOperations) bool {
++	return genruntime.ResourceOperationGet.IsSupportedBy(obj) || genruntime.ResourceOperationList.IsSupportedBy(obj)
++}
++
++// read reads the resource with its GET, or from the list of its type when
++// Azure returns it only there.
++// Modified by High Five Labs: new.
++func (r *azureDeploymentReconcilerInstance) read(
++	ctx context.Context,
++	obj genruntime.SupportedResourceOperations,
++	id string,
++	apiVersion string,
++	resource any,
++) (time.Duration, error) {
++	if !genruntime.ResourceOperationGet.IsSupportedBy(obj) && genruntime.ResourceOperationList.IsSupportedBy(obj) {
++		return r.ARMConnection.Client().GetFromListByID(ctx, id, apiVersion, resource)
++	}
++	return r.ARMConnection.Client().GetByID(ctx, id, apiVersion, resource)
++}
++
+ // provisioningState is whether Azure has the resource, and the
+ // provisioningState it shows ("" for a kind without one).
+ // Modified by High Five Labs: new.
+@@ -586,7 +608,7 @@ func (r *azureDeploymentReconcilerInstance) provisioningState(ctx context.Contex
+ 			ProvisioningState string `json:"provisioningState"`
+ 		} `json:"properties"`
+ 	}{}
+-	if _, err := r.ARMConnection.Client().GetByID(ctx, armResource.GetID(), armResource.Spec().GetAPIVersion(), &live); err != nil {
++	if _, err := r.read(ctx, r.Obj, armResource.GetID(), armResource.Spec().GetAPIVersion(), &live); err != nil {
+ 		if genericarmclient.IsNotFoundError(err) {
+ 			return false, "", nil
+ 		}
+@@ -612,7 +634,7 @@ func (r *azureDeploymentReconcilerInstance) liveDiff(
+ 		return false, nil, eris.Wrapf(err, "reading the body of %q", armResource.GetID())
+ 	}
+ 	live := map[string]any{}
+-	if _, err = r.ARMConnection.Client().GetByID(ctx, armResource.GetID(), spec.GetAPIVersion(), &live); err != nil {
++	if _, err = r.read(ctx, r.Obj, armResource.GetID(), spec.GetAPIVersion(), &live); err != nil {
+ 		if genericarmclient.IsNotFoundError(err) {
+ 			return false, nil, nil
+ 		}
+@@ -629,7 +651,7 @@ func (r *azureDeploymentReconcilerInstance) observe(ctx context.Context) (Observ
+ 	if r.Differ == nil {
+ 		return ObserveResult{}, eris.Errorf("%s has no Differ; it cannot be observed", r.Obj.GetType())
+ 	}
+-	if !genruntime.ResourceOperationGet.IsSupportedBy(r.Obj) {
++	if !canRead(r.Obj) {
+ 		return ObserveResult{}, conditions.NewReadyConditionImpactingError(
+ 			eris.Errorf("%s has no GET in Azure; it cannot be observed", r.Obj.GetType()),
+ 			conditions.ConditionSeverityError, conditions.ReasonFailed)
+@@ -1073,9 +1095,9 @@ func (r *azureDeploymentReconcilerInstance) getStatus(
+ 	}
+ 
+ 	// Get the resource
+-	if genruntime.ResourceOperationGet.IsSupportedBy(obj) {
++	if canRead(obj) {
+ 		var retryAfter time.Duration
+-		retryAfter, err = r.ARMConnection.Client().GetByID(ctx, id, apiVersion, armStatus)
++		retryAfter, err = r.read(ctx, obj, id, apiVersion, armStatus)
+ 		if err != nil {
+ 			return nil, retryAfter, eris.Wrapf(err, "getting resource with ID: %q", id)
+ 		}
+diff --git a/v2/pkg/genruntime/base_types.go b/v2/pkg/genruntime/base_types.go
+index dff0290..704bef2 100644
+--- a/v2/pkg/genruntime/base_types.go
++++ b/v2/pkg/genruntime/base_types.go
+@@ -32,6 +32,10 @@ const (
+ 	ResourceOperationHead   = ResourceOperation("HEAD")
+ 	ResourceOperationPut    = ResourceOperation("PUT")
+ 	ResourceOperationDelete = ResourceOperation("DELETE")
++	// ResourceOperationList is supported by a resource that Azure returns only in the list of the resources of its
++	// type under its parent: it has a PUT and neither a GET nor a HEAD of its own.
++	// Modified by High Five Labs: new.
++	ResourceOperationList = ResourceOperation("LIST")
+ )
+ 
+ func (o ResourceOperation) IsSupportedBy(obj SupportedResourceOperations) bool {
+diff --git a/v2/tools/generator/internal/astmodel/resource_type.go b/v2/tools/generator/internal/astmodel/resource_type.go
+index 057947f..78846e4 100644
+--- a/v2/tools/generator/internal/astmodel/resource_type.go
++++ b/v2/tools/generator/internal/astmodel/resource_type.go
+@@ -41,6 +41,8 @@ const (
+ 	ResourceOperationHead   = ResourceOperation("HEAD")
+ 	ResourceOperationPut    = ResourceOperation("PUT")
+ 	ResourceOperationDelete = ResourceOperation("DELETE")
++	// Modified by High Five Labs: read from the list of the resources of its type.
++	ResourceOperationList = ResourceOperation("LIST")
+ )
+ 
+ // ResourceType represents a Kubernetes CRD resource which has both
+diff --git a/v2/tools/generator/internal/interfaces/kubernetes_resource_interface.go b/v2/tools/generator/internal/interfaces/kubernetes_resource_interface.go
+index cc6c610..ad74162 100644
+--- a/v2/tools/generator/internal/interfaces/kubernetes_resource_interface.go
++++ b/v2/tools/generator/internal/interfaces/kubernetes_resource_interface.go
+@@ -606,6 +606,8 @@ func getSupportedOperationsFunction(
+ 			genruntimeOpName = "ResourceOperationHead"
+ 		case astmodel.ResourceOperationDelete:
+ 			genruntimeOpName = "ResourceOperationDelete"
++		case astmodel.ResourceOperationList: // Modified by High Five Labs
++			genruntimeOpName = "ResourceOperationList"
+ 		default:
+ 			panic(fmt.Sprintf("unknown resource operation %s", op))
+ 		}
+diff --git a/v2/tools/generator/internal/jsonast/list_reads_test.go b/v2/tools/generator/internal/jsonast/list_reads_test.go
+new file mode 100644
+index 0000000..d8fcbe7
+--- /dev/null
++++ b/v2/tools/generator/internal/jsonast/list_reads_test.go
+@@ -0,0 +1,49 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++package jsonast
++
++import (
++	"encoding/json"
++	"testing"
++
++	. "github.com/onsi/gomega"
++
++	"github.com/go-openapi/spec"
++)
++
++// Modified by High Five Labs: a path with a PUT alone is read from the list of its siblings.
++//
++//nolint:paralleltest // sets environment variables
++func Test_GetOfListedItem_FindsTheItemsOfTheList(t *testing.T) {
++	g := NewGomegaWithT(t)
++	t.Setenv("ASO_GENERATOR_LIST_READS", "/databases/{databaseName}/policies/Default/rules/{ruleName}")
++
++	const rule = "/databases/{database}/Policies/Default/rules/{name}"
++	g.Expect(isListRead(rule)).To(BeTrue())
++	g.Expect(isListRead("/databases/{database}/policies/Default")).To(BeFalse())
++
++	var swagger spec.Swagger
++	g.Expect(json.Unmarshal([]byte(`{
++		"paths": {
++			"/databases/{databaseName}/policies/Default/rules": {"get": {"responses": {"200": {"schema": {"$ref": "#/definitions/RuleList"}}}}},
++			"/databases/{databaseName}/locks": {"get": {"responses": {"200": {"schema": {"$ref": "#/definitions/Lock"}}}}}
++		},
++		"definitions": {
++			"RuleList": {"properties": {"value": {"type": "array", "items": {"$ref": "#/definitions/Rule"}}}},
++			"Rule": {"type": "object"},
++			"Lock": {"type": "object"}
++		}
++	}`), &swagger)).To(Succeed())
++	extractor := SwaggerTypeExtractor{swagger: swagger}
++
++	get := extractor.getOfListedItem(rule)
++	g.Expect(get).ToNot(BeNil())
++	g.Expect(get.Responses.StatusCodeResponses[200].Schema.Ref.String()).To(Equal("#/definitions/Rule"))
++
++	// No list beside it, and one that is no list.
++	g.Expect(extractor.getOfListedItem("/databases/{database}/others/{name}")).To(BeNil())
++	g.Expect(extractor.getOfListedItem("/databases/{database}/locks/{name}")).To(BeNil())
++}
+diff --git a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
+index c294793..4ce866a 100644
+--- a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
++++ b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
+@@ -146,6 +146,15 @@ func (extractor *SwaggerTypeExtractor) ExtractResourceTypes(ctx context.Context,
+ 			op.Get = getOfAnyName(extractor.swagger.Paths.Paths, rawOperationPath)
+ 		}
+ 
++		// Modified by High Five Labs: a path listed in
++		// ASO_GENERATOR_LIST_READS that has a PUT and neither a GET nor a HEAD
++		// is read from the list of its siblings.
++		readFromList := false
++		if op.Put != nil && op.Get == nil && op.Head == nil && isListRead(rawOperationPath) {
++			op.Get = extractor.getOfListedItem(rawOperationPath)
++			readFromList = op.Get != nil
++		}
++
+ 		// a resource must have a PUT and one of GET or HEAD
+ 		if op.Put == nil || (op.Get == nil && op.Head == nil) {
+ 			continue
+@@ -166,6 +175,12 @@ func (extractor *SwaggerTypeExtractor) ExtractResourceTypes(ctx context.Context,
+ 		// for the operation
+ 		fullPutParameters := append(op.Parameters, op.Put.Parameters...)
+ 
++		supportedOperations := getSupportedOperations(op)
++		if readFromList {
++			supportedOperations.Remove(astmodel.ResourceOperationGet)
++			supportedOperations.Add(astmodel.ResourceOperationList)
++		}
++
+ 		nameParameterType := extractor.getNameParameterType(ctx, rawOperationPath, scanner, fullPutParameters)
+ 		operationPaths := extractor.expandAndCanonicalizePath(ctx, rawOperationPath, scanner, fullPutParameters)
+ 
+@@ -178,7 +193,7 @@ func (extractor *SwaggerTypeExtractor) ExtractResourceTypes(ctx context.Context,
+ 				statusSchema,
+ 				nameParameterType,
+ 				operationPath,
+-				getSupportedOperations(op),
++				supportedOperations,
+ 			)
+ 			if err != nil {
+ 				return err
+@@ -1342,6 +1357,52 @@ func getOfAnyName(paths map[string]spec.PathItem, rawOperationPath string) *spec
+ 	return nil
+ }
+ 
++// isListRead is whether rawOperationPath is one of the paths, separated by
++// commas, in ASO_GENERATOR_LIST_READS, the parameters' names and the case of a
++// path aside (Modified by High Five Labs).
++func isListRead(rawOperationPath string) bool {
++	for _, path := range strings.Split(os.Getenv("ASO_GENERATOR_LIST_READS"), ",") {
++		if path = strings.TrimSpace(path); path != "" && canonicalPath(path) == canonicalPath(rawOperationPath) {
++			return true
++		}
++	}
++
++	return false
++}
++
++// getOfListedItem is a GET that answers one item of the list at
++// rawOperationPath's parent, or nil when the spec has no such list. A spec may
++// have the PUT of dataMaskingPolicies/Default/rules/{name} and only the GET of
++// dataMaskingPolicies/Default/rules, whose items are the resources (Modified by
++// High Five Labs).
++func (extractor *SwaggerTypeExtractor) getOfListedItem(rawOperationPath string) *spec.Operation {
++	want := canonicalPath(rawOperationPath[:strings.LastIndex(rawOperationPath, "/")])
++	for path, op := range extractor.swagger.Paths.Paths {
++		if op.Get == nil || op.Get.Responses == nil || canonicalPath(path) != want {
++			continue
++		}
++
++		response, ok := op.Get.Responses.StatusCodeResponses[200]
++		if !ok || response.Schema == nil {
++			continue
++		}
++
++		list := *response.Schema
++		if name, ok := strings.CutPrefix(list.Ref.String(), "#/definitions/"); ok {
++			list = extractor.swagger.Definitions[name]
++		}
++
++		value, ok := list.Properties["value"]
++		if !ok || value.Items == nil || value.Items.Schema == nil {
++			continue
++		}
++
++		return spec.NewOperation("").RespondsWith(200, spec.NewResponse().WithSchema(value.Items.Schema))
++	}
++
++	return nil
++}
++
+ // extensionURI is /{scope}/providers/... for the URI of a resource under a
+ // resource of another provider, and armURI itself for any other (Modified by
+ // High Five Labs).

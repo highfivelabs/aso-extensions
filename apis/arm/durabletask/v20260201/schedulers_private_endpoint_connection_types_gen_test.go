@@ -723,14 +723,12 @@ func SchedulersPrivateEndpointConnection_SpecGenerator() *rapid.Generator[Schedu
 	azureName := rapid.String()
 	operatorSpec := rapid.Ptr(SchedulersPrivateEndpointConnectionOperatorSpecGenerator(), true)
 	privateLinkServiceConnectionState := rapid.Ptr(PrivateLinkServiceConnectionStateGenerator(), true)
-	provisioningState := rapid.Ptr(rapid.SampledFrom([]PrivateEndpointConnectionProvisioningState{PrivateEndpointConnectionProvisioningState_Creating, PrivateEndpointConnectionProvisioningState_Deleting, PrivateEndpointConnectionProvisioningState_Failed, PrivateEndpointConnectionProvisioningState_Succeeded}), true)
 
 	schedulersPrivateEndpointConnection_SpecGenerator = rapid.Custom(func(t *rapid.T) SchedulersPrivateEndpointConnection_Spec {
 		var result SchedulersPrivateEndpointConnection_Spec
 		result.AzureName = azureName.Draw(t, "AzureName")
 		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
 		result.PrivateLinkServiceConnectionState = privateLinkServiceConnectionState.Draw(t, "PrivateLinkServiceConnectionState")
-		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
 		return result
 	})
 

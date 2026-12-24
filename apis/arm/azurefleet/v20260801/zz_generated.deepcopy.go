@@ -2556,12 +2556,12 @@ func (in *VMAttributeMinMaxDouble) DeepCopyInto(out *VMAttributeMinMaxDouble) {
 	*out = *in
 	if in.Max != nil {
 		in, out := &in.Max, &out.Max
-		*out = new(int)
+		*out = new(float64)
 		**out = **in
 	}
 	if in.Min != nil {
 		in, out := &in.Min, &out.Min
-		*out = new(int)
+		*out = new(float64)
 		**out = **in
 	}
 }

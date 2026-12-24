@@ -1,0 +1,25 @@
+# Napster Companion API organizations (Napster.CompanionAPI, 2026-08-11, the
+# newest stable version).
+# Azure Service Operator has none of it (docs/plan.md f122). Owned by a
+# resource group.
+typeFilters:
+  - action: include
+    group: napster
+    version: v20260811
+    because: the newest stable version
+  - action: prune
+    group: napster
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-08-11:
+    Organization:
+      $exportAs: Organization
+      $supportedFrom: v0.1.0
+    LiftrBaseMarketplaceDetails:
+      SubscriptionId:
+        $referenceType: simple # a subscription ID
+      SaasResourceId:
+        $referenceType: arm # the marketplace SaaS resource it is billed through
+    LiftrBaseSingleSignOnPropertiesV2:
+      EnterpriseAppId:
+        $referenceType: simple # an enterprise application's ID in Microsoft Entra

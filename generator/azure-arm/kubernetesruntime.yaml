@@ -1,0 +1,32 @@
+# Networking and storage of Azure Arc-enabled Kubernetes clusters
+# (Microsoft.KubernetesRuntime, 2024-03-01, the newest stable version). Azure
+# Service Operator has none of it (docs/plan.md f121). Each is an extension
+# resource of a connected cluster (our ConnectedCluster).
+typeFilters:
+  - action: include
+    group: kubernetesruntime
+    version: v20240301
+    because: the newest stable version
+  - action: prune
+    group: kubernetesruntime
+    because: every other version is left alone
+groupModelConfiguration:
+  2024-03-01:
+    BgpPeer:
+      $exportAs: BgpPeer
+      $supportedFrom: v0.1.0
+    LoadBalancer:
+      $exportAs: LoadBalancer
+      $supportedFrom: v0.1.0
+    Service:
+      $exportAs: Service
+      $supportedFrom: v0.1.0
+    StorageClass:
+      $exportAs: StorageClass
+      $supportedFrom: v0.1.0
+    BlobStorageClassTypeProperties:
+      AzureStorageAccountKey:
+        $importSecretMode: required # the storage account's key
+    SmbStorageClassTypeProperties:
+      Password:
+        $importSecretMode: required # the share account's password

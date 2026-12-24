@@ -186,7 +186,6 @@ type StorageSyncServicesPrivateEndpointConnection_Spec struct {
 	Owner                             *genruntime.KnownResourceReference `group:"storagesync.azure.hfl.dev" json:"owner,omitempty" kind:"StorageSyncService"`
 	PrivateLinkServiceConnectionState *PrivateLinkServiceConnectionState `json:"privateLinkServiceConnectionState,omitempty"`
 	PropertyBag                       genruntime.PropertyBag             `json:"$propertyBag,omitempty"`
-	ProvisioningState                 *string                            `json:"provisioningState,omitempty"`
 }
 
 var _ genruntime.ConvertibleSpec = &StorageSyncServicesPrivateEndpointConnection_Spec{}

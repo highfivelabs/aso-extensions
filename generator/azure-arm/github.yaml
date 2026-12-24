@@ -1,0 +1,22 @@
+# Azure private networking for GitHub-hosted runners (GitHub.Network,
+# 2024-04-02, the newest stable version).
+# Azure Service Operator has none of it (docs/plan.md f122). Owned by a
+# resource group.
+typeFilters:
+  - action: include
+    group: github
+    version: v20240402
+    because: the newest stable version
+  - action: prune
+    group: github
+    because: every other version is left alone
+groupModelConfiguration:
+  2024-04-02:
+    NetworkSetting:
+      $exportAs: NetworkSetting
+      $supportedFrom: v0.1.0
+    NetworkSettingsResourceProperties:
+      SubnetId:
+        $referenceType: arm # the subnet the runners' network interfaces are in
+      BusinessId:
+        $referenceType: simple # the enterprise's or organization's ID in GitHub

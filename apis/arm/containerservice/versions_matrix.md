@@ -1,114 +1,196 @@
-| Type Definitions in package "containerservice"    | v20250701 | v20260501 | v20260601 |
-|---------------------------------------------------|-----------|-----------|-----------|
-| APIVersion                                        | v20250701 | v20260501 | v20260601 |
-| AdoptionPolicy                                    |           | v20260501 | v20260601 |
-| AdoptionPolicy_STATUS                             |           | v20260501 | v20260601 |
-| ConnectionStatus                                  |           | v20260501 |           |
-| ConnectionStatus_STATUS                           |           | v20260501 |           |
-| CoreV1TaintEffect                                 |           |           | v20260601 |
-| CoreV1TaintEffect_STATUS                          |           |           | v20260601 |
-| CoreV1TolerationOperator                          |           |           | v20260601 |
-| CoreV1TolerationOperator_STATUS                   |           |           | v20260601 |
-| CreationData                                      |           | v20260501 |           |
-| CreationData_STATUS                               |           | v20260501 |           |
-| DeletePolicy                                      |           | v20260501 | v20260601 |
-| DeletePolicy_STATUS                               |           | v20260501 | v20260601 |
-| DeploymentSafeguard                               | v20250701 |           |           |
-| DeploymentSafeguard_Name_Spec                     | v20250701 |           |           |
-| DeploymentSafeguard_STATUS                        | v20250701 |           |           |
-| DeploymentSafeguard_Spec                          | v20250701 |           |           |
-| DeploymentSafeguardsLevel                         | v20250701 |           |           |
-| DeploymentSafeguardsLevel_STATUS                  | v20250701 |           |           |
-| DeploymentSafeguardsProperties                    | v20250701 |           |           |
-| DeploymentSafeguardsProperties_STATUS             | v20250701 |           |           |
-| ErrorAdditionalInfo_STATUS                        |           |           | v20260601 |
-| ErrorDetail_STATUS                                |           |           | v20260601 |
-| ErrorDetail_STATUS_Unrolled                       |           |           | v20260601 |
-| FleetManagedNamespaceProperties                   |           |           | v20260601 |
-| FleetManagedNamespaceProperties_STATUS            |           |           | v20260601 |
-| FleetManagedNamespaceProvisioningState_STATUS     |           |           | v20260601 |
-| FleetManagedNamespaceStatus_STATUS                |           |           | v20260601 |
-| FleetsManagedNamespace                            |           |           | v20260601 |
-| FleetsManagedNamespace_STATUS                     |           |           | v20260601 |
-| FleetsManagedNamespace_Spec                       |           |           | v20260601 |
-| FleetsNetworkPolicy                               |           |           | v20260601 |
-| FleetsNetworkPolicy_STATUS                        |           |           | v20260601 |
-| FleetsResourceQuota                               |           |           | v20260601 |
-| FleetsResourceQuota_STATUS                        |           |           | v20260601 |
-| ManagedClustersManagedNamespace                   |           | v20260501 |           |
-| ManagedClustersManagedNamespace_STATUS            |           | v20260501 |           |
-| ManagedClustersManagedNamespace_Spec              |           | v20260501 |           |
-| ManagedClustersPrivateEndpointConnection          |           | v20260501 |           |
-| ManagedClustersPrivateEndpointConnection_STATUS   |           | v20260501 |           |
-| ManagedClustersPrivateEndpointConnection_Spec     |           | v20260501 |           |
-| ManagedNamespaceProperties                        |           |           | v20260601 |
-| ManagedNamespaceProperties_STATUS                 |           |           | v20260601 |
-| MetaV1LabelSelector                               |           |           | v20260601 |
-| MetaV1LabelSelectorOperator                       |           |           | v20260601 |
-| MetaV1LabelSelectorOperator_STATUS                |           |           | v20260601 |
-| MetaV1LabelSelectorRequirement                    |           |           | v20260601 |
-| MetaV1LabelSelectorRequirement_STATUS             |           |           | v20260601 |
-| MetaV1LabelSelector_STATUS                        |           |           | v20260601 |
-| NamespaceProperties                               |           | v20260501 |           |
-| NamespaceProperties_STATUS                        |           | v20260501 |           |
-| NamespaceProvisioningState_STATUS                 |           | v20260501 |           |
-| NetworkPolicies                                   |           | v20260501 |           |
-| NetworkPolicies_Egress                            |           | v20260501 |           |
-| NetworkPolicies_Egress_STATUS                     |           | v20260501 |           |
-| NetworkPolicies_Ingress                           |           | v20260501 |           |
-| NetworkPolicies_Ingress_STATUS                    |           | v20260501 |           |
-| NetworkPolicies_STATUS                            |           | v20260501 |           |
-| OSSKU_STATUS                                      |           | v20260501 |           |
-| PlacementProfile                                  |           |           | v20260601 |
-| PlacementProfile_STATUS                           |           |           | v20260601 |
-| PlacementV1Affinity                               |           |           | v20260601 |
-| PlacementV1Affinity_STATUS                        |           |           | v20260601 |
-| PlacementV1ClusterAffinity                        |           |           | v20260601 |
-| PlacementV1ClusterAffinity_STATUS                 |           |           | v20260601 |
-| PlacementV1ClusterResourcePlacementSpec           |           |           | v20260601 |
-| PlacementV1ClusterResourcePlacementSpec_STATUS    |           |           | v20260601 |
-| PlacementV1ClusterSelector                        |           |           | v20260601 |
-| PlacementV1ClusterSelectorTerm                    |           |           | v20260601 |
-| PlacementV1ClusterSelectorTerm_STATUS             |           |           | v20260601 |
-| PlacementV1ClusterSelector_STATUS                 |           |           | v20260601 |
-| PlacementV1PlacementPolicy                        |           |           | v20260601 |
-| PlacementV1PlacementPolicy_STATUS                 |           |           | v20260601 |
-| PlacementV1PlacementType                          |           |           | v20260601 |
-| PlacementV1PlacementType_STATUS                   |           |           | v20260601 |
-| PlacementV1PropertySelector                       |           |           | v20260601 |
-| PlacementV1PropertySelectorOperator               |           |           | v20260601 |
-| PlacementV1PropertySelectorOperator_STATUS        |           |           | v20260601 |
-| PlacementV1PropertySelectorRequirement            |           |           | v20260601 |
-| PlacementV1PropertySelectorRequirement_STATUS     |           |           | v20260601 |
-| PlacementV1PropertySelector_STATUS                |           |           | v20260601 |
-| PlacementV1Toleration                             |           |           | v20260601 |
-| PlacementV1Toleration_STATUS                      |           |           | v20260601 |
-| PodSecurityStandardsLevel                         | v20250701 |           |           |
-| PodSecurityStandardsLevel_STATUS                  | v20250701 |           |           |
-| PolicyRule                                        |           |           | v20260601 |
-| PolicyRule_STATUS                                 |           |           | v20260601 |
-| PrivateEndpoint                                   |           | v20260501 |           |
-| PrivateEndpointConnectionProperties               |           | v20260501 |           |
-| PrivateEndpointConnectionProperties_STATUS        |           | v20260501 |           |
-| PrivateEndpointConnectionProvisioningState_STATUS |           | v20260501 |           |
-| PrivateEndpoint_STATUS                            |           | v20260501 |           |
-| PrivateLinkServiceConnectionState                 |           | v20260501 |           |
-| PrivateLinkServiceConnectionState_STATUS          |           | v20260501 |           |
-| PropagationPolicy                                 |           |           | v20260601 |
-| PropagationPolicy_STATUS                          |           |           | v20260601 |
-| PropagationType                                   |           |           | v20260601 |
-| PropagationType_STATUS                            |           |           | v20260601 |
-| ProvisioningState_STATUS                          | v20250701 |           |           |
-| ResourceQuota                                     |           | v20260501 |           |
-| ResourceQuota_STATUS                              |           | v20260501 |           |
-| Snapshot                                          |           | v20260501 |           |
-| SnapshotProperties                                |           | v20260501 |           |
-| SnapshotProperties_OsType_STATUS                  |           | v20260501 |           |
-| SnapshotProperties_STATUS                         |           | v20260501 |           |
-| SnapshotProperties_SnapshotType                   |           | v20260501 |           |
-| SnapshotProperties_SnapshotType_STATUS            |           | v20260501 |           |
-| Snapshot_STATUS                                   |           | v20260501 |           |
-| Snapshot_Spec                                     |           | v20260501 |           |
-| SystemData_CreatedByType_STATUS                   | v20250701 | v20260501 | v20260601 |
-| SystemData_LastModifiedByType_STATUS              | v20250701 | v20260501 | v20260601 |
-| SystemData_STATUS                                 | v20250701 | v20260501 | v20260601 |
+| Type Definitions in package "containerservice"          | v20250701 | v20250902preview | v20260501 | v20260502preview | v20260601 | v20260902preview |
+|---------------------------------------------------------|-----------|------------------|-----------|------------------|-----------|------------------|
+| AIManagerNamespaceProperties                            |           |                  |           |                  |           | v20260902preview |
+| AIManagerNamespaceProperties_STATUS                     |           |                  |           |                  |           | v20260902preview |
+| AIManagerNamespaceProvisioningState_STATUS              |           |                  |           |                  |           | v20260902preview |
+| AIManagerProperties                                     |           |                  |           |                  |           | v20260902preview |
+| AIManagerProperties_STATUS                              |           |                  |           |                  |           | v20260902preview |
+| AIManagerProvisioningState_STATUS                       |           |                  |           |                  |           | v20260902preview |
+| APIVersion                                              | v20250701 | v20250902preview | v20260501 | v20260502preview | v20260601 | v20260902preview |
+| AdoptionPolicy                                          |           |                  | v20260501 |                  | v20260601 |                  |
+| AdoptionPolicy_STATUS                                   |           |                  | v20260501 |                  | v20260601 |                  |
+| AiManager                                               |           |                  |           |                  |           | v20260902preview |
+| AiManager_STATUS                                        |           |                  |           |                  |           | v20260902preview |
+| AiManager_Spec                                          |           |                  |           |                  |           | v20260902preview |
+| AiManagersCustomAIModel                                 |           |                  |           |                  |           | v20260902preview |
+| AiManagersCustomAIModel_STATUS                          |           |                  |           |                  |           | v20260902preview |
+| AiManagersCustomAIModel_Spec                            |           |                  |           |                  |           | v20260902preview |
+| AiManagersModelSource                                   |           |                  |           |                  |           | v20260902preview |
+| AiManagersModelSource_STATUS                            |           |                  |           |                  |           | v20260902preview |
+| AiManagersModelSource_Spec                              |           |                  |           |                  |           | v20260902preview |
+| AiManagersNamespace                                     |           |                  |           |                  |           | v20260902preview |
+| AiManagersNamespace_STATUS                              |           |                  |           |                  |           | v20260902preview |
+| AiManagersNamespace_Spec                                |           |                  |           |                  |           | v20260902preview |
+| AiManagersNamespacesModelDeployment                     |           |                  |           |                  |           | v20260902preview |
+| AiManagersNamespacesModelDeployment_STATUS              |           |                  |           |                  |           | v20260902preview |
+| AiManagersNamespacesModelDeployment_Spec                |           |                  |           |                  |           | v20260902preview |
+| AutoscaleProfile                                        |           |                  |           |                  |           | v20260902preview |
+| AutoscaleProfile_STATUS                                 |           |                  |           |                  |           | v20260902preview |
+| AzureResourceManagerResourceProvisioningState_STATUS    |           |                  |           |                  |           | v20260902preview |
+| BaseModelReference                                      |           |                  |           |                  |           | v20260902preview |
+| BaseModelReference_STATUS                               |           |                  |           |                  |           | v20260902preview |
+| CommonUserAssignedIdentity_STATUS                       |           | v20250902preview |           |                  |           |                  |
+| ConnectionStatus                                        |           |                  | v20260501 |                  |           |                  |
+| ConnectionStatus_STATUS                                 |           |                  | v20260501 |                  |           |                  |
+| CoreV1TaintEffect                                       |           |                  |           |                  | v20260601 |                  |
+| CoreV1TaintEffect_STATUS                                |           |                  |           |                  | v20260601 |                  |
+| CoreV1TolerationOperator                                |           |                  |           |                  | v20260601 |                  |
+| CoreV1TolerationOperator_STATUS                         |           |                  |           |                  | v20260601 |                  |
+| CreationData                                            |           |                  | v20260501 |                  |           |                  |
+| CreationData_STATUS                                     |           |                  | v20260501 |                  |           |                  |
+| CredentialValue                                         |           |                  |           |                  |           | v20260902preview |
+| CredentialValue_STATUS                                  |           |                  |           |                  |           | v20260902preview |
+| CustomAIModelProperties                                 |           |                  |           |                  |           | v20260902preview |
+| CustomAIModelProperties_STATUS                          |           |                  |           |                  |           | v20260902preview |
+| CustomAIModelProvisioningState_STATUS                   |           |                  |           |                  |           | v20260902preview |
+| CustomAIModelSpec_STATUS                                |           |                  |           |                  |           | v20260902preview |
+| DeletePolicy                                            |           |                  | v20260501 |                  | v20260601 | v20260902preview |
+| DeletePolicy_STATUS                                     |           |                  | v20260501 |                  | v20260601 | v20260902preview |
+| DeploymentSafeguard                                     | v20250701 |                  |           |                  |           |                  |
+| DeploymentSafeguard_Name_Spec                           | v20250701 |                  |           |                  |           |                  |
+| DeploymentSafeguard_STATUS                              | v20250701 |                  |           |                  |           |                  |
+| DeploymentSafeguard_Spec                                | v20250701 |                  |           |                  |           |                  |
+| DeploymentSafeguardsLevel                               | v20250701 |                  |           |                  |           |                  |
+| DeploymentSafeguardsLevel_STATUS                        | v20250701 |                  |           |                  |           |                  |
+| DeploymentSafeguardsProperties                          | v20250701 |                  |           |                  |           |                  |
+| DeploymentSafeguardsProperties_STATUS                   | v20250701 |                  |           |                  |           |                  |
+| ErrorAdditionalInfo_STATUS                              |           |                  |           |                  | v20260601 |                  |
+| ErrorDetail_STATUS                                      |           |                  |           |                  | v20260601 |                  |
+| ErrorDetail_STATUS_Unrolled                             |           |                  |           |                  | v20260601 |                  |
+| ExecutionPoint                                          |           | v20250902preview |           | v20260502preview |           |                  |
+| ExecutionPoint_STATUS                                   |           | v20250902preview |           | v20260502preview |           |                  |
+| FleetManagedNamespaceProperties                         |           |                  |           |                  | v20260601 |                  |
+| FleetManagedNamespaceProperties_STATUS                  |           |                  |           |                  | v20260601 |                  |
+| FleetManagedNamespaceProvisioningState_STATUS           |           |                  |           |                  | v20260601 |                  |
+| FleetManagedNamespaceStatus_STATUS                      |           |                  |           |                  | v20260601 |                  |
+| FleetsManagedNamespace                                  |           |                  |           |                  | v20260601 |                  |
+| FleetsManagedNamespace_STATUS                           |           |                  |           |                  | v20260601 |                  |
+| FleetsManagedNamespace_Spec                             |           |                  |           |                  | v20260601 |                  |
+| FleetsNetworkPolicy                                     |           |                  |           |                  | v20260601 |                  |
+| FleetsNetworkPolicy_STATUS                              |           |                  |           |                  | v20260601 |                  |
+| FleetsResourceQuota                                     |           |                  |           |                  | v20260601 |                  |
+| FleetsResourceQuota_STATUS                              |           |                  |           |                  | v20260601 |                  |
+| InlineCredential                                        |           |                  |           |                  |           | v20260902preview |
+| ManagedClustersManagedNamespace                         |           |                  | v20260501 |                  |           |                  |
+| ManagedClustersManagedNamespace_STATUS                  |           |                  | v20260501 |                  |           |                  |
+| ManagedClustersManagedNamespace_Spec                    |           |                  | v20260501 |                  |           |                  |
+| ManagedClustersPrivateEndpointConnection                |           |                  | v20260501 |                  |           |                  |
+| ManagedClustersPrivateEndpointConnection_STATUS         |           |                  | v20260501 |                  |           |                  |
+| ManagedClustersPrivateEndpointConnection_Spec           |           |                  | v20260501 |                  |           |                  |
+| ManagedIdentityCredential                               |           |                  |           |                  |           | v20260902preview |
+| ManagedIdentityCredential_STATUS                        |           |                  |           |                  |           | v20260902preview |
+| ManagedNamespaceProperties                              |           |                  |           |                  | v20260601 |                  |
+| ManagedNamespaceProperties_STATUS                       |           |                  |           |                  | v20260601 |                  |
+| ManagedServiceIdentity                                  |           |                  |           |                  |           | v20260902preview |
+| ManagedServiceIdentityType                              |           |                  |           |                  |           | v20260902preview |
+| ManagedServiceIdentityType_STATUS                       |           |                  |           |                  |           | v20260902preview |
+| ManagedServiceIdentity_STATUS                           |           |                  |           |                  |           | v20260902preview |
+| ManualScalingProfile                                    |           |                  |           |                  |           | v20260902preview |
+| ManualScalingProfile_STATUS                             |           |                  |           |                  |           | v20260902preview |
+| MetaV1LabelSelector                                     |           |                  |           |                  | v20260601 |                  |
+| MetaV1LabelSelectorOperator                             |           |                  |           |                  | v20260601 |                  |
+| MetaV1LabelSelectorOperator_STATUS                      |           |                  |           |                  | v20260601 |                  |
+| MetaV1LabelSelectorRequirement                          |           |                  |           |                  | v20260601 |                  |
+| MetaV1LabelSelectorRequirement_STATUS                   |           |                  |           |                  | v20260601 |                  |
+| MetaV1LabelSelector_STATUS                              |           |                  |           |                  | v20260601 |                  |
+| MicrosoftFoundrySource                                  |           |                  |           |                  |           | v20260902preview |
+| MicrosoftFoundrySource_STATUS                           |           |                  |           |                  |           | v20260902preview |
+| ModelDeploymentOverrides                                |           |                  |           |                  |           | v20260902preview |
+| ModelDeploymentOverrides_STATUS                         |           |                  |           |                  |           | v20260902preview |
+| ModelDeploymentPerformanceMode                          |           |                  |           |                  |           | v20260902preview |
+| ModelDeploymentPerformanceMode_STATUS                   |           |                  |           |                  |           | v20260902preview |
+| ModelDeploymentProperties                               |           |                  |           |                  |           | v20260902preview |
+| ModelDeploymentProperties_STATUS                        |           |                  |           |                  |           | v20260902preview |
+| ModelDeploymentProvisioningState_STATUS                 |           |                  |           |                  |           | v20260902preview |
+| ModelDeploymentStatus_STATUS                            |           |                  |           |                  |           | v20260902preview |
+| ModelSourceProperties                                   |           |                  |           |                  |           | v20260902preview |
+| ModelSourceProperties_STATUS                            |           |                  |           |                  |           | v20260902preview |
+| ModelSourceType                                         |           |                  |           |                  |           | v20260902preview |
+| ModelSourceType_STATUS                                  |           |                  |           |                  |           | v20260902preview |
+| NamespaceProperties                                     |           |                  | v20260501 |                  |           |                  |
+| NamespaceProperties_STATUS                              |           |                  | v20260501 |                  |           |                  |
+| NamespaceProvisioningState_STATUS                       |           |                  | v20260501 |                  |           |                  |
+| NetworkPolicies                                         |           |                  | v20260501 |                  |           |                  |
+| NetworkPolicies_Egress                                  |           |                  | v20260501 |                  |           |                  |
+| NetworkPolicies_Egress_STATUS                           |           |                  | v20260501 |                  |           |                  |
+| NetworkPolicies_Ingress                                 |           |                  | v20260501 |                  |           |                  |
+| NetworkPolicies_Ingress_STATUS                          |           |                  | v20260501 |                  |           |                  |
+| NetworkPolicies_STATUS                                  |           |                  | v20260501 |                  |           |                  |
+| NodeCustomization                                       |           | v20250902preview |           |                  |           |                  |
+| NodeCustomizationProperties                             |           | v20250902preview |           |                  |           |                  |
+| NodeCustomizationProperties_STATUS                      |           | v20250902preview |           |                  |           |                  |
+| NodeCustomizationScript                                 |           | v20250902preview |           |                  |           |                  |
+| NodeCustomizationScript_STATUS                          |           | v20250902preview |           |                  |           |                  |
+| NodeCustomization_STATUS                                |           | v20250902preview |           |                  |           |                  |
+| NodeCustomization_Spec                                  |           | v20250902preview |           |                  |           |                  |
+| OSSKU_STATUS                                            |           |                  | v20260501 |                  |           |                  |
+| PlacementProfile                                        |           |                  |           |                  | v20260601 |                  |
+| PlacementProfile_STATUS                                 |           |                  |           |                  | v20260601 |                  |
+| PlacementV1Affinity                                     |           |                  |           |                  | v20260601 |                  |
+| PlacementV1Affinity_STATUS                              |           |                  |           |                  | v20260601 |                  |
+| PlacementV1ClusterAffinity                              |           |                  |           |                  | v20260601 |                  |
+| PlacementV1ClusterAffinity_STATUS                       |           |                  |           |                  | v20260601 |                  |
+| PlacementV1ClusterResourcePlacementSpec                 |           |                  |           |                  | v20260601 |                  |
+| PlacementV1ClusterResourcePlacementSpec_STATUS          |           |                  |           |                  | v20260601 |                  |
+| PlacementV1ClusterSelector                              |           |                  |           |                  | v20260601 |                  |
+| PlacementV1ClusterSelectorTerm                          |           |                  |           |                  | v20260601 |                  |
+| PlacementV1ClusterSelectorTerm_STATUS                   |           |                  |           |                  | v20260601 |                  |
+| PlacementV1ClusterSelector_STATUS                       |           |                  |           |                  | v20260601 |                  |
+| PlacementV1PlacementPolicy                              |           |                  |           |                  | v20260601 |                  |
+| PlacementV1PlacementPolicy_STATUS                       |           |                  |           |                  | v20260601 |                  |
+| PlacementV1PlacementType                                |           |                  |           |                  | v20260601 |                  |
+| PlacementV1PlacementType_STATUS                         |           |                  |           |                  | v20260601 |                  |
+| PlacementV1PropertySelector                             |           |                  |           |                  | v20260601 |                  |
+| PlacementV1PropertySelectorOperator                     |           |                  |           |                  | v20260601 |                  |
+| PlacementV1PropertySelectorOperator_STATUS              |           |                  |           |                  | v20260601 |                  |
+| PlacementV1PropertySelectorRequirement                  |           |                  |           |                  | v20260601 |                  |
+| PlacementV1PropertySelectorRequirement_STATUS           |           |                  |           |                  | v20260601 |                  |
+| PlacementV1PropertySelector_STATUS                      |           |                  |           |                  | v20260601 |                  |
+| PlacementV1Toleration                                   |           |                  |           |                  | v20260601 |                  |
+| PlacementV1Toleration_STATUS                            |           |                  |           |                  | v20260601 |                  |
+| PodSecurityStandardsLevel                               | v20250701 |                  |           |                  |           |                  |
+| PodSecurityStandardsLevel_STATUS                        | v20250701 |                  |           |                  |           |                  |
+| PolicyRule                                              |           |                  |           |                  | v20260601 |                  |
+| PolicyRule_STATUS                                       |           |                  |           |                  | v20260601 |                  |
+| PostScriptAction                                        |           |                  |           | v20260502preview |           |                  |
+| PostScriptAction_STATUS                                 |           |                  |           | v20260502preview |           |                  |
+| PreparedImageSpecification                              |           |                  |           | v20260502preview |           |                  |
+| PreparedImageSpecificationManagedIdentityProfile        |           |                  |           | v20260502preview |           |                  |
+| PreparedImageSpecificationManagedIdentityProfile_STATUS |           |                  |           | v20260502preview |           |                  |
+| PreparedImageSpecificationProperties                    |           |                  |           | v20260502preview |           |                  |
+| PreparedImageSpecificationProperties_STATUS             |           |                  |           | v20260502preview |           |                  |
+| PreparedImageSpecificationScript                        |           |                  |           | v20260502preview |           |                  |
+| PreparedImageSpecificationScript_STATUS                 |           |                  |           | v20260502preview |           |                  |
+| PreparedImageSpecification_STATUS                       |           |                  |           | v20260502preview |           |                  |
+| PreparedImageSpecification_Spec                         |           |                  |           | v20260502preview |           |                  |
+| PrivateEndpoint                                         |           |                  | v20260501 |                  |           |                  |
+| PrivateEndpointConnectionProperties                     |           |                  | v20260501 |                  |           |                  |
+| PrivateEndpointConnectionProperties_STATUS              |           |                  | v20260501 |                  |           |                  |
+| PrivateEndpointConnectionProvisioningState_STATUS       |           |                  | v20260501 |                  |           |                  |
+| PrivateEndpoint_STATUS                                  |           |                  | v20260501 |                  |           |                  |
+| PrivateLinkServiceConnectionState                       |           |                  | v20260501 |                  |           |                  |
+| PrivateLinkServiceConnectionState_STATUS                |           |                  | v20260501 |                  |           |                  |
+| PropagationPolicy                                       |           |                  |           |                  | v20260601 |                  |
+| PropagationPolicy_STATUS                                |           |                  |           |                  | v20260601 |                  |
+| PropagationType                                         |           |                  |           |                  | v20260601 |                  |
+| PropagationType_STATUS                                  |           |                  |           |                  | v20260601 |                  |
+| ProvisioningState_STATUS                                | v20250701 | v20250902preview |           | v20260502preview |           |                  |
+| ResourceQuota                                           |           |                  | v20260501 |                  |           |                  |
+| ResourceQuota_STATUS                                    |           |                  | v20260501 |                  |           |                  |
+| ScalingProfile                                          |           |                  |           |                  |           | v20260902preview |
+| ScalingProfile_STATUS                                   |           |                  |           |                  |           | v20260902preview |
+| ScriptType                                              |           | v20250902preview |           | v20260502preview |           |                  |
+| ScriptType_STATUS                                       |           | v20250902preview |           | v20260502preview |           |                  |
+| Snapshot                                                |           |                  | v20260501 |                  |           |                  |
+| SnapshotProperties                                      |           |                  | v20260501 |                  |           |                  |
+| SnapshotProperties_OsType_STATUS                        |           |                  | v20260501 |                  |           |                  |
+| SnapshotProperties_STATUS                               |           |                  | v20260501 |                  |           |                  |
+| SnapshotProperties_SnapshotType                         |           |                  | v20260501 |                  |           |                  |
+| SnapshotProperties_SnapshotType_STATUS                  |           |                  | v20260501 |                  |           |                  |
+| Snapshot_STATUS                                         |           |                  | v20260501 |                  |           |                  |
+| Snapshot_Spec                                           |           |                  | v20260501 |                  |           |                  |
+| SystemData_CreatedByType_STATUS                         | v20250701 | v20250902preview | v20260501 | v20260502preview | v20260601 | v20260902preview |
+| SystemData_LastModifiedByType_STATUS                    | v20250701 | v20250902preview | v20260501 | v20260502preview | v20260601 | v20260902preview |
+| SystemData_STATUS                                       | v20250701 | v20250902preview | v20260501 | v20260502preview | v20260601 | v20260902preview |
+| UserAssignedIdentityDetails                             |           |                  |           |                  |           | v20260902preview |
+| UserAssignedIdentity_STATUS                             |           |                  |           |                  |           | v20260902preview |

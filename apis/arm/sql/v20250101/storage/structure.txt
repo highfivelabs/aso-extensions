@@ -304,6 +304,51 @@ ManagedInstancesDatabasesSecurityAlertPolicy: Resource
     │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
+ManagedInstancesDatabasesSensitivityLabel: Resource
+├── Owner: sql/v20250101.ManagedInstances_Database
+├── Spec: Object (10 properties)
+│   ├── ClientClassificationSource: *string
+│   ├── InformationType: *string
+│   ├── InformationTypeId: *string
+│   ├── LabelId: *string
+│   ├── LabelName: *string
+│   ├── OperatorSpec: *Object (6 properties)
+│   │   ├── ColumnName: *string
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── SchemaName: *string
+│   │   ├── SecretExpressions: *core.DestinationExpression[]
+│   │   └── TableName: *string
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Rank: *string
+└── Status: Object (17 properties)
+    ├── ClientClassificationSource: *string
+    ├── ColumnName: *string
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── InformationType: *string
+    ├── InformationTypeId: *string
+    ├── IsDisabled: *bool
+    ├── LabelId: *string
+    ├── LabelName: *string
+    ├── ManagedBy: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── Rank: *string
+    ├── SchemaName: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── TableName: *string
+    └── Type: *string
+
 ManagedInstancesDatabasesVulnerabilityAssessment: Resource
 ├── Owner: sql/v20250101.ManagedInstances_Database
 ├── Spec: Object (9 properties)
@@ -334,6 +379,39 @@ ManagedInstancesDatabasesVulnerabilityAssessment: Resource
     │   ├── IsEnabled: *bool
     │   └── PropertyBag: genruntime.PropertyBag
     ├── StorageContainerPath: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+ManagedInstancesDatabasesVulnerabilityAssessmentsBaseline: Resource
+├── Owner: sql/v20250101.ManagedInstancesDatabasesVulnerabilityAssessment
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── BaselineResults: Object (2 properties)[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Result: string[]
+│   ├── OperatorSpec: *Object (4 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── RuleId: *string
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (7 properties)
+    ├── BaselineResults: Object (2 properties)[]
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Result: string[]
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
     ├── SystemData: *Object (7 properties)
     │   ├── CreatedAt: *string
     │   ├── CreatedBy: *string
@@ -435,6 +513,34 @@ ManagedInstancesDnsAlias: Resource
     ├── Name: *string
     ├── PropertyBag: genruntime.PropertyBag
     ├── PublicAzureDnsRecord: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+ManagedInstancesDroppedDatabasesShortTermRetentionPolicy: Resource
+├── Owner: sql/v20250101.ManagedInstance
+├── Spec: Object (5 properties)
+│   ├── OperatorSpec: *Object (4 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── RestorableDroppedDatabaseId: *string
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── RetentionDays: *int
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── RetentionDays: *int
     ├── SystemData: *Object (7 properties)
     │   ├── CreatedAt: *string
     │   ├── CreatedBy: *string
@@ -815,6 +921,41 @@ ManagedInstancesVulnerabilityAssessment: Resource
     │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
+ServerTrustGroup: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (7 properties)
+│   ├── AzureName: string
+│   ├── GroupMembers: Object (2 properties)[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── ServerReference: *genruntime.ResourceReference
+│   ├── OperatorSpec: *Object (4 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── Location: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── TrustScopes: string[]
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── GroupMembers: Object (2 properties)[]
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── ServerId: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── TrustScopes: string[]
+    └── Type: *string
+
 ServersDatabasesDataMaskingPolicy: Resource
 ├── Owner: sql/v20250101.Servers_Database
 ├── Spec: Object (6 properties)
@@ -838,6 +979,102 @@ ServersDatabasesDataMaskingPolicy: Resource
     ├── MaskingLevel: *string
     ├── Name: *string
     ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+ServersDatabasesDataMaskingPolicyRule: Resource
+├── Owner: sql/v20250101.ServersDatabasesDataMaskingPolicy
+├── Spec: Object (15 properties)
+│   ├── AliasName: *string
+│   ├── AzureName: string
+│   ├── ColumnName: *string
+│   ├── MaskingFunction: *string
+│   ├── NumberFrom: *string
+│   ├── NumberTo: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PrefixSize: *string
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── ReplacementString: *string
+│   ├── SchemaName: *string
+│   ├── SuffixSize: *string
+│   └── TableName: *string
+└── Status: Object (20 properties)
+    ├── AliasName: *string
+    ├── ColumnName: *string
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Kind: *string
+    ├── Location: *string
+    ├── MaskingFunction: *string
+    ├── Name: *string
+    ├── NumberFrom: *string
+    ├── NumberTo: *string
+    ├── PrefixSize: *string
+    ├── PropertiesId: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ReplacementString: *string
+    ├── RuleState: *string
+    ├── SchemaName: *string
+    ├── SuffixSize: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── TableName: *string
+    └── Type: *string
+
+ServersDatabasesExtendedAuditingSetting: Resource
+├── Owner: sql/v20250101.Servers_Database
+├── Spec: Object (15 properties)
+│   ├── AuditActionsAndGroups: string[]
+│   ├── IsAzureMonitorTargetEnabled: *bool
+│   ├── IsManagedIdentityInUse: *bool
+│   ├── IsStorageSecondaryKeyInUse: *bool
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PredicateExpression: *string
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── QueueDelayMs: *int
+│   ├── RetentionDays: *int
+│   ├── State: *string
+│   ├── StorageAccountAccessKey: *genruntime.SecretReference
+│   ├── StorageAccountSubscriptionId: *string
+│   └── StorageEndpoint: *string
+└── Status: Object (16 properties)
+    ├── AuditActionsAndGroups: string[]
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── IsAzureMonitorTargetEnabled: *bool
+    ├── IsManagedIdentityInUse: *bool
+    ├── IsStorageSecondaryKeyInUse: *bool
+    ├── Name: *string
+    ├── PredicateExpression: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── QueueDelayMs: *int
+    ├── RetentionDays: *int
+    ├── State: *string
+    ├── StorageAccountSubscriptionId: *string
+    ├── StorageEndpoint: *string
     ├── SystemData: *Object (7 properties)
     │   ├── CreatedAt: *string
     │   ├── CreatedBy: *string
@@ -939,6 +1176,307 @@ ServersDatabasesMaintenanceWindow: Resource
     │   ├── Duration: *string
     │   ├── PropertyBag: genruntime.PropertyBag
     │   └── StartTime: *string
+    └── Type: *string
+
+ServersDatabasesReplicationLink: Resource
+├── Owner: sql/v20250101.Servers_Database
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── LinkType: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (18 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── IsTerminationAllowed: *bool
+    ├── LinkType: *string
+    ├── Name: *string
+    ├── PartnerDatabase: *string
+    ├── PartnerDatabaseId: *string
+    ├── PartnerLocation: *string
+    ├── PartnerRole: *string
+    ├── PartnerServer: *string
+    ├── PercentComplete: *int
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ReplicationMode: *string
+    ├── ReplicationState: *string
+    ├── Role: *string
+    ├── StartTime: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+ServersDatabasesSensitivityLabel: Resource
+├── Owner: sql/v20250101.Servers_Database
+├── Spec: Object (10 properties)
+│   ├── ClientClassificationSource: *string
+│   ├── InformationType: *string
+│   ├── InformationTypeId: *string
+│   ├── LabelId: *string
+│   ├── LabelName: *string
+│   ├── OperatorSpec: *Object (6 properties)
+│   │   ├── ColumnName: *string
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── SchemaName: *string
+│   │   ├── SecretExpressions: *core.DestinationExpression[]
+│   │   └── TableName: *string
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Rank: *string
+└── Status: Object (17 properties)
+    ├── ClientClassificationSource: *string
+    ├── ColumnName: *string
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── InformationType: *string
+    ├── InformationTypeId: *string
+    ├── IsDisabled: *bool
+    ├── LabelId: *string
+    ├── LabelName: *string
+    ├── ManagedBy: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── Rank: *string
+    ├── SchemaName: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── TableName: *string
+    └── Type: *string
+
+ServersDatabasesSqlVulnerabilityAssessmentsBaseline: Resource
+├── Owner: sql/v20250101.Servers_Database
+├── Spec: Object (6 properties)
+│   ├── LatestScan: *bool
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Results: map[string]string[][]
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── Results: map[string]string[][]
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+ServersDatabasesSqlVulnerabilityAssessmentsBaselinesRule: Resource
+├── Owner: sql/v20250101.ServersDatabasesSqlVulnerabilityAssessmentsBaseline
+├── Spec: Object (7 properties)
+│   ├── AzureName: string
+│   ├── LatestScan: *bool
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Results: string[][]
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── Results: string[][]
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+ServersDatabasesSyncGroup: Resource
+├── Owner: sql/v20250101.Servers_Database
+├── Spec: Object (15 properties)
+│   ├── AzureName: string
+│   ├── ConflictLoggingRetentionInDays: *int
+│   ├── ConflictResolutionPolicy: *string
+│   ├── EnableConflictLogging: *bool
+│   ├── HubDatabasePassword: *genruntime.SecretReference
+│   ├── HubDatabaseUserName: *string
+│   ├── Interval: *int
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── Schema: *Object (3 properties)
+│   │   ├── MasterSyncMemberName: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Tables: Object (3 properties)[]
+│   │       ├── Columns: Object (4 properties)[]
+│   │       │   ├── DataSize: *string
+│   │       │   ├── DataType: *string
+│   │       │   ├── PropertyBag: genruntime.PropertyBag
+│   │       │   └── QuotedName: *string
+│   │       ├── PropertyBag: genruntime.PropertyBag
+│   │       └── QuotedName: *string
+│   ├── Sku: *Object (6 properties)
+│   │   ├── Capacity: *int
+│   │   ├── Family: *string
+│   │   ├── Name: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Size: *string
+│   │   └── Tier: *string
+│   ├── SyncDatabaseReference: *genruntime.ResourceReference
+│   └── UsePrivateLinkConnection: *bool
+└── Status: Object (18 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ConflictLoggingRetentionInDays: *int
+    ├── ConflictResolutionPolicy: *string
+    ├── EnableConflictLogging: *bool
+    ├── HubDatabaseUserName: *string
+    ├── Id: *string
+    ├── Interval: *int
+    ├── LastSyncTime: *string
+    ├── Name: *string
+    ├── PrivateEndpointName: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── Schema: *Object (3 properties)
+    │   ├── MasterSyncMemberName: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Tables: Object (3 properties)[]
+    │       ├── Columns: Object (4 properties)[]
+    │       │   ├── DataSize: *string
+    │       │   ├── DataType: *string
+    │       │   ├── PropertyBag: genruntime.PropertyBag
+    │       │   └── QuotedName: *string
+    │       ├── PropertyBag: genruntime.PropertyBag
+    │       └── QuotedName: *string
+    ├── Sku: *Object (6 properties)
+    │   ├── Capacity: *int
+    │   ├── Family: *string
+    │   ├── Name: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Size: *string
+    │   └── Tier: *string
+    ├── SyncDatabaseId: *string
+    ├── SyncState: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Type: *string
+    └── UsePrivateLinkConnection: *bool
+
+ServersDatabasesSyncGroupsSyncMember: Resource
+├── Owner: sql/v20250101.ServersDatabasesSyncGroup
+├── Spec: Object (15 properties)
+│   ├── AzureName: string
+│   ├── DatabaseName: *string
+│   ├── DatabaseType: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Password: *genruntime.SecretReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── ServerName: *string
+│   ├── SqlServerDatabaseId: *string
+│   ├── SyncAgentReference: *genruntime.ResourceReference
+│   ├── SyncDirection: *string
+│   ├── SyncMemberAzureDatabaseResourceReference: *genruntime.ResourceReference
+│   ├── UsePrivateLinkConnection: *bool
+│   └── UserName: *string
+└── Status: Object (17 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── DatabaseName: *string
+    ├── DatabaseType: *string
+    ├── Id: *string
+    ├── Name: *string
+    ├── PrivateEndpointName: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ServerName: *string
+    ├── SqlServerDatabaseId: *string
+    ├── SyncAgentId: *string
+    ├── SyncDirection: *string
+    ├── SyncMemberAzureDatabaseResourceId: *string
+    ├── SyncState: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Type: *string
+    ├── UsePrivateLinkConnection: *bool
+    └── UserName: *string
+
+ServersDatabasesVulnerabilityAssessmentsBaseline: Resource
+├── Owner: sql/v20250101.Servers_Databases_VulnerabilityAssessment
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── BaselineResults: Object (2 properties)[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Result: string[]
+│   ├── OperatorSpec: *Object (4 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── RuleId: *string
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (7 properties)
+    ├── BaselineResults: Object (2 properties)[]
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Result: string[]
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
 ServersDatabasesWorkloadGroup: Resource
@@ -1070,6 +1608,54 @@ ServersDnsAlias: Resource
     ├── Id: *string
     ├── Name: *string
     ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
+ServersExtendedAuditingSetting: Resource
+├── Owner: sql/v20250101.Server
+├── Spec: Object (16 properties)
+│   ├── AuditActionsAndGroups: string[]
+│   ├── IsAzureMonitorTargetEnabled: *bool
+│   ├── IsDevopsAuditEnabled: *bool
+│   ├── IsManagedIdentityInUse: *bool
+│   ├── IsStorageSecondaryKeyInUse: *bool
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PredicateExpression: *string
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── QueueDelayMs: *int
+│   ├── RetentionDays: *int
+│   ├── State: *string
+│   ├── StorageAccountAccessKey: *genruntime.SecretReference
+│   ├── StorageAccountSubscriptionId: *string
+│   └── StorageEndpoint: *string
+└── Status: Object (17 properties)
+    ├── AuditActionsAndGroups: string[]
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── IsAzureMonitorTargetEnabled: *bool
+    ├── IsDevopsAuditEnabled: *bool
+    ├── IsManagedIdentityInUse: *bool
+    ├── IsStorageSecondaryKeyInUse: *bool
+    ├── Name: *string
+    ├── PredicateExpression: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── QueueDelayMs: *int
+    ├── RetentionDays: *int
+    ├── State: *string
+    ├── StorageAccountSubscriptionId: *string
+    ├── StorageEndpoint: *string
     ├── SystemData: *Object (7 properties)
     │   ├── CreatedAt: *string
     │   ├── CreatedBy: *string
@@ -1489,4 +2075,72 @@ ServersSqlVulnerabilityAssessmentsBaselinesRule: Resource
     │   ├── LastModifiedByType: *string
     │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
+
+ServersSyncAgent: Resource
+├── Owner: sql/v20250101.Server
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── SyncDatabaseReference: *genruntime.ResourceReference
+└── Status: Object (13 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ExpiryTime: *string
+    ├── Id: *string
+    ├── IsUpToDate: *bool
+    ├── LastAliveTime: *string
+    ├── Name: *string
+    ├── PropertiesName: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── State: *string
+    ├── SyncDatabaseId: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Type: *string
+    └── Version: *string
+
+VirtualCluster: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (8 properties)
+│   ├── AzureName: string
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── Tags: map[string]string
+│   └── Version: *string
+└── Status: Object (11 properties)
+    ├── ChildResources: string[]
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SubnetId: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    ├── Type: *string
+    └── Version: *string
 

@@ -143,7 +143,6 @@
 | CustomKeysConnectionProperties_AuthType                      | v20250601 |           |
 | CustomKeysConnectionProperties_AuthType_STATUS               | v20250601 |           |
 | CustomKeysConnectionProperties_STATUS                        | v20250601 |           |
-| CustomKeys_STATUS                                            | v20250601 |           |
 | DefenderForAISettingProperties                               | v20250601 |           |
 | DefenderForAISettingProperties_STATUS                        | v20250601 |           |
 | DefenderForAISettingProperties_State                         | v20250601 |           |
@@ -234,6 +233,12 @@
 | PrivateLinkServiceConnectionState_STATUS                     | v20250601 |           |
 | ProjectCapabilityHost                                        | v20250601 |           |
 | ProjectCapabilityHost_STATUS                                 | v20250601 |           |
+| QuotaTier                                                    |           | v20260901 |
+| QuotaTierProperties                                          |           | v20260901 |
+| QuotaTierProperties_STATUS                                   |           | v20260901 |
+| QuotaTierUpgradeEligibilityInfo_STATUS                       |           | v20260901 |
+| QuotaTier_STATUS                                             |           | v20260901 |
+| QuotaTier_Spec                                               |           | v20260901 |
 | RaiActionType                                                |           | v20260901 |
 | RaiActionType_STATUS                                         |           | v20260901 |
 | RaiBlocklistItemProperties                                   | v20250601 |           |
@@ -333,10 +338,13 @@
 | SystemData_CreatedByType_STATUS                              | v20250601 | v20260901 |
 | SystemData_LastModifiedByType_STATUS                         | v20250601 | v20260901 |
 | SystemData_STATUS                                            | v20250601 | v20260901 |
+| TierUpgradePolicy                                            |           | v20260901 |
+| TierUpgradePolicy_STATUS                                     |           | v20260901 |
 | TrafficRoutingProtocol                                       |           | v20260901 |
 | TrafficRoutingProtocol_STATUS                                |           | v20260901 |
 | TrafficRoutingRule                                           |           | v20260901 |
 | TrafficRoutingRule_STATUS                                    |           | v20260901 |
+| UpgradeAvailabilityStatus_STATUS                             |           | v20260901 |
 | UsernamePasswordAuthTypeConnectionProperties                 | v20250601 |           |
 | UsernamePasswordAuthTypeConnectionProperties_AuthType        | v20250601 |           |
 | UsernamePasswordAuthTypeConnectionProperties_AuthType_STATUS | v20250601 |           |

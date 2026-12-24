@@ -1,0 +1,19 @@
+# A school's enrollment and its domains (Microsoft.ProgramEnrollment,
+# 2026-03-01-preview, the newest version; no stable one). Azure Service Operator has none of it
+# (docs/plan.md f164). Owned by a resource group.
+typeFilters:
+  - action: include
+    group: programenrollment
+    version: v20260301preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f164)
+  - action: prune
+    group: programenrollment
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-03-01-preview:
+    EduEnrollment:
+      $exportAs: EduEnrollment
+      $supportedFrom: v0.1.0
+    DomainGroup:
+      TenantId:
+        $referenceType: simple # a Microsoft Entra tenant

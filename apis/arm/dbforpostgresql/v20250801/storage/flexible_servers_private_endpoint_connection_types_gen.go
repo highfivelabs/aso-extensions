@@ -171,12 +171,6 @@ type FlexibleServersPrivateEndpointConnectionList struct {
 	Items           []FlexibleServersPrivateEndpointConnection `json:"items"`
 }
 
-// Storage version of v20250801.APIVersion
-// +kubebuilder:validation:Enum={"2025-08-01"}
-type APIVersion string
-
-const APIVersion_Value = APIVersion("2025-08-01")
-
 // Storage version of v20250801.FlexibleServersPrivateEndpointConnection_Spec
 type FlexibleServersPrivateEndpointConnection_Spec struct {
 	// AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
@@ -192,7 +186,6 @@ type FlexibleServersPrivateEndpointConnection_Spec struct {
 	Owner                             *genruntime.KnownResourceReference `group:"dbforpostgresql.azure.com" json:"owner,omitempty" kind:"FlexibleServer"`
 	PrivateLinkServiceConnectionState *PrivateLinkServiceConnectionState `json:"privateLinkServiceConnectionState,omitempty"`
 	PropertyBag                       genruntime.PropertyBag             `json:"$propertyBag,omitempty"`
-	ProvisioningState                 *string                            `json:"provisioningState,omitempty"`
 }
 
 var _ genruntime.ConvertibleSpec = &FlexibleServersPrivateEndpointConnection_Spec{}
@@ -280,18 +273,6 @@ type PrivateLinkServiceConnectionState_STATUS struct {
 	Description     *string                `json:"description,omitempty"`
 	PropertyBag     genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 	Status          *string                `json:"status,omitempty"`
-}
-
-// Storage version of v20250801.SystemData_STATUS
-// Metadata pertaining to creation and last modification of the resource.
-type SystemData_STATUS struct {
-	CreatedAt          *string                `json:"createdAt,omitempty"`
-	CreatedBy          *string                `json:"createdBy,omitempty"`
-	CreatedByType      *string                `json:"createdByType,omitempty"`
-	LastModifiedAt     *string                `json:"lastModifiedAt,omitempty"`
-	LastModifiedBy     *string                `json:"lastModifiedBy,omitempty"`
-	LastModifiedByType *string                `json:"lastModifiedByType,omitempty"`
-	PropertyBag        genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 }
 
 func init() {

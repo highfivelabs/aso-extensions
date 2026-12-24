@@ -41,10 +41,10 @@ type VirtualMachineRunCommandProperties struct {
 	AsyncExecution *bool `json:"asyncExecution,omitempty"`
 
 	// ErrorBlobUri: Specifies the Azure storage blob where script error stream will be uploaded.
-	ErrorBlobUri *string `json:"errorBlobUri,omitempty"`
+	ErrorBlobUri *string `json:"errorBlobUri,omitempty" optionalSecretPair:"ErrorBlobUri"`
 
 	// OutputBlobUri: Specifies the Azure storage blob where script output stream will be uploaded.
-	OutputBlobUri *string `json:"outputBlobUri,omitempty"`
+	OutputBlobUri *string `json:"outputBlobUri,omitempty" optionalSecretPair:"OutputBlobUri"`
 
 	// Parameters: The parameters used by the script.
 	Parameters []RunCommandInputParameter `json:"parameters,omitempty"`
@@ -71,7 +71,7 @@ type RunCommandInputParameter struct {
 	Name *string `json:"name,omitempty"`
 
 	// Value: The run command parameter value.
-	Value *string `json:"value,omitempty"`
+	Value *string `json:"value,omitempty" optionalSecretPair:"Value"`
 }
 
 // Describes the script sources for run command.
@@ -83,5 +83,5 @@ type VirtualMachineRunCommandScriptSource struct {
 	Script *string `json:"script,omitempty"`
 
 	// ScriptUri: Specifies the script download location.
-	ScriptUri *string `json:"scriptUri,omitempty"`
+	ScriptUri *string `json:"scriptUri,omitempty" optionalSecretPair:"ScriptUri"`
 }

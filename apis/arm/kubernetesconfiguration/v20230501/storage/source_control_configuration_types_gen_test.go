@@ -347,9 +347,6 @@ func SourceControlConfiguration_STATUSGenerator() *rapid.Generator[SourceControl
 
 	ptrString := rapid.Ptr(rapid.String(), true)
 	complianceStatus := rapid.Ptr(ComplianceStatus_STATUSGenerator(), true)
-	configurationProtectedSettings := rapid.MapOf(
-		rapid.String(),
-		rapid.String())
 	enableHelmOperator := rapid.Ptr(rapid.Bool(), true)
 	helmOperatorProperties := rapid.Ptr(HelmOperatorProperties_STATUSGenerator(), true)
 	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
@@ -357,7 +354,6 @@ func SourceControlConfiguration_STATUSGenerator() *rapid.Generator[SourceControl
 	sourceControlConfiguration_STATUSGenerator = rapid.Custom(func(t *rapid.T) SourceControlConfiguration_STATUS {
 		var result SourceControlConfiguration_STATUS
 		result.ComplianceStatus = complianceStatus.Draw(t, "ComplianceStatus")
-		result.ConfigurationProtectedSettings = configurationProtectedSettings.Draw(t, "ConfigurationProtectedSettings")
 		result.EnableHelmOperator = enableHelmOperator.Draw(t, "EnableHelmOperator")
 		result.HelmOperatorProperties = helmOperatorProperties.Draw(t, "HelmOperatorProperties")
 		result.Id = ptrString.Draw(t, "Id")

@@ -426,15 +426,6 @@ type OSProfile_STATUS struct {
 	// guidelines](https://docs.microsoft.com/azure/azure-resource-manager/management/resource-name-rules).
 	ComputerName *string `json:"computerName,omitempty"`
 
-	// CustomData: Specifies a base-64 encoded string of custom data. The base-64 encoded string is decoded to a binary array
-	// that is saved as a file on the Virtual Machine. The maximum length of the binary array is 65535 bytes. Note: Do not pass
-	// any secrets or passwords in customData property. This property cannot be updated after the VM is created. The property
-	// 'customData' is passed to the VM to be saved as a file, for more information see [Custom Data on Azure
-	// VMs](https://azure.microsoft.com/blog/custom-data-and-cloud-init-on-windows-azure/). For using cloud-init for your Linux
-	// VM, see [Using cloud-init to customize a Linux VM during
-	// creation](https://docs.microsoft.com/azure/virtual-machines/linux/using-cloud-init).
-	CustomData *string `json:"customData,omitempty"`
-
 	// LinuxConfiguration: Specifies the Linux operating system settings on the virtual machine. For a list of supported Linux
 	// distributions, see [Linux on Azure-Endorsed
 	// Distributions](https://docs.microsoft.com/azure/virtual-machines/linux/endorsed-distros).
@@ -568,10 +559,6 @@ type VirtualMachineExtensionProperties_STATUS struct {
 
 	// InstanceView: The virtual machine extension instance view.
 	InstanceView *VirtualMachineExtensionInstanceView_STATUS `json:"instanceView,omitempty"`
-
-	// ProtectedSettings: The extension can contain either protectedSettings or protectedSettingsFromKeyVault or no protected
-	// settings at all.
-	ProtectedSettings *v1.JSON `json:"protectedSettings,omitempty"`
 
 	// ProtectedSettingsFromKeyVault: The extensions protected settings that are passed by reference, and consumed from key
 	// vault
@@ -1598,11 +1585,6 @@ type WindowsConfiguration_STATUS struct {
 type AdditionalUnattendContent_STATUS struct {
 	// ComponentName: The component name. Currently, the only allowable value is Microsoft-Windows-Shell-Setup.
 	ComponentName *ComponentNames_STATUS `json:"componentName,omitempty"`
-
-	// Content: Specifies the XML formatted content that is added to the unattend.xml file for the specified path and
-	// component. The XML must be less than 4KB and must include the root element for the setting or feature that is being
-	// inserted.
-	Content *string `json:"content,omitempty"`
 
 	// PassName: The pass name. Currently, the only allowable value is OobeSystem.
 	PassName *PassNames_STATUS `json:"passName,omitempty"`

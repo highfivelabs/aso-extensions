@@ -222,14 +222,13 @@ AutomationAccountsConnection: Resource
 │   ├── OriginalVersion: string
 │   ├── Owner: *genruntime.KnownResourceReference
 │   └── PropertyBag: genruntime.PropertyBag
-└── Status: Object (11 properties)
+└── Status: Object (10 properties)
     ├── Conditions: conditions.Condition[]
     ├── ConnectionType: *Object (2 properties)
     │   ├── Name: *string
     │   └── PropertyBag: genruntime.PropertyBag
     ├── CreationTime: *string
     ├── Description: *string
-    ├── FieldDefinitionValues: map[string]string
     ├── Id: *string
     ├── LastModifiedTime: *string
     ├── Name: *string
@@ -435,13 +434,14 @@ AutomationAccountsModule: Resource
 ├── Owner: automation/v20241023.AutomationAccount
 ├── Spec: Object (8 properties)
 │   ├── AzureName: string
-│   ├── ContentLink: *Object (4 properties)
+│   ├── ContentLink: *Object (5 properties)
 │   │   ├── ContentHash: *Object (3 properties)
 │   │   │   ├── Algorithm: *string
 │   │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   │   └── Value: *string
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   ├── Uri: *string
+│   │   ├── UriFromSecret: *genruntime.SecretReference
 │   │   └── Version: *string
 │   ├── Location: *string
 │   ├── OperatorSpec: *Object (3 properties)
@@ -455,13 +455,12 @@ AutomationAccountsModule: Resource
 └── Status: Object (20 properties)
     ├── ActivityCount: *int
     ├── Conditions: conditions.Condition[]
-    ├── ContentLink: *Object (4 properties)
+    ├── ContentLink: *Object (3 properties)
     │   ├── ContentHash: *Object (3 properties)
     │   │   ├── Algorithm: *string
     │   │   ├── PropertyBag: genruntime.PropertyBag
     │   │   └── Value: *string
     │   ├── PropertyBag: genruntime.PropertyBag
-    │   ├── Uri: *string
     │   └── Version: *string
     ├── CreationTime: *string
     ├── Description: *string
@@ -490,6 +489,53 @@ AutomationAccountsModule: Resource
     ├── Tags: map[string]string
     ├── Type: *string
     └── Version: *string
+
+AutomationAccountsNodeConfiguration: Resource
+├── Owner: automation/v20241023.AutomationAccount
+├── Spec: Object (9 properties)
+│   ├── AzureName: string
+│   ├── Configuration: *Object (2 properties)
+│   │   ├── Name: *string
+│   │   └── PropertyBag: genruntime.PropertyBag
+│   ├── IncrementNodeConfigurationBuild: *bool
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── Source: *Object (5 properties)
+│   │   ├── Hash: *Object (3 properties)
+│   │   │   ├── Algorithm: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Value: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Type: *string
+│   │   ├── Value: *string
+│   │   └── Version: *string
+│   └── Tags: map[string]string
+└── Status: Object (11 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Configuration: *Object (2 properties)
+    │   ├── Name: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── CreationTime: *string
+    ├── Id: *string
+    ├── IncrementNodeConfigurationBuild: *bool
+    ├── LastModifiedTime: *string
+    ├── Name: *string
+    ├── NodeCount: *int
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
 
 AutomationAccountsPrivateEndpointConnection: Resource
 ├── Owner: automation/v20241023.AutomationAccount
@@ -534,6 +580,124 @@ AutomationAccountsPrivateEndpointConnection: Resource
     │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
+AutomationAccountsPython2Package: Resource
+├── Owner: automation/v20241023.AutomationAccount
+├── Spec: Object (7 properties)
+│   ├── AzureName: string
+│   ├── ContentLink: *Object (5 properties)
+│   │   ├── ContentHash: *Object (3 properties)
+│   │   │   ├── Algorithm: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Value: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Uri: *string
+│   │   ├── UriFromSecret: *genruntime.SecretReference
+│   │   └── Version: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Tags: map[string]string
+└── Status: Object (20 properties)
+    ├── ActivityCount: *int
+    ├── Conditions: conditions.Condition[]
+    ├── ContentLink: *Object (3 properties)
+    │   ├── ContentHash: *Object (3 properties)
+    │   │   ├── Algorithm: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Value: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Version: *string
+    ├── CreationTime: *string
+    ├── Description: *string
+    ├── Error: *Object (3 properties)
+    │   ├── Code: *string
+    │   ├── Message: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Etag: *string
+    ├── Id: *string
+    ├── IsComposite: *bool
+    ├── IsGlobal: *bool
+    ├── LastModifiedTime: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── SizeInBytes: *int
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    ├── Type: *string
+    └── Version: *string
+
+AutomationAccountsPython3Package: Resource
+├── Owner: automation/v20241023.AutomationAccount
+├── Spec: Object (7 properties)
+│   ├── AzureName: string
+│   ├── ContentLink: *Object (5 properties)
+│   │   ├── ContentHash: *Object (3 properties)
+│   │   │   ├── Algorithm: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Value: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Uri: *string
+│   │   ├── UriFromSecret: *genruntime.SecretReference
+│   │   └── Version: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   └── Tags: map[string]string
+└── Status: Object (20 properties)
+    ├── ActivityCount: *int
+    ├── Conditions: conditions.Condition[]
+    ├── ContentLink: *Object (3 properties)
+    │   ├── ContentHash: *Object (3 properties)
+    │   │   ├── Algorithm: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Value: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── Version: *string
+    ├── CreationTime: *string
+    ├── Description: *string
+    ├── Error: *Object (3 properties)
+    │   ├── Code: *string
+    │   ├── Message: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Etag: *string
+    ├── Id: *string
+    ├── IsComposite: *bool
+    ├── IsGlobal: *bool
+    ├── LastModifiedTime: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ProvisioningState: *string
+    ├── SizeInBytes: *int
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    ├── Type: *string
+    └── Version: *string
+
 AutomationAccountsRunbook: Resource
 ├── Owner: automation/v20241023.AutomationAccount
 ├── Spec: Object (15 properties)
@@ -541,13 +705,14 @@ AutomationAccountsRunbook: Resource
 │   ├── Description: *string
 │   ├── Draft: *Object (7 properties)
 │   │   ├── CreationTime: *string
-│   │   ├── DraftContentLink: *Object (4 properties)
+│   │   ├── DraftContentLink: *Object (5 properties)
 │   │   │   ├── ContentHash: *Object (3 properties)
 │   │   │   │   ├── Algorithm: *string
 │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   │   │   └── Value: *string
 │   │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   │   ├── Uri: *string
+│   │   │   ├── UriFromSecret: *genruntime.SecretReference
 │   │   │   └── Version: *string
 │   │   ├── InEdit: *bool
 │   │   ├── LastModifiedTime: *string
@@ -570,13 +735,14 @@ AutomationAccountsRunbook: Resource
 │   ├── OriginalVersion: string
 │   ├── Owner: *genruntime.KnownResourceReference
 │   ├── PropertyBag: genruntime.PropertyBag
-│   ├── PublishContentLink: *Object (4 properties)
+│   ├── PublishContentLink: *Object (5 properties)
 │   │   ├── ContentHash: *Object (3 properties)
 │   │   │   ├── Algorithm: *string
 │   │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   │   └── Value: *string
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   ├── Uri: *string
+│   │   ├── UriFromSecret: *genruntime.SecretReference
 │   │   └── Version: *string
 │   ├── RunbookType: *string
 │   ├── RuntimeEnvironment: *string
@@ -587,13 +753,12 @@ AutomationAccountsRunbook: Resource
     ├── Description: *string
     ├── Draft: *Object (7 properties)
     │   ├── CreationTime: *string
-    │   ├── DraftContentLink: *Object (4 properties)
+    │   ├── DraftContentLink: *Object (3 properties)
     │   │   ├── ContentHash: *Object (3 properties)
     │   │   │   ├── Algorithm: *string
     │   │   │   ├── PropertyBag: genruntime.PropertyBag
     │   │   │   └── Value: *string
     │   │   ├── PropertyBag: genruntime.PropertyBag
-    │   │   ├── Uri: *string
     │   │   └── Version: *string
     │   ├── InEdit: *bool
     │   ├── LastModifiedTime: *string
@@ -624,13 +789,12 @@ AutomationAccountsRunbook: Resource
     │   └── Type: *string
     ├── PropertyBag: genruntime.PropertyBag
     ├── ProvisioningState: *string
-    ├── PublishContentLink: *Object (4 properties)
+    ├── PublishContentLink: *Object (3 properties)
     │   ├── ContentHash: *Object (3 properties)
     │   │   ├── Algorithm: *string
     │   │   ├── PropertyBag: genruntime.PropertyBag
     │   │   └── Value: *string
     │   ├── PropertyBag: genruntime.PropertyBag
-    │   ├── Uri: *string
     │   └── Version: *string
     ├── RunbookType: *string
     ├── RuntimeEnvironment: *string
@@ -692,13 +856,14 @@ AutomationAccountsRuntimeEnvironmentsPackage: Resource
 ├── Owner: automation/v20241023.AutomationAccountsRuntimeEnvironment
 ├── Spec: Object (6 properties)
 │   ├── AzureName: string
-│   ├── ContentLink: *Object (4 properties)
+│   ├── ContentLink: *Object (5 properties)
 │   │   ├── ContentHash: *Object (3 properties)
 │   │   │   ├── Algorithm: *string
 │   │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   │   └── Value: *string
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   ├── Uri: *string
+│   │   ├── UriFromSecret: *genruntime.SecretReference
 │   │   └── Version: *string
 │   ├── OperatorSpec: *Object (3 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
@@ -717,13 +882,12 @@ AutomationAccountsRuntimeEnvironmentsPackage: Resource
     │   ├── LastModifiedByType: *string
     │   └── PropertyBag: genruntime.PropertyBag
     ├── Conditions: conditions.Condition[]
-    ├── ContentLink: *Object (4 properties)
+    ├── ContentLink: *Object (3 properties)
     │   ├── ContentHash: *Object (3 properties)
     │   │   ├── Algorithm: *string
     │   │   ├── PropertyBag: genruntime.PropertyBag
     │   │   └── Value: *string
     │   ├── PropertyBag: genruntime.PropertyBag
-    │   ├── Uri: *string
     │   └── Version: *string
     ├── Default: *bool
     ├── Error: *Object (3 properties)
@@ -1123,7 +1287,7 @@ AutomationAccountsWebhook: Resource
 │   │   ├── Name: *string
 │   │   └── PropertyBag: genruntime.PropertyBag
 │   └── Uri: *genruntime.SecretReference
-└── Status: Object (17 properties)
+└── Status: Object (16 properties)
     ├── Conditions: conditions.Condition[]
     ├── CreationTime: *string
     ├── Description: *string
@@ -1148,6 +1312,5 @@ AutomationAccountsWebhook: Resource
     │   ├── LastModifiedBy: *string
     │   ├── LastModifiedByType: *string
     │   └── PropertyBag: genruntime.PropertyBag
-    ├── Type: *string
-    └── Uri: *string
+    └── Type: *string
 

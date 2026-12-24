@@ -4,7 +4,7 @@ github.com/highfivelabs/aso-extensions/apis/arm/kubernetesconfiguration/v2023050
 SourceControlConfiguration_STATUS: Object (5 properties)
 ├── Id: *string
 ├── Name: *string
-├── Properties: *Object (13 properties)
+├── Properties: *Object (12 properties)
 │   ├── ComplianceStatus: *Object (4 properties)
 │   │   ├── ComplianceState: *Enum (5 values)
 │   │   │   ├── "Compliant"
@@ -18,7 +18,6 @@ SourceControlConfiguration_STATUS: Object (5 properties)
 │   │       ├── "Error"
 │   │       ├── "Information"
 │   │       └── "Warning"
-│   ├── ConfigurationProtectedSettings: map[string]string
 │   ├── EnableHelmOperator: *bool
 │   ├── HelmOperatorProperties: *Object (2 properties)
 │   │   ├── ChartValues: *string

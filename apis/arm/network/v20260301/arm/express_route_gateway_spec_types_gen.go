@@ -43,7 +43,7 @@ type ExpressRouteGatewayProperties struct {
 	AutoScaleConfiguration *ExpressRouteGatewayPropertiesAutoScaleConfiguration `json:"autoScaleConfiguration,omitempty"`
 
 	// ExpressRouteConnections: List of ExpressRoute connections to the ExpressRoute gateway.
-	ExpressRouteConnections []ExpressRouteConnection `json:"expressRouteConnections,omitempty"`
+	ExpressRouteConnections []ExpressRouteConnection `conversion:"noarmconversion" json:"expressRouteConnections,omitempty"`
 
 	// VirtualHub: The Virtual Hub where the ExpressRoute gateway is or will be deployed.
 	VirtualHub *VirtualHubId `json:"virtualHub,omitempty"`

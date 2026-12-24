@@ -644,14 +644,13 @@ func ContentLink_STATUSGenerator() *rapid.Generator[ContentLink_STATUS] {
 		return contentLink_STATUSGenerator
 	}
 
-	ptrString := rapid.Ptr(rapid.String(), true)
 	contentHash := rapid.Ptr(ContentHash_STATUSGenerator(), true)
+	version := rapid.Ptr(rapid.String(), true)
 
 	contentLink_STATUSGenerator = rapid.Custom(func(t *rapid.T) ContentLink_STATUS {
 		var result ContentLink_STATUS
 		result.ContentHash = contentHash.Draw(t, "ContentHash")
-		result.Uri = ptrString.Draw(t, "Uri")
-		result.Version = ptrString.Draw(t, "Version")
+		result.Version = version.Draw(t, "Version")
 		return result
 	})
 

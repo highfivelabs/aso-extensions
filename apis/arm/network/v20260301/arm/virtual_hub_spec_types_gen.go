@@ -73,7 +73,7 @@ type VirtualHubProperties struct {
 	Sku *string `json:"sku,omitempty"`
 
 	// VirtualHubRouteTableV2S: List of all virtual hub route table v2s associated with this VirtualHub.
-	VirtualHubRouteTableV2S []VirtualHubRouteTableV2 `json:"virtualHubRouteTableV2s,omitempty"`
+	VirtualHubRouteTableV2S []VirtualHubRouteTableV2 `conversion:"noarmconversion" json:"virtualHubRouteTableV2s,omitempty"`
 
 	// VirtualRouterAsn: VirtualRouter ASN.
 	VirtualRouterAsn *uint32 `json:"virtualRouterAsn,omitempty"`

@@ -106,8 +106,10 @@ var (
 	apimGateway      = regexp.MustCompile(`(?i)^/subscriptions/[^/]+/resourcegroups/[^/]+/providers/microsoft\.apimanagement/gateways/[^/]+$`)
 	apimConfigConn   = regexp.MustCompile(`(?i)^(/subscriptions/[^/]+/resourcegroups/[^/]+/providers/microsoft\.apimanagement/gateways/[^/]+)/configconnections/[^/]+$`)
 	apimWorkspace    = regexp.MustCompile(`(?i)^/subscriptions/[^/]+/resourcegroups/[^/]+/providers/microsoft\.apimanagement/service/[^/]+/workspaces/[^/]+$`)
-	apimWorkspaceGW  = []string{"WorkspaceGatewayStandard", "WorkspaceGatewayPremium"}
-	apimInWorkspace  = regexp.MustCompile(`(?i)^(workspaces/[^/]+)(/.*)?$`)
+	// An AI gateway's one workspace, default, which no PUT makes.
+	apimAIWorkspace = regexp.MustCompile(`(?i)^(.+/providers/microsoft\.apimanagement/aigateways/[^/]+)/workspaces/default$`)
+	apimWorkspaceGW = []string{"WorkspaceGatewayStandard", "WorkspaceGatewayPremium"}
+	apimInWorkspace = regexp.MustCompile(`(?i)^(workspaces/[^/]+)(/.*)?$`)
 	// The tiers that take workspaces (API Management's documentation,
 	// "Workspaces in Azure API Management").
 	apimWorkspaceTiers = []string{"Premium", "PremiumV2"}

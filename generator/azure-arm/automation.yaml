@@ -15,10 +15,45 @@ typeFilters:
     group: automation
     version: v20241023
     because: the newest stable version
+  - action: include
+    group: automation
+    version: v20231101
+    because: the only stable version with PowerShell 7.2 modules
   - action: prune
     group: automation
     because: every other version is left alone
 
+typeTransformers:
+  - group: automation
+    version: v20241023
+    name: ContentLink_STATUS
+    property: Uri
+    remove: true
+    because: it may hold a SAS token; not shown in the status
+  - group: automation
+    version: v20231101
+    name: ContentLink_STATUS
+    property: Uri
+    remove: true
+    because: it may hold a SAS token; not shown in the status
+  - group: automation
+    version: v20241023
+    name: WebhookProperties_STATUS
+    property: Uri
+    remove: true
+    because: a credential; not shown in the status (HFL-1765)
+  - group: automation
+    version: v20241023
+    name: ConnectionProperties_STATUS
+    property: FieldDefinitionValues
+    remove: true
+    because: a credential; not shown in the status (HFL-1765)
+  - group: automation
+    version: v20241023
+    name: DscNodeConfigurationProperties_STATUS
+    property: Source
+    remove: true
+    because: a plain string in the answer and an object in the request
 groupModelConfiguration:
   2024-10-23:
     AutomationAccount:
@@ -127,3 +162,23 @@ groupModelConfiguration:
     HybridRunbookWorkerCreateOrUpdateParameters:
       VmResourceId:
         $referenceType: arm
+    ContentLink:
+      Uri:
+        $importSecretMode: optional # a public URL, or one with a SAS token from a Secret
+    AutomationAccounts_Python3Package:
+      $exportAs: AutomationAccountsPython3Package
+      $supportedFrom: v0.1.0
+    # Python 2 packages and compiled DSC node configurations (f147).
+    AutomationAccounts_Python2Package:
+      $exportAs: AutomationAccountsPython2Package
+      $supportedFrom: v0.1.0
+    AutomationAccounts_NodeConfiguration:
+      $exportAs: AutomationAccountsNodeConfiguration
+      $supportedFrom: v0.1.0
+  2023-11-01:
+    AutomationAccounts_PowerShell72Module:
+      $exportAs: AutomationAccountsPowerShell72Module
+      $supportedFrom: v0.1.0
+    ContentLink:
+      Uri:
+        $importSecretMode: optional # a public URL, or one with a SAS token from a Secret

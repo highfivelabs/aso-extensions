@@ -303,9 +303,10 @@ type GalleryScriptVersionPublishingProfile_STATUS struct {
 // Storage version of v20260303.ScriptSource
 // The source script from which the Script Version is going to be created.
 type ScriptSource struct {
-	Parameters  []GalleryScriptParameter `json:"parameters,omitempty"`
-	PropertyBag genruntime.PropertyBag   `json:"$propertyBag,omitempty"`
-	ScriptLink  *string                  `json:"scriptLink,omitempty"`
+	Parameters           []GalleryScriptParameter    `json:"parameters,omitempty"`
+	PropertyBag          genruntime.PropertyBag      `json:"$propertyBag,omitempty"`
+	ScriptLink           *string                     `json:"scriptLink,omitempty" optionalSecretPair:"ScriptLink"`
+	ScriptLinkFromSecret *genruntime.SecretReference `json:"scriptLinkFromSecret,omitempty" optionalSecretPair:"ScriptLink"`
 }
 
 // Storage version of v20260303.ScriptSource_STATUS
@@ -313,7 +314,6 @@ type ScriptSource struct {
 type ScriptSource_STATUS struct {
 	Parameters  []GalleryScriptParameter_STATUS `json:"parameters,omitempty"`
 	PropertyBag genruntime.PropertyBag          `json:"$propertyBag,omitempty"`
-	ScriptLink  *string                         `json:"scriptLink,omitempty"`
 }
 
 // Storage version of v20260303.GalleryScriptParameter

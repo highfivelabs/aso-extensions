@@ -71,6 +71,22 @@ spec:
                 description: 'ErrorBlobUri: Specifies the Azure storage blob where
                   script error stream will be uploaded.'
                 type: string
+              errorBlobUriFromSecret:
+                description: 'ErrorBlobUriFromSecret: Specifies the Azure storage
+                  blob where script error stream will be uploaded.'
+                properties:
+                  key:
+                    description: Key is the key in the Kubernetes secret being referenced
+                    type: string
+                  name:
+                    description: |-
+                      Name is the name of the Kubernetes secret being referenced.
+                      The secret must be in the same namespace as the resource
+                    type: string
+                required:
+                - key
+                - name
+                type: object
               location:
                 description: 'Location: Resource location'
                 type: string
@@ -170,6 +186,22 @@ spec:
                 description: 'OutputBlobUri: Specifies the Azure storage blob where
                   script output stream will be uploaded.'
                 type: string
+              outputBlobUriFromSecret:
+                description: 'OutputBlobUriFromSecret: Specifies the Azure storage
+                  blob where script output stream will be uploaded.'
+                properties:
+                  key:
+                    description: Key is the key in the Kubernetes secret being referenced
+                    type: string
+                  name:
+                    description: |-
+                      Name is the name of the Kubernetes secret being referenced.
+                      The secret must be in the same namespace as the resource
+                    type: string
+                required:
+                - key
+                - name
+                type: object
               owner:
                 description: |-
                   Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
@@ -197,9 +229,24 @@ spec:
                     value:
                       description: 'Value: The run command parameter value.'
                       type: string
+                    valueFromSecret:
+                      description: 'ValueFromSecret: The run command parameter value.'
+                      properties:
+                        key:
+                          description: Key is the key in the Kubernetes secret being
+                            referenced
+                          type: string
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes secret being referenced.
+                            The secret must be in the same namespace as the resource
+                          type: string
+                      required:
+                      - key
+                      - name
+                      type: object
                   required:
                   - name
-                  - value
                   type: object
                 type: array
               protectedParameters:
@@ -213,9 +260,24 @@ spec:
                     value:
                       description: 'Value: The run command parameter value.'
                       type: string
+                    valueFromSecret:
+                      description: 'ValueFromSecret: The run command parameter value.'
+                      properties:
+                        key:
+                          description: Key is the key in the Kubernetes secret being
+                            referenced
+                          type: string
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes secret being referenced.
+                            The secret must be in the same namespace as the resource
+                          type: string
+                      required:
+                      - key
+                      - name
+                      type: object
                   required:
                   - name
-                  - value
                   type: object
                 type: array
               runAsPassword:
@@ -256,6 +318,23 @@ spec:
                   scriptUri:
                     description: 'ScriptUri: Specifies the script download location.'
                     type: string
+                  scriptUriFromSecret:
+                    description: 'ScriptUriFromSecret: Specifies the script download
+                      location.'
+                    properties:
+                      key:
+                        description: Key is the key in the Kubernetes secret being
+                          referenced
+                        type: string
+                      name:
+                        description: |-
+                          Name is the name of the Kubernetes secret being referenced.
+                          The secret must be in the same namespace as the resource
+                        type: string
+                    required:
+                    - key
+                    - name
+                    type: object
                 type: object
               tags:
                 additionalProperties:
@@ -325,10 +404,6 @@ spec:
                   - type
                   type: object
                 type: array
-              errorBlobUri:
-                description: 'ErrorBlobUri: Specifies the Azure storage blob where
-                  script error stream will be uploaded.'
-                type: string
               id:
                 description: 'Id: Resource Id'
                 type: string
@@ -389,10 +464,6 @@ spec:
               name:
                 description: 'Name: Resource name'
                 type: string
-              outputBlobUri:
-                description: 'OutputBlobUri: Specifies the Azure storage blob where
-                  script output stream will be uploaded.'
-                type: string
               parameters:
                 description: 'Parameters: The parameters used by the script.'
                 items:
@@ -401,31 +472,11 @@ spec:
                     name:
                       description: 'Name: The run command parameter name.'
                       type: string
-                    value:
-                      description: 'Value: The run command parameter value.'
-                      type: string
-                  type: object
-                type: array
-              protectedParameters:
-                description: 'ProtectedParameters: The parameters used by the script.'
-                items:
-                  description: Describes the properties of a run command parameter.
-                  properties:
-                    name:
-                      description: 'Name: The run command parameter name.'
-                      type: string
-                    value:
-                      description: 'Value: The run command parameter value.'
-                      type: string
                   type: object
                 type: array
               provisioningState:
                 description: 'ProvisioningState: The provisioning state, which only
                   appears in the response.'
-                type: string
-              runAsPassword:
-                description: 'RunAsPassword: Specifies the user account password on
-                  the VM when executing the run command.'
                 type: string
               runAsUser:
                 description: 'RunAsUser: Specifies the user account on the VM when
@@ -441,9 +492,6 @@ spec:
                   script:
                     description: 'Script: Specifies the script content to be executed
                       on the VM.'
-                    type: string
-                  scriptUri:
-                    description: 'ScriptUri: Specifies the script download location.'
                     type: string
                 type: object
               tags:

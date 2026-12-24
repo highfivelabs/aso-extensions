@@ -1,0 +1,28 @@
+# Azure Automanage (Microsoft.Automanage, 2022-05-04, the newest stable
+# version): configuration profiles, their versions and their assignments. Azure
+# Service Operator has none of it (docs/plan.md f127). Owned by a resource group
+# and our ConfigurationProfile; an assignment is an extension resource of a
+# virtual machine, an Arc machine or an Azure Local cluster. Microsoft retires
+# the service on 2027-09-30.
+typeFilters:
+  - action: include
+    group: automanage
+    version: v20220504
+    because: the newest stable version
+  - action: prune
+    group: automanage
+    because: every other version is left alone
+groupModelConfiguration:
+  2022-05-04:
+    ConfigurationProfile:
+      $exportAs: ConfigurationProfile
+      $supportedFrom: v0.1.0
+    ConfigurationProfiles_Version:
+      $exportAs: ConfigurationProfilesVersion
+      $supportedFrom: v0.1.0
+    ConfigurationProfileAssignment:
+      $exportAs: ConfigurationProfileAssignment
+      $supportedFrom: v0.1.0
+    ConfigurationProfileAssignmentProperties:
+      ConfigurationProfile:
+        $referenceType: arm # our ConfigurationProfile, or one of Azure's own by ARM ID

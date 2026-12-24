@@ -8,14 +8,23 @@ no_list: true
 
 ### Released
 
-| Resource                          | ARM Version | CRD Version | Supported From | Sample |
-|-----------------------------------|-------------|-------------|----------------|--------|
-| GalleryImage                      | 2024-01-01  | v20240101   | v0.1.0         | -      |
-| LogicalNetwork                    | 2024-01-01  | v20240101   | v0.1.0         | -      |
-| MarketplaceGalleryImage           | 2024-01-01  | v20240101   | v0.1.0         | -      |
-| NetworkInterface                  | 2024-01-01  | v20240101   | v0.1.0         | -      |
-| StorageContainer                  | 2024-01-01  | v20240101   | v0.1.0         | -      |
-| VirtualHardDisk                   | 2024-01-01  | v20240101   | v0.1.0         | -      |
-| VirtualMachineInstance            | 2024-01-01  | v20240101   | v0.1.0         | -      |
-| VirtualMachineInstancesGuestAgent | 2024-01-01  | v20240101   | v0.1.0         | -      |
+| Resource                          | ARM Version        | CRD Version      | Supported From | Sample |
+|-----------------------------------|--------------------|------------------|----------------|--------|
+| GalleryImage                      | 2024-01-01         | v20240101        | v0.1.0         | -      |
+| LoadBalancer                      | 2026-07-01-preview | v20260701preview | v0.1.0         | -      |
+| LogicalNetwork                    | 2024-01-01         | v20240101        | v0.1.0         | -      |
+| MarketplaceGalleryImage           | 2024-01-01         | v20240101        | v0.1.0         | -      |
+| NatGateway                        | 2026-07-01-preview | v20260701preview | v0.1.0         | -      |
+| NatGatewaysInboundRule            | 2026-07-01-preview | v20260701preview | v0.1.0         | -      |
+| NetworkInterface                  | 2024-01-01         | v20240101        | v0.1.0         | -      |
+| NetworkSecurityGroup              | 2026-07-01-preview | v20260701preview | v0.1.0         | -      |
+| NetworkSecurityGroupsSecurityRule | 2026-07-01-preview | v20260701preview | v0.1.0         | -      |
+| PublicIPAddress                   | 2026-07-01-preview | v20260701preview | v0.1.0         | -      |
+| Snapshot                          | 2026-07-01-preview | v20260701preview | v0.1.0         | -      |
+| StorageContainer                  | 2024-01-01         | v20240101        | v0.1.0         | -      |
+| VirtualHardDisk                   | 2024-01-01         | v20240101        | v0.1.0         | -      |
+| VirtualMachineInstance            | 2024-01-01         | v20240101        | v0.1.0         | -      |
+| VirtualMachineInstancesGuestAgent | 2024-01-01         | v20240101        | v0.1.0         | -      |
+| VirtualNetwork                    | 2026-07-01-preview | v20260701preview | v0.1.0         | -      |
+| VirtualNetworksSubnet             | 2026-07-01-preview | v20260701preview | v0.1.0         | -      |
 

@@ -166,12 +166,6 @@ type ProvisionedClusterInstanceList struct {
 	Items           []ProvisionedClusterInstance `json:"items"`
 }
 
-// Storage version of v20240101.APIVersion
-// +kubebuilder:validation:Enum={"2024-01-01"}
-type APIVersion string
-
-const APIVersion_Value = APIVersion("2024-01-01")
-
 // Storage version of v20240101.ProvisionedClusterInstance_Spec
 type ProvisionedClusterInstance_Spec struct {
 	ExtendedLocation *ExtendedLocation                       `json:"extendedLocation,omitempty"`
@@ -239,23 +233,6 @@ func (instance *ProvisionedClusterInstance_STATUS) ConvertStatusTo(destination g
 	return destination.ConvertStatusFrom(instance)
 }
 
-// Storage version of v20240101.ExtendedLocation
-// Extended location pointing to the underlying infrastructure
-type ExtendedLocation struct {
-	// NameReference: ARM Id of the extended location.
-	NameReference *genruntime.ResourceReference `armReference:"Name" json:"nameReference,omitempty"`
-	PropertyBag   genruntime.PropertyBag        `json:"$propertyBag,omitempty"`
-	Type          *string                       `json:"type,omitempty"`
-}
-
-// Storage version of v20240101.ExtendedLocation_STATUS
-// Extended location pointing to the underlying infrastructure
-type ExtendedLocation_STATUS struct {
-	Name        *string                `json:"name,omitempty"`
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Type        *string                `json:"type,omitempty"`
-}
-
 // Storage version of v20240101.ProvisionedClusterInstanceOperatorSpec
 // Details for configuring operator behavior. Fields in this struct are interpreted by the operator directly rather than being passed to Azure
 type ProvisionedClusterInstanceOperatorSpec struct {
@@ -296,18 +273,6 @@ type ProvisionedClusterProperties_STATUS struct {
 	ProvisioningState      *string                                                `json:"provisioningState,omitempty"`
 	Status                 *ProvisionedClusterProperties_Status_STATUS            `json:"status,omitempty"`
 	StorageProfile         *StorageProfile_STATUS                                 `json:"storageProfile,omitempty"`
-}
-
-// Storage version of v20240101.SystemData_STATUS
-// Metadata pertaining to creation and last modification of the resource.
-type SystemData_STATUS struct {
-	CreatedAt          *string                `json:"createdAt,omitempty"`
-	CreatedBy          *string                `json:"createdBy,omitempty"`
-	CreatedByType      *string                `json:"createdByType,omitempty"`
-	LastModifiedAt     *string                `json:"lastModifiedAt,omitempty"`
-	LastModifiedBy     *string                `json:"lastModifiedBy,omitempty"`
-	LastModifiedByType *string                `json:"lastModifiedByType,omitempty"`
-	PropertyBag        genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 }
 
 // Storage version of v20240101.CloudProviderProfile

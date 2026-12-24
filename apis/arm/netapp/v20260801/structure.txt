@@ -429,6 +429,278 @@ NetAppAccountsCapacityPool: Resource
     ├── Type: *string
     └── UtilizedThroughputMibps: *float64
 
+NetAppAccountsCapacityPoolsCache: Resource
+├── Owner: NetAppAccountsCapacityPool
+├── Spec: Object (7 properties)
+│   ├── AzureName: Validated<string> (3 rules)
+│   │   ├── Rule 0: MaxLength: 64
+│   │   ├── Rule 1: MinLength: 3
+│   │   └── Rule 2: Pattern: "^[a-zA-Z][a-zA-Z0-9\\-_]{0,63}$"
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (17 properties)
+│   │   ├── CacheSubnetResourceReference: *genruntime.ResourceReference
+│   │   ├── CifsChangeNotifications: *Enum (2 values)
+│   │   │   ├── "Disabled"
+│   │   │   └── "Enabled"
+│   │   ├── EncryptionKeySource: *Enum (2 values)
+│   │   │   ├── "Microsoft.KeyVault"
+│   │   │   └── "Microsoft.NetApp"
+│   │   ├── ExportPolicy: *Object (1 property)
+│   │   │   └── Rules: Object (15 properties)[]
+│   │   │       ├── AllowedClients: *string
+│   │   │       ├── ChownMode: *Enum (2 values)
+│   │   │       │   ├── "Restricted"
+│   │   │       │   └── "Unrestricted"
+│   │   │       ├── Cifs: *bool
+│   │   │       ├── HasRootAccess: *bool
+│   │   │       ├── Kerberos5IReadOnly: *bool
+│   │   │       ├── Kerberos5IReadWrite: *bool
+│   │   │       ├── Kerberos5PReadOnly: *bool
+│   │   │       ├── Kerberos5PReadWrite: *bool
+│   │   │       ├── Kerberos5ReadOnly: *bool
+│   │   │       ├── Kerberos5ReadWrite: *bool
+│   │   │       ├── Nfsv3: *bool
+│   │   │       ├── Nfsv41: *bool
+│   │   │       ├── RuleIndex: *int
+│   │   │       ├── UnixReadOnly: *bool
+│   │   │       └── UnixReadWrite: *bool
+│   │   ├── FilePath: Validated<*string> (3 rules)
+│   │   │   ├── Rule 0: MaxLength: 80
+│   │   │   ├── Rule 1: MinLength: 1
+│   │   │   └── Rule 2: Pattern: "^[a-zA-Z][a-zA-Z0-9\\-]{0,79}$"
+│   │   ├── GlobalFileLocking: *Enum (2 values)
+│   │   │   ├── "Disabled"
+│   │   │   └── "Enabled"
+│   │   ├── Kerberos: *Enum (2 values)
+│   │   │   ├── "Disabled"
+│   │   │   └── "Enabled"
+│   │   ├── KeyVaultPrivateEndpointResourceReference: *genruntime.ResourceReference
+│   │   ├── Ldap: *Enum (2 values)
+│   │   │   ├── "Disabled"
+│   │   │   └── "Enabled"
+│   │   ├── LdapServerType: *Enum (2 values)
+│   │   │   ├── "ActiveDirectory"
+│   │   │   └── "OpenLDAP"
+│   │   ├── OriginClusterInformation: *Object (4 properties)
+│   │   │   ├── PeerAddresses: Validated<string[]> (1 rule)
+│   │   │   │   └── Rule 0: MinItems: 1
+│   │   │   ├── PeerClusterName: *string
+│   │   │   ├── PeerVolumeName: *string
+│   │   │   └── PeerVserverName: *string
+│   │   ├── PeeringSubnetResourceReference: *genruntime.ResourceReference
+│   │   ├── ProtocolTypes: Enum (3 values)[]
+│   │   │   ├── "NFSv3"
+│   │   │   ├── "NFSv4"
+│   │   │   └── "SMB"
+│   │   ├── Size: Validated<*int> (2 rules)
+│   │   │   ├── Rule 0: Maximum: 1125899906842624
+│   │   │   └── Rule 1: Minimum: 53687091200
+│   │   ├── SmbSettings: *Object (3 properties)
+│   │   │   ├── SmbAccessBasedEnumeration: *Enum (2 values)
+│   │   │   │   ├── "Disabled"
+│   │   │   │   └── "Enabled"
+│   │   │   ├── SmbEncryption: *Enum (2 values)
+│   │   │   │   ├── "Disabled"
+│   │   │   │   └── "Enabled"
+│   │   │   └── SmbNonBrowsable: *Enum (2 values)
+│   │   │       ├── "Disabled"
+│   │   │       └── "Enabled"
+│   │   ├── ThroughputMibps: *float64
+│   │   └── WriteBack: *Enum (2 values)
+│   │       ├── "Disabled"
+│   │       └── "Enabled"
+│   ├── Tags: map[string]string
+│   └── Zones: string[]
+└── Status: Object (10 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Etag: *string
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── Properties: *Object (25 properties)
+    │   ├── ActualThroughputMibps: *float64
+    │   ├── CacheState: *Enum (5 values)
+    │   │   ├── "ClusterPeeringOfferSent"
+    │   │   ├── "Creating"
+    │   │   ├── "Failed"
+    │   │   ├── "Succeeded"
+    │   │   └── "VserverPeeringOfferSent"
+    │   ├── CacheSubnetResourceId: *string
+    │   ├── CifsChangeNotifications: *Enum (2 values)
+    │   │   ├── "Disabled"
+    │   │   └── "Enabled"
+    │   ├── Encryption: *Enum (2 values)
+    │   │   ├── "Disabled"
+    │   │   └── "Enabled"
+    │   ├── EncryptionKeySource: *Enum (2 values)
+    │   │   ├── "Microsoft.KeyVault"
+    │   │   └── "Microsoft.NetApp"
+    │   ├── ExportPolicy: *Object (1 property)
+    │   │   └── Rules: Object (15 properties)[]
+    │   │       ├── AllowedClients: *string
+    │   │       ├── ChownMode: *Enum (2 values)
+    │   │       │   ├── "Restricted"
+    │   │       │   └── "Unrestricted"
+    │   │       ├── Cifs: *bool
+    │   │       ├── HasRootAccess: *bool
+    │   │       ├── Kerberos5IReadOnly: *bool
+    │   │       ├── Kerberos5IReadWrite: *bool
+    │   │       ├── Kerberos5PReadOnly: *bool
+    │   │       ├── Kerberos5PReadWrite: *bool
+    │   │       ├── Kerberos5ReadOnly: *bool
+    │   │       ├── Kerberos5ReadWrite: *bool
+    │   │       ├── Nfsv3: *bool
+    │   │       ├── Nfsv41: *bool
+    │   │       ├── RuleIndex: *int
+    │   │       ├── UnixReadOnly: *bool
+    │   │       └── UnixReadWrite: *bool
+    │   ├── FileAccessLogs: *Enum (2 values)
+    │   │   ├── "Disabled"
+    │   │   └── "Enabled"
+    │   ├── FilePath: *string
+    │   ├── GlobalFileLocking: *Enum (2 values)
+    │   │   ├── "Disabled"
+    │   │   └── "Enabled"
+    │   ├── Kerberos: *Enum (2 values)
+    │   │   ├── "Disabled"
+    │   │   └── "Enabled"
+    │   ├── KeyVaultPrivateEndpointResourceId: *string
+    │   ├── Language: *Enum (69 values)
+    │   │   ├── "ar"
+    │   │   ├── "ar.utf-8"
+    │   │   ├── "c"
+    │   │   ├── "c.utf-8"
+    │   │   ├── "cs"
+    │   │   ├── "cs.utf-8"
+    │   │   ├── "da"
+    │   │   ├── "da.utf-8"
+    │   │   ├── "de"
+    │   │   ├── "de.utf-8"
+    │   │   ├── "en"
+    │   │   ├── "en-us"
+    │   │   ├── "en-us.utf-8"
+    │   │   ├── "en.utf-8"
+    │   │   ├── "es"
+    │   │   ├── "es.utf-8"
+    │   │   ├── "fi"
+    │   │   ├── "fi.utf-8"
+    │   │   ├── "fr"
+    │   │   ├── "fr.utf-8"
+    │   │   ├── "he"
+    │   │   ├── "he.utf-8"
+    │   │   ├── "hr"
+    │   │   ├── "hr.utf-8"
+    │   │   ├── "hu"
+    │   │   ├── "hu.utf-8"
+    │   │   ├── "it"
+    │   │   ├── "it.utf-8"
+    │   │   ├── "ja"
+    │   │   ├── "ja-jp.932"
+    │   │   ├── "ja-jp.932.utf-8"
+    │   │   ├── "ja-jp.pck"
+    │   │   ├── "ja-jp.pck.utf-8"
+    │   │   ├── "ja-jp.pck-v2"
+    │   │   ├── "ja-jp.pck-v2.utf-8"
+    │   │   ├── "ja.utf-8"
+    │   │   ├── "ja-v1"
+    │   │   ├── "ja-v1.utf-8"
+    │   │   ├── "ko"
+    │   │   ├── "ko.utf-8"
+    │   │   ├── "nl"
+    │   │   ├── "nl.utf-8"
+    │   │   ├── "no"
+    │   │   ├── "no.utf-8"
+    │   │   ├── "pl"
+    │   │   ├── "pl.utf-8"
+    │   │   ├── "pt"
+    │   │   ├── "pt.utf-8"
+    │   │   ├── "ro"
+    │   │   ├── "ro.utf-8"
+    │   │   ├── "ru"
+    │   │   ├── "ru.utf-8"
+    │   │   ├── "sk"
+    │   │   ├── "sk.utf-8"
+    │   │   ├── "sl"
+    │   │   ├── "sl.utf-8"
+    │   │   ├── "sv"
+    │   │   ├── "sv.utf-8"
+    │   │   ├── "tr"
+    │   │   ├── "tr.utf-8"
+    │   │   ├── "utf8mb4"
+    │   │   ├── "zh"
+    │   │   ├── "zh.gbk"
+    │   │   ├── "zh.gbk.utf-8"
+    │   │   ├── "zh-tw"
+    │   │   ├── "zh-tw.big5"
+    │   │   ├── "zh-tw.big5.utf-8"
+    │   │   ├── "zh-tw.utf-8"
+    │   │   └── "zh.utf-8"
+    │   ├── Ldap: *Enum (2 values)
+    │   │   ├── "Disabled"
+    │   │   └── "Enabled"
+    │   ├── LdapServerType: *Enum (2 values)
+    │   │   ├── "ActiveDirectory"
+    │   │   └── "OpenLDAP"
+    │   ├── MaximumNumberOfFiles: *int
+    │   ├── MountTargets: Object (3 properties)[]
+    │   │   ├── IpAddress: *string
+    │   │   ├── MountTargetId: *string
+    │   │   └── SmbServerFqdn: *string
+    │   ├── OriginClusterInformation: *Object (4 properties)
+    │   │   ├── PeerAddresses: string[]
+    │   │   ├── PeerClusterName: *string
+    │   │   ├── PeerVolumeName: *string
+    │   │   └── PeerVserverName: *string
+    │   ├── PeeringSubnetResourceId: *string
+    │   ├── ProtocolTypes: Enum (3 values)[]
+    │   │   ├── "NFSv3"
+    │   │   ├── "NFSv4"
+    │   │   └── "SMB"
+    │   ├── ProvisioningState: *Enum (6 values)
+    │   │   ├── "Canceled"
+    │   │   ├── "Creating"
+    │   │   ├── "Deleting"
+    │   │   ├── "Failed"
+    │   │   ├── "Succeeded"
+    │   │   └── "Updating"
+    │   ├── Size: *int
+    │   ├── SmbSettings: *Object (3 properties)
+    │   │   ├── SmbAccessBasedEnumeration: *Enum (2 values)
+    │   │   │   ├── "Disabled"
+    │   │   │   └── "Enabled"
+    │   │   ├── SmbEncryption: *Enum (2 values)
+    │   │   │   ├── "Disabled"
+    │   │   │   └── "Enabled"
+    │   │   └── SmbNonBrowsable: *Enum (2 values)
+    │   │       ├── "Disabled"
+    │   │       └── "Enabled"
+    │   ├── ThroughputMibps: *float64
+    │   └── WriteBack: *Enum (2 values)
+    │       ├── "Disabled"
+    │       └── "Enabled"
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Tags: map[string]string
+    ├── Type: *string
+    └── Zones: string[]
+
 NetAppAccountsCapacityPoolsVolume: Resource
 ├── Owner: NetAppAccountsCapacityPool
 ├── Spec: Object (46 properties)

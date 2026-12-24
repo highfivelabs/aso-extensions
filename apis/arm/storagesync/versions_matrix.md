@@ -26,7 +26,6 @@
 | ManagedServiceIdentity_STATUS                                  | v20251201 |
 | PrivateEndpointConnectionProperties                            | v20251201 |
 | PrivateEndpointConnectionProperties_STATUS                     | v20251201 |
-| PrivateEndpointConnectionProvisioningState                     | v20251201 |
 | PrivateEndpointConnectionProvisioningState_STATUS              | v20251201 |
 | PrivateEndpointConnection_STATUS                               | v20251201 |
 | PrivateEndpointServiceConnectionStatus                         | v20251201 |

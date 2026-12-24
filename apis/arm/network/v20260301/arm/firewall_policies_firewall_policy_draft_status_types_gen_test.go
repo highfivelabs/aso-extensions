@@ -151,7 +151,6 @@ func AddIndependentPropertyGeneratorsForExplicitProxy_STATUS(gens map[string]gop
 	gens["EnablePacFile"] = gen.PtrOf(gen.Bool())
 	gens["HttpPort"] = gen.PtrOf(gen.Int())
 	gens["HttpsPort"] = gen.PtrOf(gen.Int())
-	gens["PacFile"] = gen.PtrOf(gen.AlphaString())
 	gens["PacFilePort"] = gen.PtrOf(gen.Int())
 }
 

@@ -6,3 +6,7 @@
 # a $ref to a string (f115).
 Microsoft.GuestConfiguration/guestConfigurationAssignments
 Microsoft.Network/networkWatchers/packetCaptures
+Microsoft.Capacity/resourceProviders/locations/serviceLimits
+# An HDInsight cluster extension's answer is its monitoring state, with no id,
+# name or type (f165).
+Microsoft.HDInsight/clusters/extensions

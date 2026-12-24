@@ -1,0 +1,320 @@
+# Azure Migrate's projects (Microsoft.Migrate), each at its newest stable
+# version (docs/plan.md f139): assessment projects with their collectors,
+# groups and assessments (2024-01-15), and migrate projects with their
+# solutions (2023-01-01). And what only previews have (f159): more
+# assessments, business cases and a collector (2024-03-03-preview), waves,
+# tasks and migration entities (2026-06-01-preview), and modernize projects
+# with their agents, workload instances and deployments (2022-05-01-preview).
+# Azure Service Operator has none of it. Owned by a resource group and our
+# AssessmentProject and its groups, MigrateProject and ModernizeProject.
+typeFilters:
+  - action: include
+    group: migrate
+    version: v20220501preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f159)
+  - action: include
+    group: migrate
+    version: v20260601preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f159)
+  - action: include
+    group: migrate
+    version: v20240303preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f159)
+  - action: include
+    group: migrate
+    version: v20230801
+    because: the newest stable version of Azure Resource Mover
+  - action: include
+    group: migrate
+    version: v20240115
+    because: the newest stable version
+  - action: include
+    group: migrate
+    version: v20230101
+    because: the newest stable version
+  - action: prune
+    group: migrate
+    because: every other version is left alone
+typeTransformers:
+  - group: migrate
+    version: v20230801
+    name: MoveCollectionProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: migrate
+    version: v20230801
+    name: MoveResourceProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: migrate
+    version: v20240115
+    name: ProjectProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: migrate
+    version: v20240115
+    name: GroupProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: migrate
+    version: v20240115
+    name: MachineAssessmentProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: migrate
+    version: v20240115
+    name: AvsAssessmentProperties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: migrate
+    version: v20240115
+    name: SqlAssessmentV2Properties
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: migrate
+    version: v20240115
+    name: CollectorPropertiesBaseWithAgent
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: migrate
+    version: v20240115
+    name: CollectorPropertiesBase
+    property: ProvisioningState
+    remove: true
+    because: set by Azure; should be marked readOnly
+groupModelConfiguration:
+  2024-01-15:
+    AssessmentProject:
+      $exportAs: AssessmentProject
+      $supportedFrom: v0.1.0
+    AssessmentProjects_AksAssessment:
+      $exportAs: AssessmentProjectsAksAssessment
+      $supportedFrom: v0.1.0
+    AssessmentProjects_Group:
+      $exportAs: AssessmentProjectsGroup
+      $supportedFrom: v0.1.0
+    AssessmentProjects_Groups_Assessment:
+      $exportAs: AssessmentProjectsGroupsAssessment
+      $supportedFrom: v0.1.0
+    AssessmentProjects_Groups_AvsAssessment:
+      $exportAs: AssessmentProjectsGroupsAvsAssessment
+      $supportedFrom: v0.1.0
+    AssessmentProjects_Groups_SqlAssessment:
+      $exportAs: AssessmentProjectsGroupsSqlAssessment
+      $supportedFrom: v0.1.0
+    AssessmentProjects_Groups_WebAppAssessment:
+      $exportAs: AssessmentProjectsGroupsWebAppAssessment
+      $supportedFrom: v0.1.0
+    AssessmentProjects_Hypervcollector:
+      $exportAs: AssessmentProjectsHypervcollector
+      $supportedFrom: v0.1.0
+    AssessmentProjects_Importcollector:
+      $exportAs: AssessmentProjectsImportcollector
+      $supportedFrom: v0.1.0
+    AssessmentProjects_PrivateEndpointConnection:
+      $exportAs: AssessmentProjectsPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    AssessmentProjects_Servercollector:
+      $exportAs: AssessmentProjectsServercollector
+      $supportedFrom: v0.1.0
+    AssessmentProjects_Sqlcollector:
+      $exportAs: AssessmentProjectsSqlcollector
+      $supportedFrom: v0.1.0
+    AssessmentProjects_Vmwarecollector:
+      $exportAs: AssessmentProjectsVmwarecollector
+      $supportedFrom: v0.1.0
+    AssessmentProjects_WebAppCollector:
+      $exportAs: AssessmentProjectsWebAppCollector
+      $supportedFrom: v0.1.0
+    CollectorPropertiesBase:
+      DiscoverySiteId:
+        $referenceType: arm # our HypervSite or ImportSite
+    CollectorPropertiesBaseWithAgent:
+      DiscoverySiteId:
+        $referenceType: arm # our ServerSite, VmwareSite, HypervSite or MasterSitesSqlSite
+    WebAppCollectorPropertiesBaseWithAgent:
+      DiscoverySiteId:
+        $referenceType: arm # our MasterSitesWebAppSite
+    CollectorAgentPropertiesBase:
+      Id:
+        $referenceType: simple # an agent's ID, no resource
+    ProjectProperties:
+      AssessmentSolutionId:
+        $referenceType: arm # our MigrateProjectsSolution
+      CustomerStorageAccountArmId:
+        $referenceType: arm # ASO's StorageAccount
+      CustomerWorkspaceId:
+        $referenceType: arm # ASO's Workspace
+  2023-01-01:
+    MigrateProject:
+      $exportAs: MigrateProject
+      $supportedFrom: v0.1.0
+    MigrateProjects_PrivateEndpointConnection:
+      $exportAs: MigrateProjectsPrivateEndpointConnection
+      $supportedFrom: v0.1.0
+    MigrateProjects_Solution:
+      $exportAs: MigrateProjectsSolution
+      $supportedFrom: v0.1.0
+    MigrateProjectProperties:
+      UtilityStorageAccountId:
+        $referenceType: arm # ASO's StorageAccount
+  2023-08-01:
+    # Azure Resource Mover (specification/resourcemover, f148): what to move to another
+    # region and how. The steps of the move (prepare, move, commit) are POSTs, no kinds.
+    MoveCollection:
+      $exportAs: MoveCollection
+      $supportedFrom: v0.1.0
+    MoveCollections_MoveResource:
+      $exportAs: MoveCollectionsMoveResource
+      $supportedFrom: v0.1.0
+    MoveResourceProperties:
+      SourceId:
+        $referenceType: arm # the resource to move
+      ExistingTargetId:
+        $referenceType: arm # where it goes, when that exists
+    MoveResourceDependencyOverride:
+      Id:
+        $referenceType: arm # the resource depended on
+      TargetId:
+        $referenceType: arm # what stands in for it
+    VirtualMachineResourceSettings:
+      TargetAvailabilitySetId:
+        $referenceType: arm # an availability set in the target region
+    AzureResourceReference: # a network security group, a public address or a gateway
+      SourceArmResourceId:
+        $referenceType: arm # the resource referred to
+    ProxyResourceReference: # a subnet, a load balancer's pool or its NAT rule
+      SourceArmResourceId:
+        $referenceType: arm # the resource referred to
+    Identity:
+      PrincipalId:
+        $referenceType: simple # of the identity
+      TenantId:
+        $referenceType: simple # the identity's tenant
+  2024-03-03-preview:
+    # Assessments of machines, databases and web apps, business cases and a
+    # collector. Preview only (f159).
+    AssessmentProjects_Assessment:
+      $exportAs: AssessmentProjectsAssessment
+      $supportedFrom: v0.1.0
+    AssessmentProjects_AvsAssessment:
+      $exportAs: AssessmentProjectsAvsAssessment
+      $supportedFrom: v0.1.0
+    AssessmentProjects_BusinessCase:
+      $exportAs: AssessmentProjectsBusinessCase
+      $supportedFrom: v0.1.0
+    AssessmentProjects_HeterogeneousAssessment:
+      $exportAs: AssessmentProjectsHeterogeneousAssessment
+      $supportedFrom: v0.1.0
+    AssessmentProjects_ImportSqlCollector:
+      $exportAs: AssessmentProjectsImportSqlCollector
+      $supportedFrom: v0.1.0
+    AssessmentProjects_SqlAssessment:
+      $exportAs: AssessmentProjectsSqlAssessment
+      $supportedFrom: v0.1.0
+    AssessmentProjects_WebAppAssessment:
+      $exportAs: AssessmentProjectsWebAppAssessment
+      $supportedFrom: v0.1.0
+    AssessmentProjects_WebAppCompoundAssessment:
+      $exportAs: AssessmentProjectsWebAppCompoundAssessment
+      $supportedFrom: v0.1.0
+    Scope:
+      ServerGroupId:
+        $referenceType: arm # our AssessmentProjectsGroup
+    TargetAssessmentArmIds:
+      Aks:
+        $referenceType: arm # our AssessmentProjectsAksAssessment
+      AzureAppService:
+        $referenceType: arm # our AssessmentProjectsWebAppAssessment
+      AzureAppServiceContainer:
+        $referenceType: arm # the same
+    ImportSqlCollectorProperties:
+      DiscoverySiteId:
+        $referenceType: arm # our MasterSitesSqlSite
+    HeterogeneousAssessmentProperties:
+      AssessmentArmIds:
+        $referenceType: arm # our assessments
+    CompoundAssessmentProperties:
+      FallbackMachineAssessmentArmId:
+        $referenceType: arm # our AssessmentProjectsAssessment
+    AvsAssessmentPropertiesV2:
+      FallbackMachineAssessmentArmId:
+        $referenceType: arm # our AssessmentProjectsAssessment
+    WebAppAssessmentV3Properties:
+      FallbackMachineAssessmentArmId:
+        $referenceType: arm # our AssessmentProjectsAssessment
+    SqlAssessmentV3Properties:
+      FallbackMachineAssessmentArmId:
+        $referenceType: arm # our AssessmentProjectsAssessment
+  2026-06-01-preview:
+    # Migration waves with their tasks and what each moves. Preview only (f159).
+    MigrateProjects_MigrationEntity:
+      $exportAs: MigrateProjectsMigrationEntity
+      $supportedFrom: v0.1.0
+    MigrateProjects_MigrationEntityGroup:
+      $exportAs: MigrateProjectsMigrationEntityGroup
+      $supportedFrom: v0.1.0
+    MigrateProjects_Task:
+      $exportAs: MigrateProjectsTask
+      $supportedFrom: v0.1.0
+    MigrateProjects_Wafe: # the generator's singular of waves
+      $exportAs: MigrateProjectsWave
+      $supportedFrom: v0.1.0
+    MigrationEntityProperties:
+      AssociatedInventoryResourceId:
+        $referenceType: arm # the machine or workload found
+      PartnerResourceArmId:
+        $referenceType: arm # a partner's resource
+      TargetAzureResourceArmId:
+        $referenceType: arm # the resource it became
+      AssessedEntityArmId:
+        $referenceType: arm # what was assessed
+  2022-05-01-preview:
+    # Moving web apps to AKS. Preview only (f159).
+    ModernizeProject:
+      $exportAs: ModernizeProject
+      $supportedFrom: v0.1.0
+    ModernizeProjects_MigrateAgent:
+      $exportAs: ModernizeProjectsMigrateAgent
+      $supportedFrom: v0.1.0
+    ModernizeProjects_WorkloadDeployment:
+      $exportAs: ModernizeProjectsWorkloadDeployment
+      $supportedFrom: v0.1.0
+    ModernizeProjects_WorkloadInstance:
+      $exportAs: ModernizeProjectsWorkloadInstance
+      $supportedFrom: v0.1.0
+    MigrationConfiguration:
+      MigrationSolutionResourceId:
+        $referenceType: arm # our MigrateProjectsSolution
+      StorageAccountResourceId:
+        $referenceType: arm # ASO's StorageAccount
+      KeyVaultResourceId:
+        $referenceType: arm # ASO's Vault
+    Cert:
+      CertData:
+        $importSecretMode: required # a certificate, which may hold its key
+    GmsaAuthenticationProperties:
+      DomainAdminPassword:
+        $importSecretMode: required
+      GmsaUserPassword:
+        $importSecretMode: required
+    WebApplicationConfiguration:
+      Value:
+        $importSecretMode: optional # may hold a password or a connection string
+    IISWorkloadInstanceModelCustomProperties:
+      WebAppArmId:
+        $referenceType: arm # the web app found
+    ApacheTomcatWorkloadInstanceModelCustomProperties:
+      WebAppArmId:
+        $referenceType: arm # the web app found
+    VMwareMigrateAgentModelCustomProperties:
+      VmwareSiteId:
+        $referenceType: arm # our VMwareSite

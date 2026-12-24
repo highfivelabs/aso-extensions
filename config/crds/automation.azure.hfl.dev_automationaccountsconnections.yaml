@@ -261,12 +261,6 @@ spec:
               description:
                 description: 'Description: Gets or sets the description.'
                 type: string
-              fieldDefinitionValues:
-                additionalProperties:
-                  type: string
-                description: 'FieldDefinitionValues: Gets the field definition values
-                  of the connection.'
-                type: object
               id:
                 description: |-
                   Id: Fully qualified resource ID for the resource. E.g.

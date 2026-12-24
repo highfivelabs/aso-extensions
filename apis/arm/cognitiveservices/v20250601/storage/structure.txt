@@ -426,13 +426,10 @@ AccountsConnection: Resource
     │   │   ├── SharedUserList: string[]
     │   │   ├── Target: *string
     │   │   └── UseWorkspaceManagedIdentity: *bool
-    │   ├── CustomKeys: *Object (15 properties)
+    │   ├── CustomKeys: *Object (14 properties)
     │   │   ├── AuthType: *string
     │   │   ├── Category: *string
     │   │   ├── CreatedByWorkspaceArmId: *string
-    │   │   ├── Credentials: *Object (2 properties)
-    │   │   │   ├── Keys: map[string]string
-    │   │   │   └── PropertyBag: genruntime.PropertyBag
     │   │   ├── Error: *string
     │   │   ├── ExpiryTime: *string
     │   │   ├── Group: *string
@@ -1020,13 +1017,10 @@ AccountsProjectsConnection: Resource
     │   │   ├── SharedUserList: string[]
     │   │   ├── Target: *string
     │   │   └── UseWorkspaceManagedIdentity: *bool
-    │   ├── CustomKeys: *Object (15 properties)
+    │   ├── CustomKeys: *Object (14 properties)
     │   │   ├── AuthType: *string
     │   │   ├── Category: *string
     │   │   ├── CreatedByWorkspaceArmId: *string
-    │   │   ├── Credentials: *Object (2 properties)
-    │   │   │   ├── Keys: map[string]string
-    │   │   │   └── PropertyBag: genruntime.PropertyBag
     │   │   ├── Error: *string
     │   │   ├── ExpiryTime: *string
     │   │   ├── Group: *string

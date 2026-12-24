@@ -1,0 +1,1281 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: frontdoors.frontdoor.azure.hfl.dev
+spec:
+  group: frontdoor.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - frontdoor
+    kind: FrontDoor
+    listKind: FrontDoorList
+    plural: frontdoors
+    singular: frontdoor
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20260401
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /frontdoor/resource-manager/Microsoft.Network/FrontDoor/stable/2026-04-01/openapi.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/frontDoors/{frontDoorName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                maxLength: 64
+                minLength: 5
+                pattern: ^[a-zA-Z0-9]+([-a-zA-Z0-9]?[a-zA-Z0-9])*$
+                type: string
+              backendPools:
+                description: 'BackendPools: Backend pools available to routing rules.'
+                items:
+                  description: A backend pool is a collection of backends that can
+                    be routed to.
+                  properties:
+                    backends:
+                      description: 'Backends: The set of backends for this pool'
+                      items:
+                        description: Backend address of a frontDoor load balancer.
+                        properties:
+                          address:
+                            description: 'Address: Location of the backend (IP address
+                              or FQDN)'
+                            type: string
+                          backendHostHeader:
+                            description: |-
+                              BackendHostHeader: The value to use as the host header sent to the backend. If blank or unspecified, this defaults to
+                              the incoming host.
+                            type: string
+                          enabledState:
+                            description: 'EnabledState: Whether to enable use of this
+                              backend. Permitted values are ''Enabled'' or ''Disabled'''
+                            enum:
+                            - Disabled
+                            - Enabled
+                            type: string
+                          httpPort:
+                            description: 'HttpPort: The HTTP TCP port number. Must
+                              be between 1 and 65535.'
+                            maximum: 65535
+                            minimum: 1
+                            type: integer
+                          httpsPort:
+                            description: 'HttpsPort: The HTTPS TCP port number. Must
+                              be between 1 and 65535.'
+                            maximum: 65535
+                            minimum: 1
+                            type: integer
+                          priority:
+                            description: |-
+                              Priority: Priority to use for load balancing. Higher priorities will not be used for load balancing if any lower
+                              priority backend is healthy.
+                            maximum: 5
+                            minimum: 1
+                            type: integer
+                          privateLinkAlias:
+                            description: |-
+                              PrivateLinkAlias: The Alias of the Private Link resource. Populating this optional field indicates that this backend is
+                              'Private'
+                            type: string
+                          privateLinkApprovalMessage:
+                            description: 'PrivateLinkApprovalMessage: A custom message
+                              to be included in the approval request to connect to
+                              the Private Link'
+                            type: string
+                          privateLinkLocation:
+                            description: 'PrivateLinkLocation: The location of the
+                              Private Link resource. Required only if ''privateLinkResourceId''
+                              is populated'
+                            type: string
+                          privateLinkResourceReference:
+                            description: |-
+                              PrivateLinkResourceReference: The Resource Id of the Private Link resource. Populating this optional field indicates
+                              that this backend is 'Private'
+                            properties:
+                              armId:
+                                description: |-
+                                  ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                  The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                  ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                type: string
+                              group:
+                                description: Group is the Kubernetes group of the
+                                  resource.
+                                type: string
+                              kind:
+                                description: Kind is the Kubernetes kind of the resource.
+                                type: string
+                              name:
+                                description: Name is the Kubernetes name of the resource.
+                                type: string
+                            type: object
+                          weight:
+                            description: 'Weight: Weight of this endpoint for load
+                              balancing purposes.'
+                            maximum: 1000
+                            minimum: 1
+                            type: integer
+                        type: object
+                      type: array
+                    healthProbeSettings:
+                      description: 'HealthProbeSettings: L7 health probe settings
+                        for a backend pool'
+                      properties:
+                        reference:
+                          description: 'Reference: Resource ID.'
+                          properties:
+                            armId:
+                              description: |-
+                                ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                              pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                              type: string
+                            group:
+                              description: Group is the Kubernetes group of the resource.
+                              type: string
+                            kind:
+                              description: Kind is the Kubernetes kind of the resource.
+                              type: string
+                            name:
+                              description: Name is the Kubernetes name of the resource.
+                              type: string
+                          type: object
+                      type: object
+                    loadBalancingSettings:
+                      description: 'LoadBalancingSettings: Load balancing settings
+                        for a backend pool'
+                      properties:
+                        reference:
+                          description: 'Reference: Resource ID.'
+                          properties:
+                            armId:
+                              description: |-
+                                ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                              pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                              type: string
+                            group:
+                              description: Group is the Kubernetes group of the resource.
+                              type: string
+                            kind:
+                              description: Kind is the Kubernetes kind of the resource.
+                              type: string
+                            name:
+                              description: Name is the Kubernetes name of the resource.
+                              type: string
+                          type: object
+                      type: object
+                    name:
+                      description: 'Name: Resource name.'
+                      type: string
+                  type: object
+                type: array
+              backendPoolsSettings:
+                description: 'BackendPoolsSettings: Settings for all backendPools'
+                properties:
+                  enforceCertificateNameCheck:
+                    description: |-
+                      EnforceCertificateNameCheck: Whether to enforce certificate name check on HTTPS requests to all backend pools. No effect
+                      on non-HTTPS requests.
+                    enum:
+                    - Disabled
+                    - Enabled
+                    type: string
+                  sendRecvTimeoutSeconds:
+                    description: |-
+                      SendRecvTimeoutSeconds: Send and receive timeout on forwarding request to the backend. When timeout is reached, the
+                      request fails and returns.
+                    minimum: 16
+                    type: integer
+                type: object
+              enabledState:
+                description: 'EnabledState: Operational status of the Front Door load
+                  balancer. Permitted values are ''Enabled'' or ''Disabled'''
+                enum:
+                - Disabled
+                - Enabled
+                type: string
+              friendlyName:
+                description: 'FriendlyName: A friendly name for the frontDoor'
+                type: string
+              frontendEndpoints:
+                description: 'FrontendEndpoints: Frontend endpoints available to routing
+                  rules.'
+                items:
+                  description: A frontend endpoint used for routing.
+                  properties:
+                    hostName:
+                      description: 'HostName: The host name of the frontendEndpoint.
+                        Must be a domain name.'
+                      type: string
+                    name:
+                      description: 'Name: Resource name.'
+                      type: string
+                    sessionAffinityEnabledState:
+                      description: 'SessionAffinityEnabledState: Whether to allow
+                        session affinity on this host. Valid options are ''Enabled''
+                        or ''Disabled'''
+                      enum:
+                      - Disabled
+                      - Enabled
+                      type: string
+                    sessionAffinityTtlSeconds:
+                      description: |-
+                        SessionAffinityTtlSeconds: UNUSED. This field will be ignored. The TTL to use in seconds for session affinity, if
+                        applicable.
+                      type: integer
+                    webApplicationFirewallPolicyLink:
+                      description: 'WebApplicationFirewallPolicyLink: Defines the
+                        Web Application Firewall policy for each host (if applicable)'
+                      properties:
+                        reference:
+                          description: 'Reference: Resource ID.'
+                          properties:
+                            armId:
+                              description: |-
+                                ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                              pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                              type: string
+                            group:
+                              description: Group is the Kubernetes group of the resource.
+                              type: string
+                            kind:
+                              description: Kind is the Kubernetes kind of the resource.
+                              type: string
+                            name:
+                              description: Name is the Kubernetes name of the resource.
+                              type: string
+                          type: object
+                      type: object
+                  type: object
+                type: array
+              healthProbeSettings:
+                description: 'HealthProbeSettings: Health probe settings associated
+                  with this Front Door instance.'
+                items:
+                  description: Load balancing settings for a backend pool
+                  properties:
+                    enabledState:
+                      description: |-
+                        EnabledState: Whether to enable health probes to be made against backends defined under backendPools. Health probes can
+                        only be disabled if there is a single enabled backend in single enabled backend pool.
+                      enum:
+                      - Disabled
+                      - Enabled
+                      type: string
+                    healthProbeMethod:
+                      description: 'HealthProbeMethod: Configures which HTTP method
+                        to use to probe the backends defined under backendPools.'
+                      enum:
+                      - GET
+                      - HEAD
+                      type: string
+                    intervalInSeconds:
+                      description: 'IntervalInSeconds: The number of seconds between
+                        health probes.'
+                      type: integer
+                    name:
+                      description: 'Name: Resource name.'
+                      type: string
+                    path:
+                      description: 'Path: The path to use for the health probe. Default
+                        is /'
+                      type: string
+                    protocol:
+                      description: 'Protocol: Protocol scheme to use for this probe'
+                      enum:
+                      - Http
+                      - Https
+                      type: string
+                  type: object
+                type: array
+              loadBalancingSettings:
+                description: 'LoadBalancingSettings: Load balancing settings associated
+                  with this Front Door instance.'
+                items:
+                  description: Load balancing settings for a backend pool
+                  properties:
+                    additionalLatencyMilliseconds:
+                      description: 'AdditionalLatencyMilliseconds: The additional
+                        latency in milliseconds for probes to fall into the lowest
+                        latency bucket'
+                      type: integer
+                    name:
+                      description: 'Name: Resource name.'
+                      type: string
+                    sampleSize:
+                      description: 'SampleSize: The number of samples to consider
+                        for load balancing decisions'
+                      type: integer
+                    successfulSamplesRequired:
+                      description: 'SuccessfulSamplesRequired: The number of samples
+                        within the sample period that must succeed'
+                      type: integer
+                  type: object
+                type: array
+              location:
+                description: 'Location: Resource location.'
+                type: string
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a resources.azure.com/ResourceGroup resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              routingRules:
+                description: 'RoutingRules: Routing rules associated with this Front
+                  Door.'
+                items:
+                  description: A routing rule represents a specification for traffic
+                    to treat and where to send it, along with health probe information.
+                  properties:
+                    acceptedProtocols:
+                      description: 'AcceptedProtocols: Protocol schemes to match for
+                        this rule'
+                      items:
+                        description: Accepted protocol schemes.
+                        enum:
+                        - Http
+                        - Https
+                        type: string
+                      type: array
+                    enabledState:
+                      description: 'EnabledState: Whether to enable use of this rule.
+                        Permitted values are ''Enabled'' or ''Disabled'''
+                      enum:
+                      - Disabled
+                      - Enabled
+                      type: string
+                    frontendEndpoints:
+                      description: 'FrontendEndpoints: Frontend endpoints associated
+                        with this rule'
+                      items:
+                        description: Reference to another subresource.
+                        properties:
+                          reference:
+                            description: 'Reference: Resource ID.'
+                            properties:
+                              armId:
+                                description: |-
+                                  ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                  The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                  ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                type: string
+                              group:
+                                description: Group is the Kubernetes group of the
+                                  resource.
+                                type: string
+                              kind:
+                                description: Kind is the Kubernetes kind of the resource.
+                                type: string
+                              name:
+                                description: Name is the Kubernetes name of the resource.
+                                type: string
+                            type: object
+                        type: object
+                      type: array
+                    name:
+                      description: 'Name: Resource name.'
+                      type: string
+                    patternsToMatch:
+                      description: 'PatternsToMatch: The route patterns of the rule.'
+                      items:
+                        type: string
+                      type: array
+                    routeConfiguration:
+                      description: 'RouteConfiguration: A reference to the routing
+                        configuration.'
+                      properties:
+                        microsoftAzureFrontDoorModelsFrontdoorForwardingConfiguration:
+                          description: 'MicrosoftAzureFrontDoorModelsFrontdoorForwarding:
+                            Mutually exclusive with all other properties'
+                          properties:
+                            '@odata.type':
+                              enum:
+                              - '#Microsoft.Azure.FrontDoor.Models.FrontdoorForwardingConfiguration'
+                              type: string
+                            backendPool:
+                              description: 'BackendPool: A reference to the BackendPool
+                                which this rule routes to.'
+                              properties:
+                                reference:
+                                  description: 'Reference: Resource ID.'
+                                  properties:
+                                    armId:
+                                      description: |-
+                                        ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                        The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                        ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                                      pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                                      type: string
+                                    group:
+                                      description: Group is the Kubernetes group of
+                                        the resource.
+                                      type: string
+                                    kind:
+                                      description: Kind is the Kubernetes kind of
+                                        the resource.
+                                      type: string
+                                    name:
+                                      description: Name is the Kubernetes name of
+                                        the resource.
+                                      type: string
+                                  type: object
+                              type: object
+                            cacheConfiguration:
+                              description: 'CacheConfiguration: The caching configuration
+                                associated with this rule.'
+                              properties:
+                                cacheDuration:
+                                  description: |-
+                                    CacheDuration: The duration for which the content needs to be cached. Allowed format is in ISO 8601 format
+                                    (http://en.wikipedia.org/wiki/ISO_8601#Durations). HTTP requires the value to be no more than a year
+                                  type: string
+                                dynamicCompression:
+                                  description: 'DynamicCompression: Whether to use
+                                    dynamic compression for cached content'
+                                  enum:
+                                  - Disabled
+                                  - Enabled
+                                  type: string
+                                queryParameterStripDirective:
+                                  description: 'QueryParameterStripDirective: Treatment
+                                    of URL query terms when forming the cache key.'
+                                  enum:
+                                  - StripAll
+                                  - StripAllExcept
+                                  - StripNone
+                                  - StripOnly
+                                  type: string
+                                queryParameters:
+                                  description: 'QueryParameters: query parameters
+                                    to include or exclude (comma separated).'
+                                  type: string
+                              type: object
+                            customForwardingPath:
+                              description: |-
+                                CustomForwardingPath: A custom path used to rewrite resource paths matched by this rule. Leave empty to use incoming
+                                path.
+                              type: string
+                            forwardingProtocol:
+                              description: 'ForwardingProtocol: Protocol this rule
+                                will use when forwarding traffic to backends.'
+                              enum:
+                              - HttpOnly
+                              - HttpsOnly
+                              - MatchRequest
+                              type: string
+                          required:
+                          - '@odata.type'
+                          type: object
+                        microsoftAzureFrontDoorModelsFrontdoorRedirectConfiguration:
+                          description: 'MicrosoftAzureFrontDoorModelsFrontdoorRedirect:
+                            Mutually exclusive with all other properties'
+                          properties:
+                            '@odata.type':
+                              enum:
+                              - '#Microsoft.Azure.FrontDoor.Models.FrontdoorRedirectConfiguration'
+                              type: string
+                            customFragment:
+                              description: |-
+                                CustomFragment: Fragment to add to the redirect URL. Fragment is the part of the URL that comes after #. Do not include
+                                the #.
+                              type: string
+                            customHost:
+                              description: 'CustomHost: Host to redirect. Leave empty
+                                to use the incoming host as the destination host.'
+                              type: string
+                            customPath:
+                              description: |-
+                                CustomPath: The full path to redirect. Path cannot be empty and must start with /. Leave empty to use the incoming path
+                                as destination path.
+                              type: string
+                            customQueryString:
+                              description: |-
+                                CustomQueryString: The set of query strings to be placed in the redirect URL. Setting this value would replace any
+                                existing query string; leave empty to preserve the incoming query string. Query string must be in <key>=<value> format.
+                                The first ? and & will be added automatically so do not include them in the front, but do separate multiple query
+                                strings with &.
+                              type: string
+                            redirectProtocol:
+                              description: 'RedirectProtocol: The protocol of the
+                                destination to where the traffic is redirected'
+                              enum:
+                              - HttpOnly
+                              - HttpsOnly
+                              - MatchRequest
+                              type: string
+                            redirectType:
+                              description: 'RedirectType: The redirect type the rule
+                                will use when redirecting traffic.'
+                              enum:
+                              - Found
+                              - Moved
+                              - PermanentRedirect
+                              - TemporaryRedirect
+                              type: string
+                          required:
+                          - '@odata.type'
+                          type: object
+                      type: object
+                    rulesEngine:
+                      description: 'RulesEngine: A reference to a specific Rules Engine
+                        Configuration to apply to this route.'
+                      properties:
+                        reference:
+                          description: 'Reference: Resource ID.'
+                          properties:
+                            armId:
+                              description: |-
+                                ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                              pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                              type: string
+                            group:
+                              description: Group is the Kubernetes group of the resource.
+                              type: string
+                            kind:
+                              description: Kind is the Kubernetes kind of the resource.
+                              type: string
+                            name:
+                              description: Name is the Kubernetes name of the resource.
+                              type: string
+                          type: object
+                      type: object
+                    webApplicationFirewallPolicyLink:
+                      description: 'WebApplicationFirewallPolicyLink: Defines the
+                        Web Application Firewall policy for each routing rule (if
+                        applicable)'
+                      properties:
+                        reference:
+                          description: 'Reference: Resource ID.'
+                          properties:
+                            armId:
+                              description: |-
+                                ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                              pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                              type: string
+                            group:
+                              description: Group is the Kubernetes group of the resource.
+                              type: string
+                            kind:
+                              description: Kind is the Kubernetes kind of the resource.
+                              type: string
+                            name:
+                              description: Name is the Kubernetes name of the resource.
+                              type: string
+                          type: object
+                      type: object
+                  type: object
+                type: array
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+            required:
+            - owner
+            type: object
+          status:
+            description: |-
+              Front Door represents a collection of backend endpoints to route traffic to along with rules that specify how traffic is
+              sent there.
+            properties:
+              backendPools:
+                description: 'BackendPools: Backend pools available to routing rules.'
+                items:
+                  description: A backend pool is a collection of backends that can
+                    be routed to.
+                  properties:
+                    backends:
+                      description: 'Backends: The set of backends for this pool'
+                      items:
+                        description: Backend address of a frontDoor load balancer.
+                        properties:
+                          address:
+                            description: 'Address: Location of the backend (IP address
+                              or FQDN)'
+                            type: string
+                          backendHostHeader:
+                            description: |-
+                              BackendHostHeader: The value to use as the host header sent to the backend. If blank or unspecified, this defaults to
+                              the incoming host.
+                            type: string
+                          enabledState:
+                            description: 'EnabledState: Whether to enable use of this
+                              backend. Permitted values are ''Enabled'' or ''Disabled'''
+                            type: string
+                          httpPort:
+                            description: 'HttpPort: The HTTP TCP port number. Must
+                              be between 1 and 65535.'
+                            type: integer
+                          httpsPort:
+                            description: 'HttpsPort: The HTTPS TCP port number. Must
+                              be between 1 and 65535.'
+                            type: integer
+                          priority:
+                            description: |-
+                              Priority: Priority to use for load balancing. Higher priorities will not be used for load balancing if any lower
+                              priority backend is healthy.
+                            type: integer
+                          privateEndpointStatus:
+                            description: 'PrivateEndpointStatus: The Approval status
+                              for the connection to the Private Link'
+                            type: string
+                          privateLinkAlias:
+                            description: |-
+                              PrivateLinkAlias: The Alias of the Private Link resource. Populating this optional field indicates that this backend is
+                              'Private'
+                            type: string
+                          privateLinkApprovalMessage:
+                            description: 'PrivateLinkApprovalMessage: A custom message
+                              to be included in the approval request to connect to
+                              the Private Link'
+                            type: string
+                          privateLinkLocation:
+                            description: 'PrivateLinkLocation: The location of the
+                              Private Link resource. Required only if ''privateLinkResourceId''
+                              is populated'
+                            type: string
+                          privateLinkResourceId:
+                            description: |-
+                              PrivateLinkResourceId: The Resource Id of the Private Link resource. Populating this optional field indicates that this
+                              backend is 'Private'
+                            type: string
+                          weight:
+                            description: 'Weight: Weight of this endpoint for load
+                              balancing purposes.'
+                            type: integer
+                        type: object
+                      type: array
+                    healthProbeSettings:
+                      description: 'HealthProbeSettings: L7 health probe settings
+                        for a backend pool'
+                      properties:
+                        id:
+                          description: 'Id: Resource ID.'
+                          type: string
+                      type: object
+                    id:
+                      description: 'Id: Resource ID.'
+                      type: string
+                    loadBalancingSettings:
+                      description: 'LoadBalancingSettings: Load balancing settings
+                        for a backend pool'
+                      properties:
+                        id:
+                          description: 'Id: Resource ID.'
+                          type: string
+                      type: object
+                    name:
+                      description: 'Name: Resource name.'
+                      type: string
+                    resourceState:
+                      description: 'ResourceState: Resource status.'
+                      type: string
+                    type:
+                      description: 'Type: Resource type.'
+                      type: string
+                  type: object
+                type: array
+              backendPoolsSettings:
+                description: 'BackendPoolsSettings: Settings for all backendPools'
+                properties:
+                  enforceCertificateNameCheck:
+                    description: |-
+                      EnforceCertificateNameCheck: Whether to enforce certificate name check on HTTPS requests to all backend pools. No effect
+                      on non-HTTPS requests.
+                    type: string
+                  sendRecvTimeoutSeconds:
+                    description: |-
+                      SendRecvTimeoutSeconds: Send and receive timeout on forwarding request to the backend. When timeout is reached, the
+                      request fails and returns.
+                    type: integer
+                type: object
+              cname:
+                description: 'Cname: The host that each frontendEndpoint must CNAME
+                  to.'
+                type: string
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              enabledState:
+                description: 'EnabledState: Operational status of the Front Door load
+                  balancer. Permitted values are ''Enabled'' or ''Disabled'''
+                type: string
+              extendedProperties:
+                additionalProperties:
+                  type: string
+                description: 'ExtendedProperties: Key-Value pair representing additional
+                  properties for frontdoor.'
+                type: object
+              friendlyName:
+                description: 'FriendlyName: A friendly name for the frontDoor'
+                type: string
+              frontdoorId:
+                description: 'FrontdoorId: The Id of the frontdoor.'
+                type: string
+              frontendEndpoints:
+                description: 'FrontendEndpoints: Frontend endpoints available to routing
+                  rules.'
+                items:
+                  description: A frontend endpoint used for routing.
+                  properties:
+                    customHttpsConfiguration:
+                      description: 'CustomHttpsConfiguration: The configuration specifying
+                        how to enable HTTPS'
+                      properties:
+                        certificateSource:
+                          description: 'CertificateSource: Defines the source of the
+                            SSL certificate'
+                          type: string
+                        certificateType:
+                          description: 'CertificateType: Defines the type of the certificate
+                            used for secure connections to a frontendEndpoint'
+                          type: string
+                        minimumTlsVersion:
+                          description: 'MinimumTlsVersion: The minimum TLS version
+                            required from the clients to establish an SSL handshake
+                            with Front Door.'
+                          type: string
+                        protocolType:
+                          description: 'ProtocolType: Defines the TLS extension protocol
+                            that is used for secure delivery'
+                          type: string
+                        secretName:
+                          description: 'SecretName: The name of the Key Vault secret
+                            representing the full certificate PFX'
+                          type: string
+                        secretVersion:
+                          description: 'SecretVersion: The version of the Key Vault
+                            secret representing the full certificate PFX'
+                          type: string
+                        vault:
+                          description: 'Vault: The Key Vault containing the SSL certificate'
+                          properties:
+                            id:
+                              description: 'Id: Resource ID.'
+                              type: string
+                          type: object
+                      type: object
+                    customHttpsProvisioningState:
+                      description: 'CustomHttpsProvisioningState: Provisioning status
+                        of Custom Https of the frontendEndpoint.'
+                      type: string
+                    customHttpsProvisioningSubstate:
+                      description: |-
+                        CustomHttpsProvisioningSubstate: Provisioning substate shows the progress of custom HTTPS enabling/disabling process
+                        step by step.
+                      type: string
+                    hostName:
+                      description: 'HostName: The host name of the frontendEndpoint.
+                        Must be a domain name.'
+                      type: string
+                    id:
+                      description: 'Id: Resource ID.'
+                      type: string
+                    name:
+                      description: 'Name: Resource name.'
+                      type: string
+                    resourceState:
+                      description: 'ResourceState: Resource status.'
+                      type: string
+                    sessionAffinityEnabledState:
+                      description: 'SessionAffinityEnabledState: Whether to allow
+                        session affinity on this host. Valid options are ''Enabled''
+                        or ''Disabled'''
+                      type: string
+                    sessionAffinityTtlSeconds:
+                      description: |-
+                        SessionAffinityTtlSeconds: UNUSED. This field will be ignored. The TTL to use in seconds for session affinity, if
+                        applicable.
+                      type: integer
+                    type:
+                      description: 'Type: Resource type.'
+                      type: string
+                    webApplicationFirewallPolicyLink:
+                      description: 'WebApplicationFirewallPolicyLink: Defines the
+                        Web Application Firewall policy for each host (if applicable)'
+                      properties:
+                        id:
+                          description: 'Id: Resource ID.'
+                          type: string
+                      type: object
+                  type: object
+                type: array
+              healthProbeSettings:
+                description: 'HealthProbeSettings: Health probe settings associated
+                  with this Front Door instance.'
+                items:
+                  description: Load balancing settings for a backend pool
+                  properties:
+                    enabledState:
+                      description: |-
+                        EnabledState: Whether to enable health probes to be made against backends defined under backendPools. Health probes can
+                        only be disabled if there is a single enabled backend in single enabled backend pool.
+                      type: string
+                    healthProbeMethod:
+                      description: 'HealthProbeMethod: Configures which HTTP method
+                        to use to probe the backends defined under backendPools.'
+                      type: string
+                    id:
+                      description: 'Id: Resource ID.'
+                      type: string
+                    intervalInSeconds:
+                      description: 'IntervalInSeconds: The number of seconds between
+                        health probes.'
+                      type: integer
+                    name:
+                      description: 'Name: Resource name.'
+                      type: string
+                    path:
+                      description: 'Path: The path to use for the health probe. Default
+                        is /'
+                      type: string
+                    protocol:
+                      description: 'Protocol: Protocol scheme to use for this probe'
+                      type: string
+                    resourceState:
+                      description: 'ResourceState: Resource status.'
+                      type: string
+                    type:
+                      description: 'Type: Resource type.'
+                      type: string
+                  type: object
+                type: array
+              id:
+                description: 'Id: Resource ID.'
+                type: string
+              loadBalancingSettings:
+                description: 'LoadBalancingSettings: Load balancing settings associated
+                  with this Front Door instance.'
+                items:
+                  description: Load balancing settings for a backend pool
+                  properties:
+                    additionalLatencyMilliseconds:
+                      description: 'AdditionalLatencyMilliseconds: The additional
+                        latency in milliseconds for probes to fall into the lowest
+                        latency bucket'
+                      type: integer
+                    id:
+                      description: 'Id: Resource ID.'
+                      type: string
+                    name:
+                      description: 'Name: Resource name.'
+                      type: string
+                    resourceState:
+                      description: 'ResourceState: Resource status.'
+                      type: string
+                    sampleSize:
+                      description: 'SampleSize: The number of samples to consider
+                        for load balancing decisions'
+                      type: integer
+                    successfulSamplesRequired:
+                      description: 'SuccessfulSamplesRequired: The number of samples
+                        within the sample period that must succeed'
+                      type: integer
+                    type:
+                      description: 'Type: Resource type.'
+                      type: string
+                  type: object
+                type: array
+              location:
+                description: 'Location: Resource location.'
+                type: string
+              name:
+                description: 'Name: Resource name.'
+                type: string
+              provisioningState:
+                description: 'ProvisioningState: Provisioning state of the Front Door.'
+                type: string
+              resourceState:
+                description: 'ResourceState: Resource status of the Front Door.'
+                type: string
+              routingRules:
+                description: 'RoutingRules: Routing rules associated with this Front
+                  Door.'
+                items:
+                  description: A routing rule represents a specification for traffic
+                    to treat and where to send it, along with health probe information.
+                  properties:
+                    acceptedProtocols:
+                      description: 'AcceptedProtocols: Protocol schemes to match for
+                        this rule'
+                      items:
+                        description: Accepted protocol schemes.
+                        type: string
+                      type: array
+                    enabledState:
+                      description: 'EnabledState: Whether to enable use of this rule.
+                        Permitted values are ''Enabled'' or ''Disabled'''
+                      type: string
+                    frontendEndpoints:
+                      description: 'FrontendEndpoints: Frontend endpoints associated
+                        with this rule'
+                      items:
+                        description: Reference to another subresource.
+                        properties:
+                          id:
+                            description: 'Id: Resource ID.'
+                            type: string
+                        type: object
+                      type: array
+                    id:
+                      description: 'Id: Resource ID.'
+                      type: string
+                    name:
+                      description: 'Name: Resource name.'
+                      type: string
+                    patternsToMatch:
+                      description: 'PatternsToMatch: The route patterns of the rule.'
+                      items:
+                        type: string
+                      type: array
+                    resourceState:
+                      description: 'ResourceState: Resource status.'
+                      type: string
+                    routeConfiguration:
+                      description: 'RouteConfiguration: A reference to the routing
+                        configuration.'
+                      properties:
+                        microsoftAzureFrontDoorModelsFrontdoorForwardingConfiguration:
+                          description: 'MicrosoftAzureFrontDoorModelsFrontdoorForwarding:
+                            Mutually exclusive with all other properties'
+                          properties:
+                            '@odata.type':
+                              type: string
+                            backendPool:
+                              description: 'BackendPool: A reference to the BackendPool
+                                which this rule routes to.'
+                              properties:
+                                id:
+                                  description: 'Id: Resource ID.'
+                                  type: string
+                              type: object
+                            cacheConfiguration:
+                              description: 'CacheConfiguration: The caching configuration
+                                associated with this rule.'
+                              properties:
+                                cacheDuration:
+                                  description: |-
+                                    CacheDuration: The duration for which the content needs to be cached. Allowed format is in ISO 8601 format
+                                    (http://en.wikipedia.org/wiki/ISO_8601#Durations). HTTP requires the value to be no more than a year
+                                  type: string
+                                dynamicCompression:
+                                  description: 'DynamicCompression: Whether to use
+                                    dynamic compression for cached content'
+                                  type: string
+                                queryParameterStripDirective:
+                                  description: 'QueryParameterStripDirective: Treatment
+                                    of URL query terms when forming the cache key.'
+                                  type: string
+                                queryParameters:
+                                  description: 'QueryParameters: query parameters
+                                    to include or exclude (comma separated).'
+                                  type: string
+                              type: object
+                            customForwardingPath:
+                              description: |-
+                                CustomForwardingPath: A custom path used to rewrite resource paths matched by this rule. Leave empty to use incoming
+                                path.
+                              type: string
+                            forwardingProtocol:
+                              description: 'ForwardingProtocol: Protocol this rule
+                                will use when forwarding traffic to backends.'
+                              type: string
+                          type: object
+                        microsoftAzureFrontDoorModelsFrontdoorRedirectConfiguration:
+                          description: 'MicrosoftAzureFrontDoorModelsFrontdoorRedirect:
+                            Mutually exclusive with all other properties'
+                          properties:
+                            '@odata.type':
+                              type: string
+                            customFragment:
+                              description: |-
+                                CustomFragment: Fragment to add to the redirect URL. Fragment is the part of the URL that comes after #. Do not include
+                                the #.
+                              type: string
+                            customHost:
+                              description: 'CustomHost: Host to redirect. Leave empty
+                                to use the incoming host as the destination host.'
+                              type: string
+                            customPath:
+                              description: |-
+                                CustomPath: The full path to redirect. Path cannot be empty and must start with /. Leave empty to use the incoming path
+                                as destination path.
+                              type: string
+                            customQueryString:
+                              description: |-
+                                CustomQueryString: The set of query strings to be placed in the redirect URL. Setting this value would replace any
+                                existing query string; leave empty to preserve the incoming query string. Query string must be in <key>=<value> format.
+                                The first ? and & will be added automatically so do not include them in the front, but do separate multiple query
+                                strings with &.
+                              type: string
+                            redirectProtocol:
+                              description: 'RedirectProtocol: The protocol of the
+                                destination to where the traffic is redirected'
+                              type: string
+                            redirectType:
+                              description: 'RedirectType: The redirect type the rule
+                                will use when redirecting traffic.'
+                              type: string
+                          type: object
+                      type: object
+                    rulesEngine:
+                      description: 'RulesEngine: A reference to a specific Rules Engine
+                        Configuration to apply to this route.'
+                      properties:
+                        id:
+                          description: 'Id: Resource ID.'
+                          type: string
+                      type: object
+                    type:
+                      description: 'Type: Resource type.'
+                      type: string
+                    webApplicationFirewallPolicyLink:
+                      description: 'WebApplicationFirewallPolicyLink: Defines the
+                        Web Application Firewall policy for each routing rule (if
+                        applicable)'
+                      properties:
+                        id:
+                          description: 'Id: Resource ID.'
+                          type: string
+                      type: object
+                  type: object
+                type: array
+              rulesEngines:
+                description: 'RulesEngines: Rules Engine Configurations available
+                  to routing rules.'
+                items:
+                  description: |-
+                    A rules engine configuration containing a list of rules that will run to modify the runtime behavior of the request and
+                    response.
+                  properties:
+                    id:
+                      description: 'Id: Resource ID.'
+                      type: string
+                  type: object
+                type: array
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              type:
+                description: 'Type: Resource type.'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

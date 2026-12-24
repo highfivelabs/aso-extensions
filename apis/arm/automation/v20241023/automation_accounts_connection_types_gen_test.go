@@ -324,9 +324,6 @@ func AutomationAccountsConnection_STATUSGenerator() *rapid.Generator[AutomationA
 
 	ptrString := rapid.Ptr(rapid.String(), true)
 	connectionType := rapid.Ptr(ConnectionTypeAssociationProperty_STATUSGenerator(), true)
-	fieldDefinitionValues := rapid.MapOf(
-		rapid.String(),
-		rapid.String())
 	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
 	automationAccountsConnection_STATUSGenerator = rapid.Custom(func(t *rapid.T) AutomationAccountsConnection_STATUS {
@@ -334,7 +331,6 @@ func AutomationAccountsConnection_STATUSGenerator() *rapid.Generator[AutomationA
 		result.ConnectionType = connectionType.Draw(t, "ConnectionType")
 		result.CreationTime = ptrString.Draw(t, "CreationTime")
 		result.Description = ptrString.Draw(t, "Description")
-		result.FieldDefinitionValues = fieldDefinitionValues.Draw(t, "FieldDefinitionValues")
 		result.Id = ptrString.Draw(t, "Id")
 		result.LastModifiedTime = ptrString.Draw(t, "LastModifiedTime")
 		result.Name = ptrString.Draw(t, "Name")

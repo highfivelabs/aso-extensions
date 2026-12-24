@@ -1434,7 +1434,6 @@ func DeploymentStacksTemplateLink_STATUSGenerator() *rapid.Generator[DeploymentS
 		var result DeploymentStacksTemplateLink_STATUS
 		result.ContentVersion = ptrString.Draw(t, "ContentVersion")
 		result.Id = ptrString.Draw(t, "Id")
-		result.QueryString = ptrString.Draw(t, "QueryString")
 		result.RelativePath = ptrString.Draw(t, "RelativePath")
 		result.Uri = ptrString.Draw(t, "Uri")
 		return result

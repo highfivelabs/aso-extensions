@@ -10,6 +10,38 @@
 typeTransformers:
   - group: sql
     version: v20250101
+    name: ExtendedServerBlobAuditingPolicyProperties_STATUS;ExtendedDatabaseBlobAuditingPolicyProperties_STATUS
+    property: StorageAccountAccessKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: sql
+    version: v20250101
+    name: DataMaskingRuleProperties
+    property: RuleState
+    remove: true
+    because: a rule is there when its object is; Disabled is how Azure deletes one (docs/plan.md f171)
+  - name: Servers_Databases_VulnerabilityAssessments_Rules_Baseline_Name_Spec
+    group: sql
+    version: v20250101
+    target:
+      name: string
+    because: >-
+      A baseline is named master or default. ASO's generator keeps such an
+      enum in the storage version, which then imports the API version that
+      imports it, an import cycle (as operationalinsights.yaml says). A
+      string it is; Azure refuses any other name.
+  - name: ManagedInstances_Databases_VulnerabilityAssessments_Rules_Baseline_Name_Spec
+    group: sql
+    version: v20250101
+    target:
+      name: string
+    because: >-
+      A baseline is named master or default. ASO's generator keeps such an
+      enum in the storage version, which then imports the API version that
+      imports it, an import cycle (as operationalinsights.yaml says). A
+      string it is; Azure refuses any other name.
+  - group: sql
+    version: v20250101
     name: SecurityAlertPolicyProperties_STATUS;SecurityAlertsPolicyProperties_STATUS
     property: StorageAccountAccessKey
     remove: true
@@ -27,6 +59,10 @@ typeTransformers:
     remove: true
     because: a storage account key or SAS; the status never holds it (docs/plan.md f42)
 typeFilters:
+  - action: include
+    group: sql
+    version: v20140401
+    because: the only version with communication links (docs/plan.md f168)
   - action: include
     group: sql
     version: v20250101
@@ -155,6 +191,10 @@ groupModelConfiguration:
     Servers_Databases_DataMaskingPolicy:
       $exportAs: ServersDatabasesDataMaskingPolicy
       $supportedFrom: v0.1.0
+    # Its rules, which Azure returns only in a list (docs/plan.md f171).
+    Servers_Databases_DataMaskingPolicies_Rule:
+      $exportAs: ServersDatabasesDataMaskingPolicyRule
+      $supportedFrom: v0.1.0
     Servers_Databases_MaintenanceWindow:
       $exportAs: ServersDatabasesMaintenanceWindow
       $supportedFrom: v0.1.0
@@ -227,3 +267,120 @@ groupModelConfiguration:
     ServerDevOpsAuditSettingsProperties:
       StorageAccountAccessKey:
         $importSecretMode: required # the audit storage account's key, from a Secret
+    # SQL Data Sync: a sync group, its members and the agent of a SQL Server
+    # outside Azure. The database passwords come from Secrets.
+    Servers_SyncAgent:
+      $exportAs: ServersSyncAgent
+      $supportedFrom: v0.1.0
+    Servers_Databases_SyncGroup:
+      $exportAs: ServersDatabasesSyncGroup
+      $supportedFrom: v0.1.0
+    Servers_Databases_SyncGroups_SyncMember:
+      $exportAs: ServersDatabasesSyncGroupsSyncMember
+      $supportedFrom: v0.1.0
+    SyncAgentProperties:
+      SyncDatabaseId:
+        $referenceType: arm # the database that holds the sync metadata
+    SyncGroupProperties:
+      SyncDatabaseId:
+        $referenceType: arm # the database that holds the sync metadata
+      HubDatabasePassword:
+        $importSecretMode: required # the hub database user's password
+    SyncMemberProperties:
+      SyncAgentId:
+        $referenceType: arm # the agent of a member outside Azure (our ServersSyncAgent)
+      SyncMemberAzureDatabaseResourceId:
+        $referenceType: arm # the member database
+      Password:
+        $importSecretMode: required # the member database user's password
+    # Below segments that are no resource (generator/fixed-segments.txt).
+    Locations_ServerTrustGroup:
+      $exportAs: ServerTrustGroup
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: Location
+          type: string
+          description: 'The Azure region in the ARM ID (the region of the managed instances in the group); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    Servers_Databases_Schemas_Tables_Columns_SensitivityLabel:
+      $exportAs: ServersDatabasesSensitivityLabel
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: SchemaName
+          type: string
+          description: 'The schema in the ARM ID (the schema of the labelled column); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+        - name: TableName
+          type: string
+          description: 'The table in the ARM ID (the table of the labelled column); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+        - name: ColumnName
+          type: string
+          description: 'The column in the ARM ID (the labelled column); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    ManagedInstances_Databases_Schemas_Tables_Columns_SensitivityLabel:
+      $exportAs: ManagedInstancesDatabasesSensitivityLabel
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: SchemaName
+          type: string
+          description: 'The schema in the ARM ID (the schema of the labelled column); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+        - name: TableName
+          type: string
+          description: 'The table in the ARM ID (the table of the labelled column); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+        - name: ColumnName
+          type: string
+          description: 'The column in the ARM ID (the labelled column); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    Servers_Databases_VulnerabilityAssessments_Rules_Baseline:
+      $exportAs: ServersDatabasesVulnerabilityAssessmentsBaseline
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: RuleId
+          type: string
+          description: 'The vulnerability assessment rule in the ARM ID (such as VA2065); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    ManagedInstances_Databases_VulnerabilityAssessments_Rules_Baseline:
+      $exportAs: ManagedInstancesDatabasesVulnerabilityAssessmentsBaseline
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: RuleId
+          type: string
+          description: 'The vulnerability assessment rule in the ARM ID (such as VA2065); required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    Servers_Databases_SqlVulnerabilityAssessments_Baseline:
+      $exportAs: ServersDatabasesSqlVulnerabilityAssessmentsBaseline
+      $supportedFrom: v0.1.0
+    Servers_Databases_SqlVulnerabilityAssessments_Baselines_Rule:
+      $exportAs: ServersDatabasesSqlVulnerabilityAssessmentsBaselinesRule
+      $supportedFrom: v0.1.0
+    ServerInfo:
+      ServerId:
+        $referenceType: arm # a managed instance of the group
+    # The kind of a link to a replica, which the replica makes (f150).
+    Servers_Databases_ReplicationLink:
+      $exportAs: ServersDatabasesReplicationLink
+      $supportedFrom: v0.1.0
+    ManagedInstances_RestorableDroppedDatabases_BackupShortTermRetentionPolicy:
+      $exportAs: ManagedInstancesDroppedDatabasesShortTermRetentionPolicy
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: RestorableDroppedDatabaseId
+          type: string
+          description: 'The dropped database in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    # Auditing with a filter, of a server and of a database, and the cluster that holds a
+    # subnet's managed instances (f154).
+    Servers_ExtendedAuditingSetting:
+      $exportAs: ServersExtendedAuditingSetting
+      $supportedFrom: v0.1.0
+    Servers_Databases_ExtendedAuditingSetting:
+      $exportAs: ServersDatabasesExtendedAuditingSetting
+      $supportedFrom: v0.1.0
+    VirtualCluster:
+      $exportAs: VirtualCluster
+      $supportedFrom: v0.1.0
+    ExtendedServerBlobAuditingPolicyProperties:
+      StorageAccountAccessKey:
+        $importSecretMode: required # a storage account key
+    ExtendedDatabaseBlobAuditingPolicyProperties:
+      StorageAccountAccessKey:
+        $importSecretMode: required # a storage account key
+  2014-04-01:
+    # A link that lets one transaction span databases of two servers. Only this version
+    # has it (f168).
+    Servers_CommunicationLink:
+      $exportAs: ServersCommunicationLink
+      $supportedFrom: v0.1.0

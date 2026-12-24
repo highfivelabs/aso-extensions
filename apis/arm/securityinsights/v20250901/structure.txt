@@ -1604,8 +1604,9 @@ DataConnector: Resource
 │   ├── RestApiPollerDataConnector: *Object (11 properties)
 │   │   ├── AddOnAttributes: map[string]string
 │   │   ├── Auth: *Object (11 properties)
-│   │   │   ├── APIKey: *Object (5 properties)
+│   │   │   ├── APIKey: *Object (6 properties)
 │   │   │   │   ├── ApiKey: *string
+│   │   │   │   ├── ApiKeyFromSecret: *genruntime.SecretReference
 │   │   │   │   ├── ApiKeyIdentifier: *string
 │   │   │   │   ├── ApiKeyName: *string
 │   │   │   │   ├── IsApiKeyInPostPayload: *bool
@@ -2019,8 +2020,7 @@ DataConnector: Resource
     ├── RestApiPoller: *Object (14 properties)
     │   ├── AddOnAttributes: map[string]string
     │   ├── Auth: *Object (11 properties)
-    │   │   ├── APIKey: *Object (5 properties)
-    │   │   │   ├── ApiKey: *string
+    │   │   ├── APIKey: *Object (4 properties)
     │   │   │   ├── ApiKeyIdentifier: *string
     │   │   │   ├── ApiKeyName: *string
     │   │   │   ├── IsApiKeyInPostPayload: *bool
@@ -2045,11 +2045,10 @@ DataConnector: Resource
     │   │   │   ├── InstallationId: *string
     │   │   │   └── Type: *Enum (1 value)
     │   │   │       └── "GitHub"
-    │   │   ├── JwtToken: *Object (9 properties)
+    │   │   ├── JwtToken: *Object (8 properties)
     │   │   │   ├── Headers: map[string]string
     │   │   │   ├── IsCredentialsInHeaders: *bool
     │   │   │   ├── IsJsonRequest: *bool
-    │   │   │   ├── Password: map[string]string
     │   │   │   ├── QueryParameters: map[string]string
     │   │   │   ├── RequestTimeoutInSeconds: *int
     │   │   │   ├── TokenEndpoint: *string
@@ -2087,10 +2086,9 @@ DataConnector: Resource
     │   │   │   ├── StorageAccountCredentialsConfig: map[string]string
     │   │   │   └── Type: *Enum (1 value)
     │   │   │       └── "ServiceBus"
-    │   │   └── Session: *Object (9 properties)
+    │   │   └── Session: *Object (8 properties)
     │   │       ├── Headers: map[string]string
     │   │       ├── IsPostPayloadJson: *bool
-    │   │       ├── Password: map[string]string
     │   │       ├── QueryParameters: map[string]v1.JSON
     │   │       ├── SessionIdName: *string
     │   │       ├── SessionLoginRequestUri: *string

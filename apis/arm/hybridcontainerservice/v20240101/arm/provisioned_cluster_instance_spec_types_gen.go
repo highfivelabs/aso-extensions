@@ -31,15 +31,6 @@ func (instance *ProvisionedClusterInstance_Spec) GetType() string {
 	return "Microsoft.HybridContainerService/provisionedClusterInstances"
 }
 
-// Extended location pointing to the underlying infrastructure
-type ExtendedLocation struct {
-	// Name: ARM Id of the extended location.
-	Name *string `json:"name,omitempty"`
-
-	// Type: The extended location type. Allowed value: 'CustomLocation'
-	Type *ExtendedLocation_Type `json:"type,omitempty"`
-}
-
 // Properties of the provisioned cluster.
 type ProvisionedClusterProperties struct {
 	// AgentPoolProfiles: The agent pool properties for the provisioned cluster.
@@ -96,16 +87,6 @@ type ControlPlaneProfile struct {
 
 	// VmSize: VM sku size of the control plane nodes
 	VmSize *string `json:"vmSize,omitempty"`
-}
-
-// +kubebuilder:validation:Enum={"CustomLocation"}
-type ExtendedLocation_Type string
-
-const ExtendedLocation_Type_CustomLocation = ExtendedLocation_Type("CustomLocation")
-
-// Mapping from string to ExtendedLocation_Type
-var extendedLocation_Type_Values = map[string]ExtendedLocation_Type{
-	"customlocation": ExtendedLocation_Type_CustomLocation,
 }
 
 // SSH profile for control plane and nodepool VMs of the provisioned cluster.

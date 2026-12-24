@@ -53,7 +53,4 @@ type WebhookProperties_STATUS struct {
 
 	// Runbook: Gets or sets the runbook the webhook is associated with.
 	Runbook *RunbookAssociationProperty_STATUS `json:"runbook,omitempty"`
-
-	// Uri: Gets or sets the webhook uri.
-	Uri *string `json:"uri,omitempty"`
 }

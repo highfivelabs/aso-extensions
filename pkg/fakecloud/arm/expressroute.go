@@ -90,12 +90,17 @@ var (
 // the JSON name of the list; the children's type segment is the same name
 // unless childSegment says otherwise.
 var erChildLists = map[*regexp.Regexp][]string{
-	erCircuit:      {"peerings", "authorizations"},
-	erPeering:      {"connections"},
-	erGateway:      {"expressRouteConnections"},
-	vwanHub:        {"virtualHubRouteTableV2s"},
-	vpnGatewayType: {"connections", "natRules"},
+	erCircuit:       {"peerings", "authorizations"},
+	erPeering:       {"connections"},
+	erGateway:       {"expressRouteConnections"},
+	vwanHub:         {"virtualHubRouteTableV2s"},
+	vpnGatewayType:  {"connections", "natRules"},
+	vpnServerConfig: {"configurationPolicyGroups"},
 }
+
+// trafficManagerKey is the subscription's key for Traffic Manager's Real User
+// Measurements, which Azure makes on the first PUT and keeps.
+var trafficManagerKey = regexp.MustCompile(`(?i)/providers/microsoft\.network/trafficmanagerusermetricskeys/default$`)
 
 // childSegment is the type segment of the children a list of a parent names,
 // where it is not the list's own name.
@@ -156,6 +161,8 @@ func (a *ARM) checkExpressRoute(id string, body map[string]any) (status int, cod
 			props["serviceProviderProvisioningState"] = "NotProvisioned"
 		}
 		props["circuitProvisioningState"] = "Enabled"
+	case trafficManagerKey.MatchString(id):
+		props["key"] = keep(old, "key")
 	case erAuthorization.MatchString(id):
 		props["authorizationKey"] = keep(old, "authorizationKey")
 		props["authorizationUseStatus"] = "Available"
@@ -293,7 +300,8 @@ func (a *ARM) setChildren(parent string, lists []string, wanted map[string]map[s
 	}
 	for k, child := range wanted {
 		if existing, ok := a.resources[k]; ok {
-			if scalingPlanType.MatchString(parent) {
+			// The list of these is the children, settings and all.
+			if flatItems(parent) || topologyMap.MatchString(parent) {
 				(*existing)["properties"] = childResource(parent, child)["properties"]
 			}
 			continue

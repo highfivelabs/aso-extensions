@@ -1,0 +1,34 @@
+# Connections of an Azure virtual hub to another cloud (Microsoft.HybridCloud,
+# 2023-01-01-preview, its only version): a cloud connector and a connection. Azure
+# Service Operator has neither (docs/plan.md f157).
+typeFilters:
+  - action: include
+    group: hybridcloud
+    version: v20230101preview
+    because: the only versions are previews
+  - action: prune
+    group: hybridcloud
+    because: every other version is left alone
+typeTransformers:
+  - group: hybridcloud
+    version: v20230101preview
+    name: CloudConnectionProperties_STATUS
+    property: SharedKey
+    remove: true
+    because: a credential; not shown in the status
+groupModelConfiguration:
+  2023-01-01-preview:
+    CloudConnection:
+      $exportAs: CloudConnection
+      $supportedFrom: v0.1.0
+    CloudConnector:
+      $exportAs: CloudConnector
+      $supportedFrom: v0.1.0
+    ResourceReference:
+      Id:
+        $referenceType: arm # the connector or virtual hub
+    CloudConnectionProperties:
+      SharedKey:
+        $importSecretMode: required # a pre-shared key
+      RemoteResourceId:
+        $referenceType: simple # an identifier in the other cloud

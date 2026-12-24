@@ -218,10 +218,9 @@ TemplateDeployment_STATUS: Object (7 properties)
 │   │   ├── "Succeeded"
 │   │   └── "Updating"
 │   ├── TemplateHash: *string
-│   ├── TemplateLink: *Object (5 properties)
+│   ├── TemplateLink: *Object (4 properties)
 │   │   ├── ContentVersion: *string
 │   │   ├── Id: *string
-│   │   ├── QueryString: *string
 │   │   ├── RelativePath: *string
 │   │   └── Uri: *string
 │   ├── Timestamp: *string

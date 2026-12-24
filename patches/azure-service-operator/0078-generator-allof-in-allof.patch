@@ -1,0 +1,82 @@
+diff --git a/v2/tools/generator/internal/jsonast/allof_members_test.go b/v2/tools/generator/internal/jsonast/allof_members_test.go
+new file mode 100644
+index 0000000..0b9391b
+--- /dev/null
++++ b/v2/tools/generator/internal/jsonast/allof_members_test.go
+@@ -0,0 +1,34 @@
++/*
++ * Copyright (c) Microsoft Corporation.
++ * Licensed under the MIT license.
++ */
++
++package jsonast
++
++import (
++	"testing"
++
++	. "github.com/onsi/gomega"
++
++	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/astmodel"
++	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/test"
++)
++
++// Modified by High Five Labs: an AllOf within an AllOf is its members.
++func TestAllOfMembers(t *testing.T) {
++	t.Parallel()
++	g := NewGomegaWithT(t)
++
++	pkg := test.MakeLocalPackageReference("group", "v20260301")
++	parent := astmodel.MakeInternalTypeName(pkg, "ProxyResource")
++	properties := astmodel.NewObjectType().WithProperty(
++		astmodel.NewPropertyDefinition("Properties", "properties", astmodel.StringType))
++	other := astmodel.MakeInternalTypeName(pkg, "Tracked")
++
++	// A type and an AllOf of a parent and properties are the type, the parent and the properties.
++	members := allOfMembers([]astmodel.Type{other, astmodel.BuildAllOfType(parent, properties)})
++	g.Expect(members).To(ConsistOf(astmodel.Type(other), astmodel.Type(parent), astmodel.Type(properties)))
++
++	g.Expect(allOfMembers([]astmodel.Type{other})).To(Equal([]astmodel.Type{other}))
++	g.Expect(allOfMembers(nil)).To(BeEmpty())
++}
+diff --git a/v2/tools/generator/internal/jsonast/jsonast.go b/v2/tools/generator/internal/jsonast/jsonast.go
+index 1c6bd94..8573990 100644
+--- a/v2/tools/generator/internal/jsonast/jsonast.go
++++ b/v2/tools/generator/internal/jsonast/jsonast.go
+@@ -800,7 +800,7 @@ func oneOfHandler(ctx context.Context, scanner *SchemaScanner, schema Schema, _
+ 	}
+ 
+ 	// Our AllOf contains either properties to add to our OneOf, or references to parent types
+-	for _, t := range allOfTypes {
++	for _, t := range allOfMembers(allOfTypes) {
+ 		if obj, ok := asCommonProperties(t, scanner.definitions); ok {
+ 			// If we have an object, add its properties
+ 			result = result.WithAdditionalPropertyObject(obj)
+@@ -832,6 +832,28 @@ func oneOfHandler(ctx context.Context, scanner *SchemaScanner, schema Schema, _
+ 	return result, nil
+ }
+ 
++// allOfMembers returns types with each AllOf written in place replaced by its own members.
++// Modified by High Five Labs: a OneOf whose AllOf holds a schema with an AllOf of its own (as TypeSpec writes a
++// resource) otherwise kept that schema as one of its options, and the properties in it reached none of the leaves.
++func allOfMembers(types []astmodel.Type) []astmodel.Type {
++	result := make([]astmodel.Type, 0, len(types))
++	for _, t := range types {
++		allOf, ok := t.(*astmodel.AllOfType)
++		if !ok {
++			result = append(result, t)
++			continue
++		}
++
++		nested := make([]astmodel.Type, 0, allOf.Types().Len())
++		allOf.Types().ForEach(func(member astmodel.Type, _ int) {
++			nested = append(nested, member)
++		})
++		result = append(result, allOfMembers(nested)...)
++	}
++
++	return result
++}
++
+ // attempts to resolve the passed type to an object type that represents properties
+ func asCommonProperties(
+ 	t astmodel.Type,

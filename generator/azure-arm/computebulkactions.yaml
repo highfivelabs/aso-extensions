@@ -1,0 +1,97 @@
+# Virtual machines made in bulk (Microsoft.ComputeBulkActions,
+# 2026-02-01-preview, the newest version; no stable one). Azure Service Operator has none of it
+# (docs/plan.md f164).
+# Owned by a resource group; the location is part of its path.
+typeFilters:
+  - action: include
+    group: computebulkactions
+    version: v20260201preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f164)
+  - action: prune
+    group: computebulkactions
+    because: every other version is left alone
+typeTransformers:
+  - group: computebulkactions
+    version: v20260201preview
+    name: VirtualMachineExtensionProperties
+    property: ProtectedSettings
+    target:
+      map:
+        key:
+          name: string
+        value:
+          name: string
+    because: a credential, read from a Secret, as ASO has a scale set extension's
+  - group: computebulkactions
+    version: v20260201preview
+    name: VirtualMachineExtensionProperties_STATUS
+    property: ProtectedSettings
+    remove: true
+    because: a credential; not shown in the status
+  - group: computebulkactions
+    version: v20260201preview
+    name: OSProfile_STATUS
+    property: AdminPassword
+    remove: true
+    because: a credential; not shown in the status
+  - group: computebulkactions
+    version: v20260201preview
+    name: OSProfile_STATUS
+    property: CustomData
+    remove: true
+    because: a credential; not shown in the status
+  - group: computebulkactions
+    version: v20260201preview
+    name: AdditionalUnattendContent_STATUS
+    property: Content
+    remove: true
+    because: a credential; not shown in the status
+groupModelConfiguration:
+  2026-02-01-preview:
+    Locations_LaunchBulkInstancesOperation:
+      $exportAs: LaunchBulkInstancesOperation
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: Location
+          type: string
+          description: 'The region in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+    HostEndpointSettings:
+      InVMAccessControlProfileReferenceId:
+        $referenceType: arm # a gallery access control profile version
+    NetworkInterfaceReference:
+      Id:
+        $referenceType: arm # ASO's NetworkInterface
+    ImageReference:
+      Id:
+        $referenceType: arm # an image or a gallery image
+      Version:
+        $referenceType: simple # a version
+    EncryptionIdentity:
+      UserAssignedIdentityResourceId:
+        $referenceType: arm # ASO's UserAssignedIdentity
+    VMGalleryApplication:
+      PackageReferenceId:
+        $referenceType: arm # a gallery application version
+    ManagedDiskParameters:
+      Id:
+        $referenceType: arm # ASO's Disk
+    ApiEntityReference:
+      Id:
+        $referenceType: arm # a health probe
+    SubResource:
+      Id:
+        $referenceType: arm # a subnet, a load balancer pool, a disk encryption set or the like
+    AdditionalUnattendContent:
+      Content:
+        $importSecretMode: required # may hold a password (the AutoLogon setting)
+    OSProfile:
+      AdminPassword:
+        $importSecretMode: required # the administrator's password
+      CustomData:
+        $importSecretMode: required # may hold a credential, as in ASO
+    VirtualMachineExtensionProperties:
+      ProtectedSettings:
+        $importSecretMode: required # an extension's credentials
+    SshPublicKey:
+      KeyData:
+        $importSecretMode: never # a public key

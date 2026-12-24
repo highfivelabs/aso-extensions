@@ -8,6 +8,8 @@
 | DefaultAction                                       | v20260101 |
 | DefaultAction_STATUS                                | v20260101 |
 | EndPointProvisioningState_STATUS                    | v20260101 |
+| MigrationConfigPropertiesProperties                 | v20260101 |
+| MigrationConfigPropertiesProperties_STATUS          | v20260101 |
 | NWRuleSetIpRules                                    | v20260101 |
 | NWRuleSetIpRules_Action                             | v20260101 |
 | NWRuleSetIpRules_Action_STATUS                      | v20260101 |
@@ -17,12 +19,16 @@
 | NamespacesDisasterRecoveryConfig                    | v20260101 |
 | NamespacesDisasterRecoveryConfig_STATUS             | v20260101 |
 | NamespacesDisasterRecoveryConfig_Spec               | v20260101 |
+| NamespacesMigrationConfiguration                    | v20260101 |
+| NamespacesMigrationConfiguration_STATUS             | v20260101 |
+| NamespacesMigrationConfiguration_Spec               | v20260101 |
 | NamespacesNetworkRuleSet                            | v20260101 |
 | NamespacesNetworkRuleSet_STATUS                     | v20260101 |
 | NamespacesNetworkRuleSet_Spec                       | v20260101 |
 | NamespacesPrivateEndpointConnection                 | v20260101 |
 | NamespacesPrivateEndpointConnection_STATUS          | v20260101 |
 | NamespacesPrivateEndpointConnection_Spec            | v20260101 |
+| Namespaces_MigrationConfiguration_Name_Spec         | v20260101 |
 | Namespaces_NetworkRuleSet_Name_Spec                 | v20260101 |
 | NetworkRuleSetProperties                            | v20260101 |
 | NetworkRuleSetProperties_PublicNetworkAccess        | v20260101 |

@@ -1,0 +1,882 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: jobs.importexport.azure.hfl.dev
+spec:
+  group: importexport.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - importexport
+    kind: Job
+    listKind: JobList
+    plural: jobs
+    singular: job
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20200801
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /storageimportexport/resource-manager/Microsoft.ImportExport/StorageImportExport/stable/2020-08-01/storageimportexport.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ImportExport/jobs/{jobName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                type: string
+              location:
+                description: 'Location: Specifies the supported Azure location where
+                  the job should be created'
+                type: string
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a resources.azure.com/ResourceGroup resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              properties:
+                description: 'Properties: Specifies the job properties'
+                properties:
+                  backupDriveManifest:
+                    description: |-
+                      BackupDriveManifest: Default value is false. Indicates whether the manifest files on the drives should be copied to
+                      block blobs.
+                    type: boolean
+                  cancelRequested:
+                    description: 'CancelRequested: Indicates whether a request has
+                      been submitted to cancel the job.'
+                    type: boolean
+                  deliveryPackage:
+                    description: 'DeliveryPackage: Contains information about the
+                      package being shipped by the customer to the Microsoft data
+                      center.'
+                    properties:
+                      carrierName:
+                        description: 'CarrierName: The name of the carrier that is
+                          used to ship the import or export drives.'
+                        type: string
+                      driveCount:
+                        description: 'DriveCount: The number of drives included in
+                          the package.'
+                        type: integer
+                      shipDate:
+                        description: 'ShipDate: The date when the package is shipped.'
+                        type: string
+                      trackingNumber:
+                        description: 'TrackingNumber: The tracking number of the package.'
+                        type: string
+                    required:
+                    - carrierName
+                    - trackingNumber
+                    type: object
+                  diagnosticsPath:
+                    description: |-
+                      DiagnosticsPath: The virtual blob directory to which the copy logs and backups of drive manifest files (if enabled) will
+                      be stored.
+                    type: string
+                  driveList:
+                    description: |-
+                      DriveList: List of up to ten drives that comprise the job. The drive list is a required element for an import job; it is
+                      not specified for export jobs.
+                    items:
+                      description: Provides information about the drive's status
+                      properties:
+                        bitLockerKey:
+                          description: 'BitLockerKey: The BitLocker key used to encrypt
+                            the drive.'
+                          properties:
+                            key:
+                              description: Key is the key in the Kubernetes secret
+                                being referenced
+                              type: string
+                            name:
+                              description: |-
+                                Name is the name of the Kubernetes secret being referenced.
+                                The secret must be in the same namespace as the resource
+                              type: string
+                          required:
+                          - key
+                          - name
+                          type: object
+                        driveHeaderHash:
+                          description: 'DriveHeaderHash: The drive header hash value.'
+                          type: string
+                        driveId:
+                          description: 'DriveId: The drive''s hardware serial number,
+                            without spaces.'
+                          type: string
+                        manifestFile:
+                          description: 'ManifestFile: The relative path of the manifest
+                            file on the drive.'
+                          type: string
+                        manifestHash:
+                          description: 'ManifestHash: The Base16-encoded MD5 hash
+                            of the manifest file on the drive.'
+                          type: string
+                      type: object
+                    type: array
+                  encryptionKey:
+                    description: 'EncryptionKey: Contains information about the encryption
+                      key.'
+                    properties:
+                      kekType:
+                        description: 'KekType: The type of kek encryption key'
+                        enum:
+                        - CustomerManaged
+                        - MicrosoftManaged
+                        type: string
+                      kekUrl:
+                        description: 'KekUrl: Specifies the url for kek encryption
+                          key.'
+                        type: string
+                      kekVaultResourceReference:
+                        description: 'KekVaultResourceReference: Specifies the keyvault
+                          resource id for kek encryption key.'
+                        properties:
+                          armId:
+                            description: |-
+                              ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                              The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                              ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                            pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                            type: string
+                          group:
+                            description: Group is the Kubernetes group of the resource.
+                            type: string
+                          kind:
+                            description: Kind is the Kubernetes kind of the resource.
+                            type: string
+                          name:
+                            description: Name is the Kubernetes name of the resource.
+                            type: string
+                        type: object
+                    type: object
+                  export:
+                    description: |-
+                      Export: A property containing information about the blobs to be exported for an export job. This property is included
+                      for export jobs only.
+                    properties:
+                      blobListBlobPath:
+                        description: |-
+                          BlobListBlobPath: The relative URI to the block blob that contains the list of blob paths or blob path prefixes as
+                          defined above, beginning with the container name. If the blob is in root container, the URI must begin with $root.
+                        type: string
+                      blobPath:
+                        description: 'BlobPath: A collection of blob-path strings.'
+                        items:
+                          type: string
+                        type: array
+                      blobPathPrefix:
+                        description: 'BlobPathPrefix: A collection of blob-prefix
+                          strings.'
+                        items:
+                          type: string
+                        type: array
+                    type: object
+                  jobType:
+                    description: 'JobType: The type of job'
+                    type: string
+                  logLevel:
+                    description: 'LogLevel: Default value is Error. Indicates whether
+                      error logging or verbose logging will be enabled.'
+                    type: string
+                  returnAddress:
+                    description: 'ReturnAddress: Specifies the return address information
+                      for the job.'
+                    properties:
+                      city:
+                        description: 'City: The city name to use when returning the
+                          drives.'
+                        type: string
+                      countryOrRegion:
+                        description: 'CountryOrRegion: The country or region to use
+                          when returning the drives.'
+                        type: string
+                      email:
+                        description: 'Email: Email address of the recipient of the
+                          returned drives.'
+                        type: string
+                      phone:
+                        description: 'Phone: Phone number of the recipient of the
+                          returned drives.'
+                        type: string
+                      postalCode:
+                        description: 'PostalCode: The postal code to use when returning
+                          the drives.'
+                        type: string
+                      recipientName:
+                        description: 'RecipientName: The name of the recipient who
+                          will receive the hard drives when they are returned.'
+                        type: string
+                      stateOrProvince:
+                        description: 'StateOrProvince: The state or province to use
+                          when returning the drives.'
+                        type: string
+                      streetAddress1:
+                        description: 'StreetAddress1: The first line of the street
+                          address to use when returning the drives.'
+                        type: string
+                      streetAddress2:
+                        description: 'StreetAddress2: The second line of the street
+                          address to use when returning the drives.'
+                        type: string
+                    required:
+                    - city
+                    - countryOrRegion
+                    - email
+                    - phone
+                    - postalCode
+                    - recipientName
+                    - streetAddress1
+                    type: object
+                  returnPackage:
+                    description: |-
+                      ReturnPackage: Contains information about the package being shipped from the Microsoft data center to the customer to
+                      return the drives. The format is the same as the deliveryPackage property above. This property is not included if the
+                      drives have not yet been returned.
+                    properties:
+                      carrierName:
+                        description: 'CarrierName: The name of the carrier that is
+                          used to ship the import or export drives.'
+                        type: string
+                      driveCount:
+                        description: 'DriveCount: The number of drives included in
+                          the package.'
+                        type: integer
+                      shipDate:
+                        description: 'ShipDate: The date when the package is shipped.'
+                        type: string
+                      trackingNumber:
+                        description: 'TrackingNumber: The tracking number of the package.'
+                        type: string
+                    required:
+                    - carrierName
+                    - driveCount
+                    - shipDate
+                    - trackingNumber
+                    type: object
+                  returnShipping:
+                    description: 'ReturnShipping: Specifies the return carrier and
+                      customer''s account with the carrier.'
+                    properties:
+                      carrierAccountNumber:
+                        description: 'CarrierAccountNumber: The customer''s account
+                          number with the carrier.'
+                        type: string
+                      carrierName:
+                        description: 'CarrierName: The carrier''s name.'
+                        type: string
+                    required:
+                    - carrierAccountNumber
+                    - carrierName
+                    type: object
+                  shippingInformation:
+                    description: 'ShippingInformation: Contains information about
+                      the Microsoft datacenter to which the drives should be shipped.'
+                    properties:
+                      city:
+                        description: 'City: The city name to use when returning the
+                          drives.'
+                        type: string
+                      countryOrRegion:
+                        description: 'CountryOrRegion: The country or region to use
+                          when returning the drives.'
+                        type: string
+                      phone:
+                        description: 'Phone: Phone number of the recipient of the
+                          returned drives.'
+                        type: string
+                      postalCode:
+                        description: 'PostalCode: The postal code to use when returning
+                          the drives.'
+                        type: string
+                      recipientName:
+                        description: 'RecipientName: The name of the recipient who
+                          will receive the hard drives when they are returned.'
+                        type: string
+                      stateOrProvince:
+                        description: 'StateOrProvince: The state or province to use
+                          when returning the drives.'
+                        type: string
+                      streetAddress1:
+                        description: 'StreetAddress1: The first line of the street
+                          address to use when returning the drives.'
+                        type: string
+                      streetAddress2:
+                        description: 'StreetAddress2: The second line of the street
+                          address to use when returning the drives.'
+                        type: string
+                    type: object
+                  storageAccountReference:
+                    description: 'StorageAccountReference: The resource identifier
+                      of the storage account where data will be imported to or exported
+                      from.'
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Specifies the tags that will be assigned to the
+                  job.'
+                type: object
+            required:
+            - owner
+            type: object
+          status:
+            properties:
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              id:
+                description: 'Id: Specifies the resource identifier of the job.'
+                type: string
+              identity:
+                description: 'Identity: Specifies the job identity details'
+                properties:
+                  principalId:
+                    description: 'PrincipalId: Specifies the principal id for the
+                      identity for the job.'
+                    type: string
+                  tenantId:
+                    description: 'TenantId: Specifies the tenant id for the identity
+                      for the job.'
+                    type: string
+                  type:
+                    description: 'Type: The type of identity'
+                    type: string
+                type: object
+              location:
+                description: 'Location: Specifies the Azure location where the job
+                  is created.'
+                type: string
+              name:
+                description: 'Name: Specifies the name of the job.'
+                type: string
+              properties:
+                description: 'Properties: Specifies the job properties'
+                properties:
+                  backupDriveManifest:
+                    description: |-
+                      BackupDriveManifest: Default value is false. Indicates whether the manifest files on the drives should be copied to
+                      block blobs.
+                    type: boolean
+                  cancelRequested:
+                    description: 'CancelRequested: Indicates whether a request has
+                      been submitted to cancel the job.'
+                    type: boolean
+                  deliveryPackage:
+                    description: 'DeliveryPackage: Contains information about the
+                      package being shipped by the customer to the Microsoft data
+                      center.'
+                    properties:
+                      carrierName:
+                        description: 'CarrierName: The name of the carrier that is
+                          used to ship the import or export drives.'
+                        type: string
+                      driveCount:
+                        description: 'DriveCount: The number of drives included in
+                          the package.'
+                        type: integer
+                      shipDate:
+                        description: 'ShipDate: The date when the package is shipped.'
+                        type: string
+                      trackingNumber:
+                        description: 'TrackingNumber: The tracking number of the package.'
+                        type: string
+                    type: object
+                  diagnosticsPath:
+                    description: |-
+                      DiagnosticsPath: The virtual blob directory to which the copy logs and backups of drive manifest files (if enabled) will
+                      be stored.
+                    type: string
+                  driveList:
+                    description: |-
+                      DriveList: List of up to ten drives that comprise the job. The drive list is a required element for an import job; it is
+                      not specified for export jobs.
+                    items:
+                      description: Provides information about the drive's status
+                      properties:
+                        bytesSucceeded:
+                          description: 'BytesSucceeded: Bytes successfully transferred
+                            for the drive.'
+                          type: integer
+                        copyStatus:
+                          description: |-
+                            CopyStatus: Detailed status about the data transfer process. This field is not returned in the response until the drive
+                            is in the Transferring state.
+                          type: string
+                        driveHeaderHash:
+                          description: 'DriveHeaderHash: The drive header hash value.'
+                          type: string
+                        driveId:
+                          description: 'DriveId: The drive''s hardware serial number,
+                            without spaces.'
+                          type: string
+                        errorLogUri:
+                          description: 'ErrorLogUri: A URI that points to the blob
+                            containing the error log for the data transfer operation.'
+                          type: string
+                        manifestFile:
+                          description: 'ManifestFile: The relative path of the manifest
+                            file on the drive.'
+                          type: string
+                        manifestHash:
+                          description: 'ManifestHash: The Base16-encoded MD5 hash
+                            of the manifest file on the drive.'
+                          type: string
+                        manifestUri:
+                          description: 'ManifestUri: A URI that points to the blob
+                            containing the drive manifest file.'
+                          type: string
+                        percentComplete:
+                          description: 'PercentComplete: Percentage completed for
+                            the drive.'
+                          type: integer
+                        state:
+                          description: 'State: The drive''s current state.'
+                          type: string
+                        verboseLogUri:
+                          description: 'VerboseLogUri: A URI that points to the blob
+                            containing the verbose log for the data transfer operation.'
+                          type: string
+                      type: object
+                    type: array
+                  encryptionKey:
+                    description: 'EncryptionKey: Contains information about the encryption
+                      key.'
+                    properties:
+                      kekType:
+                        description: 'KekType: The type of kek encryption key'
+                        type: string
+                      kekUrl:
+                        description: 'KekUrl: Specifies the url for kek encryption
+                          key.'
+                        type: string
+                      kekVaultResourceID:
+                        description: 'KekVaultResourceID: Specifies the keyvault resource
+                          id for kek encryption key.'
+                        type: string
+                    type: object
+                  export:
+                    description: |-
+                      Export: A property containing information about the blobs to be exported for an export job. This property is included
+                      for export jobs only.
+                    properties:
+                      blobListBlobPath:
+                        description: |-
+                          BlobListBlobPath: The relative URI to the block blob that contains the list of blob paths or blob path prefixes as
+                          defined above, beginning with the container name. If the blob is in root container, the URI must begin with $root.
+                        type: string
+                      blobPath:
+                        description: 'BlobPath: A collection of blob-path strings.'
+                        items:
+                          type: string
+                        type: array
+                      blobPathPrefix:
+                        description: 'BlobPathPrefix: A collection of blob-prefix
+                          strings.'
+                        items:
+                          type: string
+                        type: array
+                    type: object
+                  incompleteBlobListUri:
+                    description: |-
+                      IncompleteBlobListUri: A blob path that points to a block blob containing a list of blob names that were not exported
+                      due to insufficient drive space. If all blobs were exported successfully, then this element is not included in the
+                      response.
+                    type: string
+                  jobType:
+                    description: 'JobType: The type of job'
+                    type: string
+                  logLevel:
+                    description: 'LogLevel: Default value is Error. Indicates whether
+                      error logging or verbose logging will be enabled.'
+                    type: string
+                  percentComplete:
+                    description: 'PercentComplete: Overall percentage completed for
+                      the job.'
+                    type: integer
+                  provisioningState:
+                    description: 'ProvisioningState: Specifies the provisioning state
+                      of the job.'
+                    type: string
+                  returnAddress:
+                    description: 'ReturnAddress: Specifies the return address information
+                      for the job.'
+                    properties:
+                      city:
+                        description: 'City: The city name to use when returning the
+                          drives.'
+                        type: string
+                      countryOrRegion:
+                        description: 'CountryOrRegion: The country or region to use
+                          when returning the drives.'
+                        type: string
+                      email:
+                        description: 'Email: Email address of the recipient of the
+                          returned drives.'
+                        type: string
+                      phone:
+                        description: 'Phone: Phone number of the recipient of the
+                          returned drives.'
+                        type: string
+                      postalCode:
+                        description: 'PostalCode: The postal code to use when returning
+                          the drives.'
+                        type: string
+                      recipientName:
+                        description: 'RecipientName: The name of the recipient who
+                          will receive the hard drives when they are returned.'
+                        type: string
+                      stateOrProvince:
+                        description: 'StateOrProvince: The state or province to use
+                          when returning the drives.'
+                        type: string
+                      streetAddress1:
+                        description: 'StreetAddress1: The first line of the street
+                          address to use when returning the drives.'
+                        type: string
+                      streetAddress2:
+                        description: 'StreetAddress2: The second line of the street
+                          address to use when returning the drives.'
+                        type: string
+                    type: object
+                  returnPackage:
+                    description: |-
+                      ReturnPackage: Contains information about the package being shipped from the Microsoft data center to the customer to
+                      return the drives. The format is the same as the deliveryPackage property above. This property is not included if the
+                      drives have not yet been returned.
+                    properties:
+                      carrierName:
+                        description: 'CarrierName: The name of the carrier that is
+                          used to ship the import or export drives.'
+                        type: string
+                      driveCount:
+                        description: 'DriveCount: The number of drives included in
+                          the package.'
+                        type: integer
+                      shipDate:
+                        description: 'ShipDate: The date when the package is shipped.'
+                        type: string
+                      trackingNumber:
+                        description: 'TrackingNumber: The tracking number of the package.'
+                        type: string
+                    type: object
+                  returnShipping:
+                    description: 'ReturnShipping: Specifies the return carrier and
+                      customer''s account with the carrier.'
+                    properties:
+                      carrierAccountNumber:
+                        description: 'CarrierAccountNumber: The customer''s account
+                          number with the carrier.'
+                        type: string
+                      carrierName:
+                        description: 'CarrierName: The carrier''s name.'
+                        type: string
+                    type: object
+                  shippingInformation:
+                    description: 'ShippingInformation: Contains information about
+                      the Microsoft datacenter to which the drives should be shipped.'
+                    properties:
+                      additionalInformation:
+                        description: |-
+                          AdditionalInformation: Additional shipping information for customer, specific to datacenter to which customer should
+                          send their disks.
+                        type: string
+                      city:
+                        description: 'City: The city name to use when returning the
+                          drives.'
+                        type: string
+                      countryOrRegion:
+                        description: 'CountryOrRegion: The country or region to use
+                          when returning the drives.'
+                        type: string
+                      phone:
+                        description: 'Phone: Phone number of the recipient of the
+                          returned drives.'
+                        type: string
+                      postalCode:
+                        description: 'PostalCode: The postal code to use when returning
+                          the drives.'
+                        type: string
+                      recipientName:
+                        description: 'RecipientName: The name of the recipient who
+                          will receive the hard drives when they are returned.'
+                        type: string
+                      stateOrProvince:
+                        description: 'StateOrProvince: The state or province to use
+                          when returning the drives.'
+                        type: string
+                      streetAddress1:
+                        description: 'StreetAddress1: The first line of the street
+                          address to use when returning the drives.'
+                        type: string
+                      streetAddress2:
+                        description: 'StreetAddress2: The second line of the street
+                          address to use when returning the drives.'
+                        type: string
+                    type: object
+                  state:
+                    description: 'State: Current state of the job.'
+                    type: string
+                  storageAccountId:
+                    description: 'StorageAccountId: The resource identifier of the
+                      storage account where data will be imported to or exported from.'
+                    type: string
+                type: object
+              systemData:
+                description: 'SystemData: SystemData of ImportExport Jobs.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Specifies the tags that are assigned to the job.'
+                type: object
+              type:
+                description: 'Type: Specifies the type of the job resource.'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

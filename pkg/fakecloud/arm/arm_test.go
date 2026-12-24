@@ -17,7 +17,11 @@ const (
 
 func do(t *testing.T, a *ARM, method, path, body string) (int, string) {
 	t.Helper()
-	req := httptest.NewRequest(method, path+"?api-version=2023-04-01", strings.NewReader(body))
+	sep := "?"
+	if strings.Contains(path, "?") {
+		sep = "&"
+	}
+	req := httptest.NewRequest(method, path+sep+"api-version=2023-04-01", strings.NewReader(body))
 	req.Header.Set("Authorization", "Bearer ok")
 	rec := httptest.NewRecorder()
 	a.ServeHTTP(rec, req)

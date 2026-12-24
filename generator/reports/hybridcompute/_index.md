@@ -16,6 +16,7 @@ no_list: true
 | MachinesApplication                        | 2026-09-01  | v20260901   | v0.1.0         | -      |
 | MachinesExtension                          | 2026-09-01  | v20260901   | v0.1.0         | -      |
 | MachinesLicenseProfile                     | 2026-09-01  | v20260901   | v0.1.0         | -      |
+| MachinesNetworkConfiguration               | 2025-01-13  | v20250113   | v0.1.0         | -      |
 | MachinesRunCommand                         | 2026-09-01  | v20260901   | v0.1.0         | -      |
 | PrivateLinkScope                           | 2026-09-01  | v20260901   | v0.1.0         | -      |
 | PrivateLinkScopesPrivateEndpointConnection | 2026-09-01  | v20260901   | v0.1.0         | -      |

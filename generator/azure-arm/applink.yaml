@@ -1,0 +1,20 @@
+# Azure Kubernetes Application Network (Microsoft.AppLink, 2026-08-01-preview,
+# the newest version; no stable one): a network and the clusters that join it.
+# Azure Service Operator has none of it (docs/plan.md f160). Owned by a resource
+# group and our AppLink.
+typeFilters:
+  - action: include
+    group: applink
+    version: v20260801preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f160)
+  - action: prune
+    group: applink
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-08-01-preview:
+    AppLink:
+      $exportAs: AppLink
+      $supportedFrom: v0.1.0
+    AppLinks_AppLinkMember:
+      $exportAs: AppLinksMember
+      $supportedFrom: v0.1.0

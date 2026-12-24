@@ -761,7 +761,6 @@ func ContainerAppsConfiguration_STATUSGenerator() gopter.Gen {
 func AddIndependentPropertyGeneratorsForContainerAppsConfiguration_STATUS(gens map[string]gopter.Gen) {
 	gens["AppSubnetResourceId"] = gen.PtrOf(gen.AlphaString())
 	gens["ControlPlaneSubnetResourceId"] = gen.PtrOf(gen.AlphaString())
-	gens["DaprAIInstrumentationKey"] = gen.PtrOf(gen.AlphaString())
 	gens["DockerBridgeCidr"] = gen.PtrOf(gen.AlphaString())
 	gens["PlatformReservedCidr"] = gen.PtrOf(gen.AlphaString())
 	gens["PlatformReservedDnsIP"] = gen.PtrOf(gen.AlphaString())

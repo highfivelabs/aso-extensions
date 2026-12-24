@@ -17,18 +17,20 @@ import (
 //     API Management service);
 //   - a user-provided function app's functionAppResourceId;
 //   - a database connection's resourceId;
-//   - an app's virtual network connection's vnetResourceId.
+//   - an app's virtual network connection's vnetResourceId;
+//   - the subnetResourceId of an app's or a slot's network configuration.
 //
 // Not modelled: a custom domain's validation (Azure checks a CNAME or TXT
-// record; the fake makes a token and leaves the domain Ready), builds and
-// environments, the static site's repository and deployment token, one
+// record; the fake makes a token and leaves the domain Ready), what makes a build
+// (a child of any build name is accepted), the static site's repository and deployment token, one
 // backend or function app per site, regions and SKUs, and the error codes
 // (the fake's own).
 var staticSiteLinks = map[*regexp.Regexp]string{
-	regexp.MustCompile(`(?i)/providers/microsoft\.web/staticsites/[^/]+/linkedbackends/[^/]+$`):           "backendResourceId",
-	regexp.MustCompile(`(?i)/providers/microsoft\.web/staticsites/[^/]+/userprovidedfunctionapps/[^/]+$`): "functionAppResourceId",
-	regexp.MustCompile(`(?i)/providers/microsoft\.web/staticsites/[^/]+/databaseconnections/[^/]+$`):      "resourceId",
-	regexp.MustCompile(`(?i)/providers/microsoft\.web/sites/[^/]+/virtualnetworkconnections/[^/]+$`):      "vnetResourceId",
+	regexp.MustCompile(`(?i)/providers/microsoft\.web/staticsites/[^/]+(?:/builds/[^/]+)?/linkedbackends/[^/]+$`):           "backendResourceId",
+	regexp.MustCompile(`(?i)/providers/microsoft\.web/staticsites/[^/]+(?:/builds/[^/]+)?/userprovidedfunctionapps/[^/]+$`): "functionAppResourceId",
+	regexp.MustCompile(`(?i)/providers/microsoft\.web/staticsites/[^/]+(?:/builds/[^/]+)?/databaseconnections/[^/]+$`):      "resourceId",
+	regexp.MustCompile(`(?i)/providers/microsoft\.web/sites/[^/]+/virtualnetworkconnections/[^/]+$`):                        "vnetResourceId",
+	regexp.MustCompile(`(?i)/providers/microsoft\.web/sites/[^/]+(?:/slots/[^/]+)?/networkconfig/virtualnetwork$`):          "subnetResourceId",
 }
 
 // checkStaticSites refuses a link to a resource that does not exist; code is

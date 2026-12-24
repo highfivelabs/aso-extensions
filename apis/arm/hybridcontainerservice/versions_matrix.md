@@ -23,6 +23,15 @@
 | ExtendedLocation_Type_STATUS                                   | v20240101 |
 | HybridIdentityMetadataProperties                               | v20240101 |
 | HybridIdentityMetadataProperties_STATUS                        | v20240101 |
+| KubernetesPatchVersions_STATUS                                 | v20240101 |
+| KubernetesVersion                                              | v20240101 |
+| KubernetesVersionProperties_STATUS                             | v20240101 |
+| KubernetesVersionReadiness_OsType_STATUS                       | v20240101 |
+| KubernetesVersionReadiness_STATUS                              | v20240101 |
+| KubernetesVersion_Name_Spec                                    | v20240101 |
+| KubernetesVersion_Properties_STATUS                            | v20240101 |
+| KubernetesVersion_STATUS                                       | v20240101 |
+| KubernetesVersion_Spec                                         | v20240101 |
 | LinuxProfileProperties                                         | v20240101 |
 | LinuxProfileProperties_STATUS                                  | v20240101 |
 | LinuxProfileProperties_Ssh                                     | v20240101 |
@@ -64,6 +73,11 @@
 | ProvisionedClusterProperties_STATUS                            | v20240101 |
 | ProvisionedClusterProperties_Status_STATUS                     | v20240101 |
 | ProvisioningState_STATUS                                       | v20240101 |
+| Skus                                                           | v20240101 |
+| Skus_Name_Spec                                                 | v20240101 |
+| Skus_Properties_STATUS                                         | v20240101 |
+| Skus_STATUS                                                    | v20240101 |
+| Skus_Spec                                                      | v20240101 |
 | StorageProfile                                                 | v20240101 |
 | StorageProfileNfsCSIDriver                                     | v20240101 |
 | StorageProfileNfsCSIDriver_STATUS                              | v20240101 |
@@ -94,3 +108,5 @@
 | VirtualNetwork_ExtendedLocation_Type_Spec                      | v20240101 |
 | VirtualNetwork_STATUS                                          | v20240101 |
 | VirtualNetwork_Spec                                            | v20240101 |
+| VmSkuCapabilities_STATUS                                       | v20240101 |
+| VmSkuProperties_STATUS                                         | v20240101 |

@@ -27,9 +27,6 @@ type SourceControlConfiguration_Properties_STATUS struct {
 	// ComplianceStatus: Compliance Status of the Configuration
 	ComplianceStatus *ComplianceStatus_STATUS `json:"complianceStatus,omitempty"`
 
-	// ConfigurationProtectedSettings: Name-value pairs of protected configuration settings for the configuration
-	ConfigurationProtectedSettings map[string]string `json:"configurationProtectedSettings,omitempty"`
-
 	// EnableHelmOperator: Option to enable Helm Operator for this git configuration.
 	EnableHelmOperator *bool `json:"enableHelmOperator,omitempty"`
 

@@ -1,0 +1,923 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: labs.labservices.azure.hfl.dev
+spec:
+  group: labservices.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - labservices
+    kind: Lab
+    listKind: LabList
+    plural: labs
+    singular: lab
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20230607
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /labservices/resource-manager/Microsoft.LabServices/LabServices/stable/2023-06-07/Labs.json
+          - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labs/{labName}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              autoShutdownProfile:
+                description: |-
+                  AutoShutdownProfile: The resource auto shutdown configuration for the lab. This controls whether actions are taken on
+                  resources that are sitting idle.
+                properties:
+                  disconnectDelay:
+                    description: 'DisconnectDelay: The amount of time a VM will stay
+                      running after a user disconnects if this behavior is enabled.'
+                    type: string
+                  idleDelay:
+                    description: 'IdleDelay: The amount of time a VM will idle before
+                      it is shutdown if this behavior is enabled.'
+                    type: string
+                  noConnectDelay:
+                    description: |-
+                      NoConnectDelay: The amount of time a VM will stay running before it is shutdown if no connection is made and this
+                      behavior is enabled.
+                    type: string
+                  shutdownOnDisconnect:
+                    description: 'ShutdownOnDisconnect: Whether shutdown on disconnect
+                      is enabled'
+                    enum:
+                    - Disabled
+                    - Enabled
+                    type: string
+                  shutdownOnIdle:
+                    description: 'ShutdownOnIdle: Whether a VM will get shutdown when
+                      it has idled for a period of time.'
+                    enum:
+                    - LowUsage
+                    - None
+                    - UserAbsence
+                    type: string
+                  shutdownWhenNotConnected:
+                    description: 'ShutdownWhenNotConnected: Whether a VM will get
+                      shutdown when it hasn''t been connected to after a period of
+                      time.'
+                    enum:
+                    - Disabled
+                    - Enabled
+                    type: string
+                type: object
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                maxLength: 100
+                minLength: 1
+                type: string
+              connectionProfile:
+                description: |-
+                  ConnectionProfile: The connection profile for the lab. This controls settings such as web access to lab resources or
+                  whether RDP or SSH ports are open.
+                properties:
+                  clientRdpAccess:
+                    description: 'ClientRdpAccess: The enabled access level for Client
+                      Access over RDP.'
+                    enum:
+                    - None
+                    - Private
+                    - Public
+                    type: string
+                  clientSshAccess:
+                    description: 'ClientSshAccess: The enabled access level for Client
+                      Access over SSH.'
+                    enum:
+                    - None
+                    - Private
+                    - Public
+                    type: string
+                  webRdpAccess:
+                    description: 'WebRdpAccess: The enabled access level for Web Access
+                      over RDP.'
+                    enum:
+                    - None
+                    - Private
+                    - Public
+                    type: string
+                  webSshAccess:
+                    description: 'WebSshAccess: The enabled access level for Web Access
+                      over SSH.'
+                    enum:
+                    - None
+                    - Private
+                    - Public
+                    type: string
+                type: object
+              description:
+                description: 'Description: The description of the lab.'
+                type: string
+              labPlanReference:
+                description: |-
+                  LabPlanReference: The ID of the lab plan. Used during resource creation to provide defaults and acts as a permission
+                  container when creating a lab via labs.azure.com. Setting a labPlanId on an existing lab provides organization..
+                properties:
+                  armId:
+                    description: |-
+                      ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                      The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                      ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  group:
+                    description: Group is the Kubernetes group of the resource.
+                    type: string
+                  kind:
+                    description: Kind is the Kubernetes kind of the resource.
+                    type: string
+                  name:
+                    description: Name is the Kubernetes name of the resource.
+                    type: string
+                type: object
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              networkProfile:
+                description: |-
+                  NetworkProfile: The network profile for the lab, typically applied via a lab plan. This profile cannot be modified once
+                  a lab has been created.
+                properties:
+                  loadBalancerReference:
+                    description: 'LoadBalancerReference: The external load balancer
+                      resource id'
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                  publicIpReference:
+                    description: 'PublicIpReference: The external public IP resource
+                      id'
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                  subnetReference:
+                    description: 'SubnetReference: The external subnet resource id'
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                type: object
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a resources.azure.com/ResourceGroup resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              rosterProfile:
+                description: 'RosterProfile: The lab user list management profile.'
+                properties:
+                  activeDirectoryGroupId:
+                    description: 'ActiveDirectoryGroupId: The AAD group ID which this
+                      lab roster is populated from. Having this set enables AAD sync
+                      mode.'
+                    type: string
+                  lmsInstance:
+                    description: 'LmsInstance: The base URI identifying the lms instance.'
+                    type: string
+                  ltiClientId:
+                    description: 'LtiClientId: The unique id of the azure lab services
+                      tool in the lms.'
+                    type: string
+                  ltiContextId:
+                    description: 'LtiContextId: The unique context identifier for
+                      the lab in the lms.'
+                    type: string
+                  ltiRosterEndpoint:
+                    description: 'LtiRosterEndpoint: The uri of the names and roles
+                      service endpoint on the lms for the class attached to this lab.'
+                    type: string
+                type: object
+              securityProfile:
+                description: 'SecurityProfile: The lab security profile.'
+                properties:
+                  openAccess:
+                    description: 'OpenAccess: Whether any user or only specified users
+                      can register to a lab.'
+                    enum:
+                    - Disabled
+                    - Enabled
+                    type: string
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              title:
+                description: 'Title: The title of the lab.'
+                maxLength: 120
+                minLength: 1
+                type: string
+              virtualMachineProfile:
+                description: 'VirtualMachineProfile: The profile used for creating
+                  lab virtual machines.'
+                properties:
+                  additionalCapabilities:
+                    description: 'AdditionalCapabilities: Additional VM capabilities.'
+                    properties:
+                      installGpuDrivers:
+                        description: 'InstallGpuDrivers: Flag to pre-install dedicated
+                          GPU drivers.'
+                        enum:
+                        - Disabled
+                        - Enabled
+                        type: string
+                    type: object
+                  adminUser:
+                    description: 'AdminUser: Credentials for the admin user on the
+                      VM.'
+                    properties:
+                      password:
+                        description: 'Password: The password for the user. This is
+                          required for the TemplateVM createOption.'
+                        properties:
+                          key:
+                            description: Key is the key in the Kubernetes secret being
+                              referenced
+                            type: string
+                          name:
+                            description: |-
+                              Name is the name of the Kubernetes secret being referenced.
+                              The secret must be in the same namespace as the resource
+                            type: string
+                        required:
+                        - key
+                        - name
+                        type: object
+                      username:
+                        description: 'Username: The username to use when signing in
+                          to lab VMs.'
+                        type: string
+                    required:
+                    - username
+                    type: object
+                  createOption:
+                    description: 'CreateOption: Indicates what lab virtual machines
+                      are created from.'
+                    enum:
+                    - Image
+                    - TemplateVM
+                    type: string
+                  imageReference:
+                    description: 'ImageReference: The image configuration for lab
+                      virtual machines.'
+                    properties:
+                      offer:
+                        description: 'Offer: The image offer if applicable.'
+                        type: string
+                      publisher:
+                        description: 'Publisher: The image publisher'
+                        type: string
+                      reference:
+                        description: 'Reference: Image resource ID'
+                        properties:
+                          armId:
+                            description: |-
+                              ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                              The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                              ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                            pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                            type: string
+                          group:
+                            description: Group is the Kubernetes group of the resource.
+                            type: string
+                          kind:
+                            description: Kind is the Kubernetes kind of the resource.
+                            type: string
+                          name:
+                            description: Name is the Kubernetes name of the resource.
+                            type: string
+                        type: object
+                      sku:
+                        description: 'Sku: The image SKU'
+                        type: string
+                      version:
+                        description: 'Version: The image version specified on creation.'
+                        type: string
+                    type: object
+                  nonAdminUser:
+                    description: 'NonAdminUser: Credentials for the non-admin user
+                      on the VM, if one exists.'
+                    properties:
+                      password:
+                        description: 'Password: The password for the user. This is
+                          required for the TemplateVM createOption.'
+                        properties:
+                          key:
+                            description: Key is the key in the Kubernetes secret being
+                              referenced
+                            type: string
+                          name:
+                            description: |-
+                              Name is the name of the Kubernetes secret being referenced.
+                              The secret must be in the same namespace as the resource
+                            type: string
+                        required:
+                        - key
+                        - name
+                        type: object
+                      username:
+                        description: 'Username: The username to use when signing in
+                          to lab VMs.'
+                        type: string
+                    required:
+                    - username
+                    type: object
+                  sku:
+                    description: 'Sku: The SKU for the lab. Defines the type of virtual
+                      machines used in the lab.'
+                    properties:
+                      capacity:
+                        description: |-
+                          Capacity: If the SKU supports scale out/in then the capacity integer should be included. If scale out/in is not possible
+                          for the resource this may be omitted.
+                        type: integer
+                      family:
+                        description: 'Family: If the service has different generations
+                          of hardware, for the same SKU, then that can be captured
+                          here.'
+                        type: string
+                      name:
+                        description: 'Name: The name of the SKU. Ex - P3. It is typically
+                          a letter+number code'
+                        type: string
+                      size:
+                        description: |-
+                          Size: The SKU size. When the name field is the combination of tier and some other value, this would be the standalone
+                          code.
+                        type: string
+                      tier:
+                        description: |-
+                          Tier: This field is required to be implemented by the Resource Provider if the service has more than one tier, but is
+                          not required on a PUT.
+                        enum:
+                        - Basic
+                        - Free
+                        - Premium
+                        - Standard
+                        type: string
+                    required:
+                    - name
+                    type: object
+                  usageQuota:
+                    description: 'UsageQuota: The initial quota alloted to each lab
+                      user. Must be a time span between 0 and 9999 hours.'
+                    type: string
+                  useSharedPassword:
+                    description: 'UseSharedPassword: Enabling this option will use
+                      the same password for all user VMs.'
+                    enum:
+                    - Disabled
+                    - Enabled
+                    type: string
+                required:
+                - adminUser
+                - createOption
+                - imageReference
+                - sku
+                - usageQuota
+                type: object
+            required:
+            - location
+            - owner
+            type: object
+          status:
+            description: The lab resource.
+            properties:
+              autoShutdownProfile:
+                description: |-
+                  AutoShutdownProfile: The resource auto shutdown configuration for the lab. This controls whether actions are taken on
+                  resources that are sitting idle.
+                properties:
+                  disconnectDelay:
+                    description: 'DisconnectDelay: The amount of time a VM will stay
+                      running after a user disconnects if this behavior is enabled.'
+                    type: string
+                  idleDelay:
+                    description: 'IdleDelay: The amount of time a VM will idle before
+                      it is shutdown if this behavior is enabled.'
+                    type: string
+                  noConnectDelay:
+                    description: |-
+                      NoConnectDelay: The amount of time a VM will stay running before it is shutdown if no connection is made and this
+                      behavior is enabled.
+                    type: string
+                  shutdownOnDisconnect:
+                    description: 'ShutdownOnDisconnect: Whether shutdown on disconnect
+                      is enabled'
+                    type: string
+                  shutdownOnIdle:
+                    description: 'ShutdownOnIdle: Whether a VM will get shutdown when
+                      it has idled for a period of time.'
+                    type: string
+                  shutdownWhenNotConnected:
+                    description: 'ShutdownWhenNotConnected: Whether a VM will get
+                      shutdown when it hasn''t been connected to after a period of
+                      time.'
+                    type: string
+                type: object
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              connectionProfile:
+                description: |-
+                  ConnectionProfile: The connection profile for the lab. This controls settings such as web access to lab resources or
+                  whether RDP or SSH ports are open.
+                properties:
+                  clientRdpAccess:
+                    description: 'ClientRdpAccess: The enabled access level for Client
+                      Access over RDP.'
+                    type: string
+                  clientSshAccess:
+                    description: 'ClientSshAccess: The enabled access level for Client
+                      Access over SSH.'
+                    type: string
+                  webRdpAccess:
+                    description: 'WebRdpAccess: The enabled access level for Web Access
+                      over RDP.'
+                    type: string
+                  webSshAccess:
+                    description: 'WebSshAccess: The enabled access level for Web Access
+                      over SSH.'
+                    type: string
+                type: object
+              description:
+                description: 'Description: The description of the lab.'
+                type: string
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. Ex -
+                  /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+                type: string
+              labPlanId:
+                description: |-
+                  LabPlanId: The ID of the lab plan. Used during resource creation to provide defaults and acts as a permission container
+                  when creating a lab via labs.azure.com. Setting a labPlanId on an existing lab provides organization..
+                type: string
+              location:
+                description: 'Location: The geo-location where the resource lives'
+                type: string
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              networkProfile:
+                description: |-
+                  NetworkProfile: The network profile for the lab, typically applied via a lab plan. This profile cannot be modified once
+                  a lab has been created.
+                properties:
+                  loadBalancerId:
+                    description: 'LoadBalancerId: The external load balancer resource
+                      id'
+                    type: string
+                  publicIpId:
+                    description: 'PublicIpId: The external public IP resource id'
+                    type: string
+                  subnetId:
+                    description: 'SubnetId: The external subnet resource id'
+                    type: string
+                type: object
+              provisioningState:
+                description: 'ProvisioningState: Current provisioning state of the
+                  lab.'
+                type: string
+              resourceOperationError:
+                description: 'ResourceOperationError: Error details of last operation
+                  done on lab.'
+                properties:
+                  action:
+                    description: 'Action: The operation action that failed'
+                    type: string
+                  code:
+                    description: 'Code: The code that corresponds to the type of operation
+                      failure'
+                    type: string
+                  message:
+                    description: 'Message: The operation failure message'
+                    type: string
+                  timestamp:
+                    description: 'Timestamp: The datetime of when the error occured'
+                    type: string
+                type: object
+              rosterProfile:
+                description: 'RosterProfile: The lab user list management profile.'
+                properties:
+                  activeDirectoryGroupId:
+                    description: 'ActiveDirectoryGroupId: The AAD group ID which this
+                      lab roster is populated from. Having this set enables AAD sync
+                      mode.'
+                    type: string
+                  lmsInstance:
+                    description: 'LmsInstance: The base URI identifying the lms instance.'
+                    type: string
+                  ltiClientId:
+                    description: 'LtiClientId: The unique id of the azure lab services
+                      tool in the lms.'
+                    type: string
+                  ltiContextId:
+                    description: 'LtiContextId: The unique context identifier for
+                      the lab in the lms.'
+                    type: string
+                  ltiRosterEndpoint:
+                    description: 'LtiRosterEndpoint: The uri of the names and roles
+                      service endpoint on the lms for the class attached to this lab.'
+                    type: string
+                type: object
+              securityProfile:
+                description: 'SecurityProfile: The lab security profile.'
+                properties:
+                  openAccess:
+                    description: 'OpenAccess: Whether any user or only specified users
+                      can register to a lab.'
+                    type: string
+                type: object
+              state:
+                description: 'State: The lab state.'
+                type: string
+              systemData:
+                description: 'SystemData: Metadata pertaining to creation and last
+                  modification of the lab.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              tags:
+                additionalProperties:
+                  type: string
+                description: 'Tags: Resource tags.'
+                type: object
+              title:
+                description: 'Title: The title of the lab.'
+                type: string
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+              virtualMachineProfile:
+                description: 'VirtualMachineProfile: The profile used for creating
+                  lab virtual machines.'
+                properties:
+                  additionalCapabilities:
+                    description: 'AdditionalCapabilities: Additional VM capabilities.'
+                    properties:
+                      installGpuDrivers:
+                        description: 'InstallGpuDrivers: Flag to pre-install dedicated
+                          GPU drivers.'
+                        type: string
+                    type: object
+                  adminUser:
+                    description: 'AdminUser: Credentials for the admin user on the
+                      VM.'
+                    properties:
+                      username:
+                        description: 'Username: The username to use when signing in
+                          to lab VMs.'
+                        type: string
+                    type: object
+                  createOption:
+                    description: 'CreateOption: Indicates what lab virtual machines
+                      are created from.'
+                    type: string
+                  imageReference:
+                    description: 'ImageReference: The image configuration for lab
+                      virtual machines.'
+                    properties:
+                      exactVersion:
+                        description: 'ExactVersion: The actual version of the image
+                          after use.'
+                        type: string
+                      id:
+                        description: 'Id: Image resource ID'
+                        type: string
+                      offer:
+                        description: 'Offer: The image offer if applicable.'
+                        type: string
+                      publisher:
+                        description: 'Publisher: The image publisher'
+                        type: string
+                      sku:
+                        description: 'Sku: The image SKU'
+                        type: string
+                      version:
+                        description: 'Version: The image version specified on creation.'
+                        type: string
+                    type: object
+                  nonAdminUser:
+                    description: 'NonAdminUser: Credentials for the non-admin user
+                      on the VM, if one exists.'
+                    properties:
+                      username:
+                        description: 'Username: The username to use when signing in
+                          to lab VMs.'
+                        type: string
+                    type: object
+                  osType:
+                    description: 'OsType: The OS type of the image'
+                    type: string
+                  sku:
+                    description: 'Sku: The SKU for the lab. Defines the type of virtual
+                      machines used in the lab.'
+                    properties:
+                      capacity:
+                        description: |-
+                          Capacity: If the SKU supports scale out/in then the capacity integer should be included. If scale out/in is not possible
+                          for the resource this may be omitted.
+                        type: integer
+                      family:
+                        description: 'Family: If the service has different generations
+                          of hardware, for the same SKU, then that can be captured
+                          here.'
+                        type: string
+                      name:
+                        description: 'Name: The name of the SKU. Ex - P3. It is typically
+                          a letter+number code'
+                        type: string
+                      size:
+                        description: |-
+                          Size: The SKU size. When the name field is the combination of tier and some other value, this would be the standalone
+                          code.
+                        type: string
+                      tier:
+                        description: |-
+                          Tier: This field is required to be implemented by the Resource Provider if the service has more than one tier, but is
+                          not required on a PUT.
+                        type: string
+                    type: object
+                  usageQuota:
+                    description: 'UsageQuota: The initial quota alloted to each lab
+                      user. Must be a time span between 0 and 9999 hours.'
+                    type: string
+                  useSharedPassword:
+                    description: 'UseSharedPassword: Enabling this option will use
+                      the same password for all user VMs.'
+                    type: string
+                type: object
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

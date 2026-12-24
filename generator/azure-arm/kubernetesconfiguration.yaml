@@ -15,13 +15,16 @@ typeFilters:
 
 typeTransformers:
   - group: kubernetesconfiguration
+    version: v20230501
+    name: SourceControlConfiguration_Properties_STATUS
+    property: ConfigurationProtectedSettings
+    remove: true
+    because: a credential; not shown in the status (HFL-1765)
+  - group: kubernetesconfiguration
     name: SourceControlConfiguration_Spec
     property: SystemData
     remove: true
     because: Azure sets it; the spec does not mark it read-only (as ASO's FluxConfiguration_Spec)
-  # A connection's provisioningState stays in its spec: it comes from
-  # common-types v3's PrivateEndpointConnectionProperties, shared with other
-  # groups, and is removable only there. Azure ignores it on a PUT.
 
 groupModelConfiguration:
   2023-05-01:

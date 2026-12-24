@@ -1,0 +1,73 @@
+# Internet peering and Azure Peering Service (Microsoft.Peering, 2025-05-01, the
+# newest stable version). Azure Service Operator has none of it (docs/plan.md
+# f123). Owned by the subscription (PeerAsn), a resource group, and our Peering
+# and PeeringService.
+typeFilters:
+  - action: include
+    group: peering
+    version: v20250501
+    because: the newest stable version
+  - action: prune
+    group: peering
+    because: every other version is left alone
+typeTransformers:
+  - group: peering
+    version: v20250501
+    name: BgpSession_STATUS
+    property: Md5AuthenticationKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: peering
+    version: v20250501
+    name: PeeringServicePrefixProperties_STATUS
+    property: PeeringServicePrefixKey
+    remove: true
+    because: a credential; not shown in the status
+  - group: peering
+    version: v20250501
+    name: PeeringRegisteredAsnProperties_STATUS;PeeringRegisteredPrefixProperties_STATUS
+    property: PeeringServicePrefixKey
+    remove: true
+    because: a key Azure makes, exported to a Secret; not shown in the status
+  - group: peering
+    version: v20250501
+    name: LogAnalyticsWorkspaceProperties_STATUS
+    property: Key
+    remove: true
+    because: a workspace key; not shown in the status
+groupModelConfiguration:
+  2025-05-01:
+    PeerAsn:
+      $exportAs: PeerAsn
+      $supportedFrom: v0.1.0
+    Peering:
+      $exportAs: Peering
+      $supportedFrom: v0.1.0
+    PeeringService:
+      $exportAs: PeeringService
+      $supportedFrom: v0.1.0
+    PeeringServices_ConnectionMonitorTest:
+      $exportAs: PeeringServicesConnectionMonitorTest
+      $supportedFrom: v0.1.0
+    PeeringServices_Prefix:
+      $exportAs: PeeringServicesPrefix
+      $supportedFrom: v0.1.0
+    Peerings_RegisteredAsn:
+      $exportAs: PeeringsRegisteredAsn
+      $supportedFrom: v0.1.0
+      $azureGeneratedSecrets:
+        - PeeringServicePrefixKey # made by Azure; the provider gives it to its customer
+    Peerings_RegisteredPrefix:
+      $exportAs: PeeringsRegisteredPrefix
+      $supportedFrom: v0.1.0
+      $azureGeneratedSecrets:
+        - PeeringServicePrefixKey # made by Azure; the provider gives it to its customer
+    BgpSession:
+      Md5AuthenticationKey:
+        $importSecretMode: required # the session's shared key
+    PeeringServicePrefixProperties:
+      PeeringServicePrefixKey:
+        $importSecretMode: required # the key the provider gives for the prefix
+    SubResource:
+      Id:
+        $referenceType: arm # our PeerAsn

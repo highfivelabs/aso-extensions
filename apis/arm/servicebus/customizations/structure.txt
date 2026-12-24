@@ -3,6 +3,8 @@ github.com/highfivelabs/aso-extensions/apis/arm/servicebus/customizations
 -------------------------------------------------------------------------
 NamespacesDisasterRecoveryConfigExtension: Object (0 properties)
 
+NamespacesMigrationConfigurationExtension: Object (0 properties)
+
 NamespacesNetworkRuleSetExtension: Object (0 properties)
 
 NamespacesPrivateEndpointConnectionExtension: Object (0 properties)

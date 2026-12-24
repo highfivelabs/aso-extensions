@@ -583,11 +583,10 @@ RestorePointCollectionsRestorePoint: Resource
     │   │   └── "V2"
     │   ├── LicenseType: *string
     │   ├── Location: *string
-    │   ├── OsProfile: *Object (8 properties)
+    │   ├── OsProfile: *Object (7 properties)
     │   │   ├── AdminUsername: *string
     │   │   ├── AllowExtensionOperations: *bool
     │   │   ├── ComputerName: *string
-    │   │   ├── CustomData: *string
     │   │   ├── LinuxConfiguration: *Object (5 properties)
     │   │   │   ├── DisablePasswordAuthentication: *bool
     │   │   │   ├── EnableVMAgentPlatformUpdates: *bool
@@ -618,10 +617,9 @@ RestorePointCollectionsRestorePoint: Resource
     │   │   │       ├── CertificateStore: *string
     │   │   │       └── CertificateUrl: *string
     │   │   └── WindowsConfiguration: *Object (7 properties)
-    │   │       ├── AdditionalUnattendContent: Object (4 properties)[]
+    │   │       ├── AdditionalUnattendContent: Object (3 properties)[]
     │   │       │   ├── ComponentName: *Enum (1 value)
     │   │       │   │   └── "Microsoft-Windows-Shell-Setup"
-    │   │       │   ├── Content: *string
     │   │       │   ├── PassName: *Enum (1 value)
     │   │       │   │   └── "OobeSystem"
     │   │       │   └── SettingName: *Enum (2 values)
@@ -973,12 +971,13 @@ VirtualMachine: Resource
 │   ├── OperatorSpec: *Object (2 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   └── SecretExpressions: *core.DestinationExpression[]
-│   ├── OsProfile: *Object (9 properties)
+│   ├── OsProfile: *Object (10 properties)
 │   │   ├── AdminPassword: *genruntime.SecretReference
 │   │   ├── AdminUsername: *string
 │   │   ├── AllowExtensionOperations: *bool
 │   │   ├── ComputerName: *string
 │   │   ├── CustomData: *string
+│   │   ├── CustomDataFromSecret: *genruntime.SecretReference
 │   │   ├── LinuxConfiguration: *Object (5 properties)
 │   │   │   ├── DisablePasswordAuthentication: *bool
 │   │   │   ├── EnableVMAgentPlatformUpdates: *bool
@@ -1009,10 +1008,11 @@ VirtualMachine: Resource
 │   │   │       ├── CertificateStore: *string
 │   │   │       └── CertificateUrl: *string
 │   │   └── WindowsConfiguration: *Object (6 properties)
-│   │       ├── AdditionalUnattendContent: Object (4 properties)[]
+│   │       ├── AdditionalUnattendContent: Object (5 properties)[]
 │   │       │   ├── ComponentName: *Enum (1 value)
 │   │       │   │   └── "Microsoft-Windows-Shell-Setup"
 │   │       │   ├── Content: *string
+│   │       │   ├── ContentFromSecret: *genruntime.SecretReference
 │   │       │   ├── PassName: *Enum (1 value)
 │   │       │   │   └── "OobeSystem"
 │   │       │   └── SettingName: *Enum (2 values)
@@ -1725,11 +1725,10 @@ VirtualMachine: Resource
     │       │   └── "Detach"
     │       ├── Id: *string
     │       └── Primary: *bool
-    ├── OsProfile: *Object (8 properties)
+    ├── OsProfile: *Object (7 properties)
     │   ├── AdminUsername: *string
     │   ├── AllowExtensionOperations: *bool
     │   ├── ComputerName: *string
-    │   ├── CustomData: *string
     │   ├── LinuxConfiguration: *Object (5 properties)
     │   │   ├── DisablePasswordAuthentication: *bool
     │   │   ├── EnableVMAgentPlatformUpdates: *bool
@@ -1760,10 +1759,9 @@ VirtualMachine: Resource
     │   │       ├── CertificateStore: *string
     │   │       └── CertificateUrl: *string
     │   └── WindowsConfiguration: *Object (7 properties)
-    │       ├── AdditionalUnattendContent: Object (4 properties)[]
+    │       ├── AdditionalUnattendContent: Object (3 properties)[]
     │       │   ├── ComponentName: *Enum (1 value)
     │       │   │   └── "Microsoft-Windows-Shell-Setup"
-    │       │   ├── Content: *string
     │       │   ├── PassName: *Enum (1 value)
     │       │   │   └── "OobeSystem"
     │       │   └── SettingName: *Enum (2 values)
@@ -1814,7 +1812,7 @@ VirtualMachine: Resource
     ├── ProvisioningState: *string
     ├── ProximityPlacementGroup: *Object (1 property)
     │   └── Id: *string
-    ├── Resources: Object (19 properties)[]
+    ├── Resources: Object (18 properties)[]
     │   ├── AutoUpgradeMinorVersion: *bool
     │   ├── EnableAutomaticUpgrade: *bool
     │   ├── ForceUpdateTag: *string
@@ -1844,7 +1842,6 @@ VirtualMachine: Resource
     │   ├── Location: *string
     │   ├── Name: *string
     │   ├── PropertiesType: *string
-    │   ├── ProtectedSettings: *v1.JSON
     │   ├── ProtectedSettingsFromKeyVault: *Object (2 properties)
     │   │   ├── SecretUrl: *string
     │   │   └── SourceVault: *Object (1 property)

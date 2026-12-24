@@ -1,0 +1,1139 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: virtualmachineinstances.connectedvmwarevsphere.azure.hfl.dev
+spec:
+  group: connectedvmwarevsphere.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - connectedvmwarevsphere
+    kind: VirtualMachineInstance
+    listKind: VirtualMachineInstanceList
+    plural: virtualmachineinstances
+    singular: virtualmachineinstance
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20231201
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /connectedvmware/resource-manager/Microsoft.ConnectedVMwarevSphere/ConnectedVMwarevSphere/stable/2023-12-01/connectedvmware.json
+          - ARM URI: /{resourceUri}/providers/Microsoft.ConnectedVMwarevSphere/virtualMachineInstances/default
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              extendedLocation:
+                description: 'ExtendedLocation: Gets or sets the extended location.'
+                properties:
+                  nameReference:
+                    description: 'NameReference: The extended location name.'
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                  type:
+                    description: 'Type: The extended location type.'
+                    type: string
+                type: object
+              hardwareProfile:
+                description: 'HardwareProfile: Hardware properties.'
+                properties:
+                  memorySizeMB:
+                    description: 'MemorySizeMB: Gets or sets memory size in MBs for
+                      the vm.'
+                    type: integer
+                  numCPUs:
+                    description: 'NumCPUs: Gets or sets the number of vCPUs for the
+                      vm.'
+                    type: integer
+                  numCoresPerSocket:
+                    description: 'NumCoresPerSocket: Gets or sets the number of cores
+                      per socket for the vm. Defaults to 1 if unspecified.'
+                    type: integer
+                type: object
+              infrastructureProfile:
+                description: 'InfrastructureProfile: Gets the infrastructure profile.'
+                properties:
+                  firmwareType:
+                    description: 'FirmwareType: Firmware type'
+                    enum:
+                    - bios
+                    - efi
+                    type: string
+                  inventoryItemId:
+                    description: 'InventoryItemId: Gets or sets the inventory Item
+                      ID for the virtual machine.'
+                    type: string
+                  smbiosUuid:
+                    description: 'SmbiosUuid: Gets or sets the SMBIOS UUID of the
+                      vm.'
+                    type: string
+                  templateReference:
+                    description: 'TemplateReference: Gets or sets the ARM Id of the
+                      template resource to deploy the virtual machine.'
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                  vCenterReference:
+                    description: 'VCenterReference: Gets or sets the ARM Id of the
+                      vCenter resource in which this resource pool resides.'
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                type: object
+              networkProfile:
+                description: 'NetworkProfile: Network properties.'
+                properties:
+                  networkInterfaces:
+                    description: 'NetworkInterfaces: Gets or sets the list of network
+                      interfaces associated with the virtual machine.'
+                    items:
+                      description: Network Interface model
+                      properties:
+                        deviceKey:
+                          description: 'DeviceKey: Gets or sets the device key value.'
+                          type: integer
+                        ipSettings:
+                          description: 'IpSettings: Gets or sets the ipsettings.'
+                          properties:
+                            allocationMethod:
+                              description: 'AllocationMethod: Gets or sets the nic
+                                allocation method.'
+                              enum:
+                              - dynamic
+                              - linklayer
+                              - other
+                              - random
+                              - static
+                              - unset
+                              type: string
+                            dnsServers:
+                              description: 'DnsServers: Gets or sets the dns servers.'
+                              items:
+                                type: string
+                              type: array
+                            gateway:
+                              description: 'Gateway: Gets or sets the gateway.'
+                              items:
+                                type: string
+                              type: array
+                            ipAddress:
+                              description: 'IpAddress: Gets or sets the ip address
+                                for the nic.'
+                              type: string
+                            subnetMask:
+                              description: 'SubnetMask: Gets or sets the mask.'
+                              type: string
+                          type: object
+                        name:
+                          description: 'Name: Gets or sets the name of the network
+                            interface.'
+                          type: string
+                        networkReference:
+                          description: 'NetworkReference: Gets or sets the ARM Id
+                            of the network resource to connect the virtual machine.'
+                          properties:
+                            armId:
+                              description: |-
+                                ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                                The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                                ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                              pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                              type: string
+                            group:
+                              description: Group is the Kubernetes group of the resource.
+                              type: string
+                            kind:
+                              description: Kind is the Kubernetes kind of the resource.
+                              type: string
+                            name:
+                              description: Name is the Kubernetes name of the resource.
+                              type: string
+                          type: object
+                        nicType:
+                          description: 'NicType: NIC type'
+                          enum:
+                          - e1000
+                          - e1000e
+                          - pcnet32
+                          - vmxnet
+                          - vmxnet2
+                          - vmxnet3
+                          type: string
+                        powerOnBoot:
+                          description: 'PowerOnBoot: Gets or sets the power on boot.'
+                          enum:
+                          - disabled
+                          - enabled
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              osProfile:
+                description: 'OsProfile: OS properties.'
+                properties:
+                  adminPassword:
+                    description: 'AdminPassword: Sets administrator password.'
+                    properties:
+                      key:
+                        description: Key is the key in the Kubernetes secret being
+                          referenced
+                        type: string
+                      name:
+                        description: |-
+                          Name is the name of the Kubernetes secret being referenced.
+                          The secret must be in the same namespace as the resource
+                        type: string
+                    required:
+                    - key
+                    - name
+                    type: object
+                  adminUsername:
+                    description: 'AdminUsername: Gets or sets administrator username.'
+                    type: string
+                  computerName:
+                    description: 'ComputerName: Gets or sets computer name.'
+                    type: string
+                  guestId:
+                    description: 'GuestId: Gets or sets the guestId.'
+                    type: string
+                  osType:
+                    description: 'OsType: Gets or sets the type of the os.'
+                    enum:
+                    - Linux
+                    - Other
+                    - Windows
+                    type: string
+                  windowsConfiguration:
+                    description: 'WindowsConfiguration: Windows Configuration.'
+                    properties:
+                      autoLogon:
+                        description: 'AutoLogon: Sets a value indicating whether auto
+                          logon is enabled.'
+                        type: boolean
+                      autoLogonCount:
+                        description: 'AutoLogonCount: Sets auto logon count.'
+                        type: integer
+                      domainName:
+                        description: 'DomainName: Sets domain name that vm should
+                          join.'
+                        type: string
+                      domainUserPassword:
+                        description: 'DomainUserPassword: Sets domain user password.'
+                        properties:
+                          key:
+                            description: Key is the key in the Kubernetes secret being
+                              referenced
+                            type: string
+                          name:
+                            description: |-
+                              Name is the name of the Kubernetes secret being referenced.
+                              The secret must be in the same namespace as the resource
+                            type: string
+                        required:
+                        - key
+                        - name
+                        type: object
+                      domainUsername:
+                        description: 'DomainUsername: Sets domain username.'
+                        type: string
+                      firstLogonCommands:
+                        description: 'FirstLogonCommands: Sets first logon commands'
+                        items:
+                          type: string
+                        type: array
+                      fullName:
+                        description: 'FullName: Sets full name of the owner of the
+                          vm.'
+                        type: string
+                      orgName:
+                        description: 'OrgName: Sets org name to which the owner of
+                          the vm belongs.'
+                        type: string
+                      productId:
+                        description: 'ProductId: Sets product id of the vm.'
+                        properties:
+                          key:
+                            description: Key is the key in the Kubernetes secret being
+                              referenced
+                            type: string
+                          name:
+                            description: |-
+                              Name is the name of the Kubernetes secret being referenced.
+                              The secret must be in the same namespace as the resource
+                            type: string
+                        required:
+                        - key
+                        - name
+                        type: object
+                      timeZone:
+                        description: |-
+                          TimeZone: Specifies the time zone of the virtual machine. e.g. "Pacific Standard Time". Time zone name correspond to
+                          time zones listed at Microsoft Time Zone name
+                          values(https://learn.microsoft.com/en-us/previous-versions/windows/embedded/ms912391(v=winembedded.11)).
+                        type: string
+                      workGroupName:
+                        description: 'WorkGroupName: Sets work group name that vm
+                          should join.'
+                        type: string
+                    type: object
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. This resource is an
+                  extension resource, which means that any other Azure resource can be its owner.
+                properties:
+                  armId:
+                    description: Ownership across namespaces is not supported.
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  group:
+                    description: Group is the Kubernetes group of the resource.
+                    type: string
+                  kind:
+                    description: Kind is the Kubernetes kind of the resource.
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set armId alone, or group, kind and name together
+                  rule: 'has(self.armId) ? !(has(self.group) || has(self.kind) ||
+                    has(self.name)) : (has(self.group) && has(self.kind) && has(self.name))'
+              placementProfile:
+                description: 'PlacementProfile: Placement properties.'
+                properties:
+                  clusterReference:
+                    description: 'ClusterReference: Gets or sets the ARM Id of the
+                      cluster resource on which this virtual machine will deploy.'
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                  datastoreReference:
+                    description: |-
+                      DatastoreReference: Gets or sets the ARM Id of the datastore resource on which the data for the virtual machine will be
+                      kept.
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                  hostReference:
+                    description: 'HostReference: Gets or sets the ARM Id of the host
+                      resource on which this virtual machine will deploy.'
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                  resourcePoolReference:
+                    description: 'ResourcePoolReference: Gets or sets the ARM Id of
+                      the resourcePool resource on which this virtual machine will
+                      deploy.'
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
+                type: object
+              securityProfile:
+                description: 'SecurityProfile: Gets the security profile.'
+                properties:
+                  uefiSettings:
+                    description: 'UefiSettings: Specifies the security settings like
+                      secure boot used while creating the virtual machine.'
+                    properties:
+                      secureBootEnabled:
+                        description: 'SecureBootEnabled: Specifies whether secure
+                          boot should be enabled on the virtual machine.'
+                        type: boolean
+                    type: object
+                type: object
+              storageProfile:
+                description: 'StorageProfile: Storage properties.'
+                properties:
+                  disks:
+                    description: 'Disks: Gets or sets the list of virtual disks associated
+                      with the virtual machine.'
+                    items:
+                      description: Virtual disk model
+                      properties:
+                        controllerKey:
+                          description: 'ControllerKey: Gets or sets the controller
+                            id.'
+                          type: integer
+                        deviceKey:
+                          description: 'DeviceKey: Gets or sets the device key value.'
+                          type: integer
+                        deviceName:
+                          description: 'DeviceName: Gets or sets the device name.'
+                          type: string
+                        diskMode:
+                          description: 'DiskMode: Gets or sets the disk mode.'
+                          enum:
+                          - independent_nonpersistent
+                          - independent_persistent
+                          - persistent
+                          type: string
+                        diskSizeGB:
+                          description: 'DiskSizeGB: Gets or sets the disk total size.'
+                          type: integer
+                        diskType:
+                          description: 'DiskType: Gets or sets the disk backing type.'
+                          enum:
+                          - flat
+                          - pmem
+                          - rawphysical
+                          - rawvirtual
+                          - sesparse
+                          - sparse
+                          - unknown
+                          type: string
+                        name:
+                          description: 'Name: Gets or sets the name of the virtual
+                            disk.'
+                          type: string
+                        unitNumber:
+                          description: 'UnitNumber: Gets or sets the unit number of
+                            the disk on the controller.'
+                          type: integer
+                      type: object
+                    type: array
+                type: object
+            required:
+            - owner
+            type: object
+          status:
+            description: Define the virtualMachineInstance.
+            properties:
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              extendedLocation:
+                description: 'ExtendedLocation: Gets or sets the extended location.'
+                properties:
+                  name:
+                    description: 'Name: The extended location name.'
+                    type: string
+                  type:
+                    description: 'Type: The extended location type.'
+                    type: string
+                type: object
+              hardwareProfile:
+                description: 'HardwareProfile: Hardware properties.'
+                properties:
+                  cpuHotAddEnabled:
+                    description: |-
+                      CpuHotAddEnabled: Gets or sets a value indicating whether virtual processors can be added while this virtual machine is
+                      running.
+                    type: boolean
+                  cpuHotRemoveEnabled:
+                    description: |-
+                      CpuHotRemoveEnabled: Gets or sets a value indicating whether virtual processors can be removed while this virtual
+                      machine is running.
+                    type: boolean
+                  memoryHotAddEnabled:
+                    description: 'MemoryHotAddEnabled: Gets or sets a value indicating
+                      whether memory can be added while this virtual machine is running.'
+                    type: boolean
+                  memorySizeMB:
+                    description: 'MemorySizeMB: Gets or sets memory size in MBs for
+                      the vm.'
+                    type: integer
+                  numCPUs:
+                    description: 'NumCPUs: Gets or sets the number of vCPUs for the
+                      vm.'
+                    type: integer
+                  numCoresPerSocket:
+                    description: 'NumCoresPerSocket: Gets or sets the number of cores
+                      per socket for the vm. Defaults to 1 if unspecified.'
+                    type: integer
+                type: object
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. E.g.
+                  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
+                type: string
+              infrastructureProfile:
+                description: 'InfrastructureProfile: Gets the infrastructure profile.'
+                properties:
+                  customResourceName:
+                    description: 'CustomResourceName: Gets the name of the corresponding
+                      resource in Kubernetes.'
+                    type: string
+                  firmwareType:
+                    description: 'FirmwareType: Firmware type'
+                    type: string
+                  folderPath:
+                    description: 'FolderPath: Gets or sets the folder path of the
+                      vm.'
+                    type: string
+                  instanceUuid:
+                    description: 'InstanceUuid: Gets or sets the instance uuid of
+                      the vm.'
+                    type: string
+                  inventoryItemId:
+                    description: 'InventoryItemId: Gets or sets the inventory Item
+                      ID for the virtual machine.'
+                    type: string
+                  moName:
+                    description: 'MoName: Gets or sets the vCenter Managed Object
+                      name for the virtual machine.'
+                    type: string
+                  moRefId:
+                    description: 'MoRefId: Gets or sets the vCenter MoRef (Managed
+                      Object Reference) ID for the virtual machine.'
+                    type: string
+                  smbiosUuid:
+                    description: 'SmbiosUuid: Gets or sets the SMBIOS UUID of the
+                      vm.'
+                    type: string
+                  templateId:
+                    description: 'TemplateId: Gets or sets the ARM Id of the template
+                      resource to deploy the virtual machine.'
+                    type: string
+                  vCenterId:
+                    description: 'VCenterId: Gets or sets the ARM Id of the vCenter
+                      resource in which this resource pool resides.'
+                    type: string
+                type: object
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              networkProfile:
+                description: 'NetworkProfile: Network properties.'
+                properties:
+                  networkInterfaces:
+                    description: 'NetworkInterfaces: Gets or sets the list of network
+                      interfaces associated with the virtual machine.'
+                    items:
+                      description: Network Interface model
+                      properties:
+                        deviceKey:
+                          description: 'DeviceKey: Gets or sets the device key value.'
+                          type: integer
+                        ipAddresses:
+                          description: 'IpAddresses: Gets or sets the nic ip addresses.'
+                          items:
+                            type: string
+                          type: array
+                        ipSettings:
+                          description: 'IpSettings: Gets or sets the ipsettings.'
+                          properties:
+                            allocationMethod:
+                              description: 'AllocationMethod: Gets or sets the nic
+                                allocation method.'
+                              type: string
+                            dnsServers:
+                              description: 'DnsServers: Gets or sets the dns servers.'
+                              items:
+                                type: string
+                              type: array
+                            gateway:
+                              description: 'Gateway: Gets or sets the gateway.'
+                              items:
+                                type: string
+                              type: array
+                            ipAddress:
+                              description: 'IpAddress: Gets or sets the ip address
+                                for the nic.'
+                              type: string
+                            ipAddressInfo:
+                              description: |-
+                                IpAddressInfo: Gets or sets the IP address information being reported for this NIC. This contains the same IPv4
+                                information above plus IPV6 information.
+                              items:
+                                description: IP address information for a virtual
+                                  network adapter reported by the fabric.
+                                properties:
+                                  allocationMethod:
+                                    description: 'AllocationMethod: Gets the ip address
+                                      allocation method.'
+                                    type: string
+                                  ipAddress:
+                                    description: 'IpAddress: Gets the ip address for
+                                      the nic.'
+                                    type: string
+                                  subnetMask:
+                                    description: 'SubnetMask: Gets the mask.'
+                                    type: string
+                                type: object
+                              type: array
+                            primaryWinsServer:
+                              description: 'PrimaryWinsServer: Gets or sets the primary
+                                server.'
+                              type: string
+                            secondaryWinsServer:
+                              description: 'SecondaryWinsServer: Gets or sets the
+                                secondary server.'
+                              type: string
+                            subnetMask:
+                              description: 'SubnetMask: Gets or sets the mask.'
+                              type: string
+                          type: object
+                        label:
+                          description: 'Label: Gets or sets the label of the virtual
+                            network in vCenter that the nic is connected to.'
+                          type: string
+                        macAddress:
+                          description: 'MacAddress: Gets or sets the NIC MAC address.'
+                          type: string
+                        name:
+                          description: 'Name: Gets or sets the name of the network
+                            interface.'
+                          type: string
+                        networkId:
+                          description: 'NetworkId: Gets or sets the ARM Id of the
+                            network resource to connect the virtual machine.'
+                          type: string
+                        networkMoName:
+                          description: 'NetworkMoName: Gets or sets the name of the
+                            virtual network in vCenter that the nic is connected to.'
+                          type: string
+                        networkMoRefId:
+                          description: |-
+                            NetworkMoRefId: Gets or sets the vCenter MoRef (Managed Object Reference) ID of the virtual network
+                            that the nic is connected to.
+                          type: string
+                        nicType:
+                          description: 'NicType: NIC type'
+                          type: string
+                        powerOnBoot:
+                          description: 'PowerOnBoot: Gets or sets the power on boot.'
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              osProfile:
+                description: 'OsProfile: OS properties.'
+                properties:
+                  adminUsername:
+                    description: 'AdminUsername: Gets or sets administrator username.'
+                    type: string
+                  computerName:
+                    description: 'ComputerName: Gets or sets computer name.'
+                    type: string
+                  guestId:
+                    description: 'GuestId: Gets or sets the guestId.'
+                    type: string
+                  osSku:
+                    description: 'OsSku: Gets or sets os sku.'
+                    type: string
+                  osType:
+                    description: 'OsType: Gets or sets the type of the os.'
+                    type: string
+                  toolsRunningStatus:
+                    description: 'ToolsRunningStatus: Gets or sets the current running
+                      status of VMware Tools running in the guest operating system.'
+                    type: string
+                  toolsVersion:
+                    description: 'ToolsVersion: Gets or sets the current version of
+                      VMware Tools.'
+                    type: string
+                  toolsVersionStatus:
+                    description: 'ToolsVersionStatus: Gets or sets the current version
+                      status of VMware Tools installed in the guest operating system.'
+                    type: string
+                  windowsConfiguration:
+                    description: 'WindowsConfiguration: Windows Configuration.'
+                    properties:
+                      autoLogon:
+                        description: 'AutoLogon: Sets a value indicating whether auto
+                          logon is enabled.'
+                        type: boolean
+                      autoLogonCount:
+                        description: 'AutoLogonCount: Sets auto logon count.'
+                        type: integer
+                      domainName:
+                        description: 'DomainName: Sets domain name that vm should
+                          join.'
+                        type: string
+                      domainUsername:
+                        description: 'DomainUsername: Sets domain username.'
+                        type: string
+                      firstLogonCommands:
+                        description: 'FirstLogonCommands: Sets first logon commands'
+                        items:
+                          type: string
+                        type: array
+                      fullName:
+                        description: 'FullName: Sets full name of the owner of the
+                          vm.'
+                        type: string
+                      orgName:
+                        description: 'OrgName: Sets org name to which the owner of
+                          the vm belongs.'
+                        type: string
+                      timeZone:
+                        description: |-
+                          TimeZone: Specifies the time zone of the virtual machine. e.g. "Pacific Standard Time". Time zone name correspond to
+                          time zones listed at Microsoft Time Zone name
+                          values(https://learn.microsoft.com/en-us/previous-versions/windows/embedded/ms912391(v=winembedded.11)).
+                        type: string
+                      workGroupName:
+                        description: 'WorkGroupName: Sets work group name that vm
+                          should join.'
+                        type: string
+                    type: object
+                type: object
+              placementProfile:
+                description: 'PlacementProfile: Placement properties.'
+                properties:
+                  clusterId:
+                    description: 'ClusterId: Gets or sets the ARM Id of the cluster
+                      resource on which this virtual machine will deploy.'
+                    type: string
+                  datastoreId:
+                    description: 'DatastoreId: Gets or sets the ARM Id of the datastore
+                      resource on which the data for the virtual machine will be kept.'
+                    type: string
+                  hostId:
+                    description: 'HostId: Gets or sets the ARM Id of the host resource
+                      on which this virtual machine will deploy.'
+                    type: string
+                  resourcePoolId:
+                    description: 'ResourcePoolId: Gets or sets the ARM Id of the resourcePool
+                      resource on which this virtual machine will deploy.'
+                    type: string
+                type: object
+              powerState:
+                description: 'PowerState: Gets the power state of the virtual machine.'
+                type: string
+              provisioningState:
+                description: 'ProvisioningState: Gets the provisioning state.'
+                type: string
+              resourceUid:
+                description: 'ResourceUid: Gets or sets a unique identifier for the
+                  vm resource.'
+                type: string
+              securityProfile:
+                description: 'SecurityProfile: Gets the security profile.'
+                properties:
+                  uefiSettings:
+                    description: 'UefiSettings: Specifies the security settings like
+                      secure boot used while creating the virtual machine.'
+                    properties:
+                      secureBootEnabled:
+                        description: 'SecureBootEnabled: Specifies whether secure
+                          boot should be enabled on the virtual machine.'
+                        type: boolean
+                    type: object
+                type: object
+              statuses:
+                description: 'Statuses: The resource status information.'
+                items:
+                  description: The resource status information.
+                  properties:
+                    lastUpdatedAt:
+                      description: 'LastUpdatedAt: The last update time for this condition.'
+                      type: string
+                    message:
+                      description: 'Message: A human readable message indicating details
+                        about the status.'
+                      type: string
+                    reason:
+                      description: 'Reason: The reason for the condition''s status.'
+                      type: string
+                    severity:
+                      description: 'Severity: Severity with which to treat failures
+                        of this type of condition.'
+                      type: string
+                    status:
+                      description: 'Status: Status of the condition.'
+                      type: string
+                    type:
+                      description: 'Type: The type of the condition.'
+                      type: string
+                  type: object
+                type: array
+              storageProfile:
+                description: 'StorageProfile: Storage properties.'
+                properties:
+                  disks:
+                    description: 'Disks: Gets or sets the list of virtual disks associated
+                      with the virtual machine.'
+                    items:
+                      description: Virtual disk model
+                      properties:
+                        controllerKey:
+                          description: 'ControllerKey: Gets or sets the controller
+                            id.'
+                          type: integer
+                        deviceKey:
+                          description: 'DeviceKey: Gets or sets the device key value.'
+                          type: integer
+                        deviceName:
+                          description: 'DeviceName: Gets or sets the device name.'
+                          type: string
+                        diskMode:
+                          description: 'DiskMode: Gets or sets the disk mode.'
+                          type: string
+                        diskObjectId:
+                          description: 'DiskObjectId: Gets or sets the disk object
+                            id.'
+                          type: string
+                        diskSizeGB:
+                          description: 'DiskSizeGB: Gets or sets the disk total size.'
+                          type: integer
+                        diskType:
+                          description: 'DiskType: Gets or sets the disk backing type.'
+                          type: string
+                        label:
+                          description: 'Label: Gets or sets the label of the virtual
+                            disk in vCenter.'
+                          type: string
+                        name:
+                          description: 'Name: Gets or sets the name of the virtual
+                            disk.'
+                          type: string
+                        unitNumber:
+                          description: 'UnitNumber: Gets or sets the unit number of
+                            the disk on the controller.'
+                          type: integer
+                      type: object
+                    type: array
+                  scsiControllers:
+                    description: 'ScsiControllers: Gets or sets the list of virtual
+                      SCSI controllers associated with the virtual machine.'
+                    items:
+                      description: |-
+                        This data object type contains the properties of a SCSI controller device attached to a virtual machine that is reported
+                        by the controller.
+                      properties:
+                        busNumber:
+                          description: 'BusNumber: Gets or sets the bus number of
+                            the controller.'
+                          type: integer
+                        controllerKey:
+                          description: 'ControllerKey: Gets or sets the key of the
+                            controller.'
+                          type: integer
+                        scsiCtlrUnitNumber:
+                          description: 'ScsiCtlrUnitNumber: Gets or sets the SCSI
+                            controller unit number.'
+                          type: integer
+                        sharing:
+                          description: 'Sharing: Gets or sets the sharing mode.'
+                          type: string
+                        type:
+                          description: 'Type: Gets or sets the controller type.'
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

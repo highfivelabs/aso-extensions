@@ -4,9 +4,160 @@ github.com/highfivelabs/aso-extensions/apis/arm/dbforpostgresql/v20250801/storag
 APIVersion: Enum (1 value)
 └── "2025-08-01"
 
+FlexibleServersMigration: Resource
+├── Owner: dbforpostgresql/v20250801.FlexibleServer
+├── Spec: Object (27 properties)
+│   ├── AzureName: string
+│   ├── Cancel: *string
+│   ├── DbsToCancelMigrationOn: string[]
+│   ├── DbsToMigrate: string[]
+│   ├── DbsToTriggerCutoverOn: string[]
+│   ├── Location: *string
+│   ├── MigrateRoles: *string
+│   ├── MigrationInstanceResourceReference: *genruntime.ResourceReference
+│   ├── MigrationMode: *string
+│   ├── MigrationOption: *string
+│   ├── MigrationWindowEndTimeInUtc: *string
+│   ├── MigrationWindowStartTimeInUtc: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── OverwriteDbsInTarget: *string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── SecretParameters: *Object (4 properties)
+│   │   ├── AdminCredentials: *Object (3 properties)
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   ├── SourceServerPassword: *genruntime.SecretReference
+│   │   │   └── TargetServerPassword: *genruntime.SecretReference
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── SourceServerUsername: *string
+│   │   └── TargetServerUsername: *string
+│   ├── SetupLogicalReplicationOnSourceDbIfNeeded: *string
+│   ├── SourceDbServerFullyQualifiedDomainName: *string
+│   ├── SourceDbServerResourceId: *string
+│   ├── SourceType: *string
+│   ├── SslMode: *string
+│   ├── StartDataMigration: *string
+│   ├── Tags: map[string]string
+│   ├── TargetDbServerFullyQualifiedDomainName: *string
+│   └── TriggerCutover: *string
+└── Status: Object (33 properties)
+    ├── Cancel: *string
+    ├── Conditions: conditions.Condition[]
+    ├── CurrentStatus: *Object (4 properties)
+    │   ├── CurrentSubStateDetails: *Object (4 properties)
+    │   │   ├── CurrentSubState: *string
+    │   │   ├── DbDetails: map[string]Object (17 properties)
+    │   │   │   ├── AppliedChanges: *int
+    │   │   │   ├── CdcDeleteCounter: *int
+    │   │   │   ├── CdcInsertCounter: *int
+    │   │   │   ├── CdcUpdateCounter: *int
+    │   │   │   ├── DatabaseName: *string
+    │   │   │   ├── EndedOn: *string
+    │   │   │   ├── FullLoadCompletedTables: *int
+    │   │   │   ├── FullLoadErroredTables: *int
+    │   │   │   ├── FullLoadLoadingTables: *int
+    │   │   │   ├── FullLoadQueuedTables: *int
+    │   │   │   ├── IncomingChanges: *int
+    │   │   │   ├── Latency: *int
+    │   │   │   ├── Message: *string
+    │   │   │   ├── MigrationOperation: *string
+    │   │   │   ├── MigrationState: *string
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   └── StartedOn: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── ValidationDetails: *Object (6 properties)
+    │   │       ├── DbLevelValidationDetails: Object (5 properties)[]
+    │   │       │   ├── DatabaseName: *string
+    │   │       │   ├── EndedOn: *string
+    │   │       │   ├── PropertyBag: genruntime.PropertyBag
+    │   │       │   ├── StartedOn: *string
+    │   │       │   └── Summary: Object (4 properties)[]
+    │   │       │       ├── Messages: Object (3 properties)[]
+    │   │       │       │   ├── Message: *string
+    │   │       │       │   ├── PropertyBag: genruntime.PropertyBag
+    │   │       │       │   └── State: *string
+    │   │       │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       │       ├── State: *string
+    │   │       │       └── Type: *string
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       ├── ServerLevelValidationDetails: Object (4 properties)[]
+    │   │       │   ├── Messages: Object (3 properties)[]
+    │   │       │   │   ├── Message: *string
+    │   │       │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │       │   │   └── State: *string
+    │   │       │   ├── PropertyBag: genruntime.PropertyBag
+    │   │       │   ├── State: *string
+    │   │       │   └── Type: *string
+    │   │       ├── Status: *string
+    │   │       ├── ValidationEndTimeInUtc: *string
+    │   │       └── ValidationStartTimeInUtc: *string
+    │   ├── Error: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   └── State: *string
+    ├── DbsToCancelMigrationOn: string[]
+    ├── DbsToMigrate: string[]
+    ├── DbsToTriggerCutoverOn: string[]
+    ├── Id: *string
+    ├── Location: *string
+    ├── MigrateRoles: *string
+    ├── MigrationId: *string
+    ├── MigrationInstanceResourceId: *string
+    ├── MigrationMode: *string
+    ├── MigrationOption: *string
+    ├── MigrationWindowEndTimeInUtc: *string
+    ├── MigrationWindowStartTimeInUtc: *string
+    ├── Name: *string
+    ├── OverwriteDbsInTarget: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SecretParameters: *Object (3 properties)
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── SourceServerUsername: *string
+    │   └── TargetServerUsername: *string
+    ├── SetupLogicalReplicationOnSourceDbIfNeeded: *string
+    ├── SourceDbServerFullyQualifiedDomainName: *string
+    ├── SourceDbServerMetadata: *Object (5 properties)
+    │   ├── Location: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Sku: *Object (3 properties)
+    │   │   ├── Name: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Tier: *string
+    │   ├── StorageMb: *int
+    │   └── Version: *string
+    ├── SourceDbServerResourceId: *string
+    ├── SourceType: *string
+    ├── SslMode: *string
+    ├── StartDataMigration: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    ├── TargetDbServerFullyQualifiedDomainName: *string
+    ├── TargetDbServerMetadata: *Object (5 properties)
+    │   ├── Location: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── Sku: *Object (3 properties)
+    │   │   ├── Name: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Tier: *string
+    │   ├── StorageMb: *int
+    │   └── Version: *string
+    ├── TargetDbServerResourceId: *string
+    ├── TriggerCutover: *string
+    └── Type: *string
+
 FlexibleServersPrivateEndpointConnection: Resource
 ├── Owner: dbforpostgresql/v20250801.FlexibleServer
-├── Spec: Object (7 properties)
+├── Spec: Object (6 properties)
 │   ├── AzureName: string
 │   ├── OperatorSpec: *Object (3 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
@@ -19,8 +170,7 @@ FlexibleServersPrivateEndpointConnection: Resource
 │   │   ├── Description: *string
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   └── Status: *string
-│   ├── PropertyBag: genruntime.PropertyBag
-│   └── ProvisioningState: *string
+│   └── PropertyBag: genruntime.PropertyBag
 └── Status: Object (10 properties)
     ├── Conditions: conditions.Condition[]
     ├── GroupIds: string[]
@@ -45,4 +195,6 @@ FlexibleServersPrivateEndpointConnection: Resource
     │   ├── LastModifiedByType: *string
     │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
+
+augmentConversionForSystemData_STATUS: Interface
 

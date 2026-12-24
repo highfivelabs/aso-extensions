@@ -4,9 +4,21 @@
 # custom location, that receives syslog and OTLP, transforms and batches,
 # and exports to an Azure Monitor workspace or Log Analytics through a data
 # collection rule. In a resource group. ASO's monitor group exports Account
-# (2023-04-03) only; the workspace's metrics containers and issues are left
-# out (docs/plan.md f54 says why).
+# (2023-04-03) only; the workspace's metrics containers and issues are here, at
+# 2025-10-03 (docs/plan.md f148).
 typeFilters:
+  - action: include
+    group: monitor
+    version: v20250301preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f162)
+  - action: include
+    group: monitor
+    version: v20260501preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f162)
+  - action: include
+    group: monitor
+    version: v20251003
+    because: the newest stable version of an Azure Monitor workspace's children
   - action: include
     group: monitor
     version: v20260401
@@ -19,3 +31,28 @@ groupModelConfiguration:
     PipelineGroup:
       $exportAs: PipelineGroup
       $supportedFrom: v0.1.0
+  2025-10-03:
+    # An Azure Monitor workspace's issues and the version of its query service (f148).
+    # Owned by the workspace's ARM ID. A metrics container has no DELETE: detach-on-delete.
+    Accounts_Issue:
+      $exportAs: AccountsIssue
+      $supportedFrom: v0.1.0
+    Accounts_MetricsContainer:
+      $exportAs: AccountsMetricsContainer
+      $supportedFrom: v0.1.0
+    Notifications:
+      ActionGroupIds:
+        $referenceType: arm # action groups
+  2026-05-01-preview:
+    # An agent that looks into an Azure Monitor workspace's issues. Preview only (f162).
+    ObservabilityAgent:
+      $exportAs: ObservabilityAgent
+      $supportedFrom: v0.1.0
+  2025-03-01-preview:
+    # A service level indicator of a service group. Preview only (f162).
+    Sli:
+      $exportAs: Sli
+      $supportedFrom: v0.1.0
+    SignalSource:
+      SignalSourceId:
+        $referenceType: simple # a name within the indicator

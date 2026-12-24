@@ -1,0 +1,33 @@
+# Delegated networking for Kubernetes (Microsoft.DelegatedNetwork, 2021-03-15, the newest
+# stable version): controllers, subnets and orchestrators. Azure Service Operator has none of it (docs/plan.md f137).
+# Owned by a resource group.
+typeFilters:
+  - action: include
+    group: delegatednetwork
+    version: v20210315
+    because: the newest stable version
+  - action: prune
+    group: delegatednetwork
+    because: every other version is left alone
+groupModelConfiguration:
+  2021-03-15:
+    Controller:
+      $exportAs: Controller
+      $supportedFrom: v0.1.0
+    DelegatedSubnet:
+      $exportAs: DelegatedSubnet
+      $supportedFrom: v0.1.0
+    Orchestrator:
+      $exportAs: Orchestrator
+      $supportedFrom: v0.1.0
+    ControllerDetails:
+      Id:
+        $referenceType: arm # our Controller
+    SubnetDetails:
+      Id:
+        $referenceType: arm # ASO's VirtualNetworksSubnet
+    OrchestratorResourceProperties:
+      PrivateLinkResourceId:
+        $referenceType: arm # the private link service
+      ApiServerEndpoint:
+        $referenceType: simple # a URL

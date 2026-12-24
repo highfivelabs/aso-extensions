@@ -1,0 +1,70 @@
+diff --git a/v2/tools/generator/internal/codegen/pipeline/convert_allof_and_oneof_to_objects.go b/v2/tools/generator/internal/codegen/pipeline/convert_allof_and_oneof_to_objects.go
+index 9ed5a4d..837e350 100644
+--- a/v2/tools/generator/internal/codegen/pipeline/convert_allof_and_oneof_to_objects.go
++++ b/v2/tools/generator/internal/codegen/pipeline/convert_allof_and_oneof_to_objects.go
+@@ -39,7 +39,15 @@ func ConvertAllOfAndOneOfToObjects(idFactory astmodel.IdentifierFactory) *Stage
+ 
+ 			newDefs := make(astmodel.TypeDefinitionSet)
+ 			visitor := createVisitorForSynthesizer(baseSynthesizer)
+-			for _, def := range state.Definitions() {
++
++			// Modified by High Five Labs: visit in a fixed order. Merging rewrites the options of a variant, and a variant
++			// visited before that names them by discriminator value, one visited after by type name.
++			ordered := state.Definitions().AsSlice()
++			slices.SortFunc(ordered, func(left astmodel.TypeDefinition, right astmodel.TypeDefinition) int {
++				return strings.Compare(left.Name().String(), right.Name().String())
++			})
++
++			for _, def := range ordered {
+ 				resourceUpdater := chooseSpec
+ 				// TODO: we need flags
+ 				if def.Name().IsStatus() {
+diff --git a/v2/tools/generator/internal/codegen/pipeline/convert_allof_and_oneof_to_objects_test.go b/v2/tools/generator/internal/codegen/pipeline/convert_allof_and_oneof_to_objects_test.go
+index d4a2e47..a36d333 100644
+--- a/v2/tools/generator/internal/codegen/pipeline/convert_allof_and_oneof_to_objects_test.go
++++ b/v2/tools/generator/internal/codegen/pipeline/convert_allof_and_oneof_to_objects_test.go
+@@ -600,6 +600,44 @@ func TestSynthesizerOneOfObject_GivenOneOfUsingDiscriminatorValues_ReturnsExpect
+ 	test.AssertPropertyExists(t, actual, "Minima")
+ }
+ 
++// Modified by High Five Labs: merging a variant with other properties rewrites its options, which then go by their type
++// names instead of their discriminator values. The result must not depend on which definition a map yields first.
++func TestConvertAllOfAndOneOfToObjects_WhenAVariantIsMerged_GivesTheSameNamesEveryTime(t *testing.T) {
++	t.Parallel()
++	g := NewGomegaWithT(t)
++
++	idFactory := astmodel.NewIdentifierFactory()
++	parent := createTestLeafOneOfDefinition("Parent", "", "Maxima", emptyObject, test.PostalAddress2021)
++	child := createTestLeafOneOfDefinition("Child", "", "Minima", emptyObject, test.KnownAsProperty)
++	person := createTestRootOneOfDefinition("Person", "Kind", parent.Name(), child.Name())
++	household := astmodel.MakeTypeDefinition(
++		astmodel.MakeInternalTypeName(test.Pkg2020, "Household"),
++		astmodel.NewAllOfType(person.Name(), test.CreateObjectType(test.FamilyNameProperty)),
++	)
++	street := astmodel.MakeTypeDefinition(
++		astmodel.MakeInternalTypeName(test.Pkg2020, "Street"),
++		astmodel.NewOptionalType(person.Name()),
++	)
++
++	var first astmodel.TypeDefinitionSet
++	for i := 0; i < 50; i++ {
++		defs := make(astmodel.TypeDefinitionSet)
++		defs.AddAll(parent, child, person, household, street)
++
++		final, err := RunTestPipeline(NewState(defs), ConvertAllOfAndOneOfToObjects(idFactory))
++		g.Expect(err).ToNot(HaveOccurred())
++
++		if first == nil {
++			first = final.Definitions()
++			continue
++		}
++
++		for name, def := range final.Definitions() {
++			g.Expect(astmodel.TypeEquals(def.Type(), first[name].Type())).To(BeTrue(), "%s differs in run %d", name, i)
++		}
++	}
++}
++
+ func createTestRootOneOfDefinition(
+ 	name string,
+ 	discriminatorProperty string,

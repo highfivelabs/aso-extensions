@@ -1,0 +1,33 @@
+| Type Definitions in package "marketplace" | v20250101 |
+|-------------------------------------------|-----------|
+| APIVersion                                | v20250101 |
+| Accessibility                             | v20250101 |
+| Accessibility_STATUS                      | v20250101 |
+| Availability                              | v20250101 |
+| Availability_STATUS                       | v20250101 |
+| CollectionProperties                      | v20250101 |
+| CollectionProperties_STATUS               | v20250101 |
+| NotificationsSettingsProperties           | v20250101 |
+| NotificationsSettingsProperties_STATUS    | v20250101 |
+| OfferProperties                           | v20250101 |
+| OfferProperties_STATUS                    | v20250101 |
+| Plan                                      | v20250101 |
+| Plan_STATUS                               | v20250101 |
+| PrivateStore                              | v20250101 |
+| PrivateStoreProperties                    | v20250101 |
+| PrivateStoreProperties_STATUS             | v20250101 |
+| PrivateStore_STATUS                       | v20250101 |
+| PrivateStore_Spec                         | v20250101 |
+| PrivateStoresCollection                   | v20250101 |
+| PrivateStoresCollection_STATUS            | v20250101 |
+| PrivateStoresCollection_Spec              | v20250101 |
+| PrivateStoresCollectionsOffer             | v20250101 |
+| PrivateStoresCollectionsOffer_STATUS      | v20250101 |
+| PrivateStoresCollectionsOffer_Spec        | v20250101 |
+| Recipient                                 | v20250101 |
+| Recipient_STATUS                          | v20250101 |
+| RuleType_STATUS                           | v20250101 |
+| Rule_STATUS                               | v20250101 |
+| SystemData_CreatedByType_STATUS           | v20250101 |
+| SystemData_LastModifiedByType_STATUS      | v20250101 |
+| SystemData_STATUS                         | v20250101 |

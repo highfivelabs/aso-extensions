@@ -92,9 +92,10 @@ TemplateDeployment: Resource
 │   │   │   ├── ContentVersion: *string
 │   │   │   └── Uri: *string
 │   │   ├── Template: *v1.JSON
-│   │   ├── TemplateLink: *Object (5 properties)
+│   │   ├── TemplateLink: *Object (6 properties)
 │   │   │   ├── ContentVersion: *string
 │   │   │   ├── QueryString: *string
+│   │   │   ├── QueryStringFromSecret: *genruntime.SecretReference
 │   │   │   ├── Reference: *genruntime.ResourceReference
 │   │   │   ├── RelativePath: *string
 │   │   │   └── Uri: *string
@@ -294,10 +295,9 @@ TemplateDeployment: Resource
     │   │   ├── "Succeeded"
     │   │   └── "Updating"
     │   ├── TemplateHash: *string
-    │   ├── TemplateLink: *Object (5 properties)
+    │   ├── TemplateLink: *Object (4 properties)
     │   │   ├── ContentVersion: *string
     │   │   ├── Id: *string
-    │   │   ├── QueryString: *string
     │   │   ├── RelativePath: *string
     │   │   └── Uri: *string
     │   ├── Timestamp: *string

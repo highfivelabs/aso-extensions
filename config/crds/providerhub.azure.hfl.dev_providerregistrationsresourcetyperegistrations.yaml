@@ -1,0 +1,2782 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.19.0
+  name: providerregistrationsresourcetyperegistrations.providerhub.azure.hfl.dev
+spec:
+  group: providerhub.azure.hfl.dev
+  names:
+    categories:
+    - azure
+    - providerhub
+    kind: ProviderRegistrationsResourcetypeRegistration
+    listKind: ProviderRegistrationsResourcetypeRegistrationList
+    plural: providerregistrationsresourcetyperegistrations
+    singular: providerregistrationsresourcetyperegistration
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: Ready
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].severity
+      name: Severity
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].reason
+      name: Reason
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].message
+      name: Message
+      type: string
+    name: v20261001
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Generator information:
+          - Generated from: /providerhub/resource-manager/Microsoft.ProviderHub/ProviderHub/stable/2026-10-01/providerhub.json
+          - ARM URI: /subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}/resourcetypeRegistrations/{resourceType}
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            properties:
+              azureName:
+                description: |-
+                  AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
+                  doesn't have to be.
+                type: string
+              kind:
+                description: |-
+                  Kind: Resource type registration kind. This Metadata is also used by portal/tooling/etc to render different UX
+                  experiences for resources of the same type.
+                enum:
+                - Direct
+                - Hybrid
+                - Managed
+                type: string
+              operatorSpec:
+                description: |-
+                  OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
+                  passed directly to Azure
+                properties:
+                  configMapExpressions:
+                    description: 'ConfigMapExpressions: configures where to place
+                      operator written dynamic ConfigMaps (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                  secretExpressions:
+                    description: 'SecretExpressions: configures where to place operator
+                      written dynamic secrets (created with CEL expressions).'
+                    items:
+                      description: |-
+                        DestinationExpression is a CEL expression and a destination to store the result in. The destination may
+                        be a secret or a configmap. The value of the expression is stored at the specified location in
+                        the destination.
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          description: Annotations is an optional set of annotations
+                            to apply to the destination resource.
+                          type: object
+                        key:
+                          description: |-
+                            Key is the key in the ConfigMap or Secret being written to. If the CEL expression in Value returns a string
+                            this is required to identify what key to write to. If the CEL expression in Value returns a map[string]string
+                            Key must not be set, instead the keys written will be determined dynamically based on the keys of the resulting
+                            map[string]string.
+                          type: string
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Labels is an optional set of labels to apply
+                            to the destination resource.
+                          type: object
+                        name:
+                          description: |-
+                            Name is the name of the Kubernetes configmap or secret to write to.
+                            The configmap or secret will be created in the same namespace as the resource.
+                          type: string
+                        value:
+                          description: |-
+                            Value is a CEL expression. The CEL expression may return a string or a map[string]string. For more information
+                            on CEL in ASO see https://azure.github.io/azure-service-operator/guide/expressions/
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
+                type: object
+              owner:
+                description: |-
+                  Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
+                  controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
+                  reference to a providerhub.azure.hfl.dev/ProviderRegistration resource
+                properties:
+                  armId:
+                    pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                    type: string
+                  name:
+                    description: This is the name of the Kubernetes resource to reference.
+                    type: string
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of name and armId
+                  rule: has(self.name) != has(self.armId)
+              properties:
+                properties:
+                  addResourceListTargetLocations:
+                    description: 'AddResourceListTargetLocations: Add resource list
+                      target locations?'
+                    type: boolean
+                  additionalOptions:
+                    description: 'AdditionalOptions: The additional options.'
+                    enum:
+                    - ProtectedAsyncOperationPolling
+                    - ProtectedAsyncOperationPollingAuditOnly
+                    type: string
+                  allowEmptyRoleAssignments:
+                    description: 'AllowEmptyRoleAssignments: The allow empty role
+                      assignments.'
+                    type: boolean
+                  allowedResourceNames:
+                    description: 'AllowedResourceNames: The allowed resource names.'
+                    items:
+                      properties:
+                        getActionVerb:
+                          description: 'GetActionVerb: Get action verb.'
+                          type: string
+                        name:
+                          description: 'Name: Resource name.'
+                          type: string
+                      type: object
+                    type: array
+                  allowedTemplateDeploymentReferenceActions:
+                    description: 'AllowedTemplateDeploymentReferenceActions: Allowed
+                      template deployment reference actions.'
+                    items:
+                      type: string
+                    type: array
+                  allowedUnauthorizedActions:
+                    description: 'AllowedUnauthorizedActions: The allowed unauthorized
+                      actions.'
+                    items:
+                      type: string
+                    type: array
+                  allowedUnauthorizedActionsExtensions:
+                    description: 'AllowedUnauthorizedActionsExtensions: The allowed
+                      unauthorized actions extensions.'
+                    items:
+                      properties:
+                        action:
+                          description: 'Action: The action.'
+                          type: string
+                        intent:
+                          description: 'Intent: The intent.'
+                          enum:
+                          - DEFERRED_ACCESS_CHECK
+                          - LOW_PRIVILEGE
+                          - NOT_SPECIFIED
+                          - RP_CONTRACT
+                          type: string
+                      type: object
+                    type: array
+                  apiProfiles:
+                    description: 'ApiProfiles: The api profiles.'
+                    items:
+                      properties:
+                        apiVersion:
+                          description: 'APIVersion: Api version.'
+                          type: string
+                        profileVersion:
+                          description: 'ProfileVersion: Profile version.'
+                          type: string
+                      type: object
+                    type: array
+                  asyncOperationResourceTypeName:
+                    description: 'AsyncOperationResourceTypeName: The async operation
+                      resource type name.'
+                    type: string
+                  asyncTimeoutRules:
+                    description: 'AsyncTimeoutRules: Async timeout rules'
+                    items:
+                      properties:
+                        actionName:
+                          type: string
+                        timeout:
+                          description: 'Timeout: This is a TimeSpan property'
+                          type: string
+                      type: object
+                    type: array
+                  authorizationActionMappings:
+                    description: 'AuthorizationActionMappings: The authorization action
+                      mappings'
+                    items:
+                      properties:
+                        desired:
+                          description: 'Desired: The desired action name.'
+                          type: string
+                        original:
+                          description: 'Original: The original action name.'
+                          type: string
+                      type: object
+                    type: array
+                  availabilityZoneRule:
+                    description: 'AvailabilityZoneRule: The availability zone rule.'
+                    properties:
+                      availabilityZonePolicy:
+                        enum:
+                        - MultiZoned
+                        - NotSpecified
+                        - SingleZoned
+                        type: string
+                    type: object
+                  capacityRule:
+                    description: 'CapacityRule: Capacity rule.'
+                    properties:
+                      capacityPolicy:
+                        description: 'CapacityPolicy: Capacity policy.'
+                        enum:
+                        - Default
+                        - Restricted
+                        type: string
+                      skuAlias:
+                        description: 'SkuAlias: Sku alias'
+                        type: string
+                    type: object
+                  category:
+                    description: 'Category: The category.'
+                    enum:
+                    - FreeForm
+                    - Internal
+                    - None
+                    - PureProxy
+                    type: string
+                  checkNameAvailabilitySpecifications:
+                    description: 'CheckNameAvailabilitySpecifications: The check name
+                      availability specifications.'
+                    properties:
+                      enableDefaultValidation:
+                        description: 'EnableDefaultValidation: Whether default validation
+                          is enabled.'
+                        type: boolean
+                      resourceTypesWithCustomValidation:
+                        description: 'ResourceTypesWithCustomValidation: The resource
+                          types with custom validation.'
+                        items:
+                          type: string
+                        type: array
+                    type: object
+                  commonApiVersions:
+                    description: 'CommonApiVersions: Common API versions for the resource
+                      type.'
+                    items:
+                      type: string
+                    type: array
+                  crossTenantTokenValidation:
+                    description: 'CrossTenantTokenValidation: The cross tenant token
+                      validation.'
+                    enum:
+                    - EnsureSecureValidation
+                    - PassthroughInsecureToken
+                    type: string
+                  defaultApiVersion:
+                    description: 'DefaultApiVersion: The default api version.'
+                    type: string
+                  disallowedActionVerbs:
+                    description: 'DisallowedActionVerbs: The disallowed action verbs.'
+                    items:
+                      type: string
+                    type: array
+                  disallowedEndUserOperations:
+                    description: 'DisallowedEndUserOperations: The disallowed end
+                      user operations.'
+                    items:
+                      type: string
+                    type: array
+                  enableAsyncOperation:
+                    description: 'EnableAsyncOperation: Whether async operation is
+                      enabled.'
+                    type: boolean
+                  enableThirdPartyS2S:
+                    description: 'EnableThirdPartyS2S: Whether third party S2S is
+                      enabled.'
+                    type: boolean
+                  endpoints:
+                    description: 'Endpoints: The extensions.'
+                    items:
+                      properties:
+                        apiVersion:
+                          description: 'APIVersion: Api version.'
+                          type: string
+                        apiVersions:
+                          description: 'ApiVersions: The api versions.'
+                          items:
+                            type: string
+                          type: array
+                        dataBoundary:
+                          description: 'DataBoundary: The data boundary.'
+                          enum:
+                          - EU
+                          - Global
+                          - NotDefined
+                          - US
+                          type: string
+                        enabled:
+                          description: 'Enabled: Whether the endpoint is enabled.'
+                          type: boolean
+                        endpointType:
+                          description: 'EndpointType: The endpoint type.'
+                          enum:
+                          - Canary
+                          - NotSpecified
+                          - Production
+                          - TestInProduction
+                          type: string
+                        endpointUri:
+                          description: 'EndpointUri: The endpoint uri.'
+                          type: string
+                        extensions:
+                          description: 'Extensions: The extensions.'
+                          items:
+                            properties:
+                              endpointUri:
+                                description: 'EndpointUri: The endpoint uri.'
+                                type: string
+                              extensionCategories:
+                                description: 'ExtensionCategories: The extension categories.'
+                                items:
+                                  enum:
+                                  - BestMatchOperationBegin
+                                  - NotSpecified
+                                  - ResourceBillingNotification
+                                  - ResourceCreationBegin
+                                  - ResourceCreationCompleted
+                                  - ResourceCreationValidate
+                                  - ResourceDeletionBegin
+                                  - ResourceDeletionCompleted
+                                  - ResourceDeletionValidate
+                                  - ResourceMoveBegin
+                                  - ResourceMoveCompleted
+                                  - ResourcePatchBegin
+                                  - ResourcePatchCompleted
+                                  - ResourcePatchValidate
+                                  - ResourcePostAction
+                                  - ResourceReadBegin
+                                  - ResourceReadValidate
+                                  - SubscriptionLifecycleNotification
+                                  - SubscriptionLifecycleNotificationDeletion
+                                  type: string
+                                type: array
+                              timeout:
+                                description: 'Timeout: The timeout.'
+                                type: string
+                            type: object
+                          type: array
+                        featuresRule:
+                          description: 'FeaturesRule: The features rule.'
+                          properties:
+                            requiredFeaturesPolicy:
+                              description: 'RequiredFeaturesPolicy: The required feature
+                                policy.'
+                              enum:
+                              - All
+                              - Any
+                              type: string
+                          required:
+                          - requiredFeaturesPolicy
+                          type: object
+                        kind:
+                          description: |-
+                            Kind: Resource type endpoint kind. This Metadata is also used by portal/tooling/etc to render different UX experiences
+                            for resources of the same type.
+                          enum:
+                          - Direct
+                          - Managed
+                          type: string
+                        locations:
+                          description: 'Locations: The locations.'
+                          items:
+                            type: string
+                          type: array
+                        requiredFeatures:
+                          description: 'RequiredFeatures: The required features.'
+                          items:
+                            type: string
+                          type: array
+                        skuLink:
+                          description: 'SkuLink: The sku link.'
+                          type: string
+                        timeout:
+                          description: 'Timeout: The timeout.'
+                          type: string
+                        tokenAuthConfiguration:
+                          description: 'TokenAuthConfiguration: The token auth configuration.'
+                          properties:
+                            authenticationScheme:
+                              description: 'AuthenticationScheme: The authentication
+                                scheme.'
+                              enum:
+                              - Bearer
+                              - PoP
+                              type: string
+                            disableCertificateAuthenticationFallback:
+                              description: 'DisableCertificateAuthenticationFallback:
+                                Whether certification authentication fallback is disabled.'
+                              type: boolean
+                            signedRequestScope:
+                              description: 'SignedRequestScope: The signed request
+                                scope.'
+                              enum:
+                              - Endpoint
+                              - ResourceUri
+                              type: string
+                          type: object
+                        zones:
+                          description: 'Zones: List of zones.'
+                          items:
+                            type: string
+                          type: array
+                      type: object
+                    type: array
+                  extendedLocations:
+                    description: 'ExtendedLocations: The extended locations.'
+                    items:
+                      properties:
+                        supportedPolicy:
+                          enum:
+                          - All
+                          - NotSpecified
+                          type: string
+                        type:
+                          description: 'Type: The type.'
+                          enum:
+                          - ArcZone
+                          - CustomLocation
+                          - EdgeZone
+                          - NotSpecified
+                          type: string
+                      type: object
+                    type: array
+                  extensionOptions:
+                    description: 'ExtensionOptions: The extension options.'
+                    properties:
+                      resourceCreationBegin:
+                        description: 'ResourceCreationBegin: Resource creation begin.'
+                        properties:
+                          request:
+                            description: 'Request: The request.'
+                            items:
+                              enum:
+                              - DoNotMergeExistingReadOnlyAndSecretProperties
+                              - IncludeInternalMetadata
+                              - NotSpecified
+                              type: string
+                            type: array
+                          response:
+                            description: 'Response: The response.'
+                            items:
+                              enum:
+                              - DoNotMergeExistingReadOnlyAndSecretProperties
+                              - IncludeInternalMetadata
+                              - NotSpecified
+                              type: string
+                            type: array
+                        type: object
+                    type: object
+                  featuresRule:
+                    description: 'FeaturesRule: The features rule.'
+                    properties:
+                      requiredFeaturesPolicy:
+                        description: 'RequiredFeaturesPolicy: The required feature
+                          policy.'
+                        enum:
+                        - All
+                        - Any
+                        type: string
+                    required:
+                    - requiredFeaturesPolicy
+                    type: object
+                  frontdoorRequestMode:
+                    description: 'FrontdoorRequestMode: The frontdoor request mode.'
+                    enum:
+                    - NotSpecified
+                    - UseManifest
+                    type: string
+                  groupingTag:
+                    description: 'GroupingTag: Grouping tag.'
+                    type: string
+                  identityManagement:
+                    description: 'IdentityManagement: The identity management.'
+                    properties:
+                      applicationId:
+                        description: 'ApplicationId: The application id.'
+                        type: string
+                      applicationIds:
+                        description: 'ApplicationIds: The application ids.'
+                        items:
+                          type: string
+                        type: array
+                      delegationAppIds:
+                        description: 'DelegationAppIds: The delegation app ids.'
+                        items:
+                          type: string
+                        type: array
+                      type:
+                        description: 'Type: The type.'
+                        enum:
+                        - Actor
+                        - DelegatedResourceIdentity
+                        - NotSpecified
+                        - SystemAssigned
+                        - UserAssigned
+                        type: string
+                    type: object
+                  isPureProxy:
+                    description: 'IsPureProxy: Whether it is pure proxy.'
+                    type: boolean
+                  legacyName:
+                    description: 'LegacyName: The legacy name.'
+                    type: string
+                  legacyNames:
+                    description: 'LegacyNames: The legacy names.'
+                    items:
+                      type: string
+                    type: array
+                  legacyPolicy:
+                    description: 'LegacyPolicy: The legacy policy.'
+                    properties:
+                      disallowedConditions:
+                        items:
+                          properties:
+                            disallowedLegacyOperations:
+                              description: 'DisallowedLegacyOperations: The disallowed
+                                legacy operations.'
+                              items:
+                                enum:
+                                - Action
+                                - AzureAsyncOperationWaiting
+                                - Create
+                                - Delete
+                                - DeploymentCleanup
+                                - EvaluateDeploymentOutput
+                                - NotSpecified
+                                - Read
+                                - ResourceCacheWaiting
+                                - Waiting
+                                type: string
+                              type: array
+                            feature:
+                              description: 'Feature: Feature string.'
+                              type: string
+                          type: object
+                        type: array
+                      disallowedLegacyOperations:
+                        items:
+                          enum:
+                          - Action
+                          - AzureAsyncOperationWaiting
+                          - Create
+                          - Delete
+                          - DeploymentCleanup
+                          - EvaluateDeploymentOutput
+                          - NotSpecified
+                          - Read
+                          - ResourceCacheWaiting
+                          - Waiting
+                          type: string
+                        type: array
+                    type: object
+                  lifecycleInfo:
+                    description: 'LifecycleInfo: The resource type lifecycle information.'
+                    properties:
+                      lifecycleStage:
+                        description: 'LifecycleStage: The lifecycle stage.'
+                        enum:
+                        - GA
+                        - InDevelopment
+                        - PrivatePreview
+                        - PublicPreview
+                        - Retired
+                        type: string
+                    type: object
+                  linkedAccessChecks:
+                    description: 'LinkedAccessChecks: The linked access checks.'
+                    items:
+                      properties:
+                        actionName:
+                          description: 'ActionName: The action name.'
+                          type: string
+                        linkedAction:
+                          description: 'LinkedAction: The linked action.'
+                          type: string
+                        linkedActionVerb:
+                          description: 'LinkedActionVerb: The linked action verb.'
+                          type: string
+                        linkedProperty:
+                          description: 'LinkedProperty: The linked property.'
+                          type: string
+                        linkedType:
+                          description: 'LinkedType: The linked type.'
+                          type: string
+                      type: object
+                    type: array
+                  linkedNotificationRules:
+                    description: 'LinkedNotificationRules: The linked notification
+                      rules.'
+                    items:
+                      properties:
+                        actions:
+                          description: 'Actions: The actions.'
+                          items:
+                            type: string
+                          type: array
+                        actionsOnFailedOperation:
+                          description: 'ActionsOnFailedOperation: The actions on failed
+                            operation.'
+                          items:
+                            type: string
+                          type: array
+                        fastPathActions:
+                          description: 'FastPathActions: The fast path actions.'
+                          items:
+                            type: string
+                          type: array
+                        fastPathActionsOnFailedOperation:
+                          description: 'FastPathActionsOnFailedOperation: The fast
+                            path action on failed operation.'
+                          items:
+                            type: string
+                          type: array
+                        linkedNotificationTimeout:
+                          description: 'LinkedNotificationTimeout: This is a TimeSpan
+                            property.'
+                          type: string
+                      type: object
+                    type: array
+                  linkedOperationRules:
+                    description: 'LinkedOperationRules: The linked operation rules.'
+                    items:
+                      properties:
+                        dependsOnTypes:
+                          description: 'DependsOnTypes: Depends on types.'
+                          items:
+                            type: string
+                          type: array
+                        linkedAction:
+                          description: 'LinkedAction: The linked action.'
+                          enum:
+                          - Blocked
+                          - Enabled
+                          - NotSpecified
+                          - Validate
+                          type: string
+                        linkedOperation:
+                          description: 'LinkedOperation: The linked operation.'
+                          enum:
+                          - CrossResourceGroupResourceMove
+                          - CrossSubscriptionResourceMove
+                          - None
+                          type: string
+                      required:
+                      - linkedAction
+                      - linkedOperation
+                      type: object
+                    type: array
+                  loggingRules:
+                    description: 'LoggingRules: The logging rules.'
+                    items:
+                      properties:
+                        action:
+                          description: 'Action: The action.'
+                          type: string
+                        detailLevel:
+                          description: 'DetailLevel: The detail level.'
+                          enum:
+                          - Body
+                          - None
+                          type: string
+                        direction:
+                          description: 'Direction: The direction.'
+                          enum:
+                          - None
+                          - Request
+                          - Response
+                          type: string
+                        hiddenPropertyPaths:
+                          description: 'HiddenPropertyPaths: The hidden property paths.'
+                          properties:
+                            hiddenPathsOnRequest:
+                              description: 'HiddenPathsOnRequest: The hidden paths
+                                on request.'
+                              items:
+                                type: string
+                              type: array
+                            hiddenPathsOnResponse:
+                              description: 'HiddenPathsOnResponse: The hidden paths
+                                on response.'
+                              items:
+                                type: string
+                              type: array
+                          type: object
+                      required:
+                      - action
+                      - detailLevel
+                      - direction
+                      type: object
+                    type: array
+                  managedResourceGroupConfiguration:
+                    description: 'ManagedResourceGroupConfiguration: The managed resource
+                      group configuration.'
+                    properties:
+                      applicationIds:
+                        description: 'ApplicationIds: The application ids.'
+                        items:
+                          type: string
+                        type: array
+                      denyAssignmentConfiguration:
+                        description: 'DenyAssignmentConfiguration: The deny assignment
+                          configuration.'
+                        properties:
+                          enabled:
+                            description: 'Enabled: Indicates whether the deny assignment
+                              configuration is enabled.'
+                            type: boolean
+                          notActions:
+                            description: 'NotActions: The actions excluded from the
+                              deny assignment.'
+                            items:
+                              type: string
+                            type: array
+                        type: object
+                      enabled:
+                        description: 'Enabled: Indicates whether the managed resource
+                          group configuration is enabled.'
+                        type: boolean
+                      resourceGroupLocationOverride:
+                        description: 'ResourceGroupLocationOverride: The resource
+                          group location override.'
+                        type: string
+                    type: object
+                  management:
+                    description: 'Management: The resource provider management.'
+                    properties:
+                      authorizationOwners:
+                        description: 'AuthorizationOwners: The authorization owners.'
+                        items:
+                          type: string
+                        type: array
+                      canaryManifestOwners:
+                        description: 'CanaryManifestOwners: List of manifest owners
+                          for canary.'
+                        items:
+                          type: string
+                        type: array
+                      errorResponseMessageOptions:
+                        description: 'ErrorResponseMessageOptions: Options for error
+                          response messages.'
+                        properties:
+                          serverFailureResponseMessageType:
+                            description: 'ServerFailureResponseMessageType: Type of
+                              server failure response message.'
+                            enum:
+                            - NotSpecified
+                            - OutageReporting
+                            type: string
+                        type: object
+                      expeditedRolloutMetadata:
+                        description: 'ExpeditedRolloutMetadata: Metadata for expedited
+                          rollout.'
+                        properties:
+                          enabled:
+                            description: 'Enabled: Expedited rollout enabled?'
+                            type: boolean
+                          expeditedRolloutIntent:
+                            description: 'ExpeditedRolloutIntent: Expedited rollout
+                              intent.'
+                            enum:
+                            - Hotfix
+                            - NotSpecified
+                            type: string
+                        type: object
+                      expeditedRolloutSubmitters:
+                        description: 'ExpeditedRolloutSubmitters: List of expedited
+                          rollout submitters.'
+                        items:
+                          type: string
+                        type: array
+                      featureApprovalClaims:
+                        description: 'FeatureApprovalClaims: List of claims to approve
+                          or reject feature registration.'
+                        items:
+                          type: string
+                        type: array
+                      featureManagementOwners:
+                        description: 'FeatureManagementOwners: List of feature management
+                          owners.'
+                        items:
+                          type: string
+                        type: array
+                      incidentContactEmail:
+                        description: 'IncidentContactEmail: The incident contact email.'
+                        type: string
+                      incidentRoutingService:
+                        description: 'IncidentRoutingService: The incident routing
+                          service.'
+                        type: string
+                      incidentRoutingTeam:
+                        description: 'IncidentRoutingTeam: The incident routing team.'
+                        type: string
+                      manifestOwners:
+                        description: 'ManifestOwners: The manifest owners.'
+                        items:
+                          type: string
+                        type: array
+                      pcCode:
+                        description: 'PcCode: The profit center code for the subscription.'
+                        type: string
+                      profitCenterProgramId:
+                        description: 'ProfitCenterProgramId: The profit center program
+                          id for the subscription.'
+                        type: string
+                      resourceAccessPolicy:
+                        description: 'ResourceAccessPolicy: The resource access policy.'
+                        enum:
+                        - NotSpecified
+                        type: string
+                      resourceAccessRoles:
+                        description: 'ResourceAccessRoles: The resource access roles.'
+                        items:
+                          properties:
+                            actions:
+                              description: 'Actions: The actions.'
+                              items:
+                                type: string
+                              type: array
+                            allowedGroupClaims:
+                              description: 'AllowedGroupClaims: The allowed group
+                                claims.'
+                              items:
+                                type: string
+                              type: array
+                          type: object
+                        type: array
+                      schemaOwners:
+                        description: 'SchemaOwners: The schema owners.'
+                        items:
+                          type: string
+                        type: array
+                    type: object
+                  manifestLink:
+                    description: 'ManifestLink: Manifest link.'
+                    type: string
+                  marketplaceOptions:
+                    description: 'MarketplaceOptions: Marketplace options.'
+                    properties:
+                      addOnPlanConversionAllowed:
+                        description: 'AddOnPlanConversionAllowed: Add-on plan conversion
+                          allowed.'
+                        type: boolean
+                    type: object
+                  marketplaceType:
+                    description: 'MarketplaceType: The marketplace type.'
+                    enum:
+                    - AddOn
+                    - Bypass
+                    - NotSpecified
+                    - ProviderHub
+                    - Store
+                    type: string
+                  metadata:
+                    additionalProperties:
+                      x-kubernetes-preserve-unknown-fields: true
+                    description: 'Metadata: The metadata.'
+                    type: object
+                  notifications:
+                    description: 'Notifications: The notifications.'
+                    items:
+                      properties:
+                        notificationType:
+                          description: 'NotificationType: The notification type.'
+                          enum:
+                          - SubscriptionNotification
+                          - Unspecified
+                          type: string
+                        skipNotifications:
+                          description: 'SkipNotifications: Whether notifications should
+                            be skipped.'
+                          enum:
+                          - Disabled
+                          - Enabled
+                          - Unspecified
+                          type: string
+                      type: object
+                    type: array
+                  onBehalfOfTokens:
+                    description: 'OnBehalfOfTokens: The on behalf of tokens.'
+                    properties:
+                      actionName:
+                        description: 'ActionName: The action name.'
+                        type: string
+                      lifeTime:
+                        description: 'LifeTime: This is a TimeSpan property.'
+                        type: string
+                    type: object
+                  openApiConfiguration:
+                    description: 'OpenApiConfiguration: The open api configuration.'
+                    properties:
+                      validation:
+                        description: 'Validation: The open api validation.'
+                        properties:
+                          allowNoncompliantCollectionResponse:
+                            description: 'AllowNoncompliantCollectionResponse: Indicates
+                              whether a non compliance response is allowed for a LIST
+                              call'
+                            type: boolean
+                        type: object
+                    type: object
+                  policyExecutionType:
+                    description: 'PolicyExecutionType: The policy execution type.'
+                    enum:
+                    - BypassPolicies
+                    - ExecutePolicies
+                    - ExpectPartialPutRequests
+                    - NotSpecified
+                    type: string
+                  privateEndpointConfiguration:
+                    description: 'PrivateEndpointConfiguration: The private endpoint
+                      configuration.'
+                    properties:
+                      groupConnectivityInformation:
+                        description: 'GroupConnectivityInformation: The list of group
+                          connectivity information.'
+                        items:
+                          properties:
+                            groupId:
+                              description: 'GroupId: The group id.'
+                              type: string
+                            redirectMapId:
+                              description: 'RedirectMapId: The redirect map id.'
+                              type: string
+                            requiredMembers:
+                              description: 'RequiredMembers: List of required members
+                                for the group id.'
+                              items:
+                                type: string
+                              type: array
+                            requiredZoneNames:
+                              description: 'RequiredZoneNames: List of required zone
+                                names for the group id.'
+                              items:
+                                type: string
+                              type: array
+                          required:
+                          - groupId
+                          - requiredMembers
+                          - requiredZoneNames
+                          type: object
+                        type: array
+                      minApiVersion:
+                        description: 'MinApiVersion: The first api version that support
+                          private endpoint.'
+                        type: string
+                    required:
+                    - groupConnectivityInformation
+                    - minApiVersion
+                    type: object
+                  quotaRule:
+                    description: 'QuotaRule: The quota rule.'
+                    properties:
+                      locationRules:
+                        description: 'LocationRules: The location rules.'
+                        items:
+                          properties:
+                            location:
+                              description: 'Location: The location.'
+                              type: string
+                            policy:
+                              description: 'Policy: The policy.'
+                              enum:
+                              - Default
+                              - None
+                              - Restricted
+                              type: string
+                            quotaId:
+                              description: 'QuotaId: The quota id.'
+                              type: string
+                          type: object
+                        type: array
+                      quotaPolicy:
+                        description: 'QuotaPolicy: The quota policy.'
+                        enum:
+                        - Default
+                        - None
+                        - Restricted
+                        type: string
+                      requiredFeatures:
+                        description: 'RequiredFeatures: The required features.'
+                        items:
+                          type: string
+                        type: array
+                    type: object
+                  regionality:
+                    description: 'Regionality: The regionality.'
+                    enum:
+                    - Global
+                    - NotSpecified
+                    - Regional
+                    type: string
+                  requestHeaderOptions:
+                    description: 'RequestHeaderOptions: The request header options.'
+                    properties:
+                      optInHeaders:
+                        description: 'OptInHeaders: The opt in headers.'
+                        enum:
+                        - AuxiliaryUserContext
+                        - ClientGroupMembership
+                        - ClientPrincipalNameEncoded
+                        - MSIResourceIdEncoded
+                        - ManagementGroupAncestorsEncoded
+                        - NotSpecified
+                        - PrivateLinkId
+                        - PrivateLinkResourceId
+                        - PrivateLinkVnetTrafficTag
+                        - ResourceGroupLocation
+                        - SignedAuxiliaryTokens
+                        - SignedUserToken
+                        - UnboundedClientGroupMembership
+                        - UserContext
+                        type: string
+                      optOutHeaders:
+                        description: 'OptOutHeaders: The opt out headers.'
+                        enum:
+                        - NotSpecified
+                        - SystemDataCreatedByLastModifiedBy
+                        type: string
+                    type: object
+                  requiredFeatures:
+                    description: 'RequiredFeatures: The required features.'
+                    items:
+                      type: string
+                    type: array
+                  resourceCache:
+                    description: 'ResourceCache: Resource cache options.'
+                    properties:
+                      enableResourceCache:
+                        description: 'EnableResourceCache: Enable resource cache.'
+                        type: boolean
+                      resourceCacheExpirationTimespan:
+                        description: 'ResourceCacheExpirationTimespan: Resource cache
+                          expiration timespan. This is a TimeSpan property.'
+                        type: string
+                    type: object
+                  resourceConcurrencyControlOptions:
+                    additionalProperties:
+                      properties:
+                        policy:
+                          description: 'Policy: The policy.'
+                          enum:
+                          - NotSpecified
+                          - SynchronizeBeginExtension
+                          type: string
+                      type: object
+                    description: 'ResourceConcurrencyControlOptions: The resource
+                      concurrency control options.'
+                    type: object
+                  resourceDeletionPolicies:
+                    description: 'ResourceDeletionPolicies: List of resource deletion
+                      policies added.'
+                    items:
+                      description: The individual resource deletion policy.
+                      properties:
+                        policyName:
+                          description: 'PolicyName: The resource deletion policy name.'
+                          enum:
+                          - Cascade
+                          - Force
+                          - NotSpecified
+                          - SoftDelete
+                          type: string
+                        properties:
+                          description: 'Properties: The resource deletion policy properties.'
+                          properties:
+                            maximumRetentionTime:
+                              description: 'MaximumRetentionTime: The maximum retention
+                                time.'
+                              type: string
+                            minimumRetentionTime:
+                              description: 'MinimumRetentionTime: The minimum retention
+                                time.'
+                              type: string
+                          type: object
+                      type: object
+                    type: array
+                  resourceDeletionPolicy:
+                    description: 'ResourceDeletionPolicy: The resource deletion policy.'
+                    enum:
+                    - Cascade
+                    - CascadeDeleteAll
+                    - CascadeDeleteProxyOnlyChildren
+                    - Force
+                    - NotSpecified
+                    type: string
+                  resourceGraphConfiguration:
+                    description: 'ResourceGraphConfiguration: The resource graph configuration.'
+                    properties:
+                      apiVersion:
+                        description: 'APIVersion: The api version.'
+                        type: string
+                      enabled:
+                        description: 'Enabled: Whether it''s enabled.'
+                        type: boolean
+                    type: object
+                  resourceManagementOptions:
+                    description: 'ResourceManagementOptions: Resource management options.'
+                    properties:
+                      batchProvisioningSupport:
+                        description: 'BatchProvisioningSupport: Batch provisioning
+                          support.'
+                        properties:
+                          actionConfigurations:
+                            description: 'ActionConfigurations: Action Configurations.'
+                            items:
+                              description: Batch action configuration.
+                              properties:
+                                authorizationAction:
+                                  description: 'AuthorizationAction: Authorization
+                                    action.'
+                                  type: string
+                                maxBatchSize:
+                                  description: 'MaxBatchSize: The maximum batch size.'
+                                  type: integer
+                              type: object
+                            type: array
+                          batchContractVersion:
+                            description: 'BatchContractVersion: Batch contract version.'
+                            type: string
+                          maxBatchSize:
+                            description: 'MaxBatchSize: The maximum batch size.'
+                            type: integer
+                          maxNestedBatchSize:
+                            description: 'MaxNestedBatchSize: The maximum nested batch
+                              size.'
+                            type: integer
+                          requiredFeatures:
+                            description: 'RequiredFeatures: The required features.'
+                            items:
+                              type: string
+                            type: array
+                          supportedOperations:
+                            description: 'SupportedOperations: Supported operations.'
+                            enum:
+                            - Delete
+                            - Get
+                            - NotSpecified
+                            type: string
+                        type: object
+                      deleteDependencies:
+                        description: 'DeleteDependencies: Delete dependencies.'
+                        items:
+                          properties:
+                            linkedProperty:
+                              description: 'LinkedProperty: Linked property.'
+                              type: string
+                            linkedType:
+                              description: 'LinkedType: Linked type.'
+                              type: string
+                            requiredFeatures:
+                              description: 'RequiredFeatures: Required features.'
+                              items:
+                                type: string
+                              type: array
+                          type: object
+                        type: array
+                      nestedProvisioningSupport:
+                        description: 'NestedProvisioningSupport: Nested provisioning
+                          support.'
+                        properties:
+                          minimumApiVersion:
+                            description: 'MinimumApiVersion: Minimum API version.'
+                            type: string
+                        type: object
+                    type: object
+                  resourceMovePolicy:
+                    description: 'ResourceMovePolicy: The resource move policy.'
+                    properties:
+                      crossResourceGroupMoveEnabled:
+                        description: 'CrossResourceGroupMoveEnabled: Whether cross
+                          resource group move is enabled.'
+                        type: boolean
+                      crossSubscriptionMoveEnabled:
+                        description: 'CrossSubscriptionMoveEnabled: Whether cross
+                          subscription move is enabled.'
+                        type: boolean
+                      validationRequired:
+                        description: 'ValidationRequired: Whether validation is required.'
+                        type: boolean
+                    type: object
+                  resourceProviderAuthorizationRules:
+                    description: 'ResourceProviderAuthorizationRules: The resource
+                      provider authorization rules.'
+                    properties:
+                      asyncOperationPollingRules:
+                        description: 'AsyncOperationPollingRules: The async operation
+                          polling rules.'
+                        properties:
+                          additionalOptions:
+                            description: 'AdditionalOptions: The additional options.'
+                            enum:
+                            - ProtectedAsyncOperationPolling
+                            - ProtectedAsyncOperationPollingAuditOnly
+                            type: string
+                          authorizationActions:
+                            description: 'AuthorizationActions: The authorization
+                              actions.'
+                            items:
+                              type: string
+                            type: array
+                        type: object
+                    type: object
+                  resourceQueryManagement:
+                    description: 'ResourceQueryManagement: Resource query management
+                      options.'
+                    properties:
+                      filterOption:
+                        description: 'FilterOption: Filter option.'
+                        enum:
+                        - EnableSubscriptionFilterOnTenant
+                        - NotSpecified
+                        type: string
+                    type: object
+                  resourceSubType:
+                    description: 'ResourceSubType: The resource sub type.'
+                    enum:
+                    - AsyncOperation
+                    - NotSpecified
+                    type: string
+                  resourceTypeCommonAttributeManagement:
+                    description: 'ResourceTypeCommonAttributeManagement: Resource
+                      type common attribute management.'
+                    properties:
+                      commonApiVersionsMergeMode:
+                        description: 'CommonApiVersionsMergeMode: Common api versions
+                          merge mode.'
+                        enum:
+                        - Merge
+                        - Overwrite
+                        type: string
+                    type: object
+                  resourceValidation:
+                    description: 'ResourceValidation: The resource validation.'
+                    enum:
+                    - NotSpecified
+                    - ProfaneWords
+                    - ReservedWords
+                    type: string
+                  routingRule:
+                    description: 'RoutingRule: Routing rule.'
+                    properties:
+                      hostResourceType:
+                        description: 'HostResourceType: Hosted resource type.'
+                        type: string
+                    type: object
+                  routingType:
+                    description: 'RoutingType: The resource routing type.'
+                    enum:
+                    - BypassEndpointSelectionOptimization
+                    - CascadeAuthorizedExtension
+                    - CascadeExtension
+                    - ChildFanout
+                    - Default
+                    - Extension
+                    - Failover
+                    - Fanout
+                    - HostBased
+                    - LocationBased
+                    - LocationMapping
+                    - ProxyOnly
+                    - ServiceFanout
+                    - Tenant
+                    type: string
+                  skuLink:
+                    description: 'SkuLink: The sku link.'
+                    type: string
+                  subscriptionLifecycleNotificationSpecifications:
+                    description: 'SubscriptionLifecycleNotificationSpecifications:
+                      The subscription lifecycle notification specifications.'
+                    properties:
+                      softDeleteTTL:
+                        description: 'SoftDeleteTTL: The soft delete TTL.'
+                        type: string
+                      subscriptionStateOverrideActions:
+                        description: 'SubscriptionStateOverrideActions: The subscription
+                          state override actions.'
+                        items:
+                          properties:
+                            action:
+                              description: 'Action: The action.'
+                              enum:
+                              - BillingCancellation
+                              - DeleteAllResources
+                              - NoOp
+                              - NotDefined
+                              - SoftDeleteAllResources
+                              - UndoSoftDelete
+                              type: string
+                            state:
+                              description: 'State: The state.'
+                              enum:
+                              - Deleted
+                              - Registered
+                              - Suspended
+                              - SuspendedToDeleted
+                              - SuspendedToRegistered
+                              - SuspendedToUnregistered
+                              - SuspendedToWarned
+                              - Unregistered
+                              - Warned
+                              - WarnedToDeleted
+                              - WarnedToRegistered
+                              - WarnedToSuspended
+                              - WarnedToUnregistered
+                              type: string
+                          required:
+                          - action
+                          - state
+                          type: object
+                        type: array
+                    type: object
+                  subscriptionStateRules:
+                    description: 'SubscriptionStateRules: The subscription state rules.'
+                    items:
+                      properties:
+                        allowedActions:
+                          description: 'AllowedActions: The allowed actions.'
+                          items:
+                            type: string
+                          type: array
+                        state:
+                          description: 'State: The subscription state.'
+                          enum:
+                          - Deleted
+                          - Disabled
+                          - Enabled
+                          - NotDefined
+                          - PastDue
+                          - Warned
+                          type: string
+                      type: object
+                    type: array
+                  superScaleEnabled:
+                    description: 'SuperScaleEnabled: Indicates whether super scale
+                      is enabled.'
+                    type: boolean
+                  supportsTags:
+                    description: 'SupportsTags: Whether tags are supported.'
+                    type: boolean
+                  swaggerSpecifications:
+                    description: 'SwaggerSpecifications: The swagger specifications.'
+                    items:
+                      properties:
+                        apiVersions:
+                          description: 'ApiVersions: The api versions.'
+                          items:
+                            type: string
+                          type: array
+                        lifecycleInfo:
+                          description: 'LifecycleInfo: The swagger specification lifecycle
+                            information.'
+                          properties:
+                            lifecycleStage:
+                              description: 'LifecycleStage: The lifecycle stage.'
+                              enum:
+                              - GA
+                              - InDevelopment
+                              - PrivatePreview
+                              - PublicPreview
+                              - Retired
+                              type: string
+                          type: object
+                        swaggerSpecFolderUri:
+                          description: 'SwaggerSpecFolderUri: The swagger spec folder
+                            uri.'
+                          type: string
+                      type: object
+                    type: array
+                  templateDeploymentOptions:
+                    description: 'TemplateDeploymentOptions: The template deployment
+                      options.'
+                    properties:
+                      preflightOptions:
+                        description: 'PreflightOptions: The preflight options.'
+                        items:
+                          enum:
+                          - ContinueDeploymentOnFailure
+                          - DefaultValidationOnly
+                          - None
+                          type: string
+                        type: array
+                      preflightSupported:
+                        description: 'PreflightSupported: Whether preflight is supported.'
+                        type: boolean
+                    type: object
+                  templateDeploymentPolicy:
+                    description: 'TemplateDeploymentPolicy: The template deployment
+                      policy.'
+                    properties:
+                      capabilities:
+                        description: 'Capabilities: The capabilities.'
+                        enum:
+                        - Default
+                        - Preflight
+                        type: string
+                      preflightNotifications:
+                        description: 'PreflightNotifications: The preflight notifications.'
+                        enum:
+                        - None
+                        - UnregisteredSubscriptions
+                        type: string
+                      preflightOptions:
+                        description: 'PreflightOptions: The preflight options.'
+                        enum:
+                        - DeploymentRequests
+                        - None
+                        - RegisteredOnly
+                        - TestOnly
+                        - ValidationRequests
+                        type: string
+                    required:
+                    - capabilities
+                    - preflightOptions
+                    type: object
+                  throttlingRules:
+                    description: 'ThrottlingRules: The throttling rules.'
+                    items:
+                      properties:
+                        action:
+                          description: 'Action: The action.'
+                          type: string
+                        applicationId:
+                          description: 'ApplicationId: The application id.'
+                          items:
+                            type: string
+                          type: array
+                        metrics:
+                          description: 'Metrics: The metrics.'
+                          items:
+                            properties:
+                              bucketSize:
+                                description: 'BucketSize: The bucket size.'
+                                type: string
+                              interval:
+                                description: 'Interval: The interval.'
+                                type: string
+                              limit:
+                                description: 'Limit: The limit.'
+                                type: integer
+                              type:
+                                description: 'Type: The throttling metric type'
+                                enum:
+                                - NotSpecified
+                                - NumberOfRequests
+                                - NumberOfResources
+                                type: string
+                            required:
+                            - limit
+                            - type
+                            type: object
+                          type: array
+                        requiredFeatures:
+                          description: 'RequiredFeatures: The required features.'
+                          items:
+                            type: string
+                          type: array
+                      required:
+                      - action
+                      - metrics
+                      type: object
+                    type: array
+                  tokenAuthConfiguration:
+                    description: 'TokenAuthConfiguration: The token auth configuration.'
+                    properties:
+                      authenticationScheme:
+                        description: 'AuthenticationScheme: The authentication scheme.'
+                        enum:
+                        - Bearer
+                        - PoP
+                        type: string
+                      disableCertificateAuthenticationFallback:
+                        description: 'DisableCertificateAuthenticationFallback: Whether
+                          certification authentication fallback is disabled.'
+                        type: boolean
+                      signedRequestScope:
+                        description: 'SignedRequestScope: The signed request scope.'
+                        enum:
+                        - Endpoint
+                        - ResourceUri
+                        type: string
+                    type: object
+                  writeLock:
+                    description: 'WriteLock: The write lock configuration.'
+                    properties:
+                      state:
+                        description: |-
+                          State: The state of write lock feature. The feature will ensure a deterministic sequence of write-operation within and
+                          across the verbs. Also the feature will ensure that the semantics of synchronous and long-running operations are honored.
+                        enum:
+                        - Disabled
+                        - Enabled
+                        type: string
+                    type: object
+                type: object
+            required:
+            - owner
+            type: object
+          status:
+            properties:
+              conditions:
+                description: 'Conditions: The observed state of the resource'
+                items:
+                  description: Condition defines an extension to status (an observation)
+                    of a resource
+                  properties:
+                    lastTransitionTime:
+                      description: LastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: Message is a human readable message indicating
+                        details about the transition. This field may be empty.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration is the .metadata.generation that the condition was set based upon. For instance, if
+                        .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: |-
+                        Reason for the condition's last transition.
+                        Reasons are upper CamelCase (PascalCase) with no spaces. A reason is always provided, this field will not be empty.
+                      type: string
+                    severity:
+                      description: |-
+                        Severity with which to treat failures of this type of condition.
+                        For conditions which have positive polarity (Status == True is their normal/healthy state), this will be omitted when Status == True
+                        For conditions which have negative polarity (Status == False is their normal/healthy state), this will be omitted when Status == False.
+                        This is omitted in all cases when Status == Unknown
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, or
+                        Unknown.
+                      type: string
+                    type:
+                      description: Type of condition.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+              id:
+                description: |-
+                  Id: Fully qualified resource ID for the resource. E.g.
+                  "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
+                type: string
+              kind:
+                description: |-
+                  Kind: Resource type registration kind. This Metadata is also used by portal/tooling/etc to render different UX
+                  experiences for resources of the same type.
+                type: string
+              name:
+                description: 'Name: The name of the resource'
+                type: string
+              properties:
+                properties:
+                  addResourceListTargetLocations:
+                    description: 'AddResourceListTargetLocations: Add resource list
+                      target locations?'
+                    type: boolean
+                  additionalOptions:
+                    description: 'AdditionalOptions: The additional options.'
+                    type: string
+                  allowEmptyRoleAssignments:
+                    description: 'AllowEmptyRoleAssignments: The allow empty role
+                      assignments.'
+                    type: boolean
+                  allowedResourceNames:
+                    description: 'AllowedResourceNames: The allowed resource names.'
+                    items:
+                      properties:
+                        getActionVerb:
+                          description: 'GetActionVerb: Get action verb.'
+                          type: string
+                        name:
+                          description: 'Name: Resource name.'
+                          type: string
+                      type: object
+                    type: array
+                  allowedTemplateDeploymentReferenceActions:
+                    description: 'AllowedTemplateDeploymentReferenceActions: Allowed
+                      template deployment reference actions.'
+                    items:
+                      type: string
+                    type: array
+                  allowedUnauthorizedActions:
+                    description: 'AllowedUnauthorizedActions: The allowed unauthorized
+                      actions.'
+                    items:
+                      type: string
+                    type: array
+                  allowedUnauthorizedActionsExtensions:
+                    description: 'AllowedUnauthorizedActionsExtensions: The allowed
+                      unauthorized actions extensions.'
+                    items:
+                      properties:
+                        action:
+                          description: 'Action: The action.'
+                          type: string
+                        intent:
+                          description: 'Intent: The intent.'
+                          type: string
+                      type: object
+                    type: array
+                  apiProfiles:
+                    description: 'ApiProfiles: The api profiles.'
+                    items:
+                      properties:
+                        apiVersion:
+                          description: 'APIVersion: Api version.'
+                          type: string
+                        profileVersion:
+                          description: 'ProfileVersion: Profile version.'
+                          type: string
+                      type: object
+                    type: array
+                  asyncOperationResourceTypeName:
+                    description: 'AsyncOperationResourceTypeName: The async operation
+                      resource type name.'
+                    type: string
+                  asyncTimeoutRules:
+                    description: 'AsyncTimeoutRules: Async timeout rules'
+                    items:
+                      properties:
+                        actionName:
+                          type: string
+                        timeout:
+                          description: 'Timeout: This is a TimeSpan property'
+                          type: string
+                      type: object
+                    type: array
+                  authorizationActionMappings:
+                    description: 'AuthorizationActionMappings: The authorization action
+                      mappings'
+                    items:
+                      properties:
+                        desired:
+                          description: 'Desired: The desired action name.'
+                          type: string
+                        original:
+                          description: 'Original: The original action name.'
+                          type: string
+                      type: object
+                    type: array
+                  availabilityZoneRule:
+                    description: 'AvailabilityZoneRule: The availability zone rule.'
+                    properties:
+                      availabilityZonePolicy:
+                        type: string
+                    type: object
+                  capacityRule:
+                    description: 'CapacityRule: Capacity rule.'
+                    properties:
+                      capacityPolicy:
+                        description: 'CapacityPolicy: Capacity policy.'
+                        type: string
+                      skuAlias:
+                        description: 'SkuAlias: Sku alias'
+                        type: string
+                    type: object
+                  category:
+                    description: 'Category: The category.'
+                    type: string
+                  checkNameAvailabilitySpecifications:
+                    description: 'CheckNameAvailabilitySpecifications: The check name
+                      availability specifications.'
+                    properties:
+                      enableDefaultValidation:
+                        description: 'EnableDefaultValidation: Whether default validation
+                          is enabled.'
+                        type: boolean
+                      resourceTypesWithCustomValidation:
+                        description: 'ResourceTypesWithCustomValidation: The resource
+                          types with custom validation.'
+                        items:
+                          type: string
+                        type: array
+                    type: object
+                  commonApiVersions:
+                    description: 'CommonApiVersions: Common API versions for the resource
+                      type.'
+                    items:
+                      type: string
+                    type: array
+                  crossTenantTokenValidation:
+                    description: 'CrossTenantTokenValidation: The cross tenant token
+                      validation.'
+                    type: string
+                  defaultApiVersion:
+                    description: 'DefaultApiVersion: The default api version.'
+                    type: string
+                  disallowedActionVerbs:
+                    description: 'DisallowedActionVerbs: The disallowed action verbs.'
+                    items:
+                      type: string
+                    type: array
+                  disallowedEndUserOperations:
+                    description: 'DisallowedEndUserOperations: The disallowed end
+                      user operations.'
+                    items:
+                      type: string
+                    type: array
+                  enableAsyncOperation:
+                    description: 'EnableAsyncOperation: Whether async operation is
+                      enabled.'
+                    type: boolean
+                  enableThirdPartyS2S:
+                    description: 'EnableThirdPartyS2S: Whether third party S2S is
+                      enabled.'
+                    type: boolean
+                  endpoints:
+                    description: 'Endpoints: The extensions.'
+                    items:
+                      properties:
+                        apiVersion:
+                          description: 'APIVersion: Api version.'
+                          type: string
+                        apiVersions:
+                          description: 'ApiVersions: The api versions.'
+                          items:
+                            type: string
+                          type: array
+                        dataBoundary:
+                          description: 'DataBoundary: The data boundary.'
+                          type: string
+                        enabled:
+                          description: 'Enabled: Whether the endpoint is enabled.'
+                          type: boolean
+                        endpointType:
+                          description: 'EndpointType: The endpoint type.'
+                          type: string
+                        endpointUri:
+                          description: 'EndpointUri: The endpoint uri.'
+                          type: string
+                        extensions:
+                          description: 'Extensions: The extensions.'
+                          items:
+                            properties:
+                              endpointUri:
+                                description: 'EndpointUri: The endpoint uri.'
+                                type: string
+                              extensionCategories:
+                                description: 'ExtensionCategories: The extension categories.'
+                                items:
+                                  type: string
+                                type: array
+                              timeout:
+                                description: 'Timeout: The timeout.'
+                                type: string
+                            type: object
+                          type: array
+                        featuresRule:
+                          description: 'FeaturesRule: The features rule.'
+                          properties:
+                            requiredFeaturesPolicy:
+                              description: 'RequiredFeaturesPolicy: The required feature
+                                policy.'
+                              type: string
+                          type: object
+                        kind:
+                          description: |-
+                            Kind: Resource type endpoint kind. This Metadata is also used by portal/tooling/etc to render different UX experiences
+                            for resources of the same type.
+                          type: string
+                        locations:
+                          description: 'Locations: The locations.'
+                          items:
+                            type: string
+                          type: array
+                        requiredFeatures:
+                          description: 'RequiredFeatures: The required features.'
+                          items:
+                            type: string
+                          type: array
+                        skuLink:
+                          description: 'SkuLink: The sku link.'
+                          type: string
+                        timeout:
+                          description: 'Timeout: The timeout.'
+                          type: string
+                        tokenAuthConfiguration:
+                          description: 'TokenAuthConfiguration: The token auth configuration.'
+                          properties:
+                            authenticationScheme:
+                              description: 'AuthenticationScheme: The authentication
+                                scheme.'
+                              type: string
+                            disableCertificateAuthenticationFallback:
+                              description: 'DisableCertificateAuthenticationFallback:
+                                Whether certification authentication fallback is disabled.'
+                              type: boolean
+                            signedRequestScope:
+                              description: 'SignedRequestScope: The signed request
+                                scope.'
+                              type: string
+                          type: object
+                        zones:
+                          description: 'Zones: List of zones.'
+                          items:
+                            type: string
+                          type: array
+                      type: object
+                    type: array
+                  extendedLocations:
+                    description: 'ExtendedLocations: The extended locations.'
+                    items:
+                      properties:
+                        supportedPolicy:
+                          type: string
+                        type:
+                          description: 'Type: The type.'
+                          type: string
+                      type: object
+                    type: array
+                  extensionOptions:
+                    description: 'ExtensionOptions: The extension options.'
+                    properties:
+                      resourceCreationBegin:
+                        description: 'ResourceCreationBegin: Resource creation begin.'
+                        properties:
+                          request:
+                            description: 'Request: The request.'
+                            items:
+                              type: string
+                            type: array
+                          response:
+                            description: 'Response: The response.'
+                            items:
+                              type: string
+                            type: array
+                        type: object
+                    type: object
+                  featuresRule:
+                    description: 'FeaturesRule: The features rule.'
+                    properties:
+                      requiredFeaturesPolicy:
+                        description: 'RequiredFeaturesPolicy: The required feature
+                          policy.'
+                        type: string
+                    type: object
+                  frontdoorRequestMode:
+                    description: 'FrontdoorRequestMode: The frontdoor request mode.'
+                    type: string
+                  groupingTag:
+                    description: 'GroupingTag: Grouping tag.'
+                    type: string
+                  identityManagement:
+                    description: 'IdentityManagement: The identity management.'
+                    properties:
+                      applicationId:
+                        description: 'ApplicationId: The application id.'
+                        type: string
+                      applicationIds:
+                        description: 'ApplicationIds: The application ids.'
+                        items:
+                          type: string
+                        type: array
+                      delegationAppIds:
+                        description: 'DelegationAppIds: The delegation app ids.'
+                        items:
+                          type: string
+                        type: array
+                      type:
+                        description: 'Type: The type.'
+                        type: string
+                    type: object
+                  isPureProxy:
+                    description: 'IsPureProxy: Whether it is pure proxy.'
+                    type: boolean
+                  legacyName:
+                    description: 'LegacyName: The legacy name.'
+                    type: string
+                  legacyNames:
+                    description: 'LegacyNames: The legacy names.'
+                    items:
+                      type: string
+                    type: array
+                  legacyPolicy:
+                    description: 'LegacyPolicy: The legacy policy.'
+                    properties:
+                      disallowedConditions:
+                        items:
+                          properties:
+                            disallowedLegacyOperations:
+                              description: 'DisallowedLegacyOperations: The disallowed
+                                legacy operations.'
+                              items:
+                                type: string
+                              type: array
+                            feature:
+                              description: 'Feature: Feature string.'
+                              type: string
+                          type: object
+                        type: array
+                      disallowedLegacyOperations:
+                        items:
+                          type: string
+                        type: array
+                    type: object
+                  lifecycleInfo:
+                    description: 'LifecycleInfo: The resource type lifecycle information.'
+                    properties:
+                      lifecycleStage:
+                        description: 'LifecycleStage: The lifecycle stage.'
+                        type: string
+                    type: object
+                  linkedAccessChecks:
+                    description: 'LinkedAccessChecks: The linked access checks.'
+                    items:
+                      properties:
+                        actionName:
+                          description: 'ActionName: The action name.'
+                          type: string
+                        linkedAction:
+                          description: 'LinkedAction: The linked action.'
+                          type: string
+                        linkedActionVerb:
+                          description: 'LinkedActionVerb: The linked action verb.'
+                          type: string
+                        linkedProperty:
+                          description: 'LinkedProperty: The linked property.'
+                          type: string
+                        linkedType:
+                          description: 'LinkedType: The linked type.'
+                          type: string
+                        options:
+                          description: 'Options: The options for the linked access
+                            check.'
+                          type: string
+                      type: object
+                    type: array
+                  linkedNotificationRules:
+                    description: 'LinkedNotificationRules: The linked notification
+                      rules.'
+                    items:
+                      properties:
+                        actions:
+                          description: 'Actions: The actions.'
+                          items:
+                            type: string
+                          type: array
+                        actionsOnFailedOperation:
+                          description: 'ActionsOnFailedOperation: The actions on failed
+                            operation.'
+                          items:
+                            type: string
+                          type: array
+                        fastPathActions:
+                          description: 'FastPathActions: The fast path actions.'
+                          items:
+                            type: string
+                          type: array
+                        fastPathActionsOnFailedOperation:
+                          description: 'FastPathActionsOnFailedOperation: The fast
+                            path action on failed operation.'
+                          items:
+                            type: string
+                          type: array
+                        linkedNotificationTimeout:
+                          description: 'LinkedNotificationTimeout: This is a TimeSpan
+                            property.'
+                          type: string
+                      type: object
+                    type: array
+                  linkedOperationRules:
+                    description: 'LinkedOperationRules: The linked operation rules.'
+                    items:
+                      properties:
+                        dependsOnTypes:
+                          description: 'DependsOnTypes: Depends on types.'
+                          items:
+                            type: string
+                          type: array
+                        linkedAction:
+                          description: 'LinkedAction: The linked action.'
+                          type: string
+                        linkedOperation:
+                          description: 'LinkedOperation: The linked operation.'
+                          type: string
+                      type: object
+                    type: array
+                  loggingRules:
+                    description: 'LoggingRules: The logging rules.'
+                    items:
+                      properties:
+                        action:
+                          description: 'Action: The action.'
+                          type: string
+                        detailLevel:
+                          description: 'DetailLevel: The detail level.'
+                          type: string
+                        direction:
+                          description: 'Direction: The direction.'
+                          type: string
+                        hiddenPropertyPaths:
+                          description: 'HiddenPropertyPaths: The hidden property paths.'
+                          properties:
+                            hiddenPathsOnRequest:
+                              description: 'HiddenPathsOnRequest: The hidden paths
+                                on request.'
+                              items:
+                                type: string
+                              type: array
+                            hiddenPathsOnResponse:
+                              description: 'HiddenPathsOnResponse: The hidden paths
+                                on response.'
+                              items:
+                                type: string
+                              type: array
+                          type: object
+                      type: object
+                    type: array
+                  managedResourceGroupConfiguration:
+                    description: 'ManagedResourceGroupConfiguration: The managed resource
+                      group configuration.'
+                    properties:
+                      applicationIds:
+                        description: 'ApplicationIds: The application ids.'
+                        items:
+                          type: string
+                        type: array
+                      denyAssignmentConfiguration:
+                        description: 'DenyAssignmentConfiguration: The deny assignment
+                          configuration.'
+                        properties:
+                          enabled:
+                            description: 'Enabled: Indicates whether the deny assignment
+                              configuration is enabled.'
+                            type: boolean
+                          notActions:
+                            description: 'NotActions: The actions excluded from the
+                              deny assignment.'
+                            items:
+                              type: string
+                            type: array
+                        type: object
+                      enabled:
+                        description: 'Enabled: Indicates whether the managed resource
+                          group configuration is enabled.'
+                        type: boolean
+                      resourceGroupLocationOverride:
+                        description: 'ResourceGroupLocationOverride: The resource
+                          group location override.'
+                        type: string
+                    type: object
+                  management:
+                    description: 'Management: The resource provider management.'
+                    properties:
+                      authorizationOwners:
+                        description: 'AuthorizationOwners: The authorization owners.'
+                        items:
+                          type: string
+                        type: array
+                      canaryManifestOwners:
+                        description: 'CanaryManifestOwners: List of manifest owners
+                          for canary.'
+                        items:
+                          type: string
+                        type: array
+                      errorResponseMessageOptions:
+                        description: 'ErrorResponseMessageOptions: Options for error
+                          response messages.'
+                        properties:
+                          serverFailureResponseMessageType:
+                            description: 'ServerFailureResponseMessageType: Type of
+                              server failure response message.'
+                            type: string
+                        type: object
+                      expeditedRolloutMetadata:
+                        description: 'ExpeditedRolloutMetadata: Metadata for expedited
+                          rollout.'
+                        properties:
+                          enabled:
+                            description: 'Enabled: Expedited rollout enabled?'
+                            type: boolean
+                          expeditedRolloutIntent:
+                            description: 'ExpeditedRolloutIntent: Expedited rollout
+                              intent.'
+                            type: string
+                        type: object
+                      expeditedRolloutSubmitters:
+                        description: 'ExpeditedRolloutSubmitters: List of expedited
+                          rollout submitters.'
+                        items:
+                          type: string
+                        type: array
+                      featureApprovalClaims:
+                        description: 'FeatureApprovalClaims: List of claims to approve
+                          or reject feature registration.'
+                        items:
+                          type: string
+                        type: array
+                      featureManagementOwners:
+                        description: 'FeatureManagementOwners: List of feature management
+                          owners.'
+                        items:
+                          type: string
+                        type: array
+                      incidentContactEmail:
+                        description: 'IncidentContactEmail: The incident contact email.'
+                        type: string
+                      incidentRoutingService:
+                        description: 'IncidentRoutingService: The incident routing
+                          service.'
+                        type: string
+                      incidentRoutingTeam:
+                        description: 'IncidentRoutingTeam: The incident routing team.'
+                        type: string
+                      manifestOwners:
+                        description: 'ManifestOwners: The manifest owners.'
+                        items:
+                          type: string
+                        type: array
+                      pcCode:
+                        description: 'PcCode: The profit center code for the subscription.'
+                        type: string
+                      profitCenterProgramId:
+                        description: 'ProfitCenterProgramId: The profit center program
+                          id for the subscription.'
+                        type: string
+                      resourceAccessPolicy:
+                        description: 'ResourceAccessPolicy: The resource access policy.'
+                        type: string
+                      resourceAccessRoles:
+                        description: 'ResourceAccessRoles: The resource access roles.'
+                        items:
+                          properties:
+                            actions:
+                              description: 'Actions: The actions.'
+                              items:
+                                type: string
+                              type: array
+                            allowedGroupClaims:
+                              description: 'AllowedGroupClaims: The allowed group
+                                claims.'
+                              items:
+                                type: string
+                              type: array
+                          type: object
+                        type: array
+                      schemaOwners:
+                        description: 'SchemaOwners: The schema owners.'
+                        items:
+                          type: string
+                        type: array
+                    type: object
+                  manifestLink:
+                    description: 'ManifestLink: Manifest link.'
+                    type: string
+                  marketplaceOptions:
+                    description: 'MarketplaceOptions: Marketplace options.'
+                    properties:
+                      addOnPlanConversionAllowed:
+                        description: 'AddOnPlanConversionAllowed: Add-on plan conversion
+                          allowed.'
+                        type: boolean
+                    type: object
+                  marketplaceType:
+                    description: 'MarketplaceType: The marketplace type.'
+                    type: string
+                  metadata:
+                    additionalProperties:
+                      x-kubernetes-preserve-unknown-fields: true
+                    description: 'Metadata: The metadata.'
+                    type: object
+                  notifications:
+                    description: 'Notifications: The notifications.'
+                    items:
+                      properties:
+                        notificationType:
+                          description: 'NotificationType: The notification type.'
+                          type: string
+                        skipNotifications:
+                          description: 'SkipNotifications: Whether notifications should
+                            be skipped.'
+                          type: string
+                      type: object
+                    type: array
+                  onBehalfOfTokens:
+                    description: 'OnBehalfOfTokens: The on behalf of tokens.'
+                    properties:
+                      actionName:
+                        description: 'ActionName: The action name.'
+                        type: string
+                      lifeTime:
+                        description: 'LifeTime: This is a TimeSpan property.'
+                        type: string
+                    type: object
+                  openApiConfiguration:
+                    description: 'OpenApiConfiguration: The open api configuration.'
+                    properties:
+                      validation:
+                        description: 'Validation: The open api validation.'
+                        properties:
+                          allowNoncompliantCollectionResponse:
+                            description: 'AllowNoncompliantCollectionResponse: Indicates
+                              whether a non compliance response is allowed for a LIST
+                              call'
+                            type: boolean
+                        type: object
+                    type: object
+                  policyExecutionType:
+                    description: 'PolicyExecutionType: The policy execution type.'
+                    type: string
+                  privateEndpointConfiguration:
+                    description: 'PrivateEndpointConfiguration: The private endpoint
+                      configuration.'
+                    properties:
+                      groupConnectivityInformation:
+                        description: 'GroupConnectivityInformation: The list of group
+                          connectivity information.'
+                        items:
+                          properties:
+                            groupId:
+                              description: 'GroupId: The group id.'
+                              type: string
+                            redirectMapId:
+                              description: 'RedirectMapId: The redirect map id.'
+                              type: string
+                            requiredMembers:
+                              description: 'RequiredMembers: List of required members
+                                for the group id.'
+                              items:
+                                type: string
+                              type: array
+                            requiredZoneNames:
+                              description: 'RequiredZoneNames: List of required zone
+                                names for the group id.'
+                              items:
+                                type: string
+                              type: array
+                          type: object
+                        type: array
+                      minApiVersion:
+                        description: 'MinApiVersion: The first api version that support
+                          private endpoint.'
+                        type: string
+                    type: object
+                  provisioningState:
+                    description: 'ProvisioningState: The provisioning state.'
+                    type: string
+                  quotaRule:
+                    description: 'QuotaRule: The quota rule.'
+                    properties:
+                      locationRules:
+                        description: 'LocationRules: The location rules.'
+                        items:
+                          properties:
+                            location:
+                              description: 'Location: The location.'
+                              type: string
+                            policy:
+                              description: 'Policy: The policy.'
+                              type: string
+                            quotaId:
+                              description: 'QuotaId: The quota id.'
+                              type: string
+                          type: object
+                        type: array
+                      quotaPolicy:
+                        description: 'QuotaPolicy: The quota policy.'
+                        type: string
+                      requiredFeatures:
+                        description: 'RequiredFeatures: The required features.'
+                        items:
+                          type: string
+                        type: array
+                    type: object
+                  regionality:
+                    description: 'Regionality: The regionality.'
+                    type: string
+                  requestHeaderOptions:
+                    description: 'RequestHeaderOptions: The request header options.'
+                    properties:
+                      optInHeaders:
+                        description: 'OptInHeaders: The opt in headers.'
+                        type: string
+                      optOutHeaders:
+                        description: 'OptOutHeaders: The opt out headers.'
+                        type: string
+                    type: object
+                  requiredFeatures:
+                    description: 'RequiredFeatures: The required features.'
+                    items:
+                      type: string
+                    type: array
+                  resourceCache:
+                    description: 'ResourceCache: Resource cache options.'
+                    properties:
+                      enableResourceCache:
+                        description: 'EnableResourceCache: Enable resource cache.'
+                        type: boolean
+                      resourceCacheExpirationTimespan:
+                        description: 'ResourceCacheExpirationTimespan: Resource cache
+                          expiration timespan. This is a TimeSpan property.'
+                        type: string
+                    type: object
+                  resourceConcurrencyControlOptions:
+                    additionalProperties:
+                      properties:
+                        policy:
+                          description: 'Policy: The policy.'
+                          type: string
+                      type: object
+                    description: 'ResourceConcurrencyControlOptions: The resource
+                      concurrency control options.'
+                    type: object
+                  resourceDeletionPolicies:
+                    description: 'ResourceDeletionPolicies: List of resource deletion
+                      policies added.'
+                    items:
+                      description: The individual resource deletion policy.
+                      properties:
+                        policyName:
+                          description: 'PolicyName: The resource deletion policy name.'
+                          type: string
+                        properties:
+                          description: 'Properties: The resource deletion policy properties.'
+                          properties:
+                            maximumRetentionTime:
+                              description: 'MaximumRetentionTime: The maximum retention
+                                time.'
+                              type: string
+                            minimumRetentionTime:
+                              description: 'MinimumRetentionTime: The minimum retention
+                                time.'
+                              type: string
+                          type: object
+                      type: object
+                    type: array
+                  resourceDeletionPolicy:
+                    description: 'ResourceDeletionPolicy: The resource deletion policy.'
+                    type: string
+                  resourceGraphConfiguration:
+                    description: 'ResourceGraphConfiguration: The resource graph configuration.'
+                    properties:
+                      apiVersion:
+                        description: 'APIVersion: The api version.'
+                        type: string
+                      enabled:
+                        description: 'Enabled: Whether it''s enabled.'
+                        type: boolean
+                    type: object
+                  resourceManagementOptions:
+                    description: 'ResourceManagementOptions: Resource management options.'
+                    properties:
+                      batchProvisioningSupport:
+                        description: 'BatchProvisioningSupport: Batch provisioning
+                          support.'
+                        properties:
+                          actionConfigurations:
+                            description: 'ActionConfigurations: Action Configurations.'
+                            items:
+                              description: Batch action configuration.
+                              properties:
+                                authorizationAction:
+                                  description: 'AuthorizationAction: Authorization
+                                    action.'
+                                  type: string
+                                maxBatchSize:
+                                  description: 'MaxBatchSize: The maximum batch size.'
+                                  type: integer
+                              type: object
+                            type: array
+                          batchContractVersion:
+                            description: 'BatchContractVersion: Batch contract version.'
+                            type: string
+                          maxBatchSize:
+                            description: 'MaxBatchSize: The maximum batch size.'
+                            type: integer
+                          maxNestedBatchSize:
+                            description: 'MaxNestedBatchSize: The maximum nested batch
+                              size.'
+                            type: integer
+                          requiredFeatures:
+                            description: 'RequiredFeatures: The required features.'
+                            items:
+                              type: string
+                            type: array
+                          supportedOperations:
+                            description: 'SupportedOperations: Supported operations.'
+                            type: string
+                        type: object
+                      deleteDependencies:
+                        description: 'DeleteDependencies: Delete dependencies.'
+                        items:
+                          properties:
+                            linkedProperty:
+                              description: 'LinkedProperty: Linked property.'
+                              type: string
+                            linkedType:
+                              description: 'LinkedType: Linked type.'
+                              type: string
+                            requiredFeatures:
+                              description: 'RequiredFeatures: Required features.'
+                              items:
+                                type: string
+                              type: array
+                          type: object
+                        type: array
+                      nestedProvisioningSupport:
+                        description: 'NestedProvisioningSupport: Nested provisioning
+                          support.'
+                        properties:
+                          minimumApiVersion:
+                            description: 'MinimumApiVersion: Minimum API version.'
+                            type: string
+                        type: object
+                    type: object
+                  resourceMovePolicy:
+                    description: 'ResourceMovePolicy: The resource move policy.'
+                    properties:
+                      crossResourceGroupMoveEnabled:
+                        description: 'CrossResourceGroupMoveEnabled: Whether cross
+                          resource group move is enabled.'
+                        type: boolean
+                      crossSubscriptionMoveEnabled:
+                        description: 'CrossSubscriptionMoveEnabled: Whether cross
+                          subscription move is enabled.'
+                        type: boolean
+                      validationRequired:
+                        description: 'ValidationRequired: Whether validation is required.'
+                        type: boolean
+                    type: object
+                  resourceProviderAuthorizationRules:
+                    description: 'ResourceProviderAuthorizationRules: The resource
+                      provider authorization rules.'
+                    properties:
+                      asyncOperationPollingRules:
+                        description: 'AsyncOperationPollingRules: The async operation
+                          polling rules.'
+                        properties:
+                          additionalOptions:
+                            description: 'AdditionalOptions: The additional options.'
+                            type: string
+                          authorizationActions:
+                            description: 'AuthorizationActions: The authorization
+                              actions.'
+                            items:
+                              type: string
+                            type: array
+                        type: object
+                    type: object
+                  resourceQueryManagement:
+                    description: 'ResourceQueryManagement: Resource query management
+                      options.'
+                    properties:
+                      filterOption:
+                        description: 'FilterOption: Filter option.'
+                        type: string
+                    type: object
+                  resourceSubType:
+                    description: 'ResourceSubType: The resource sub type.'
+                    type: string
+                  resourceTypeCommonAttributeManagement:
+                    description: 'ResourceTypeCommonAttributeManagement: Resource
+                      type common attribute management.'
+                    properties:
+                      commonApiVersionsMergeMode:
+                        description: 'CommonApiVersionsMergeMode: Common api versions
+                          merge mode.'
+                        type: string
+                    type: object
+                  resourceValidation:
+                    description: 'ResourceValidation: The resource validation.'
+                    type: string
+                  routingRule:
+                    description: 'RoutingRule: Routing rule.'
+                    properties:
+                      hostResourceType:
+                        description: 'HostResourceType: Hosted resource type.'
+                        type: string
+                    type: object
+                  routingType:
+                    description: 'RoutingType: The resource routing type.'
+                    type: string
+                  skuLink:
+                    description: 'SkuLink: The sku link.'
+                    type: string
+                  subscriptionLifecycleNotificationSpecifications:
+                    description: 'SubscriptionLifecycleNotificationSpecifications:
+                      The subscription lifecycle notification specifications.'
+                    properties:
+                      softDeleteTTL:
+                        description: 'SoftDeleteTTL: The soft delete TTL.'
+                        type: string
+                      subscriptionStateOverrideActions:
+                        description: 'SubscriptionStateOverrideActions: The subscription
+                          state override actions.'
+                        items:
+                          properties:
+                            action:
+                              description: 'Action: The action.'
+                              type: string
+                            state:
+                              description: 'State: The state.'
+                              type: string
+                          type: object
+                        type: array
+                    type: object
+                  subscriptionStateRules:
+                    description: 'SubscriptionStateRules: The subscription state rules.'
+                    items:
+                      properties:
+                        allowedActions:
+                          description: 'AllowedActions: The allowed actions.'
+                          items:
+                            type: string
+                          type: array
+                        state:
+                          description: 'State: The subscription state.'
+                          type: string
+                      type: object
+                    type: array
+                  superScaleEnabled:
+                    description: 'SuperScaleEnabled: Indicates whether super scale
+                      is enabled.'
+                    type: boolean
+                  supportsTags:
+                    description: 'SupportsTags: Whether tags are supported.'
+                    type: boolean
+                  swaggerSpecifications:
+                    description: 'SwaggerSpecifications: The swagger specifications.'
+                    items:
+                      properties:
+                        apiVersions:
+                          description: 'ApiVersions: The api versions.'
+                          items:
+                            type: string
+                          type: array
+                        lifecycleInfo:
+                          description: 'LifecycleInfo: The swagger specification lifecycle
+                            information.'
+                          properties:
+                            lifecycleStage:
+                              description: 'LifecycleStage: The lifecycle stage.'
+                              type: string
+                          type: object
+                        swaggerSpecFolderUri:
+                          description: 'SwaggerSpecFolderUri: The swagger spec folder
+                            uri.'
+                          type: string
+                      type: object
+                    type: array
+                  templateDeploymentOptions:
+                    description: 'TemplateDeploymentOptions: The template deployment
+                      options.'
+                    properties:
+                      preflightOptions:
+                        description: 'PreflightOptions: The preflight options.'
+                        items:
+                          type: string
+                        type: array
+                      preflightSupported:
+                        description: 'PreflightSupported: Whether preflight is supported.'
+                        type: boolean
+                    type: object
+                  templateDeploymentPolicy:
+                    description: 'TemplateDeploymentPolicy: The template deployment
+                      policy.'
+                    properties:
+                      capabilities:
+                        description: 'Capabilities: The capabilities.'
+                        type: string
+                      preflightNotifications:
+                        description: 'PreflightNotifications: The preflight notifications.'
+                        type: string
+                      preflightOptions:
+                        description: 'PreflightOptions: The preflight options.'
+                        type: string
+                    type: object
+                  throttlingRules:
+                    description: 'ThrottlingRules: The throttling rules.'
+                    items:
+                      properties:
+                        action:
+                          description: 'Action: The action.'
+                          type: string
+                        applicationId:
+                          description: 'ApplicationId: The application id.'
+                          items:
+                            type: string
+                          type: array
+                        metrics:
+                          description: 'Metrics: The metrics.'
+                          items:
+                            properties:
+                              bucketSize:
+                                description: 'BucketSize: The bucket size.'
+                                type: string
+                              interval:
+                                description: 'Interval: The interval.'
+                                type: string
+                              limit:
+                                description: 'Limit: The limit.'
+                                type: integer
+                              type:
+                                description: 'Type: The throttling metric type'
+                                type: string
+                            type: object
+                          type: array
+                        requiredFeatures:
+                          description: 'RequiredFeatures: The required features.'
+                          items:
+                            type: string
+                          type: array
+                      type: object
+                    type: array
+                  tokenAuthConfiguration:
+                    description: 'TokenAuthConfiguration: The token auth configuration.'
+                    properties:
+                      authenticationScheme:
+                        description: 'AuthenticationScheme: The authentication scheme.'
+                        type: string
+                      disableCertificateAuthenticationFallback:
+                        description: 'DisableCertificateAuthenticationFallback: Whether
+                          certification authentication fallback is disabled.'
+                        type: boolean
+                      signedRequestScope:
+                        description: 'SignedRequestScope: The signed request scope.'
+                        type: string
+                    type: object
+                  writeLock:
+                    description: 'WriteLock: The write lock configuration.'
+                    properties:
+                      state:
+                        description: |-
+                          State: The state of write lock feature. The feature will ensure a deterministic sequence of write-operation within and
+                          across the verbs. Also the feature will ensure that the semantics of synchronous and long-running operations are honored.
+                        type: string
+                    type: object
+                type: object
+              systemData:
+                description: 'SystemData: Azure Resource Manager metadata containing
+                  createdBy and modifiedBy information.'
+                properties:
+                  createdAt:
+                    description: 'CreatedAt: The timestamp of resource creation (UTC).'
+                    type: string
+                  createdBy:
+                    description: 'CreatedBy: The identity that created the resource.'
+                    type: string
+                  createdByType:
+                    description: 'CreatedByType: The type of identity that created
+                      the resource.'
+                    type: string
+                  lastModifiedAt:
+                    description: 'LastModifiedAt: The timestamp of resource last modification
+                      (UTC)'
+                    type: string
+                  lastModifiedBy:
+                    description: 'LastModifiedBy: The identity that last modified
+                      the resource.'
+                    type: string
+                  lastModifiedByType:
+                    description: 'LastModifiedByType: The type of identity that last
+                      modified the resource.'
+                    type: string
+                type: object
+              type:
+                description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"
+                  or "Microsoft.Storage/storageAccounts"'
+                type: string
+            type: object
+        type: object
+        x-kubernetes-validations:
+        - fieldPath: .spec.owner
+          message: spec.owner cannot be changed or removed; delete the object and
+            create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec)
+            && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)'
+        - fieldPath: .spec.azureName
+          message: spec.azureName cannot be changed or removed once set; delete the
+            object and create it again
+          reason: FieldValueForbidden
+          rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
+            == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
+            == oldSelf.spec.azureName)'
+    served: true
+    storage: true
+    subresources:
+      status: {}

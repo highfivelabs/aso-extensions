@@ -580,7 +580,7 @@ func TestAPIManagementWorkspaces(t *testing.T) {
 		ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "team-diagnostic"},
 		Spec: apim.WorkspaceDiagnostic_Spec{AzureName: "applicationinsights", Owner: onWS,
 			LoggerReference: &genruntime.ResourceReference{Group: "apimanagement.azure.hfl.dev", Kind: "WorkspaceLogger", Name: "team-insights"},
-			Sampling:        &apim.SamplingSettings{SamplingType: ptr(apim.SamplingSettings_SamplingType_Fixed), Percentage: ptr(50)}},
+			Sampling:        &apim.SamplingSettings{SamplingType: ptr(apim.SamplingSettings_SamplingType_Fixed), Percentage: ptr(12.5)}},
 	}
 	sub := &apim.WorkspaceSubscription{
 		ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "team-starter-sub"},
@@ -614,6 +614,12 @@ func TestAPIManagementWorkspaces(t *testing.T) {
 		p := properties(r)
 		set, _ := p["apiVersionSet"].(map[string]any)
 		if p["path"] != "team/orders" || set["id"] != wsID+"/apiVersionSets/orders-versions" {
+			return fmt.Errorf("resource: %v", r)
+		}
+		return nil
+	})
+	expectResource(t, wsID+"/diagnostics/applicationinsights", func(r map[string]any) error {
+		if sampling, _ := properties(r)["sampling"].(map[string]any); sampling["percentage"] != 12.5 {
 			return fmt.Errorf("resource: %v", r)
 		}
 		return nil

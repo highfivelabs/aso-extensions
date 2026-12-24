@@ -1,0 +1,75 @@
+# Microsoft Connected Cache (Microsoft.ConnectedCache, 2026-06-01, the newest
+# stable version): enterprises and internet providers with their cache nodes.
+# Azure Service Operator has none of it (docs/plan.md f129). Owned by a resource
+# group and our EnterpriseMccCustomer and IspCustomer.
+typeFilters:
+  - action: include
+    group: connectedcache
+    version: v20260601
+    because: the newest stable version
+  - action: prune
+    group: connectedcache
+    because: every other version is left alone
+typeTransformers:
+  - group: connectedcache
+    version: v20260601
+    name: ProxyUrlConfiguration_STATUS
+    property: ProxyUrl
+    remove: true
+    because: may hold the proxy's login
+  - group: connectedcache
+    version: v20260601
+    name: CacheNodeProperty
+    property: StatusCode
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: connectedcache
+    version: v20260601
+    name: CacheNodeProperty
+    property: StatusText
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: connectedcache
+    version: v20260601
+    name: CacheNodeProperty
+    property: StatusDetails
+    remove: true
+    because: set by Azure; should be marked readOnly
+  - group: connectedcache
+    version: v20260601
+    name: CacheNodeProperty
+    property: Error
+    remove: true
+    because: set by Azure; should be marked readOnly
+groupModelConfiguration:
+  2026-06-01:
+    EnterpriseMccCustomer:
+      $exportAs: EnterpriseMccCustomer
+      $supportedFrom: v0.1.0
+    EnterpriseMccCustomers_EnterpriseMccCacheNode:
+      $exportAs: EnterpriseMccCustomersEnterpriseMccCacheNode
+      $supportedFrom: v0.1.0
+    IspCustomer:
+      $exportAs: IspCustomer
+      $supportedFrom: v0.1.0
+    IspCustomers_IspCacheNode:
+      $exportAs: IspCustomersIspCacheNode
+      $supportedFrom: v0.1.0
+    CustomerEntity:
+      FullyQualifiedResourceId:
+        $referenceType: simple # the customer's own ARM ID, as text
+      ClientTenantId:
+        $referenceType: simple # a Microsoft Entra tenant ID
+      VerifySignupPhrase:
+        $importSecretMode: required # the phrase that proves the sign-up
+    CacheNodeEntity:
+      FullyQualifiedResourceId:
+        $referenceType: simple # the node's own ARM ID, as text
+      CacheNodeId:
+        $referenceType: simple # the node's ID in the service, not an ARM ID
+    AdditionalCustomerProperties:
+      CustomerEntitlementSkuId:
+        $referenceType: simple # a license SKU, not an ARM ID
+    ProxyUrlConfiguration:
+      ProxyUrl:
+        $importSecretMode: optional # the proxy's address, which may hold its login

@@ -302,64 +302,6 @@ func ControlPlaneProfile_ControlPlaneEndpointGenerator() *rapid.Generator[Contro
 	return controlPlaneProfile_ControlPlaneEndpointGenerator
 }
 
-func Test_ExtendedLocation_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	rapid.Check(t, RunJSONSerializationTestForExtendedLocation)
-}
-
-// RunJSONSerializationTestForExtendedLocation runs a test to see if a specific instance of ExtendedLocation round trips to JSON and back losslessly
-func RunJSONSerializationTestForExtendedLocation(t *rapid.T) {
-	subject := ExtendedLocationGenerator().Draw(t, "subject")
-	// Serialize to JSON
-	bin, err := json.Marshal(subject)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Deserialize back into memory
-	var actual ExtendedLocation
-	err = json.Unmarshal(bin, &actual)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Check for outcome
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		t.Error(result)
-	}
-}
-
-// Generator of ExtendedLocation instances for property testing - lazily instantiated by ExtendedLocationGenerator()
-var extendedLocationGenerator *rapid.Generator[ExtendedLocation]
-
-// ExtendedLocationGenerator returns a generator of ExtendedLocation instances for property testing.
-func ExtendedLocationGenerator() *rapid.Generator[ExtendedLocation] {
-	if extendedLocationGenerator != nil {
-		return extendedLocationGenerator
-	}
-
-	name := rapid.Ptr(rapid.String(), true)
-	typeVar := rapid.Ptr(rapid.SampledFrom([]ExtendedLocation_Type{ExtendedLocation_Type_CustomLocation}), true)
-
-	extendedLocationGenerator = rapid.Custom(func(t *rapid.T) ExtendedLocation {
-		var result ExtendedLocation
-		result.Name = name.Draw(t, "Name")
-		result.Type = typeVar.Draw(t, "Type")
-		return result
-	})
-
-	return extendedLocationGenerator
-}
-
 func Test_LinuxProfileProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 	t.Parallel()
 

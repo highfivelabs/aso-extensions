@@ -1,0 +1,28 @@
+# Professional services bought in the Azure Marketplace
+# (Microsoft.ProfessionalService, 2023-07-01-preview, the only version). Azure Service Operator has none of it
+# (docs/plan.md f166).
+# Owned by a resource group. Making one buys the service,
+# and one cancelled in Azure is bought again while the object exists: not
+# created once, since its quantity, term and renewal can be changed.
+typeFilters:
+  - action: include
+    group: professionalservice
+    version: v20230701preview
+    because: the newest version with these resources, which no stable version has (docs/plan.md f166)
+  - action: prune
+    group: professionalservice
+    because: every other version is left alone
+groupModelConfiguration:
+  2023-07-01-preview:
+    Resource:
+      $exportAs: Resource
+      $supportedFrom: v0.1.0
+    ProfessionalServiceCreationProperties:
+      OfferId:
+        $referenceType: simple # of a marketplace offer
+      PublisherId:
+        $referenceType: simple # of a marketplace offer
+      SkuId:
+        $referenceType: simple # of a marketplace offer
+      QuoteId:
+        $referenceType: simple # a private offer's quote

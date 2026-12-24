@@ -36,9 +36,6 @@ typeTransformers:
     property: ProvisioningState
     remove: true
     because: set by Azure; should be marked readOnly
-  # A connection's provisioningState stays in its spec: it comes from the
-  # common types, shared with other groups, and is removable only there
-  # (kubernetesconfiguration.yaml). Azure ignores it on a PUT.
 groupModelConfiguration:
   2024-03-31:
     Workspace:

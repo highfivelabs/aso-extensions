@@ -49,7 +49,7 @@ type ExpressRouteCircuitPropertiesFormat struct {
 	AuthorizationKey *string `json:"authorizationKey,omitempty"`
 
 	// Authorizations: The list of authorizations.
-	Authorizations []ExpressRouteCircuitAuthorization `json:"authorizations,omitempty"`
+	Authorizations []ExpressRouteCircuitAuthorization `conversion:"noarmconversion" json:"authorizations,omitempty"`
 
 	// BandwidthInGbps: The bandwidth of the circuit when the circuit is provisioned on an ExpressRoutePort resource.
 	BandwidthInGbps *float64 `json:"bandwidthInGbps,omitempty"`
@@ -78,7 +78,7 @@ type ExpressRouteCircuitPropertiesFormat struct {
 	PartnerAccountId *string `json:"partnerAccountId,omitempty"`
 
 	// Peerings: The list of peerings.
-	Peerings []ExpressRouteCircuitPeering `json:"peerings,omitempty"`
+	Peerings []ExpressRouteCircuitPeering `conversion:"noarmconversion" json:"peerings,omitempty"`
 
 	// ServiceProviderNotes: The ServiceProviderNotes.
 	ServiceProviderNotes *string `json:"serviceProviderNotes,omitempty"`

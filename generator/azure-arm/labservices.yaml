@@ -1,0 +1,69 @@
+# Azure Lab Services (Microsoft.LabServices, 2023-06-07, the newest stable
+# version): lab plans and their images, and labs with their schedules and users.
+# Azure Service Operator has none of it (docs/plan.md f128). Owned by a resource
+# group and our LabPlan and Lab. An image is there already: a LabPlansImage only
+# turns it on or off. Microsoft retires the service on 2027-06-28.
+typeFilters:
+  - action: include
+    group: labservices
+    version: v20230607
+    because: the newest stable version
+  - action: prune
+    group: labservices
+    because: every other version is left alone
+typeTransformers:
+  - group: labservices
+    version: v20230607
+    name: SecurityProfile_STATUS
+    property: RegistrationCode
+    remove: true
+    because: the code that lets a person into the lab; not shown in the status
+groupModelConfiguration:
+  2023-06-07:
+    LabPlan:
+      $exportAs: LabPlan
+      $supportedFrom: v0.1.0
+    LabPlans_Image:
+      $exportAs: LabPlansImage
+      $supportedFrom: v0.1.0
+    Lab:
+      $exportAs: Lab
+      $supportedFrom: v0.1.0
+    Labs_Schedule:
+      $exportAs: LabsSchedule
+      $supportedFrom: v0.1.0
+    Labs_User:
+      $exportAs: LabsUser
+      $supportedFrom: v0.1.0
+    LabPlanProperties:
+      SharedGalleryId:
+        $referenceType: arm # our Gallery, or one by ARM ID
+    LabProperties:
+      LabPlanId:
+        $referenceType: arm # our LabPlan
+    LabNetworkProfile:
+      SubnetId:
+        $referenceType: arm # ASO's VirtualNetworksSubnet
+      LoadBalancerId:
+        $referenceType: arm # ASO's LoadBalancer
+      PublicIpId:
+        $referenceType: arm # ASO's PublicIPAddress
+    LabPlanNetworkProfile:
+      SubnetId:
+        $referenceType: arm # ASO's VirtualNetworksSubnet
+    ImageReference:
+      Id:
+        $referenceType: arm # an image in a gallery
+    Credentials:
+      Password:
+        $importSecretMode: required # a lab user's password
+    RosterProfile:
+      ActiveDirectoryGroupId:
+        $referenceType: simple # a Microsoft Entra group ID
+      LtiContextId:
+        $referenceType: simple # the class's ID in the learning system
+      LtiClientId:
+        $referenceType: simple # this service's ID in the learning system
+    ScheduleProperties:
+      TimeZoneId:
+        $referenceType: simple # an IANA time zone name

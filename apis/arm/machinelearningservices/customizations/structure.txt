@@ -55,6 +55,10 @@ WorkspacesFeaturestoreEntityExtension: Object (0 properties)
 
 WorkspacesJobExtension: Object (0 properties)
 
+WorkspacesLabelingJobExtension: Object (0 properties)
+
+WorkspacesMarketplaceSubscriptionExtension: Object (0 properties)
+
 WorkspacesModelExtension: Object (0 properties)
 
 WorkspacesModelsVersionExtension: Object (0 properties)

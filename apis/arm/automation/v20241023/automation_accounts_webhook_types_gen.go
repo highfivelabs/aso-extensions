@@ -652,12 +652,6 @@ func (webhook *AutomationAccountsWebhook_Spec) Initialize_From_AutomationAccount
 		webhook.Runbook = nil
 	}
 
-	// Uri
-	if source.Uri != nil {
-	} else {
-		webhook.Uri = nil
-	}
-
 	// No error
 	return nil
 }
@@ -719,9 +713,6 @@ type AutomationAccountsWebhook_STATUS struct {
 
 	// Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 	Type *string `json:"type,omitempty"`
-
-	// Uri: Gets or sets the webhook uri.
-	Uri *string `json:"uri,omitempty"`
 }
 
 var _ genruntime.ConvertibleStatus = &AutomationAccountsWebhook_STATUS{}
@@ -916,15 +907,6 @@ func (webhook *AutomationAccountsWebhook_STATUS) PopulateFromARM(owner genruntim
 		webhook.Type = &typeVar
 	}
 
-	// Set property "Uri":
-	// copying flattened property:
-	if typedInput.Properties != nil {
-		if typedInput.Properties.Uri != nil {
-			uri := *typedInput.Properties.Uri
-			webhook.Uri = &uri
-		}
-	}
-
 	// No error
 	return nil
 }
@@ -999,9 +981,6 @@ func (webhook *AutomationAccountsWebhook_STATUS) AssignProperties_From_Automatio
 
 	// Type
 	webhook.Type = genruntime.ClonePointerToString(source.Type)
-
-	// Uri
-	webhook.Uri = genruntime.ClonePointerToString(source.Uri)
 
 	// No error
 	return nil
@@ -1079,9 +1058,6 @@ func (webhook *AutomationAccountsWebhook_STATUS) AssignProperties_To_AutomationA
 
 	// Type
 	destination.Type = genruntime.ClonePointerToString(webhook.Type)
-
-	// Uri
-	destination.Uri = genruntime.ClonePointerToString(webhook.Uri)
 
 	// Update the property bag
 	if len(propertyBag) > 0 {

@@ -15,6 +15,7 @@ no_list: true
 | NetAppAccountsBackupVault                         | 2026-08-01  | v20260801   | v0.1.0         | -      |
 | NetAppAccountsBackupVaultsBackup                  | 2026-08-01  | v20260801   | v0.1.0         | -      |
 | NetAppAccountsCapacityPool                        | 2026-08-01  | v20260801   | v0.1.0         | -      |
+| NetAppAccountsCapacityPoolsCache                  | 2026-08-01  | v20260801   | v0.1.0         | -      |
 | NetAppAccountsCapacityPoolsVolume                 | 2026-08-01  | v20260801   | v0.1.0         | -      |
 | NetAppAccountsCapacityPoolsVolumesBucket          | 2026-08-01  | v20260801   | v0.1.0         | -      |
 | NetAppAccountsCapacityPoolsVolumesSnapshot        | 2026-08-01  | v20260801   | v0.1.0         | -      |

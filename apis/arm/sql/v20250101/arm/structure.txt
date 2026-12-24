@@ -326,6 +326,66 @@ ManagedInstancesDatabasesSecurityAlertPolicy_Spec: Object (2 properties)
     ├── StorageAccountAccessKey: *string
     └── StorageEndpoint: *string
 
+ManagedInstancesDatabasesSensitivityLabel_STATUS: Object (6 properties)
+├── Id: *string
+├── ManagedBy: *string
+├── Name: *string
+├── Properties: *Object (10 properties)
+│   ├── ClientClassificationSource: *Enum (4 values)
+│   │   ├── "MIP"
+│   │   ├── "Native"
+│   │   ├── "None"
+│   │   └── "Recommended"
+│   ├── ColumnName: *string
+│   ├── InformationType: *string
+│   ├── InformationTypeId: *string
+│   ├── IsDisabled: *bool
+│   ├── LabelId: *string
+│   ├── LabelName: *string
+│   ├── Rank: *Enum (5 values)
+│   │   ├── "Critical"
+│   │   ├── "High"
+│   │   ├── "Low"
+│   │   ├── "Medium"
+│   │   └── "None"
+│   ├── SchemaName: *string
+│   └── TableName: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+ManagedInstancesDatabasesSensitivityLabel_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (6 properties)
+    ├── ClientClassificationSource: *Enum (4 values)
+    │   ├── "MIP"
+    │   ├── "Native"
+    │   ├── "None"
+    │   └── "Recommended"
+    ├── InformationType: *string
+    ├── InformationTypeId: *string
+    ├── LabelId: *string
+    ├── LabelName: *string
+    └── Rank: *Enum (5 values)
+        ├── "Critical"
+        ├── "High"
+        ├── "Low"
+        ├── "Medium"
+        └── "None"
+
 ManagedInstancesDatabasesVulnerabilityAssessment_STATUS: Object (5 properties)
 ├── Id: *string
 ├── Name: *string
@@ -362,6 +422,35 @@ ManagedInstancesDatabasesVulnerabilityAssessment_Spec: Object (2 properties)
     ├── StorageAccountAccessKey: *string
     ├── StorageContainerPath: *string
     └── StorageContainerSasKey: *string
+
+ManagedInstancesDatabasesVulnerabilityAssessmentsBaseline_STATUS: Object (5 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (1 property)
+│   └── BaselineResults: Object (1 property)[]
+│       └── Result: string[]
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+ManagedInstancesDatabasesVulnerabilityAssessmentsBaseline_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (1 property)
+    └── BaselineResults: Object (1 property)[]
+        └── Result: string[]
 
 ManagedInstancesDistributedAvailabilityGroup_STATUS: Object (5 properties)
 ├── Id: *string
@@ -480,6 +569,33 @@ ManagedInstancesDnsAlias_STATUS: Object (5 properties)
 ManagedInstancesDnsAlias_Spec: Object (2 properties)
 ├── CreateDnsRecord: *bool
 └── Name: string
+
+ManagedInstancesDroppedDatabasesShortTermRetentionPolicy_STATUS: Object (5 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (1 property)
+│   └── RetentionDays: *int
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+ManagedInstancesDroppedDatabasesShortTermRetentionPolicy_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (1 property)
+    └── RetentionDays: *int
 
 ManagedInstancesDtc_STATUS: Object (5 properties)
 ├── Id: *string
@@ -889,6 +1005,104 @@ ManagedInstancesVulnerabilityAssessment_Spec: Object (2 properties)
     ├── StorageContainerPath: *string
     └── StorageContainerSasKey: *string
 
+ServerTrustGroup_STATUS: Object (5 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (2 properties)
+│   ├── GroupMembers: Object (1 property)[]
+│   │   └── ServerId: *string
+│   └── TrustScopes: Enum (2 values)[]
+│       ├── "GlobalTransactions"
+│       └── "ServiceBroker"
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+ServerTrustGroup_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (2 properties)
+    ├── GroupMembers: Object (1 property)[]
+    │   └── ServerId: *string
+    └── TrustScopes: Enum (2 values)[]
+        ├── "GlobalTransactions"
+        └── "ServiceBroker"
+
+ServersDatabasesDataMaskingPolicyRule_STATUS: Object (7 properties)
+├── Id: *string
+├── Kind: *string
+├── Location: *string
+├── Name: *string
+├── Properties: *Object (12 properties)
+│   ├── AliasName: *string
+│   ├── ColumnName: *string
+│   ├── Id: *string
+│   ├── MaskingFunction: *Enum (6 values)
+│   │   ├── "CCN"
+│   │   ├── "Default"
+│   │   ├── "Email"
+│   │   ├── "Number"
+│   │   ├── "SSN"
+│   │   └── "Text"
+│   ├── NumberFrom: *string
+│   ├── NumberTo: *string
+│   ├── PrefixSize: *string
+│   ├── ReplacementString: *string
+│   ├── RuleState: *Enum (2 values)
+│   │   ├── "Disabled"
+│   │   └── "Enabled"
+│   ├── SchemaName: *string
+│   ├── SuffixSize: *string
+│   └── TableName: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+ServersDatabasesDataMaskingPolicyRule_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (10 properties)
+    ├── AliasName: *string
+    ├── ColumnName: *string
+    ├── MaskingFunction: *Enum (6 values)
+    │   ├── "CCN"
+    │   ├── "Default"
+    │   ├── "Email"
+    │   ├── "Number"
+    │   ├── "SSN"
+    │   └── "Text"
+    ├── NumberFrom: *string
+    ├── NumberTo: *string
+    ├── PrefixSize: *string
+    ├── ReplacementString: *string
+    ├── SchemaName: *string
+    ├── SuffixSize: *string
+    └── TableName: *string
+
 ServersDatabasesDataMaskingPolicy_STATUS: Object (7 properties)
 ├── Id: *string
 ├── Kind: *string
@@ -925,6 +1139,56 @@ ServersDatabasesDataMaskingPolicy_Spec: Object (2 properties)
     │   ├── "Disabled"
     │   └── "Enabled"
     └── ExemptPrincipals: *string
+
+ServersDatabasesExtendedAuditingSetting_STATUS: Object (5 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (10 properties)
+│   ├── AuditActionsAndGroups: string[]
+│   ├── IsAzureMonitorTargetEnabled: *bool
+│   ├── IsManagedIdentityInUse: *bool
+│   ├── IsStorageSecondaryKeyInUse: *bool
+│   ├── PredicateExpression: *string
+│   ├── QueueDelayMs: *int
+│   ├── RetentionDays: *int
+│   ├── State: *Enum (2 values)
+│   │   ├── "Disabled"
+│   │   └── "Enabled"
+│   ├── StorageAccountSubscriptionId: *string
+│   └── StorageEndpoint: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+ServersDatabasesExtendedAuditingSetting_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (11 properties)
+    ├── AuditActionsAndGroups: string[]
+    ├── IsAzureMonitorTargetEnabled: *bool
+    ├── IsManagedIdentityInUse: *bool
+    ├── IsStorageSecondaryKeyInUse: *bool
+    ├── PredicateExpression: *string
+    ├── QueueDelayMs: *int
+    ├── RetentionDays: *int
+    ├── State: *Enum (2 values)
+    │   ├── "Disabled"
+    │   └── "Enabled"
+    ├── StorageAccountAccessKey: *string
+    ├── StorageAccountSubscriptionId: *string
+    └── StorageEndpoint: *string
 
 ServersDatabasesGeoBackupPolicy_STATUS: Object (7 properties)
 ├── Id: *string
@@ -1036,6 +1300,363 @@ ServersDatabasesMaintenanceWindow_Spec: Object (2 properties)
         │   └── "Wednesday"
         ├── Duration: *string
         └── StartTime: *string
+
+ServersDatabasesReplicationLink_STATUS: Object (5 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (12 properties)
+│   ├── IsTerminationAllowed: *bool
+│   ├── LinkType: *Enum (3 values)
+│   │   ├── "GEO"
+│   │   ├── "NAMED"
+│   │   └── "STANDBY"
+│   ├── PartnerDatabase: *string
+│   ├── PartnerDatabaseId: *string
+│   ├── PartnerLocation: *string
+│   ├── PartnerRole: *Enum (5 values)
+│   │   ├── "Copy"
+│   │   ├── "NonReadableSecondary"
+│   │   ├── "Primary"
+│   │   ├── "Secondary"
+│   │   └── "Source"
+│   ├── PartnerServer: *string
+│   ├── PercentComplete: *int
+│   ├── ReplicationMode: *string
+│   ├── ReplicationState: *Enum (4 values)
+│   │   ├── "CATCH_UP"
+│   │   ├── "PENDING"
+│   │   ├── "SEEDING"
+│   │   └── "SUSPENDED"
+│   ├── Role: *Enum (5 values)
+│   │   ├── "Copy"
+│   │   ├── "NonReadableSecondary"
+│   │   ├── "Primary"
+│   │   ├── "Secondary"
+│   │   └── "Source"
+│   └── StartTime: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+ServersDatabasesReplicationLink_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (1 property)
+    └── LinkType: *Enum (3 values)
+        ├── "GEO"
+        ├── "NAMED"
+        └── "STANDBY"
+
+ServersDatabasesSensitivityLabel_STATUS: Object (6 properties)
+├── Id: *string
+├── ManagedBy: *string
+├── Name: *string
+├── Properties: *Object (10 properties)
+│   ├── ClientClassificationSource: *Enum (4 values)
+│   │   ├── "MIP"
+│   │   ├── "Native"
+│   │   ├── "None"
+│   │   └── "Recommended"
+│   ├── ColumnName: *string
+│   ├── InformationType: *string
+│   ├── InformationTypeId: *string
+│   ├── IsDisabled: *bool
+│   ├── LabelId: *string
+│   ├── LabelName: *string
+│   ├── Rank: *Enum (5 values)
+│   │   ├── "Critical"
+│   │   ├── "High"
+│   │   ├── "Low"
+│   │   ├── "Medium"
+│   │   └── "None"
+│   ├── SchemaName: *string
+│   └── TableName: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+ServersDatabasesSensitivityLabel_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (6 properties)
+    ├── ClientClassificationSource: *Enum (4 values)
+    │   ├── "MIP"
+    │   ├── "Native"
+    │   ├── "None"
+    │   └── "Recommended"
+    ├── InformationType: *string
+    ├── InformationTypeId: *string
+    ├── LabelId: *string
+    ├── LabelName: *string
+    └── Rank: *Enum (5 values)
+        ├── "Critical"
+        ├── "High"
+        ├── "Low"
+        ├── "Medium"
+        └── "None"
+
+ServersDatabasesSqlVulnerabilityAssessmentsBaseline_STATUS: Object (5 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (1 property)
+│   └── Results: map[string]string[][]
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+ServersDatabasesSqlVulnerabilityAssessmentsBaseline_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (2 properties)
+    ├── LatestScan: *bool
+    └── Results: map[string]string[][]
+
+ServersDatabasesSqlVulnerabilityAssessmentsBaselinesRule_STATUS: Object (5 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (1 property)
+│   └── Results: string[][]
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+ServersDatabasesSqlVulnerabilityAssessmentsBaselinesRule_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (2 properties)
+    ├── LatestScan: *bool
+    └── Results: string[][]
+
+ServersDatabasesSyncGroup_STATUS: Object (6 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (11 properties)
+│   ├── ConflictLoggingRetentionInDays: *int
+│   ├── ConflictResolutionPolicy: *Enum (2 values)
+│   │   ├── "HubWin"
+│   │   └── "MemberWin"
+│   ├── EnableConflictLogging: *bool
+│   ├── HubDatabaseUserName: *string
+│   ├── Interval: *int
+│   ├── LastSyncTime: *string
+│   ├── PrivateEndpointName: *string
+│   ├── Schema: *Object (2 properties)
+│   │   ├── MasterSyncMemberName: *string
+│   │   └── Tables: Object (2 properties)[]
+│   │       ├── Columns: Object (3 properties)[]
+│   │       │   ├── DataSize: *string
+│   │       │   ├── DataType: *string
+│   │       │   └── QuotedName: *string
+│   │       └── QuotedName: *string
+│   ├── SyncDatabaseId: *string
+│   ├── SyncState: *Enum (5 values)
+│   │   ├── "Error"
+│   │   ├── "Good"
+│   │   ├── "NotReady"
+│   │   ├── "Progressing"
+│   │   └── "Warning"
+│   └── UsePrivateLinkConnection: *bool
+├── Sku: *Object (5 properties)
+│   ├── Capacity: *int
+│   ├── Family: *string
+│   ├── Name: *string
+│   ├── Size: *string
+│   └── Tier: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+ServersDatabasesSyncGroup_Spec: Object (3 properties)
+├── Name: string
+├── Properties: *Object (9 properties)
+│   ├── ConflictLoggingRetentionInDays: *int
+│   ├── ConflictResolutionPolicy: *Enum (2 values)
+│   │   ├── "HubWin"
+│   │   └── "MemberWin"
+│   ├── EnableConflictLogging: *bool
+│   ├── HubDatabasePassword: *string
+│   ├── HubDatabaseUserName: *string
+│   ├── Interval: *int
+│   ├── Schema: *Object (2 properties)
+│   │   ├── MasterSyncMemberName: *string
+│   │   └── Tables: Object (2 properties)[]
+│   │       ├── Columns: Object (3 properties)[]
+│   │       │   ├── DataSize: *string
+│   │       │   ├── DataType: *string
+│   │       │   └── QuotedName: *string
+│   │       └── QuotedName: *string
+│   ├── SyncDatabaseId: *string
+│   └── UsePrivateLinkConnection: *bool
+└── Sku: *Object (5 properties)
+    ├── Capacity: *int
+    ├── Family: *string
+    ├── Name: *string
+    ├── Size: *string
+    └── Tier: *string
+
+ServersDatabasesSyncGroupsSyncMember_STATUS: Object (5 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (11 properties)
+│   ├── DatabaseName: *string
+│   ├── DatabaseType: *Enum (2 values)
+│   │   ├── "AzureSqlDatabase"
+│   │   └── "SqlServerDatabase"
+│   ├── PrivateEndpointName: *string
+│   ├── ServerName: *string
+│   ├── SqlServerDatabaseId: *string
+│   ├── SyncAgentId: *string
+│   ├── SyncDirection: *Enum (3 values)
+│   │   ├── "Bidirectional"
+│   │   ├── "OneWayHubToMember"
+│   │   └── "OneWayMemberToHub"
+│   ├── SyncMemberAzureDatabaseResourceId: *string
+│   ├── SyncState: *Enum (18 values)
+│   │   ├── "DeProvisionFailed"
+│   │   ├── "DeProvisioned"
+│   │   ├── "DeProvisioning"
+│   │   ├── "DisabledBackupRestore"
+│   │   ├── "DisabledTombstoneCleanup"
+│   │   ├── "ProvisionFailed"
+│   │   ├── "Provisioned"
+│   │   ├── "Provisioning"
+│   │   ├── "ReprovisionFailed"
+│   │   ├── "Reprovisioning"
+│   │   ├── "SyncCancelled"
+│   │   ├── "SyncCancelling"
+│   │   ├── "SyncFailed"
+│   │   ├── "SyncInProgress"
+│   │   ├── "SyncSucceeded"
+│   │   ├── "SyncSucceededWithWarnings"
+│   │   ├── "UnProvisioned"
+│   │   └── "UnReprovisioned"
+│   ├── UsePrivateLinkConnection: *bool
+│   └── UserName: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+ServersDatabasesSyncGroupsSyncMember_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (10 properties)
+    ├── DatabaseName: *string
+    ├── DatabaseType: *Enum (2 values)
+    │   ├── "AzureSqlDatabase"
+    │   └── "SqlServerDatabase"
+    ├── Password: *string
+    ├── ServerName: *string
+    ├── SqlServerDatabaseId: *string
+    ├── SyncAgentId: *string
+    ├── SyncDirection: *Enum (3 values)
+    │   ├── "Bidirectional"
+    │   ├── "OneWayHubToMember"
+    │   └── "OneWayMemberToHub"
+    ├── SyncMemberAzureDatabaseResourceId: *string
+    ├── UsePrivateLinkConnection: *bool
+    └── UserName: *string
+
+ServersDatabasesVulnerabilityAssessmentsBaseline_STATUS: Object (5 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (1 property)
+│   └── BaselineResults: Object (1 property)[]
+│       └── Result: string[]
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+ServersDatabasesVulnerabilityAssessmentsBaseline_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (1 property)
+    └── BaselineResults: Object (1 property)[]
+        └── Result: string[]
 
 ServersDatabasesWorkloadGroup_STATUS: Object (5 properties)
 ├── Id: *string
@@ -1175,6 +1796,58 @@ ServersDnsAlias_STATUS: Object (5 properties)
 
 ServersDnsAlias_Spec: Object (1 property)
 └── Name: string
+
+ServersExtendedAuditingSetting_STATUS: Object (5 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (11 properties)
+│   ├── AuditActionsAndGroups: string[]
+│   ├── IsAzureMonitorTargetEnabled: *bool
+│   ├── IsDevopsAuditEnabled: *bool
+│   ├── IsManagedIdentityInUse: *bool
+│   ├── IsStorageSecondaryKeyInUse: *bool
+│   ├── PredicateExpression: *string
+│   ├── QueueDelayMs: *int
+│   ├── RetentionDays: *int
+│   ├── State: *Enum (2 values)
+│   │   ├── "Disabled"
+│   │   └── "Enabled"
+│   ├── StorageAccountSubscriptionId: *string
+│   └── StorageEndpoint: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+ServersExtendedAuditingSetting_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (12 properties)
+    ├── AuditActionsAndGroups: string[]
+    ├── IsAzureMonitorTargetEnabled: *bool
+    ├── IsDevopsAuditEnabled: *bool
+    ├── IsManagedIdentityInUse: *bool
+    ├── IsStorageSecondaryKeyInUse: *bool
+    ├── PredicateExpression: *string
+    ├── QueueDelayMs: *int
+    ├── RetentionDays: *int
+    ├── State: *Enum (2 values)
+    │   ├── "Disabled"
+    │   └── "Enabled"
+    ├── StorageAccountAccessKey: *string
+    ├── StorageAccountSubscriptionId: *string
+    └── StorageEndpoint: *string
 
 ServersJobAgent_STATUS: Object (9 properties)
 ├── Id: *string
@@ -1611,4 +2284,73 @@ ServersSqlVulnerabilityAssessmentsBaselinesRule_Spec: Object (2 properties)
 └── Properties: *Object (2 properties)
     ├── LatestScan: *bool
     └── Results: string[][]
+
+ServersSyncAgent_STATUS: Object (5 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (7 properties)
+│   ├── ExpiryTime: *string
+│   ├── IsUpToDate: *bool
+│   ├── LastAliveTime: *string
+│   ├── Name: *string
+│   ├── State: *Enum (3 values)
+│   │   ├── "NeverConnected"
+│   │   ├── "Offline"
+│   │   └── "Online"
+│   ├── SyncDatabaseId: *string
+│   └── Version: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+ServersSyncAgent_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (1 property)
+    └── SyncDatabaseId: *string
+
+VirtualCluster_STATUS: Object (7 properties)
+├── Id: *string
+├── Location: *string
+├── Name: *string
+├── Properties: *Object (3 properties)
+│   ├── ChildResources: string[]
+│   ├── SubnetId: *string
+│   └── Version: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+├── Tags: map[string]string
+└── Type: *string
+
+VirtualCluster_Spec: Object (4 properties)
+├── Location: *string
+├── Name: string
+├── Properties: *Object (1 property)
+│   └── Version: *string
+└── Tags: map[string]string
 

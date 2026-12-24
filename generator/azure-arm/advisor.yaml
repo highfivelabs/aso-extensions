@@ -1,0 +1,46 @@
+# A recommendation of Azure Advisor put off or dismissed (Microsoft.Advisor,
+# 2026-10-01, the newest stable version). Azure Service Operator has none of it
+# (docs/plan.md f148). Owned by the resource the recommendation is for; the
+# recommendation, which Azure makes, is no kind.
+typeFilters:
+  - action: include
+    group: advisor
+    version: v20241118preview
+    because: the newest version with assessments, which no stable version has (docs/plan.md f168)
+  - action: include
+    group: advisor
+    version: v20261001
+    because: the newest stable version
+  - action: prune
+    group: advisor
+    because: every other version is left alone
+groupModelConfiguration:
+  2026-10-01:
+    SuppressionProperties:
+      SuppressionId:
+        $referenceType: simple # the suppression's own identifier
+    # What Advisor leaves out and how often it sends a digest, for a
+    # subscription or a resource group. Returned only in a list (f171).
+    Configuration:
+      $exportAs: Configuration
+      $supportedFrom: v0.1.0
+    DigestConfig:
+      ActionGroupResourceId:
+        $referenceType: arm
+    Recommendations_Suppression:
+      $exportAs: RecommendationsSuppression
+      $supportedFrom: v0.1.0
+      $operatorSpecProperties:
+        - name: RecommendationId
+          type: string
+          description: 'The recommendation in the ARM ID; required, and fixed once set. <br> +kubebuilder:validation:MinLength=1 <br> +kubebuilder:validation:Pattern="^[^/?#%]+$"'
+  2024-11-18-preview:
+    # An Advisor assessment of a workload. Preview only (f168).
+    Assessment:
+      $exportAs: Assessment
+      $supportedFrom: v0.1.0
+    AssessmentResultProperties:
+      WorkloadId:
+        $referenceType: simple # a workload's own ID
+      TypeId:
+        $referenceType: simple # an assessment type's own ID
