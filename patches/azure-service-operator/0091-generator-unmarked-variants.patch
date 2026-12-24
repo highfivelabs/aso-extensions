@@ -1,5 +1,5 @@
 diff --git a/v2/tools/generator/internal/jsonast/enum_variants_test.go b/v2/tools/generator/internal/jsonast/enum_variants_test.go
-index 4ffe962..ac64162 100644
+index 4ffe962..f7bce70 100644
 --- a/v2/tools/generator/internal/jsonast/enum_variants_test.go
 +++ b/v2/tools/generator/internal/jsonast/enum_variants_test.go
 @@ -83,7 +83,9 @@ func Test_ExtractTypes_ListedDiscriminatorValue_HasAVariant(t *testing.T) {
@@ -13,7 +13,7 @@ index 4ffe962..ac64162 100644
  		t.Run(listed, func(t *testing.T) {
  			t.Setenv("ASO_GENERATOR_ENUM_VARIANTS", listed)
  			g := NewGomegaWithT(t)
-@@ -93,3 +95,31 @@ func Test_ExtractTypes_UnusableVariant_IsAnError(t *testing.T) {
+@@ -93,3 +95,41 @@ func Test_ExtractTypes_UnusableVariant_IsAnError(t *testing.T) {
  		})
  	}
  }
@@ -25,6 +25,9 @@ index 4ffe962..ac64162 100644
 +	g := NewGomegaWithT(t)
 +
 +	swagger := policySwagger()
++	policy := swagger.Definitions["Policy"]
++	policy.Extensions = spec.Extensions{"x-ms-discriminator-value": "Custom"} // as some specs have on a union's root
++	swagger.Definitions["Policy"] = policy
 +	swagger.Definitions["EveryPolicy"] = spec.Schema{SchemaProps: spec.SchemaProps{
 +		Type:       spec.StringOrArray{"object"},
 +		Properties: spec.SchemaProperties{"reason": *spec.StringProperty()},
@@ -43,8 +46,31 @@ index 4ffe962..ac64162 100644
 +	oneOf, isOneOf := astmodel.AsOneOfType(def.Type())
 +	g.Expect(isOneOf).To(BeTrue())
 +	g.Expect(oneOf.DiscriminatorValue()).To(Equal("All"))
++
++	root, ok := types.OtherDefinitions[astmodel.MakeInternalTypeName(pkg, "Policy")]
++	g.Expect(ok).To(BeTrue())
++	union, isUnion := astmodel.AsOneOfType(root.Type())
++	g.Expect(isUnion).To(BeTrue())
++	g.Expect(union.HasDiscriminatorProperty()).To(BeTrue())
++	g.Expect(union.HasDiscriminatorValue()).To(BeFalse(), "no value selects the union itself")
 +	g.Expect(swagger.Definitions["EveryPolicy"].Extensions).To(BeEmpty(), "the shared definitions are not changed")
 +}
+diff --git a/v2/tools/generator/internal/jsonast/jsonast.go b/v2/tools/generator/internal/jsonast/jsonast.go
+index 35fe53e..dd91de4 100644
+--- a/v2/tools/generator/internal/jsonast/jsonast.go
++++ b/v2/tools/generator/internal/jsonast/jsonast.go
+@@ -784,7 +784,10 @@ func oneOfHandler(ctx context.Context, scanner *SchemaScanner, schema Schema, _
+ 	}
+ 
+ 	// Capture the discriminator value, if we have one
+-	if discriminatorValue, ok := schema.extensionAsString("x-ms-discriminator-value"); ok {
++	// Modified by High Five Labs: but not of a union's root, which no value selects. Migrate 2022-05-01-preview gives its
++	// roots one, and a root with a value would be made an object without its options.
++	isRoot := schema.discriminator() != "" && len(schema.allOf()) == 0
++	if discriminatorValue, ok := schema.extensionAsString("x-ms-discriminator-value"); ok && !isRoot {
+ 		result = result.WithDiscriminatorValue(discriminatorValue)
+ 	}
+ 
 diff --git a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
 index 4ce866a..d3ea336 100644
 --- a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
