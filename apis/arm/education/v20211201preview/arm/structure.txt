@@ -4,7 +4,7 @@ github.com/highfivelabs/aso-extensions/apis/arm/education/v20211201preview/arm
 Lab_STATUS: Object (5 properties)
 ├── Id: *string
 ├── Name: *string
-├── Properties: *Object (10 properties)
+├── Properties: *Object (9 properties)
 │   ├── BudgetPerStudent: *Object (2 properties)
 │   │   ├── Currency: *string
 │   │   └── Value: *float64
@@ -12,7 +12,6 @@ Lab_STATUS: Object (5 properties)
 │   ├── DisplayName: *string
 │   ├── EffectiveDate: *string
 │   ├── ExpirationDate: *string
-│   ├── InvitationCode: *string
 │   ├── MaxStudentCount: *float64
 │   ├── Status: *Enum (3 values)
 │   │   ├── "Active"

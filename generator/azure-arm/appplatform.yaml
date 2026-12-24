@@ -435,7 +435,10 @@ groupModelConfiguration:
     Spring_ServiceRegistry:
       $exportAs: SpringServiceRegistry
       $supportedFrom: v0.1.0
-    # A build of an uploaded source by the build service (f168).
+    # A build of an uploaded source by the build service (f168). Not created once,
+    # as a Container Apps build is: Azure's PUT is "create or update", and a new
+    # relativePath on the same build is how a changed source is built. The
+    # controller sends a PUT only when the object and Azure differ.
     Spring_BuildServices_Build:
       $exportAs: SpringBuildServicesBuild
       $supportedFrom: v0.1.0
