@@ -24,3 +24,6 @@ Microsoft.Cache/redisEnterprise/migrations
 Microsoft.DBforMySQL/flexibleServers/backups
 Microsoft.DBforMySQL/flexibleServers/backupsV2
 Microsoft.DBforPostgreSQL/flexibleServers/backups
+# Making a rollout starts it, and another PUT could start it again (docs/plan.md f152).
+Microsoft.ProviderHub/providerRegistrations/customRollouts
+Microsoft.ProviderHub/providerRegistrations/defaultRollouts

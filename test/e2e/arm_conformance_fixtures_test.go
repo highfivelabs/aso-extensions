@@ -1162,6 +1162,9 @@ func init() {
 	f["dbformysql.azure.hfl.dev/FlexibleServersBackup"] = conformanceFixture{once: true}
 	f["dbformysql.azure.hfl.dev/FlexibleServersBackupsV2"] = conformanceFixture{once: true}
 	f["dbforpostgresql.azure.hfl.dev/FlexibleServersBackup"] = conformanceFixture{once: true}
+	// Making a rollout starts it (f152).
+	f["providerhub.azure.hfl.dev/ProviderRegistrationsCustomRollout"] = conformanceFixture{once: true}
+	f["providerhub.azure.hfl.dev/ProviderRegistrationsDefaultRollout"] = conformanceFixture{once: true}
 	// Kinds whose ARM ID holds a name read from the spec, required for that
 	// (f144, generator/fixed-segments.txt).
 	inPath := func(names map[string]any) conformanceFixture {
