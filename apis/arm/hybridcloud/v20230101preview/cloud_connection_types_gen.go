@@ -283,10 +283,7 @@ type CloudConnection_Spec struct {
 	RemoteResourceId *string `json:"remoteResourceId,omitempty"`
 
 	// SharedKey: Shared key of the cloud connection.
-	SharedKey *string `json:"sharedKey,omitempty" optionalSecretPair:"SharedKey"`
-
-	// SharedKeyFromSecret: Shared key of the cloud connection.
-	SharedKeyFromSecret *genruntime.SecretReference `json:"sharedKeyFromSecret,omitempty" optionalSecretPair:"SharedKey"`
+	SharedKey *genruntime.SecretReference `json:"sharedKey,omitempty"`
 
 	// Tags: Resource tags.
 	Tags map[string]string `json:"tags,omitempty"`
@@ -317,7 +314,6 @@ func (connection *CloudConnection_Spec) ConvertToARM(resolved genruntime.Convert
 	if connection.CloudConnector != nil ||
 		connection.RemoteResourceId != nil ||
 		connection.SharedKey != nil ||
-		connection.SharedKeyFromSecret != nil ||
 		connection.VirtualHub != nil {
 		result.Properties = &arm.CloudConnectionProperties{}
 	}
@@ -334,11 +330,7 @@ func (connection *CloudConnection_Spec) ConvertToARM(resolved genruntime.Convert
 		result.Properties.RemoteResourceId = &remoteResourceId
 	}
 	if connection.SharedKey != nil {
-		sharedKey := *connection.SharedKey
-		result.Properties.SharedKey = &sharedKey
-	}
-	if connection.SharedKeyFromSecret != nil {
-		sharedKeySecret, err := resolved.ResolvedSecrets.Lookup(*connection.SharedKeyFromSecret)
+		sharedKeySecret, err := resolved.ResolvedSecrets.Lookup(*connection.SharedKey)
 		if err != nil {
 			return nil, eris.Wrap(err, "looking up secret for property SharedKey")
 		}
@@ -416,16 +408,7 @@ func (connection *CloudConnection_Spec) PopulateFromARM(owner genruntime.Arbitra
 		}
 	}
 
-	// Set property "SharedKey":
-	// copying flattened property:
-	if typedInput.Properties != nil {
-		if typedInput.Properties.SharedKey != nil {
-			sharedKey := *typedInput.Properties.SharedKey
-			connection.SharedKey = &sharedKey
-		}
-	}
-
-	// no assignment for property "SharedKeyFromSecret"
+	// no assignment for property "SharedKey"
 
 	// Set property "Tags":
 	if typedInput.Tags != nil {
@@ -548,14 +531,11 @@ func (connection *CloudConnection_Spec) AssignProperties_From_CloudConnection_Sp
 	connection.RemoteResourceId = genruntime.ClonePointerToString(source.RemoteResourceId)
 
 	// SharedKey
-	connection.SharedKey = genruntime.ClonePointerToString(source.SharedKey)
-
-	// SharedKeyFromSecret
-	if source.SharedKeyFromSecret != nil {
-		sharedKeyFromSecret := source.SharedKeyFromSecret.Copy()
-		connection.SharedKeyFromSecret = &sharedKeyFromSecret
+	if source.SharedKey != nil {
+		sharedKey := source.SharedKey.Copy()
+		connection.SharedKey = &sharedKey
 	} else {
-		connection.SharedKeyFromSecret = nil
+		connection.SharedKey = nil
 	}
 
 	// Tags
@@ -627,14 +607,11 @@ func (connection *CloudConnection_Spec) AssignProperties_To_CloudConnection_Spec
 	destination.RemoteResourceId = genruntime.ClonePointerToString(connection.RemoteResourceId)
 
 	// SharedKey
-	destination.SharedKey = genruntime.ClonePointerToString(connection.SharedKey)
-
-	// SharedKeyFromSecret
-	if connection.SharedKeyFromSecret != nil {
-		sharedKeyFromSecret := connection.SharedKeyFromSecret.Copy()
-		destination.SharedKeyFromSecret = &sharedKeyFromSecret
+	if connection.SharedKey != nil {
+		sharedKey := connection.SharedKey.Copy()
+		destination.SharedKey = &sharedKey
 	} else {
-		destination.SharedKeyFromSecret = nil
+		destination.SharedKey = nil
 	}
 
 	// Tags

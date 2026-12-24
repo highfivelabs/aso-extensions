@@ -6,7 +6,7 @@ APIVersion: Enum (1 value)
 
 ThroughputPool: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
-├── Spec: Object (9 properties)
+├── Spec: Object (8 properties)
 │   ├── AzureName: string
 │   ├── Location: *string
 │   ├── MaxThroughput: *int
@@ -17,7 +17,6 @@ ThroughputPool: Resource
 │   ├── OriginalVersion: string
 │   ├── Owner: *genruntime.KnownResourceReference
 │   ├── PropertyBag: genruntime.PropertyBag
-│   ├── ProvisioningState: *string
 │   └── Tags: map[string]string
 └── Status: Object (10 properties)
     ├── Conditions: conditions.Condition[]
@@ -40,7 +39,7 @@ ThroughputPool: Resource
 
 ThroughputPoolsThroughputPoolAccount: Resource
 ├── Owner: documentdb/v20250501preview.ThroughputPool
-├── Spec: Object (8 properties)
+├── Spec: Object (7 properties)
 │   ├── AccountLocation: *string
 │   ├── AccountResourceIdentifierReference: *genruntime.ResourceReference
 │   ├── AzureName: string
@@ -50,8 +49,7 @@ ThroughputPoolsThroughputPoolAccount: Resource
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── OriginalVersion: string
 │   ├── Owner: *genruntime.KnownResourceReference
-│   ├── PropertyBag: genruntime.PropertyBag
-│   └── ProvisioningState: *string
+│   └── PropertyBag: genruntime.PropertyBag
 └── Status: Object (10 properties)
     ├── AccountInstanceId: *string
     ├── AccountLocation: *string

@@ -271,7 +271,6 @@
 | ThroughputSettingsGetProperties_STATUS                                    |           | v20240815 |                  |           |           |
 | ThroughputSettingsResource                                                |           | v20240815 |                  |           |           |
 | ThroughputSettingsUpdateProperties                                        |           | v20240815 |                  |           |           |
-| ThroughputpoolProvisioningState                                           |           |           | v20250501preview |           |           |
 | ThroughputpoolProvisioningState_STATUS                                    |           |           | v20250501preview |           |           |
 | UniqueKey                                                                 |           | v20240815 |                  |           |           |
 | UniqueKeyPolicy                                                           |           | v20240815 |                  |           |           |
