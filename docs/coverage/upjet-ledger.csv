@@ -45,6 +45,7 @@ apimanagement.azure.hfl.dev/Cache,Microsoft.ApiManagement/service/caches,conform
 apimanagement.azure.hfl.dev/Documentation,Microsoft.ApiManagement/service/documentations,conformance,,no Upjet resource,,,,,,,,
 apimanagement.azure.hfl.dev/Gateway,Microsoft.ApiManagement/gateways,conformance,,no Upjet resource,,,,,,,,
 apimanagement.azure.hfl.dev/GatewayConfigConnection,Microsoft.ApiManagement/gateways/configConnections,kind test (TestAPIManagementLinksAndGateways),,no Upjet resource,,,,,,,,
+apimanagement.azure.hfl.dev/GatewaysHostnameBinding,Microsoft.ApiManagement/gateways/hostnameBindings,conformance,,no Upjet resource,,,,,,,,
 apimanagement.azure.hfl.dev/GlobalSchema,Microsoft.ApiManagement/service/schemas,conformance,azurerm_api_management_global_schema,true,0,2,0,0,0,1,0,agrees
 apimanagement.azure.hfl.dev/IdentityProvider,Microsoft.ApiManagement/service/identityProviders,conformance,azurerm_api_management_identity_provider_aad;azurerm_api_management_identity_provider_aadb2c,true;false,0,2,0,0,0,1,1,n/a (provider)
 apimanagement.azure.hfl.dev/OpenIdConnectProvider,Microsoft.ApiManagement/service/openidConnectProviders,conformance,azurerm_api_management_openid_connect_provider,true,0,2,0,0,0,1,1,agrees
@@ -57,6 +58,9 @@ apimanagement.azure.hfl.dev/ProductWiki,Microsoft.ApiManagement/service/products
 apimanagement.azure.hfl.dev/ServiceApisIssue,Microsoft.ApiManagement/service/apis/issues,conformance,,no Upjet resource,,,,,,,,
 apimanagement.azure.hfl.dev/ServiceApisIssuesAttachment,Microsoft.ApiManagement/service/apis/issues/attachments,conformance,,no Upjet resource,,,,,,,,
 apimanagement.azure.hfl.dev/ServiceApisIssuesComment,Microsoft.ApiManagement/service/apis/issues/comments,conformance,,no Upjet resource,,,,,,,,
+apimanagement.azure.hfl.dev/ServiceApisTool,Microsoft.ApiManagement/service/apis/tools,conformance,,no Upjet resource,,,,,,,,
+apimanagement.azure.hfl.dev/ServiceClientApplication,Microsoft.ApiManagement/service/clientApplications,conformance,,no Upjet resource,,,,,,,,
+apimanagement.azure.hfl.dev/ServiceClientApplicationsProductLink,Microsoft.ApiManagement/service/clientApplications/productLinks,conformance,,no Upjet resource,,,,,,,,
 apimanagement.azure.hfl.dev/ServiceContentType,Microsoft.ApiManagement/service/contentTypes,conformance,,no Upjet resource,,,,,,,,
 apimanagement.azure.hfl.dev/ServiceContentTypesContentItem,Microsoft.ApiManagement/service/contentTypes/contentItems,conformance,,no Upjet resource,,,,,,,,
 apimanagement.azure.hfl.dev/ServiceGroupsUser,Microsoft.ApiManagement/service/groups/users,conformance,,no Upjet resource,,,,,,,,
@@ -171,6 +175,7 @@ authorization.azure.hfl.dev/PolicyExemption,Microsoft.Authorization/policyExempt
 authorization.azure.hfl.dev/PolicySetDefinition,Microsoft.Authorization/policySetDefinitions,kind test (TestAzurePolicy),azurerm_management_group_policy_set_definition;azurerm_policy_set_definition,true,0,1,0,0,0,3,0,n/a (custom)
 authorization.azure.hfl.dev/PolicySetDefinitionsVersion,Microsoft.Authorization/policySetDefinitions/versions,conformance,,no Upjet resource,,,,,,,,
 authorization.azure.hfl.dev/PolicyVariable,Microsoft.Authorization/variables,conformance,,no Upjet resource,,,,,,,,
+authorization.azure.hfl.dev/PolicyVariablesValue,Microsoft.Authorization/variables/values,conformance,,no Upjet resource,,,,,,,,
 authorization.azure.hfl.dev/PrivateLinkAssociation,Microsoft.Authorization/privateLinkAssociations,conformance,,no Upjet resource,,,,,,,,
 authorization.azure.hfl.dev/ResourceManagementPrivateLink,Microsoft.Authorization/resourceManagementPrivateLinks,conformance,,no Upjet resource,,,,,,,,
 authorization.azure.hfl.dev/RoleAssignmentScheduleRequest,Microsoft.Authorization/roleAssignmentScheduleRequests,conformance,,no Upjet resource,,,,,,,,
@@ -416,10 +421,17 @@ containerregistry.azure.hfl.dev/RegistriesScopeMap,Microsoft.ContainerRegistry/r
 containerregistry.azure.hfl.dev/RegistriesTask,Microsoft.ContainerRegistry/registries/tasks,conformance,,no Upjet resource,,,,,,,,
 containerregistry.azure.hfl.dev/RegistriesToken,Microsoft.ContainerRegistry/registries/tokens,conformance,azurerm_container_registry_token,true,1,2,0,0,0,1,0,agrees
 containerregistry.azure.hfl.dev/RegistriesWebhook,Microsoft.ContainerRegistry/registries/webhooks,conformance,azurerm_container_registry_webhook,true,0,2,0,0,0,1,1,agrees (case)
+containerservice.azure.hfl.dev/AiManager,Microsoft.ContainerService/aiManagers,conformance,,no Upjet resource,,,,,,,,
+containerservice.azure.hfl.dev/AiManagersCustomAIModel,Microsoft.ContainerService/aiManagers/customAIModels,conformance,,no Upjet resource,,,,,,,,
+containerservice.azure.hfl.dev/AiManagersModelSource,Microsoft.ContainerService/aiManagers/modelSources,conformance,,no Upjet resource,,,,,,,,
+containerservice.azure.hfl.dev/AiManagersNamespace,Microsoft.ContainerService/aiManagers/namespaces,conformance,,no Upjet resource,,,,,,,,
+containerservice.azure.hfl.dev/AiManagersNamespacesModelDeployment,Microsoft.ContainerService/aiManagers/namespaces/modelDeployments,conformance,,no Upjet resource,,,,,,,,
 containerservice.azure.hfl.dev/DeploymentSafeguard,Microsoft.ContainerService/deploymentSafeguards,conformance,,no Upjet resource,,,,,,,,
 containerservice.azure.hfl.dev/FleetsManagedNamespace,Microsoft.ContainerService/fleets/managedNamespaces,conformance,,no Upjet resource,,,,,,,,
 containerservice.azure.hfl.dev/ManagedClustersManagedNamespace,Microsoft.ContainerService/managedClusters/managedNamespaces,conformance,,no Upjet resource,,,,,,,,
 containerservice.azure.hfl.dev/ManagedClustersPrivateEndpointConnection,Microsoft.ContainerService/managedClusters/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+containerservice.azure.hfl.dev/NodeCustomization,Microsoft.ContainerService/nodeCustomizations,conformance,,no Upjet resource,,,,,,,,
+containerservice.azure.hfl.dev/PreparedImageSpecification,Microsoft.ContainerService/preparedImageSpecifications,conformance,,no Upjet resource,,,,,,,,
 containerservice.azure.hfl.dev/Snapshot,Microsoft.ContainerService/snapshots,conformance,,no Upjet resource,,,,,,,,
 costmanagement.azure.hfl.dev/Budget,Microsoft.CostManagement/budgets,conformance,,no Upjet resource,,,,,,,,
 costmanagement.azure.hfl.dev/CostAllocationRule,Microsoft.CostManagement/costAllocationRules,conformance,,no Upjet resource,,,,,,,,
@@ -675,6 +687,8 @@ documentdb.azure.hfl.dev/FleetsFleetspace,Microsoft.DocumentDB/fleets/fleetspace
 documentdb.azure.hfl.dev/FleetsFleetspacesFleetspaceAccount,Microsoft.DocumentDB/fleets/fleetspaces/fleetspaceAccounts,conformance,,no Upjet resource,,,,,,,,
 documentdb.azure.hfl.dev/MongoClustersPrivateEndpointConnection,Microsoft.DocumentDB/mongoClusters/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 documentdb.azure.hfl.dev/MongoClustersUser,Microsoft.DocumentDB/mongoClusters/users,conformance,,no Upjet resource,,,,,,,,
+documentdb.azure.hfl.dev/ThroughputPool,Microsoft.DocumentDB/throughputPools,conformance,,no Upjet resource,,,,,,,,
+documentdb.azure.hfl.dev/ThroughputPoolsThroughputPoolAccount,Microsoft.DocumentDB/throughputPools/throughputPoolAccounts,conformance,,no Upjet resource,,,,,,,,
 domainregistration.azure.hfl.dev/Domain,Microsoft.DomainRegistration/domains,conformance,,no Upjet resource,,,,,,,,
 domainregistration.azure.hfl.dev/DomainsDomainOwnershipIdentifier,Microsoft.DomainRegistration/domains/domainOwnershipIdentifiers,conformance,,no Upjet resource,,,,,,,,
 durabletask.azure.hfl.dev/Scheduler,Microsoft.DurableTask/schedulers,conformance,,no Upjet resource,,,,,,,,
@@ -1066,12 +1080,18 @@ network.azure.hfl.dev/NetworkWatchersPacketCapture,Microsoft.Network/networkWatc
 network.azure.hfl.dev/P2sVpnGateway,Microsoft.Network/p2svpnGateways,kind test (TestVPNGateway),azurerm_point_to_site_vpn_gateway,true,2,1,0,0,0,1,0,agrees (case)
 network.azure.hfl.dev/PrivateDnsZonesSOARecord,Microsoft.Network/privateDnsZones/SOA,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/PrivateLinkServicesPrivateEndpointConnection,Microsoft.Network/privateLinkServices/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+network.azure.hfl.dev/PrivateTrafficManagerProfile,Microsoft.Network/privateTrafficManagerProfiles,conformance,,no Upjet resource,,,,,,,,
+network.azure.hfl.dev/PrivateTrafficManagerProfilesEndpoint,Microsoft.Network/privateTrafficManagerProfiles/endpoints,conformance,,no Upjet resource,,,,,,,,
+network.azure.hfl.dev/PrivateTrafficManagerProfilesHealthPolicy,Microsoft.Network/privateTrafficManagerProfiles/healthPolicies,conformance,,no Upjet resource,,,,,,,,
+network.azure.hfl.dev/PrivateTrafficManagerProfilesProbingGateway,Microsoft.Network/privateTrafficManagerProfiles/probingGateways,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/RouteFilter,Microsoft.Network/routeFilters,conformance,azurerm_route_filter,true,0,1,0,0,0,1,0,agrees
 network.azure.hfl.dev/RouteFiltersRouteFilterRule,Microsoft.Network/routeFilters/routeFilterRules,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/SecurityPartnerProvider,Microsoft.Network/securityPartnerProviders,conformance,azurerm_virtual_hub_security_partner_provider,true,1,1,0,0,0,1,1,agrees
 network.azure.hfl.dev/ServiceEndpointPoliciesServiceEndpointPolicyDefinition,Microsoft.Network/serviceEndpointPolicies/serviceEndpointPolicyDefinitions,kind test (TestNetworkFilters),,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/ServiceEndpointPolicy,Microsoft.Network/serviceEndpointPolicies,conformance,azurerm_subnet_service_endpoint_storage_policy,true,0,2,0,0,0,1,0,agrees
 network.azure.hfl.dev/ServiceGateway,Microsoft.Network/serviceGateways,conformance,,no Upjet resource,,,,,,,,
+network.azure.hfl.dev/TopologyMap,Microsoft.Network/topologyMaps,conformance,,no Upjet resource,,,,,,,,
+network.azure.hfl.dev/TopologyMapsSite,Microsoft.Network/topologyMaps/sites,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/TrafficManagerUserMetricsKey,Microsoft.Network/trafficManagerUserMetricsKeys,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/VirtualHub,Microsoft.Network/virtualHubs,conformance,azurerm_route_server;azurerm_virtual_hub,true,1,2,0,0,2,2,2,agrees
 network.azure.hfl.dev/VirtualHubsBgpConnection,Microsoft.Network/virtualHubs/bgpConnections,conformance,azurerm_route_server_bgp_connection,true,0,1,0,0,0,1,1,n/a (no provider path)

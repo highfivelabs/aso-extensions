@@ -145,6 +145,14 @@ PrivateDnsZonesSOARecordExtension: Object (0 properties)
 
 PrivateLinkServicesPrivateEndpointConnectionExtension: Object (0 properties)
 
+PrivateTrafficManagerProfileExtension: Object (0 properties)
+
+PrivateTrafficManagerProfilesEndpointExtension: Object (0 properties)
+
+PrivateTrafficManagerProfilesHealthPolicyExtension: Object (0 properties)
+
+PrivateTrafficManagerProfilesProbingGatewayExtension: Object (0 properties)
+
 RouteFilterExtension: Object (0 properties)
 
 RouteFiltersRouteFilterRuleExtension: Object (0 properties)
@@ -156,6 +164,10 @@ ServiceEndpointPoliciesServiceEndpointPolicyDefinitionExtension: Object (0 prope
 ServiceEndpointPolicyExtension: Object (0 properties)
 
 ServiceGatewayExtension: Object (0 properties)
+
+TopologyMapExtension: Object (0 properties)
+
+TopologyMapsSiteExtension: Object (0 properties)
 
 TrafficManagerUserMetricsKeyExtension: Object (0 properties)
 

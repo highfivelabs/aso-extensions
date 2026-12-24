@@ -288,6 +288,13 @@ Not affiliated with or endorsed by Microsoft.
 | `capacity.azure.hfl.dev/v20201025` `ServiceLimit` | The limit of a resource in a region of a subscription; generated. A PUT asks Azure for a new limit, which it may refuse | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
 | `datamigration.azure.hfl.dev/v20250630` `ServersDatabaseMigration`, `ManagedInstancesDatabaseMigration`, `SqlVirtualMachinesDatabaseMigration`, `MongoDatabaseMigration` | The migration of a database into Azure SQL Database, a managed instance, SQL Server on a virtual machine, or Azure Cosmos DB or DocumentDB for MongoDB. Owned by what it moves to; generated. Making one starts it; it is sent once and takes no change, since another PUT could start it again | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
 | `billing.azure.hfl.dev/v20240401` `BillingAccountsBillingProfilesCustomersPolicy` | What a customer of a billing profile sees and may do. Named by the customer's ARM ID (`owner.armId`); generated | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
+| `containerservice.azure.hfl.dev/v20260902preview` `AiManager`, `AiManagersCustomAIModel`, `AiManagersModelSource`, `AiManagersNamespace`, `AiManagersNamespacesModelDeployment` | Models served on AKS: the manager, where models come from, a custom model, a namespace and a deployment; generated, preview API only. A model source's token comes from a Secret | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
+| `containerservice.azure.hfl.dev/v20250902preview` `NodeCustomization` | Scripts and images put into AKS nodes; generated, preview API only | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
+| `containerservice.azure.hfl.dev/v20260502preview` `PreparedImageSpecification` | An AKS node image prepared ahead; generated, preview API only | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
+| `network.azure.hfl.dev/v20261001preview` `PrivateTrafficManagerProfile`, `PrivateTrafficManagerProfilesEndpoint`, `PrivateTrafficManagerProfilesHealthPolicy`, `PrivateTrafficManagerProfilesProbingGateway`, `TopologyMap`, `TopologyMapsSite` | Traffic Manager for private networks; generated, preview API only | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
+| `apimanagement.azure.hfl.dev/v20250901preview` `GatewaysHostnameBinding`, `ServiceApisTool`, `ServiceClientApplication`, `ServiceClientApplicationsProductLink` | A workspace gateway's host names, the tools of an MCP server, and client applications with their products. Owned by our `Gateway` or ASO's `Service` or `Api`; generated, preview API only | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
+| `documentdb.azure.hfl.dev/v20250501preview` `ThroughputPool`, `ThroughputPoolsThroughputPoolAccount` | Throughput shared by Cosmos DB accounts; generated, preview API only | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
+| `authorization.azure.hfl.dev/v20241201preview` `PolicyVariablesValue` | A value of an Azure Policy variable. Owned by our `PolicyVariable`; generated, preview API only | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
 | `billing.azure.hfl.dev/v20240401` `BillingAccountsAssociatedTenant`, `BillingAccountsBillingProfile`, `BillingAccountsBillingProfilesInvoiceSection`, `BillingAccountsBillingRoleAssignment`, `BillingAccountsDepartmentsBillingRoleAssignment`, `BillingAccountsEnrollmentAccountsBillingRoleAssignment` | Billing profiles, invoice sections, associated tenants and billing role assignments. Owned by a billing account, a department or an enrollment account by ARM ID; generated | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
 | `network.azure.hfl.dev/v20260301` `CustomIpPrefix`, `DscpConfiguration`, `IpAllocation`, `VirtualNetworkAppliance`, `ServiceGateway`, `InterconnectGroup` | Ranges of your own public addresses, QoS markings, address allocations, virtual network appliances, service gateways and interconnect groups. Owned by ASO's `ResourceGroup`; generated | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
 | `costmanagement.azure.hfl.dev/v20260601` `MarkupRule`, `CostAllocationRule` | Billing markup and cost allocation rules, owned by a billing profile or a billing account by ARM ID (`owner.armId`); generated | ASO has none: not released, on `main` or in an open pull request (2026-12-23); not live-tested |
@@ -300,7 +307,7 @@ Not affiliated with or endorsed by Microsoft.
 <!-- coverage:start -->
 ![Azure coverage by attributes and by resources: official, ours beyond official, uncovered](docs/coverage/bars/_total.svg)
 
-Of the 32,589 writable attributes of the 2,424 ARM resources in the Azure REST API specs, ASO v2 covers 16.6% and our kinds cover a further 48.5%; 34.9% are in neither. Blue is ASO, green is what only we cover, grey is what neither does. Each field counts once: a definition used in several places (a subnet is in its virtual network's body and is its own resource) is counted by the definition and field, 32,589 attributes in all, where counting every path gives 43,369 ([how](docs/coverage/README.md#distinct-attributes)). The total hides what matters, so the resources are in four categories, by how much a platform team needs them (foundation: management groups, subscriptions, policy, RBAC, networking, Key Vault, identities, Log Analytics, up to a managed AKS cluster; security-adjacent: Defender, Sentinel, WAF, DDoS; application; other), and the services in three tiers ([`priority.csv`](docs/coverage/priority.csv)). The gaps in the first two, ranked, are the work queue: [`foundation.md`](docs/coverage/foundation.md).
+Of the 32,589 writable attributes of the 2,424 ARM resources in the Azure REST API specs, ASO v2 covers 16.6% and our kinds cover a further 48.9%; 34.5% are in neither. Blue is ASO, green is what only we cover, grey is what neither does. Each field counts once: a definition used in several places (a subnet is in its virtual network's body and is its own resource) is counted by the definition and field, 32,589 attributes in all, where counting every path gives 43,369 ([how](docs/coverage/README.md#distinct-attributes)). The total hides what matters, so the resources are in four categories, by how much a platform team needs them (foundation: management groups, subscriptions, policy, RBAC, networking, Key Vault, identities, Log Analytics, up to a managed AKS cluster; security-adjacent: Defender, Sentinel, WAF, DDoS; application; other), and the services in three tiers ([`priority.csv`](docs/coverage/priority.csv)). The gaps in the first two, ranked, are the work queue: [`foundation.md`](docs/coverage/foundation.md).
 
 The purple bar is Terraform's `azurerm` provider beside them, an estimate: the share of the same attributes that a writable attribute of a mapped Terraform resource matches by the lenient rule (L2, 8.2% overall), with the strict rule (L1, 7.2%) as its tick; the method and its error are in the catalog's ["Method and error"](https://github.com/highfivelabs/krm-packages/blob/13064af34996c47f1a5498bb17aca16194c4574e/docs/terraform-leverage.md#method-and-error), the data in [`inputs/terraform/`](docs/coverage/inputs/terraform/), pinned at krm-packages `13064af34996`. `azapi` is not a bar: it takes any ARM type with a free-form body, so it covers everything by construction and no attribute as a typed schema.
 
@@ -308,18 +315,18 @@ The purple bar is Terraform's `azurerm` provider beside them, an estimate: the s
 
 | Category | Services | Resources | Official | Ours beyond | Uncovered | Terraform (estimate) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| platform-foundation | 18 | 246 | 47.3% | 44.9% | 7.8% | ~18.7% |
+| platform-foundation | 18 | 246 | 47.3% | 45.0% | 7.7% | ~18.7% |
 | security-adjacent | 7 | 93 | 9.0% | 83.8% | 7.2% | ~11.1% |
-| application | 35 | 823 | 38.3% | 44.6% | 17.1% | ~11.3% |
-| other | 230 | 1,262 | 0.6% | 49.3% | 50.1% | ~3.9% |
+| application | 35 | 823 | 38.3% | 45.0% | 16.7% | ~11.3% |
+| other | 230 | 1,262 | 0.6% | 49.7% | 49.7% | ~3.9% |
 
 ![Coverage by tier](docs/coverage/bars/_tiers.svg)
 
 | Tier | Services | Official | Ours beyond | Uncovered | Terraform (estimate) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | 17 | 45.4% | 41.3% | 13.3% | ~13.8% |
-| 2 | 18 | 32.6% | 53.9% | 13.5% | ~8.2% |
-| 3 | 245 | 6.7% | 48.5% | 44.8% | ~6.6% |
+| 1 | 17 | 45.4% | 43.5% | 11.1% | ~13.8% |
+| 2 | 18 | 32.6% | 54.0% | 13.4% | ~8.2% |
+| 3 | 245 | 6.7% | 48.6% | 44.8% | ~6.6% |
 
 By service, tier first and then attributes covered (every tier 1 and 2 service, and any other with coverage; the category is the service's default, some resources differ); method, caveats and the data (service, resource and attribute level) are in [`docs/coverage/`](docs/coverage/README.md), all services in [`services.csv`](docs/coverage/services.csv).
 
@@ -327,19 +334,19 @@ By service, tier first and then attributes covered (every tier 1 and 2 service, 
 | ---: | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 | `Microsoft.Management` | platform-foundation | ![Microsoft.Management](docs/coverage/bars/Microsoft.Management.svg) | 0.0% | 100.0% | 0.0% | 9 | 9 | ~11.1% |
 | 1 | `Microsoft.Subscription` | platform-foundation | ![Microsoft.Subscription](docs/coverage/bars/Microsoft.Subscription.svg) | 60.0% | 20.0% | 20.0% | 15 | 15 | ~13.3% |
-| 1 | `Microsoft.Authorization` | platform-foundation | ![Microsoft.Authorization](docs/coverage/bars/Microsoft.Authorization.svg) | 8.1% | 81.6% | 10.3% | 185 | 254 | ~25.2% |
+| 1 | `Microsoft.Authorization` | platform-foundation | ![Microsoft.Authorization](docs/coverage/bars/Microsoft.Authorization.svg) | 8.1% | 82.7% | 9.2% | 185 | 254 | ~25.2% |
 | 1 | `Microsoft.PolicyInsights` | platform-foundation | ![Microsoft.PolicyInsights](docs/coverage/bars/Microsoft.PolicyInsights.svg) | 0.0% | 94.4% | 5.6% | 18 | 18 | ~27.8% |
 | 1 | `Microsoft.Resources` | platform-foundation | ![Microsoft.Resources](docs/coverage/bars/Microsoft.Resources.svg) | 2.5% | 66.9% | 30.6% | 121 | 144 | ~12.5% |
 | 1 | `Microsoft.Consumption` | platform-foundation | ![Microsoft.Consumption](docs/coverage/bars/Microsoft.Consumption.svg) | 0.0% | 100.0% | 0.0% | 26 | 26 | ~92.3% |
 | 1 | `Microsoft.CostManagement` | platform-foundation | ![Microsoft.CostManagement](docs/coverage/bars/Microsoft.CostManagement.svg) | 0.0% | 99.2% | 0.8% | 127 | 127 | ~27.6% |
 | 1 | `Microsoft.Insights` | platform-foundation | ![Microsoft.Insights](docs/coverage/bars/Microsoft.Insights.svg) | 73.5% | 17.6% | 8.8% | 544 | 552 | ~33.3% |
-| 1 | `Microsoft.Network` | platform-foundation | ![Microsoft.Network](docs/coverage/bars/Microsoft.Network.svg) | 45.4% | 43.5% | 11.2% | 2101 | 5326 | ~9.0% |
+| 1 | `Microsoft.Network` | platform-foundation | ![Microsoft.Network](docs/coverage/bars/Microsoft.Network.svg) | 45.4% | 45.7% | 8.9% | 2101 | 5326 | ~9.0% |
 | 1 | `Microsoft.KeyVault` | platform-foundation | ![Microsoft.KeyVault](docs/coverage/bars/Microsoft.KeyVault.svg) | 43.0% | 49.0% | 8.0% | 100 | 107 | ~20.2% |
 | 1 | `Microsoft.ManagedIdentity` | platform-foundation | ![Microsoft.ManagedIdentity](docs/coverage/bars/Microsoft.ManagedIdentity.svg) | 83.3% | 16.7% | 0.0% | 6 | 6 | ~100.0% |
 | 1 | `Microsoft.OperationalInsights` | platform-foundation | ![Microsoft.OperationalInsights](docs/coverage/bars/Microsoft.OperationalInsights.svg) | 16.4% | 68.9% | 14.8% | 122 | 122 | ~18.0% |
 | 1 | `Microsoft.OperationsManagement` | platform-foundation | ![Microsoft.OperationsManagement](docs/coverage/bars/Microsoft.OperationsManagement.svg) | 0.0% | 100.0% | 0.0% | 17 | 17 | ~35.3% |
 | 1 | `Microsoft.Monitor` | platform-foundation | ![Microsoft.Monitor](docs/coverage/bars/Microsoft.Monitor.svg) | 2.7% | 59.1% | 38.2% | 110 | 138 | ~1.4% |
-| 1 | `Microsoft.ContainerService` | platform-foundation | ![Microsoft.ContainerService](docs/coverage/bars/Microsoft.ContainerService.svg) | 67.6% | 8.1% | 24.3% | 593 | 682 | ~19.4% |
+| 1 | `Microsoft.ContainerService` | platform-foundation | ![Microsoft.ContainerService](docs/coverage/bars/Microsoft.ContainerService.svg) | 67.6% | 15.9% | 16.5% | 593 | 682 | ~19.4% |
 | 1 | `Microsoft.KubernetesConfiguration` | platform-foundation | ![Microsoft.KubernetesConfiguration](docs/coverage/bars/Microsoft.KubernetesConfiguration.svg) | 73.0% | 13.9% | 13.1% | 122 | 122 | ~31.1% |
 | 1 | `Microsoft.ContainerRegistry` | platform-foundation | ![Microsoft.ContainerRegistry](docs/coverage/bars/Microsoft.ContainerRegistry.svg) | 25.8% | 71.1% | 3.1% | 128 | 128 | ~25.0% |
 
@@ -356,7 +363,7 @@ By service, tier first and then attributes covered (every tier 1 and 2 service, 
 | 2 | `Microsoft.Web` | application | ![Microsoft.Web](docs/coverage/bars/Microsoft.Web.svg) | 33.5% | 38.9% | 27.5% | 933 | 1932 | ~1.1% |
 | 2 | `Microsoft.App` | application | ![Microsoft.App](docs/coverage/bars/Microsoft.App.svg) | 49.3% | 39.0% | 11.6% | 525 | 616 | ~10.6% |
 | 2 | `Microsoft.Sql` | application | ![Microsoft.Sql](docs/coverage/bars/Microsoft.Sql.svg) | 46.4% | 42.0% | 11.6% | 481 | 539 | ~17.6% |
-| 2 | `Microsoft.DocumentDB` | application | ![Microsoft.DocumentDB](docs/coverage/bars/Microsoft.DocumentDB.svg) | 49.5% | 28.1% | 22.4% | 469 | 554 | ~4.2% |
+| 2 | `Microsoft.DocumentDB` | application | ![Microsoft.DocumentDB](docs/coverage/bars/Microsoft.DocumentDB.svg) | 49.5% | 29.2% | 21.3% | 469 | 554 | ~4.2% |
 | 2 | `Microsoft.DBforPostgreSQL` | application | ![Microsoft.DBforPostgreSQL](docs/coverage/bars/Microsoft.DBforPostgreSQL.svg) | 41.8% | 44.0% | 14.2% | 134 | 135 | ~8.3% |
 | 2 | `Microsoft.CognitiveServices` | application | ![Microsoft.CognitiveServices](docs/coverage/bars/Microsoft.CognitiveServices.svg) | 31.4% | 64.5% | 4.1% | 242 | 338 | ~14.8% |
 | 2 | `Microsoft.Cache` | application | ![Microsoft.Cache](docs/coverage/bars/Microsoft.Cache.svg) | 80.4% | 11.3% | 8.2% | 97 | 97 | ~34.0% |
@@ -375,7 +382,7 @@ By service, tier first and then attributes covered (every tier 1 and 2 service, 
 | 3 | `Microsoft.ServiceBus` | application | ![Microsoft.ServiceBus](docs/coverage/bars/Microsoft.ServiceBus.svg) | 72.0% | 13.1% | 15.0% | 107 | 113 | ~37.2% |
 | 3 | `Microsoft.EventHub` | application | ![Microsoft.EventHub](docs/coverage/bars/Microsoft.EventHub.svg) | 51.2% | 32.6% | 16.3% | 86 | 91 | ~17.6% |
 | 3 | `Microsoft.EventGrid` | application | ![Microsoft.EventGrid](docs/coverage/bars/Microsoft.EventGrid.svg) | 54.5% | 42.0% | 3.4% | 176 | 475 | ~13.3% |
-| 3 | `Microsoft.ApiManagement` | application | ![Microsoft.ApiManagement](docs/coverage/bars/Microsoft.ApiManagement.svg) | 39.3% | 53.2% | 7.5% | 562 | 1078 | ~43.7% |
+| 3 | `Microsoft.ApiManagement` | application | ![Microsoft.ApiManagement](docs/coverage/bars/Microsoft.ApiManagement.svg) | 39.3% | 55.0% | 5.7% | 562 | 1078 | ~43.7% |
 | 3 | `Microsoft.Cdn` | application | ![Microsoft.Cdn](docs/coverage/bars/Microsoft.Cdn.svg) | 58.1% | 21.9% | 20.0% | 210 | 250 | ~15.2% |
 | 3 | `Microsoft.DBforMySQL` | application | ![Microsoft.DBforMySQL](docs/coverage/bars/Microsoft.DBforMySQL.svg) | 50.5% | 6.3% | 43.2% | 111 | 111 | ~22.5% |
 | 3 | `Microsoft.ContainerInstance` | application | ![Microsoft.ContainerInstance](docs/coverage/bars/Microsoft.ContainerInstance.svg) | 51.9% | 40.7% | 7.4% | 162 | 297 | ~16.8% |
@@ -543,7 +550,7 @@ resource and whether its maintainers tested it); the Upjet facts and what
 they found are in [docs/coverage/README.md, "Upjet"](docs/coverage/README.md#upjet).
 
 <!-- upjet-summary:start -->
-313 of our 1578 kinds have an Upjet resource (64 of them untested by Upjet's maintainers); 93 Upjet hand examples run on the fake cloud for 86 kinds; 91 of Upjet's references on our kinds are references here and 342 are the owner, 2 are strings here (0 kept on purpose); 30 resources Upjet has are served neither by ASO nor here ([`upjet-gaps.csv`](docs/coverage/upjet-gaps.csv)).
+313 of our 1598 kinds have an Upjet resource (64 of them untested by Upjet's maintainers); 93 Upjet hand examples run on the fake cloud for 86 kinds; 91 of Upjet's references on our kinds are references here and 342 are the owner, 2 are strings here (0 kept on purpose); 30 resources Upjet has are served neither by ASO nor here ([`upjet-gaps.csv`](docs/coverage/upjet-gaps.csv)).
 <!-- upjet-summary:end -->
 
 ## Where it sits

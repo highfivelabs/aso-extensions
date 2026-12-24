@@ -45,6 +45,8 @@ GatewayConfigConnectionExtension: Object (0 properties)
 
 GatewayExtension: Object (0 properties)
 
+GatewaysHostnameBindingExtension: Object (0 properties)
+
 GlobalSchemaExtension: Object (0 properties)
 
 IdentityProviderExtension: Object (0 properties)
@@ -68,6 +70,12 @@ ServiceApisIssueExtension: Object (0 properties)
 ServiceApisIssuesAttachmentExtension: Object (0 properties)
 
 ServiceApisIssuesCommentExtension: Object (0 properties)
+
+ServiceApisToolExtension: Object (0 properties)
+
+ServiceClientApplicationExtension: Object (0 properties)
+
+ServiceClientApplicationsProductLinkExtension: Object (0 properties)
 
 ServiceContentTypeExtension: Object (0 properties)
 

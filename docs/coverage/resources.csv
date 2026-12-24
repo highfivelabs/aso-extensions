@@ -65,7 +65,7 @@ Microsoft.ApiManagement,Microsoft.ApiManagement/aigateways/workspaces/telemetryE
 Microsoft.ApiManagement,Microsoft.ApiManagement/aigateways/workspaces/toolServers,83,,0,apimanagement.azure.hfl.dev/AiGatewaysWorkspacesToolServer,83,0,false,spec_api=2026-11-01; ours_api=2026-11-01,35,0,35,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/gateways,8,,0,apimanagement.azure.hfl.dev/Gateway,6,2,false,spec_api=2024-05-01; ours_api=2024-05-01,8,0,6,2
 Microsoft.ApiManagement,Microsoft.ApiManagement/gateways/configConnections,2,,0,apimanagement.azure.hfl.dev/GatewayConfigConnection,2,0,false,spec_api=2024-05-01; ours_api=2024-05-01,2,0,2,0
-Microsoft.ApiManagement,Microsoft.ApiManagement/gateways/hostnameBindings,4,,0,,0,4,false,spec_api=2025-09-01-preview; spec-preview-only,4,0,0,4
+Microsoft.ApiManagement,Microsoft.ApiManagement/gateways/hostnameBindings,4,,0,apimanagement.azure.hfl.dev/GatewaysHostnameBinding,3,1,false,spec_api=2025-09-01-preview; spec-preview-only; ours_api=2025-09-01-preview,4,0,3,1
 Microsoft.ApiManagement,Microsoft.ApiManagement/service,58,apimanagement.azure.com/Service,49,,0,9,false,spec_api=2024-05-01; official_api=2024-05-01,58,49,0,9
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/api-version-sets,5,,0,,0,5,false,spec_api=2018-01-01,5,0,0,5
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/apis,42,apimanagement.azure.com/Api,42,,0,0,false,spec_api=2024-05-01; official_api=2024-05-01,42,42,0,0
@@ -83,7 +83,7 @@ Microsoft.ApiManagement,Microsoft.ApiManagement/service/apis/resolvers/policies,
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/apis/schemas,4,,0,apimanagement.azure.hfl.dev/ApiSchema,4,0,false,spec_api=2024-05-01; ours_api=2024-05-01,4,0,4,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/apis/tagDescriptions,3,,0,apimanagement.azure.hfl.dev/ApiTagDescription,3,0,false,spec_api=2024-05-01; ours_api=2024-05-01,3,0,3,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/apis/tags,0,,0,apimanagement.azure.hfl.dev/ApiTag,0,0,false,spec_api=2024-05-01; ours_api=2024-05-01,0,0,0,0
-Microsoft.ApiManagement,Microsoft.ApiManagement/service/apis/tools,3,,0,,0,3,false,spec_api=2025-09-01-preview; spec-preview-only,3,0,0,3
+Microsoft.ApiManagement,Microsoft.ApiManagement/service/apis/tools,3,,0,apimanagement.azure.hfl.dev/ServiceApisTool,3,0,false,spec_api=2025-09-01-preview; spec-preview-only; ours_api=2025-09-01-preview,3,0,3,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/apis/wikis,1,,0,apimanagement.azure.hfl.dev/ApiWiki,1,0,false,spec_api=2024-05-01; ours_api=2024-05-01,1,0,1,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/apiVersionSets,5,apimanagement.azure.com/ApiVersionSet,5,,0,0,false,spec_api=2024-05-01; official_api=2024-05-01,5,5,0,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/authorizationProviders,5,apimanagement.azure.com/AuthorizationProvider,3,,0,2,false,spec_api=2024-05-01; official_api=2024-05-01,5,3,0,2
@@ -93,8 +93,8 @@ Microsoft.ApiManagement,Microsoft.ApiManagement/service/authorizationServers,19,
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/backends,36,apimanagement.azure.com/Backend,36,,0,0,false,spec_api=2024-05-01; official_api=2024-05-01,36,36,0,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/caches,4,,0,apimanagement.azure.hfl.dev/Cache,4,0,false,spec_api=2024-05-01; ours_api=2024-05-01,4,0,4,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/certificates,4,apimanagement.azure.com/Certificate,4,,0,0,false,spec_api=2024-05-01; official_api=2024-05-01,4,4,0,0
-Microsoft.ApiManagement,Microsoft.ApiManagement/service/clientApplications,3,,0,,0,3,false,spec_api=2025-09-01-preview; spec-preview-only,3,0,0,3
-Microsoft.ApiManagement,Microsoft.ApiManagement/service/clientApplications/productLinks,1,,0,,0,1,false,spec_api=2025-09-01-preview; spec-preview-only,1,0,0,1
+Microsoft.ApiManagement,Microsoft.ApiManagement/service/clientApplications,3,,0,apimanagement.azure.hfl.dev/ServiceClientApplication,3,0,false,spec_api=2025-09-01-preview; spec-preview-only; ours_api=2025-09-01-preview,3,0,3,0
+Microsoft.ApiManagement,Microsoft.ApiManagement/service/clientApplications/productLinks,1,,0,apimanagement.azure.hfl.dev/ServiceClientApplicationsProductLink,1,0,false,spec_api=2025-09-01-preview; spec-preview-only; ours_api=2025-09-01-preview,1,0,1,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/contentTypes,5,,0,apimanagement.azure.hfl.dev/ServiceContentType,5,0,false,spec_api=2024-05-01; ours_api=2024-05-01,5,0,5,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/contentTypes/contentItems,1,,0,apimanagement.azure.hfl.dev/ServiceContentTypesContentItem,1,0,false,spec_api=2024-05-01; ours_api=2024-05-01,1,0,1,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/diagnostics,33,apimanagement.azure.com/Diagnostic,33,,0,0,false,spec_api=2024-05-01; official_api=2024-05-01,0,0,0,0
@@ -259,7 +259,7 @@ Microsoft.Authorization,Microsoft.Authorization/roleDefinitions,8,authorization.
 Microsoft.Authorization,Microsoft.Authorization/roleEligibilityScheduleRequests,14,,0,authorization.azure.hfl.dev/RoleEligibilityScheduleRequest,14,0,false,spec_api=2020-10-01; ours_api=2020-10-01,14,0,14,0
 Microsoft.Authorization,Microsoft.Authorization/roleManagementPolicyAssignments,3,,0,authorization.azure.hfl.dev/RoleManagementPolicyAssignment,3,0,false,spec_api=2020-10-01; ours_api=2020-10-01,3,0,3,0
 Microsoft.Authorization,Microsoft.Authorization/variables,1,,0,authorization.azure.hfl.dev/PolicyVariable,1,0,false,spec_api=2024-12-01-preview; spec-preview-only; ours_api=2024-12-01-preview,1,0,1,0
-Microsoft.Authorization,Microsoft.Authorization/variables/values,2,,0,,0,2,false,spec_api=2024-12-01-preview; spec-preview-only,2,0,0,2
+Microsoft.Authorization,Microsoft.Authorization/variables/values,2,,0,authorization.azure.hfl.dev/PolicyVariablesValue,2,0,false,spec_api=2024-12-01-preview; spec-preview-only; ours_api=2024-12-01-preview,2,0,2,0
 Microsoft.Automanage,Microsoft.Automanage/configurationProfileAssignments,1,,0,automanage.azure.hfl.dev/ConfigurationProfileAssignment,1,0,false,spec_api=2022-05-04; ours_api=2022-05-04,1,0,1,0
 Microsoft.Automanage,Microsoft.Automanage/configurationProfiles,3,,0,automanage.azure.hfl.dev/ConfigurationProfile,3,0,false,spec_api=2022-05-04; ours_api=2022-05-04,3,0,3,0
 Microsoft.Automanage,Microsoft.Automanage/configurationProfiles/versions,3,,0,automanage.azure.hfl.dev/ConfigurationProfilesVersion,3,0,false,spec_api=2022-05-04; ours_api=2022-05-04,0,0,0,0
@@ -711,11 +711,11 @@ Microsoft.ContainerRegistry,Microsoft.ContainerRegistry/registries/tokens,9,,0,c
 Microsoft.ContainerRegistry,Microsoft.ContainerRegistry/registries/webhooks,7,,0,containerregistry.azure.hfl.dev/RegistriesWebhook,6,1,false,spec_api=2025-11-01; ours_api=2025-11-01,7,0,6,1
 Microsoft.ContainerRegistry.Admin,Microsoft.ContainerRegistry.Admin/locations/configurations,1,,0,,0,1,false,spec_api=2019-11-01-preview; spec-preview-only,1,0,0,1
 Microsoft.ContainerRegistry.Admin,Microsoft.ContainerRegistry.Admin/locations/quotas,2,,0,,0,2,false,spec_api=2019-11-01-preview; spec-preview-only,2,0,0,2
-Microsoft.ContainerService,Microsoft.ContainerService/aiManagers,6,,0,,0,6,false,spec_api=2026-09-02-preview; spec-preview-only,6,0,0,6
-Microsoft.ContainerService,Microsoft.ContainerService/aiManagers/customAIModels,6,,0,,0,6,false,spec_api=2026-09-02-preview; spec-preview-only,6,0,0,6
-Microsoft.ContainerService,Microsoft.ContainerService/aiManagers/modelSources,5,,0,,0,5,false,spec_api=2026-09-02-preview; spec-preview-only,5,0,0,5
-Microsoft.ContainerService,Microsoft.ContainerService/aiManagers/namespaces,2,,0,,0,2,false,spec_api=2026-09-02-preview; spec-preview-only,2,0,0,2
-Microsoft.ContainerService,Microsoft.ContainerService/aiManagers/namespaces/modelDeployments,8,,0,,0,8,false,spec_api=2026-09-02-preview; spec-preview-only,8,0,0,8
+Microsoft.ContainerService,Microsoft.ContainerService/aiManagers,6,,0,containerservice.azure.hfl.dev/AiManager,6,0,false,spec_api=2026-09-02-preview; spec-preview-only; ours_api=2026-09-02-preview,6,0,6,0
+Microsoft.ContainerService,Microsoft.ContainerService/aiManagers/customAIModels,6,,0,containerservice.azure.hfl.dev/AiManagersCustomAIModel,6,0,false,spec_api=2026-09-02-preview; spec-preview-only; ours_api=2026-09-02-preview,6,0,6,0
+Microsoft.ContainerService,Microsoft.ContainerService/aiManagers/modelSources,5,,0,containerservice.azure.hfl.dev/AiManagersModelSource,5,0,false,spec_api=2026-09-02-preview; spec-preview-only; ours_api=2026-09-02-preview,5,0,5,0
+Microsoft.ContainerService,Microsoft.ContainerService/aiManagers/namespaces,2,,0,containerservice.azure.hfl.dev/AiManagersNamespace,2,0,false,spec_api=2026-09-02-preview; spec-preview-only; ours_api=2026-09-02-preview,2,0,2,0
+Microsoft.ContainerService,Microsoft.ContainerService/aiManagers/namespaces/modelDeployments,8,,0,containerservice.azure.hfl.dev/AiManagersNamespacesModelDeployment,8,0,false,spec_api=2026-09-02-preview; spec-preview-only; ours_api=2026-09-02-preview,8,0,8,0
 Microsoft.ContainerService,Microsoft.ContainerService/containerServices,31,,0,,0,31,false,spec_api=2017-07-01,31,0,0,31
 Microsoft.ContainerService,Microsoft.ContainerService/deploymentSafeguards,3,,0,containerservice.azure.hfl.dev/DeploymentSafeguard,3,0,false,spec_api=2025-07-01; ours_api=2025-07-01,3,0,3,0
 Microsoft.ContainerService,Microsoft.ContainerService/fleets,10,containerservice.azure.com/Fleet,10,,0,0,false,spec_api=2026-06-01; official_api=2025-03-01; official-api-differs-from-spec,10,10,0,0
@@ -731,9 +731,9 @@ Microsoft.ContainerService,Microsoft.ContainerService/managedClusters/maintenanc
 Microsoft.ContainerService,Microsoft.ContainerService/managedClusters/managedNamespaces,12,,0,containerservice.azure.hfl.dev/ManagedClustersManagedNamespace,12,0,false,spec_api=2026-08-01; ours_api=2026-05-01; ours-api-differs-from-spec,12,0,12,0
 Microsoft.ContainerService,Microsoft.ContainerService/managedClusters/privateEndpointConnections,3,,0,containerservice.azure.hfl.dev/ManagedClustersPrivateEndpointConnection,3,0,false,spec_api=2026-08-01; ours_api=2026-05-01; ours-api-differs-from-spec,3,0,3,0
 Microsoft.ContainerService,Microsoft.ContainerService/managedClusters/trustedAccessRoleBindings,2,containerservice.azure.com/TrustedAccessRoleBinding,2,,0,0,false,spec_api=2026-08-01; official_api=2026-05-01; official-api-differs-from-spec,2,2,0,0
-Microsoft.ContainerService,Microsoft.ContainerService/nodeCustomizations,10,,0,,0,10,false,spec_api=2025-09-02-preview; spec-preview-only,10,0,0,10
+Microsoft.ContainerService,Microsoft.ContainerService/nodeCustomizations,10,,0,containerservice.azure.hfl.dev/NodeCustomization,9,1,false,spec_api=2025-09-02-preview; spec-preview-only; ours_api=2025-09-02-preview,10,0,9,1
 Microsoft.ContainerService,Microsoft.ContainerService/openShiftManagedClusters,28,,0,,0,28,false,spec_api=2019-04-30,28,0,0,28
-Microsoft.ContainerService,Microsoft.ContainerService/preparedImageSpecifications,10,,0,,0,10,false,spec_api=2026-05-02-preview; spec-preview-only,10,0,0,10
+Microsoft.ContainerService,Microsoft.ContainerService/preparedImageSpecifications,10,,0,containerservice.azure.hfl.dev/PreparedImageSpecification,10,0,false,spec_api=2026-05-02-preview; spec-preview-only; ours_api=2026-05-02-preview,10,0,10,0
 Microsoft.ContainerService,Microsoft.ContainerService/snapshots,4,,0,containerservice.azure.hfl.dev/Snapshot,4,0,false,spec_api=2026-08-01; ours_api=2026-05-01; ours-api-differs-from-spec,4,0,4,0
 Microsoft.ContainerStorage,Microsoft.ContainerStorage/pools,21,,0,,0,21,false,spec_api=2023-07-01-preview; spec-preview-only,17,0,0,17
 Microsoft.ContainerStorage,Microsoft.ContainerStorage/pools/snapshots,1,,0,,0,1,false,spec_api=2023-07-01-preview; spec-preview-only,1,0,0,1
@@ -1042,8 +1042,8 @@ Microsoft.DocumentDB,Microsoft.DocumentDB/mongoClusters,26,documentdb.azure.com/
 Microsoft.DocumentDB,Microsoft.DocumentDB/mongoClusters/firewallRules,2,documentdb.azure.com/FirewallRule,2,,0,0,false,spec_api=2026-06-01; official_api=2024-07-01; official-api-differs-from-spec,2,2,0,0
 Microsoft.DocumentDB,Microsoft.DocumentDB/mongoClusters/privateEndpointConnections,4,,0,documentdb.azure.hfl.dev/MongoClustersPrivateEndpointConnection,3,1,false,spec_api=2026-06-01; ours_api=2024-07-01; ours-api-differs-from-spec,4,0,3,1
 Microsoft.DocumentDB,Microsoft.DocumentDB/mongoClusters/users,4,,0,documentdb.azure.hfl.dev/MongoClustersUser,4,0,false,spec_api=2026-06-01; ours_api=2026-06-01,4,0,4,0
-Microsoft.DocumentDB,Microsoft.DocumentDB/throughputPools,3,,0,,0,3,false,spec_api=2025-05-01-preview; spec-preview-only,3,0,0,3
-Microsoft.DocumentDB,Microsoft.DocumentDB/throughputPools/throughputPoolAccounts,2,,0,,0,2,false,spec_api=2025-05-01-preview; spec-preview-only,2,0,0,2
+Microsoft.DocumentDB,Microsoft.DocumentDB/throughputPools,3,,0,documentdb.azure.hfl.dev/ThroughputPool,3,0,false,spec_api=2025-05-01-preview; spec-preview-only; ours_api=2025-05-01-preview,3,0,3,0
+Microsoft.DocumentDB,Microsoft.DocumentDB/throughputPools/throughputPoolAccounts,2,,0,documentdb.azure.hfl.dev/ThroughputPoolsThroughputPoolAccount,2,0,false,spec_api=2025-05-01-preview; spec-preview-only; ours_api=2025-05-01-preview,2,0,2,0
 Microsoft.DomainRegistration,Microsoft.DomainRegistration/domains,68,,0,domainregistration.azure.hfl.dev/Domain,68,0,false,spec_api=2024-11-01; ours_api=2024-11-01,50,0,50,0
 Microsoft.DomainRegistration,Microsoft.DomainRegistration/domains/domainOwnershipIdentifiers,2,,0,domainregistration.azure.hfl.dev/DomainsDomainOwnershipIdentifier,2,0,false,spec_api=2024-11-01; ours_api=2024-11-01,2,0,2,0
 Microsoft.DurableTask,Microsoft.DurableTask/schedulers,6,,0,durabletask.azure.hfl.dev/Scheduler,6,0,false,spec_api=2026-02-01; ours_api=2026-02-01,6,0,6,0
@@ -1656,10 +1656,10 @@ Microsoft.Network,Microsoft.Network/privateEndpoints,106,network.azure.com/Priva
 Microsoft.Network,Microsoft.Network/privateEndpoints/privateDnsZoneGroups,2,network.azure.com/PrivateEndpointsPrivateDnsZoneGroup,2,,0,0,false,spec_api=2026-03-01; official_api=2025-03-01; official-api-differs-from-spec,2,2,0,0
 Microsoft.Network,Microsoft.Network/privateLinkServices,208,network.azure.com/PrivateLinkService,207,,0,1,false,spec_api=2026-03-01; official_api=2025-03-01; official-api-differs-from-spec; embedded-child=Microsoft.Network/networkSecurityGroups/securityRules:46; embedded-child=Microsoft.Network/routeTables/routes:12; embedded-child=Microsoft.Network/serviceEndpointPolicies:20,16,16,0,0
 Microsoft.Network,Microsoft.Network/privateLinkServices/privateEndpointConnections,3,,0,network.azure.hfl.dev/PrivateLinkServicesPrivateEndpointConnection,3,0,false,spec_api=2026-03-01; ours_api=2026-03-01,3,0,3,0
-Microsoft.Network,Microsoft.Network/privateTrafficManagerProfiles,18,,0,,0,18,false,spec_api=2026-10-01-preview; spec-preview-only,18,0,0,18
-Microsoft.Network,Microsoft.Network/privateTrafficManagerProfiles/endpoints,9,,0,,0,9,false,spec_api=2026-10-01-preview; spec-preview-only,9,0,0,9
-Microsoft.Network,Microsoft.Network/privateTrafficManagerProfiles/healthPolicies,11,,0,,0,11,false,spec_api=2026-10-01-preview; spec-preview-only,11,0,0,11
-Microsoft.Network,Microsoft.Network/privateTrafficManagerProfiles/probingGateways,1,,0,,0,1,false,spec_api=2026-10-01-preview; spec-preview-only,1,0,0,1
+Microsoft.Network,Microsoft.Network/privateTrafficManagerProfiles,18,,0,network.azure.hfl.dev/PrivateTrafficManagerProfile,18,0,false,spec_api=2026-10-01-preview; spec-preview-only; ours_api=2026-10-01-preview,18,0,18,0
+Microsoft.Network,Microsoft.Network/privateTrafficManagerProfiles/endpoints,9,,0,network.azure.hfl.dev/PrivateTrafficManagerProfilesEndpoint,9,0,false,spec_api=2026-10-01-preview; spec-preview-only; ours_api=2026-10-01-preview,9,0,9,0
+Microsoft.Network,Microsoft.Network/privateTrafficManagerProfiles/healthPolicies,11,,0,network.azure.hfl.dev/PrivateTrafficManagerProfilesHealthPolicy,11,0,false,spec_api=2026-10-01-preview; spec-preview-only; ours_api=2026-10-01-preview,11,0,11,0
+Microsoft.Network,Microsoft.Network/privateTrafficManagerProfiles/probingGateways,1,,0,network.azure.hfl.dev/PrivateTrafficManagerProfilesProbingGateway,1,0,false,spec_api=2026-10-01-preview; spec-preview-only; ours_api=2026-10-01-preview,1,0,1,0
 Microsoft.Network,Microsoft.Network/publicIPAddresses,39,network.azure.com/PublicIPAddress,36,,0,3,false,spec_api=2026-03-01; official_api=2025-03-01; official-api-differs-from-spec,27,27,0,0
 Microsoft.Network,Microsoft.Network/publicIPPrefixes,26,network.azure.com/PublicIPPrefix,25,,0,1,false,spec_api=2026-03-01; official_api=2025-03-01; official-api-differs-from-spec,13,12,0,1
 Microsoft.Network,Microsoft.Network/routeFilters,8,,0,network.azure.hfl.dev/RouteFilter,2,6,false,spec_api=2026-03-01; ours_api=2026-03-01; embedded-child=Microsoft.Network/routeFilters/routeFilterRules:6,4,0,2,2
@@ -1670,8 +1670,8 @@ Microsoft.Network,Microsoft.Network/securityPartnerProviders,4,,0,network.azure.
 Microsoft.Network,Microsoft.Network/serviceEndpointPolicies,9,,0,network.azure.hfl.dev/ServiceEndpointPolicy,4,5,false,spec_api=2026-03-01; ours_api=2026-03-01; embedded-child=Microsoft.Network/serviceEndpointPolicies/serviceEndpointPolicyDefinitions:5,6,6,0,0
 Microsoft.Network,Microsoft.Network/serviceEndpointPolicies/serviceEndpointPolicyDefinitions,3,,0,network.azure.hfl.dev/ServiceEndpointPoliciesServiceEndpointPolicyDefinition,3,0,false,spec_api=2026-03-01; ours_api=2026-03-01,3,3,0,0
 Microsoft.Network,Microsoft.Network/serviceGateways,270,,0,network.azure.hfl.dev/ServiceGateway,270,0,false,spec_api=2026-03-01; ours_api=2026-03-01; embedded-child=Microsoft.Network/networkSecurityGroups/securityRules:46; embedded-child=Microsoft.Network/routeTables/routes:12; embedded-child=Microsoft.Network/serviceEndpointPolicies:20; embedded-child=Microsoft.Network/virtualNetworks/subnets:71; embedded-child=Microsoft.Network/virtualNetworks/virtualNetworkPeerings:27,10,0,10,0
-Microsoft.Network,Microsoft.Network/topologyMaps,6,,0,,0,6,false,spec_api=2026-10-01-preview; spec-preview-only,6,0,0,6
-Microsoft.Network,Microsoft.Network/topologyMaps/sites,2,,0,,0,2,false,spec_api=2026-10-01-preview; spec-preview-only,2,0,0,2
+Microsoft.Network,Microsoft.Network/topologyMaps,6,,0,network.azure.hfl.dev/TopologyMap,6,0,false,spec_api=2026-10-01-preview; spec-preview-only; ours_api=2026-10-01-preview,6,0,6,0
+Microsoft.Network,Microsoft.Network/topologyMaps/sites,2,,0,network.azure.hfl.dev/TopologyMapsSite,2,0,false,spec_api=2026-10-01-preview; spec-preview-only; ours_api=2026-10-01-preview,2,0,2,0
 Microsoft.Network,Microsoft.Network/trafficmanagerprofiles,41,network.azure.com/TrafficManagerProfile,20,,0,21,false,spec_api=2026-09-01; official_api=2022-04-01; official-api-differs-from-spec; embedded-child=Microsoft.Network/trafficmanagerprofiles/AzureEndpoints:20,24,20,0,4
 Microsoft.Network,Microsoft.Network/trafficmanagerprofiles/AzureEndpoints,17,network.azure.com/TrafficManagerProfilesAzureEndpoint,17,,0,0,false,spec_api=2026-09-01; official_api=2022-04-01; official-api-differs-from-spec,17,17,0,0
 Microsoft.Network,Microsoft.Network/trafficmanagerprofiles/ExternalEndpoints,17,network.azure.com/TrafficManagerProfilesExternalEndpoint,17,,0,0,false,spec_api=2026-09-01; official_api=2022-04-01; official-api-differs-from-spec,0,0,0,0

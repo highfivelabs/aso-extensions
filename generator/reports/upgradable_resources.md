@@ -23,9 +23,10 @@ The following resources have newer versions available in the Azure REST API spec
 
 ## authorization
 
-|      | Resource       | Available Stable | Supported Stable | Available Preview      | Supported Preview  |
-|------|----------------|------------------|------------------|------------------------|--------------------|
-| 💡    | PolicyVariable | -                | -                | **2026-01-01-preview** | 2024-12-01-preview |
+|      | Resource             | Available Stable | Supported Stable | Available Preview      | Supported Preview  |
+|------|----------------------|------------------|------------------|------------------------|--------------------|
+| 💡    | PolicyVariable       | -                | -                | **2026-01-01-preview** | 2024-12-01-preview |
+| 💡    | PolicyVariablesValue | -                | -                | **2026-01-01-preview** | 2024-12-01-preview |
 
 ## cache
 
@@ -66,11 +67,11 @@ The following resources have newer versions available in the Azure REST API spec
 
 ## containerservice
 
-|  | Resource                                 | Available Stable | Supported Stable | Available Preview | Supported Preview |
-|--|------------------------------------------|------------------|------------------|-------------------|-------------------|
-|  | ManagedClustersManagedNamespace          | 2026-06-01       | 2026-05-01       | -                 | -                 |
-|  | ManagedClustersPrivateEndpointConnection | 2026-06-01       | 2026-05-01       | -                 | -                 |
-|  | Snapshot                                 | 2026-06-01       | 2026-05-01       | -                 | -                 |
+|  | Resource                                 | Available Stable | Supported Stable | Available Preview  | Supported Preview |
+|--|------------------------------------------|------------------|------------------|--------------------|-------------------|
+|  | ManagedClustersManagedNamespace          | 2026-06-01       | 2026-05-01       | 2026-05-02-preview | -                 |
+|  | ManagedClustersPrivateEndpointConnection | 2026-06-01       | 2026-05-01       | 2026-05-02-preview | -                 |
+|  | Snapshot                                 | 2026-06-01       | 2026-05-01       | 2026-05-02-preview | -                 |
 
 ## dbforpostgresql
 
@@ -81,23 +82,23 @@ The following resources have newer versions available in the Azure REST API spec
 
 ## documentdb
 
-|      | Resource                                                  | Available Stable | Supported Stable | Available Preview | Supported Preview |
-|------|-----------------------------------------------------------|------------------|------------------|-------------------|-------------------|
-| 💡    | DatabaseAccountsCassandraKeyspace                         | **2026-03-15**   | 2024-08-15       | -                 | -                 |
-| 💡    | DatabaseAccountsCassandraKeyspacesTable                   | **2026-03-15**   | 2024-08-15       | -                 | -                 |
-| 💡    | DatabaseAccountsCassandraKeyspacesTablesThroughputSetting | **2026-03-15**   | 2024-08-15       | -                 | -                 |
-| 💡    | DatabaseAccountsCassandraKeyspacesThroughputSetting       | **2026-03-15**   | 2024-08-15       | -                 | -                 |
-| 💡    | DatabaseAccountsGremlinDatabase                           | **2026-03-15**   | 2024-08-15       | -                 | -                 |
-| 💡    | DatabaseAccountsGremlinDatabasesGraph                     | **2026-03-15**   | 2024-08-15       | -                 | -                 |
-| 💡    | DatabaseAccountsGremlinDatabasesGraphsThroughputSetting   | **2026-03-15**   | 2024-08-15       | -                 | -                 |
-| 💡    | DatabaseAccountsGremlinDatabasesThroughputSetting         | **2026-03-15**   | 2024-08-15       | -                 | -                 |
-| 💡    | DatabaseAccountsPrivateEndpointConnection                 | **2026-03-15**   | 2024-08-15       | -                 | -                 |
-| 💡    | DatabaseAccountsService                                   | **2026-03-15**   | 2024-08-15       | -                 | -                 |
-| 💡    | DatabaseAccountsSqlDatabasesClientEncryptionKey           | **2026-03-15**   | 2024-08-15       | -                 | -                 |
-| 💡    | DatabaseAccountsSqlRoleDefinition                         | **2026-03-15**   | 2024-08-15       | -                 | -                 |
-| 💡    | DatabaseAccountsTable                                     | **2026-03-15**   | 2024-08-15       | -                 | -                 |
-| 💡    | DatabaseAccountsTablesThroughputSetting                   | **2026-03-15**   | 2024-08-15       | -                 | -                 |
-| 💡    | MongoClustersPrivateEndpointConnection                    | **2026-06-01**   | 2024-07-01       | -                 | -                 |
+|      | Resource                                                  | Available Stable | Supported Stable | Available Preview  | Supported Preview |
+|------|-----------------------------------------------------------|------------------|------------------|--------------------|-------------------|
+| 💡    | DatabaseAccountsCassandraKeyspace                         | **2026-03-15**   | 2024-08-15       | 2025-05-01-preview | -                 |
+| 💡    | DatabaseAccountsCassandraKeyspacesTable                   | **2026-03-15**   | 2024-08-15       | 2025-05-01-preview | -                 |
+| 💡    | DatabaseAccountsCassandraKeyspacesTablesThroughputSetting | **2026-03-15**   | 2024-08-15       | 2025-05-01-preview | -                 |
+| 💡    | DatabaseAccountsCassandraKeyspacesThroughputSetting       | **2026-03-15**   | 2024-08-15       | 2025-05-01-preview | -                 |
+| 💡    | DatabaseAccountsGremlinDatabase                           | **2026-03-15**   | 2024-08-15       | 2025-05-01-preview | -                 |
+| 💡    | DatabaseAccountsGremlinDatabasesGraph                     | **2026-03-15**   | 2024-08-15       | 2025-05-01-preview | -                 |
+| 💡    | DatabaseAccountsGremlinDatabasesGraphsThroughputSetting   | **2026-03-15**   | 2024-08-15       | 2025-05-01-preview | -                 |
+| 💡    | DatabaseAccountsGremlinDatabasesThroughputSetting         | **2026-03-15**   | 2024-08-15       | 2025-05-01-preview | -                 |
+| 💡    | DatabaseAccountsPrivateEndpointConnection                 | **2026-03-15**   | 2024-08-15       | 2025-05-01-preview | -                 |
+| 💡    | DatabaseAccountsService                                   | **2026-03-15**   | 2024-08-15       | 2025-05-01-preview | -                 |
+| 💡    | DatabaseAccountsSqlDatabasesClientEncryptionKey           | **2026-03-15**   | 2024-08-15       | 2025-05-01-preview | -                 |
+| 💡    | DatabaseAccountsSqlRoleDefinition                         | **2026-03-15**   | 2024-08-15       | 2025-05-01-preview | -                 |
+| 💡    | DatabaseAccountsTable                                     | **2026-03-15**   | 2024-08-15       | 2025-05-01-preview | -                 |
+| 💡    | DatabaseAccountsTablesThroughputSetting                   | **2026-03-15**   | 2024-08-15       | 2025-05-01-preview | -                 |
+| 💡    | MongoClustersPrivateEndpointConnection                    | **2026-06-01**   | 2024-07-01       | -                  | -                 |
 
 ## network
 

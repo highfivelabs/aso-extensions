@@ -125,7 +125,7 @@ before what it may add, smaller first. No Azure Verified Module of the 33 read
 needs a tier 3 service (that is what tier 3 means), so the AVM column is
 replaced by whether Terraform's `azurerm` has a resource for it (the open
 source module space, `inputs/terraform/terraform-resources.csv`; a heuristic
-mapping, a tie-break only). Left out of every row: preview-only resources, the
+mapping, a tie-break only). Left out of every row: preview-only resources (**built since 2026-12-23**, `docs/plan.md` f156 on), the
 retired products (Azure Database for MySQL single server, the `servers`
 types; Batch account certificates; Logic Apps integration service
 environments), and requests that start an operation rather than describe a
@@ -205,12 +205,12 @@ Generated: every resource of the two categories, by the order of the services in
 
 | Category | Services | Resources | Attributes | Official | Ours beyond | Uncovered |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| platform-foundation | 18 | 246 | 3,147 | 47.3% | 44.9% | 7.8% |
+| platform-foundation | 18 | 246 | 3,147 | 47.3% | 45.0% | 7.7% |
 | security-adjacent | 7 | 93 | 999 | 9.0% | 83.8% | 7.2% |
-| application | 35 | 823 | 9,670 | 38.3% | 44.6% | 17.1% |
-| other | 230 | 1,262 | 18,773 | 0.6% | 49.3% | 50.1% |
+| application | 35 | 823 | 9,670 | 38.3% | 45.0% | 16.7% |
+| other | 230 | 1,262 | 18,773 | 0.6% | 49.7% | 49.7% |
 
-### platform-foundation: 246 resources (11 with no kind, 83 partly covered, 152 covered)
+### platform-foundation: 246 resources (10 with no kind, 83 partly covered, 153 covered)
 
 | # | Resource | Status | ASO | Ours | Attributes: official / ours / uncovered | Scope | Route | Size | AVMs |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- | ---: |
@@ -222,23 +222,23 @@ Generated: every resource of the two categories, by the order of the services in
 | 6 | `Microsoft.Subscription/aliases` | covered | `subscription/Alias` |  | 9 / 0 / 0 | tenant | - | - | 1 |
 | 7 | `Microsoft.Subscription/policies` | covered |  | `subscription/SubscriptionTenantPolicy` | 0 / 3 / 0 | tenant | - | - | 0 |
 | 8 | `Microsoft.Authorization/privilegedResourceFavorites` | no kind |  |  | 0 / 0 / 1 | tenant | generator, tenant or subscription owner (as ASO's Alias) | S (1) | 0 |
-| 9 | `Microsoft.Authorization/variables/values` | no kind |  |  | 0 / 0 / 2 | managementGroup,subscription | generator, arbitrary owner (several scopes, patch 0006) | S (2) | 0 |
-| 10 | `Microsoft.Authorization/roleAssignmentApprovals/stages` | no kind |  |  | 0 / 0 / 3 | extension,tenant | generator, arbitrary owner (several scopes, patch 0006) | S (3) | 0 |
-| 11 | `Microsoft.Authorization/accessReviewScheduleDefinitions/instances` | no kind |  |  | 0 / 0 / 4 | extension,subscription | generator, arbitrary owner (several scopes, patch 0006) | S (4) | 0 |
-| 12 | `Microsoft.Authorization/policydefinitions` | partial, 1 of 22 missing |  | `authorization/PolicyDefinition` | 0 / 21 / 1 | managementGroup,subscription | extend: newer API version or property config | S (1) | 1 |
-| 13 | `Microsoft.Authorization/policySetDefinitions` | partial, 1 of 25 missing |  | `authorization/PolicySetDefinition` | 0 / 24 / 1 | managementGroup,subscription | extend: newer API version or property config | S (1) | 1 |
-| 14 | `Microsoft.Authorization/accessReviewScheduleSettings` | partial, 6 of 15 missing |  | `authorization/AccessReviewScheduleSetting` | 0 / 9 / 6 | extension,subscription | extend: newer API version or property config | S (6) | 0 |
-| 15 | `Microsoft.Authorization/accessReviewHistoryDefinitions` | partial, 6 of 20 missing |  | `authorization/AccessReviewHistoryDefinition` | 0 / 14 / 6 | extension,subscription | extend: newer API version or property config | S (6) | 0 |
-| 16 | `Microsoft.Authorization/policyDefinitions/versions` | partial, 1 of 21 missing |  | `authorization/PolicyDefinitionsVersion` | 0 / 20 / 1 | managementGroup,subscription | extend: newer API version or property config | S (1) | 0 |
-| 17 | `Microsoft.Authorization/accessReviewScheduleDefinitions` | partial, 19 of 24 missing |  | `authorization/AccessReviewScheduleDefinition` | 0 / 5 / 19 | extension,subscription | extend: newer API version or property config | S (19) | 0 |
-| 18 | `Microsoft.Authorization/policySetDefinitions/versions` | partial, 1 of 24 missing |  | `authorization/PolicySetDefinitionsVersion` | 0 / 23 / 1 | managementGroup,subscription | extend: newer API version or property config | S (1) | 0 |
-| 19 | `Microsoft.Authorization/roleAssignments` | covered | `authorization/RoleAssignment` |  | 7 / 0 / 0 | extension | - | - | 33 |
-| 20 | `Microsoft.Authorization/locks` | covered |  | `authorization/ManagementLock` | 0 / 3 / 0 | extension,resourceGroup,subscription | - | - | 31 |
-| 21 | `Microsoft.Authorization/roleDefinitions` | covered | `authorization/RoleDefinition` |  | 8 / 0 / 0 | extension | - | - | 2 |
-| 22 | `Microsoft.Authorization/policyassignments` | covered |  | `authorization/PolicyAssignment` | 0 / 27 / 0 | extension | - | - | 1 |
-| 23 | `Microsoft.Authorization/resourceManagementPrivateLinks` | covered |  | `authorization/ResourceManagementPrivateLink` | 0 / 1 / 0 | resourceGroup | - | - | 0 |
-| 24 | `Microsoft.Authorization/variables` | covered |  | `authorization/PolicyVariable` | 0 / 1 / 0 | managementGroup,subscription | - | - | 0 |
-| 25 | `Microsoft.Authorization/privateLinkAssociations` | covered |  | `authorization/PrivateLinkAssociation` | 0 / 2 / 0 | managementGroup | - | - | 0 |
+| 9 | `Microsoft.Authorization/roleAssignmentApprovals/stages` | no kind |  |  | 0 / 0 / 3 | extension,tenant | generator, arbitrary owner (several scopes, patch 0006) | S (3) | 0 |
+| 10 | `Microsoft.Authorization/accessReviewScheduleDefinitions/instances` | no kind |  |  | 0 / 0 / 4 | extension,subscription | generator, arbitrary owner (several scopes, patch 0006) | S (4) | 0 |
+| 11 | `Microsoft.Authorization/policydefinitions` | partial, 1 of 22 missing |  | `authorization/PolicyDefinition` | 0 / 21 / 1 | managementGroup,subscription | extend: newer API version or property config | S (1) | 1 |
+| 12 | `Microsoft.Authorization/policySetDefinitions` | partial, 1 of 25 missing |  | `authorization/PolicySetDefinition` | 0 / 24 / 1 | managementGroup,subscription | extend: newer API version or property config | S (1) | 1 |
+| 13 | `Microsoft.Authorization/accessReviewScheduleSettings` | partial, 6 of 15 missing |  | `authorization/AccessReviewScheduleSetting` | 0 / 9 / 6 | extension,subscription | extend: newer API version or property config | S (6) | 0 |
+| 14 | `Microsoft.Authorization/accessReviewHistoryDefinitions` | partial, 6 of 20 missing |  | `authorization/AccessReviewHistoryDefinition` | 0 / 14 / 6 | extension,subscription | extend: newer API version or property config | S (6) | 0 |
+| 15 | `Microsoft.Authorization/policyDefinitions/versions` | partial, 1 of 21 missing |  | `authorization/PolicyDefinitionsVersion` | 0 / 20 / 1 | managementGroup,subscription | extend: newer API version or property config | S (1) | 0 |
+| 16 | `Microsoft.Authorization/accessReviewScheduleDefinitions` | partial, 19 of 24 missing |  | `authorization/AccessReviewScheduleDefinition` | 0 / 5 / 19 | extension,subscription | extend: newer API version or property config | S (19) | 0 |
+| 17 | `Microsoft.Authorization/policySetDefinitions/versions` | partial, 1 of 24 missing |  | `authorization/PolicySetDefinitionsVersion` | 0 / 23 / 1 | managementGroup,subscription | extend: newer API version or property config | S (1) | 0 |
+| 18 | `Microsoft.Authorization/roleAssignments` | covered | `authorization/RoleAssignment` |  | 7 / 0 / 0 | extension | - | - | 33 |
+| 19 | `Microsoft.Authorization/locks` | covered |  | `authorization/ManagementLock` | 0 / 3 / 0 | extension,resourceGroup,subscription | - | - | 31 |
+| 20 | `Microsoft.Authorization/roleDefinitions` | covered | `authorization/RoleDefinition` |  | 8 / 0 / 0 | extension | - | - | 2 |
+| 21 | `Microsoft.Authorization/policyassignments` | covered |  | `authorization/PolicyAssignment` | 0 / 27 / 0 | extension | - | - | 1 |
+| 22 | `Microsoft.Authorization/resourceManagementPrivateLinks` | covered |  | `authorization/ResourceManagementPrivateLink` | 0 / 1 / 0 | resourceGroup | - | - | 0 |
+| 23 | `Microsoft.Authorization/variables` | covered |  | `authorization/PolicyVariable` | 0 / 1 / 0 | managementGroup,subscription | - | - | 0 |
+| 24 | `Microsoft.Authorization/privateLinkAssociations` | covered |  | `authorization/PrivateLinkAssociation` | 0 / 2 / 0 | managementGroup | - | - | 0 |
+| 25 | `Microsoft.Authorization/variables/values` | covered |  | `authorization/PolicyVariablesValue` | 0 / 2 / 0 | managementGroup,subscription | - | - | 0 |
 | 26 | `Microsoft.Authorization/roleManagementPolicyAssignments` | covered |  | `authorization/RoleManagementPolicyAssignment` | 0 / 3 / 0 | extension | - | - | 0 |
 | 27 | `Microsoft.Authorization/policyExemptions` | covered |  | `authorization/PolicyExemption` | 0 / 12 / 0 | extension | - | - | 0 |
 | 28 | `Microsoft.Authorization/roleEligibilityScheduleRequests` | covered |  | `authorization/RoleEligibilityScheduleRequest` | 0 / 14 / 0 | extension | - | - | 0 |

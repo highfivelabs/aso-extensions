@@ -32,6 +32,8 @@ import (
 	apimanagement_customizations "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/customizations"
 	apimanagement_v20240501 "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501"
 	apimanagement_v20240501s "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501/storage"
+	apimanagement_v20250901p "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20250901preview"
+	apimanagement_v20250901ps "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20250901preview/storage"
 	apimanagement_v20261101 "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20261101"
 	apimanagement_v20261101s "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20261101/storage"
 	app_customizations "github.com/highfivelabs/aso-extensions/apis/arm/app/customizations"
@@ -210,10 +212,16 @@ import (
 	containerservice_customizations "github.com/highfivelabs/aso-extensions/apis/arm/containerservice/customizations"
 	containerservice_v20250701 "github.com/highfivelabs/aso-extensions/apis/arm/containerservice/v20250701"
 	containerservice_v20250701s "github.com/highfivelabs/aso-extensions/apis/arm/containerservice/v20250701/storage"
+	containerservice_v20250902p "github.com/highfivelabs/aso-extensions/apis/arm/containerservice/v20250902preview"
+	containerservice_v20250902ps "github.com/highfivelabs/aso-extensions/apis/arm/containerservice/v20250902preview/storage"
 	containerservice_v20260501 "github.com/highfivelabs/aso-extensions/apis/arm/containerservice/v20260501"
 	containerservice_v20260501s "github.com/highfivelabs/aso-extensions/apis/arm/containerservice/v20260501/storage"
+	containerservice_v20260502p "github.com/highfivelabs/aso-extensions/apis/arm/containerservice/v20260502preview"
+	containerservice_v20260502ps "github.com/highfivelabs/aso-extensions/apis/arm/containerservice/v20260502preview/storage"
 	containerservice_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/containerservice/v20260601"
 	containerservice_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/containerservice/v20260601/storage"
+	containerservice_v20260902p "github.com/highfivelabs/aso-extensions/apis/arm/containerservice/v20260902preview"
+	containerservice_v20260902ps "github.com/highfivelabs/aso-extensions/apis/arm/containerservice/v20260902preview/storage"
 	costmanagement_customizations "github.com/highfivelabs/aso-extensions/apis/arm/costmanagement/customizations"
 	costmanagement_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/costmanagement/v20260601"
 	costmanagement_v20260601s "github.com/highfivelabs/aso-extensions/apis/arm/costmanagement/v20260601/storage"
@@ -303,6 +311,8 @@ import (
 	documentdb_v20240701s "github.com/highfivelabs/aso-extensions/apis/arm/documentdb/v20240701/storage"
 	documentdb_v20240815 "github.com/highfivelabs/aso-extensions/apis/arm/documentdb/v20240815"
 	documentdb_v20240815s "github.com/highfivelabs/aso-extensions/apis/arm/documentdb/v20240815/storage"
+	documentdb_v20250501p "github.com/highfivelabs/aso-extensions/apis/arm/documentdb/v20250501preview"
+	documentdb_v20250501ps "github.com/highfivelabs/aso-extensions/apis/arm/documentdb/v20250501preview/storage"
 	documentdb_v20260315 "github.com/highfivelabs/aso-extensions/apis/arm/documentdb/v20260315"
 	documentdb_v20260315s "github.com/highfivelabs/aso-extensions/apis/arm/documentdb/v20260315/storage"
 	documentdb_v20260601 "github.com/highfivelabs/aso-extensions/apis/arm/documentdb/v20260601"
@@ -522,6 +532,8 @@ import (
 	network_v20260301s "github.com/highfivelabs/aso-extensions/apis/arm/network/v20260301/storage"
 	network_v20260901 "github.com/highfivelabs/aso-extensions/apis/arm/network/v20260901"
 	network_v20260901s "github.com/highfivelabs/aso-extensions/apis/arm/network/v20260901/storage"
+	network_v20261001p "github.com/highfivelabs/aso-extensions/apis/arm/network/v20261001preview"
+	network_v20261001ps "github.com/highfivelabs/aso-extensions/apis/arm/network/v20261001preview/storage"
 	networkcloud_customizations "github.com/highfivelabs/aso-extensions/apis/arm/networkcloud/customizations"
 	networkcloud_v20260701 "github.com/highfivelabs/aso-extensions/apis/arm/networkcloud/v20260701"
 	networkcloud_v20260701s "github.com/highfivelabs/aso-extensions/apis/arm/networkcloud/v20260701/storage"
@@ -1209,6 +1221,28 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.WorkspaceTagApiLink)})
 	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.WorkspaceTagOperationLink)})
 	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20240501.WorkspaceTagProductLink)})
+	result = append(result, &registration.StorageType{
+		Obj: new(apimanagement_v20250901p.GatewaysHostnameBinding),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.keyVault.identityClientIdFromConfig",
+				Func: indexApimanagementGatewaysHostnameBindingIdentityClientIdFromConfig,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.ConfigMap{},
+				MakeEventHandler: watchConfigMapsFactory(
+					[]string{
+						".spec.keyVault.identityClientIdFromConfig",
+					},
+					&apimanagement_v20250901p.GatewaysHostnameBindingList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20250901p.ServiceApisTool)})
+	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20250901p.ServiceClientApplication)})
+	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20250901p.ServiceClientApplicationsProductLink)})
 	result = append(result, &registration.StorageType{Obj: new(apimanagement_v20261101.AiGateway)})
 	result = append(result, &registration.StorageType{
 		Obj: new(apimanagement_v20261101.AiGatewaysApiKey),
@@ -2061,6 +2095,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(authorization_v20211201p.AccessReviewScheduleDefinition)})
 	result = append(result, &registration.StorageType{Obj: new(authorization_v20211201p.AccessReviewScheduleSetting)})
 	result = append(result, &registration.StorageType{Obj: new(authorization_v20241201p.PolicyVariable)})
+	result = append(result, &registration.StorageType{Obj: new(authorization_v20241201p.PolicyVariablesValue)})
 	result = append(result, &registration.StorageType{Obj: new(authorization_v20260101p.PolicyExemption)})
 	result = append(result, &registration.StorageType{Obj: new(authorization_v20260701.PolicyAssignment)})
 	result = append(result, &registration.StorageType{Obj: new(authorization_v20260701.PolicyDefinition)})
@@ -3982,10 +4017,35 @@ func getKnownStorageTypes() []*registration.StorageType {
 		},
 	})
 	result = append(result, &registration.StorageType{Obj: new(containerservice_v20250701.DeploymentSafeguard)})
+	result = append(result, &registration.StorageType{Obj: new(containerservice_v20250902p.NodeCustomization)})
 	result = append(result, &registration.StorageType{Obj: new(containerservice_v20260501.ManagedClustersManagedNamespace)})
 	result = append(result, &registration.StorageType{Obj: new(containerservice_v20260501.ManagedClustersPrivateEndpointConnection)})
 	result = append(result, &registration.StorageType{Obj: new(containerservice_v20260501.Snapshot)})
+	result = append(result, &registration.StorageType{Obj: new(containerservice_v20260502p.PreparedImageSpecification)})
 	result = append(result, &registration.StorageType{Obj: new(containerservice_v20260601.FleetsManagedNamespace)})
+	result = append(result, &registration.StorageType{Obj: new(containerservice_v20260902p.AiManager)})
+	result = append(result, &registration.StorageType{Obj: new(containerservice_v20260902p.AiManagersCustomAIModel)})
+	result = append(result, &registration.StorageType{
+		Obj: new(containerservice_v20260902p.AiManagersModelSource),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.credential.inline.value",
+				Func: indexContainerserviceAiManagersModelSourceValue,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.credential.inline.value",
+					},
+					&containerservice_v20260902p.AiManagersModelSourceList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(containerservice_v20260902p.AiManagersNamespace)})
+	result = append(result, &registration.StorageType{Obj: new(containerservice_v20260902p.AiManagersNamespacesModelDeployment)})
 	result = append(result, &registration.StorageType{Obj: new(costmanagement_v20260601.Budget)})
 	result = append(result, &registration.StorageType{Obj: new(costmanagement_v20260601.CostAllocationRule)})
 	result = append(result, &registration.StorageType{
@@ -5824,6 +5884,8 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(documentdb_v20240815.DatabaseAccountsSqlRoleDefinition)})
 	result = append(result, &registration.StorageType{Obj: new(documentdb_v20240815.DatabaseAccountsTable)})
 	result = append(result, &registration.StorageType{Obj: new(documentdb_v20240815.DatabaseAccountsTablesThroughputSetting)})
+	result = append(result, &registration.StorageType{Obj: new(documentdb_v20250501p.ThroughputPool)})
+	result = append(result, &registration.StorageType{Obj: new(documentdb_v20250501p.ThroughputPoolsThroughputPoolAccount)})
 	result = append(result, &registration.StorageType{
 		Obj: new(documentdb_v20260315.DatabaseAccountsCassandraRoleAssignment),
 		Indexes: []registration.Index{
@@ -7498,6 +7560,12 @@ func getKnownStorageTypes() []*registration.StorageType {
 		},
 	})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260901.TrafficManagerUserMetricsKey)})
+	result = append(result, &registration.StorageType{Obj: new(network_v20261001p.PrivateTrafficManagerProfile)})
+	result = append(result, &registration.StorageType{Obj: new(network_v20261001p.PrivateTrafficManagerProfilesEndpoint)})
+	result = append(result, &registration.StorageType{Obj: new(network_v20261001p.PrivateTrafficManagerProfilesHealthPolicy)})
+	result = append(result, &registration.StorageType{Obj: new(network_v20261001p.PrivateTrafficManagerProfilesProbingGateway)})
+	result = append(result, &registration.StorageType{Obj: new(network_v20261001p.TopologyMap)})
+	result = append(result, &registration.StorageType{Obj: new(network_v20261001p.TopologyMapsSite)})
 	result = append(result, &registration.StorageType{Obj: new(networkcloud_v20260701.AccessBridge)})
 	result = append(result, &registration.StorageType{Obj: new(networkcloud_v20260701.CloudServicesNetwork)})
 	result = append(result, &registration.StorageType{
@@ -10569,6 +10637,18 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(apimanagement_v20240501s.WorkspaceTagProductLink)})
 	result = append(
 		result,
+		&registration.KnownType{Obj: new(apimanagement_v20250901p.GatewaysHostnameBinding)},
+		&registration.KnownType{Obj: new(apimanagement_v20250901p.ServiceApisTool)},
+		&registration.KnownType{Obj: new(apimanagement_v20250901p.ServiceClientApplication)},
+		&registration.KnownType{Obj: new(apimanagement_v20250901p.ServiceClientApplicationsProductLink)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(apimanagement_v20250901ps.GatewaysHostnameBinding)},
+		&registration.KnownType{Obj: new(apimanagement_v20250901ps.ServiceApisTool)},
+		&registration.KnownType{Obj: new(apimanagement_v20250901ps.ServiceClientApplication)},
+		&registration.KnownType{Obj: new(apimanagement_v20250901ps.ServiceClientApplicationsProductLink)})
+	result = append(
+		result,
 		&registration.KnownType{Obj: new(apimanagement_v20261101.AiGateway)},
 		&registration.KnownType{Obj: new(apimanagement_v20261101.AiGatewaysApiKey)},
 		&registration.KnownType{Obj: new(apimanagement_v20261101.AiGatewaysWorkspacesAlias)},
@@ -10747,8 +10827,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(authorization_v20211201ps.AccessReviewHistoryDefinition)},
 		&registration.KnownType{Obj: new(authorization_v20211201ps.AccessReviewScheduleDefinition)},
 		&registration.KnownType{Obj: new(authorization_v20211201ps.AccessReviewScheduleSetting)})
-	result = append(result, &registration.KnownType{Obj: new(authorization_v20241201p.PolicyVariable)})
-	result = append(result, &registration.KnownType{Obj: new(authorization_v20241201ps.PolicyVariable)})
+	result = append(result, &registration.KnownType{Obj: new(authorization_v20241201p.PolicyVariable)}, &registration.KnownType{Obj: new(authorization_v20241201p.PolicyVariablesValue)})
+	result = append(result, &registration.KnownType{Obj: new(authorization_v20241201ps.PolicyVariable)}, &registration.KnownType{Obj: new(authorization_v20241201ps.PolicyVariablesValue)})
 	result = append(result, &registration.KnownType{Obj: new(authorization_v20260101p.PolicyExemption)})
 	result = append(result, &registration.KnownType{Obj: new(authorization_v20260101ps.PolicyExemption)})
 	result = append(
@@ -11349,6 +11429,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(containerregistry_v20251101s.RegistriesWebhook)})
 	result = append(result, &registration.KnownType{Obj: new(containerservice_v20250701.DeploymentSafeguard)})
 	result = append(result, &registration.KnownType{Obj: new(containerservice_v20250701s.DeploymentSafeguard)})
+	result = append(result, &registration.KnownType{Obj: new(containerservice_v20250902p.NodeCustomization)})
+	result = append(result, &registration.KnownType{Obj: new(containerservice_v20250902ps.NodeCustomization)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(containerservice_v20260501.ManagedClustersManagedNamespace)},
@@ -11359,8 +11441,24 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(containerservice_v20260501s.ManagedClustersManagedNamespace)},
 		&registration.KnownType{Obj: new(containerservice_v20260501s.ManagedClustersPrivateEndpointConnection)},
 		&registration.KnownType{Obj: new(containerservice_v20260501s.Snapshot)})
+	result = append(result, &registration.KnownType{Obj: new(containerservice_v20260502p.PreparedImageSpecification)})
+	result = append(result, &registration.KnownType{Obj: new(containerservice_v20260502ps.PreparedImageSpecification)})
 	result = append(result, &registration.KnownType{Obj: new(containerservice_v20260601.FleetsManagedNamespace)})
 	result = append(result, &registration.KnownType{Obj: new(containerservice_v20260601s.FleetsManagedNamespace)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(containerservice_v20260902p.AiManager)},
+		&registration.KnownType{Obj: new(containerservice_v20260902p.AiManagersCustomAIModel)},
+		&registration.KnownType{Obj: new(containerservice_v20260902p.AiManagersModelSource)},
+		&registration.KnownType{Obj: new(containerservice_v20260902p.AiManagersNamespace)},
+		&registration.KnownType{Obj: new(containerservice_v20260902p.AiManagersNamespacesModelDeployment)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(containerservice_v20260902ps.AiManager)},
+		&registration.KnownType{Obj: new(containerservice_v20260902ps.AiManagersCustomAIModel)},
+		&registration.KnownType{Obj: new(containerservice_v20260902ps.AiManagersModelSource)},
+		&registration.KnownType{Obj: new(containerservice_v20260902ps.AiManagersNamespace)},
+		&registration.KnownType{Obj: new(containerservice_v20260902ps.AiManagersNamespacesModelDeployment)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(costmanagement_v20260601.Budget)},
@@ -11929,6 +12027,8 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(documentdb_v20240815s.DatabaseAccountsSqlRoleDefinition)},
 		&registration.KnownType{Obj: new(documentdb_v20240815s.DatabaseAccountsTable)},
 		&registration.KnownType{Obj: new(documentdb_v20240815s.DatabaseAccountsTablesThroughputSetting)})
+	result = append(result, &registration.KnownType{Obj: new(documentdb_v20250501p.ThroughputPool)}, &registration.KnownType{Obj: new(documentdb_v20250501p.ThroughputPoolsThroughputPoolAccount)})
+	result = append(result, &registration.KnownType{Obj: new(documentdb_v20250501ps.ThroughputPool)}, &registration.KnownType{Obj: new(documentdb_v20250501ps.ThroughputPoolsThroughputPoolAccount)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(documentdb_v20260315.DatabaseAccountsCassandraRoleAssignment)},
@@ -12903,6 +13003,22 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(network_v20260301s.VpnSite)})
 	result = append(result, &registration.KnownType{Obj: new(network_v20260901.TrafficManagerUserMetricsKey)})
 	result = append(result, &registration.KnownType{Obj: new(network_v20260901s.TrafficManagerUserMetricsKey)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(network_v20261001p.PrivateTrafficManagerProfile)},
+		&registration.KnownType{Obj: new(network_v20261001p.PrivateTrafficManagerProfilesEndpoint)},
+		&registration.KnownType{Obj: new(network_v20261001p.PrivateTrafficManagerProfilesHealthPolicy)},
+		&registration.KnownType{Obj: new(network_v20261001p.PrivateTrafficManagerProfilesProbingGateway)},
+		&registration.KnownType{Obj: new(network_v20261001p.TopologyMap)},
+		&registration.KnownType{Obj: new(network_v20261001p.TopologyMapsSite)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(network_v20261001ps.PrivateTrafficManagerProfile)},
+		&registration.KnownType{Obj: new(network_v20261001ps.PrivateTrafficManagerProfilesEndpoint)},
+		&registration.KnownType{Obj: new(network_v20261001ps.PrivateTrafficManagerProfilesHealthPolicy)},
+		&registration.KnownType{Obj: new(network_v20261001ps.PrivateTrafficManagerProfilesProbingGateway)},
+		&registration.KnownType{Obj: new(network_v20261001ps.TopologyMap)},
+		&registration.KnownType{Obj: new(network_v20261001ps.TopologyMapsSite)})
 	result = append(
 		result,
 		&registration.KnownType{Obj: new(networkcloud_v20260701.AccessBridge)},
@@ -13994,6 +14110,8 @@ func createScheme() *runtime.Scheme {
 	_ = apicenter_v20240301s.AddToScheme(scheme)
 	_ = apimanagement_v20240501.AddToScheme(scheme)
 	_ = apimanagement_v20240501s.AddToScheme(scheme)
+	_ = apimanagement_v20250901p.AddToScheme(scheme)
+	_ = apimanagement_v20250901ps.AddToScheme(scheme)
 	_ = apimanagement_v20261101.AddToScheme(scheme)
 	_ = apimanagement_v20261101s.AddToScheme(scheme)
 	_ = app_v20250101.AddToScheme(scheme)
@@ -14126,10 +14244,16 @@ func createScheme() *runtime.Scheme {
 	_ = containerregistry_v20251101s.AddToScheme(scheme)
 	_ = containerservice_v20250701.AddToScheme(scheme)
 	_ = containerservice_v20250701s.AddToScheme(scheme)
+	_ = containerservice_v20250902p.AddToScheme(scheme)
+	_ = containerservice_v20250902ps.AddToScheme(scheme)
 	_ = containerservice_v20260501.AddToScheme(scheme)
 	_ = containerservice_v20260501s.AddToScheme(scheme)
+	_ = containerservice_v20260502p.AddToScheme(scheme)
+	_ = containerservice_v20260502ps.AddToScheme(scheme)
 	_ = containerservice_v20260601.AddToScheme(scheme)
 	_ = containerservice_v20260601s.AddToScheme(scheme)
+	_ = containerservice_v20260902p.AddToScheme(scheme)
+	_ = containerservice_v20260902ps.AddToScheme(scheme)
 	_ = costmanagement_v20260601.AddToScheme(scheme)
 	_ = costmanagement_v20260601s.AddToScheme(scheme)
 	_ = dashboard_v20250801.AddToScheme(scheme)
@@ -14192,6 +14316,8 @@ func createScheme() *runtime.Scheme {
 	_ = documentdb_v20240701s.AddToScheme(scheme)
 	_ = documentdb_v20240815.AddToScheme(scheme)
 	_ = documentdb_v20240815s.AddToScheme(scheme)
+	_ = documentdb_v20250501p.AddToScheme(scheme)
+	_ = documentdb_v20250501ps.AddToScheme(scheme)
 	_ = documentdb_v20260315.AddToScheme(scheme)
 	_ = documentdb_v20260315s.AddToScheme(scheme)
 	_ = documentdb_v20260601.AddToScheme(scheme)
@@ -14352,6 +14478,8 @@ func createScheme() *runtime.Scheme {
 	_ = network_v20260301s.AddToScheme(scheme)
 	_ = network_v20260901.AddToScheme(scheme)
 	_ = network_v20260901s.AddToScheme(scheme)
+	_ = network_v20261001p.AddToScheme(scheme)
+	_ = network_v20261001ps.AddToScheme(scheme)
 	_ = networkcloud_v20260701.AddToScheme(scheme)
 	_ = networkcloud_v20260701s.AddToScheme(scheme)
 	_ = networkfunction_v20221101.AddToScheme(scheme)
@@ -14578,6 +14706,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &apimanagement_customizations.DocumentationExtension{})
 	result = append(result, &apimanagement_customizations.GatewayConfigConnectionExtension{})
 	result = append(result, &apimanagement_customizations.GatewayExtension{})
+	result = append(result, &apimanagement_customizations.GatewaysHostnameBindingExtension{})
 	result = append(result, &apimanagement_customizations.GlobalSchemaExtension{})
 	result = append(result, &apimanagement_customizations.IdentityProviderExtension{})
 	result = append(result, &apimanagement_customizations.OpenIdConnectProviderExtension{})
@@ -14590,6 +14719,9 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &apimanagement_customizations.ServiceApisIssueExtension{})
 	result = append(result, &apimanagement_customizations.ServiceApisIssuesAttachmentExtension{})
 	result = append(result, &apimanagement_customizations.ServiceApisIssuesCommentExtension{})
+	result = append(result, &apimanagement_customizations.ServiceApisToolExtension{})
+	result = append(result, &apimanagement_customizations.ServiceClientApplicationExtension{})
+	result = append(result, &apimanagement_customizations.ServiceClientApplicationsProductLinkExtension{})
 	result = append(result, &apimanagement_customizations.ServiceContentTypeExtension{})
 	result = append(result, &apimanagement_customizations.ServiceContentTypesContentItemExtension{})
 	result = append(result, &apimanagement_customizations.ServiceGroupsUserExtension{})
@@ -14704,6 +14836,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &authorization_customizations.PolicySetDefinitionExtension{})
 	result = append(result, &authorization_customizations.PolicySetDefinitionsVersionExtension{})
 	result = append(result, &authorization_customizations.PolicyVariableExtension{})
+	result = append(result, &authorization_customizations.PolicyVariablesValueExtension{})
 	result = append(result, &authorization_customizations.PrivateLinkAssociationExtension{})
 	result = append(result, &authorization_customizations.ResourceManagementPrivateLinkExtension{})
 	result = append(result, &authorization_customizations.RoleAssignmentScheduleRequestExtension{})
@@ -14949,10 +15082,17 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &containerregistry_customizations.RegistriesTaskExtension{})
 	result = append(result, &containerregistry_customizations.RegistriesTokenExtension{})
 	result = append(result, &containerregistry_customizations.RegistriesWebhookExtension{})
+	result = append(result, &containerservice_customizations.AiManagerExtension{})
+	result = append(result, &containerservice_customizations.AiManagersCustomAIModelExtension{})
+	result = append(result, &containerservice_customizations.AiManagersModelSourceExtension{})
+	result = append(result, &containerservice_customizations.AiManagersNamespaceExtension{})
+	result = append(result, &containerservice_customizations.AiManagersNamespacesModelDeploymentExtension{})
 	result = append(result, &containerservice_customizations.DeploymentSafeguardExtension{})
 	result = append(result, &containerservice_customizations.FleetsManagedNamespaceExtension{})
 	result = append(result, &containerservice_customizations.ManagedClustersManagedNamespaceExtension{})
 	result = append(result, &containerservice_customizations.ManagedClustersPrivateEndpointConnectionExtension{})
+	result = append(result, &containerservice_customizations.NodeCustomizationExtension{})
+	result = append(result, &containerservice_customizations.PreparedImageSpecificationExtension{})
 	result = append(result, &containerservice_customizations.SnapshotExtension{})
 	result = append(result, &costmanagement_customizations.BudgetExtension{})
 	result = append(result, &costmanagement_customizations.CostAllocationRuleExtension{})
@@ -15208,6 +15348,8 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &documentdb_customizations.FleetsFleetspacesFleetspaceAccountExtension{})
 	result = append(result, &documentdb_customizations.MongoClustersPrivateEndpointConnectionExtension{})
 	result = append(result, &documentdb_customizations.MongoClustersUserExtension{})
+	result = append(result, &documentdb_customizations.ThroughputPoolExtension{})
+	result = append(result, &documentdb_customizations.ThroughputPoolsThroughputPoolAccountExtension{})
 	result = append(result, &domainregistration_customizations.DomainExtension{})
 	result = append(result, &domainregistration_customizations.DomainsDomainOwnershipIdentifierExtension{})
 	result = append(result, &durabletask_customizations.SchedulerExtension{})
@@ -15597,12 +15739,18 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &network_customizations.P2sVpnGatewayExtension{})
 	result = append(result, &network_customizations.PrivateDnsZonesSOARecordExtension{})
 	result = append(result, &network_customizations.PrivateLinkServicesPrivateEndpointConnectionExtension{})
+	result = append(result, &network_customizations.PrivateTrafficManagerProfileExtension{})
+	result = append(result, &network_customizations.PrivateTrafficManagerProfilesEndpointExtension{})
+	result = append(result, &network_customizations.PrivateTrafficManagerProfilesHealthPolicyExtension{})
+	result = append(result, &network_customizations.PrivateTrafficManagerProfilesProbingGatewayExtension{})
 	result = append(result, &network_customizations.RouteFilterExtension{})
 	result = append(result, &network_customizations.RouteFiltersRouteFilterRuleExtension{})
 	result = append(result, &network_customizations.SecurityPartnerProviderExtension{})
 	result = append(result, &network_customizations.ServiceEndpointPoliciesServiceEndpointPolicyDefinitionExtension{})
 	result = append(result, &network_customizations.ServiceEndpointPolicyExtension{})
 	result = append(result, &network_customizations.ServiceGatewayExtension{})
+	result = append(result, &network_customizations.TopologyMapExtension{})
+	result = append(result, &network_customizations.TopologyMapsSiteExtension{})
 	result = append(result, &network_customizations.TrafficManagerUserMetricsKeyExtension{})
 	result = append(result, &network_customizations.VirtualHubExtension{})
 	result = append(result, &network_customizations.VirtualHubsBgpConnectionExtension{})
@@ -16527,6 +16675,21 @@ func indexApimanagementCacheConnectionString(rawObj client.Object) []string {
 		return nil
 	}
 	return obj.Spec.ConnectionString.Index()
+}
+
+// indexApimanagementGatewaysHostnameBindingIdentityClientIdFromConfig an index function for apimanagement_v20250901p.GatewaysHostnameBinding .spec.keyVault.identityClientIdFromConfig
+func indexApimanagementGatewaysHostnameBindingIdentityClientIdFromConfig(rawObj client.Object) []string {
+	obj, ok := rawObj.(*apimanagement_v20250901p.GatewaysHostnameBinding)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.KeyVault == nil {
+		return nil
+	}
+	if obj.Spec.KeyVault.IdentityClientIdFromConfig == nil {
+		return nil
+	}
+	return obj.Spec.KeyVault.IdentityClientIdFromConfig.Index()
 }
 
 // indexApimanagementIdentityProviderClientSecret an index function for apimanagement_v20240501.IdentityProvider .spec.clientSecret
@@ -21084,6 +21247,27 @@ func indexContainerregistryRegistriesWebhookServiceUri(rawObj client.Object) []s
 		return nil
 	}
 	return obj.Spec.ServiceUri.Index()
+}
+
+// indexContainerserviceAiManagersModelSourceValue an index function for containerservice_v20260902p.AiManagersModelSource .spec.properties.credential.inline.value
+func indexContainerserviceAiManagersModelSourceValue(rawObj client.Object) []string {
+	obj, ok := rawObj.(*containerservice_v20260902p.AiManagersModelSource)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Credential == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Credential.Inline == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Credential.Inline.Value == nil {
+		return nil
+	}
+	return obj.Spec.Properties.Credential.Inline.Value.Index()
 }
 
 // indexCostmanagementExportSasToken an index function for costmanagement_v20260601.Export .spec.deliveryInfo.destination.sasToken
