@@ -1040,6 +1040,69 @@ ServerTrustGroup_Spec: Object (2 properties)
         ├── "GlobalTransactions"
         └── "ServiceBroker"
 
+ServersDatabasesDataMaskingPolicyRule_STATUS: Object (7 properties)
+├── Id: *string
+├── Kind: *string
+├── Location: *string
+├── Name: *string
+├── Properties: *Object (12 properties)
+│   ├── AliasName: *string
+│   ├── ColumnName: *string
+│   ├── Id: *string
+│   ├── MaskingFunction: *Enum (6 values)
+│   │   ├── "CCN"
+│   │   ├── "Default"
+│   │   ├── "Email"
+│   │   ├── "Number"
+│   │   ├── "SSN"
+│   │   └── "Text"
+│   ├── NumberFrom: *string
+│   ├── NumberTo: *string
+│   ├── PrefixSize: *string
+│   ├── ReplacementString: *string
+│   ├── RuleState: *Enum (2 values)
+│   │   ├── "Disabled"
+│   │   └── "Enabled"
+│   ├── SchemaName: *string
+│   ├── SuffixSize: *string
+│   └── TableName: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+ServersDatabasesDataMaskingPolicyRule_Spec: Object (2 properties)
+├── Name: string
+└── Properties: *Object (10 properties)
+    ├── AliasName: *string
+    ├── ColumnName: *string
+    ├── MaskingFunction: *Enum (6 values)
+    │   ├── "CCN"
+    │   ├── "Default"
+    │   ├── "Email"
+    │   ├── "Number"
+    │   ├── "SSN"
+    │   └── "Text"
+    ├── NumberFrom: *string
+    ├── NumberTo: *string
+    ├── PrefixSize: *string
+    ├── ReplacementString: *string
+    ├── SchemaName: *string
+    ├── SuffixSize: *string
+    └── TableName: *string
+
 ServersDatabasesDataMaskingPolicy_STATUS: Object (7 properties)
 ├── Id: *string
 ├── Kind: *string

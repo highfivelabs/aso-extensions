@@ -1287,7 +1287,7 @@ func init() {
 	f["addons.azure.hfl.dev/SupportPlanType"] = conformanceFixture{spec: func(*conformanceContext) map[string]any {
 		return map[string]any{"azureName": "Standard", "operatorSpec": map[string]any{"providerName": "Canonical"}}
 	}}
-	for _, kind := range []string{"AndroidPolicy", "IosPolicy"} {
+	for _, kind := range []string{"AndroidPolicy", "IosPolicy", "AndroidPoliciesApp", "AndroidPoliciesGroup", "IosPoliciesApp", "IosPoliciesGroup"} {
 		f["intune.azure.hfl.dev/"+kind] = inPath(map[string]any{"hostName": "fef.msua01.manage.microsoft.com"})
 	}
 	f["azurestack.azure.hfl.dev/LinkedSubscription"] = conformanceFixture{spec: func(*conformanceContext) map[string]any { return map[string]any{"location": "global"} }}

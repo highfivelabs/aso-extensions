@@ -57,6 +57,8 @@ ServersCommunicationLinkExtension: Object (0 properties)
 
 ServersDatabasesDataMaskingPolicyExtension: Object (0 properties)
 
+ServersDatabasesDataMaskingPolicyRuleExtension: Object (0 properties)
+
 ServersDatabasesExtendedAuditingSettingExtension: Object (0 properties)
 
 ServersDatabasesGeoBackupPolicyExtension: Object (0 properties)

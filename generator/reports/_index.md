@@ -45,6 +45,7 @@ title: Supported Resources
 | Resource                   | ARM Version        | CRD Version      | Supported From | Sample |
 |----------------------------|--------------------|------------------|----------------|--------|
 | Assessment                 | 2024-11-18-preview | v20241118preview | v0.1.0         | -      |
+| Configuration              | 2026-10-01         | v20261001        | v0.1.0         | -      |
 | RecommendationsSuppression | 2026-10-01         | v20261001        | v0.1.0         | -      |
 
 ## AgriculturePlatform
@@ -2129,10 +2130,14 @@ title: Supported Resources
 
 ### Released
 
-| Resource      | ARM Version        | CRD Version      | Supported From | Sample |
-|---------------|--------------------|------------------|----------------|--------|
-| AndroidPolicy | 2015-01-14-preview | v20150114preview | v0.1.0         | -      |
-| IosPolicy     | 2015-01-14-preview | v20150114preview | v0.1.0         | -      |
+| Resource             | ARM Version        | CRD Version      | Supported From | Sample |
+|----------------------|--------------------|------------------|----------------|--------|
+| AndroidPoliciesApp   | 2015-01-14-preview | v20150114preview | v0.1.0         | -      |
+| AndroidPoliciesGroup | 2015-01-14-preview | v20150114preview | v0.1.0         | -      |
+| AndroidPolicy        | 2015-01-14-preview | v20150114preview | v0.1.0         | -      |
+| IosPoliciesApp       | 2015-01-14-preview | v20150114preview | v0.1.0         | -      |
+| IosPoliciesGroup     | 2015-01-14-preview | v20150114preview | v0.1.0         | -      |
+| IosPolicy            | 2015-01-14-preview | v20150114preview | v0.1.0         | -      |
 
 ## IoTCentral
 
@@ -3595,6 +3600,7 @@ title: Supported Resources
 | ServerTrustGroup                                          | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServersCommunicationLink                                  | 2014-04-01  | v20140401   | v0.1.0         | -      |
 | ServersDatabasesDataMaskingPolicy                         | 2025-01-01  | v20250101   | v0.1.0         | -      |
+| ServersDatabasesDataMaskingPolicyRule                     | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServersDatabasesExtendedAuditingSetting                   | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServersDatabasesGeoBackupPolicy                           | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServersDatabasesLedgerDigestUpload                        | 2025-01-01  | v20250101   | v0.1.0         | -      |

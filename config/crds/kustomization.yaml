@@ -10,6 +10,7 @@ resources:
 - aadiam.azure.hfl.dev_privatelinkforazureads.yaml
 - addons.azure.hfl.dev_supportplantypes.yaml
 - advisor.azure.hfl.dev_assessments.yaml
+- advisor.azure.hfl.dev_configurations.yaml
 - advisor.azure.hfl.dev_recommendationssuppressions.yaml
 - agricultureplatform.azure.hfl.dev_agriservices.yaml
 - alertsmanagement.azure.hfl.dev_actionrules.yaml
@@ -939,7 +940,11 @@ resources:
 - integrationspaces.azure.hfl.dev_spacesapplicationsresources.yaml
 - integrationspaces.azure.hfl.dev_spacesinfrastructureresources.yaml
 - intune.azure.hfl.dev_androidpolicies.yaml
+- intune.azure.hfl.dev_androidpoliciesapps.yaml
+- intune.azure.hfl.dev_androidpoliciesgroups.yaml
 - intune.azure.hfl.dev_iospolicies.yaml
+- intune.azure.hfl.dev_iospoliciesapps.yaml
+- intune.azure.hfl.dev_iospoliciesgroups.yaml
 - iotcentral.azure.hfl.dev_iotapps.yaml
 - iotfirmwaredefense.azure.hfl.dev_workspaces.yaml
 - iotfirmwaredefense.azure.hfl.dev_workspacesfirmwares.yaml
@@ -1606,6 +1611,7 @@ resources:
 - sql.azure.hfl.dev_managedinstancesvulnerabilityassessments.yaml
 - sql.azure.hfl.dev_serverscommunicationlinks.yaml
 - sql.azure.hfl.dev_serversdatabasesdatamaskingpolicies.yaml
+- sql.azure.hfl.dev_serversdatabasesdatamaskingpolicyrules.yaml
 - sql.azure.hfl.dev_serversdatabasesextendedauditingsettings.yaml
 - sql.azure.hfl.dev_serversdatabasesgeobackuppolicies.yaml
 - sql.azure.hfl.dev_serversdatabasesledgerdigestuploads.yaml

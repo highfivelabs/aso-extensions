@@ -1024,6 +1024,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(aadiam_v20200701p.AzureADMetrics)})
 	result = append(result, &registration.StorageType{Obj: new(addons_v20180301.SupportPlanType)})
 	result = append(result, &registration.StorageType{Obj: new(advisor_v20241118p.Assessment)})
+	result = append(result, &registration.StorageType{Obj: new(advisor_v20261001.Configuration)})
 	result = append(result, &registration.StorageType{Obj: new(advisor_v20261001.RecommendationsSuppression)})
 	result = append(result, &registration.StorageType{Obj: new(agricultureplatform_v20240601p.AgriService)})
 	result = append(result, &registration.StorageType{Obj: new(alertsmanagement_v20210808.ActionRule)})
@@ -7095,7 +7096,11 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(integrationspaces_v20231114p.SpacesApplicationsBusinessProcess)})
 	result = append(result, &registration.StorageType{Obj: new(integrationspaces_v20231114p.SpacesApplicationsResource)})
 	result = append(result, &registration.StorageType{Obj: new(integrationspaces_v20231114p.SpacesInfrastructureResource)})
+	result = append(result, &registration.StorageType{Obj: new(intune_v20150114p.AndroidPoliciesApp)})
+	result = append(result, &registration.StorageType{Obj: new(intune_v20150114p.AndroidPoliciesGroup)})
 	result = append(result, &registration.StorageType{Obj: new(intune_v20150114p.AndroidPolicy)})
+	result = append(result, &registration.StorageType{Obj: new(intune_v20150114p.IosPoliciesApp)})
+	result = append(result, &registration.StorageType{Obj: new(intune_v20150114p.IosPoliciesGroup)})
 	result = append(result, &registration.StorageType{Obj: new(intune_v20150114p.IosPolicy)})
 	result = append(result, &registration.StorageType{Obj: new(iotcentral_v20210601.IotApp)})
 	result = append(result, &registration.StorageType{Obj: new(iotfirmwaredefense_v20250802.Workspace)})
@@ -9613,6 +9618,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServerTrustGroup)})
 	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersDatabasesDataMaskingPolicy)})
+	result = append(result, &registration.StorageType{Obj: new(sql_v20250101.ServersDatabasesDataMaskingPolicyRule)})
 	result = append(result, &registration.StorageType{
 		Obj: new(sql_v20250101.ServersDatabasesExtendedAuditingSetting),
 		Indexes: []registration.Index{
@@ -11120,8 +11126,8 @@ func getKnownTypes() []*registration.KnownType {
 	result = append(result, &registration.KnownType{Obj: new(addons_v20180301s.SupportPlanType)})
 	result = append(result, &registration.KnownType{Obj: new(advisor_v20241118p.Assessment)})
 	result = append(result, &registration.KnownType{Obj: new(advisor_v20241118ps.Assessment)})
-	result = append(result, &registration.KnownType{Obj: new(advisor_v20261001.RecommendationsSuppression)})
-	result = append(result, &registration.KnownType{Obj: new(advisor_v20261001s.RecommendationsSuppression)})
+	result = append(result, &registration.KnownType{Obj: new(advisor_v20261001.Configuration)}, &registration.KnownType{Obj: new(advisor_v20261001.RecommendationsSuppression)})
+	result = append(result, &registration.KnownType{Obj: new(advisor_v20261001s.Configuration)}, &registration.KnownType{Obj: new(advisor_v20261001s.RecommendationsSuppression)})
 	result = append(result, &registration.KnownType{Obj: new(agricultureplatform_v20240601p.AgriService)})
 	result = append(result, &registration.KnownType{Obj: new(agricultureplatform_v20240601ps.AgriService)})
 	result = append(result, &registration.KnownType{Obj: new(alertsmanagement_v20210808.ActionRule)})
@@ -13290,8 +13296,22 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(integrationspaces_v20231114ps.SpacesApplicationsBusinessProcess)},
 		&registration.KnownType{Obj: new(integrationspaces_v20231114ps.SpacesApplicationsResource)},
 		&registration.KnownType{Obj: new(integrationspaces_v20231114ps.SpacesInfrastructureResource)})
-	result = append(result, &registration.KnownType{Obj: new(intune_v20150114p.AndroidPolicy)}, &registration.KnownType{Obj: new(intune_v20150114p.IosPolicy)})
-	result = append(result, &registration.KnownType{Obj: new(intune_v20150114ps.AndroidPolicy)}, &registration.KnownType{Obj: new(intune_v20150114ps.IosPolicy)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(intune_v20150114p.AndroidPoliciesApp)},
+		&registration.KnownType{Obj: new(intune_v20150114p.AndroidPoliciesGroup)},
+		&registration.KnownType{Obj: new(intune_v20150114p.AndroidPolicy)},
+		&registration.KnownType{Obj: new(intune_v20150114p.IosPoliciesApp)},
+		&registration.KnownType{Obj: new(intune_v20150114p.IosPoliciesGroup)},
+		&registration.KnownType{Obj: new(intune_v20150114p.IosPolicy)})
+	result = append(
+		result,
+		&registration.KnownType{Obj: new(intune_v20150114ps.AndroidPoliciesApp)},
+		&registration.KnownType{Obj: new(intune_v20150114ps.AndroidPoliciesGroup)},
+		&registration.KnownType{Obj: new(intune_v20150114ps.AndroidPolicy)},
+		&registration.KnownType{Obj: new(intune_v20150114ps.IosPoliciesApp)},
+		&registration.KnownType{Obj: new(intune_v20150114ps.IosPoliciesGroup)},
+		&registration.KnownType{Obj: new(intune_v20150114ps.IosPolicy)})
 	result = append(result, &registration.KnownType{Obj: new(iotcentral_v20210601.IotApp)})
 	result = append(result, &registration.KnownType{Obj: new(iotcentral_v20210601s.IotApp)})
 	result = append(result, &registration.KnownType{Obj: new(iotfirmwaredefense_v20250802.Workspace)}, &registration.KnownType{Obj: new(iotfirmwaredefense_v20250802.WorkspacesFirmware)})
@@ -14755,6 +14775,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(sql_v20250101.ManagedInstancesVulnerabilityAssessment)},
 		&registration.KnownType{Obj: new(sql_v20250101.ServerTrustGroup)},
 		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesDataMaskingPolicy)},
+		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesDataMaskingPolicyRule)},
 		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesExtendedAuditingSetting)},
 		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesGeoBackupPolicy)},
 		&registration.KnownType{Obj: new(sql_v20250101.ServersDatabasesLedgerDigestUpload)},
@@ -14812,6 +14833,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(sql_v20250101s.ManagedInstancesVulnerabilityAssessment)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ServerTrustGroup)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesDataMaskingPolicy)},
+		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesDataMaskingPolicyRule)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesExtendedAuditingSetting)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesGeoBackupPolicy)},
 		&registration.KnownType{Obj: new(sql_v20250101s.ServersDatabasesLedgerDigestUpload)},
@@ -15919,6 +15941,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &aadiam_customizations.PrivateLinkForAzureAdPrivateEndpointConnectionExtension{})
 	result = append(result, &addons_customizations.SupportPlanTypeExtension{})
 	result = append(result, &advisor_customizations.AssessmentExtension{})
+	result = append(result, &advisor_customizations.ConfigurationExtension{})
 	result = append(result, &advisor_customizations.RecommendationsSuppressionExtension{})
 	result = append(result, &agricultureplatform_customizations.AgriServiceExtension{})
 	result = append(result, &alertsmanagement_customizations.ActionRuleExtension{})
@@ -16844,7 +16867,11 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &integrationspaces_customizations.SpacesApplicationsBusinessProcessExtension{})
 	result = append(result, &integrationspaces_customizations.SpacesApplicationsResourceExtension{})
 	result = append(result, &integrationspaces_customizations.SpacesInfrastructureResourceExtension{})
+	result = append(result, &intune_customizations.AndroidPoliciesAppExtension{})
+	result = append(result, &intune_customizations.AndroidPoliciesGroupExtension{})
 	result = append(result, &intune_customizations.AndroidPolicyExtension{})
+	result = append(result, &intune_customizations.IosPoliciesAppExtension{})
+	result = append(result, &intune_customizations.IosPoliciesGroupExtension{})
 	result = append(result, &intune_customizations.IosPolicyExtension{})
 	result = append(result, &iotcentral_customizations.IotAppExtension{})
 	result = append(result, &iotfirmwaredefense_customizations.WorkspaceExtension{})
@@ -17507,6 +17534,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &sql_customizations.ServerTrustGroupExtension{})
 	result = append(result, &sql_customizations.ServersCommunicationLinkExtension{})
 	result = append(result, &sql_customizations.ServersDatabasesDataMaskingPolicyExtension{})
+	result = append(result, &sql_customizations.ServersDatabasesDataMaskingPolicyRuleExtension{})
 	result = append(result, &sql_customizations.ServersDatabasesExtendedAuditingSettingExtension{})
 	result = append(result, &sql_customizations.ServersDatabasesGeoBackupPolicyExtension{})
 	result = append(result, &sql_customizations.ServersDatabasesLedgerDigestUploadExtension{})

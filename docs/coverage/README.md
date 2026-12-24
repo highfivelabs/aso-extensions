@@ -330,7 +330,7 @@ it publicly, when its PUT is an action, when it is a report or somebody else's
 to make, or when another kind declares it. Having no DELETE is not a reason.
 
 <!-- no-kind:start -->
-389 of the resources no kind covers cannot be a kind of their own, and 24 could be one.
+389 of the resources no kind covers cannot be a kind of their own, and 18 could be one.
 
 | Why there is no kind | Resources |
 | --- | --- |
@@ -384,7 +384,7 @@ to make, or when another kind declares it. Having no DELETE is not a reason.
 | The certificates of an Azure Batch account: retired on 2024-02-29 (learn.microsoft.com/azure/batch/batch-certificate-migration-guide) | `Microsoft.Batch/batchAccounts/certificates` |
 | The continuous export of Application Insights: retired on 2024-05-15 (learn.microsoft.com/previous-versions/azure/azure-monitor/app/continuous-export-diagnostic-setting) | `Microsoft.Insights/components/exportconfiguration` |
 
-**Open.** `Anyscale.Platform/agreements` (its PUT takes no field and signs the terms, so a kind needs a field that says so and a hook), `Microsoft.Advisor/configurations` (nothing reads one back, only a list; a kind needs a reader of its own), `Microsoft.Billing/billingAccounts/billingProfiles/instructions` (only the API version 2020-05-01 has it, which the newer billing versions replaced without it), `Microsoft.Blueprint/blueprintAssignments` (Microsoft retires Azure Blueprints on 2027-01-31; deployment stacks, which replace it, have a kind), `Microsoft.Blueprint/blueprints` (Microsoft retires Azure Blueprints on 2027-01-31; deployment stacks, which replace it, have a kind), `Microsoft.Blueprint/blueprints/artifacts` (Microsoft retires Azure Blueprints on 2027-01-31; deployment stacks, which replace it, have a kind), `Microsoft.Blueprint/blueprints/versions` (Microsoft retires Azure Blueprints on 2027-01-31; deployment stacks, which replace it, have a kind), `Microsoft.Capacity/reservationOrders` (its name is an ID that a price calculation, an action, returns first; `ReservationOrderAlias` buys without one), `Microsoft.Confluent/agreements` (its PUT signs the terms and nothing reads one back; the kind `Agreement` of `marketplaceordering` may do the same), `Microsoft.Datadog/agreements` (its PUT signs the terms and nothing reads one back; the kind `Agreement` of `marketplaceordering` may do the same), `Microsoft.Intune/locations/androidPolicies/apps` (nothing reads one back, only a list; a kind needs a reader of its own), `Microsoft.Intune/locations/androidPolicies/groups` (nothing reads one back, only a list; a kind needs a reader of its own), `Microsoft.Intune/locations/iosPolicies/apps` (nothing reads one back, only a list; a kind needs a reader of its own), `Microsoft.Intune/locations/iosPolicies/groups` (nothing reads one back, only a list; a kind needs a reader of its own), `Microsoft.OperationalInsights/workspaces/features/machineGroups` (only an API version of 2015 has it, for Service Map), `Microsoft.PowerBI/privateLinkServicesForPowerBI` (the specification says its GET answers a list; a live read has to say whether that is so), `Microsoft.PowerBI/privateLinkServicesForPowerBI/privateEndpointConnections` (the specification says its GET answers a list; a live read has to say whether that is so), `Microsoft.Sql/servers/databases/dataMaskingPolicies/rules` (nothing reads one back, only a list; a kind needs a reader of its own), `Microsoft.Web/csrs` (only the API version 2015-08-01 has it), `Microsoft.Web/serverfarms/virtualNetworkConnections/gateways` (the specification says its GET answers a list; a live read has to say whether that is so), `Microsoft.Web/serverfarms/virtualNetworkConnections/routes` (the specification says its GET answers a list; a live read has to say whether that is so), `Microsoft.Web/sites/functions/keys` (a key, read back with a POST that lists every key; a kind needs a reader of its own and an export to a Secret), `Microsoft.Web/sites/slots/functions/keys` (a key, read back with a POST that lists every key; a kind needs a reader of its own and an export to a Secret), `Microsoft.WindowsESU/multipleActivationKeys` (the key it makes is read back with it; a kind needs an export to a Secret).
+**Open.** `Anyscale.Platform/agreements` (its PUT takes no field and signs the terms, so a kind needs a field that says so and a hook), `Microsoft.Billing/billingAccounts/billingProfiles/instructions` (only the API version 2020-05-01 has it, which the newer billing versions replaced without it), `Microsoft.Blueprint/blueprintAssignments` (Microsoft retires Azure Blueprints on 2027-01-31; deployment stacks, which replace it, have a kind), `Microsoft.Blueprint/blueprints` (Microsoft retires Azure Blueprints on 2027-01-31; deployment stacks, which replace it, have a kind), `Microsoft.Blueprint/blueprints/artifacts` (Microsoft retires Azure Blueprints on 2027-01-31; deployment stacks, which replace it, have a kind), `Microsoft.Blueprint/blueprints/versions` (Microsoft retires Azure Blueprints on 2027-01-31; deployment stacks, which replace it, have a kind), `Microsoft.Capacity/reservationOrders` (its name is an ID that a price calculation, an action, returns first; `ReservationOrderAlias` buys without one), `Microsoft.Confluent/agreements` (its PUT signs the terms and nothing reads one back; the kind `Agreement` of `marketplaceordering` may do the same), `Microsoft.Datadog/agreements` (its PUT signs the terms and nothing reads one back; the kind `Agreement` of `marketplaceordering` may do the same), `Microsoft.OperationalInsights/workspaces/features/machineGroups` (only an API version of 2015 has it, for Service Map), `Microsoft.PowerBI/privateLinkServicesForPowerBI` (the specification says its GET answers a list; a live read has to say whether that is so), `Microsoft.PowerBI/privateLinkServicesForPowerBI/privateEndpointConnections` (the specification says its GET answers a list; a live read has to say whether that is so), `Microsoft.Web/csrs` (only the API version 2015-08-01 has it), `Microsoft.Web/serverfarms/virtualNetworkConnections/gateways` (the specification says its GET answers a list; a live read has to say whether that is so), `Microsoft.Web/serverfarms/virtualNetworkConnections/routes` (the specification says its GET answers a list; a live read has to say whether that is so), `Microsoft.Web/sites/functions/keys` (a key, read back with a POST that lists every key; a kind needs a reader of its own and an export to a Secret), `Microsoft.Web/sites/slots/functions/keys` (a key, read back with a POST that lists every key; a kind needs a reader of its own and an export to a Secret), `Microsoft.WindowsESU/multipleActivationKeys` (the key it makes is read back with it; a kind needs an export to a Secret).
 <!-- no-kind:end -->
 
 ## Regenerating
@@ -410,17 +410,17 @@ Generated; these cannot drift from the data.
 
 **Denominator.** 414 spec sets (303 with a stable version, 111 preview-only) were read through 1932 files: 2,424 resources in 280 services, 43,369 attributes. 330 of the resources are at a preview version only (no stable version of that file exists); 41 have no request body and so no attributes.
 
-**Result**, each field once ("Distinct attributes"): 32,589 attributes; official 5,400 (16.6%) in 299 resources; ours beyond official 17,999 (55.2%) in 1712 further resources; uncovered 9,190 (28.2%).
+**Result**, each field once ("Distinct attributes"): 32,589 attributes; official 5,400 (16.6%) in 299 resources; ours beyond official 18,019 (55.3%) in 1718 further resources; uncovered 9,170 (28.1%).
 
-**Per path** (one per row of `attributes.csv`): official 7,120 attributes (16.4%); ours beyond official 23,671 (54.6%); uncovered 12,578 (29.0%).
+**Per path** (one per row of `attributes.csv`): official 7,120 attributes (16.4%); ours beyond official 23,694 (54.6%); uncovered 12,555 (28.9%).
 
 **ASO.** 299 kinds in 47 API groups, read from their API types (the Go types the CRDs are generated from) and ARM wire types, one per ARM type, at the newest stable version ASO has. 299 are resources in the denominator; **unmapped: 0** (an ASO kind whose ARM type no spec read here has). In 166 of the 299 matched resources ASO's API version is not the version of the denominator (it lags, or in a few cases leads); for those the attributes are compared with the ASO version's own, so what only the newer version added counts as uncovered.
 
 **Older spec versions.** 0 resource types that ASO or we cover are not in the latest version of their spec file and were read from an older one (`not-in-latest-spec-version` in `notes`).
 
-**Tiers.** tier 1 has 17 services, 4,344 attributes, 45.4% covered by official and 44.4% more by ours; tier 2 has 18 services, 5,950 attributes, 32.6% covered by official and 55.3% more by ours; tier 3 has 245 services, 22,295 attributes, 6.7% covered by official and 57.3% more by ours.
+**Tiers.** tier 1 has 17 services, 4,344 attributes, 45.4% covered by official and 44.4% more by ours; tier 2 has 18 services, 5,950 attributes, 32.6% covered by official and 55.4% more by ours; tier 3 has 245 services, 22,295 attributes, 6.7% covered by official and 57.4% more by ours.
 
-**Categories.** platform-foundation has 18 services, 246 resources, 3,147 attributes, 47.3% covered by official and 46.2% more by ours; security-adjacent has 7 services, 93 resources, 999 attributes, 9.0% covered by official and 83.8% more by ours; application has 35 services, 823 resources, 9,670 attributes, 38.3% covered by official and 45.9% more by ours; other has 230 services, 1262 resources, 18,773 attributes, 0.6% covered by official and 60.0% more by ours.
+**Categories.** platform-foundation has 18 services, 246 resources, 3,147 attributes, 47.3% covered by official and 46.2% more by ours; security-adjacent has 7 services, 93 resources, 999 attributes, 9.0% covered by official and 83.8% more by ours; application has 35 services, 823 resources, 9,670 attributes, 38.3% covered by official and 46.0% more by ours; other has 230 services, 1262 resources, 18,773 attributes, 0.6% covered by official and 60.1% more by ours.
 
 **Ours.**
 
@@ -434,6 +434,7 @@ Generated; these cannot drift from the data.
 | `aadiam.azure.hfl.dev/PrivateLinkForAzureAdPrivateEndpointConnection` | `microsoft.aadiam/privateLinkForAzureAd/privateEndpointConnections` | ARM wire type of the generated kind (`apis/arm`) |
 | `addons.azure.hfl.dev/SupportPlanType` | `Microsoft.Addons/supportProviders/supportPlanTypes` | ARM wire type of the generated kind (`apis/arm`) |
 | `advisor.azure.hfl.dev/Assessment` | `Microsoft.Advisor/assessments` | ARM wire type of the generated kind (`apis/arm`) |
+| `advisor.azure.hfl.dev/Configuration` | `Microsoft.Advisor/configurations` | ARM wire type of the generated kind (`apis/arm`) |
 | `advisor.azure.hfl.dev/RecommendationsSuppression` | `Microsoft.Advisor/recommendations/suppressions` | ARM wire type of the generated kind (`apis/arm`) |
 | `agricultureplatform.azure.hfl.dev/AgriService` | `Microsoft.AgriculturePlatform/agriServices` | ARM wire type of the generated kind (`apis/arm`) |
 | `alertsmanagement.azure.hfl.dev/ActionRule` | `Microsoft.AlertsManagement/actionRules` | ARM wire type of the generated kind (`apis/arm`) |
@@ -1363,7 +1364,11 @@ Generated; these cannot drift from the data.
 | `integrationspaces.azure.hfl.dev/SpacesApplicationsBusinessProcess` | `Microsoft.IntegrationSpaces/spaces/applications/businessProcesses` | ARM wire type of the generated kind (`apis/arm`) |
 | `integrationspaces.azure.hfl.dev/SpacesApplicationsResource` | `Microsoft.IntegrationSpaces/spaces/applications/resources` | ARM wire type of the generated kind (`apis/arm`) |
 | `integrationspaces.azure.hfl.dev/SpacesInfrastructureResource` | `Microsoft.IntegrationSpaces/spaces/infrastructureResources` | ARM wire type of the generated kind (`apis/arm`) |
+| `intune.azure.hfl.dev/AndroidPoliciesApp` | `Microsoft.Intune/locations/androidPolicies/apps` | ARM wire type of the generated kind (`apis/arm`) |
+| `intune.azure.hfl.dev/AndroidPoliciesGroup` | `Microsoft.Intune/locations/androidPolicies/groups` | ARM wire type of the generated kind (`apis/arm`) |
 | `intune.azure.hfl.dev/AndroidPolicy` | `Microsoft.Intune/locations/androidPolicies` | ARM wire type of the generated kind (`apis/arm`) |
+| `intune.azure.hfl.dev/IosPoliciesApp` | `Microsoft.Intune/locations/iosPolicies/apps` | ARM wire type of the generated kind (`apis/arm`) |
+| `intune.azure.hfl.dev/IosPoliciesGroup` | `Microsoft.Intune/locations/iosPolicies/groups` | ARM wire type of the generated kind (`apis/arm`) |
 | `intune.azure.hfl.dev/IosPolicy` | `Microsoft.Intune/locations/iosPolicies` | ARM wire type of the generated kind (`apis/arm`) |
 | `iotcentral.azure.hfl.dev/IotApp` | `Microsoft.IoTCentral/iotApps` | ARM wire type of the generated kind (`apis/arm`) |
 | `iotfirmwaredefense.azure.hfl.dev/Workspace` | `Microsoft.IoTFirmwareDefense/workspaces` | ARM wire type of the generated kind (`apis/arm`) |
@@ -2032,6 +2037,7 @@ Generated; these cannot drift from the data.
 | `sql.azure.hfl.dev/ServerTrustGroup` | `Microsoft.Sql/locations/serverTrustGroups` | ARM wire type of the generated kind (`apis/arm`) |
 | `sql.azure.hfl.dev/ServersCommunicationLink` | `Microsoft.Sql/servers/communicationLinks` | ARM wire type of the generated kind (`apis/arm`) |
 | `sql.azure.hfl.dev/ServersDatabasesDataMaskingPolicy` | `Microsoft.Sql/servers/databases/dataMaskingPolicies` | ARM wire type of the generated kind (`apis/arm`) |
+| `sql.azure.hfl.dev/ServersDatabasesDataMaskingPolicyRule` | `Microsoft.Sql/servers/databases/dataMaskingPolicies/rules` | ARM wire type of the generated kind (`apis/arm`) |
 | `sql.azure.hfl.dev/ServersDatabasesExtendedAuditingSetting` | `Microsoft.Sql/servers/databases/extendedAuditingSettings` | ARM wire type of the generated kind (`apis/arm`) |
 | `sql.azure.hfl.dev/ServersDatabasesGeoBackupPolicy` | `Microsoft.Sql/servers/databases/geoBackupPolicies` | ARM wire type of the generated kind (`apis/arm`) |
 | `sql.azure.hfl.dev/ServersDatabasesLedgerDigestUpload` | `Microsoft.Sql/servers/databases/ledgerDigestUploads` | ARM wire type of the generated kind (`apis/arm`) |
@@ -2292,10 +2298,10 @@ checks found:
 <!-- upjet:start -->
 | What | Count |
 | --- | ---: |
-| Kinds of ours (in the denominator) | 1787 |
+| Kinds of ours (in the denominator) | 1793 |
 | ... with an Upjet resource | 315 |
 | ... of which Upjet's maintainers have not tested (`externalnamenottested.go`) | 65 |
-| ... with none (`noUpjet` and unmatched) | 1472 |
+| ... with none (`noUpjet` and unmatched) | 1478 |
 | Upjet references on our kinds | 576 |
 | ... a Kubernetes reference here | 112 |
 | ... of which labelled from Upjet (`hack/coverage/upjet.yaml`) | 0 |

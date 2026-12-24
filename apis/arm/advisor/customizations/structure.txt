@@ -3,5 +3,7 @@ github.com/highfivelabs/aso-extensions/apis/arm/advisor/customizations
 ----------------------------------------------------------------------
 AssessmentExtension: Object (0 properties)
 
+ConfigurationExtension: Object (0 properties)
+
 RecommendationsSuppressionExtension: Object (0 properties)
 

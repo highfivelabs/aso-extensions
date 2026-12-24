@@ -4,6 +4,58 @@ github.com/highfivelabs/aso-extensions/apis/arm/intune/v20150114preview/storage
 APIVersion: Enum (1 value)
 └── "2015-01-14-preview"
 
+AndroidPoliciesApp: Resource
+├── Owner: intune/v20150114preview.AndroidPolicy
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (4 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── HostName: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (2 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Url: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (10 properties)
+    ├── AppId: *string
+    ├── Conditions: conditions.Condition[]
+    ├── FriendlyName: *string
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── Platform: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    └── Type: *string
+
+AndroidPoliciesGroup: Resource
+├── Owner: intune/v20150114preview.AndroidPolicy
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (4 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── HostName: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (2 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Url: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── FriendlyName: *string
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    └── Type: *string
+
 AndroidPolicy: Resource
 ├── Spec: Object (23 properties)
 │   ├── AccessRecheckOfflineTimeout: *string
@@ -59,6 +111,58 @@ AndroidPolicy: Resource
     ├── PinNumRetry: *int
     ├── PropertyBag: genruntime.PropertyBag
     ├── ScreenCapture: *string
+    ├── Tags: map[string]string
+    └── Type: *string
+
+IosPoliciesApp: Resource
+├── Owner: intune/v20150114preview.IosPolicy
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (4 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── HostName: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (2 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Url: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (10 properties)
+    ├── AppId: *string
+    ├── Conditions: conditions.Condition[]
+    ├── FriendlyName: *string
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── Platform: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
+    └── Type: *string
+
+IosPoliciesGroup: Resource
+├── Owner: intune/v20150114preview.IosPolicy
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (4 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── HostName: *string
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (2 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Url: *string
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── FriendlyName: *string
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
     ├── Tags: map[string]string
     └── Type: *string
 

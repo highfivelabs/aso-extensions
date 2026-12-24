@@ -4,6 +4,87 @@ github.com/highfivelabs/aso-extensions/apis/arm/advisor/v20261001
 APIVersion: Enum (1 value)
 └── "2026-10-01"
 
+Configuration: Resource
+├── Spec: Object (6 properties)
+│   ├── Digests: Object (6 properties)[]
+│   │   ├── ActionGroupResourceReference: *genruntime.ResourceReference
+│   │   ├── Categories: Enum (5 values)[]
+│   │   │   ├── "Cost"
+│   │   │   ├── "HighAvailability"
+│   │   │   ├── "OperationalExcellence"
+│   │   │   ├── "Performance"
+│   │   │   └── "Security"
+│   │   ├── Frequency: *int
+│   │   ├── Language: *string
+│   │   ├── Name: *string
+│   │   └── State: *Enum (2 values)
+│   │       ├── "Active"
+│   │       └── "Disabled"
+│   ├── Duration: *Enum (6 values)
+│   │   ├── "14"
+│   │   ├── "21"
+│   │   ├── "30"
+│   │   ├── "60"
+│   │   ├── "7"
+│   │   └── "90"
+│   ├── Exclude: *bool
+│   ├── LowCpuThreshold: *Enum (4 values)
+│   │   ├── "10"
+│   │   ├── "15"
+│   │   ├── "20"
+│   │   └── "5"
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   └── Owner: *genruntime.ArbitraryOwnerReference
+└── Status: Object (9 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Digests: Object (6 properties)[]
+    │   ├── ActionGroupResourceId: *string
+    │   ├── Categories: Enum (5 values)[]
+    │   │   ├── "Cost"
+    │   │   ├── "HighAvailability"
+    │   │   ├── "OperationalExcellence"
+    │   │   ├── "Performance"
+    │   │   └── "Security"
+    │   ├── Frequency: *int
+    │   ├── Language: *string
+    │   ├── Name: *string
+    │   └── State: *Enum (2 values)
+    │       ├── "Active"
+    │       └── "Disabled"
+    ├── Duration: *Enum (6 values)
+    │   ├── "14"
+    │   ├── "21"
+    │   ├── "30"
+    │   ├── "60"
+    │   ├── "7"
+    │   └── "90"
+    ├── Exclude: *bool
+    ├── Id: *string
+    ├── LowCpuThreshold: *Enum (4 values)
+    │   ├── "10"
+    │   ├── "15"
+    │   ├── "20"
+    │   └── "5"
+    ├── Name: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
 RecommendationsSuppression: Resource
 ├── Spec: Object (5 properties)
 │   ├── AzureName: string

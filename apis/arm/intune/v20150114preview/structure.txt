@@ -4,6 +4,51 @@ github.com/highfivelabs/aso-extensions/apis/arm/intune/v20150114preview
 APIVersion: Enum (1 value)
 └── "2015-01-14-preview"
 
+AndroidPoliciesApp: Resource
+├── Owner: AndroidPolicy
+├── Spec: Object (4 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── HostName: *string
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Properties: *Object (1 property)
+│       └── Url: *string
+└── Status: Object (9 properties)
+    ├── AppId: *string
+    ├── Conditions: conditions.Condition[]
+    ├── FriendlyName: *string
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── Platform: *Enum (3 values)
+    │   ├── "android"
+    │   ├── "ios"
+    │   └── "windows"
+    ├── Tags: map[string]string
+    └── Type: *string
+
+AndroidPoliciesGroup: Resource
+├── Owner: AndroidPolicy
+├── Spec: Object (4 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── HostName: *string
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Properties: *Object (1 property)
+│       └── Url: *string
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── FriendlyName: *string
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── Tags: map[string]string
+    └── Type: *string
+
 AndroidPolicy: Resource
 ├── Spec: Object (21 properties)
 │   ├── AccessRecheckOfflineTimeout: *string
@@ -109,6 +154,51 @@ AndroidPolicy: Resource
     ├── ScreenCapture: *Enum (2 values)
     │   ├── "allow"
     │   └── "block"
+    ├── Tags: map[string]string
+    └── Type: *string
+
+IosPoliciesApp: Resource
+├── Owner: IosPolicy
+├── Spec: Object (4 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── HostName: *string
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Properties: *Object (1 property)
+│       └── Url: *string
+└── Status: Object (9 properties)
+    ├── AppId: *string
+    ├── Conditions: conditions.Condition[]
+    ├── FriendlyName: *string
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── Platform: *Enum (3 values)
+    │   ├── "android"
+    │   ├── "ios"
+    │   └── "windows"
+    ├── Tags: map[string]string
+    └── Type: *string
+
+IosPoliciesGroup: Resource
+├── Owner: IosPolicy
+├── Spec: Object (4 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── HostName: *string
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Properties: *Object (1 property)
+│       └── Url: *string
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── FriendlyName: *string
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
     ├── Tags: map[string]string
     └── Type: *string
 

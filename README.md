@@ -391,7 +391,7 @@ Not affiliated with or endorsed by Microsoft.
 <!-- coverage:start -->
 ![Azure coverage by attributes and by resources: official, ours beyond official, uncovered](docs/coverage/bars/_total.svg)
 
-Of the 32,589 writable attributes of the 2,424 ARM resources in the Azure REST API specs, ASO v2 covers 16.6% and our kinds cover a further 55.2%; 28.2% are in neither. Blue is ASO, green is what only we cover, grey is what neither does. Each field counts once: a definition used in several places (a subnet is in its virtual network's body and is its own resource) is counted by the definition and field, 32,589 attributes in all, where counting every path gives 43,369 ([how](docs/coverage/README.md#distinct-attributes)). The total hides what matters, so the resources are in four categories, by how much a platform team needs them (foundation: management groups, subscriptions, policy, RBAC, networking, Key Vault, identities, Log Analytics, up to a managed AKS cluster; security-adjacent: Defender, Sentinel, WAF, DDoS; application; other), and the services in three tiers ([`priority.csv`](docs/coverage/priority.csv)). The gaps in the first two, ranked, are the work queue: [`foundation.md`](docs/coverage/foundation.md).
+Of the 32,589 writable attributes of the 2,424 ARM resources in the Azure REST API specs, ASO v2 covers 16.6% and our kinds cover a further 55.3%; 28.1% are in neither. Blue is ASO, green is what only we cover, grey is what neither does. Each field counts once: a definition used in several places (a subnet is in its virtual network's body and is its own resource) is counted by the definition and field, 32,589 attributes in all, where counting every path gives 43,369 ([how](docs/coverage/README.md#distinct-attributes)). The total hides what matters, so the resources are in four categories, by how much a platform team needs them (foundation: management groups, subscriptions, policy, RBAC, networking, Key Vault, identities, Log Analytics, up to a managed AKS cluster; security-adjacent: Defender, Sentinel, WAF, DDoS; application; other), and the services in three tiers ([`priority.csv`](docs/coverage/priority.csv)). The gaps in the first two, ranked, are the work queue: [`foundation.md`](docs/coverage/foundation.md).
 
 The purple bar is Terraform's `azurerm` provider beside them, an estimate: the share of the same attributes that a writable attribute of a mapped Terraform resource matches by the lenient rule (L2, 8.2% overall), with the strict rule (L1, 7.2%) as its tick; the method and its error are in the catalog's ["Method and error"](https://github.com/highfivelabs/krm-packages/blob/13064af34996c47f1a5498bb17aca16194c4574e/docs/terraform-leverage.md#method-and-error), the data in [`inputs/terraform/`](docs/coverage/inputs/terraform/), pinned at krm-packages `13064af34996`. `azapi` is not a bar: it takes any ARM type with a free-form body, so it covers everything by construction and no attribute as a typed schema.
 
@@ -401,16 +401,16 @@ The purple bar is Terraform's `azurerm` provider beside them, an estimate: the s
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | platform-foundation | 18 | 246 | 47.3% | 46.2% | 6.5% | ~18.7% |
 | security-adjacent | 7 | 93 | 9.0% | 83.8% | 7.2% | ~11.1% |
-| application | 35 | 823 | 38.3% | 45.9% | 15.8% | ~11.3% |
-| other | 230 | 1,262 | 0.6% | 60.0% | 39.3% | ~3.9% |
+| application | 35 | 823 | 38.3% | 46.0% | 15.7% | ~11.3% |
+| other | 230 | 1,262 | 0.6% | 60.1% | 39.3% | ~3.9% |
 
 ![Coverage by tier](docs/coverage/bars/_tiers.svg)
 
 | Tier | Services | Official | Ours beyond | Uncovered | Terraform (estimate) |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 1 | 17 | 45.4% | 44.4% | 10.2% | ~13.8% |
-| 2 | 18 | 32.6% | 55.3% | 12.2% | ~8.2% |
-| 3 | 245 | 6.7% | 57.3% | 36.0% | ~6.6% |
+| 2 | 18 | 32.6% | 55.4% | 12.0% | ~8.2% |
+| 3 | 245 | 6.7% | 57.4% | 35.9% | ~6.6% |
 
 By service, tier first and then attributes covered (every tier 1 and 2 service, and any other with coverage; the category is the service's default, some resources differ); method, caveats and the data (service, resource and attribute level) are in [`docs/coverage/`](docs/coverage/README.md), all services in [`services.csv`](docs/coverage/services.csv).
 
@@ -446,7 +446,7 @@ By service, tier first and then attributes covered (every tier 1 and 2 service, 
 | 2 | `Microsoft.Compute` | application | ![Microsoft.Compute](docs/coverage/bars/Microsoft.Compute.svg) | 50.3% | 39.3% | 10.4% | 891 | 1458 | ~12.8% |
 | 2 | `Microsoft.Web` | application | ![Microsoft.Web](docs/coverage/bars/Microsoft.Web.svg) | 33.5% | 38.9% | 27.5% | 933 | 1932 | ~1.1% |
 | 2 | `Microsoft.App` | application | ![Microsoft.App](docs/coverage/bars/Microsoft.App.svg) | 49.3% | 44.6% | 6.1% | 525 | 616 | ~10.6% |
-| 2 | `Microsoft.Sql` | application | ![Microsoft.Sql](docs/coverage/bars/Microsoft.Sql.svg) | 46.4% | 42.2% | 11.4% | 481 | 539 | ~17.6% |
+| 2 | `Microsoft.Sql` | application | ![Microsoft.Sql](docs/coverage/bars/Microsoft.Sql.svg) | 46.4% | 44.3% | 9.4% | 481 | 539 | ~17.6% |
 | 2 | `Microsoft.DocumentDB` | application | ![Microsoft.DocumentDB](docs/coverage/bars/Microsoft.DocumentDB.svg) | 49.5% | 29.2% | 21.3% | 469 | 554 | ~4.2% |
 | 2 | `Microsoft.DBforPostgreSQL` | application | ![Microsoft.DBforPostgreSQL](docs/coverage/bars/Microsoft.DBforPostgreSQL.svg) | 41.8% | 44.0% | 14.2% | 134 | 135 | ~8.3% |
 | 2 | `Microsoft.CognitiveServices` | application | ![Microsoft.CognitiveServices](docs/coverage/bars/Microsoft.CognitiveServices.svg) | 31.4% | 64.5% | 4.1% | 242 | 338 | ~14.8% |
@@ -554,9 +554,9 @@ By service, tier first and then attributes covered (every tier 1 and 2 service, 
 | 3 | `Microsoft.Elastic` | other | ![Microsoft.Elastic](docs/coverage/bars/Microsoft.Elastic.svg) | 0.0% | 91.1% | 8.9% | 45 | 51 | ~0.0% |
 | 3 | `Microsoft.StorageCache` | other | ![Microsoft.StorageCache](docs/coverage/bars/Microsoft.StorageCache.svg) | 0.0% | 39.4% | 60.6% | 104 | 104 | ~6.7% |
 | 3 | `Dynatrace.Observability` | other | ![Dynatrace.Observability](docs/coverage/bars/Dynatrace.Observability.svg) | 0.0% | 95.1% | 4.9% | 41 | 55 | ~18.2% |
+| 3 | `Microsoft.Intune` | other | ![Microsoft.Intune](docs/coverage/bars/Microsoft.Intune.svg) | 0.0% | 100.0% | 0.0% | 39 | 42 | ~0.0% |
 | 3 | `NewRelic.Observability` | other | ![NewRelic.Observability](docs/coverage/bars/NewRelic.Observability.svg) | 0.0% | 92.9% | 7.1% | 42 | 53 | ~7.5% |
 | 3 | `Microsoft.DigitalTwins` | other | ![Microsoft.DigitalTwins](docs/coverage/bars/Microsoft.DigitalTwins.svg) | 0.0% | 97.4% | 2.6% | 39 | 44 | ~6.8% |
-| 3 | `Microsoft.Intune` | other | ![Microsoft.Intune](docs/coverage/bars/Microsoft.Intune.svg) | 0.0% | 97.4% | 2.6% | 39 | 42 | ~0.0% |
 | 3 | `Microsoft.Datadog` | other | ![Microsoft.Datadog](docs/coverage/bars/Microsoft.Datadog.svg) | 0.0% | 78.7% | 21.3% | 47 | 62 | ~6.5% |
 | 3 | `Microsoft.DatabaseFleetManager` | other | ![Microsoft.DatabaseFleetManager](docs/coverage/bars/Microsoft.DatabaseFleetManager.svg) | 0.0% | 100.0% | 0.0% | 36 | 36 | ~0.0% |
 | 3 | `Microsoft.AAD` | other | ![Microsoft.AAD](docs/coverage/bars/Microsoft.AAD.svg) | 0.0% | 82.9% | 17.1% | 41 | 41 | ~0.0% |
@@ -613,6 +613,7 @@ By service, tier first and then attributes covered (every tier 1 and 2 service, 
 | 3 | `Microsoft.OnlineExperimentation` | other | ![Microsoft.OnlineExperimentation](docs/coverage/bars/Microsoft.OnlineExperimentation.svg) | 0.0% | 94.1% | 5.9% | 17 | 17 | ~0.0% |
 | 3 | `Microsoft.PowerPlatform` | other | ![Microsoft.PowerPlatform](docs/coverage/bars/Microsoft.PowerPlatform.svg) | 0.0% | 84.2% | 15.8% | 19 | 19 | ~0.0% |
 | 3 | `Microsoft.Maps` | other | ![Microsoft.Maps](docs/coverage/bars/Microsoft.Maps.svg) | 0.0% | 83.3% | 16.7% | 18 | 18 | ~22.2% |
+| 3 | `Microsoft.Advisor` | other | ![Microsoft.Advisor](docs/coverage/bars/Microsoft.Advisor.svg) | 0.0% | 100.0% | 0.0% | 14 | 14 | ~7.1% |
 | 3 | `Microsoft.AppLink` | other | ![Microsoft.AppLink](docs/coverage/bars/Microsoft.AppLink.svg) | 0.0% | 87.5% | 12.5% | 16 | 16 | ~0.0% |
 | 3 | `Microsoft.Education` | other | ![Microsoft.Education](docs/coverage/bars/Microsoft.Education.svg) | 0.0% | 100.0% | 0.0% | 14 | 14 | ~0.0% |
 | 3 | `Microsoft.PowerBIDedicated` | other | ![Microsoft.PowerBIDedicated](docs/coverage/bars/Microsoft.PowerBIDedicated.svg) | 0.0% | 100.0% | 0.0% | 14 | 14 | ~28.6% |
@@ -647,7 +648,6 @@ By service, tier first and then attributes covered (every tier 1 and 2 service, 
 | 3 | `Microsoft.WindowsIoT` | other | ![Microsoft.WindowsIoT](docs/coverage/bars/Microsoft.WindowsIoT.svg) | 0.0% | 100.0% | 0.0% | 7 | 7 | ~0.0% |
 | 3 | `Microsoft.DependencyMap` | other | ![Microsoft.DependencyMap](docs/coverage/bars/Microsoft.DependencyMap.svg) | 0.0% | 85.7% | 14.3% | 7 | 7 | ~0.0% |
 | 3 | `Microsoft.EngagementFabric` | other | ![Microsoft.EngagementFabric](docs/coverage/bars/Microsoft.EngagementFabric.svg) | 0.0% | 85.7% | 14.3% | 7 | 7 | ~0.0% |
-| 3 | `Microsoft.Advisor` | other | ![Microsoft.Advisor](docs/coverage/bars/Microsoft.Advisor.svg) | 0.0% | 35.7% | 64.3% | 14 | 14 | ~7.1% |
 | 3 | `Microsoft.Capacity` | other | ![Microsoft.Capacity](docs/coverage/bars/Microsoft.Capacity.svg) | 0.0% | 21.7% | 78.3% | 23 | 23 | ~0.0% |
 | 3 | `Microsoft.EnterpriseKnowledgeGraph` | other | ![Microsoft.EnterpriseKnowledgeGraph](docs/coverage/bars/Microsoft.EnterpriseKnowledgeGraph.svg) | 0.0% | 83.3% | 16.7% | 6 | 6 | ~0.0% |
 | 3 | `Microsoft.Fabric` | other | ![Microsoft.Fabric](docs/coverage/bars/Microsoft.Fabric.svg) | 0.0% | 100.0% | 0.0% | 5 | 5 | ~100.0% |
@@ -680,7 +680,7 @@ resource and whether its maintainers tested it); the Upjet facts and what
 they found are in [docs/coverage/README.md, "Upjet"](docs/coverage/README.md#upjet).
 
 <!-- upjet-summary:start -->
-315 of our 1787 kinds have an Upjet resource (65 of them untested by Upjet's maintainers); 94 Upjet hand examples run on the fake cloud for 87 kinds; 112 of Upjet's references on our kinds are references here and 348 are the owner, 2 are strings here (0 kept on purpose); 23 resources Upjet has are served neither by ASO nor here ([`upjet-gaps.csv`](docs/coverage/upjet-gaps.csv)).
+315 of our 1793 kinds have an Upjet resource (65 of them untested by Upjet's maintainers); 94 Upjet hand examples run on the fake cloud for 87 kinds; 112 of Upjet's references on our kinds are references here and 348 are the owner, 2 are strings here (0 kept on purpose); 23 resources Upjet has are served neither by ASO nor here ([`upjet-gaps.csv`](docs/coverage/upjet-gaps.csv)).
 <!-- upjet-summary:end -->
 
 ## Where it sits

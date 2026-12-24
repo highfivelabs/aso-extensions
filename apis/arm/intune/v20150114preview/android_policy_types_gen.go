@@ -1763,11 +1763,6 @@ func (policy *AndroidPolicy_STATUS) AssignProperties_To_AndroidPolicy_STATUS(des
 	return nil
 }
 
-// +kubebuilder:validation:Enum={"2015-01-14-preview"}
-type APIVersion string
-
-const APIVersion_Value = APIVersion("2015-01-14-preview")
-
 // +kubebuilder:validation:Enum={"allApps","none","policyManagedApps"}
 type AndroidMAMPolicyProperties_AppSharingFromLevel string
 

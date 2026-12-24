@@ -13,8 +13,13 @@
 | CertificateInfo_STATUS                                                               |           | v20250101 |
 | ClientClassificationSource                                                           |           | v20250101 |
 | ClientClassificationSource_STATUS                                                    |           | v20250101 |
+| DataMaskingFunction                                                                  |           | v20250101 |
+| DataMaskingFunction_STATUS                                                           |           | v20250101 |
 | DataMaskingPolicyProperties                                                          |           | v20250101 |
 | DataMaskingPolicyProperties_STATUS                                                   |           | v20250101 |
+| DataMaskingRuleProperties                                                            |           | v20250101 |
+| DataMaskingRuleProperties_STATUS                                                     |           | v20250101 |
+| DataMaskingRuleState_STATUS                                                          |           | v20250101 |
 | DataMaskingState                                                                     |           | v20250101 |
 | DataMaskingState_STATUS                                                              |           | v20250101 |
 | DatabaseSqlVulnerabilityAssessmentBaselineSetProperties_STATUS                       |           | v20250101 |
@@ -282,6 +287,9 @@
 | ServersCommunicationLink_STATUS                                                      | v20140401 |           |
 | ServersCommunicationLink_Spec                                                        | v20140401 |           |
 | ServersDatabasesDataMaskingPolicy                                                    |           | v20250101 |
+| ServersDatabasesDataMaskingPolicyRule                                                |           | v20250101 |
+| ServersDatabasesDataMaskingPolicyRule_STATUS                                         |           | v20250101 |
+| ServersDatabasesDataMaskingPolicyRule_Spec                                           |           | v20250101 |
 | ServersDatabasesDataMaskingPolicy_STATUS                                             |           | v20250101 |
 | ServersDatabasesDataMaskingPolicy_Spec                                               |           | v20250101 |
 | ServersDatabasesExtendedAuditingSetting                                              |           | v20250101 |

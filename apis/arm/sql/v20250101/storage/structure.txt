@@ -989,6 +989,56 @@ ServersDatabasesDataMaskingPolicy: Resource
     │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
+ServersDatabasesDataMaskingPolicyRule: Resource
+├── Owner: sql/v20250101.ServersDatabasesDataMaskingPolicy
+├── Spec: Object (15 properties)
+│   ├── AliasName: *string
+│   ├── AzureName: string
+│   ├── ColumnName: *string
+│   ├── MaskingFunction: *string
+│   ├── NumberFrom: *string
+│   ├── NumberTo: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PrefixSize: *string
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── ReplacementString: *string
+│   ├── SchemaName: *string
+│   ├── SuffixSize: *string
+│   └── TableName: *string
+└── Status: Object (20 properties)
+    ├── AliasName: *string
+    ├── ColumnName: *string
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Kind: *string
+    ├── Location: *string
+    ├── MaskingFunction: *string
+    ├── Name: *string
+    ├── NumberFrom: *string
+    ├── NumberTo: *string
+    ├── PrefixSize: *string
+    ├── PropertiesId: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── ReplacementString: *string
+    ├── RuleState: *string
+    ├── SchemaName: *string
+    ├── SuffixSize: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── TableName: *string
+    └── Type: *string
+
 ServersDatabasesExtendedAuditingSetting: Resource
 ├── Owner: sql/v20250101.Servers_Database
 ├── Spec: Object (15 properties)

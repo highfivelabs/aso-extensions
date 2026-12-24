@@ -1182,6 +1182,73 @@ ServersDatabasesDataMaskingPolicy: Resource
     │       └── "User"
     └── Type: *string
 
+ServersDatabasesDataMaskingPolicyRule: Resource
+├── Owner: ServersDatabasesDataMaskingPolicy
+├── Spec: Object (13 properties)
+│   ├── AliasName: *string
+│   ├── AzureName: string
+│   ├── ColumnName: *string
+│   ├── MaskingFunction: *Enum (6 values)
+│   │   ├── "CCN"
+│   │   ├── "Default"
+│   │   ├── "Email"
+│   │   ├── "Number"
+│   │   ├── "SSN"
+│   │   └── "Text"
+│   ├── NumberFrom: *string
+│   ├── NumberTo: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PrefixSize: *string
+│   ├── ReplacementString: *string
+│   ├── SchemaName: *string
+│   ├── SuffixSize: *string
+│   └── TableName: *string
+└── Status: Object (19 properties)
+    ├── AliasName: *string
+    ├── ColumnName: *string
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Kind: *string
+    ├── Location: *string
+    ├── MaskingFunction: *Enum (6 values)
+    │   ├── "CCN"
+    │   ├── "Default"
+    │   ├── "Email"
+    │   ├── "Number"
+    │   ├── "SSN"
+    │   └── "Text"
+    ├── Name: *string
+    ├── NumberFrom: *string
+    ├── NumberTo: *string
+    ├── PrefixSize: *string
+    ├── PropertiesId: *string
+    ├── ReplacementString: *string
+    ├── RuleState: *Enum (2 values)
+    │   ├── "Disabled"
+    │   └── "Enabled"
+    ├── SchemaName: *string
+    ├── SuffixSize: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── TableName: *string
+    └── Type: *string
+
 ServersDatabasesExtendedAuditingSetting: Resource
 ├── Owner: Servers_Database
 ├── Spec: Object (13 properties)

@@ -34,7 +34,7 @@ microsoft.aadiam,microsoft.aadiam/privateLinkForAzureAd,7,,0,aadiam.azure.hfl.de
 microsoft.aadiam,microsoft.aadiam/privateLinkForAzureAd/privateEndpointConnections,5,,0,aadiam.azure.hfl.dev/PrivateLinkForAzureAdPrivateEndpointConnection,5,0,false,spec_api=2020-03-01; ours_api=2020-03-01,5,0,5,0
 Microsoft.Addons,Microsoft.Addons/supportProviders/supportPlanTypes,0,,0,addons.azure.hfl.dev/SupportPlanType,0,0,false,spec_api=2018-03-01; spec-preview-only; ours_api=2018-03-01,0,0,0,0
 Microsoft.Advisor,Microsoft.Advisor/assessments,3,,0,advisor.azure.hfl.dev/Assessment,3,0,false,spec_api=2024-11-18-preview; spec-preview-only; ours_api=2024-11-18-preview,3,0,3,0
-Microsoft.Advisor,Microsoft.Advisor/configurations,9,,0,,0,9,false,"spec_api=2026-10-01; open: nothing reads one back, only a list, a kind needs a reader of its own",9,0,0,9
+Microsoft.Advisor,Microsoft.Advisor/configurations,9,,0,advisor.azure.hfl.dev/Configuration,9,0,false,spec_api=2026-10-01; ours_api=2026-10-01,9,0,9,0
 Microsoft.Advisor,Microsoft.Advisor/recommendations/suppressions,2,,0,advisor.azure.hfl.dev/RecommendationsSuppression,2,0,false,spec_api=2026-10-01; ours_api=2026-10-01,2,0,2,0
 Microsoft.AgFoodPlatform,Microsoft.AgFoodPlatform/farmBeats,6,,0,,0,6,false,spec_api=2023-06-01-preview; spec-preview-only; no kind: Azure Data Manager for Agriculture: retired on 2025-09-01 (learn.microsoft.com/azure/data-manager-for-agri/overview-azure-data-manager-for-agriculture),6,0,0,6
 Microsoft.AgFoodPlatform,Microsoft.AgFoodPlatform/farmBeats/dataConnectors,8,,0,,0,8,false,spec_api=2023-06-01-preview; spec-preview-only; no kind: Azure Data Manager for Agriculture: retired on 2025-09-01 (learn.microsoft.com/azure/data-manager-for-agri/overview-azure-data-manager-for-agriculture),8,0,0,8
@@ -1264,11 +1264,11 @@ Microsoft.IntegrationSpaces,Microsoft.IntegrationSpaces/spaces/applications/busi
 Microsoft.IntegrationSpaces,Microsoft.IntegrationSpaces/spaces/applications/resources,3,,0,integrationspaces.azure.hfl.dev/SpacesApplicationsResource,3,0,false,spec_api=2023-11-14-preview; spec-preview-only; ours_api=2023-11-14-preview,3,0,3,0
 Microsoft.IntegrationSpaces,Microsoft.IntegrationSpaces/spaces/infrastructureResources,2,,0,integrationspaces.azure.hfl.dev/SpacesInfrastructureResource,2,0,false,spec_api=2023-11-14-preview; spec-preview-only; ours_api=2023-11-14-preview,2,0,2,0
 Microsoft.Intune,Microsoft.Intune/locations/androidPolicies,19,,0,intune.azure.hfl.dev/AndroidPolicy,19,0,false,spec_api=2015-01-14-preview; spec-preview-only; ours_api=2015-01-14-preview,19,0,19,0
-Microsoft.Intune,Microsoft.Intune/locations/androidPolicies/apps,1,,0,,0,1,false,"spec_api=2015-01-14-preview; spec-preview-only; open: nothing reads one back, only a list, a kind needs a reader of its own",1,0,0,1
-Microsoft.Intune,Microsoft.Intune/locations/androidPolicies/groups,1,,0,,0,1,false,"spec_api=2015-01-14-preview; spec-preview-only; open: nothing reads one back, only a list, a kind needs a reader of its own",0,0,0,0
+Microsoft.Intune,Microsoft.Intune/locations/androidPolicies/apps,1,,0,intune.azure.hfl.dev/AndroidPoliciesApp,1,0,false,spec_api=2015-01-14-preview; spec-preview-only; ours_api=2015-01-14-preview,1,0,1,0
+Microsoft.Intune,Microsoft.Intune/locations/androidPolicies/groups,1,,0,intune.azure.hfl.dev/AndroidPoliciesGroup,1,0,false,spec_api=2015-01-14-preview; spec-preview-only; ours_api=2015-01-14-preview,0,0,0,0
 Microsoft.Intune,Microsoft.Intune/locations/iosPolicies,19,,0,intune.azure.hfl.dev/IosPolicy,19,0,false,spec_api=2015-01-14-preview; spec-preview-only; ours_api=2015-01-14-preview,19,0,19,0
-Microsoft.Intune,Microsoft.Intune/locations/iosPolicies/apps,1,,0,,0,1,false,"spec_api=2015-01-14-preview; spec-preview-only; open: nothing reads one back, only a list, a kind needs a reader of its own",0,0,0,0
-Microsoft.Intune,Microsoft.Intune/locations/iosPolicies/groups,1,,0,,0,1,false,"spec_api=2015-01-14-preview; spec-preview-only; open: nothing reads one back, only a list, a kind needs a reader of its own",0,0,0,0
+Microsoft.Intune,Microsoft.Intune/locations/iosPolicies/apps,1,,0,intune.azure.hfl.dev/IosPoliciesApp,1,0,false,spec_api=2015-01-14-preview; spec-preview-only; ours_api=2015-01-14-preview,0,0,0,0
+Microsoft.Intune,Microsoft.Intune/locations/iosPolicies/groups,1,,0,intune.azure.hfl.dev/IosPoliciesGroup,1,0,false,spec_api=2015-01-14-preview; spec-preview-only; ours_api=2015-01-14-preview,0,0,0,0
 Microsoft.IoTCentral,Microsoft.IoTCentral/iotApps,7,,0,iotcentral.azure.hfl.dev/IotApp,7,0,false,spec_api=2021-06-01; ours_api=2021-06-01,7,0,7,0
 Microsoft.IoTFirmwareDefense,Microsoft.IoTFirmwareDefense/workspaces,8,,0,iotfirmwaredefense.azure.hfl.dev/Workspace,7,1,false,spec_api=2025-08-02; ours_api=2025-08-02,8,0,7,1
 Microsoft.IoTFirmwareDefense,Microsoft.IoTFirmwareDefense/workspaces/firmwares,9,,0,iotfirmwaredefense.azure.hfl.dev/WorkspacesFirmware,6,3,false,spec_api=2025-08-02; ours_api=2025-08-02,9,0,6,3
@@ -2106,7 +2106,7 @@ Microsoft.Sql,Microsoft.Sql/servers/databases/backupLongTermRetentionPolicies,6,
 Microsoft.Sql,Microsoft.Sql/servers/databases/backupShortTermRetentionPolicies,2,sql.azure.com/ServersDatabasesBackupShortTermRetentionPolicy,2,,0,0,false,spec_api=2025-01-01; official_api=2025-01-01,2,2,0,0
 Microsoft.Sql,Microsoft.Sql/servers/databases/connectionPolicies,7,,0,,0,7,false,"spec_api=2014-04-01; no kind: Table auditing, which the specification calls deprecated, blob auditing has kinds",7,0,0,7
 Microsoft.Sql,Microsoft.Sql/servers/databases/dataMaskingPolicies,2,,0,sql.azure.hfl.dev/ServersDatabasesDataMaskingPolicy,2,0,false,spec_api=2025-01-01; ours_api=2025-01-01,2,0,2,0
-Microsoft.Sql,Microsoft.Sql/servers/databases/dataMaskingPolicies/rules,11,,0,,0,11,false,"spec_api=2025-01-01; open: nothing reads one back, only a list, a kind needs a reader of its own",11,0,0,11
+Microsoft.Sql,Microsoft.Sql/servers/databases/dataMaskingPolicies/rules,11,,0,sql.azure.hfl.dev/ServersDatabasesDataMaskingPolicyRule,10,1,false,spec_api=2025-01-01; ours_api=2025-01-01,11,0,10,1
 Microsoft.Sql,Microsoft.Sql/servers/databases/extendedAuditingSettings,11,,0,sql.azure.hfl.dev/ServersDatabasesExtendedAuditingSetting,11,0,false,spec_api=2025-01-01; ours_api=2025-01-01,11,0,11,0
 Microsoft.Sql,Microsoft.Sql/servers/databases/extensions,12,,0,,0,12,false,"spec_api=2025-01-01; no kind: An action: the PUT runs a job, a check or a swap once and leaves its result",12,0,0,12
 Microsoft.Sql,Microsoft.Sql/servers/databases/geoBackupPolicies,1,,0,sql.azure.hfl.dev/ServersDatabasesGeoBackupPolicy,1,0,false,spec_api=2025-01-01; ours_api=2025-01-01,1,0,1,0

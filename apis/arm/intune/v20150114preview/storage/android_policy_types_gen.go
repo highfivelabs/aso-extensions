@@ -273,12 +273,6 @@ func (policy *AndroidPolicy_STATUS) ConvertStatusTo(destination genruntime.Conve
 	return destination.ConvertStatusFrom(policy)
 }
 
-// Storage version of v20150114preview.APIVersion
-// +kubebuilder:validation:Enum={"2015-01-14-preview"}
-type APIVersion string
-
-const APIVersion_Value = APIVersion("2015-01-14-preview")
-
 // Storage version of v20150114preview.AndroidPolicyOperatorSpec
 // Details for configuring operator behavior. Fields in this struct are interpreted by the operator directly rather than being passed to Azure
 type AndroidPolicyOperatorSpec struct {

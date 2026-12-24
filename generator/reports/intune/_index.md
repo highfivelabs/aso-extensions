@@ -8,8 +8,12 @@ no_list: true
 
 ### Released
 
-| Resource      | ARM Version        | CRD Version      | Supported From | Sample |
-|---------------|--------------------|------------------|----------------|--------|
-| AndroidPolicy | 2015-01-14-preview | v20150114preview | v0.1.0         | -      |
-| IosPolicy     | 2015-01-14-preview | v20150114preview | v0.1.0         | -      |
+| Resource             | ARM Version        | CRD Version      | Supported From | Sample |
+|----------------------|--------------------|------------------|----------------|--------|
+| AndroidPoliciesApp   | 2015-01-14-preview | v20150114preview | v0.1.0         | -      |
+| AndroidPoliciesGroup | 2015-01-14-preview | v20150114preview | v0.1.0         | -      |
+| AndroidPolicy        | 2015-01-14-preview | v20150114preview | v0.1.0         | -      |
+| IosPoliciesApp       | 2015-01-14-preview | v20150114preview | v0.1.0         | -      |
+| IosPoliciesGroup     | 2015-01-14-preview | v20150114preview | v0.1.0         | -      |
+| IosPolicy            | 2015-01-14-preview | v20150114preview | v0.1.0         | -      |
 
