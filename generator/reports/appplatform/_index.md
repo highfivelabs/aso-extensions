@@ -34,5 +34,6 @@ no_list: true
 | SpringGatewaysDomain                               | 2023-12-01  | v20231201   | v0.1.0         | -      |
 | SpringGatewaysRouteConfig                          | 2023-12-01  | v20231201   | v0.1.0         | -      |
 | SpringMonitoringSetting                            | 2023-12-01  | v20231201   | v0.1.0         | -      |
+| SpringServiceRegistry                              | 2023-12-01  | v20231201   | v0.1.0         | -      |
 | SpringStorage                                      | 2023-12-01  | v20231201   | v0.1.0         | -      |
 

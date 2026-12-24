@@ -1208,6 +1208,37 @@ SitesHybridConnection_Spec: Object (3 properties)
     ├── ResourceConnectionString: *string
     └── ResourceType: *string
 
+SitesNetworkConfig_STATUS: Object (6 properties)
+├── Id: *string
+├── Kind: *string
+├── Name: *string
+├── Properties: *Object (2 properties)
+│   ├── SubnetResourceId: *string
+│   └── SwiftSupported: *bool
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+SitesNetworkConfig_Spec: Object (3 properties)
+├── Kind: *string
+├── Name: string
+└── Properties: *Object (2 properties)
+    ├── SubnetResourceId: *string
+    └── SwiftSupported: *bool
+
 SitesPremieraddon_STATUS: Object (8 properties)
 ├── Id: *string
 ├── Kind: *string
@@ -3139,6 +3170,37 @@ SitesSlotsHybridConnection_Spec: Object (3 properties)
     ├── ResourceConnectionString: *string
     └── ResourceType: *string
 
+SitesSlotsNetworkConfig_STATUS: Object (6 properties)
+├── Id: *string
+├── Kind: *string
+├── Name: *string
+├── Properties: *Object (2 properties)
+│   ├── SubnetResourceId: *string
+│   └── SwiftSupported: *bool
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+SitesSlotsNetworkConfig_Spec: Object (3 properties)
+├── Kind: *string
+├── Name: string
+└── Properties: *Object (2 properties)
+    ├── SubnetResourceId: *string
+    └── SwiftSupported: *bool
+
 SitesSlotsPremieraddon_STATUS: Object (8 properties)
 ├── Id: *string
 ├── Kind: *string
@@ -3618,6 +3680,38 @@ SitesVirtualNetworkConnectionsGateway_Spec: Object (3 properties)
     ├── VnetName: *string
     └── VpnPackageUri: *string
 
+Sourcecontrol_STATUS: Object (6 properties)
+├── Id: *string
+├── Kind: *string
+├── Name: *string
+├── Properties: *Object (1 property)
+│   └── ExpirationTime: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+Sourcecontrol_Spec: Object (3 properties)
+├── Kind: *string
+├── Name: string
+└── Properties: *Object (4 properties)
+    ├── ExpirationTime: *string
+    ├── RefreshToken: *string
+    ├── Token: *string
+    └── TokenSecret: *string
+
 StaticSiteARMResource_STATUS: Object (10 properties)
 ├── Id: *string
 ├── Identity: *Object (4 properties)
@@ -3896,6 +3990,109 @@ StaticSitesBasicAuth_Spec: Object (3 properties)
     ├── Environments: string[]
     ├── Password: *string
     └── SecretUrl: *string
+
+StaticSitesBuildsDatabaseConnection_STATUS: Object (6 properties)
+├── Id: *string
+├── Kind: *string
+├── Name: *string
+├── Properties: *Object (4 properties)
+│   ├── ConfigurationFiles: Object (3 properties)[]
+│   │   ├── Contents: *string
+│   │   ├── FileName: *string
+│   │   └── Type: *string
+│   ├── ConnectionIdentity: *string
+│   ├── Region: *string
+│   └── ResourceId: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+StaticSitesBuildsDatabaseConnection_Spec: Object (3 properties)
+├── Kind: *string
+├── Name: string
+└── Properties: *Object (4 properties)
+    ├── ConnectionIdentity: *string
+    ├── ConnectionString: *string
+    ├── Region: *string
+    └── ResourceId: *string
+
+StaticSitesBuildsLinkedBackend_STATUS: Object (6 properties)
+├── Id: *string
+├── Kind: *string
+├── Name: *string
+├── Properties: *Object (4 properties)
+│   ├── BackendResourceId: *string
+│   ├── CreatedOn: *string
+│   ├── ProvisioningState: *string
+│   └── Region: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+StaticSitesBuildsLinkedBackend_Spec: Object (3 properties)
+├── Kind: *string
+├── Name: string
+└── Properties: *Object (2 properties)
+    ├── BackendResourceId: *string
+    └── Region: *string
+
+StaticSitesBuildsUserProvidedFunctionApp_STATUS: Object (6 properties)
+├── Id: *string
+├── Kind: *string
+├── Name: *string
+├── Properties: *Object (3 properties)
+│   ├── CreatedOn: *string
+│   ├── FunctionAppRegion: *string
+│   └── FunctionAppResourceId: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+StaticSitesBuildsUserProvidedFunctionApp_Spec: Object (3 properties)
+├── Kind: *string
+├── Name: string
+└── Properties: *Object (2 properties)
+    ├── FunctionAppRegion: *string
+    └── FunctionAppResourceId: *string
 
 StaticSitesCustomDomain_STATUS: Object (6 properties)
 ├── Id: *string

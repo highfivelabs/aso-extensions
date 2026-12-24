@@ -59,6 +59,7 @@ apimanagement.azure.hfl.dev/ServiceApisIssuesAttachment,Microsoft.ApiManagement/
 apimanagement.azure.hfl.dev/ServiceApisIssuesComment,Microsoft.ApiManagement/service/apis/issues/comments,conformance,,no Upjet resource,,,,,,,,
 apimanagement.azure.hfl.dev/ServiceContentType,Microsoft.ApiManagement/service/contentTypes,conformance,,no Upjet resource,,,,,,,,
 apimanagement.azure.hfl.dev/ServiceContentTypesContentItem,Microsoft.ApiManagement/service/contentTypes/contentItems,conformance,,no Upjet resource,,,,,,,,
+apimanagement.azure.hfl.dev/ServiceGroupsUser,Microsoft.ApiManagement/service/groups/users,conformance,,no Upjet resource,,,,,,,,
 apimanagement.azure.hfl.dev/ServiceNotificationsRecipientEmail,Microsoft.ApiManagement/service/notifications/recipientEmails,conformance,,no Upjet resource,,,,,,,,
 apimanagement.azure.hfl.dev/ServiceNotificationsRecipientUser,Microsoft.ApiManagement/service/notifications/recipientUsers,conformance,,no Upjet resource,,,,,,,,
 apimanagement.azure.hfl.dev/ServicePortalconfig,Microsoft.ApiManagement/service/portalconfigs,conformance,,no Upjet resource,,,,,,,,
@@ -154,6 +155,7 @@ appplatform.azure.hfl.dev/SpringGateway,Microsoft.AppPlatform/Spring/gateways,co
 appplatform.azure.hfl.dev/SpringGatewaysDomain,Microsoft.AppPlatform/Spring/gateways/domains,conformance,azurerm_spring_cloud_gateway_custom_domain,true,0,1,0,0,0,1,0,n/a (provider)
 appplatform.azure.hfl.dev/SpringGatewaysRouteConfig,Microsoft.AppPlatform/Spring/gateways/routeConfigs,conformance,azurerm_spring_cloud_gateway_route_config,false,0,0,0,0,0,0,0,n/a (no provider path)
 appplatform.azure.hfl.dev/SpringMonitoringSetting,Microsoft.AppPlatform/Spring/monitoringSettings,conformance,,no Upjet resource,,,,,,,,
+appplatform.azure.hfl.dev/SpringServiceRegistry,Microsoft.AppPlatform/Spring/serviceRegistries,conformance,,no Upjet resource,,,,,,,,
 appplatform.azure.hfl.dev/SpringStorage,Microsoft.AppPlatform/Spring/storages,conformance,,no Upjet resource,,,,,,,,
 arize.azure.hfl.dev/Organization,ArizeAi.ObservabilityEval/organizations,conformance,,no Upjet resource,,,,,,,,
 attestation.azure.hfl.dev/AttestationProvider,Microsoft.Attestation/attestationProviders,conformance,azurerm_attestation_provider,true,0,1,0,0,0,1,0,agrees
@@ -295,6 +297,7 @@ botservice.azure.hfl.dev/BotServicesPrivateEndpointConnection,Microsoft.BotServi
 cache.azure.hfl.dev/RedisEnterpriseMigration,Microsoft.Cache/redisEnterprise/migrations,conformance,,no Upjet resource,,,,,,,,
 cache.azure.hfl.dev/RedisEnterprisePrivateEndpointConnection,Microsoft.Cache/redisEnterprise/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
 cache.azure.hfl.dev/RedisPrivateEndpointConnection,Microsoft.Cache/redis/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
+capacity.azure.hfl.dev/ServiceLimit,Microsoft.Capacity/resourceProviders/locations/serviceLimits,conformance,,no Upjet resource,,,,,,,,
 cdn.azure.hfl.dev/CdnWebApplicationFirewallPolicy,Microsoft.Cdn/cdnWebApplicationFirewallPolicies,conformance,,no Upjet resource,,,,,,,,
 certificateregistration.azure.hfl.dev/CertificateOrder,Microsoft.CertificateRegistration/certificateOrders,conformance,azurerm_app_service_certificate_order,true,0,1,0,0,0,1,1,agrees
 certificateregistration.azure.hfl.dev/CertificateOrdersCertificate,Microsoft.CertificateRegistration/certificateOrders/certificates,conformance,,no Upjet resource,,,,,,,,
@@ -342,6 +345,7 @@ cognitiveservices.azure.hfl.dev/AccountsRaiToolLabel,Microsoft.CognitiveServices
 cognitiveservices.azure.hfl.dev/AccountsRaiTopic,Microsoft.CognitiveServices/accounts/raitopics,conformance,,no Upjet resource,,,,,,,,
 cognitiveservices.azure.hfl.dev/CommitmentPlan,Microsoft.CognitiveServices/commitmentPlans,conformance,,no Upjet resource,,,,,,,,
 cognitiveservices.azure.hfl.dev/CommitmentPlansAccountAssociation,Microsoft.CognitiveServices/commitmentPlans/accountAssociations,conformance,,no Upjet resource,,,,,,,,
+cognitiveservices.azure.hfl.dev/QuotaTier,Microsoft.CognitiveServices/quotaTiers,conformance,,no Upjet resource,,,,,,,,
 cognitiveservices.azure.hfl.dev/RaiExternalSafetyProvider,Microsoft.CognitiveServices/raiExternalSafetyProviders,conformance,,no Upjet resource,,,,,,,,
 cognitiveservices.azure.hfl.dev/RaiPolicy,Microsoft.CognitiveServices/raiPolicy,conformance,,no Upjet resource,,,,,,,,
 communication.azure.hfl.dev/CommunicationServicesSmtpUsername,Microsoft.Communication/communicationServices/smtpUsernames,conformance,,no Upjet resource,,,,,,,,
@@ -1063,6 +1067,7 @@ network.azure.hfl.dev/SecurityPartnerProvider,Microsoft.Network/securityPartnerP
 network.azure.hfl.dev/ServiceEndpointPoliciesServiceEndpointPolicyDefinition,Microsoft.Network/serviceEndpointPolicies/serviceEndpointPolicyDefinitions,kind test (TestNetworkFilters),,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/ServiceEndpointPolicy,Microsoft.Network/serviceEndpointPolicies,conformance,azurerm_subnet_service_endpoint_storage_policy,true,0,2,0,0,0,1,0,agrees
 network.azure.hfl.dev/ServiceGateway,Microsoft.Network/serviceGateways,conformance,,no Upjet resource,,,,,,,,
+network.azure.hfl.dev/TrafficManagerUserMetricsKey,Microsoft.Network/trafficManagerUserMetricsKeys,conformance,,no Upjet resource,,,,,,,,
 network.azure.hfl.dev/VirtualHub,Microsoft.Network/virtualHubs,conformance,azurerm_route_server;azurerm_virtual_hub,true,1,2,0,0,2,2,2,agrees
 network.azure.hfl.dev/VirtualHubsBgpConnection,Microsoft.Network/virtualHubs/bgpConnections,conformance,azurerm_route_server_bgp_connection,true,0,1,0,0,0,1,1,n/a (no provider path)
 network.azure.hfl.dev/VirtualHubsConnectionPolicy,Microsoft.Network/virtualHubs/connectionPolicies,conformance,,no Upjet resource,,,,,,,,
@@ -1397,6 +1402,7 @@ sql.azure.hfl.dev/ManagedInstancesStartStopSchedule,Microsoft.Sql/managedInstanc
 sql.azure.hfl.dev/ManagedInstancesVulnerabilityAssessment,Microsoft.Sql/managedInstances/vulnerabilityAssessments,conformance,azurerm_mssql_managed_instance_vulnerability_assessment,true,0,1,0,0,0,1,1,n/a (no provider path)
 sql.azure.hfl.dev/ServerTrustGroup,Microsoft.Sql/locations/serverTrustGroups,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ServersDatabasesDataMaskingPolicy,Microsoft.Sql/servers/databases/dataMaskingPolicies,conformance,,no Upjet resource,,,,,,,,
+sql.azure.hfl.dev/ServersDatabasesExtendedAuditingSetting,Microsoft.Sql/servers/databases/extendedAuditingSettings,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ServersDatabasesGeoBackupPolicy,Microsoft.Sql/servers/databases/geoBackupPolicies,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ServersDatabasesLedgerDigestUpload,Microsoft.Sql/servers/databases/ledgerDigestUploads,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ServersDatabasesMaintenanceWindow,Microsoft.Sql/servers/databases/maintenanceWindows,conformance,,no Upjet resource,,,,,,,,
@@ -1411,6 +1417,7 @@ sql.azure.hfl.dev/ServersDatabasesWorkloadGroup,Microsoft.Sql/servers/databases/
 sql.azure.hfl.dev/ServersDatabasesWorkloadGroupsWorkloadClassifier,Microsoft.Sql/servers/databases/workloadGroups/workloadClassifiers,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ServersDevOpsAuditingSetting,Microsoft.Sql/servers/devOpsAuditingSettings,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ServersDnsAlias,Microsoft.Sql/servers/dnsAliases,conformance,,no Upjet resource,,,,,,,,
+sql.azure.hfl.dev/ServersExtendedAuditingSetting,Microsoft.Sql/servers/extendedAuditingSettings,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ServersJobAgent,Microsoft.Sql/servers/jobAgents,conformance,azurerm_mssql_job_agent,true,1,0,0,0,0,1,0,n/a (provider)
 sql.azure.hfl.dev/ServersJobAgentsCredential,Microsoft.Sql/servers/jobAgents/credentials,kind test (TestSQLElasticJobs),azurerm_mssql_job_credential,true,0,1,0,0,0,1,0,n/a (no provider path)
 sql.azure.hfl.dev/ServersJobAgentsJob,Microsoft.Sql/servers/jobAgents/jobs,conformance,azurerm_mssql_job;azurerm_mssql_job_schedule,false,0,0,0,0,0,0,0,n/a (no provider path)
@@ -1422,6 +1429,7 @@ sql.azure.hfl.dev/ServersSqlVulnerabilityAssessment,Microsoft.Sql/servers/sqlVul
 sql.azure.hfl.dev/ServersSqlVulnerabilityAssessmentsBaseline,Microsoft.Sql/servers/sqlVulnerabilityAssessments/baselines,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ServersSqlVulnerabilityAssessmentsBaselinesRule,Microsoft.Sql/servers/sqlVulnerabilityAssessments/baselines/rules,conformance,,no Upjet resource,,,,,,,,
 sql.azure.hfl.dev/ServersSyncAgent,Microsoft.Sql/servers/syncAgents,conformance,,no Upjet resource,,,,,,,,
+sql.azure.hfl.dev/VirtualCluster,Microsoft.Sql/virtualClusters,conformance,,no Upjet resource,,,,,,,,
 sqlvirtualmachine.azure.hfl.dev/SqlVirtualMachine,Microsoft.SqlVirtualMachine/sqlVirtualMachines,conformance,azurerm_mssql_virtual_machine,false,0,0,0,0,0,0,0,agrees
 sqlvirtualmachine.azure.hfl.dev/SqlVirtualMachineGroup,Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups,conformance,,no Upjet resource,,,,,,,,
 sqlvirtualmachine.azure.hfl.dev/SqlVirtualMachineGroupsAvailabilityGroupListener,Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/availabilityGroupListeners,conformance,,no Upjet resource,,,,,,,,
@@ -1518,6 +1526,7 @@ web.azure.hfl.dev/SitesFunction,Microsoft.Web/sites/functions,conformance,,no Up
 web.azure.hfl.dev/SitesHostNameBinding,Microsoft.Web/sites/hostNameBindings,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/SitesHybridConnection,Microsoft.Web/sites/hybridconnection,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/SitesHybridConnectionNamespacesRelay,Microsoft.Web/sites/hybridConnectionNamespaces/relays,conformance,azurerm_function_app_hybrid_connection;azurerm_web_app_hybrid_connection,true,0,0,0,0,4,2,2,n/a (provider)
+web.azure.hfl.dev/SitesNetworkConfig,Microsoft.Web/sites/networkConfig,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/SitesPremieraddon,Microsoft.Web/sites/premieraddons,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/SitesPrivateAccess,Microsoft.Web/sites/privateAccess,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/SitesPrivateEndpointConnection,Microsoft.Web/sites/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
@@ -1535,6 +1544,7 @@ web.azure.hfl.dev/SitesSlotsFunction,Microsoft.Web/sites/slots/functions,conform
 web.azure.hfl.dev/SitesSlotsHostNameBinding,Microsoft.Web/sites/slots/hostNameBindings,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/SitesSlotsHybridConnection,Microsoft.Web/sites/slots/hybridconnection,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/SitesSlotsHybridConnectionNamespacesRelay,Microsoft.Web/sites/slots/hybridConnectionNamespaces/relays,conformance,,no Upjet resource,,,,,,,,
+web.azure.hfl.dev/SitesSlotsNetworkConfig,Microsoft.Web/sites/slots/networkConfig,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/SitesSlotsPremieraddon,Microsoft.Web/sites/slots/premieraddons,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/SitesSlotsPrivateAccess,Microsoft.Web/sites/slots/privateAccess,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/SitesSlotsPrivateEndpointConnection,Microsoft.Web/sites/slots/privateEndpointConnections,conformance,,no Upjet resource,,,,,,,,
@@ -1546,8 +1556,12 @@ web.azure.hfl.dev/SitesSlotsVirtualNetworkConnection,Microsoft.Web/sites/slots/v
 web.azure.hfl.dev/SitesSlotsVirtualNetworkConnectionsGateway,Microsoft.Web/sites/slots/virtualNetworkConnections/gateways,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/SitesVirtualNetworkConnection,Microsoft.Web/sites/virtualNetworkConnections,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/SitesVirtualNetworkConnectionsGateway,Microsoft.Web/sites/virtualNetworkConnections/gateways,conformance,,no Upjet resource,,,,,,,,
+web.azure.hfl.dev/Sourcecontrol,Microsoft.Web/sourcecontrols,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/StaticSite,Microsoft.Web/staticSites,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/StaticSitesBasicAuth,Microsoft.Web/staticSites/basicAuth,conformance,,no Upjet resource,,,,,,,,
+web.azure.hfl.dev/StaticSitesBuildsDatabaseConnection,Microsoft.Web/staticSites/builds/databaseConnections,conformance,,no Upjet resource,,,,,,,,
+web.azure.hfl.dev/StaticSitesBuildsLinkedBackend,Microsoft.Web/staticSites/builds/linkedBackends,conformance,,no Upjet resource,,,,,,,,
+web.azure.hfl.dev/StaticSitesBuildsUserProvidedFunctionApp,Microsoft.Web/staticSites/builds/userProvidedFunctionApps,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/StaticSitesCustomDomain,Microsoft.Web/staticSites/customDomains,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/StaticSitesDatabaseConnection,Microsoft.Web/staticSites/databaseConnections,conformance,,no Upjet resource,,,,,,,,
 web.azure.hfl.dev/StaticSitesLinkedBackend,Microsoft.Web/staticSites/linkedBackends,conformance,,no Upjet resource,,,,,,,,

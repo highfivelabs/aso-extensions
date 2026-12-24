@@ -33,6 +33,10 @@
 | DistributedAvailabilityGroupDatabase_STATUS                                          | v20250101 |
 | DistributedAvailabilityGroupProperties                                               | v20250101 |
 | DistributedAvailabilityGroupProperties_STATUS                                        | v20250101 |
+| ExtendedDatabaseBlobAuditingPolicyProperties                                         | v20250101 |
+| ExtendedDatabaseBlobAuditingPolicyProperties_STATUS                                  | v20250101 |
+| ExtendedServerBlobAuditingPolicyProperties                                           | v20250101 |
+| ExtendedServerBlobAuditingPolicyProperties_STATUS                                    | v20250101 |
 | FailoverModeType                                                                     | v20250101 |
 | FailoverModeType_STATUS                                                              | v20250101 |
 | GeoBackupPolicyProperties                                                            | v20250101 |
@@ -275,6 +279,9 @@
 | ServersDatabasesDataMaskingPolicy                                                    | v20250101 |
 | ServersDatabasesDataMaskingPolicy_STATUS                                             | v20250101 |
 | ServersDatabasesDataMaskingPolicy_Spec                                               | v20250101 |
+| ServersDatabasesExtendedAuditingSetting                                              | v20250101 |
+| ServersDatabasesExtendedAuditingSetting_STATUS                                       | v20250101 |
+| ServersDatabasesExtendedAuditingSetting_Spec                                         | v20250101 |
 | ServersDatabasesGeoBackupPolicy                                                      | v20250101 |
 | ServersDatabasesGeoBackupPolicy_STATUS                                               | v20250101 |
 | ServersDatabasesGeoBackupPolicy_Spec                                                 | v20250101 |
@@ -317,6 +324,9 @@
 | ServersDnsAlias                                                                      | v20250101 |
 | ServersDnsAlias_STATUS                                                               | v20250101 |
 | ServersDnsAlias_Spec                                                                 | v20250101 |
+| ServersExtendedAuditingSetting                                                       | v20250101 |
+| ServersExtendedAuditingSetting_STATUS                                                | v20250101 |
+| ServersExtendedAuditingSetting_Spec                                                  | v20250101 |
 | ServersJobAgent                                                                      | v20250101 |
 | ServersJobAgent_STATUS                                                               | v20250101 |
 | ServersJobAgent_Spec                                                                 | v20250101 |
@@ -351,12 +361,14 @@
 | ServersSyncAgent_STATUS                                                              | v20250101 |
 | ServersSyncAgent_Spec                                                                | v20250101 |
 | Servers_Databases_DataMaskingPolicy_Name_Spec                                        | v20250101 |
+| Servers_Databases_ExtendedAuditingSetting_Name_Spec                                  | v20250101 |
 | Servers_Databases_GeoBackupPolicy_Name_Spec                                          | v20250101 |
 | Servers_Databases_LedgerDigestUpload_Name_Spec                                       | v20250101 |
 | Servers_Databases_MaintenanceWindow_Name_Spec                                        | v20250101 |
 | Servers_Databases_Schemas_Tables_Columns_SensitivityLabel_Name_Spec                  | v20250101 |
 | Servers_Databases_SqlVulnerabilityAssessments_Baseline_Name_Spec                     | v20250101 |
 | Servers_DevOpsAuditingSetting_Name_Spec                                              | v20250101 |
+| Servers_ExtendedAuditingSetting_Name_Spec                                            | v20250101 |
 | Servers_SqlVulnerabilityAssessment_Name_Spec                                         | v20250101 |
 | Servers_SqlVulnerabilityAssessments_Baseline_Name_Spec                               | v20250101 |
 | Sku                                                                                  | v20250101 |
@@ -396,6 +408,11 @@
 | SystemData_LastModifiedByType_STATUS                                                 | v20250101 |
 | SystemData_STATUS                                                                    | v20250101 |
 | UserAssignedIdentityDetails                                                          | v20250101 |
+| VirtualCluster                                                                       | v20250101 |
+| VirtualClusterProperties                                                             | v20250101 |
+| VirtualClusterProperties_STATUS                                                      | v20250101 |
+| VirtualCluster_STATUS                                                                | v20250101 |
+| VirtualCluster_Spec                                                                  | v20250101 |
 | VulnerabilityAssessmentRecurringScansProperties                                      | v20250101 |
 | VulnerabilityAssessmentRecurringScansProperties_STATUS                               | v20250101 |
 | WorkloadClassifierProperties                                                         | v20250101 |

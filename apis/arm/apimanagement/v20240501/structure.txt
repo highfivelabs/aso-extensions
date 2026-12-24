@@ -1061,6 +1061,19 @@ ServiceContentTypesContentItem: Resource
     ├── Properties: *v1.JSON
     └── Type: *string
 
+ServiceGroupsUser: Resource
+├── Owner: Service_Group
+├── Spec: Object (3 properties)
+│   ├── AzureName: Validated<string> (2 rules)
+│   │   ├── Rule 0: MaxLength: 80
+│   │   └── Rule 1: MinLength: 1
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   └── Owner: *genruntime.KnownResourceReference
+└── Status: Object (1 property)
+    └── Conditions: conditions.Condition[]
+
 ServiceNotificationsRecipientEmail: Resource
 ├── Owner: Service
 ├── Spec: Object (3 properties)

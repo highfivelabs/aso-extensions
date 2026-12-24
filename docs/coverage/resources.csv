@@ -104,7 +104,7 @@ Microsoft.ApiManagement,Microsoft.ApiManagement/service/gateways/apis,1,apimanag
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/gateways/certificateAuthorities,1,apimanagement.azure.com/ServiceGatewayCertificateAuthority,1,,0,0,false,spec_api=2024-05-01; official_api=2024-05-01,1,1,0,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/gateways/hostnameConfigurations,6,apimanagement.azure.com/ServiceGatewayHostnameConfiguration,6,,0,0,false,spec_api=2024-05-01; official_api=2024-05-01,6,6,0,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/groups,4,apimanagement.azure.com/Group,4,,0,0,false,spec_api=2024-05-01; official_api=2024-05-01,4,4,0,0
-Microsoft.ApiManagement,Microsoft.ApiManagement/service/groups/users,0,,0,,0,0,false,spec_api=2024-05-01,0,0,0,0
+Microsoft.ApiManagement,Microsoft.ApiManagement/service/groups/users,0,,0,apimanagement.azure.hfl.dev/ServiceGroupsUser,0,0,false,spec_api=2024-05-01; ours_api=2024-05-01,0,0,0,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/identityProviders,11,,0,apimanagement.azure.hfl.dev/IdentityProvider,11,0,false,spec_api=2024-05-01; ours_api=2024-05-01,11,0,11,0
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/loggers,5,apimanagement.azure.com/Logger,4,,0,1,false,spec_api=2024-05-01; official_api=2024-05-01,5,4,0,1
 Microsoft.ApiManagement,Microsoft.ApiManagement/service/namedValues,6,apimanagement.azure.com/NamedValue,6,,0,0,false,spec_api=2024-05-01; official_api=2024-05-01,6,6,0,0
@@ -234,7 +234,7 @@ Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/gateways,28,,0,appplatform.az
 Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/gateways/domains,1,,0,appplatform.azure.hfl.dev/SpringGatewaysDomain,1,0,false,spec_api=2023-12-01; ours_api=2023-12-01,1,0,1,0
 Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/gateways/routeConfigs,15,,0,appplatform.azure.hfl.dev/SpringGatewaysRouteConfig,15,0,false,spec_api=2023-12-01; ours_api=2023-12-01,15,0,15,0
 Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/monitoringSettings,6,,0,appplatform.azure.hfl.dev/SpringMonitoringSetting,3,3,false,spec_api=2023-12-01; ours_api=2023-12-01,6,0,3,3
-Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/serviceRegistries,0,,0,,0,0,false,spec_api=2023-12-01,0,0,0,0
+Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/serviceRegistries,0,,0,appplatform.azure.hfl.dev/SpringServiceRegistry,0,0,false,spec_api=2023-12-01; ours_api=2023-12-01,0,0,0,0
 Microsoft.AppPlatform,Microsoft.AppPlatform/Spring/storages,3,,0,appplatform.azure.hfl.dev/SpringStorage,3,0,false,spec_api=2023-12-01; ours_api=2023-12-01,3,0,3,0
 Microsoft.Attestation,Microsoft.Attestation/attestationProviders,21,,0,attestation.azure.hfl.dev/AttestationProvider,14,7,false,spec_api=2021-06-01; ours_api=2021-06-01,21,0,14,7
 Microsoft.Attestation,Microsoft.Attestation/attestationProviders/privateEndpointConnections,4,,0,attestation.azure.hfl.dev/AttestationProvidersPrivateEndpointConnection,3,1,false,spec_api=2021-06-01; ours_api=2021-06-01,4,0,3,1
@@ -554,7 +554,7 @@ Microsoft.Cache,Microsoft.Cache/redisEnterprise/databases/accessPolicyAssignment
 Microsoft.Cache,Microsoft.Cache/redisEnterprise/migrations,5,,0,cache.azure.hfl.dev/RedisEnterpriseMigration,5,0,false,spec_api=2026-09-01; ours_api=2026-09-01,5,0,5,0
 Microsoft.Cache,Microsoft.Cache/redisEnterprise/privateEndpointConnections,4,,0,cache.azure.hfl.dev/RedisEnterprisePrivateEndpointConnection,3,1,false,spec_api=2026-09-01; ours_api=2025-04-01; ours-api-differs-from-spec,4,0,3,1
 Microsoft.Capacity,Microsoft.Capacity/reservationOrders,18,,0,,0,18,false,spec_api=2022-11-01,18,0,0,18
-Microsoft.Capacity,Microsoft.Capacity/resourceProviders/locations/serviceLimits,5,,0,,0,5,false,spec_api=2020-10-25,5,0,0,5
+Microsoft.Capacity,Microsoft.Capacity/resourceProviders/locations/serviceLimits,5,,0,capacity.azure.hfl.dev/ServiceLimit,5,0,false,spec_api=2020-10-25; ours_api=2020-10-25,5,0,5,0
 Microsoft.Cdn,Microsoft.Cdn/cdnWebApplicationFirewallPolicies,39,,0,cdn.azure.hfl.dev/CdnWebApplicationFirewallPolicy,39,0,false,spec_api=2026-10-01; ours_api=2026-10-01,33,0,33,0
 Microsoft.Cdn,Microsoft.Cdn/edgeActions,5,,0,edgeactions.azure.hfl.dev/EdgeAction,4,1,false,spec_api=2026-10-01; ours_api=2026-10-01,5,0,4,1
 Microsoft.Cdn,Microsoft.Cdn/edgeActions/executionFilters,5,,0,edgeactions.azure.hfl.dev/EdgeActionsExecutionFilter,5,0,false,spec_api=2026-10-01; ours_api=2026-10-01,5,0,5,0
@@ -610,7 +610,7 @@ Microsoft.CognitiveServices,Microsoft.CognitiveServices/accounts/raitopics,9,,0,
 Microsoft.CognitiveServices,Microsoft.CognitiveServices/accounts/testRaiExternalSafetyProvider,7,,0,,0,7,false,spec_api=2026-09-01,7,0,7,0
 Microsoft.CognitiveServices,Microsoft.CognitiveServices/commitmentPlans,16,,0,cognitiveservices.azure.hfl.dev/CommitmentPlan,16,0,false,spec_api=2026-09-01; ours_api=2025-06-01; ours-api-differs-from-spec,0,0,0,0
 Microsoft.CognitiveServices,Microsoft.CognitiveServices/commitmentPlans/accountAssociations,2,,0,cognitiveservices.azure.hfl.dev/CommitmentPlansAccountAssociation,2,0,false,spec_api=2026-09-01; ours_api=2025-06-01; ours-api-differs-from-spec,2,0,2,0
-Microsoft.CognitiveServices,Microsoft.CognitiveServices/quotaTiers,1,,0,,0,1,false,spec_api=2026-09-01,1,0,0,1
+Microsoft.CognitiveServices,Microsoft.CognitiveServices/quotaTiers,1,,0,cognitiveservices.azure.hfl.dev/QuotaTier,1,0,false,spec_api=2026-09-01; ours_api=2026-09-01,1,0,1,0
 Microsoft.CognitiveServices,Microsoft.CognitiveServices/raiExternalSafetyProviders,7,,0,cognitiveservices.azure.hfl.dev/RaiExternalSafetyProvider,7,0,false,spec_api=2026-09-01; ours_api=2026-09-01,0,0,0,0
 Microsoft.CognitiveServices,Microsoft.CognitiveServices/raiPolicy,35,,0,cognitiveservices.azure.hfl.dev/RaiPolicy,35,0,false,spec_api=2026-09-01; ours_api=2026-09-01,0,0,0,0
 Microsoft.Communication,Microsoft.Communication/communicationServices,8,communication.azure.com/CommunicationService,6,,0,2,false,spec_api=2026-03-18; official_api=2023-04-01; official-api-differs-from-spec,8,6,0,2
@@ -1676,7 +1676,7 @@ Microsoft.Network,Microsoft.Network/trafficmanagerprofiles,41,network.azure.com/
 Microsoft.Network,Microsoft.Network/trafficmanagerprofiles/AzureEndpoints,17,network.azure.com/TrafficManagerProfilesAzureEndpoint,17,,0,0,false,spec_api=2026-09-01; official_api=2022-04-01; official-api-differs-from-spec,17,17,0,0
 Microsoft.Network,Microsoft.Network/trafficmanagerprofiles/ExternalEndpoints,17,network.azure.com/TrafficManagerProfilesExternalEndpoint,17,,0,0,false,spec_api=2026-09-01; official_api=2022-04-01; official-api-differs-from-spec,0,0,0,0
 Microsoft.Network,Microsoft.Network/trafficmanagerprofiles/NestedEndpoints,17,network.azure.com/TrafficManagerProfilesNestedEndpoint,17,,0,0,false,spec_api=2026-09-01; official_api=2022-04-01; official-api-differs-from-spec,0,0,0,0
-Microsoft.Network,Microsoft.Network/trafficManagerUserMetricsKeys,0,,0,,0,0,false,spec_api=2026-09-01,0,0,0,0
+Microsoft.Network,Microsoft.Network/trafficManagerUserMetricsKeys,0,,0,network.azure.hfl.dev/TrafficManagerUserMetricsKey,0,0,false,spec_api=2026-09-01; ours_api=2026-09-01,0,0,0,0
 Microsoft.Network,Microsoft.Network/virtualHubs,28,,0,network.azure.hfl.dev/VirtualHub,21,7,false,spec_api=2026-03-01; ours_api=2026-03-01; embedded-child=Microsoft.Network/virtualHubs/routeTables:7,23,0,21,2
 Microsoft.Network,Microsoft.Network/virtualHubs/bgpConnections,13,,0,network.azure.hfl.dev/VirtualHubsBgpConnection,13,0,false,spec_api=2026-03-01; ours_api=2026-03-01,3,0,3,0
 Microsoft.Network,Microsoft.Network/virtualHubs/connectionPolicies,11,,0,network.azure.hfl.dev/VirtualHubsConnectionPolicy,11,0,false,spec_api=2026-03-01; ours_api=2026-03-01,1,0,1,0
@@ -2107,7 +2107,7 @@ Microsoft.Sql,Microsoft.Sql/servers/databases/backupShortTermRetentionPolicies,2
 Microsoft.Sql,Microsoft.Sql/servers/databases/connectionPolicies,7,,0,,0,7,false,spec_api=2014-04-01,7,0,0,7
 Microsoft.Sql,Microsoft.Sql/servers/databases/dataMaskingPolicies,2,,0,sql.azure.hfl.dev/ServersDatabasesDataMaskingPolicy,2,0,false,spec_api=2025-01-01; ours_api=2025-01-01,2,0,2,0
 Microsoft.Sql,Microsoft.Sql/servers/databases/dataMaskingPolicies/rules,11,,0,,0,11,false,spec_api=2025-01-01,11,0,0,11
-Microsoft.Sql,Microsoft.Sql/servers/databases/extendedAuditingSettings,11,,0,,0,11,false,spec_api=2025-01-01,11,0,0,11
+Microsoft.Sql,Microsoft.Sql/servers/databases/extendedAuditingSettings,11,,0,sql.azure.hfl.dev/ServersDatabasesExtendedAuditingSetting,11,0,false,spec_api=2025-01-01; ours_api=2025-01-01,11,0,11,0
 Microsoft.Sql,Microsoft.Sql/servers/databases/extensions,12,,0,,0,12,false,spec_api=2025-01-01,12,0,0,12
 Microsoft.Sql,Microsoft.Sql/servers/databases/geoBackupPolicies,1,,0,sql.azure.hfl.dev/ServersDatabasesGeoBackupPolicy,1,0,false,spec_api=2025-01-01; ours_api=2025-01-01,1,0,1,0
 Microsoft.Sql,Microsoft.Sql/servers/databases/ledgerDigestUploads,1,,0,sql.azure.hfl.dev/ServersDatabasesLedgerDigestUpload,1,0,false,spec_api=2025-01-01; ours_api=2025-01-01,1,0,1,0
@@ -2130,7 +2130,7 @@ Microsoft.Sql,Microsoft.Sql/servers/disasterRecoveryConfiguration,0,,0,,0,0,fals
 Microsoft.Sql,Microsoft.Sql/servers/dnsAliases,0,,0,sql.azure.hfl.dev/ServersDnsAlias,0,0,false,spec_api=2025-01-01; ours_api=2025-01-01,0,0,0,0
 Microsoft.Sql,Microsoft.Sql/servers/elasticPools,19,sql.azure.com/ServersElasticPool,19,,0,0,false,spec_api=2025-01-01; official_api=2025-01-01,14,14,0,0
 Microsoft.Sql,Microsoft.Sql/servers/encryptionProtector,3,sql.azure.com/ServersEncryptionProtector,3,,0,0,false,spec_api=2025-01-01; official_api=2025-01-01,3,3,0,0
-Microsoft.Sql,Microsoft.Sql/servers/extendedAuditingSettings,12,,0,,0,12,false,spec_api=2025-01-01,12,0,0,12
+Microsoft.Sql,Microsoft.Sql/servers/extendedAuditingSettings,12,,0,sql.azure.hfl.dev/ServersExtendedAuditingSetting,12,0,false,spec_api=2025-01-01; ours_api=2025-01-01,12,0,12,0
 Microsoft.Sql,Microsoft.Sql/servers/failoverGroups,8,sql.azure.com/ServersFailoverGroup,8,,0,0,false,spec_api=2025-01-01; official_api=2025-01-01,8,8,0,0
 Microsoft.Sql,Microsoft.Sql/servers/firewallRules,2,sql.azure.com/ServersFirewallRule,2,,0,0,false,spec_api=2025-01-01; official_api=2025-01-01,2,2,0,0
 Microsoft.Sql,Microsoft.Sql/servers/ipv6FirewallRules,2,sql.azure.com/ServersIPV6FirewallRule,2,,0,0,false,spec_api=2025-01-01; official_api=2025-01-01,2,2,0,0
@@ -2151,7 +2151,7 @@ Microsoft.Sql,Microsoft.Sql/servers/sqlVulnerabilityAssessments/baselines/rules,
 Microsoft.Sql,Microsoft.Sql/servers/syncAgents,1,,0,sql.azure.hfl.dev/ServersSyncAgent,1,0,false,spec_api=2025-01-01; ours_api=2025-01-01,1,0,1,0
 Microsoft.Sql,Microsoft.Sql/servers/virtualNetworkRules,2,sql.azure.com/ServersVirtualNetworkRule,2,,0,0,false,spec_api=2025-01-01; official_api=2025-01-01,2,2,0,0
 Microsoft.Sql,Microsoft.Sql/servers/vulnerabilityAssessments,6,sql.azure.com/ServersVulnerabilityAssessment,6,,0,0,false,spec_api=2025-01-01; official_api=2025-01-01,6,6,0,0
-Microsoft.Sql,Microsoft.Sql/virtualClusters,3,,0,,0,3,false,spec_api=2025-01-01,3,0,0,3
+Microsoft.Sql,Microsoft.Sql/virtualClusters,3,,0,sql.azure.hfl.dev/VirtualCluster,3,0,false,spec_api=2025-01-01; ours_api=2025-01-01,3,0,3,0
 Microsoft.SqlVirtualMachine,Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups,14,,0,sqlvirtualmachine.azure.hfl.dev/SqlVirtualMachineGroup,14,0,false,spec_api=2023-10-01; ours_api=2023-10-01,14,0,14,0
 Microsoft.SqlVirtualMachine,Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/availabilityGroupListeners,17,,0,sqlvirtualmachine.azure.hfl.dev/SqlVirtualMachineGroupsAvailabilityGroupListener,17,0,false,spec_api=2023-10-01; ours_api=2023-10-01,17,0,17,0
 Microsoft.SqlVirtualMachine,Microsoft.SqlVirtualMachine/sqlVirtualMachines,85,,0,sqlvirtualmachine.azure.hfl.dev/SqlVirtualMachine,85,0,false,spec_api=2023-10-01; ours_api=2023-10-01,85,0,85,0
@@ -2319,7 +2319,7 @@ Microsoft.Web,Microsoft.Web/sites/hybridconnection,8,,0,web.azure.hfl.dev/SitesH
 Microsoft.Web,Microsoft.Web/sites/hybridConnectionNamespaces/relays,9,,0,web.azure.hfl.dev/SitesHybridConnectionNamespacesRelay,9,0,false,spec_api=2026-07-15; ours_api=2026-07-15,9,0,9,0
 Microsoft.Web,Microsoft.Web/sites/instances/deployments,13,,0,,0,13,false,spec_api=2015-08-01,13,0,0,13
 Microsoft.Web,Microsoft.Web/sites/instances/extensions,15,,0,,0,15,false,spec_api=2026-07-15,0,0,0,0
-Microsoft.Web,Microsoft.Web/sites/networkConfig,3,,0,,0,3,false,spec_api=2026-07-15,3,0,0,3
+Microsoft.Web,Microsoft.Web/sites/networkConfig,3,,0,web.azure.hfl.dev/SitesNetworkConfig,3,0,false,spec_api=2026-07-15; ours_api=2026-07-15,3,0,3,0
 Microsoft.Web,Microsoft.Web/sites/premieraddons,8,,0,web.azure.hfl.dev/SitesPremieraddon,8,0,false,spec_api=2026-07-15; ours_api=2026-07-15,8,0,8,0
 Microsoft.Web,Microsoft.Web/sites/privateAccess,7,,0,web.azure.hfl.dev/SitesPrivateAccess,7,0,false,spec_api=2026-07-15; ours_api=2026-07-15,7,0,7,0
 Microsoft.Web,Microsoft.Web/sites/privateEndpointConnections,6,,0,web.azure.hfl.dev/SitesPrivateEndpointConnection,5,1,false,spec_api=2026-07-15; ours_api=2026-07-15,0,0,0,0
@@ -2341,7 +2341,7 @@ Microsoft.Web,Microsoft.Web/sites/slots/hybridconnection,8,,0,web.azure.hfl.dev/
 Microsoft.Web,Microsoft.Web/sites/slots/hybridConnectionNamespaces/relays,9,,0,web.azure.hfl.dev/SitesSlotsHybridConnectionNamespacesRelay,9,0,false,spec_api=2026-07-15; ours_api=2026-07-15,0,0,0,0
 Microsoft.Web,Microsoft.Web/sites/slots/instances/deployments,13,,0,,0,13,false,spec_api=2015-08-01,0,0,0,0
 Microsoft.Web,Microsoft.Web/sites/slots/instances/extensions,15,,0,,0,15,false,spec_api=2026-07-15,0,0,0,0
-Microsoft.Web,Microsoft.Web/sites/slots/networkConfig,3,,0,,0,3,false,spec_api=2026-07-15,0,0,0,0
+Microsoft.Web,Microsoft.Web/sites/slots/networkConfig,3,,0,web.azure.hfl.dev/SitesSlotsNetworkConfig,3,0,false,spec_api=2026-07-15; ours_api=2026-07-15,0,0,0,0
 Microsoft.Web,Microsoft.Web/sites/slots/premieraddons,8,,0,web.azure.hfl.dev/SitesSlotsPremieraddon,8,0,false,spec_api=2026-07-15; ours_api=2026-07-15,0,0,0,0
 Microsoft.Web,Microsoft.Web/sites/slots/privateAccess,7,,0,web.azure.hfl.dev/SitesSlotsPrivateAccess,7,0,false,spec_api=2026-07-15; ours_api=2026-07-15,0,0,0,0
 Microsoft.Web,Microsoft.Web/sites/slots/privateEndpointConnections,6,,0,web.azure.hfl.dev/SitesSlotsPrivateEndpointConnection,5,1,false,spec_api=2026-07-15; ours_api=2026-07-15,0,0,0,0
@@ -2354,13 +2354,13 @@ Microsoft.Web,Microsoft.Web/sites/slots/virtualNetworkConnections/gateways,3,,0,
 Microsoft.Web,Microsoft.Web/sites/sourcecontrols,15,web.azure.com/SitesSourcecontrol,15,,0,0,false,spec_api=2026-07-15; official_api=2026-07-15,0,0,0,0
 Microsoft.Web,Microsoft.Web/sites/virtualNetworkConnections,5,,0,web.azure.hfl.dev/SitesVirtualNetworkConnection,5,0,false,spec_api=2026-07-15; ours_api=2026-07-15,0,0,0,0
 Microsoft.Web,Microsoft.Web/sites/virtualNetworkConnections/gateways,3,,0,web.azure.hfl.dev/SitesVirtualNetworkConnectionsGateway,3,0,false,spec_api=2026-07-15; ours_api=2026-07-15,0,0,0,0
-Microsoft.Web,Microsoft.Web/sourcecontrols,5,,0,,0,5,false,spec_api=2026-07-15,5,0,0,5
+Microsoft.Web,Microsoft.Web/sourcecontrols,5,,0,web.azure.hfl.dev/Sourcecontrol,5,0,false,spec_api=2026-07-15; ours_api=2026-07-15,5,0,5,0
 Microsoft.Web,Microsoft.Web/staticSites,40,,0,web.azure.hfl.dev/StaticSite,40,0,false,spec_api=2026-07-15; ours_api=2026-07-15,26,0,26,0
 Microsoft.Web,Microsoft.Web/staticSites/basicAuth,5,,0,web.azure.hfl.dev/StaticSitesBasicAuth,5,0,false,spec_api=2026-07-15; ours_api=2026-07-15,5,0,5,0
 Microsoft.Web,Microsoft.Web/staticSites/builds/config,2,,0,,0,2,false,spec_api=2026-07-15,0,0,0,0
-Microsoft.Web,Microsoft.Web/staticSites/builds/databaseConnections,5,,0,,0,5,false,spec_api=2026-07-15,5,0,5,0
-Microsoft.Web,Microsoft.Web/staticSites/builds/linkedBackends,3,,0,,0,3,false,spec_api=2026-07-15,3,0,3,0
-Microsoft.Web,Microsoft.Web/staticSites/builds/userProvidedFunctionApps,3,,0,,0,3,false,spec_api=2026-07-15,3,0,3,0
+Microsoft.Web,Microsoft.Web/staticSites/builds/databaseConnections,5,,0,web.azure.hfl.dev/StaticSitesBuildsDatabaseConnection,5,0,false,spec_api=2026-07-15; ours_api=2026-07-15,5,0,5,0
+Microsoft.Web,Microsoft.Web/staticSites/builds/linkedBackends,3,,0,web.azure.hfl.dev/StaticSitesBuildsLinkedBackend,3,0,false,spec_api=2026-07-15; ours_api=2026-07-15,3,0,3,0
+Microsoft.Web,Microsoft.Web/staticSites/builds/userProvidedFunctionApps,3,,0,web.azure.hfl.dev/StaticSitesBuildsUserProvidedFunctionApp,3,0,false,spec_api=2026-07-15; ours_api=2026-07-15,3,0,3,0
 Microsoft.Web,Microsoft.Web/staticSites/config,2,,0,,0,2,false,spec_api=2026-07-15,0,0,0,0
 Microsoft.Web,Microsoft.Web/staticSites/customDomains,2,,0,web.azure.hfl.dev/StaticSitesCustomDomain,2,0,false,spec_api=2026-07-15; ours_api=2026-07-15,2,0,2,0
 Microsoft.Web,Microsoft.Web/staticSites/databaseConnections,5,,0,web.azure.hfl.dev/StaticSitesDatabaseConnection,5,0,false,spec_api=2026-07-15; ours_api=2026-07-15,0,0,0,0

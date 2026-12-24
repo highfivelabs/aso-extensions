@@ -989,6 +989,52 @@ ServersDatabasesDataMaskingPolicy: Resource
     │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
+ServersDatabasesExtendedAuditingSetting: Resource
+├── Owner: sql/v20250101.Servers_Database
+├── Spec: Object (15 properties)
+│   ├── AuditActionsAndGroups: string[]
+│   ├── IsAzureMonitorTargetEnabled: *bool
+│   ├── IsManagedIdentityInUse: *bool
+│   ├── IsStorageSecondaryKeyInUse: *bool
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PredicateExpression: *string
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── QueueDelayMs: *int
+│   ├── RetentionDays: *int
+│   ├── State: *string
+│   ├── StorageAccountAccessKey: *genruntime.SecretReference
+│   ├── StorageAccountSubscriptionId: *string
+│   └── StorageEndpoint: *string
+└── Status: Object (16 properties)
+    ├── AuditActionsAndGroups: string[]
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── IsAzureMonitorTargetEnabled: *bool
+    ├── IsManagedIdentityInUse: *bool
+    ├── IsStorageSecondaryKeyInUse: *bool
+    ├── Name: *string
+    ├── PredicateExpression: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── QueueDelayMs: *int
+    ├── RetentionDays: *int
+    ├── State: *string
+    ├── StorageAccountSubscriptionId: *string
+    ├── StorageEndpoint: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
 ServersDatabasesGeoBackupPolicy: Resource
 ├── Owner: sql/v20250101.Servers_Database
 ├── Spec: Object (5 properties)
@@ -1522,6 +1568,54 @@ ServersDnsAlias: Resource
     │   └── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
+ServersExtendedAuditingSetting: Resource
+├── Owner: sql/v20250101.Server
+├── Spec: Object (16 properties)
+│   ├── AuditActionsAndGroups: string[]
+│   ├── IsAzureMonitorTargetEnabled: *bool
+│   ├── IsDevopsAuditEnabled: *bool
+│   ├── IsManagedIdentityInUse: *bool
+│   ├── IsStorageSecondaryKeyInUse: *bool
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PredicateExpression: *string
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── QueueDelayMs: *int
+│   ├── RetentionDays: *int
+│   ├── State: *string
+│   ├── StorageAccountAccessKey: *genruntime.SecretReference
+│   ├── StorageAccountSubscriptionId: *string
+│   └── StorageEndpoint: *string
+└── Status: Object (17 properties)
+    ├── AuditActionsAndGroups: string[]
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── IsAzureMonitorTargetEnabled: *bool
+    ├── IsDevopsAuditEnabled: *bool
+    ├── IsManagedIdentityInUse: *bool
+    ├── IsStorageSecondaryKeyInUse: *bool
+    ├── Name: *string
+    ├── PredicateExpression: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── QueueDelayMs: *int
+    ├── RetentionDays: *int
+    ├── State: *string
+    ├── StorageAccountSubscriptionId: *string
+    ├── StorageEndpoint: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    └── Type: *string
+
 ServersJobAgent: Resource
 ├── Owner: sql/v20250101.Server
 ├── Spec: Object (10 properties)
@@ -1963,6 +2057,40 @@ ServersSyncAgent: Resource
     │   ├── LastModifiedBy: *string
     │   ├── LastModifiedByType: *string
     │   └── PropertyBag: genruntime.PropertyBag
+    ├── Type: *string
+    └── Version: *string
+
+VirtualCluster: Resource
+├── Owner: resources/vv20191001.ResourceGroup
+├── Spec: Object (8 properties)
+│   ├── AzureName: string
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── PropertyBag: genruntime.PropertyBag
+│   ├── Tags: map[string]string
+│   └── Version: *string
+└── Status: Object (11 properties)
+    ├── ChildResources: string[]
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── PropertyBag: genruntime.PropertyBag
+    ├── SubnetId: *string
+    ├── SystemData: *Object (7 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *string
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   ├── LastModifiedByType: *string
+    │   └── PropertyBag: genruntime.PropertyBag
+    ├── Tags: map[string]string
     ├── Type: *string
     └── Version: *string
 

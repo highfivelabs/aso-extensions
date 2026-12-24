@@ -30,12 +30,3 @@ func (functionApp *StaticSitesUserProvidedFunctionApp_Spec) GetName() string {
 func (functionApp *StaticSitesUserProvidedFunctionApp_Spec) GetType() string {
 	return "Microsoft.Web/staticSites/userProvidedFunctionApps"
 }
-
-// StaticSiteUserProvidedFunctionAppARMResource resource specific properties
-type StaticSiteUserProvidedFunctionAppARMResourceProperties struct {
-	// FunctionAppRegion: The region of the function app registered with the static site
-	FunctionAppRegion *string `json:"functionAppRegion,omitempty"`
-
-	// FunctionAppResourceId: The resource id of the function app registered with the static site
-	FunctionAppResourceId *string `json:"functionAppResourceId,omitempty"`
-}

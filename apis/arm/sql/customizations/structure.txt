@@ -55,6 +55,8 @@ ServerTrustGroupExtension: Object (0 properties)
 
 ServersDatabasesDataMaskingPolicyExtension: Object (0 properties)
 
+ServersDatabasesExtendedAuditingSettingExtension: Object (0 properties)
+
 ServersDatabasesGeoBackupPolicyExtension: Object (0 properties)
 
 ServersDatabasesLedgerDigestUploadExtension: Object (0 properties)
@@ -83,6 +85,8 @@ ServersDevOpsAuditingSettingExtension: Object (0 properties)
 
 ServersDnsAliasExtension: Object (0 properties)
 
+ServersExtendedAuditingSettingExtension: Object (0 properties)
+
 ServersJobAgentExtension: Object (0 properties)
 
 ServersJobAgentsCredentialExtension: Object (0 properties)
@@ -104,4 +108,6 @@ ServersSqlVulnerabilityAssessmentsBaselineExtension: Object (0 properties)
 ServersSqlVulnerabilityAssessmentsBaselinesRuleExtension: Object (0 properties)
 
 ServersSyncAgentExtension: Object (0 properties)
+
+VirtualClusterExtension: Object (0 properties)
 

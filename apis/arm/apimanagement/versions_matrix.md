@@ -470,6 +470,9 @@
 | ServiceContentTypesContentItem                                          | v20240501 |           |
 | ServiceContentTypesContentItem_STATUS                                   | v20240501 |           |
 | ServiceContentTypesContentItem_Spec                                     | v20240501 |           |
+| ServiceGroupsUser                                                       | v20240501 |           |
+| ServiceGroupsUser_STATUS                                                | v20240501 |           |
+| ServiceGroupsUser_Spec                                                  | v20240501 |           |
 | ServiceNotificationsRecipientEmail                                      | v20240501 |           |
 | ServiceNotificationsRecipientEmail_STATUS                               | v20240501 |           |
 | ServiceNotificationsRecipientEmail_Spec                                 | v20240501 |           |

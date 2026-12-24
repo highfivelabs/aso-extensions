@@ -39,6 +39,7 @@ rules:
   - billingbenefits.azure.hfl.dev
   - botservice.azure.hfl.dev
   - cache.azure.hfl.dev
+  - capacity.azure.hfl.dev
   - cdn.azure.hfl.dev
   - certificateregistration.azure.hfl.dev
   - chaos.azure.hfl.dev
@@ -236,6 +237,7 @@ rules:
   - billingbenefits.azure.hfl.dev
   - botservice.azure.hfl.dev
   - cache.azure.hfl.dev
+  - capacity.azure.hfl.dev
   - cdn.azure.hfl.dev
   - certificateregistration.azure.hfl.dev
   - chaos.azure.hfl.dev

@@ -67,18 +67,3 @@ type ServerDevOpsAuditSettingsProperties struct {
 	// Enabled, storageEndpoint or isAzureMonitorTargetEnabled is required.
 	StorageEndpoint *string `json:"storageEndpoint,omitempty"`
 }
-
-// Specifies the state of the audit. If state is Enabled, storageEndpoint or isAzureMonitorTargetEnabled are required.
-// +kubebuilder:validation:Enum={"Disabled","Enabled"}
-type BlobAuditingPolicyState string
-
-const (
-	BlobAuditingPolicyState_Disabled = BlobAuditingPolicyState("Disabled")
-	BlobAuditingPolicyState_Enabled  = BlobAuditingPolicyState("Enabled")
-)
-
-// Mapping from string to BlobAuditingPolicyState
-var blobAuditingPolicyState_Values = map[string]BlobAuditingPolicyState{
-	"disabled": BlobAuditingPolicyState_Disabled,
-	"enabled":  BlobAuditingPolicyState_Enabled,
-}

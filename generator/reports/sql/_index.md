@@ -37,6 +37,7 @@ no_list: true
 | ManagedInstancesVulnerabilityAssessment                   | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServerTrustGroup                                          | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServersDatabasesDataMaskingPolicy                         | 2025-01-01  | v20250101   | v0.1.0         | -      |
+| ServersDatabasesExtendedAuditingSetting                   | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServersDatabasesGeoBackupPolicy                           | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServersDatabasesLedgerDigestUpload                        | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServersDatabasesMaintenanceWindow                         | 2025-01-01  | v20250101   | v0.1.0         | -      |
@@ -51,6 +52,7 @@ no_list: true
 | ServersDatabasesWorkloadGroupsWorkloadClassifier          | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServersDevOpsAuditingSetting                              | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServersDnsAlias                                           | 2025-01-01  | v20250101   | v0.1.0         | -      |
+| ServersExtendedAuditingSetting                            | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServersJobAgent                                           | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServersJobAgentsCredential                                | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServersJobAgentsJob                                       | 2025-01-01  | v20250101   | v0.1.0         | -      |
@@ -62,4 +64,5 @@ no_list: true
 | ServersSqlVulnerabilityAssessmentsBaseline                | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServersSqlVulnerabilityAssessmentsBaselinesRule           | 2025-01-01  | v20250101   | v0.1.0         | -      |
 | ServersSyncAgent                                          | 2025-01-01  | v20250101   | v0.1.0         | -      |
+| VirtualCluster                                            | 2025-01-01  | v20250101   | v0.1.0         | -      |
 

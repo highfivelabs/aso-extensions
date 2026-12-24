@@ -157,6 +157,8 @@ ServiceEndpointPolicyExtension: Object (0 properties)
 
 ServiceGatewayExtension: Object (0 properties)
 
+TrafficManagerUserMetricsKeyExtension: Object (0 properties)
+
 VirtualHubExtension: Object (0 properties)
 
 VirtualHubsBgpConnectionExtension: Object (0 properties)

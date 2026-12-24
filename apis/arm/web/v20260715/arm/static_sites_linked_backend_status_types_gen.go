@@ -23,18 +23,3 @@ type StaticSitesLinkedBackend_STATUS struct {
 	// Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 	Type *string `json:"type,omitempty"`
 }
-
-// StaticSiteLinkedBackendARMResource resource specific properties
-type StaticSiteLinkedBackendARMResourceProperties_STATUS struct {
-	// BackendResourceId: The resource id of the backend linked to the static site
-	BackendResourceId *string `json:"backendResourceId,omitempty"`
-
-	// CreatedOn: The date and time on which the backend was linked to the static site.
-	CreatedOn *string `json:"createdOn,omitempty"`
-
-	// ProvisioningState: The provisioning state of the linking process.
-	ProvisioningState *string `json:"provisioningState,omitempty"`
-
-	// Region: The region of the backend linked to the static site
-	Region *string `json:"region,omitempty"`
-}

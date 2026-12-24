@@ -255,6 +255,10 @@
 | RequiredTraffic_STATUS                                      | v20231201 |
 | ResourceRequests                                            | v20231201 |
 | ResourceRequests_STATUS                                     | v20231201 |
+| ServiceRegistryInstance_STATUS                              | v20231201 |
+| ServiceRegistryProperties_ProvisioningState_STATUS          | v20231201 |
+| ServiceRegistryProperties_STATUS                            | v20231201 |
+| ServiceRegistryResourceRequests_STATUS                      | v20231201 |
 | ServiceVNetAddons                                           | v20231201 |
 | ServiceVNetAddons_STATUS                                    | v20231201 |
 | Sku                                                         | v20231201 |
@@ -333,6 +337,9 @@
 | SpringMonitoringSetting                                     | v20231201 |
 | SpringMonitoringSetting_STATUS                              | v20231201 |
 | SpringMonitoringSetting_Spec                                | v20231201 |
+| SpringServiceRegistry                                       | v20231201 |
+| SpringServiceRegistry_STATUS                                | v20231201 |
+| SpringServiceRegistry_Spec                                  | v20231201 |
 | SpringStorage                                               | v20231201 |
 | SpringStorage_STATUS                                        | v20231201 |
 | SpringStorage_Spec                                          | v20231201 |

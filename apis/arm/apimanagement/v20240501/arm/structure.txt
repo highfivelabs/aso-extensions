@@ -855,6 +855,11 @@ ServiceContentTypesContentItem_Spec: Object (2 properties)
 ├── Name: string
 └── Properties: *v1.JSON
 
+ServiceGroupsUser_STATUS: Object (0 properties)
+
+ServiceGroupsUser_Spec: Object (1 property)
+└── Name: string
+
 ServiceNotificationsRecipientEmail_STATUS: Object (0 properties)
 
 ServiceNotificationsRecipientEmail_Spec: Object (1 property)

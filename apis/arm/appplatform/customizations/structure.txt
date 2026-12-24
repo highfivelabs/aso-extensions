@@ -49,5 +49,7 @@ SpringGatewaysRouteConfigExtension: Object (0 properties)
 
 SpringMonitoringSettingExtension: Object (0 properties)
 
+SpringServiceRegistryExtension: Object (0 properties)
+
 SpringStorageExtension: Object (0 properties)
 

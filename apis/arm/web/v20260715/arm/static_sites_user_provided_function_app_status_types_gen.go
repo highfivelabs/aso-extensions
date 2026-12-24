@@ -23,15 +23,3 @@ type StaticSitesUserProvidedFunctionApp_STATUS struct {
 	// Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 	Type *string `json:"type,omitempty"`
 }
-
-// StaticSiteUserProvidedFunctionAppARMResource resource specific properties
-type StaticSiteUserProvidedFunctionAppARMResourceProperties_STATUS struct {
-	// CreatedOn: The date and time on which the function app was registered with the static site.
-	CreatedOn *string `json:"createdOn,omitempty"`
-
-	// FunctionAppRegion: The region of the function app registered with the static site
-	FunctionAppRegion *string `json:"functionAppRegion,omitempty"`
-
-	// FunctionAppResourceId: The resource id of the function app registered with the static site
-	FunctionAppResourceId *string `json:"functionAppResourceId,omitempty"`
-}

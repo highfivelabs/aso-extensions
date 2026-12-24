@@ -1592,6 +1592,43 @@ SpringMonitoringSetting_Spec: Object (2 properties)
     ├── AppInsightsSamplingRate: *float64
     └── TraceEnabled: *bool
 
+SpringServiceRegistry_STATUS: Object (5 properties)
+├── Id: *string
+├── Name: *string
+├── Properties: *Object (3 properties)
+│   ├── Instances: Object (2 properties)[]
+│   │   ├── Name: *string
+│   │   └── Status: *string
+│   ├── ProvisioningState: *Enum (5 values)
+│   │   ├── "Creating"
+│   │   ├── "Deleting"
+│   │   ├── "Failed"
+│   │   ├── "Succeeded"
+│   │   └── "Updating"
+│   └── ResourceRequests: *Object (3 properties)
+│       ├── Cpu: *string
+│       ├── InstanceCount: *int
+│       └── Memory: *string
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+└── Type: *string
+
+SpringServiceRegistry_Spec: Object (1 property)
+└── Name: string
+
 SpringStorage_STATUS: Object (5 properties)
 ├── Id: *string
 ├── Name: *string

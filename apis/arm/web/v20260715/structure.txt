@@ -1282,6 +1282,40 @@ SitesHybridConnectionNamespacesRelay: Resource
     │       └── "User"
     └── Type: *string
 
+SitesNetworkConfig: Resource
+├── Owner: Site
+├── Spec: Object (5 properties)
+│   ├── Kind: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── SubnetResourceReference: *genruntime.ResourceReference
+│   └── SwiftSupported: *bool
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Kind: *string
+    ├── Name: *string
+    ├── SubnetResourceId: *string
+    ├── SwiftSupported: *bool
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
 SitesPremieraddon: Resource
 ├── Owner: Site
 ├── Spec: Object (11 properties)
@@ -3291,6 +3325,40 @@ SitesSlotsHybridConnectionNamespacesRelay: Resource
     │       └── "User"
     └── Type: *string
 
+SitesSlotsNetworkConfig: Resource
+├── Owner: SitesSlot
+├── Spec: Object (5 properties)
+│   ├── Kind: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── SubnetResourceReference: *genruntime.ResourceReference
+│   └── SwiftSupported: *bool
+└── Status: Object (8 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── Id: *string
+    ├── Kind: *string
+    ├── Name: *string
+    ├── SubnetResourceId: *string
+    ├── SwiftSupported: *bool
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
 SitesSlotsPremieraddon: Resource
 ├── Owner: SitesSlot
 ├── Spec: Object (11 properties)
@@ -3814,6 +3882,40 @@ SitesVirtualNetworkConnectionsGateway: Resource
     ├── VnetName: *string
     └── VpnPackageUri: *string
 
+Sourcecontrol: Resource
+├── Spec: Object (7 properties)
+│   ├── AzureName: string
+│   ├── ExpirationTime: *string
+│   ├── Kind: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── RefreshToken: *genruntime.SecretReference
+│   ├── Token: *genruntime.SecretReference
+│   └── TokenSecret: *genruntime.SecretReference
+└── Status: Object (7 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ExpirationTime: *string
+    ├── Id: *string
+    ├── Kind: *string
+    ├── Name: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
 StaticSite: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
 ├── Spec: Object (18 properties)
@@ -4082,6 +4184,125 @@ StaticSitesBasicAuth: Resource
     ├── Name: *string
     ├── SecretState: *string
     ├── SecretUrl: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+StaticSitesBuildsDatabaseConnection: Resource
+├── Owner: StaticSite
+├── Spec: Object (8 properties)
+│   ├── AzureName: Validated<string> (1 rule)
+│   │   └── Rule 0: Pattern: "^[a-zA-Z0-9]+$"
+│   ├── ConnectionIdentity: *string
+│   ├── ConnectionString: *genruntime.SecretReference
+│   ├── Kind: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── BuildName: *string
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Region: *string
+│   └── ResourceReference: *genruntime.ResourceReference
+└── Status: Object (10 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ConfigurationFiles: Object (3 properties)[]
+    │   ├── Contents: *string
+    │   ├── FileName: *string
+    │   └── Type: *string
+    ├── ConnectionIdentity: *string
+    ├── Id: *string
+    ├── Kind: *string
+    ├── Name: *string
+    ├── Region: *string
+    ├── ResourceId: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+StaticSitesBuildsLinkedBackend: Resource
+├── Owner: StaticSite
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── BackendResourceReference: *genruntime.ResourceReference
+│   ├── Kind: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── BuildName: *string
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── Region: *string
+└── Status: Object (10 properties)
+    ├── BackendResourceId: *string
+    ├── Conditions: conditions.Condition[]
+    ├── CreatedOn: *string
+    ├── Id: *string
+    ├── Kind: *string
+    ├── Name: *string
+    ├── ProvisioningState: *string
+    ├── Region: *string
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    └── Type: *string
+
+StaticSitesBuildsUserProvidedFunctionApp: Resource
+├── Owner: StaticSite
+├── Spec: Object (6 properties)
+│   ├── AzureName: string
+│   ├── FunctionAppRegion: *string
+│   ├── FunctionAppResourceReference: *genruntime.ResourceReference
+│   ├── Kind: *string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── BuildName: *string
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   └── Owner: *genruntime.KnownResourceReference
+└── Status: Object (9 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── CreatedOn: *string
+    ├── FunctionAppRegion: *string
+    ├── FunctionAppResourceId: *string
+    ├── Id: *string
+    ├── Kind: *string
+    ├── Name: *string
     ├── SystemData: *Object (6 properties)
     │   ├── CreatedAt: *string
     │   ├── CreatedBy: *string

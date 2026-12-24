@@ -1041,6 +1041,21 @@ ServiceContentTypesContentItem: Resource
     ├── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
+ServiceGroupsUser: Resource
+├── Owner: apimanagement/v20240501.Service_Group
+├── Spec: Object (5 properties)
+│   ├── AzureName: string
+│   ├── OperatorSpec: *Object (3 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── OriginalVersion: string
+│   ├── Owner: *genruntime.KnownResourceReference
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (2 properties)
+    ├── Conditions: conditions.Condition[]
+    └── PropertyBag: genruntime.PropertyBag
+
 ServiceNotificationsRecipientEmail: Resource
 ├── Owner: apimanagement/v20240501.Service
 ├── Spec: Object (5 properties)

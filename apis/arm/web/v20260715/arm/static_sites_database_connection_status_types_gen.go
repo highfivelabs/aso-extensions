@@ -23,32 +23,3 @@ type StaticSitesDatabaseConnection_STATUS struct {
 	// Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 	Type *string `json:"type,omitempty"`
 }
-
-// DatabaseConnection resource specific properties
-type DatabaseConnectionProperties_STATUS struct {
-	// ConfigurationFiles: A list of configuration files associated with this database connection.
-	ConfigurationFiles []StaticSiteDatabaseConnectionConfigurationFileOverview_STATUS `json:"configurationFiles,omitempty"`
-
-	// ConnectionIdentity: If present, the identity is used in conjunction with connection string to connect to the database.
-	// Use of the system-assigned managed identity is indicated with the string 'SystemAssigned', while use of a user-assigned
-	// managed identity is indicated with the resource id of the managed identity resource.
-	ConnectionIdentity *string `json:"connectionIdentity,omitempty"`
-
-	// Region: The region of the database resource.
-	Region *string `json:"region,omitempty"`
-
-	// ResourceId: The resource id of the database.
-	ResourceId *string `json:"resourceId,omitempty"`
-}
-
-// A database connection configuration file
-type StaticSiteDatabaseConnectionConfigurationFileOverview_STATUS struct {
-	// Contents: The Base64 encoding of the file contents.
-	Contents *string `json:"contents,omitempty"`
-
-	// FileName: The name of the configuration file.
-	FileName *string `json:"fileName,omitempty"`
-
-	// Type: The type of configuration file.
-	Type *string `json:"type,omitempty"`
-}

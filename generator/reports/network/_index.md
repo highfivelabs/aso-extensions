@@ -88,6 +88,7 @@ no_list: true
 | ServiceEndpointPoliciesServiceEndpointPolicyDefinition | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | ServiceEndpointPolicy                                  | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | ServiceGateway                                         | 2026-03-01  | v20260301   | v0.1.0         | -      |
+| TrafficManagerUserMetricsKey                           | 2026-09-01  | v20260901   | v0.1.0         | -      |
 | VirtualHub                                             | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | VirtualHubsBgpConnection                               | 2026-03-01  | v20260301   | v0.1.0         | -      |
 | VirtualHubsConnectionPolicy                            | 2026-03-01  | v20260301   | v0.1.0         | -      |

@@ -46,6 +46,7 @@ no_list: true
 | ServiceApisIssuesComment                     | 2024-05-01  | v20240501   | v0.1.0         | -      |
 | ServiceContentType                           | 2024-05-01  | v20240501   | v0.1.0         | -      |
 | ServiceContentTypesContentItem               | 2024-05-01  | v20240501   | v0.1.0         | -      |
+| ServiceGroupsUser                            | 2024-05-01  | v20240501   | v0.1.0         | -      |
 | ServiceNotificationsRecipientEmail           | 2024-05-01  | v20240501   | v0.1.0         | -      |
 | ServiceNotificationsRecipientUser            | 2024-05-01  | v20240501   | v0.1.0         | -      |
 | ServicePortalconfig                          | 2024-05-01  | v20240501   | v0.1.0         | -      |

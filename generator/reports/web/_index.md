@@ -31,6 +31,7 @@ no_list: true
 | SitesHostNameBinding                            | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesHybridConnection                           | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesHybridConnectionNamespacesRelay            | 2026-07-15  | v20260715   | v0.1.0         | -      |
+| SitesNetworkConfig                              | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesPremieraddon                               | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesPrivateAccess                              | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesPrivateEndpointConnection                  | 2026-07-15  | v20260715   | v0.1.0         | -      |
@@ -48,6 +49,7 @@ no_list: true
 | SitesSlotsHostNameBinding                       | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesSlotsHybridConnection                      | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesSlotsHybridConnectionNamespacesRelay       | 2026-07-15  | v20260715   | v0.1.0         | -      |
+| SitesSlotsNetworkConfig                         | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesSlotsPremieraddon                          | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesSlotsPrivateAccess                         | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesSlotsPrivateEndpointConnection             | 2026-07-15  | v20260715   | v0.1.0         | -      |
@@ -59,8 +61,12 @@ no_list: true
 | SitesSlotsVirtualNetworkConnectionsGateway      | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesVirtualNetworkConnection                   | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | SitesVirtualNetworkConnectionsGateway           | 2026-07-15  | v20260715   | v0.1.0         | -      |
+| Sourcecontrol                                   | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | StaticSite                                      | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | StaticSitesBasicAuth                            | 2026-07-15  | v20260715   | v0.1.0         | -      |
+| StaticSitesBuildsDatabaseConnection             | 2026-07-15  | v20260715   | v0.1.0         | -      |
+| StaticSitesBuildsLinkedBackend                  | 2026-07-15  | v20260715   | v0.1.0         | -      |
+| StaticSitesBuildsUserProvidedFunctionApp        | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | StaticSitesCustomDomain                         | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | StaticSitesDatabaseConnection                   | 2026-07-15  | v20260715   | v0.1.0         | -      |
 | StaticSitesLinkedBackend                        | 2026-07-15  | v20260715   | v0.1.0         | -      |

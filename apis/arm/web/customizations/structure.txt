@@ -43,6 +43,8 @@ SitesHybridConnectionExtension: Object (0 properties)
 
 SitesHybridConnectionNamespacesRelayExtension: Object (0 properties)
 
+SitesNetworkConfigExtension: Object (0 properties)
+
 SitesPremieraddonExtension: Object (0 properties)
 
 SitesPrivateAccessExtension: Object (0 properties)
@@ -77,6 +79,8 @@ SitesSlotsHybridConnectionExtension: Object (0 properties)
 
 SitesSlotsHybridConnectionNamespacesRelayExtension: Object (0 properties)
 
+SitesSlotsNetworkConfigExtension: Object (0 properties)
+
 SitesSlotsPremieraddonExtension: Object (0 properties)
 
 SitesSlotsPrivateAccessExtension: Object (0 properties)
@@ -99,9 +103,17 @@ SitesVirtualNetworkConnectionExtension: Object (0 properties)
 
 SitesVirtualNetworkConnectionsGatewayExtension: Object (0 properties)
 
+SourcecontrolExtension: Object (0 properties)
+
 StaticSiteExtension: Object (0 properties)
 
 StaticSitesBasicAuthExtension: Object (0 properties)
+
+StaticSitesBuildsDatabaseConnectionExtension: Object (0 properties)
+
+StaticSitesBuildsLinkedBackendExtension: Object (0 properties)
+
+StaticSitesBuildsUserProvidedFunctionAppExtension: Object (0 properties)
 
 StaticSitesCustomDomainExtension: Object (0 properties)
 
