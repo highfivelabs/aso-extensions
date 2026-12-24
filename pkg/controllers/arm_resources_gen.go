@@ -2793,12 +2793,20 @@ func getKnownStorageTypes() []*registration.StorageType {
 				Func: indexBatchBatchAccountsPoolContainerRegistriesPassword,
 			},
 			{
+				Key:  ".spec.startTask.resourceFiles.httpUrlFromSecret",
+				Func: indexBatchBatchAccountsPoolHttpUrlFromSecret,
+			},
+			{
 				Key:  ".spec.deploymentConfiguration.virtualMachineConfiguration.extensions.protectedSettings",
 				Func: indexBatchBatchAccountsPoolProtectedSettings,
 			},
 			{
 				Key:  ".spec.startTask.containerSettings.registry.password",
 				Func: indexBatchBatchAccountsPoolRegistryPassword,
+			},
+			{
+				Key:  ".spec.startTask.resourceFiles.storageContainerUrlFromSecret",
+				Func: indexBatchBatchAccountsPoolStorageContainerUrlFromSecret,
 			},
 			{
 				Key:  ".spec.userAccounts.password",
@@ -2821,6 +2829,8 @@ func getKnownStorageTypes() []*registration.StorageType {
 						".spec.mountConfiguration.azureFileShareConfiguration.accountKey",
 						".spec.mountConfiguration.cifsMountConfiguration.password",
 						".spec.startTask.containerSettings.registry.password",
+						".spec.startTask.resourceFiles.httpUrlFromSecret",
+						".spec.startTask.resourceFiles.storageContainerUrlFromSecret",
 						".spec.userAccounts.linuxUserConfiguration.sshPrivateKey",
 						".spec.userAccounts.password",
 					},
@@ -3317,8 +3327,20 @@ func getKnownStorageTypes() []*registration.StorageType {
 		Obj: new(compute_v20220301.VirtualMachinesRunCommand),
 		Indexes: []registration.Index{
 			{
+				Key:  ".spec.errorBlobUriFromSecret",
+				Func: indexComputeVirtualMachinesRunCommandErrorBlobUriFromSecret,
+			},
+			{
+				Key:  ".spec.outputBlobUriFromSecret",
+				Func: indexComputeVirtualMachinesRunCommandOutputBlobUriFromSecret,
+			},
+			{
 				Key:  ".spec.runAsPasswordFromSecret",
 				Func: indexComputeVirtualMachinesRunCommandRunAsPasswordFromSecret,
+			},
+			{
+				Key:  ".spec.source.scriptUriFromSecret",
+				Func: indexComputeVirtualMachinesRunCommandScriptUriFromSecret,
 			},
 		},
 		Watches: []registration.Watch{
@@ -3326,7 +3348,10 @@ func getKnownStorageTypes() []*registration.StorageType {
 				Type: &v1.Secret{},
 				MakeEventHandler: watchSecretsFactory(
 					[]string{
+						".spec.errorBlobUriFromSecret",
+						".spec.outputBlobUriFromSecret",
 						".spec.runAsPasswordFromSecret",
+						".spec.source.scriptUriFromSecret",
 					},
 					&compute_v20220301.VirtualMachinesRunCommandList{}),
 			},
@@ -3379,6 +3404,10 @@ func getKnownStorageTypes() []*registration.StorageType {
 				Key:  ".spec.osProfile.adminPassword",
 				Func: indexComputeVirtualMachineAdminPassword,
 			},
+			{
+				Key:  ".spec.osProfile.customDataFromSecret",
+				Func: indexComputeVirtualMachineCustomDataFromSecret,
+			},
 		},
 		Watches: []registration.Watch{
 			{
@@ -3386,6 +3415,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 				MakeEventHandler: watchSecretsFactory(
 					[]string{
 						".spec.osProfile.adminPassword",
+						".spec.osProfile.customDataFromSecret",
 					},
 					&compute_v20250401.VirtualMachineList{}),
 			},
@@ -3399,15 +3429,12 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(compute_v20260303.GalleriesInVMAccessControlProfile)})
 	result = append(result, &registration.StorageType{Obj: new(compute_v20260303.GalleriesInVMAccessControlProfilesVersion)})
 	result = append(result, &registration.StorageType{Obj: new(compute_v20260303.GalleriesScript)})
-	result = append(result, &registration.StorageType{Obj: new(compute_v20260303.GalleriesScriptsVersion)})
-	result = append(result, &registration.StorageType{Obj: new(compute_v20260303.Gallery)})
-	result = append(result, &registration.StorageType{Obj: new(compute_v20260401.InterconnectBlock)})
 	result = append(result, &registration.StorageType{
-		Obj: new(compute_v20260401.VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand),
+		Obj: new(compute_v20260303.GalleriesScriptsVersion),
 		Indexes: []registration.Index{
 			{
-				Key:  ".spec.properties.runAsPasswordFromSecret",
-				Func: indexComputeVirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommandRunAsPasswordFromSecret,
+				Key:  ".spec.properties.publishingProfile.source.scriptLinkFromSecret",
+				Func: indexComputeGalleriesScriptsVersionScriptLinkFromSecret,
 			},
 		},
 		Watches: []registration.Watch{
@@ -3415,7 +3442,43 @@ func getKnownStorageTypes() []*registration.StorageType {
 				Type: &v1.Secret{},
 				MakeEventHandler: watchSecretsFactory(
 					[]string{
+						".spec.properties.publishingProfile.source.scriptLinkFromSecret",
+					},
+					&compute_v20260303.GalleriesScriptsVersionList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{Obj: new(compute_v20260303.Gallery)})
+	result = append(result, &registration.StorageType{Obj: new(compute_v20260401.InterconnectBlock)})
+	result = append(result, &registration.StorageType{
+		Obj: new(compute_v20260401.VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.errorBlobUriFromSecret",
+				Func: indexComputeVirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommandErrorBlobUriFromSecret,
+			},
+			{
+				Key:  ".spec.properties.outputBlobUriFromSecret",
+				Func: indexComputeVirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommandOutputBlobUriFromSecret,
+			},
+			{
+				Key:  ".spec.properties.runAsPasswordFromSecret",
+				Func: indexComputeVirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommandRunAsPasswordFromSecret,
+			},
+			{
+				Key:  ".spec.properties.source.scriptUriFromSecret",
+				Func: indexComputeVirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommandScriptUriFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.errorBlobUriFromSecret",
+						".spec.properties.outputBlobUriFromSecret",
 						".spec.properties.runAsPasswordFromSecret",
+						".spec.properties.source.scriptUriFromSecret",
 					},
 					&compute_v20260401.VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommandList{}),
 			},
@@ -3425,8 +3488,20 @@ func getKnownStorageTypes() []*registration.StorageType {
 		Obj: new(compute_v20260401.VirtualMachineScaleSetsVirtualMachinesRunCommand),
 		Indexes: []registration.Index{
 			{
+				Key:  ".spec.errorBlobUriFromSecret",
+				Func: indexComputeVirtualMachineScaleSetsVirtualMachinesRunCommandErrorBlobUriFromSecret,
+			},
+			{
+				Key:  ".spec.outputBlobUriFromSecret",
+				Func: indexComputeVirtualMachineScaleSetsVirtualMachinesRunCommandOutputBlobUriFromSecret,
+			},
+			{
 				Key:  ".spec.runAsPasswordFromSecret",
 				Func: indexComputeVirtualMachineScaleSetsVirtualMachinesRunCommandRunAsPasswordFromSecret,
+			},
+			{
+				Key:  ".spec.source.scriptUriFromSecret",
+				Func: indexComputeVirtualMachineScaleSetsVirtualMachinesRunCommandScriptUriFromSecret,
 			},
 		},
 		Watches: []registration.Watch{
@@ -3434,7 +3509,10 @@ func getKnownStorageTypes() []*registration.StorageType {
 				Type: &v1.Secret{},
 				MakeEventHandler: watchSecretsFactory(
 					[]string{
+						".spec.errorBlobUriFromSecret",
+						".spec.outputBlobUriFromSecret",
 						".spec.runAsPasswordFromSecret",
+						".spec.source.scriptUriFromSecret",
 					},
 					&compute_v20260401.VirtualMachineScaleSetsVirtualMachinesRunCommandList{}),
 			},
@@ -3444,8 +3522,20 @@ func getKnownStorageTypes() []*registration.StorageType {
 		Obj: new(compute_v20260401.VirtualMachinesDiagnosticRunCommand),
 		Indexes: []registration.Index{
 			{
+				Key:  ".spec.properties.errorBlobUriFromSecret",
+				Func: indexComputeVirtualMachinesDiagnosticRunCommandErrorBlobUriFromSecret,
+			},
+			{
+				Key:  ".spec.properties.outputBlobUriFromSecret",
+				Func: indexComputeVirtualMachinesDiagnosticRunCommandOutputBlobUriFromSecret,
+			},
+			{
 				Key:  ".spec.properties.runAsPasswordFromSecret",
 				Func: indexComputeVirtualMachinesDiagnosticRunCommandRunAsPasswordFromSecret,
+			},
+			{
+				Key:  ".spec.properties.source.scriptUriFromSecret",
+				Func: indexComputeVirtualMachinesDiagnosticRunCommandScriptUriFromSecret,
 			},
 		},
 		Watches: []registration.Watch{
@@ -3453,7 +3543,10 @@ func getKnownStorageTypes() []*registration.StorageType {
 				Type: &v1.Secret{},
 				MakeEventHandler: watchSecretsFactory(
 					[]string{
+						".spec.properties.errorBlobUriFromSecret",
+						".spec.properties.outputBlobUriFromSecret",
 						".spec.properties.runAsPasswordFromSecret",
+						".spec.properties.source.scriptUriFromSecret",
 					},
 					&compute_v20260401.VirtualMachinesDiagnosticRunCommandList{}),
 			},
@@ -7062,7 +7155,25 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.ExpressRouteLagsAuthorization)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.ExpressRoutePort)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.ExpressRoutePortsAuthorization)})
-	result = append(result, &registration.StorageType{Obj: new(network_v20260301.FirewallPoliciesFirewallPolicyDraft)})
+	result = append(result, &registration.StorageType{
+		Obj: new(network_v20260301.FirewallPoliciesFirewallPolicyDraft),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.explicitProxy.pacFileFromSecret",
+				Func: indexNetworkFirewallPoliciesFirewallPolicyDraftPacFileFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.explicitProxy.pacFileFromSecret",
+					},
+					&network_v20260301.FirewallPoliciesFirewallPolicyDraftList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.FirewallPoliciesKubeSelectorGroup)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.FirewallPoliciesRuleCollectionGroupDraft)})
 	result = append(result, &registration.StorageType{Obj: new(network_v20260301.FirewallPoliciesSignatureOverride)})
@@ -7896,8 +8007,44 @@ func getKnownStorageTypes() []*registration.StorageType {
 	})
 	result = append(result, &registration.StorageType{Obj: new(resources_v20240801.DataBoundary)})
 	result = append(result, &registration.StorageType{Obj: new(resources_v20250401.TagSet)})
-	result = append(result, &registration.StorageType{Obj: new(resources_v20250401.TemplateDeployment)})
-	result = append(result, &registration.StorageType{Obj: new(resources_v20250701.DeploymentStack)})
+	result = append(result, &registration.StorageType{
+		Obj: new(resources_v20250401.TemplateDeployment),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.properties.templateLink.queryStringFromSecret",
+				Func: indexResourcesTemplateDeploymentQueryStringFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.properties.templateLink.queryStringFromSecret",
+					},
+					&resources_v20250401.TemplateDeploymentList{}),
+			},
+		},
+	})
+	result = append(result, &registration.StorageType{
+		Obj: new(resources_v20250701.DeploymentStack),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.templateLink.queryStringFromSecret",
+				Func: indexResourcesDeploymentStackQueryStringFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.templateLink.queryStringFromSecret",
+					},
+					&resources_v20250701.DeploymentStackList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(scvmm_v20250313.AvailabilitySet)})
 	result = append(result, &registration.StorageType{Obj: new(scvmm_v20250313.Cloud)})
 	result = append(result, &registration.StorageType{
@@ -7990,7 +8137,25 @@ func getKnownStorageTypes() []*registration.StorageType {
 	result = append(result, &registration.StorageType{Obj: new(security_v20230215p.SensitivitySetting)})
 	result = append(result, &registration.StorageType{Obj: new(security_v20230501.ServerVulnerabilityAssessmentsSetting)})
 	result = append(result, &registration.StorageType{Obj: new(security_v20231115.ApiCollection)})
-	result = append(result, &registration.StorageType{Obj: new(security_v20231201p.Automation)})
+	result = append(result, &registration.StorageType{
+		Obj: new(security_v20231201p.Automation),
+		Indexes: []registration.Index{
+			{
+				Key:  ".spec.actions.eventHub.connectionStringFromSecret",
+				Func: indexSecurityAutomationConnectionStringFromSecret,
+			},
+		},
+		Watches: []registration.Watch{
+			{
+				Type: &v1.Secret{},
+				MakeEventHandler: watchSecretsFactory(
+					[]string{
+						".spec.actions.eventHub.connectionStringFromSecret",
+					},
+					&security_v20231201p.AutomationList{}),
+			},
+		},
+	})
 	result = append(result, &registration.StorageType{Obj: new(security_v20231201p.SecurityContact)})
 	result = append(result, &registration.StorageType{Obj: new(security_v20240801.CustomRecommendation)})
 	result = append(result, &registration.StorageType{Obj: new(security_v20240801.SecurityStandard)})
@@ -8133,6 +8298,10 @@ func getKnownStorageTypes() []*registration.StorageType {
 		Obj: new(securityinsights_v20250901.DataConnector),
 		Indexes: []registration.Index{
 			{
+				Key:  ".spec.restApiPollerDataConnector.auth.apiKey.apiKeyFromSecret",
+				Func: indexSecurityinsightsDataConnectorApiKeyFromSecret,
+			},
+			{
 				Key:  ".spec.restApiPollerDataConnector.auth.oAuth2.authorizationCode",
 				Func: indexSecurityinsightsDataConnectorAuthorizationCode,
 			},
@@ -8158,6 +8327,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 				Type: &v1.Secret{},
 				MakeEventHandler: watchSecretsFactory(
 					[]string{
+						".spec.restApiPollerDataConnector.auth.apiKey.apiKeyFromSecret",
 						".spec.restApiPollerDataConnector.auth.basic.password",
 						".spec.restApiPollerDataConnector.auth.jwtToken.password",
 						".spec.restApiPollerDataConnector.auth.oAuth2.authorizationCode",
@@ -9545,6 +9715,10 @@ func getKnownStorageTypes() []*registration.StorageType {
 				Key:  ".spec.siteConfig.azureStorageAccounts.accessKey",
 				Func: indexWebSitesSlotAccessKey,
 			},
+			{
+				Key:  ".spec.siteConfig.connectionStrings.connectionStringFromSecret",
+				Func: indexWebSitesSlotConnectionStringFromSecret,
+			},
 		},
 		Watches: []registration.Watch{
 			{
@@ -9552,6 +9726,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 				MakeEventHandler: watchSecretsFactory(
 					[]string{
 						".spec.siteConfig.azureStorageAccounts.accessKey",
+						".spec.siteConfig.connectionStrings.connectionStringFromSecret",
 					},
 					&web_v20260715.SitesSlotList{}),
 			},
@@ -18196,6 +18371,25 @@ func indexBatchBatchAccountsPoolContainerRegistriesPassword(rawObj client.Object
 	return result
 }
 
+// indexBatchBatchAccountsPoolHttpUrlFromSecret an index function for batch_v20250601.BatchAccountsPool .spec.startTask.resourceFiles.httpUrlFromSecret
+func indexBatchBatchAccountsPoolHttpUrlFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*batch_v20250601.BatchAccountsPool)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.StartTask == nil {
+		return nil
+	}
+	for _, resourceFileItem := range obj.Spec.StartTask.ResourceFiles {
+		if resourceFileItem.HttpUrlFromSecret == nil {
+			continue
+		}
+		result = append(result, resourceFileItem.HttpUrlFromSecret.Index()...)
+	}
+	return result
+}
+
 // indexBatchBatchAccountsPoolProtectedSettings an index function for batch_v20250601.BatchAccountsPool .spec.deploymentConfiguration.virtualMachineConfiguration.extensions.protectedSettings
 func indexBatchBatchAccountsPoolProtectedSettings(rawObj client.Object) []string {
 	obj, ok := rawObj.(*batch_v20250601.BatchAccountsPool)
@@ -18237,6 +18431,25 @@ func indexBatchBatchAccountsPoolRegistryPassword(rawObj client.Object) []string 
 		return nil
 	}
 	return obj.Spec.StartTask.ContainerSettings.Registry.Password.Index()
+}
+
+// indexBatchBatchAccountsPoolStorageContainerUrlFromSecret an index function for batch_v20250601.BatchAccountsPool .spec.startTask.resourceFiles.storageContainerUrlFromSecret
+func indexBatchBatchAccountsPoolStorageContainerUrlFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*batch_v20250601.BatchAccountsPool)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.StartTask == nil {
+		return nil
+	}
+	for _, resourceFileItem := range obj.Spec.StartTask.ResourceFiles {
+		if resourceFileItem.StorageContainerUrlFromSecret == nil {
+			continue
+		}
+		result = append(result, resourceFileItem.StorageContainerUrlFromSecret.Index()...)
+	}
+	return result
 }
 
 // indexBatchBatchAccountsPoolUserAccountsPassword an index function for batch_v20250601.BatchAccountsPool .spec.userAccounts.password
@@ -19530,6 +19743,27 @@ func indexComputeCloudServiceProtectedSettings(rawObj client.Object) []string {
 	return result
 }
 
+// indexComputeGalleriesScriptsVersionScriptLinkFromSecret an index function for compute_v20260303.GalleriesScriptsVersion .spec.properties.publishingProfile.source.scriptLinkFromSecret
+func indexComputeGalleriesScriptsVersionScriptLinkFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*compute_v20260303.GalleriesScriptsVersion)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.PublishingProfile == nil {
+		return nil
+	}
+	if obj.Spec.Properties.PublishingProfile.Source == nil {
+		return nil
+	}
+	if obj.Spec.Properties.PublishingProfile.Source.ScriptLinkFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.PublishingProfile.Source.ScriptLinkFromSecret.Index()
+}
+
 // indexComputeVirtualMachineAdminPassword an index function for compute_v20250401.VirtualMachine .spec.osProfile.adminPassword
 func indexComputeVirtualMachineAdminPassword(rawObj client.Object) []string {
 	obj, ok := rawObj.(*compute_v20250401.VirtualMachine)
@@ -19543,6 +19777,51 @@ func indexComputeVirtualMachineAdminPassword(rawObj client.Object) []string {
 		return nil
 	}
 	return obj.Spec.OsProfile.AdminPassword.Index()
+}
+
+// indexComputeVirtualMachineCustomDataFromSecret an index function for compute_v20250401.VirtualMachine .spec.osProfile.customDataFromSecret
+func indexComputeVirtualMachineCustomDataFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*compute_v20250401.VirtualMachine)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.OsProfile == nil {
+		return nil
+	}
+	if obj.Spec.OsProfile.CustomDataFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.OsProfile.CustomDataFromSecret.Index()
+}
+
+// indexComputeVirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommandErrorBlobUriFromSecret an index function for compute_v20260401.VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand .spec.properties.errorBlobUriFromSecret
+func indexComputeVirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommandErrorBlobUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*compute_v20260401.VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ErrorBlobUriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ErrorBlobUriFromSecret.Index()
+}
+
+// indexComputeVirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommandOutputBlobUriFromSecret an index function for compute_v20260401.VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand .spec.properties.outputBlobUriFromSecret
+func indexComputeVirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommandOutputBlobUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*compute_v20260401.VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.OutputBlobUriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.OutputBlobUriFromSecret.Index()
 }
 
 // indexComputeVirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommandRunAsPasswordFromSecret an index function for compute_v20260401.VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand .spec.properties.runAsPasswordFromSecret
@@ -19560,6 +19839,48 @@ func indexComputeVirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommandRunAs
 	return obj.Spec.Properties.RunAsPasswordFromSecret.Index()
 }
 
+// indexComputeVirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommandScriptUriFromSecret an index function for compute_v20260401.VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand .spec.properties.source.scriptUriFromSecret
+func indexComputeVirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommandScriptUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*compute_v20260401.VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Source == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Source.ScriptUriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.Source.ScriptUriFromSecret.Index()
+}
+
+// indexComputeVirtualMachineScaleSetsVirtualMachinesRunCommandErrorBlobUriFromSecret an index function for compute_v20260401.VirtualMachineScaleSetsVirtualMachinesRunCommand .spec.errorBlobUriFromSecret
+func indexComputeVirtualMachineScaleSetsVirtualMachinesRunCommandErrorBlobUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*compute_v20260401.VirtualMachineScaleSetsVirtualMachinesRunCommand)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ErrorBlobUriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.ErrorBlobUriFromSecret.Index()
+}
+
+// indexComputeVirtualMachineScaleSetsVirtualMachinesRunCommandOutputBlobUriFromSecret an index function for compute_v20260401.VirtualMachineScaleSetsVirtualMachinesRunCommand .spec.outputBlobUriFromSecret
+func indexComputeVirtualMachineScaleSetsVirtualMachinesRunCommandOutputBlobUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*compute_v20260401.VirtualMachineScaleSetsVirtualMachinesRunCommand)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.OutputBlobUriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.OutputBlobUriFromSecret.Index()
+}
+
 // indexComputeVirtualMachineScaleSetsVirtualMachinesRunCommandRunAsPasswordFromSecret an index function for compute_v20260401.VirtualMachineScaleSetsVirtualMachinesRunCommand .spec.runAsPasswordFromSecret
 func indexComputeVirtualMachineScaleSetsVirtualMachinesRunCommandRunAsPasswordFromSecret(rawObj client.Object) []string {
 	obj, ok := rawObj.(*compute_v20260401.VirtualMachineScaleSetsVirtualMachinesRunCommand)
@@ -19570,6 +19891,51 @@ func indexComputeVirtualMachineScaleSetsVirtualMachinesRunCommandRunAsPasswordFr
 		return nil
 	}
 	return obj.Spec.RunAsPasswordFromSecret.Index()
+}
+
+// indexComputeVirtualMachineScaleSetsVirtualMachinesRunCommandScriptUriFromSecret an index function for compute_v20260401.VirtualMachineScaleSetsVirtualMachinesRunCommand .spec.source.scriptUriFromSecret
+func indexComputeVirtualMachineScaleSetsVirtualMachinesRunCommandScriptUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*compute_v20260401.VirtualMachineScaleSetsVirtualMachinesRunCommand)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Source == nil {
+		return nil
+	}
+	if obj.Spec.Source.ScriptUriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.Source.ScriptUriFromSecret.Index()
+}
+
+// indexComputeVirtualMachinesDiagnosticRunCommandErrorBlobUriFromSecret an index function for compute_v20260401.VirtualMachinesDiagnosticRunCommand .spec.properties.errorBlobUriFromSecret
+func indexComputeVirtualMachinesDiagnosticRunCommandErrorBlobUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*compute_v20260401.VirtualMachinesDiagnosticRunCommand)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.ErrorBlobUriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.ErrorBlobUriFromSecret.Index()
+}
+
+// indexComputeVirtualMachinesDiagnosticRunCommandOutputBlobUriFromSecret an index function for compute_v20260401.VirtualMachinesDiagnosticRunCommand .spec.properties.outputBlobUriFromSecret
+func indexComputeVirtualMachinesDiagnosticRunCommandOutputBlobUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*compute_v20260401.VirtualMachinesDiagnosticRunCommand)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.OutputBlobUriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.OutputBlobUriFromSecret.Index()
 }
 
 // indexComputeVirtualMachinesDiagnosticRunCommandRunAsPasswordFromSecret an index function for compute_v20260401.VirtualMachinesDiagnosticRunCommand .spec.properties.runAsPasswordFromSecret
@@ -19587,6 +19953,48 @@ func indexComputeVirtualMachinesDiagnosticRunCommandRunAsPasswordFromSecret(rawO
 	return obj.Spec.Properties.RunAsPasswordFromSecret.Index()
 }
 
+// indexComputeVirtualMachinesDiagnosticRunCommandScriptUriFromSecret an index function for compute_v20260401.VirtualMachinesDiagnosticRunCommand .spec.properties.source.scriptUriFromSecret
+func indexComputeVirtualMachinesDiagnosticRunCommandScriptUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*compute_v20260401.VirtualMachinesDiagnosticRunCommand)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Source == nil {
+		return nil
+	}
+	if obj.Spec.Properties.Source.ScriptUriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.Source.ScriptUriFromSecret.Index()
+}
+
+// indexComputeVirtualMachinesRunCommandErrorBlobUriFromSecret an index function for compute_v20220301.VirtualMachinesRunCommand .spec.errorBlobUriFromSecret
+func indexComputeVirtualMachinesRunCommandErrorBlobUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*compute_v20220301.VirtualMachinesRunCommand)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ErrorBlobUriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.ErrorBlobUriFromSecret.Index()
+}
+
+// indexComputeVirtualMachinesRunCommandOutputBlobUriFromSecret an index function for compute_v20220301.VirtualMachinesRunCommand .spec.outputBlobUriFromSecret
+func indexComputeVirtualMachinesRunCommandOutputBlobUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*compute_v20220301.VirtualMachinesRunCommand)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.OutputBlobUriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.OutputBlobUriFromSecret.Index()
+}
+
 // indexComputeVirtualMachinesRunCommandRunAsPasswordFromSecret an index function for compute_v20220301.VirtualMachinesRunCommand .spec.runAsPasswordFromSecret
 func indexComputeVirtualMachinesRunCommandRunAsPasswordFromSecret(rawObj client.Object) []string {
 	obj, ok := rawObj.(*compute_v20220301.VirtualMachinesRunCommand)
@@ -19597,6 +20005,21 @@ func indexComputeVirtualMachinesRunCommandRunAsPasswordFromSecret(rawObj client.
 		return nil
 	}
 	return obj.Spec.RunAsPasswordFromSecret.Index()
+}
+
+// indexComputeVirtualMachinesRunCommandScriptUriFromSecret an index function for compute_v20220301.VirtualMachinesRunCommand .spec.source.scriptUriFromSecret
+func indexComputeVirtualMachinesRunCommandScriptUriFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*compute_v20220301.VirtualMachinesRunCommand)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Source == nil {
+		return nil
+	}
+	if obj.Spec.Source.ScriptUriFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.Source.ScriptUriFromSecret.Index()
 }
 
 // indexConfluentOrganizationToken an index function for confluent_v20240701.Organization .spec.linkOrganization.token
@@ -25825,6 +26248,21 @@ func indexNetworkExpressRouteGatewaysExpressRouteConnectionAuthorizationKey(rawO
 	return obj.Spec.AuthorizationKey.Index()
 }
 
+// indexNetworkFirewallPoliciesFirewallPolicyDraftPacFileFromSecret an index function for network_v20260301.FirewallPoliciesFirewallPolicyDraft .spec.explicitProxy.pacFileFromSecret
+func indexNetworkFirewallPoliciesFirewallPolicyDraftPacFileFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*network_v20260301.FirewallPoliciesFirewallPolicyDraft)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.ExplicitProxy == nil {
+		return nil
+	}
+	if obj.Spec.ExplicitProxy.PacFileFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.ExplicitProxy.PacFileFromSecret.Index()
+}
+
 // indexNetworkNetworkVirtualApplianceCloudInitConfiguration an index function for network_v20260301.NetworkVirtualAppliance .spec.cloudInitConfiguration
 func indexNetworkNetworkVirtualApplianceCloudInitConfiguration(rawObj client.Object) []string {
 	obj, ok := rawObj.(*network_v20260301.NetworkVirtualAppliance)
@@ -26618,6 +27056,39 @@ func indexResourcesDeploymentScriptAzurePowerShellStorageAccountKey(rawObj clien
 	return obj.Spec.AzurePowerShell.StorageAccountSettings.StorageAccountKey.Index()
 }
 
+// indexResourcesDeploymentStackQueryStringFromSecret an index function for resources_v20250701.DeploymentStack .spec.templateLink.queryStringFromSecret
+func indexResourcesDeploymentStackQueryStringFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*resources_v20250701.DeploymentStack)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.TemplateLink == nil {
+		return nil
+	}
+	if obj.Spec.TemplateLink.QueryStringFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.TemplateLink.QueryStringFromSecret.Index()
+}
+
+// indexResourcesTemplateDeploymentQueryStringFromSecret an index function for resources_v20250401.TemplateDeployment .spec.properties.templateLink.queryStringFromSecret
+func indexResourcesTemplateDeploymentQueryStringFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*resources_v20250401.TemplateDeployment)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.Properties == nil {
+		return nil
+	}
+	if obj.Spec.Properties.TemplateLink == nil {
+		return nil
+	}
+	if obj.Spec.Properties.TemplateLink.QueryStringFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.Properties.TemplateLink.QueryStringFromSecret.Index()
+}
+
 // indexScvmmVirtualMachineInstanceAdminPassword an index function for scvmm_v20250313.VirtualMachineInstance .spec.osProfile.adminPassword
 func indexScvmmVirtualMachineInstanceAdminPassword(rawObj client.Object) []string {
 	obj, ok := rawObj.(*scvmm_v20250313.VirtualMachineInstance)
@@ -26741,6 +27212,25 @@ func indexSecurityAssessmentPartnersDataSecret(rawObj client.Object) []string {
 	return obj.Spec.PartnersData.Secret.Index()
 }
 
+// indexSecurityAutomationConnectionStringFromSecret an index function for security_v20231201p.Automation .spec.actions.eventHub.connectionStringFromSecret
+func indexSecurityAutomationConnectionStringFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*security_v20231201p.Automation)
+	if !ok {
+		return nil
+	}
+	var result []string
+	for _, actionItem := range obj.Spec.Actions {
+		if actionItem.EventHub == nil {
+			continue
+		}
+		if actionItem.EventHub.ConnectionStringFromSecret == nil {
+			continue
+		}
+		result = append(result, actionItem.EventHub.ConnectionStringFromSecret.Index()...)
+	}
+	return result
+}
+
 // indexSecuritySecurityConnectorAccessToken an index function for security_v20260801p.SecurityConnector .spec.environmentData.dockerHubOrganization.authentication.accessToken.accessToken
 func indexSecuritySecurityConnectorAccessToken(rawObj client.Object) []string {
 	obj, ok := rawObj.(*security_v20260801p.SecurityConnector)
@@ -26793,6 +27283,27 @@ func indexSecurityinsightsAlertRulesActionTriggerUri(rawObj client.Object) []str
 		return nil
 	}
 	return obj.Spec.TriggerUri.Index()
+}
+
+// indexSecurityinsightsDataConnectorApiKeyFromSecret an index function for securityinsights_v20250901.DataConnector .spec.restApiPollerDataConnector.auth.apiKey.apiKeyFromSecret
+func indexSecurityinsightsDataConnectorApiKeyFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*securityinsights_v20250901.DataConnector)
+	if !ok {
+		return nil
+	}
+	if obj.Spec.RestApiPollerDataConnector == nil {
+		return nil
+	}
+	if obj.Spec.RestApiPollerDataConnector.Auth == nil {
+		return nil
+	}
+	if obj.Spec.RestApiPollerDataConnector.Auth.APIKey == nil {
+		return nil
+	}
+	if obj.Spec.RestApiPollerDataConnector.Auth.APIKey.ApiKeyFromSecret == nil {
+		return nil
+	}
+	return obj.Spec.RestApiPollerDataConnector.Auth.APIKey.ApiKeyFromSecret.Index()
 }
 
 // indexSecurityinsightsDataConnectorAuthorizationCode an index function for securityinsights_v20250901.DataConnector .spec.restApiPollerDataConnector.auth.oAuth2.authorizationCode
@@ -28937,6 +29448,25 @@ func indexWebSitesSlotAccessKey(rawObj client.Object) []string {
 			continue
 		}
 		result = append(result, value.AccessKey.Index()...)
+	}
+	return result
+}
+
+// indexWebSitesSlotConnectionStringFromSecret an index function for web_v20260715.SitesSlot .spec.siteConfig.connectionStrings.connectionStringFromSecret
+func indexWebSitesSlotConnectionStringFromSecret(rawObj client.Object) []string {
+	obj, ok := rawObj.(*web_v20260715.SitesSlot)
+	if !ok {
+		return nil
+	}
+	var result []string
+	if obj.Spec.SiteConfig == nil {
+		return nil
+	}
+	for _, connectionStringItem := range obj.Spec.SiteConfig.ConnectionStrings {
+		if connectionStringItem.ConnectionStringFromSecret == nil {
+			continue
+		}
+		result = append(result, connectionStringItem.ConnectionStringFromSecret.Index()...)
 	}
 	return result
 }

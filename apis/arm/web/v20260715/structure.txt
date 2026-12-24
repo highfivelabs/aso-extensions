@@ -59,7 +59,7 @@ Certificate: Resource
 │   ├── PfxBlob: *genruntime.SecretReference
 │   ├── ServerFarmReference: *genruntime.ResourceReference
 │   └── Tags: map[string]string
-└── Status: Object (28 properties)
+└── Status: Object (27 properties)
     ├── CanonicalName: *string
     ├── CerBlob: *string
     ├── Conditions: conditions.Condition[]
@@ -91,7 +91,6 @@ Certificate: Resource
     ├── Kind: *string
     ├── Location: *string
     ├── Name: *string
-    ├── Password: *string
     ├── PublicKeyHash: *string
     ├── SelfLink: *string
     ├── ServerFarmId: *string
@@ -411,10 +410,9 @@ KubeEnvironment: Resource
     │           ├── "LoadBalancer"
     │           └── "NodePort"
     ├── Conditions: conditions.Condition[]
-    ├── ContainerAppsConfiguration: *Object (6 properties)
+    ├── ContainerAppsConfiguration: *Object (5 properties)
     │   ├── AppSubnetResourceId: *string
     │   ├── ControlPlaneSubnetResourceId: *string
-    │   ├── DaprAIInstrumentationKey: *string
     │   ├── DockerBridgeCidr: *string
     │   ├── PlatformReservedCidr: *string
     │   └── PlatformReservedDnsIP: *string
@@ -543,7 +541,7 @@ SitesCertificate: Resource
 │   ├── PfxBlob: *genruntime.SecretReference
 │   ├── ServerFarmReference: *genruntime.ResourceReference
 │   └── Tags: map[string]string
-└── Status: Object (28 properties)
+└── Status: Object (27 properties)
     ├── CanonicalName: *string
     ├── CerBlob: *string
     ├── Conditions: conditions.Condition[]
@@ -575,7 +573,6 @@ SitesCertificate: Resource
     ├── Kind: *string
     ├── Location: *string
     ├── Name: *string
-    ├── Password: *string
     ├── PublicKeyHash: *string
     ├── SelfLink: *string
     ├── ServerFarmId: *string
@@ -1825,8 +1822,9 @@ SitesSlot: Resource
 │   │   │   └── Type: *Enum (2 values)
 │   │   │       ├── "AzureBlob"
 │   │   │       └── "AzureFiles"
-│   │   ├── ConnectionStrings: Object (3 properties)[]
+│   │   ├── ConnectionStrings: Object (4 properties)[]
 │   │   │   ├── ConnectionString: *string
+│   │   │   ├── ConnectionStringFromSecret: *genruntime.SecretReference
 │   │   │   ├── Name: *string
 │   │   │   └── Type: *Enum (11 values)
 │   │   │       ├── "ApiHub"
@@ -2212,7 +2210,7 @@ SitesSlot: Resource
     ├── ResourceGroup: *string
     ├── ScmSiteAlsoStopped: *bool
     ├── ServerFarmId: *string
-    ├── SiteConfig: *Object (73 properties)
+    ├── SiteConfig: *Object (72 properties)
     │   ├── AcrUseManagedIdentityCreds: *bool
     │   ├── AcrUserManagedIdentityID: *string
     │   ├── AlwaysOn: *bool
@@ -2279,8 +2277,7 @@ SitesSlot: Resource
     │   │   └── Type: *Enum (2 values)
     │   │       ├── "AzureBlob"
     │   │       └── "AzureFiles"
-    │   ├── ConnectionStrings: Object (3 properties)[]
-    │   │   ├── ConnectionString: *string
+    │   ├── ConnectionStrings: Object (2 properties)[]
     │   │   ├── Name: *string
     │   │   └── Type: *Enum (11 values)
     │   │       ├── "ApiHub"
@@ -2362,11 +2359,6 @@ SitesSlot: Resource
     │   │   └── "WeightedTotalTraffic"
     │   ├── LocalMySqlEnabled: *bool
     │   ├── LogsDirectorySizeLimit: *int
-    │   ├── MachineKey: *Object (4 properties)
-    │   │   ├── Decryption: *string
-    │   │   ├── DecryptionKey: *string
-    │   │   ├── Validation: *string
-    │   │   └── ValidationKey: *string
     │   ├── ManagedPipelineMode: *Enum (2 values)
     │   │   ├── "Classic"
     │   │   └── "Integrated"
@@ -2594,7 +2586,7 @@ SitesSlotsCertificate: Resource
 │   ├── PfxBlob: *genruntime.SecretReference
 │   ├── ServerFarmReference: *genruntime.ResourceReference
 │   └── Tags: map[string]string
-└── Status: Object (28 properties)
+└── Status: Object (27 properties)
     ├── CanonicalName: *string
     ├── CerBlob: *string
     ├── Conditions: conditions.Condition[]
@@ -2626,7 +2618,6 @@ SitesSlotsCertificate: Resource
     ├── Kind: *string
     ├── Location: *string
     ├── Name: *string
-    ├── Password: *string
     ├── PublicKeyHash: *string
     ├── SelfLink: *string
     ├── ServerFarmId: *string

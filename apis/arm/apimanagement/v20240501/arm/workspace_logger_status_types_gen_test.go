@@ -80,9 +80,6 @@ func LoggerContractProperties_STATUSGenerator() gopter.Gen {
 
 // AddIndependentPropertyGeneratorsForLoggerContractProperties_STATUS is a factory method for creating gopter generators
 func AddIndependentPropertyGeneratorsForLoggerContractProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["Credentials"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
 	gens["Description"] = gen.PtrOf(gen.AlphaString())
 	gens["IsBuffered"] = gen.PtrOf(gen.Bool())
 	gens["LoggerType"] = gen.PtrOf(gen.OneConstOf(LoggerContractProperties_LoggerType_STATUS_ApplicationInsights, LoggerContractProperties_LoggerType_STATUS_AzureEventHub, LoggerContractProperties_LoggerType_STATUS_AzureMonitor))

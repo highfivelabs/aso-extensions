@@ -388,7 +388,7 @@ type OSProfile struct {
 	// VMs](https://azure.microsoft.com/blog/custom-data-and-cloud-init-on-windows-azure/). For using cloud-init for your Linux
 	// VM, see [Using cloud-init to customize a Linux VM during
 	// creation](https://docs.microsoft.com/azure/virtual-machines/linux/using-cloud-init).
-	CustomData *string `json:"customData,omitempty"`
+	CustomData *string `json:"customData,omitempty" optionalSecretPair:"CustomData"`
 
 	// LinuxConfiguration: Specifies the Linux operating system settings on the virtual machine. For a list of supported Linux
 	// distributions, see [Linux on Azure-Endorsed

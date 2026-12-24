@@ -5068,9 +5068,7 @@ func ResourceFile_STATUSGenerator() *rapid.Generator[ResourceFile_STATUS] {
 		result.BlobPrefix = ptrString.Draw(t, "BlobPrefix")
 		result.FileMode = ptrString.Draw(t, "FileMode")
 		result.FilePath = ptrString.Draw(t, "FilePath")
-		result.HttpUrl = ptrString.Draw(t, "HttpUrl")
 		result.IdentityReference = identityReference.Draw(t, "IdentityReference")
-		result.StorageContainerUrl = ptrString.Draw(t, "StorageContainerUrl")
 		return result
 	})
 

@@ -1089,7 +1089,6 @@ func CustomKeysConnectionProperties_STATUSGenerator() *rapid.Generator[CustomKey
 	ptrBool := rapid.Ptr(rapid.Bool(), true)
 	authType := rapid.SampledFrom([]CustomKeysConnectionProperties_AuthType_STATUS{CustomKeysConnectionProperties_AuthType_STATUS_CustomKeys})
 	category := rapid.Ptr(rapid.SampledFrom([]ConnectionCategory_STATUS{ConnectionCategory_STATUS_ADLSGen2, ConnectionCategory_STATUS_AIServices, ConnectionCategory_STATUS_AmazonMws, ConnectionCategory_STATUS_AmazonRdsForOracle, ConnectionCategory_STATUS_AmazonRdsForSqlServer, ConnectionCategory_STATUS_AmazonRedshift, ConnectionCategory_STATUS_AmazonS3Compatible, ConnectionCategory_STATUS_ApiKey, ConnectionCategory_STATUS_AzureBlob, ConnectionCategory_STATUS_AzureDataExplorer, ConnectionCategory_STATUS_AzureDatabricksDeltaLake, ConnectionCategory_STATUS_AzureMariaDb, ConnectionCategory_STATUS_AzureMySqlDb, ConnectionCategory_STATUS_AzureOneLake, ConnectionCategory_STATUS_AzureOpenAI, ConnectionCategory_STATUS_AzurePostgresDb, ConnectionCategory_STATUS_AzureSqlDb, ConnectionCategory_STATUS_AzureSqlMi, ConnectionCategory_STATUS_AzureSynapseAnalytics, ConnectionCategory_STATUS_AzureTableStorage, ConnectionCategory_STATUS_BingLLMSearch, ConnectionCategory_STATUS_Cassandra, ConnectionCategory_STATUS_CognitiveSearch, ConnectionCategory_STATUS_CognitiveService, ConnectionCategory_STATUS_Concur, ConnectionCategory_STATUS_ContainerRegistry, ConnectionCategory_STATUS_CosmosDb, ConnectionCategory_STATUS_CosmosDbMongoDbApi, ConnectionCategory_STATUS_Couchbase, ConnectionCategory_STATUS_CustomKeys, ConnectionCategory_STATUS_Db2, ConnectionCategory_STATUS_Drill, ConnectionCategory_STATUS_Dynamics, ConnectionCategory_STATUS_DynamicsAx, ConnectionCategory_STATUS_DynamicsCrm, ConnectionCategory_STATUS_Elasticsearch, ConnectionCategory_STATUS_Eloqua, ConnectionCategory_STATUS_FileServer, ConnectionCategory_STATUS_FtpServer, ConnectionCategory_STATUS_GenericContainerRegistry, ConnectionCategory_STATUS_GenericHttp, ConnectionCategory_STATUS_GenericRest, ConnectionCategory_STATUS_Git, ConnectionCategory_STATUS_GoogleAdWords, ConnectionCategory_STATUS_GoogleBigQuery, ConnectionCategory_STATUS_GoogleCloudStorage, ConnectionCategory_STATUS_Greenplum, ConnectionCategory_STATUS_Hbase, ConnectionCategory_STATUS_Hdfs, ConnectionCategory_STATUS_Hive, ConnectionCategory_STATUS_Hubspot, ConnectionCategory_STATUS_Impala, ConnectionCategory_STATUS_Informix, ConnectionCategory_STATUS_Jira, ConnectionCategory_STATUS_Magento, ConnectionCategory_STATUS_ManagedOnlineEndpoint, ConnectionCategory_STATUS_MariaDb, ConnectionCategory_STATUS_Marketo, ConnectionCategory_STATUS_MicrosoftAccess, ConnectionCategory_STATUS_MongoDbAtlas, ConnectionCategory_STATUS_MongoDbV2, ConnectionCategory_STATUS_MySql, ConnectionCategory_STATUS_Netezza, ConnectionCategory_STATUS_ODataRest, ConnectionCategory_STATUS_Odbc, ConnectionCategory_STATUS_Office365, ConnectionCategory_STATUS_OpenAI, ConnectionCategory_STATUS_Oracle, ConnectionCategory_STATUS_OracleCloudStorage, ConnectionCategory_STATUS_OracleServiceCloud, ConnectionCategory_STATUS_PayPal, ConnectionCategory_STATUS_Phoenix, ConnectionCategory_STATUS_Pinecone, ConnectionCategory_STATUS_PostgreSql, ConnectionCategory_STATUS_Presto, ConnectionCategory_STATUS_PythonFeed, ConnectionCategory_STATUS_QuickBooks, ConnectionCategory_STATUS_Redis, ConnectionCategory_STATUS_Responsys, ConnectionCategory_STATUS_S3, ConnectionCategory_STATUS_Salesforce, ConnectionCategory_STATUS_SalesforceMarketingCloud, ConnectionCategory_STATUS_SalesforceServiceCloud, ConnectionCategory_STATUS_SapBw, ConnectionCategory_STATUS_SapCloudForCustomer, ConnectionCategory_STATUS_SapEcc, ConnectionCategory_STATUS_SapHana, ConnectionCategory_STATUS_SapOpenHub, ConnectionCategory_STATUS_SapTable, ConnectionCategory_STATUS_Serp, ConnectionCategory_STATUS_Serverless, ConnectionCategory_STATUS_ServiceNow, ConnectionCategory_STATUS_Sftp, ConnectionCategory_STATUS_SharePointOnlineList, ConnectionCategory_STATUS_Shopify, ConnectionCategory_STATUS_Snowflake, ConnectionCategory_STATUS_Spark, ConnectionCategory_STATUS_SqlServer, ConnectionCategory_STATUS_Square, ConnectionCategory_STATUS_Sybase, ConnectionCategory_STATUS_Teradata, ConnectionCategory_STATUS_Vertica, ConnectionCategory_STATUS_WebTable, ConnectionCategory_STATUS_Xero, ConnectionCategory_STATUS_Zoho}), true)
-	credentials := rapid.Ptr(CustomKeys_STATUSGenerator(), true)
 	group := rapid.Ptr(rapid.SampledFrom([]ConnectionGroup_STATUS{ConnectionGroup_STATUS_Azure, ConnectionGroup_STATUS_AzureAI, ConnectionGroup_STATUS_Database, ConnectionGroup_STATUS_File, ConnectionGroup_STATUS_GenericProtocol, ConnectionGroup_STATUS_NoSQL, ConnectionGroup_STATUS_ServicesAndApps}), true)
 	metadata := rapid.MapOf(
 		rapid.String(),
@@ -1103,7 +1102,6 @@ func CustomKeysConnectionProperties_STATUSGenerator() *rapid.Generator[CustomKey
 		result.AuthType = authType.Draw(t, "AuthType")
 		result.Category = category.Draw(t, "Category")
 		result.CreatedByWorkspaceArmId = ptrString.Draw(t, "CreatedByWorkspaceArmId")
-		result.Credentials = credentials.Draw(t, "Credentials")
 		result.Error = ptrString.Draw(t, "Error")
 		result.ExpiryTime = ptrString.Draw(t, "ExpiryTime")
 		result.Group = group.Draw(t, "Group")
@@ -1118,64 +1116,6 @@ func CustomKeysConnectionProperties_STATUSGenerator() *rapid.Generator[CustomKey
 	})
 
 	return customKeysConnectionProperties_STATUSGenerator
-}
-
-func Test_CustomKeys_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	rapid.Check(t, RunJSONSerializationTestForCustomKeys_STATUS)
-}
-
-// RunJSONSerializationTestForCustomKeys_STATUS runs a test to see if a specific instance of CustomKeys_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForCustomKeys_STATUS(t *rapid.T) {
-	subject := CustomKeys_STATUSGenerator().Draw(t, "subject")
-	// Serialize to JSON
-	bin, err := json.Marshal(subject)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Deserialize back into memory
-	var actual CustomKeys_STATUS
-	err = json.Unmarshal(bin, &actual)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Check for outcome
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		t.Error(result)
-	}
-}
-
-// Generator of CustomKeys_STATUS instances for property testing - lazily instantiated by CustomKeys_STATUSGenerator()
-var customKeys_STATUSGenerator *rapid.Generator[CustomKeys_STATUS]
-
-// CustomKeys_STATUSGenerator returns a generator of CustomKeys_STATUS instances for property testing.
-func CustomKeys_STATUSGenerator() *rapid.Generator[CustomKeys_STATUS] {
-	if customKeys_STATUSGenerator != nil {
-		return customKeys_STATUSGenerator
-	}
-
-	keys := rapid.MapOf(
-		rapid.String(),
-		rapid.String())
-
-	customKeys_STATUSGenerator = rapid.Custom(func(t *rapid.T) CustomKeys_STATUS {
-		var result CustomKeys_STATUS
-		result.Keys = keys.Draw(t, "Keys")
-		return result
-	})
-
-	return customKeys_STATUSGenerator
 }
 
 func Test_ManagedIdentityAuthTypeConnectionProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {

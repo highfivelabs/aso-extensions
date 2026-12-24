@@ -288,15 +288,17 @@ BatchAccountsPool: Resource
 │   │   │   ├── Name: *string
 │   │   │   └── Value: *string
 │   │   ├── MaxTaskRetryCount: *int
-│   │   ├── ResourceFiles: Object (7 properties)[]
+│   │   ├── ResourceFiles: Object (9 properties)[]
 │   │   │   ├── AutoStorageContainerName: *string
 │   │   │   ├── BlobPrefix: *string
 │   │   │   ├── FileMode: *string
 │   │   │   ├── FilePath: *string
 │   │   │   ├── HttpUrl: *string
+│   │   │   ├── HttpUrlFromSecret: *genruntime.SecretReference
 │   │   │   ├── IdentityReference: *Object (1 property)
 │   │   │   │   └── ResourceReference: *genruntime.ResourceReference
-│   │   │   └── StorageContainerUrl: *string
+│   │   │   ├── StorageContainerUrl: *string
+│   │   │   └── StorageContainerUrlFromSecret: *genruntime.SecretReference
 │   │   ├── UserIdentity: *Object (2 properties)
 │   │   │   ├── AutoUser: *Object (2 properties)
 │   │   │   │   ├── ElevationLevel: *Enum (2 values)
@@ -623,15 +625,13 @@ BatchAccountsPool: Resource
     │   │   ├── Name: *string
     │   │   └── Value: *string
     │   ├── MaxTaskRetryCount: *int
-    │   ├── ResourceFiles: Object (7 properties)[]
+    │   ├── ResourceFiles: Object (5 properties)[]
     │   │   ├── AutoStorageContainerName: *string
     │   │   ├── BlobPrefix: *string
     │   │   ├── FileMode: *string
     │   │   ├── FilePath: *string
-    │   │   ├── HttpUrl: *string
-    │   │   ├── IdentityReference: *Object (1 property)
-    │   │   │   └── ResourceId: *string
-    │   │   └── StorageContainerUrl: *string
+    │   │   └── IdentityReference: *Object (1 property)
+    │   │       └── ResourceId: *string
     │   ├── UserIdentity: *Object (2 properties)
     │   │   ├── AutoUser: *Object (2 properties)
     │   │   │   ├── ElevationLevel: *Enum (2 values)

@@ -187,7 +187,6 @@ type ServerGroupsv2PrivateEndpointConnection_Spec struct {
 	Owner                             *genruntime.KnownResourceReference `group:"dbforpostgresql.azure.hfl.dev" json:"owner,omitempty" kind:"ServerGroupsv2"`
 	PrivateLinkServiceConnectionState *PrivateLinkServiceConnectionState `json:"privateLinkServiceConnectionState,omitempty"`
 	PropertyBag                       genruntime.PropertyBag             `json:"$propertyBag,omitempty"`
-	ProvisioningState                 *string                            `json:"provisioningState,omitempty"`
 }
 
 var _ genruntime.ConvertibleSpec = &ServerGroupsv2PrivateEndpointConnection_Spec{}

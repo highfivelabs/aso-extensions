@@ -10360,7 +10360,14 @@ type ResourceFile struct {
 	// must be specified. If the URL points to Azure Blob Storage, it must be readable from compute nodes. There are three ways
 	// to get such a URL for a blob in Azure storage: include a Shared Access Signature (SAS) granting read permissions on the
 	// blob, use a managed identity with read permission, or set the ACL for the blob or its container to allow public access.
-	HttpUrl *string `json:"httpUrl,omitempty"`
+	HttpUrl *string `json:"httpUrl,omitempty" optionalSecretPair:"HttpUrl"`
+
+	// HttpUrlFromSecret: The autoStorageContainerName, storageContainerUrl and httpUrl properties are mutually exclusive and
+	// one of them must be specified. If the URL points to Azure Blob Storage, it must be readable from compute nodes. There
+	// are three ways to get such a URL for a blob in Azure storage: include a Shared Access Signature (SAS) granting read
+	// permissions on the blob, use a managed identity with read permission, or set the ACL for the blob or its container to
+	// allow public access.
+	HttpUrlFromSecret *genruntime.SecretReference `json:"httpUrlFromSecret,omitempty" optionalSecretPair:"HttpUrl"`
 
 	// IdentityReference: The reference to a user assigned identity associated with the Batch pool which a compute node will
 	// use.
@@ -10371,7 +10378,14 @@ type ResourceFile struct {
 	// such a URL for a container in Azure storage: include a Shared Access Signature (SAS) granting read and list permissions
 	// on the container, use a managed identity with read and list permissions, or set the ACL for the container to allow
 	// public access.
-	StorageContainerUrl *string `json:"storageContainerUrl,omitempty"`
+	StorageContainerUrl *string `json:"storageContainerUrl,omitempty" optionalSecretPair:"StorageContainerUrl"`
+
+	// StorageContainerUrlFromSecret: The autoStorageContainerName, storageContainerUrl and httpUrl properties are mutually
+	// exclusive and one of them must be specified. This URL must be readable and listable from compute nodes. There are three
+	// ways to get such a URL for a container in Azure storage: include a Shared Access Signature (SAS) granting read and list
+	// permissions on the container, use a managed identity with read and list permissions, or set the ACL for the container to
+	// allow public access.
+	StorageContainerUrlFromSecret *genruntime.SecretReference `json:"storageContainerUrlFromSecret,omitempty" optionalSecretPair:"StorageContainerUrl"`
 }
 
 var _ genruntime.ARMTransformer = &ResourceFile{}
@@ -10412,6 +10426,14 @@ func (file *ResourceFile) ConvertToARM(resolved genruntime.ConvertToARMResolvedD
 		httpUrl := *file.HttpUrl
 		result.HttpUrl = &httpUrl
 	}
+	if file.HttpUrlFromSecret != nil {
+		httpUrlSecret, err := resolved.ResolvedSecrets.Lookup(*file.HttpUrlFromSecret)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property HttpUrl")
+		}
+		httpUrl := httpUrlSecret
+		result.HttpUrl = &httpUrl
+	}
 
 	// Set property "IdentityReference":
 	if file.IdentityReference != nil {
@@ -10426,6 +10448,14 @@ func (file *ResourceFile) ConvertToARM(resolved genruntime.ConvertToARMResolvedD
 	// Set property "StorageContainerUrl":
 	if file.StorageContainerUrl != nil {
 		storageContainerUrl := *file.StorageContainerUrl
+		result.StorageContainerUrl = &storageContainerUrl
+	}
+	if file.StorageContainerUrlFromSecret != nil {
+		storageContainerUrlSecret, err := resolved.ResolvedSecrets.Lookup(*file.StorageContainerUrlFromSecret)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property StorageContainerUrl")
+		}
+		storageContainerUrl := storageContainerUrlSecret
 		result.StorageContainerUrl = &storageContainerUrl
 	}
 	return result, nil
@@ -10473,6 +10503,8 @@ func (file *ResourceFile) PopulateFromARM(owner genruntime.ArbitraryOwnerReferen
 		file.HttpUrl = &httpUrl
 	}
 
+	// no assignment for property "HttpUrlFromSecret"
+
 	// Set property "IdentityReference":
 	if typedInput.IdentityReference != nil {
 		var identityReference1 ComputeNodeIdentityReference
@@ -10489,6 +10521,8 @@ func (file *ResourceFile) PopulateFromARM(owner genruntime.ArbitraryOwnerReferen
 		storageContainerUrl := *typedInput.StorageContainerUrl
 		file.StorageContainerUrl = &storageContainerUrl
 	}
+
+	// no assignment for property "StorageContainerUrlFromSecret"
 
 	// No error
 	return nil
@@ -10512,6 +10546,14 @@ func (file *ResourceFile) AssignProperties_From_ResourceFile(source *storage.Res
 	// HttpUrl
 	file.HttpUrl = genruntime.ClonePointerToString(source.HttpUrl)
 
+	// HttpUrlFromSecret
+	if source.HttpUrlFromSecret != nil {
+		httpUrlFromSecret := source.HttpUrlFromSecret.Copy()
+		file.HttpUrlFromSecret = &httpUrlFromSecret
+	} else {
+		file.HttpUrlFromSecret = nil
+	}
+
 	// IdentityReference
 	if source.IdentityReference != nil {
 		var identityReference ComputeNodeIdentityReference
@@ -10526,6 +10568,14 @@ func (file *ResourceFile) AssignProperties_From_ResourceFile(source *storage.Res
 
 	// StorageContainerUrl
 	file.StorageContainerUrl = genruntime.ClonePointerToString(source.StorageContainerUrl)
+
+	// StorageContainerUrlFromSecret
+	if source.StorageContainerUrlFromSecret != nil {
+		storageContainerUrlFromSecret := source.StorageContainerUrlFromSecret.Copy()
+		file.StorageContainerUrlFromSecret = &storageContainerUrlFromSecret
+	} else {
+		file.StorageContainerUrlFromSecret = nil
+	}
 
 	// No error
 	return nil
@@ -10551,6 +10601,14 @@ func (file *ResourceFile) AssignProperties_To_ResourceFile(destination *storage.
 	// HttpUrl
 	destination.HttpUrl = genruntime.ClonePointerToString(file.HttpUrl)
 
+	// HttpUrlFromSecret
+	if file.HttpUrlFromSecret != nil {
+		httpUrlFromSecret := file.HttpUrlFromSecret.Copy()
+		destination.HttpUrlFromSecret = &httpUrlFromSecret
+	} else {
+		destination.HttpUrlFromSecret = nil
+	}
+
 	// IdentityReference
 	if file.IdentityReference != nil {
 		var identityReference storage.ComputeNodeIdentityReference
@@ -10565,6 +10623,14 @@ func (file *ResourceFile) AssignProperties_To_ResourceFile(destination *storage.
 
 	// StorageContainerUrl
 	destination.StorageContainerUrl = genruntime.ClonePointerToString(file.StorageContainerUrl)
+
+	// StorageContainerUrlFromSecret
+	if file.StorageContainerUrlFromSecret != nil {
+		storageContainerUrlFromSecret := file.StorageContainerUrlFromSecret.Copy()
+		destination.StorageContainerUrlFromSecret = &storageContainerUrlFromSecret
+	} else {
+		destination.StorageContainerUrlFromSecret = nil
+	}
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
@@ -10592,9 +10658,6 @@ func (file *ResourceFile) Initialize_From_ResourceFile_STATUS(source *ResourceFi
 	// FilePath
 	file.FilePath = genruntime.ClonePointerToString(source.FilePath)
 
-	// HttpUrl
-	file.HttpUrl = genruntime.ClonePointerToString(source.HttpUrl)
-
 	// IdentityReference
 	if source.IdentityReference != nil {
 		var identityReference ComputeNodeIdentityReference
@@ -10606,9 +10669,6 @@ func (file *ResourceFile) Initialize_From_ResourceFile_STATUS(source *ResourceFi
 	} else {
 		file.IdentityReference = nil
 	}
-
-	// StorageContainerUrl
-	file.StorageContainerUrl = genruntime.ClonePointerToString(source.StorageContainerUrl)
 
 	// No error
 	return nil
@@ -10637,22 +10697,9 @@ type ResourceFile_STATUS struct {
 	// by using '..').
 	FilePath *string `json:"filePath,omitempty"`
 
-	// HttpUrl: The autoStorageContainerName, storageContainerUrl and httpUrl properties are mutually exclusive and one of them
-	// must be specified. If the URL points to Azure Blob Storage, it must be readable from compute nodes. There are three ways
-	// to get such a URL for a blob in Azure storage: include a Shared Access Signature (SAS) granting read permissions on the
-	// blob, use a managed identity with read permission, or set the ACL for the blob or its container to allow public access.
-	HttpUrl *string `json:"httpUrl,omitempty"`
-
 	// IdentityReference: The reference to a user assigned identity associated with the Batch pool which a compute node will
 	// use.
 	IdentityReference *ComputeNodeIdentityReference_STATUS `json:"identityReference,omitempty"`
-
-	// StorageContainerUrl: The autoStorageContainerName, storageContainerUrl and httpUrl properties are mutually exclusive and
-	// one of them must be specified. This URL must be readable and listable from compute nodes. There are three ways to get
-	// such a URL for a container in Azure storage: include a Shared Access Signature (SAS) granting read and list permissions
-	// on the container, use a managed identity with read and list permissions, or set the ACL for the container to allow
-	// public access.
-	StorageContainerUrl *string `json:"storageContainerUrl,omitempty"`
 }
 
 var _ genruntime.FromARMConverter = &ResourceFile_STATUS{}
@@ -10693,12 +10740,6 @@ func (file *ResourceFile_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwner
 		file.FilePath = &filePath
 	}
 
-	// Set property "HttpUrl":
-	if typedInput.HttpUrl != nil {
-		httpUrl := *typedInput.HttpUrl
-		file.HttpUrl = &httpUrl
-	}
-
 	// Set property "IdentityReference":
 	if typedInput.IdentityReference != nil {
 		var identityReference1 ComputeNodeIdentityReference_STATUS
@@ -10708,12 +10749,6 @@ func (file *ResourceFile_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwner
 		}
 		identityReference := identityReference1
 		file.IdentityReference = &identityReference
-	}
-
-	// Set property "StorageContainerUrl":
-	if typedInput.StorageContainerUrl != nil {
-		storageContainerUrl := *typedInput.StorageContainerUrl
-		file.StorageContainerUrl = &storageContainerUrl
 	}
 
 	// No error
@@ -10735,9 +10770,6 @@ func (file *ResourceFile_STATUS) AssignProperties_From_ResourceFile_STATUS(sourc
 	// FilePath
 	file.FilePath = genruntime.ClonePointerToString(source.FilePath)
 
-	// HttpUrl
-	file.HttpUrl = genruntime.ClonePointerToString(source.HttpUrl)
-
 	// IdentityReference
 	if source.IdentityReference != nil {
 		var identityReference ComputeNodeIdentityReference_STATUS
@@ -10749,9 +10781,6 @@ func (file *ResourceFile_STATUS) AssignProperties_From_ResourceFile_STATUS(sourc
 	} else {
 		file.IdentityReference = nil
 	}
-
-	// StorageContainerUrl
-	file.StorageContainerUrl = genruntime.ClonePointerToString(source.StorageContainerUrl)
 
 	// No error
 	return nil
@@ -10774,9 +10803,6 @@ func (file *ResourceFile_STATUS) AssignProperties_To_ResourceFile_STATUS(destina
 	// FilePath
 	destination.FilePath = genruntime.ClonePointerToString(file.FilePath)
 
-	// HttpUrl
-	destination.HttpUrl = genruntime.ClonePointerToString(file.HttpUrl)
-
 	// IdentityReference
 	if file.IdentityReference != nil {
 		var identityReference storage.ComputeNodeIdentityReference_STATUS
@@ -10788,9 +10814,6 @@ func (file *ResourceFile_STATUS) AssignProperties_To_ResourceFile_STATUS(destina
 	} else {
 		destination.IdentityReference = nil
 	}
-
-	// StorageContainerUrl
-	destination.StorageContainerUrl = genruntime.ClonePointerToString(file.StorageContainerUrl)
 
 	// Update the property bag
 	if len(propertyBag) > 0 {

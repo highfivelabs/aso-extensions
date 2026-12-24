@@ -21,10 +21,6 @@ type WorkspaceLogger_STATUS struct {
 // The Logger entity in API Management represents an event sink that you can use to log API Management events. Currently
 // the Logger entity supports logging API Management events to Azure Event Hubs.
 type LoggerContractProperties_STATUS struct {
-	// Credentials: The name and SendRule connection string of the event hub for azureEventHub logger.
-	// Instrumentation key for applicationInsights logger.
-	Credentials map[string]string `json:"credentials,omitempty"`
-
 	// Description: Logger description.
 	Description *string `json:"description,omitempty"`
 

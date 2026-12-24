@@ -45,7 +45,6 @@
 | OverwriteDatabasesOnTargetServer_STATUS           |           | v20250801 |           |
 | PrivateEndpointConnectionProperties               | v20221108 | v20250801 |           |
 | PrivateEndpointConnectionProperties_STATUS        | v20221108 | v20250801 |           |
-| PrivateEndpointConnectionProvisioningState        | v20221108 | v20250801 |           |
 | PrivateEndpointConnectionProvisioningState_STATUS | v20221108 | v20250801 |           |
 | PrivateEndpointServiceConnectionStatus            | v20221108 | v20250801 |           |
 | PrivateEndpointServiceConnectionStatus_STATUS     | v20221108 | v20250801 |           |

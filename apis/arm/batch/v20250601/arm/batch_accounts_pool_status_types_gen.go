@@ -665,22 +665,9 @@ type ResourceFile_STATUS struct {
 	// by using '..').
 	FilePath *string `json:"filePath,omitempty"`
 
-	// HttpUrl: The autoStorageContainerName, storageContainerUrl and httpUrl properties are mutually exclusive and one of them
-	// must be specified. If the URL points to Azure Blob Storage, it must be readable from compute nodes. There are three ways
-	// to get such a URL for a blob in Azure storage: include a Shared Access Signature (SAS) granting read permissions on the
-	// blob, use a managed identity with read permission, or set the ACL for the blob or its container to allow public access.
-	HttpUrl *string `json:"httpUrl,omitempty"`
-
 	// IdentityReference: The reference to a user assigned identity associated with the Batch pool which a compute node will
 	// use.
 	IdentityReference *ComputeNodeIdentityReference_STATUS `json:"identityReference,omitempty"`
-
-	// StorageContainerUrl: The autoStorageContainerName, storageContainerUrl and httpUrl properties are mutually exclusive and
-	// one of them must be specified. This URL must be readable and listable from compute nodes. There are three ways to get
-	// such a URL for a container in Azure storage: include a Shared Access Signature (SAS) granting read and list permissions
-	// on the container, use a managed identity with read and list permissions, or set the ACL for the container to allow
-	// public access.
-	StorageContainerUrl *string `json:"storageContainerUrl,omitempty"`
 }
 
 // The configuration parameters used while performing a rolling upgrade.

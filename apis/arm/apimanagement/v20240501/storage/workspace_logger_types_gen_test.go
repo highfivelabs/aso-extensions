@@ -206,9 +206,6 @@ func WorkspaceLogger_STATUSGenerator() gopter.Gen {
 
 // AddIndependentPropertyGeneratorsForWorkspaceLogger_STATUS is a factory method for creating gopter generators
 func AddIndependentPropertyGeneratorsForWorkspaceLogger_STATUS(gens map[string]gopter.Gen) {
-	gens["Credentials"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
 	gens["Description"] = gen.PtrOf(gen.AlphaString())
 	gens["Id"] = gen.PtrOf(gen.AlphaString())
 	gens["IsBuffered"] = gen.PtrOf(gen.Bool())

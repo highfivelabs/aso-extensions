@@ -2108,10 +2108,13 @@ type ScriptSource struct {
 	// execution.
 	Parameters []GalleryScriptParameter `json:"parameters,omitempty"`
 
-	// +kubebuilder:validation:Required
 	// ScriptLink: Required. The link of the source script, it must be a readable storage blob with SAS URI or publicly
 	// accessible URI or managed identity enabled.
-	ScriptLink *string `json:"scriptLink,omitempty"`
+	ScriptLink *string `json:"scriptLink,omitempty" optionalSecretPair:"ScriptLink"`
+
+	// ScriptLinkFromSecret: Required. The link of the source script, it must be a readable storage blob with SAS URI or
+	// publicly accessible URI or managed identity enabled.
+	ScriptLinkFromSecret *genruntime.SecretReference `json:"scriptLinkFromSecret,omitempty" optionalSecretPair:"ScriptLink"`
 }
 
 var _ genruntime.ARMTransformer = &ScriptSource{}
@@ -2135,6 +2138,14 @@ func (scriptSource *ScriptSource) ConvertToARM(resolved genruntime.ConvertToARMR
 	// Set property "ScriptLink":
 	if scriptSource.ScriptLink != nil {
 		scriptLink := *scriptSource.ScriptLink
+		result.ScriptLink = &scriptLink
+	}
+	if scriptSource.ScriptLinkFromSecret != nil {
+		scriptLinkSecret, err := resolved.ResolvedSecrets.Lookup(*scriptSource.ScriptLinkFromSecret)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property ScriptLink")
+		}
+		scriptLink := scriptLinkSecret
 		result.ScriptLink = &scriptLink
 	}
 	return result, nil
@@ -2168,6 +2179,8 @@ func (scriptSource *ScriptSource) PopulateFromARM(owner genruntime.ArbitraryOwne
 		scriptSource.ScriptLink = &scriptLink
 	}
 
+	// no assignment for property "ScriptLinkFromSecret"
+
 	// No error
 	return nil
 }
@@ -2193,6 +2206,14 @@ func (scriptSource *ScriptSource) AssignProperties_From_ScriptSource(source *sto
 
 	// ScriptLink
 	scriptSource.ScriptLink = genruntime.ClonePointerToString(source.ScriptLink)
+
+	// ScriptLinkFromSecret
+	if source.ScriptLinkFromSecret != nil {
+		scriptLinkFromSecret := source.ScriptLinkFromSecret.Copy()
+		scriptSource.ScriptLinkFromSecret = &scriptLinkFromSecret
+	} else {
+		scriptSource.ScriptLinkFromSecret = nil
+	}
 
 	// No error
 	return nil
@@ -2221,6 +2242,14 @@ func (scriptSource *ScriptSource) AssignProperties_To_ScriptSource(destination *
 
 	// ScriptLink
 	destination.ScriptLink = genruntime.ClonePointerToString(scriptSource.ScriptLink)
+
+	// ScriptLinkFromSecret
+	if scriptSource.ScriptLinkFromSecret != nil {
+		scriptLinkFromSecret := scriptSource.ScriptLinkFromSecret.Copy()
+		destination.ScriptLinkFromSecret = &scriptLinkFromSecret
+	} else {
+		destination.ScriptLinkFromSecret = nil
+	}
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
@@ -2252,9 +2281,6 @@ func (scriptSource *ScriptSource) Initialize_From_ScriptSource_STATUS(source *Sc
 		scriptSource.Parameters = nil
 	}
 
-	// ScriptLink
-	scriptSource.ScriptLink = genruntime.ClonePointerToString(source.ScriptLink)
-
 	// No error
 	return nil
 }
@@ -2264,10 +2290,6 @@ type ScriptSource_STATUS struct {
 	// Parameters: Optional. Any input parameters that needs to passed to the script and are accessed within the script for its
 	// execution.
 	Parameters []GalleryScriptParameter_STATUS `json:"parameters,omitempty"`
-
-	// ScriptLink: Required. The link of the source script, it must be a readable storage blob with SAS URI or publicly
-	// accessible URI or managed identity enabled.
-	ScriptLink *string `json:"scriptLink,omitempty"`
 }
 
 var _ genruntime.FromARMConverter = &ScriptSource_STATUS{}
@@ -2294,12 +2316,6 @@ func (scriptSource *ScriptSource_STATUS) PopulateFromARM(owner genruntime.Arbitr
 		scriptSource.Parameters = append(scriptSource.Parameters, item1)
 	}
 
-	// Set property "ScriptLink":
-	if typedInput.ScriptLink != nil {
-		scriptLink := *typedInput.ScriptLink
-		scriptSource.ScriptLink = &scriptLink
-	}
-
 	// No error
 	return nil
 }
@@ -2322,9 +2338,6 @@ func (scriptSource *ScriptSource_STATUS) AssignProperties_From_ScriptSource_STAT
 	} else {
 		scriptSource.Parameters = nil
 	}
-
-	// ScriptLink
-	scriptSource.ScriptLink = genruntime.ClonePointerToString(source.ScriptLink)
 
 	// No error
 	return nil
@@ -2350,9 +2363,6 @@ func (scriptSource *ScriptSource_STATUS) AssignProperties_To_ScriptSource_STATUS
 	} else {
 		destination.Parameters = nil
 	}
-
-	// ScriptLink
-	destination.ScriptLink = genruntime.ClonePointerToString(scriptSource.ScriptLink)
 
 	// Update the property bag
 	if len(propertyBag) > 0 {

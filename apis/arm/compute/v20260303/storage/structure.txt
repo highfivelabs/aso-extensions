@@ -968,7 +968,7 @@ GalleriesScriptsVersion: Resource
 │   │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   │   ├── ReplicaCount: *int
 │   │   │   ├── ReplicationMode: *string
-│   │   │   ├── Source: *Object (3 properties)
+│   │   │   ├── Source: *Object (4 properties)
 │   │   │   │   ├── Parameters: Object (9 properties)[]
 │   │   │   │   │   ├── DefaultValue: *string
 │   │   │   │   │   ├── Description: *string
@@ -980,7 +980,8 @@ GalleriesScriptsVersion: Resource
 │   │   │   │   │   ├── Required: *bool
 │   │   │   │   │   └── Type: *string
 │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
-│   │   │   │   └── ScriptLink: *string
+│   │   │   │   ├── ScriptLink: *string
+│   │   │   │   └── ScriptLinkFromSecret: *genruntime.SecretReference
 │   │   │   ├── StorageAccountStrategy: *string
 │   │   │   ├── StorageAccountType: *string
 │   │   │   ├── TargetExtendedLocations: Object (6 properties)[]
@@ -1056,7 +1057,7 @@ GalleriesScriptsVersion: Resource
     │   │   ├── PublishedDate: *string
     │   │   ├── ReplicaCount: *int
     │   │   ├── ReplicationMode: *string
-    │   │   ├── Source: *Object (3 properties)
+    │   │   ├── Source: *Object (2 properties)
     │   │   │   ├── Parameters: Object (9 properties)[]
     │   │   │   │   ├── DefaultValue: *string
     │   │   │   │   ├── Description: *string
@@ -1067,8 +1068,7 @@ GalleriesScriptsVersion: Resource
     │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
     │   │   │   │   ├── Required: *bool
     │   │   │   │   └── Type: *string
-    │   │   │   ├── PropertyBag: genruntime.PropertyBag
-    │   │   │   └── ScriptLink: *string
+    │   │   │   └── PropertyBag: genruntime.PropertyBag
     │   │   ├── StorageAccountStrategy: *string
     │   │   ├── StorageAccountType: *string
     │   │   ├── TargetExtendedLocations: Object (6 properties)[]

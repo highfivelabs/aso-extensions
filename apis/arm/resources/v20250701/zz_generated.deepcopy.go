@@ -946,6 +946,11 @@ func (in *DeploymentStacksTemplateLink) DeepCopyInto(out *DeploymentStacksTempla
 		*out = new(string)
 		**out = **in
 	}
+	if in.QueryStringFromSecret != nil {
+		in, out := &in.QueryStringFromSecret, &out.QueryStringFromSecret
+		*out = new(genruntime.SecretReference)
+		**out = **in
+	}
 	if in.Reference != nil {
 		in, out := &in.Reference, &out.Reference
 		*out = new(genruntime.ResourceReference)
@@ -983,11 +988,6 @@ func (in *DeploymentStacksTemplateLink_STATUS) DeepCopyInto(out *DeploymentStack
 	}
 	if in.Id != nil {
 		in, out := &in.Id, &out.Id
-		*out = new(string)
-		**out = **in
-	}
-	if in.QueryString != nil {
-		in, out := &in.QueryString, &out.QueryString
 		*out = new(string)
 		**out = **in
 	}

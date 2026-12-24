@@ -186,7 +186,6 @@ type AccountsPrivateEndpointConnection_Spec struct {
 	Owner                             *genruntime.KnownResourceReference `group:"videoindexer.azure.hfl.dev" json:"owner,omitempty" kind:"Account"`
 	PrivateLinkServiceConnectionState *PrivateLinkServiceConnectionState `json:"privateLinkServiceConnectionState,omitempty"`
 	PropertyBag                       genruntime.PropertyBag             `json:"$propertyBag,omitempty"`
-	ProvisioningState                 *string                            `json:"provisioningState,omitempty"`
 }
 
 var _ genruntime.ConvertibleSpec = &AccountsPrivateEndpointConnection_Spec{}

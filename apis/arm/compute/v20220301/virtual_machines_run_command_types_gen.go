@@ -266,7 +266,10 @@ type VirtualMachinesRunCommand_Spec struct {
 	AzureName string `json:"azureName,omitempty"`
 
 	// ErrorBlobUri: Specifies the Azure storage blob where script error stream will be uploaded.
-	ErrorBlobUri *string `json:"errorBlobUri,omitempty"`
+	ErrorBlobUri *string `json:"errorBlobUri,omitempty" optionalSecretPair:"ErrorBlobUri"`
+
+	// ErrorBlobUriFromSecret: Specifies the Azure storage blob where script error stream will be uploaded.
+	ErrorBlobUriFromSecret *genruntime.SecretReference `json:"errorBlobUriFromSecret,omitempty" optionalSecretPair:"ErrorBlobUri"`
 
 	// +kubebuilder:validation:Required
 	// Location: Resource location
@@ -277,7 +280,10 @@ type VirtualMachinesRunCommand_Spec struct {
 	OperatorSpec *VirtualMachinesRunCommandOperatorSpec `json:"operatorSpec,omitempty"`
 
 	// OutputBlobUri: Specifies the Azure storage blob where script output stream will be uploaded.
-	OutputBlobUri *string `json:"outputBlobUri,omitempty"`
+	OutputBlobUri *string `json:"outputBlobUri,omitempty" optionalSecretPair:"OutputBlobUri"`
+
+	// OutputBlobUriFromSecret: Specifies the Azure storage blob where script output stream will be uploaded.
+	OutputBlobUriFromSecret *genruntime.SecretReference `json:"outputBlobUriFromSecret,omitempty" optionalSecretPair:"OutputBlobUri"`
 
 	// +kubebuilder:validation:Required
 	// Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
@@ -331,7 +337,9 @@ func (command *VirtualMachinesRunCommand_Spec) ConvertToARM(resolved genruntime.
 	// Set property "Properties":
 	if command.AsyncExecution != nil ||
 		command.ErrorBlobUri != nil ||
+		command.ErrorBlobUriFromSecret != nil ||
 		command.OutputBlobUri != nil ||
+		command.OutputBlobUriFromSecret != nil ||
 		command.Parameters != nil ||
 		command.ProtectedParameters != nil ||
 		command.RunAsPassword != nil ||
@@ -349,8 +357,24 @@ func (command *VirtualMachinesRunCommand_Spec) ConvertToARM(resolved genruntime.
 		errorBlobUri := *command.ErrorBlobUri
 		result.Properties.ErrorBlobUri = &errorBlobUri
 	}
+	if command.ErrorBlobUriFromSecret != nil {
+		errorBlobUriSecret, err := resolved.ResolvedSecrets.Lookup(*command.ErrorBlobUriFromSecret)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property ErrorBlobUri")
+		}
+		errorBlobUri := errorBlobUriSecret
+		result.Properties.ErrorBlobUri = &errorBlobUri
+	}
 	if command.OutputBlobUri != nil {
 		outputBlobUri := *command.OutputBlobUri
+		result.Properties.OutputBlobUri = &outputBlobUri
+	}
+	if command.OutputBlobUriFromSecret != nil {
+		outputBlobUriSecret, err := resolved.ResolvedSecrets.Lookup(*command.OutputBlobUriFromSecret)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property OutputBlobUri")
+		}
+		outputBlobUri := outputBlobUriSecret
 		result.Properties.OutputBlobUri = &outputBlobUri
 	}
 	for _, item := range command.Parameters {
@@ -439,6 +463,8 @@ func (command *VirtualMachinesRunCommand_Spec) PopulateFromARM(owner genruntime.
 		}
 	}
 
+	// no assignment for property "ErrorBlobUriFromSecret"
+
 	// Set property "Location":
 	if typedInput.Location != nil {
 		location := *typedInput.Location
@@ -455,6 +481,8 @@ func (command *VirtualMachinesRunCommand_Spec) PopulateFromARM(owner genruntime.
 			command.OutputBlobUri = &outputBlobUri
 		}
 	}
+
+	// no assignment for property "OutputBlobUriFromSecret"
 
 	// Set property "Owner":
 	command.Owner = &genruntime.KnownResourceReference{
@@ -610,6 +638,14 @@ func (command *VirtualMachinesRunCommand_Spec) AssignProperties_From_VirtualMach
 	// ErrorBlobUri
 	command.ErrorBlobUri = genruntime.ClonePointerToString(source.ErrorBlobUri)
 
+	// ErrorBlobUriFromSecret
+	if source.ErrorBlobUriFromSecret != nil {
+		errorBlobUriFromSecret := source.ErrorBlobUriFromSecret.Copy()
+		command.ErrorBlobUriFromSecret = &errorBlobUriFromSecret
+	} else {
+		command.ErrorBlobUriFromSecret = nil
+	}
+
 	// Location
 	command.Location = genruntime.ClonePointerToString(source.Location)
 
@@ -627,6 +663,14 @@ func (command *VirtualMachinesRunCommand_Spec) AssignProperties_From_VirtualMach
 
 	// OutputBlobUri
 	command.OutputBlobUri = genruntime.ClonePointerToString(source.OutputBlobUri)
+
+	// OutputBlobUriFromSecret
+	if source.OutputBlobUriFromSecret != nil {
+		outputBlobUriFromSecret := source.OutputBlobUriFromSecret.Copy()
+		command.OutputBlobUriFromSecret = &outputBlobUriFromSecret
+	} else {
+		command.OutputBlobUriFromSecret = nil
+	}
 
 	// Owner
 	if source.Owner != nil {
@@ -723,6 +767,14 @@ func (command *VirtualMachinesRunCommand_Spec) AssignProperties_To_VirtualMachin
 	// ErrorBlobUri
 	destination.ErrorBlobUri = genruntime.ClonePointerToString(command.ErrorBlobUri)
 
+	// ErrorBlobUriFromSecret
+	if command.ErrorBlobUriFromSecret != nil {
+		errorBlobUriFromSecret := command.ErrorBlobUriFromSecret.Copy()
+		destination.ErrorBlobUriFromSecret = &errorBlobUriFromSecret
+	} else {
+		destination.ErrorBlobUriFromSecret = nil
+	}
+
 	// Location
 	destination.Location = genruntime.ClonePointerToString(command.Location)
 
@@ -743,6 +795,14 @@ func (command *VirtualMachinesRunCommand_Spec) AssignProperties_To_VirtualMachin
 
 	// OutputBlobUri
 	destination.OutputBlobUri = genruntime.ClonePointerToString(command.OutputBlobUri)
+
+	// OutputBlobUriFromSecret
+	if command.OutputBlobUriFromSecret != nil {
+		outputBlobUriFromSecret := command.OutputBlobUriFromSecret.Copy()
+		destination.OutputBlobUriFromSecret = &outputBlobUriFromSecret
+	} else {
+		destination.OutputBlobUriFromSecret = nil
+	}
 
 	// Owner
 	if command.Owner != nil {
@@ -838,14 +898,8 @@ func (command *VirtualMachinesRunCommand_Spec) Initialize_From_VirtualMachinesRu
 		command.AsyncExecution = nil
 	}
 
-	// ErrorBlobUri
-	command.ErrorBlobUri = genruntime.ClonePointerToString(source.ErrorBlobUri)
-
 	// Location
 	command.Location = genruntime.ClonePointerToString(source.Location)
-
-	// OutputBlobUri
-	command.OutputBlobUri = genruntime.ClonePointerToString(source.OutputBlobUri)
 
 	// Parameters
 	if source.Parameters != nil {
@@ -878,9 +932,6 @@ func (command *VirtualMachinesRunCommand_Spec) Initialize_From_VirtualMachinesRu
 	} else {
 		command.ProtectedParameters = nil
 	}
-
-	// RunAsPassword
-	command.RunAsPassword = genruntime.ClonePointerToString(source.RunAsPassword)
 
 	// RunAsUser
 	command.RunAsUser = genruntime.ClonePointerToString(source.RunAsUser)
@@ -925,9 +976,6 @@ type VirtualMachinesRunCommand_STATUS struct {
 	// Conditions: The observed state of the resource
 	Conditions []conditions.Condition `json:"conditions,omitempty"`
 
-	// ErrorBlobUri: Specifies the Azure storage blob where script error stream will be uploaded.
-	ErrorBlobUri *string `json:"errorBlobUri,omitempty"`
-
 	// Id: Resource Id
 	Id *string `json:"id,omitempty"`
 
@@ -940,9 +988,6 @@ type VirtualMachinesRunCommand_STATUS struct {
 	// Name: Resource name
 	Name *string `json:"name,omitempty"`
 
-	// OutputBlobUri: Specifies the Azure storage blob where script output stream will be uploaded.
-	OutputBlobUri *string `json:"outputBlobUri,omitempty"`
-
 	// Parameters: The parameters used by the script.
 	Parameters []RunCommandInputParameter_STATUS `json:"parameters,omitempty"`
 
@@ -951,9 +996,6 @@ type VirtualMachinesRunCommand_STATUS struct {
 
 	// ProvisioningState: The provisioning state, which only appears in the response.
 	ProvisioningState *string `json:"provisioningState,omitempty"`
-
-	// RunAsPassword: Specifies the user account password on the VM when executing the run command.
-	RunAsPassword *string `json:"runAsPassword,omitempty"`
 
 	// RunAsUser: Specifies the user account on the VM when executing the run command.
 	RunAsUser *string `json:"runAsUser,omitempty"`
@@ -1046,15 +1088,6 @@ func (command *VirtualMachinesRunCommand_STATUS) PopulateFromARM(owner genruntim
 
 	// no assignment for property "Conditions"
 
-	// Set property "ErrorBlobUri":
-	// copying flattened property:
-	if typedInput.Properties != nil {
-		if typedInput.Properties.ErrorBlobUri != nil {
-			errorBlobUri := *typedInput.Properties.ErrorBlobUri
-			command.ErrorBlobUri = &errorBlobUri
-		}
-	}
-
 	// Set property "Id":
 	if typedInput.Id != nil {
 		id := *typedInput.Id
@@ -1085,15 +1118,6 @@ func (command *VirtualMachinesRunCommand_STATUS) PopulateFromARM(owner genruntim
 	if typedInput.Name != nil {
 		name := *typedInput.Name
 		command.Name = &name
-	}
-
-	// Set property "OutputBlobUri":
-	// copying flattened property:
-	if typedInput.Properties != nil {
-		if typedInput.Properties.OutputBlobUri != nil {
-			outputBlobUri := *typedInput.Properties.OutputBlobUri
-			command.OutputBlobUri = &outputBlobUri
-		}
 	}
 
 	// Set property "Parameters":
@@ -1128,15 +1152,6 @@ func (command *VirtualMachinesRunCommand_STATUS) PopulateFromARM(owner genruntim
 		if typedInput.Properties.ProvisioningState != nil {
 			provisioningState := *typedInput.Properties.ProvisioningState
 			command.ProvisioningState = &provisioningState
-		}
-	}
-
-	// Set property "RunAsPassword":
-	// copying flattened property:
-	if typedInput.Properties != nil {
-		if typedInput.Properties.RunAsPassword != nil {
-			runAsPassword := *typedInput.Properties.RunAsPassword
-			command.RunAsPassword = &runAsPassword
 		}
 	}
 
@@ -1204,9 +1219,6 @@ func (command *VirtualMachinesRunCommand_STATUS) AssignProperties_From_VirtualMa
 	// Conditions
 	command.Conditions = genruntime.CloneSliceOfCondition(source.Conditions)
 
-	// ErrorBlobUri
-	command.ErrorBlobUri = genruntime.ClonePointerToString(source.ErrorBlobUri)
-
 	// Id
 	command.Id = genruntime.ClonePointerToString(source.Id)
 
@@ -1227,9 +1239,6 @@ func (command *VirtualMachinesRunCommand_STATUS) AssignProperties_From_VirtualMa
 
 	// Name
 	command.Name = genruntime.ClonePointerToString(source.Name)
-
-	// OutputBlobUri
-	command.OutputBlobUri = genruntime.ClonePointerToString(source.OutputBlobUri)
 
 	// Parameters
 	if source.Parameters != nil {
@@ -1265,9 +1274,6 @@ func (command *VirtualMachinesRunCommand_STATUS) AssignProperties_From_VirtualMa
 
 	// ProvisioningState
 	command.ProvisioningState = genruntime.ClonePointerToString(source.ProvisioningState)
-
-	// RunAsPassword
-	command.RunAsPassword = genruntime.ClonePointerToString(source.RunAsPassword)
 
 	// RunAsUser
 	command.RunAsUser = genruntime.ClonePointerToString(source.RunAsUser)
@@ -1313,9 +1319,6 @@ func (command *VirtualMachinesRunCommand_STATUS) AssignProperties_To_VirtualMach
 	// Conditions
 	destination.Conditions = genruntime.CloneSliceOfCondition(command.Conditions)
 
-	// ErrorBlobUri
-	destination.ErrorBlobUri = genruntime.ClonePointerToString(command.ErrorBlobUri)
-
 	// Id
 	destination.Id = genruntime.ClonePointerToString(command.Id)
 
@@ -1336,9 +1339,6 @@ func (command *VirtualMachinesRunCommand_STATUS) AssignProperties_To_VirtualMach
 
 	// Name
 	destination.Name = genruntime.ClonePointerToString(command.Name)
-
-	// OutputBlobUri
-	destination.OutputBlobUri = genruntime.ClonePointerToString(command.OutputBlobUri)
 
 	// Parameters
 	if command.Parameters != nil {
@@ -1374,9 +1374,6 @@ func (command *VirtualMachinesRunCommand_STATUS) AssignProperties_To_VirtualMach
 
 	// ProvisioningState
 	destination.ProvisioningState = genruntime.ClonePointerToString(command.ProvisioningState)
-
-	// RunAsPassword
-	destination.RunAsPassword = genruntime.ClonePointerToString(command.RunAsPassword)
 
 	// RunAsUser
 	destination.RunAsUser = genruntime.ClonePointerToString(command.RunAsUser)
@@ -1813,7 +1810,10 @@ type VirtualMachineRunCommandScriptSource struct {
 	Script *string `json:"script,omitempty"`
 
 	// ScriptUri: Specifies the script download location.
-	ScriptUri *string `json:"scriptUri,omitempty"`
+	ScriptUri *string `json:"scriptUri,omitempty" optionalSecretPair:"ScriptUri"`
+
+	// ScriptUriFromSecret: Specifies the script download location.
+	ScriptUriFromSecret *genruntime.SecretReference `json:"scriptUriFromSecret,omitempty" optionalSecretPair:"ScriptUri"`
 }
 
 var _ genruntime.ARMTransformer = &VirtualMachineRunCommandScriptSource{}
@@ -1840,6 +1840,14 @@ func (scriptSource *VirtualMachineRunCommandScriptSource) ConvertToARM(resolved 
 	// Set property "ScriptUri":
 	if scriptSource.ScriptUri != nil {
 		scriptUri := *scriptSource.ScriptUri
+		result.ScriptUri = &scriptUri
+	}
+	if scriptSource.ScriptUriFromSecret != nil {
+		scriptUriSecret, err := resolved.ResolvedSecrets.Lookup(*scriptSource.ScriptUriFromSecret)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property ScriptUri")
+		}
+		scriptUri := scriptUriSecret
 		result.ScriptUri = &scriptUri
 	}
 	return result, nil
@@ -1875,6 +1883,8 @@ func (scriptSource *VirtualMachineRunCommandScriptSource) PopulateFromARM(owner 
 		scriptSource.ScriptUri = &scriptUri
 	}
 
+	// no assignment for property "ScriptUriFromSecret"
+
 	// No error
 	return nil
 }
@@ -1890,6 +1900,14 @@ func (scriptSource *VirtualMachineRunCommandScriptSource) AssignProperties_From_
 
 	// ScriptUri
 	scriptSource.ScriptUri = genruntime.ClonePointerToString(source.ScriptUri)
+
+	// ScriptUriFromSecret
+	if source.ScriptUriFromSecret != nil {
+		scriptUriFromSecret := source.ScriptUriFromSecret.Copy()
+		scriptSource.ScriptUriFromSecret = &scriptUriFromSecret
+	} else {
+		scriptSource.ScriptUriFromSecret = nil
+	}
 
 	// No error
 	return nil
@@ -1908,6 +1926,14 @@ func (scriptSource *VirtualMachineRunCommandScriptSource) AssignProperties_To_Vi
 
 	// ScriptUri
 	destination.ScriptUri = genruntime.ClonePointerToString(scriptSource.ScriptUri)
+
+	// ScriptUriFromSecret
+	if scriptSource.ScriptUriFromSecret != nil {
+		scriptUriFromSecret := scriptSource.ScriptUriFromSecret.Copy()
+		destination.ScriptUriFromSecret = &scriptUriFromSecret
+	} else {
+		destination.ScriptUriFromSecret = nil
+	}
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
@@ -1929,9 +1955,6 @@ func (scriptSource *VirtualMachineRunCommandScriptSource) Initialize_From_Virtua
 	// Script
 	scriptSource.Script = genruntime.ClonePointerToString(source.Script)
 
-	// ScriptUri
-	scriptSource.ScriptUri = genruntime.ClonePointerToString(source.ScriptUri)
-
 	// No error
 	return nil
 }
@@ -1943,9 +1966,6 @@ type VirtualMachineRunCommandScriptSource_STATUS struct {
 
 	// Script: Specifies the script content to be executed on the VM.
 	Script *string `json:"script,omitempty"`
-
-	// ScriptUri: Specifies the script download location.
-	ScriptUri *string `json:"scriptUri,omitempty"`
 }
 
 var _ genruntime.FromARMConverter = &VirtualMachineRunCommandScriptSource_STATUS{}
@@ -1974,12 +1994,6 @@ func (scriptSource *VirtualMachineRunCommandScriptSource_STATUS) PopulateFromARM
 		scriptSource.Script = &script
 	}
 
-	// Set property "ScriptUri":
-	if typedInput.ScriptUri != nil {
-		scriptUri := *typedInput.ScriptUri
-		scriptSource.ScriptUri = &scriptUri
-	}
-
 	// No error
 	return nil
 }
@@ -1992,9 +2006,6 @@ func (scriptSource *VirtualMachineRunCommandScriptSource_STATUS) AssignPropertie
 
 	// Script
 	scriptSource.Script = genruntime.ClonePointerToString(source.Script)
-
-	// ScriptUri
-	scriptSource.ScriptUri = genruntime.ClonePointerToString(source.ScriptUri)
 
 	// No error
 	return nil
@@ -2010,9 +2021,6 @@ func (scriptSource *VirtualMachineRunCommandScriptSource_STATUS) AssignPropertie
 
 	// Script
 	destination.Script = genruntime.ClonePointerToString(scriptSource.Script)
-
-	// ScriptUri
-	destination.ScriptUri = genruntime.ClonePointerToString(scriptSource.ScriptUri)
 
 	// Update the property bag
 	if len(propertyBag) > 0 {

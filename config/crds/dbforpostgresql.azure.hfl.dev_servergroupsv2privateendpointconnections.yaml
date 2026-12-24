@@ -193,15 +193,6 @@ spec:
                     - Rejected
                     type: string
                 type: object
-              provisioningState:
-                description: 'ProvisioningState: The provisioning state of the private
-                  endpoint connection resource.'
-                enum:
-                - Creating
-                - Deleting
-                - Failed
-                - Succeeded
-                type: string
             required:
             - owner
             - privateLinkServiceConnectionState

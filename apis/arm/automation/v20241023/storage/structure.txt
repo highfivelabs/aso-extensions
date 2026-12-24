@@ -222,14 +222,13 @@ AutomationAccountsConnection: Resource
 │   ├── OriginalVersion: string
 │   ├── Owner: *genruntime.KnownResourceReference
 │   └── PropertyBag: genruntime.PropertyBag
-└── Status: Object (11 properties)
+└── Status: Object (10 properties)
     ├── Conditions: conditions.Condition[]
     ├── ConnectionType: *Object (2 properties)
     │   ├── Name: *string
     │   └── PropertyBag: genruntime.PropertyBag
     ├── CreationTime: *string
     ├── Description: *string
-    ├── FieldDefinitionValues: map[string]string
     ├── Id: *string
     ├── LastModifiedTime: *string
     ├── Name: *string
@@ -1288,7 +1287,7 @@ AutomationAccountsWebhook: Resource
 │   │   ├── Name: *string
 │   │   └── PropertyBag: genruntime.PropertyBag
 │   └── Uri: *genruntime.SecretReference
-└── Status: Object (17 properties)
+└── Status: Object (16 properties)
     ├── Conditions: conditions.Condition[]
     ├── CreationTime: *string
     ├── Description: *string
@@ -1313,6 +1312,5 @@ AutomationAccountsWebhook: Resource
     │   ├── LastModifiedBy: *string
     │   ├── LastModifiedByType: *string
     │   └── PropertyBag: genruntime.PropertyBag
-    ├── Type: *string
-    └── Uri: *string
+    └── Type: *string
 

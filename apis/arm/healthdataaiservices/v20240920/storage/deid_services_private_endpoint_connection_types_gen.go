@@ -252,7 +252,6 @@ type DeidServicesPrivateEndpointConnectionOperatorSpec struct {
 type PrivateEndpointConnectionProperties struct {
 	PrivateLinkServiceConnectionState *PrivateLinkServiceConnectionState `json:"privateLinkServiceConnectionState,omitempty"`
 	PropertyBag                       genruntime.PropertyBag             `json:"$propertyBag,omitempty"`
-	ProvisioningState                 *string                            `json:"provisioningState,omitempty"`
 }
 
 // Storage version of v20240920.PrivateEndpointConnectionProperties_STATUS

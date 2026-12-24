@@ -185,12 +185,14 @@ type VirtualMachinesRunCommand_Spec struct {
 
 	// AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
 	// doesn't have to be.
-	AzureName       string                                 `json:"azureName,omitempty"`
-	ErrorBlobUri    *string                                `json:"errorBlobUri,omitempty"`
-	Location        *string                                `json:"location,omitempty"`
-	OperatorSpec    *VirtualMachinesRunCommandOperatorSpec `json:"operatorSpec,omitempty"`
-	OriginalVersion string                                 `json:"originalVersion,omitempty"`
-	OutputBlobUri   *string                                `json:"outputBlobUri,omitempty"`
+	AzureName               string                                 `json:"azureName,omitempty"`
+	ErrorBlobUri            *string                                `json:"errorBlobUri,omitempty" optionalSecretPair:"ErrorBlobUri"`
+	ErrorBlobUriFromSecret  *genruntime.SecretReference            `json:"errorBlobUriFromSecret,omitempty" optionalSecretPair:"ErrorBlobUri"`
+	Location                *string                                `json:"location,omitempty"`
+	OperatorSpec            *VirtualMachinesRunCommandOperatorSpec `json:"operatorSpec,omitempty"`
+	OriginalVersion         string                                 `json:"originalVersion,omitempty"`
+	OutputBlobUri           *string                                `json:"outputBlobUri,omitempty" optionalSecretPair:"OutputBlobUri"`
+	OutputBlobUriFromSecret *genruntime.SecretReference            `json:"outputBlobUriFromSecret,omitempty" optionalSecretPair:"OutputBlobUri"`
 
 	// +kubebuilder:validation:Required
 	// Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
@@ -232,17 +234,14 @@ func (command *VirtualMachinesRunCommand_Spec) ConvertSpecTo(destination genrunt
 type VirtualMachinesRunCommand_STATUS struct {
 	AsyncExecution      *bool                                        `json:"asyncExecution,omitempty"`
 	Conditions          []conditions.Condition                       `json:"conditions,omitempty"`
-	ErrorBlobUri        *string                                      `json:"errorBlobUri,omitempty"`
 	Id                  *string                                      `json:"id,omitempty"`
 	InstanceView        *VirtualMachineRunCommandInstanceView_STATUS `json:"instanceView,omitempty"`
 	Location            *string                                      `json:"location,omitempty"`
 	Name                *string                                      `json:"name,omitempty"`
-	OutputBlobUri       *string                                      `json:"outputBlobUri,omitempty"`
 	Parameters          []RunCommandInputParameter_STATUS            `json:"parameters,omitempty"`
 	PropertyBag         genruntime.PropertyBag                       `json:"$propertyBag,omitempty"`
 	ProtectedParameters []RunCommandInputParameter_STATUS            `json:"protectedParameters,omitempty"`
 	ProvisioningState   *string                                      `json:"provisioningState,omitempty"`
-	RunAsPassword       *string                                      `json:"runAsPassword,omitempty"`
 	RunAsUser           *string                                      `json:"runAsUser,omitempty"`
 	Source              *VirtualMachineRunCommandScriptSource_STATUS `json:"source,omitempty"`
 	Tags                map[string]string                            `json:"tags,omitempty"`
@@ -561,10 +560,11 @@ func (view *VirtualMachineRunCommandInstanceView_STATUS) AssignProperties_To_Vir
 // Storage version of v20220301.VirtualMachineRunCommandScriptSource
 // Describes the script sources for run command.
 type VirtualMachineRunCommandScriptSource struct {
-	CommandId   *string                `json:"commandId,omitempty"`
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Script      *string                `json:"script,omitempty"`
-	ScriptUri   *string                `json:"scriptUri,omitempty"`
+	CommandId           *string                     `json:"commandId,omitempty"`
+	PropertyBag         genruntime.PropertyBag      `json:"$propertyBag,omitempty"`
+	Script              *string                     `json:"script,omitempty"`
+	ScriptUri           *string                     `json:"scriptUri,omitempty" optionalSecretPair:"ScriptUri"`
+	ScriptUriFromSecret *genruntime.SecretReference `json:"scriptUriFromSecret,omitempty" optionalSecretPair:"ScriptUri"`
 }
 
 // AssignProperties_From_VirtualMachineRunCommandScriptSource populates our VirtualMachineRunCommandScriptSource from the provided source VirtualMachineRunCommandScriptSource
@@ -594,6 +594,14 @@ func (scriptSource *VirtualMachineRunCommandScriptSource) AssignProperties_From_
 
 	// ScriptUri
 	scriptSource.ScriptUri = genruntime.ClonePointerToString(source.ScriptUri)
+
+	// ScriptUriFromSecret
+	if source.ScriptUriFromSecret != nil {
+		scriptUriFromSecret := source.ScriptUriFromSecret.Copy()
+		scriptSource.ScriptUriFromSecret = &scriptUriFromSecret
+	} else {
+		scriptSource.ScriptUriFromSecret = nil
+	}
 
 	// ScriptUriManagedIdentity
 	if source.ScriptUriManagedIdentity != nil {
@@ -662,6 +670,14 @@ func (scriptSource *VirtualMachineRunCommandScriptSource) AssignProperties_To_Vi
 	// ScriptUri
 	destination.ScriptUri = genruntime.ClonePointerToString(scriptSource.ScriptUri)
 
+	// ScriptUriFromSecret
+	if scriptSource.ScriptUriFromSecret != nil {
+		scriptUriFromSecret := scriptSource.ScriptUriFromSecret.Copy()
+		destination.ScriptUriFromSecret = &scriptUriFromSecret
+	} else {
+		destination.ScriptUriFromSecret = nil
+	}
+
 	// ScriptUriManagedIdentity
 	if propertyBag.Contains("ScriptUriManagedIdentity") {
 		var scriptUriManagedIdentity v20260401s.RunCommandManagedIdentity
@@ -701,7 +717,6 @@ type VirtualMachineRunCommandScriptSource_STATUS struct {
 	CommandId   *string                `json:"commandId,omitempty"`
 	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 	Script      *string                `json:"script,omitempty"`
-	ScriptUri   *string                `json:"scriptUri,omitempty"`
 }
 
 // AssignProperties_From_VirtualMachineRunCommandScriptSource_STATUS populates our VirtualMachineRunCommandScriptSource_STATUS from the provided source VirtualMachineRunCommandScriptSource_STATUS
@@ -728,9 +743,6 @@ func (scriptSource *VirtualMachineRunCommandScriptSource_STATUS) AssignPropertie
 	} else {
 		propertyBag.Remove("ScriptShell")
 	}
-
-	// ScriptUri
-	scriptSource.ScriptUri = genruntime.ClonePointerToString(source.ScriptUri)
 
 	// ScriptUriManagedIdentity
 	if source.ScriptUriManagedIdentity != nil {
@@ -795,9 +807,6 @@ func (scriptSource *VirtualMachineRunCommandScriptSource_STATUS) AssignPropertie
 	} else {
 		destination.ScriptShell = nil
 	}
-
-	// ScriptUri
-	destination.ScriptUri = genruntime.ClonePointerToString(scriptSource.ScriptUri)
 
 	// ScriptUriManagedIdentity
 	if propertyBag.Contains("ScriptUriManagedIdentity") {

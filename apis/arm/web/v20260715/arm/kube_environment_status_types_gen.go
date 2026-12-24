@@ -105,10 +105,6 @@ type ContainerAppsConfiguration_STATUS struct {
 	// platformReservedCidr, if defined.
 	ControlPlaneSubnetResourceId *string `json:"controlPlaneSubnetResourceId,omitempty"`
 
-	// DaprAIInstrumentationKey: Azure Monitor instrumentation key used by Dapr to export Service to Service communication
-	// telemetry
-	DaprAIInstrumentationKey *string `json:"daprAIInstrumentationKey,omitempty"`
-
 	// DockerBridgeCidr: CIDR notation IP range assigned to the Docker bridge network. It must not overlap with any Subnet IP
 	// ranges or the IP range defined in platformReservedCidr, if defined.
 	DockerBridgeCidr *string `json:"dockerBridgeCidr,omitempty"`

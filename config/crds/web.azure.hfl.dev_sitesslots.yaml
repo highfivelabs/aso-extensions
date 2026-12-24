@@ -1161,6 +1161,23 @@ spec:
                         connectionString:
                           description: 'ConnectionString: Connection string value.'
                           type: string
+                        connectionStringFromSecret:
+                          description: 'ConnectionStringFromSecret: Connection string
+                            value.'
+                          properties:
+                            key:
+                              description: Key is the key in the Kubernetes secret
+                                being referenced
+                              type: string
+                            name:
+                              description: |-
+                                Name is the name of the Kubernetes secret being referenced.
+                                The secret must be in the same namespace as the resource
+                              type: string
+                          required:
+                          - key
+                          - name
+                          type: object
                         name:
                           description: 'Name: Name of connection string.'
                           type: string
@@ -2754,9 +2771,6 @@ spec:
                     items:
                       description: Database connection string information.
                       properties:
-                        connectionString:
-                          description: 'ConnectionString: Connection string value.'
-                          type: string
                         name:
                           description: 'Name: Name of connection string.'
                           type: string
@@ -3020,22 +3034,6 @@ spec:
                     description: 'LogsDirectorySizeLimit: HTTP logs directory size
                       limit.'
                     type: integer
-                  machineKey:
-                    description: 'MachineKey: Site MachineKey.'
-                    properties:
-                      decryption:
-                        description: 'Decryption: Algorithm used for decryption.'
-                        type: string
-                      decryptionKey:
-                        description: 'DecryptionKey: Decryption key.'
-                        type: string
-                      validation:
-                        description: 'Validation: MachineKey validation.'
-                        type: string
-                      validationKey:
-                        description: 'ValidationKey: Validation key.'
-                        type: string
-                    type: object
                   managedPipelineMode:
                     description: 'ManagedPipelineMode: Managed pipeline mode.'
                     type: string

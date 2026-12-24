@@ -22,7 +22,6 @@
 | FlexibleServersPrivateEndpointConnection_Spec         | v20241230 |
 | PrivateEndpointConnectionProperties                   | v20241230 |
 | PrivateEndpointConnectionProperties_STATUS            | v20241230 |
-| PrivateEndpointConnectionProvisioningState            | v20241230 |
 | PrivateEndpointConnectionProvisioningState_STATUS     | v20241230 |
 | PrivateEndpointServiceConnectionStatus                | v20241230 |
 | PrivateEndpointServiceConnectionStatus_STATUS         | v20241230 |

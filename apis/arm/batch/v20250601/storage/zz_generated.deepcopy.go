@@ -3622,6 +3622,11 @@ func (in *ResourceFile) DeepCopyInto(out *ResourceFile) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.HttpUrlFromSecret != nil {
+		in, out := &in.HttpUrlFromSecret, &out.HttpUrlFromSecret
+		*out = new(genruntime.SecretReference)
+		**out = **in
+	}
 	if in.IdentityReference != nil {
 		in, out := &in.IdentityReference, &out.IdentityReference
 		*out = new(ComputeNodeIdentityReference)
@@ -3637,6 +3642,11 @@ func (in *ResourceFile) DeepCopyInto(out *ResourceFile) {
 	if in.StorageContainerUrl != nil {
 		in, out := &in.StorageContainerUrl, &out.StorageContainerUrl
 		*out = new(string)
+		**out = **in
+	}
+	if in.StorageContainerUrlFromSecret != nil {
+		in, out := &in.StorageContainerUrlFromSecret, &out.StorageContainerUrlFromSecret
+		*out = new(genruntime.SecretReference)
 		**out = **in
 	}
 }
@@ -3674,11 +3684,6 @@ func (in *ResourceFile_STATUS) DeepCopyInto(out *ResourceFile_STATUS) {
 		*out = new(string)
 		**out = **in
 	}
-	if in.HttpUrl != nil {
-		in, out := &in.HttpUrl, &out.HttpUrl
-		*out = new(string)
-		**out = **in
-	}
 	if in.IdentityReference != nil {
 		in, out := &in.IdentityReference, &out.IdentityReference
 		*out = new(ComputeNodeIdentityReference_STATUS)
@@ -3690,11 +3695,6 @@ func (in *ResourceFile_STATUS) DeepCopyInto(out *ResourceFile_STATUS) {
 		for key, val := range *in {
 			(*out)[key] = val
 		}
-	}
-	if in.StorageContainerUrl != nil {
-		in, out := &in.StorageContainerUrl, &out.StorageContainerUrl
-		*out = new(string)
-		**out = **in
 	}
 }
 

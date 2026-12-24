@@ -2296,7 +2296,6 @@ func CustomKeysConnectionProperties_STATUSGenerator() *rapid.Generator[CustomKey
 
 	ptrString := rapid.Ptr(rapid.String(), true)
 	ptrBool := rapid.Ptr(rapid.Bool(), true)
-	credentials := rapid.Ptr(CustomKeys_STATUSGenerator(), true)
 	metadata := rapid.MapOf(
 		rapid.String(),
 		rapid.String())
@@ -2307,7 +2306,6 @@ func CustomKeysConnectionProperties_STATUSGenerator() *rapid.Generator[CustomKey
 		result.AuthType = ptrString.Draw(t, "AuthType")
 		result.Category = ptrString.Draw(t, "Category")
 		result.CreatedByWorkspaceArmId = ptrString.Draw(t, "CreatedByWorkspaceArmId")
-		result.Credentials = credentials.Draw(t, "Credentials")
 		result.Error = ptrString.Draw(t, "Error")
 		result.ExpiryTime = ptrString.Draw(t, "ExpiryTime")
 		result.Group = ptrString.Draw(t, "Group")
@@ -2322,64 +2320,6 @@ func CustomKeysConnectionProperties_STATUSGenerator() *rapid.Generator[CustomKey
 	})
 
 	return customKeysConnectionProperties_STATUSGenerator
-}
-
-func Test_CustomKeys_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	rapid.Check(t, RunJSONSerializationTestForCustomKeys_STATUS)
-}
-
-// RunJSONSerializationTestForCustomKeys_STATUS runs a test to see if a specific instance of CustomKeys_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForCustomKeys_STATUS(t *rapid.T) {
-	subject := CustomKeys_STATUSGenerator().Draw(t, "subject")
-	// Serialize to JSON
-	bin, err := json.Marshal(subject)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Deserialize back into memory
-	var actual CustomKeys_STATUS
-	err = json.Unmarshal(bin, &actual)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Check for outcome
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		t.Error(result)
-	}
-}
-
-// Generator of CustomKeys_STATUS instances for property testing - lazily instantiated by CustomKeys_STATUSGenerator()
-var customKeys_STATUSGenerator *rapid.Generator[CustomKeys_STATUS]
-
-// CustomKeys_STATUSGenerator returns a generator of CustomKeys_STATUS instances for property testing.
-func CustomKeys_STATUSGenerator() *rapid.Generator[CustomKeys_STATUS] {
-	if customKeys_STATUSGenerator != nil {
-		return customKeys_STATUSGenerator
-	}
-
-	keys := rapid.MapOf(
-		rapid.String(),
-		rapid.String())
-
-	customKeys_STATUSGenerator = rapid.Custom(func(t *rapid.T) CustomKeys_STATUS {
-		var result CustomKeys_STATUS
-		result.Keys = keys.Draw(t, "Keys")
-		return result
-	})
-
-	return customKeys_STATUSGenerator
 }
 
 func Test_ManagedIdentityAuthTypeConnectionProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {

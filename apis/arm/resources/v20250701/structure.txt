@@ -68,9 +68,10 @@ DeploymentStack: Resource
 │   │   └── Uri: *string
 │   ├── Tags: map[string]string
 │   ├── Template: map[string]v1.JSON
-│   ├── TemplateLink: *Object (5 properties)
+│   ├── TemplateLink: *Object (6 properties)
 │   │   ├── ContentVersion: *string
 │   │   ├── QueryString: *string
+│   │   ├── QueryStringFromSecret: *genruntime.SecretReference
 │   │   ├── Reference: *genruntime.ResourceReference
 │   │   ├── RelativePath: *string
 │   │   └── Uri: *string
@@ -289,10 +290,9 @@ DeploymentStack: Resource
     │       └── "User"
     ├── Tags: map[string]string
     ├── Template: map[string]v1.JSON
-    ├── TemplateLink: *Object (5 properties)
+    ├── TemplateLink: *Object (4 properties)
     │   ├── ContentVersion: *string
     │   ├── Id: *string
-    │   ├── QueryString: *string
     │   ├── RelativePath: *string
     │   └── Uri: *string
     ├── Type: *string

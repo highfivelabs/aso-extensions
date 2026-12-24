@@ -143,7 +143,6 @@
 | CustomKeysConnectionProperties_AuthType                      | v20250601 |           |
 | CustomKeysConnectionProperties_AuthType_STATUS               | v20250601 |           |
 | CustomKeysConnectionProperties_STATUS                        | v20250601 |           |
-| CustomKeys_STATUS                                            | v20250601 |           |
 | DefenderForAISettingProperties                               | v20250601 |           |
 | DefenderForAISettingProperties_STATUS                        | v20250601 |           |
 | DefenderForAISettingProperties_State                         | v20250601 |           |

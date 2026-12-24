@@ -776,7 +776,7 @@ type AzureStorageInfoValue struct {
 // Database connection string information.
 type ConnStringInfo struct {
 	// ConnectionString: Connection string value.
-	ConnectionString *string `json:"connectionString,omitempty"`
+	ConnectionString *string `json:"connectionString,omitempty" optionalSecretPair:"ConnectionString"`
 
 	// Name: Name of connection string.
 	Name *string `json:"name,omitempty"`

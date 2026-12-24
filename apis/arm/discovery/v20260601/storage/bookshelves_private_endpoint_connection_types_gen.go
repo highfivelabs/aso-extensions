@@ -252,7 +252,6 @@ type BookshelvesPrivateEndpointConnectionOperatorSpec struct {
 type PrivateEndpointConnectionProperties struct {
 	PrivateLinkServiceConnectionState *PrivateLinkServiceConnectionState `json:"privateLinkServiceConnectionState,omitempty"`
 	PropertyBag                       genruntime.PropertyBag             `json:"$propertyBag,omitempty"`
-	ProvisioningState                 *string                            `json:"provisioningState,omitempty"`
 }
 
 // Storage version of v20260601.PrivateEndpointConnectionProperties_STATUS

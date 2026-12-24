@@ -124,16 +124,12 @@ func ConnectionProperties_STATUSGenerator() *rapid.Generator[ConnectionPropertie
 
 	ptrString := rapid.Ptr(rapid.String(), true)
 	connectionType := rapid.Ptr(ConnectionTypeAssociationProperty_STATUSGenerator(), true)
-	fieldDefinitionValues := rapid.MapOf(
-		rapid.String(),
-		rapid.String())
 
 	connectionProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) ConnectionProperties_STATUS {
 		var result ConnectionProperties_STATUS
 		result.ConnectionType = connectionType.Draw(t, "ConnectionType")
 		result.CreationTime = ptrString.Draw(t, "CreationTime")
 		result.Description = ptrString.Draw(t, "Description")
-		result.FieldDefinitionValues = fieldDefinitionValues.Draw(t, "FieldDefinitionValues")
 		result.LastModifiedTime = ptrString.Draw(t, "LastModifiedTime")
 		return result
 	})

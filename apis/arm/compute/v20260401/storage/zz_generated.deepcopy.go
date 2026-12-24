@@ -920,6 +920,11 @@ func (in *VirtualMachineRunCommandProperties) DeepCopyInto(out *VirtualMachineRu
 		*out = new(string)
 		**out = **in
 	}
+	if in.ErrorBlobUriFromSecret != nil {
+		in, out := &in.ErrorBlobUriFromSecret, &out.ErrorBlobUriFromSecret
+		*out = new(genruntime.SecretReference)
+		**out = **in
+	}
 	if in.OutputBlobManagedIdentity != nil {
 		in, out := &in.OutputBlobManagedIdentity, &out.OutputBlobManagedIdentity
 		*out = new(RunCommandManagedIdentity)
@@ -928,6 +933,11 @@ func (in *VirtualMachineRunCommandProperties) DeepCopyInto(out *VirtualMachineRu
 	if in.OutputBlobUri != nil {
 		in, out := &in.OutputBlobUri, &out.OutputBlobUri
 		*out = new(string)
+		**out = **in
+	}
+	if in.OutputBlobUriFromSecret != nil {
+		in, out := &in.OutputBlobUriFromSecret, &out.OutputBlobUriFromSecret
+		*out = new(genruntime.SecretReference)
 		**out = **in
 	}
 	if in.Parameters != nil {
@@ -1006,11 +1016,6 @@ func (in *VirtualMachineRunCommandProperties_STATUS) DeepCopyInto(out *VirtualMa
 		*out = new(RunCommandManagedIdentity_STATUS)
 		(*in).DeepCopyInto(*out)
 	}
-	if in.ErrorBlobUri != nil {
-		in, out := &in.ErrorBlobUri, &out.ErrorBlobUri
-		*out = new(string)
-		**out = **in
-	}
 	if in.InstanceView != nil {
 		in, out := &in.InstanceView, &out.InstanceView
 		*out = new(VirtualMachineRunCommandInstanceView_STATUS)
@@ -1020,11 +1025,6 @@ func (in *VirtualMachineRunCommandProperties_STATUS) DeepCopyInto(out *VirtualMa
 		in, out := &in.OutputBlobManagedIdentity, &out.OutputBlobManagedIdentity
 		*out = new(RunCommandManagedIdentity_STATUS)
 		(*in).DeepCopyInto(*out)
-	}
-	if in.OutputBlobUri != nil {
-		in, out := &in.OutputBlobUri, &out.OutputBlobUri
-		*out = new(string)
-		**out = **in
 	}
 	if in.Parameters != nil {
 		in, out := &in.Parameters, &out.Parameters
@@ -1049,11 +1049,6 @@ func (in *VirtualMachineRunCommandProperties_STATUS) DeepCopyInto(out *VirtualMa
 	}
 	if in.ProvisioningState != nil {
 		in, out := &in.ProvisioningState, &out.ProvisioningState
-		*out = new(string)
-		**out = **in
-	}
-	if in.RunAsPassword != nil {
-		in, out := &in.RunAsPassword, &out.RunAsPassword
 		*out = new(string)
 		**out = **in
 	}
@@ -1124,6 +1119,11 @@ func (in *VirtualMachineRunCommandScriptSource) DeepCopyInto(out *VirtualMachine
 		*out = new(string)
 		**out = **in
 	}
+	if in.ScriptUriFromSecret != nil {
+		in, out := &in.ScriptUriFromSecret, &out.ScriptUriFromSecret
+		*out = new(genruntime.SecretReference)
+		**out = **in
+	}
 	if in.ScriptUriManagedIdentity != nil {
 		in, out := &in.ScriptUriManagedIdentity, &out.ScriptUriManagedIdentity
 		*out = new(RunCommandManagedIdentity)
@@ -1168,11 +1168,6 @@ func (in *VirtualMachineRunCommandScriptSource_STATUS) DeepCopyInto(out *Virtual
 	}
 	if in.ScriptShell != nil {
 		in, out := &in.ScriptShell, &out.ScriptShell
-		*out = new(string)
-		**out = **in
-	}
-	if in.ScriptUri != nil {
-		in, out := &in.ScriptUri, &out.ScriptUri
 		*out = new(string)
 		**out = **in
 	}
@@ -1534,11 +1529,6 @@ func (in *VirtualMachineScaleSetsVirtualMachinesRunCommand_STATUS) DeepCopyInto(
 		*out = new(RunCommandManagedIdentity_STATUS)
 		(*in).DeepCopyInto(*out)
 	}
-	if in.ErrorBlobUri != nil {
-		in, out := &in.ErrorBlobUri, &out.ErrorBlobUri
-		*out = new(string)
-		**out = **in
-	}
 	if in.Id != nil {
 		in, out := &in.Id, &out.Id
 		*out = new(string)
@@ -1564,11 +1554,6 @@ func (in *VirtualMachineScaleSetsVirtualMachinesRunCommand_STATUS) DeepCopyInto(
 		*out = new(RunCommandManagedIdentity_STATUS)
 		(*in).DeepCopyInto(*out)
 	}
-	if in.OutputBlobUri != nil {
-		in, out := &in.OutputBlobUri, &out.OutputBlobUri
-		*out = new(string)
-		**out = **in
-	}
 	if in.Parameters != nil {
 		in, out := &in.Parameters, &out.Parameters
 		*out = make([]RunCommandInputParameter_STATUS, len(*in))
@@ -1592,11 +1577,6 @@ func (in *VirtualMachineScaleSetsVirtualMachinesRunCommand_STATUS) DeepCopyInto(
 	}
 	if in.ProvisioningState != nil {
 		in, out := &in.ProvisioningState, &out.ProvisioningState
-		*out = new(string)
-		**out = **in
-	}
-	if in.RunAsPassword != nil {
-		in, out := &in.RunAsPassword, &out.RunAsPassword
 		*out = new(string)
 		**out = **in
 	}
@@ -1667,6 +1647,11 @@ func (in *VirtualMachineScaleSetsVirtualMachinesRunCommand_Spec) DeepCopyInto(ou
 		*out = new(string)
 		**out = **in
 	}
+	if in.ErrorBlobUriFromSecret != nil {
+		in, out := &in.ErrorBlobUriFromSecret, &out.ErrorBlobUriFromSecret
+		*out = new(genruntime.SecretReference)
+		**out = **in
+	}
 	if in.Location != nil {
 		in, out := &in.Location, &out.Location
 		*out = new(string)
@@ -1685,6 +1670,11 @@ func (in *VirtualMachineScaleSetsVirtualMachinesRunCommand_Spec) DeepCopyInto(ou
 	if in.OutputBlobUri != nil {
 		in, out := &in.OutputBlobUri, &out.OutputBlobUri
 		*out = new(string)
+		**out = **in
+	}
+	if in.OutputBlobUriFromSecret != nil {
+		in, out := &in.OutputBlobUriFromSecret, &out.OutputBlobUriFromSecret
+		*out = new(genruntime.SecretReference)
 		**out = **in
 	}
 	if in.Owner != nil {

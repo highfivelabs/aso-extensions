@@ -2541,9 +2541,8 @@ WorkspaceLogger: Resource
 │   ├── Owner: *genruntime.KnownResourceReference
 │   ├── PropertyBag: genruntime.PropertyBag
 │   └── ResourceReference: *genruntime.ResourceReference
-└── Status: Object (10 properties)
+└── Status: Object (9 properties)
     ├── Conditions: conditions.Condition[]
-    ├── Credentials: map[string]string
     ├── Description: *string
     ├── Id: *string
     ├── IsBuffered: *bool

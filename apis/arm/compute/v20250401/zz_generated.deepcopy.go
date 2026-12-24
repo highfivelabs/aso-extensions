@@ -3017,6 +3017,11 @@ func (in *OSProfile) DeepCopyInto(out *OSProfile) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.CustomDataFromSecret != nil {
+		in, out := &in.CustomDataFromSecret, &out.CustomDataFromSecret
+		*out = new(genruntime.SecretReference)
+		**out = **in
+	}
 	if in.LinuxConfiguration != nil {
 		in, out := &in.LinuxConfiguration, &out.LinuxConfiguration
 		*out = new(LinuxConfiguration)
@@ -3066,11 +3071,6 @@ func (in *OSProfile_STATUS) DeepCopyInto(out *OSProfile_STATUS) {
 	}
 	if in.ComputerName != nil {
 		in, out := &in.ComputerName, &out.ComputerName
-		*out = new(string)
-		**out = **in
-	}
-	if in.CustomData != nil {
-		in, out := &in.CustomData, &out.CustomData
 		*out = new(string)
 		**out = **in
 	}

@@ -196,10 +196,9 @@ DeploymentStack_STATUS: Object (7 properties)
 │   │   │   └── "removeDenyFailed"
 │   │   └── Type: *string
 │   ├── Template: map[string]v1.JSON
-│   ├── TemplateLink: *Object (5 properties)
+│   ├── TemplateLink: *Object (4 properties)
 │   │   ├── ContentVersion: *string
 │   │   ├── Id: *string
-│   │   ├── QueryString: *string
 │   │   ├── RelativePath: *string
 │   │   └── Uri: *string
 │   └── ValidationLevel: *Enum (3 values)

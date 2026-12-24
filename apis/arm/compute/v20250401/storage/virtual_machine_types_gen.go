@@ -441,7 +441,8 @@ type OSProfile struct {
 	AdminUsername               *string                     `json:"adminUsername,omitempty"`
 	AllowExtensionOperations    *bool                       `json:"allowExtensionOperations,omitempty"`
 	ComputerName                *string                     `json:"computerName,omitempty"`
-	CustomData                  *string                     `json:"customData,omitempty"`
+	CustomData                  *string                     `json:"customData,omitempty" optionalSecretPair:"CustomData"`
+	CustomDataFromSecret        *genruntime.SecretReference `json:"customDataFromSecret,omitempty" optionalSecretPair:"CustomData"`
 	LinuxConfiguration          *LinuxConfiguration         `json:"linuxConfiguration,omitempty"`
 	PropertyBag                 genruntime.PropertyBag      `json:"$propertyBag,omitempty"`
 	RequireGuestProvisionSignal *bool                       `json:"requireGuestProvisionSignal,omitempty"`
@@ -456,7 +457,6 @@ type OSProfile_STATUS struct {
 	AdminUsername               *string                      `json:"adminUsername,omitempty"`
 	AllowExtensionOperations    *bool                        `json:"allowExtensionOperations,omitempty"`
 	ComputerName                *string                      `json:"computerName,omitempty"`
-	CustomData                  *string                      `json:"customData,omitempty"`
 	LinuxConfiguration          *LinuxConfiguration_STATUS   `json:"linuxConfiguration,omitempty"`
 	PropertyBag                 genruntime.PropertyBag       `json:"$propertyBag,omitempty"`
 	RequireGuestProvisionSignal *bool                        `json:"requireGuestProvisionSignal,omitempty"`

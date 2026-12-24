@@ -1883,7 +1883,10 @@ type ExplicitProxy struct {
 	HttpsPort *int `json:"httpsPort,omitempty"`
 
 	// PacFile: SAS URL for PAC file.
-	PacFile *string `json:"pacFile,omitempty"`
+	PacFile *string `json:"pacFile,omitempty" optionalSecretPair:"PacFile"`
+
+	// PacFileFromSecret: SAS URL for PAC file.
+	PacFileFromSecret *genruntime.SecretReference `json:"pacFileFromSecret,omitempty" optionalSecretPair:"PacFile"`
 
 	// +kubebuilder:validation:Maximum=64000
 	// +kubebuilder:validation:Minimum=0
@@ -1927,6 +1930,14 @@ func (proxy *ExplicitProxy) ConvertToARM(resolved genruntime.ConvertToARMResolve
 	// Set property "PacFile":
 	if proxy.PacFile != nil {
 		pacFile := *proxy.PacFile
+		result.PacFile = &pacFile
+	}
+	if proxy.PacFileFromSecret != nil {
+		pacFileSecret, err := resolved.ResolvedSecrets.Lookup(*proxy.PacFileFromSecret)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property PacFile")
+		}
+		pacFile := pacFileSecret
 		result.PacFile = &pacFile
 	}
 
@@ -1980,6 +1991,8 @@ func (proxy *ExplicitProxy) PopulateFromARM(owner genruntime.ArbitraryOwnerRefer
 		proxy.PacFile = &pacFile
 	}
 
+	// no assignment for property "PacFileFromSecret"
+
 	// Set property "PacFilePort":
 	if typedInput.PacFilePort != nil {
 		pacFilePort := *typedInput.PacFilePort
@@ -2018,6 +2031,14 @@ func (proxy *ExplicitProxy) AssignProperties_From_ExplicitProxy(source *storage.
 	// PacFile
 	proxy.PacFile = genruntime.ClonePointerToString(source.PacFile)
 
+	// PacFileFromSecret
+	if source.PacFileFromSecret != nil {
+		pacFileFromSecret := source.PacFileFromSecret.Copy()
+		proxy.PacFileFromSecret = &pacFileFromSecret
+	} else {
+		proxy.PacFileFromSecret = nil
+	}
+
 	// PacFilePort
 	proxy.PacFilePort = genruntime.ClonePointerToInt(source.PacFilePort)
 
@@ -2054,6 +2075,14 @@ func (proxy *ExplicitProxy) AssignProperties_To_ExplicitProxy(destination *stora
 
 	// PacFile
 	destination.PacFile = genruntime.ClonePointerToString(proxy.PacFile)
+
+	// PacFileFromSecret
+	if proxy.PacFileFromSecret != nil {
+		pacFileFromSecret := proxy.PacFileFromSecret.Copy()
+		destination.PacFileFromSecret = &pacFileFromSecret
+	} else {
+		destination.PacFileFromSecret = nil
+	}
 
 	// PacFilePort
 	destination.PacFilePort = genruntime.ClonePointerToInt(proxy.PacFilePort)
@@ -2094,9 +2123,6 @@ func (proxy *ExplicitProxy) Initialize_From_ExplicitProxy_STATUS(source *Explici
 	// HttpsPort
 	proxy.HttpsPort = genruntime.ClonePointerToInt(source.HttpsPort)
 
-	// PacFile
-	proxy.PacFile = genruntime.ClonePointerToString(source.PacFile)
-
 	// PacFilePort
 	proxy.PacFilePort = genruntime.ClonePointerToInt(source.PacFilePort)
 
@@ -2117,9 +2143,6 @@ type ExplicitProxy_STATUS struct {
 
 	// HttpsPort: Port number for explicit proxy https protocol, cannot be greater than 64000.
 	HttpsPort *int `json:"httpsPort,omitempty"`
-
-	// PacFile: SAS URL for PAC file.
-	PacFile *string `json:"pacFile,omitempty"`
 
 	// PacFilePort: Port number for firewall to serve PAC file.
 	PacFilePort *int `json:"pacFilePort,omitempty"`
@@ -2163,12 +2186,6 @@ func (proxy *ExplicitProxy_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwn
 		proxy.HttpsPort = &httpsPort
 	}
 
-	// Set property "PacFile":
-	if typedInput.PacFile != nil {
-		pacFile := *typedInput.PacFile
-		proxy.PacFile = &pacFile
-	}
-
 	// Set property "PacFilePort":
 	if typedInput.PacFilePort != nil {
 		pacFilePort := *typedInput.PacFilePort
@@ -2204,9 +2221,6 @@ func (proxy *ExplicitProxy_STATUS) AssignProperties_From_ExplicitProxy_STATUS(so
 	// HttpsPort
 	proxy.HttpsPort = genruntime.ClonePointerToInt(source.HttpsPort)
 
-	// PacFile
-	proxy.PacFile = genruntime.ClonePointerToString(source.PacFile)
-
 	// PacFilePort
 	proxy.PacFilePort = genruntime.ClonePointerToInt(source.PacFilePort)
 
@@ -2240,9 +2254,6 @@ func (proxy *ExplicitProxy_STATUS) AssignProperties_To_ExplicitProxy_STATUS(dest
 
 	// HttpsPort
 	destination.HttpsPort = genruntime.ClonePointerToInt(proxy.HttpsPort)
-
-	// PacFile
-	destination.PacFile = genruntime.ClonePointerToString(proxy.PacFile)
 
 	// PacFilePort
 	destination.PacFilePort = genruntime.ClonePointerToInt(proxy.PacFilePort)

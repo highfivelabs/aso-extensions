@@ -66,34 +66,16 @@ func RunJSONSerializationTestForPrivateEndpointConnectionProperties(subject Priv
 var privateEndpointConnectionPropertiesGenerator gopter.Gen
 
 // PrivateEndpointConnectionPropertiesGenerator returns a generator of PrivateEndpointConnectionProperties instances for property testing.
-// We first initialize privateEndpointConnectionPropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
 func PrivateEndpointConnectionPropertiesGenerator() gopter.Gen {
 	if privateEndpointConnectionPropertiesGenerator != nil {
 		return privateEndpointConnectionPropertiesGenerator
 	}
 
 	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPrivateEndpointConnectionProperties(generators)
-	privateEndpointConnectionPropertiesGenerator = gen.Struct(reflect.TypeOf(PrivateEndpointConnectionProperties{}), generators)
-
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPrivateEndpointConnectionProperties(generators)
 	AddRelatedPropertyGeneratorsForPrivateEndpointConnectionProperties(generators)
 	privateEndpointConnectionPropertiesGenerator = gen.Struct(reflect.TypeOf(PrivateEndpointConnectionProperties{}), generators)
 
 	return privateEndpointConnectionPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForPrivateEndpointConnectionProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForPrivateEndpointConnectionProperties(gens map[string]gopter.Gen) {
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		PrivateEndpointConnectionProvisioningState_Creating,
-		PrivateEndpointConnectionProvisioningState_Deleting,
-		PrivateEndpointConnectionProvisioningState_Failed,
-		PrivateEndpointConnectionProvisioningState_Succeeded))
 }
 
 // AddRelatedPropertyGeneratorsForPrivateEndpointConnectionProperties is a factory method for creating gopter generators

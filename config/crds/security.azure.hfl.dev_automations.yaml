@@ -76,6 +76,24 @@ spec:
                           description: 'ConnectionString: The target Event Hub connection
                             string (it will not be included in any response).'
                           type: string
+                        connectionStringFromSecret:
+                          description: 'ConnectionStringFromSecret: The target Event
+                            Hub connection string (it will not be included in any
+                            response).'
+                          properties:
+                            key:
+                              description: Key is the key in the Kubernetes secret
+                                being referenced
+                              type: string
+                            name:
+                              description: |-
+                                Name is the name of the Kubernetes secret being referenced.
+                                The secret must be in the same namespace as the resource
+                              type: string
+                          required:
+                          - key
+                          - name
+                          type: object
                         eventHubResourceReference:
                           description: 'EventHubResourceReference: The target Event
                             Hub Azure Resource ID.'
@@ -427,10 +445,6 @@ spec:
                         actionType:
                           description: 'ActionType: The type of the action that will
                             be triggered by the Automation'
-                          type: string
-                        connectionString:
-                          description: 'ConnectionString: The target Event Hub connection
-                            string (it will not be included in any response).'
                           type: string
                         eventHubResourceId:
                           description: 'EventHubResourceId: The target Event Hub Azure

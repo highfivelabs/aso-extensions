@@ -6,10 +6,11 @@ APIVersion: Enum (1 value)
 
 VirtualMachinesRunCommand: Resource
 ├── Owner: compute/v20220301.VirtualMachine
-├── Spec: Object (17 properties)
+├── Spec: Object (19 properties)
 │   ├── AsyncExecution: *bool
 │   ├── AzureName: string
 │   ├── ErrorBlobUri: *string
+│   ├── ErrorBlobUriFromSecret: *genruntime.SecretReference
 │   ├── Location: *string
 │   ├── OperatorSpec: *Object (3 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
@@ -17,6 +18,7 @@ VirtualMachinesRunCommand: Resource
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── OriginalVersion: string
 │   ├── OutputBlobUri: *string
+│   ├── OutputBlobUriFromSecret: *genruntime.SecretReference
 │   ├── Owner: *genruntime.KnownResourceReference
 │   ├── Parameters: Object (3 properties)[]
 │   │   ├── Name: *string
@@ -30,17 +32,17 @@ VirtualMachinesRunCommand: Resource
 │   ├── RunAsPassword: *string
 │   ├── RunAsPasswordFromSecret: *genruntime.SecretReference
 │   ├── RunAsUser: *string
-│   ├── Source: *Object (4 properties)
+│   ├── Source: *Object (5 properties)
 │   │   ├── CommandId: *string
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   ├── Script: *string
-│   │   └── ScriptUri: *string
+│   │   ├── ScriptUri: *string
+│   │   └── ScriptUriFromSecret: *genruntime.SecretReference
 │   ├── Tags: map[string]string
 │   └── TimeoutInSeconds: *int
-└── Status: Object (18 properties)
+└── Status: Object (15 properties)
     ├── AsyncExecution: *bool
     ├── Conditions: conditions.Condition[]
-    ├── ErrorBlobUri: *string
     ├── Id: *string
     ├── InstanceView: *Object (9 properties)
     │   ├── EndTime: *string
@@ -60,7 +62,6 @@ VirtualMachinesRunCommand: Resource
     │       └── Time: *string
     ├── Location: *string
     ├── Name: *string
-    ├── OutputBlobUri: *string
     ├── Parameters: Object (3 properties)[]
     │   ├── Name: *string
     │   ├── PropertyBag: genruntime.PropertyBag
@@ -71,13 +72,11 @@ VirtualMachinesRunCommand: Resource
     │   ├── PropertyBag: genruntime.PropertyBag
     │   └── Value: *string
     ├── ProvisioningState: *string
-    ├── RunAsPassword: *string
     ├── RunAsUser: *string
-    ├── Source: *Object (4 properties)
+    ├── Source: *Object (3 properties)
     │   ├── CommandId: *string
     │   ├── PropertyBag: genruntime.PropertyBag
-    │   ├── Script: *string
-    │   └── ScriptUri: *string
+    │   └── Script: *string
     ├── Tags: map[string]string
     ├── TimeoutInSeconds: *int
     └── Type: *string

@@ -3109,7 +3109,7 @@ FirewallPoliciesFirewallPolicyDraft: Resource
 │   │   ├── EnableProxy: *bool
 │   │   ├── RequireProxyForNetworkRules: *bool
 │   │   └── Servers: string[]
-│   ├── ExplicitProxy: *Object (6 properties)
+│   ├── ExplicitProxy: *Object (7 properties)
 │   │   ├── EnableExplicitProxy: *bool
 │   │   ├── EnablePacFile: *bool
 │   │   ├── HttpPort: Validated<*int> (2 rules)
@@ -3119,6 +3119,7 @@ FirewallPoliciesFirewallPolicyDraft: Resource
 │   │   │   ├── Rule 0: Maximum: 64000
 │   │   │   └── Rule 1: Minimum: 0
 │   │   ├── PacFile: *string
+│   │   ├── PacFileFromSecret: *genruntime.SecretReference
 │   │   └── PacFilePort: Validated<*int> (2 rules)
 │   │       ├── Rule 0: Maximum: 64000
 │   │       └── Rule 1: Minimum: 0
@@ -3191,12 +3192,11 @@ FirewallPoliciesFirewallPolicyDraft: Resource
     │   ├── EnableProxy: *bool
     │   ├── RequireProxyForNetworkRules: *bool
     │   └── Servers: string[]
-    ├── ExplicitProxy: *Object (6 properties)
+    ├── ExplicitProxy: *Object (5 properties)
     │   ├── EnableExplicitProxy: *bool
     │   ├── EnablePacFile: *bool
     │   ├── HttpPort: *int
     │   ├── HttpsPort: *int
-    │   ├── PacFile: *string
     │   └── PacFilePort: *int
     ├── Id: *string
     ├── Insights: *Object (3 properties)

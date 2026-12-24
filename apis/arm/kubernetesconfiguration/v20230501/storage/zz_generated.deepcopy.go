@@ -238,13 +238,6 @@ func (in *SourceControlConfiguration_STATUS) DeepCopyInto(out *SourceControlConf
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
-	if in.ConfigurationProtectedSettings != nil {
-		in, out := &in.ConfigurationProtectedSettings, &out.ConfigurationProtectedSettings
-		*out = make(map[string]string, len(*in))
-		for key, val := range *in {
-			(*out)[key] = val
-		}
-	}
 	if in.EnableHelmOperator != nil {
 		in, out := &in.EnableHelmOperator, &out.EnableHelmOperator
 		*out = new(bool)

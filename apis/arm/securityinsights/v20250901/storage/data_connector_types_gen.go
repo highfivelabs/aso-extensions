@@ -768,17 +768,17 @@ type TIDataConnectorDataTypes_STATUS struct {
 
 // Storage version of v20250901.ApiKeyAuthModel
 type ApiKeyAuthModel struct {
-	ApiKey                *string                `json:"apiKey,omitempty"`
-	ApiKeyIdentifier      *string                `json:"apiKeyIdentifier,omitempty"`
-	ApiKeyName            *string                `json:"apiKeyName,omitempty"`
-	IsApiKeyInPostPayload *bool                  `json:"isApiKeyInPostPayload,omitempty"`
-	PropertyBag           genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Type                  *string                `json:"type,omitempty"`
+	ApiKey                *string                     `json:"apiKey,omitempty" optionalSecretPair:"ApiKey"`
+	ApiKeyFromSecret      *genruntime.SecretReference `json:"apiKeyFromSecret,omitempty" optionalSecretPair:"ApiKey"`
+	ApiKeyIdentifier      *string                     `json:"apiKeyIdentifier,omitempty"`
+	ApiKeyName            *string                     `json:"apiKeyName,omitempty"`
+	IsApiKeyInPostPayload *bool                       `json:"isApiKeyInPostPayload,omitempty"`
+	PropertyBag           genruntime.PropertyBag      `json:"$propertyBag,omitempty"`
+	Type                  *string                     `json:"type,omitempty"`
 }
 
 // Storage version of v20250901.ApiKeyAuthModel_STATUS
 type ApiKeyAuthModel_STATUS struct {
-	ApiKey                *string                `json:"apiKey,omitempty"`
 	ApiKeyIdentifier      *string                `json:"apiKeyIdentifier,omitempty"`
 	ApiKeyName            *string                `json:"apiKeyName,omitempty"`
 	IsApiKeyInPostPayload *bool                  `json:"isApiKeyInPostPayload,omitempty"`
@@ -898,7 +898,6 @@ type JwtAuthModel_STATUS struct {
 	Headers                 map[string]string      `json:"headers,omitempty"`
 	IsCredentialsInHeaders  *bool                  `json:"isCredentialsInHeaders,omitempty"`
 	IsJsonRequest           *bool                  `json:"isJsonRequest,omitempty"`
-	Password                map[string]string      `json:"password,omitempty"`
 	PropertyBag             genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 	QueryParameters         map[string]string      `json:"queryParameters,omitempty"`
 	RequestTimeoutInSeconds *int                   `json:"requestTimeoutInSeconds,omitempty"`
@@ -1013,7 +1012,6 @@ type SessionAuthModel struct {
 type SessionAuthModel_STATUS struct {
 	Headers                 map[string]string      `json:"headers,omitempty"`
 	IsPostPayloadJson       *bool                  `json:"isPostPayloadJson,omitempty"`
-	Password                map[string]string      `json:"password,omitempty"`
 	PropertyBag             genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 	QueryParameters         map[string]v1.JSON     `json:"queryParameters,omitempty"`
 	SessionIdName           *string                `json:"sessionIdName,omitempty"`

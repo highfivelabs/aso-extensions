@@ -249,9 +249,11 @@ func (command *VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS
 type VirtualMachineRunCommandProperties struct {
 	AsyncExecution                  *bool                                 `json:"asyncExecution,omitempty"`
 	ErrorBlobManagedIdentity        *RunCommandManagedIdentity            `json:"errorBlobManagedIdentity,omitempty"`
-	ErrorBlobUri                    *string                               `json:"errorBlobUri,omitempty"`
+	ErrorBlobUri                    *string                               `json:"errorBlobUri,omitempty" optionalSecretPair:"ErrorBlobUri"`
+	ErrorBlobUriFromSecret          *genruntime.SecretReference           `json:"errorBlobUriFromSecret,omitempty" optionalSecretPair:"ErrorBlobUri"`
 	OutputBlobManagedIdentity       *RunCommandManagedIdentity            `json:"outputBlobManagedIdentity,omitempty"`
-	OutputBlobUri                   *string                               `json:"outputBlobUri,omitempty"`
+	OutputBlobUri                   *string                               `json:"outputBlobUri,omitempty" optionalSecretPair:"OutputBlobUri"`
+	OutputBlobUriFromSecret         *genruntime.SecretReference           `json:"outputBlobUriFromSecret,omitempty" optionalSecretPair:"OutputBlobUri"`
 	Parameters                      []RunCommandInputParameter            `json:"parameters,omitempty"`
 	PropertyBag                     genruntime.PropertyBag                `json:"$propertyBag,omitempty"`
 	ProtectedParameters             []RunCommandInputParameter            `json:"protectedParameters,omitempty"`
@@ -268,15 +270,12 @@ type VirtualMachineRunCommandProperties struct {
 type VirtualMachineRunCommandProperties_STATUS struct {
 	AsyncExecution                  *bool                                        `json:"asyncExecution,omitempty"`
 	ErrorBlobManagedIdentity        *RunCommandManagedIdentity_STATUS            `json:"errorBlobManagedIdentity,omitempty"`
-	ErrorBlobUri                    *string                                      `json:"errorBlobUri,omitempty"`
 	InstanceView                    *VirtualMachineRunCommandInstanceView_STATUS `json:"instanceView,omitempty"`
 	OutputBlobManagedIdentity       *RunCommandManagedIdentity_STATUS            `json:"outputBlobManagedIdentity,omitempty"`
-	OutputBlobUri                   *string                                      `json:"outputBlobUri,omitempty"`
 	Parameters                      []RunCommandInputParameter_STATUS            `json:"parameters,omitempty"`
 	PropertyBag                     genruntime.PropertyBag                       `json:"$propertyBag,omitempty"`
 	ProtectedParameters             []RunCommandInputParameter_STATUS            `json:"protectedParameters,omitempty"`
 	ProvisioningState               *string                                      `json:"provisioningState,omitempty"`
-	RunAsPassword                   *string                                      `json:"runAsPassword,omitempty"`
 	RunAsUser                       *string                                      `json:"runAsUser,omitempty"`
 	Source                          *VirtualMachineRunCommandScriptSource_STATUS `json:"source,omitempty"`
 	TimeoutInSeconds                *int                                         `json:"timeoutInSeconds,omitempty"`

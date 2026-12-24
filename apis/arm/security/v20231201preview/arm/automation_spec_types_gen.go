@@ -144,7 +144,7 @@ type AutomationActionEventHub struct {
 	ActionType AutomationActionEventHub_ActionType `json:"actionType,omitempty"`
 
 	// ConnectionString: The target Event Hub connection string (it will not be included in any response).
-	ConnectionString *string `json:"connectionString,omitempty"`
+	ConnectionString *string `json:"connectionString,omitempty" optionalSecretPair:"ConnectionString"`
 
 	// EventHubResourceId: The target Event Hub Azure Resource ID.
 	EventHubResourceId *string `json:"eventHubResourceId,omitempty"`

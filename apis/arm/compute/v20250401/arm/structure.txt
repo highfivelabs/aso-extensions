@@ -483,11 +483,10 @@ RestorePointCollectionsRestorePoint_STATUS: Object (5 properties)
 │   │   │   └── "V2"
 │   │   ├── LicenseType: *string
 │   │   ├── Location: *string
-│   │   ├── OsProfile: *Object (8 properties)
+│   │   ├── OsProfile: *Object (7 properties)
 │   │   │   ├── AdminUsername: *string
 │   │   │   ├── AllowExtensionOperations: *bool
 │   │   │   ├── ComputerName: *string
-│   │   │   ├── CustomData: *string
 │   │   │   ├── LinuxConfiguration: *Object (5 properties)
 │   │   │   │   ├── DisablePasswordAuthentication: *bool
 │   │   │   │   ├── EnableVMAgentPlatformUpdates: *bool
@@ -1310,11 +1309,10 @@ VirtualMachine_STATUS: Object (15 properties)
 │   │           │   ├── "Delete"
 │   │           │   └── "Detach"
 │   │           └── Primary: *bool
-│   ├── OsProfile: *Object (8 properties)
+│   ├── OsProfile: *Object (7 properties)
 │   │   ├── AdminUsername: *string
 │   │   ├── AllowExtensionOperations: *bool
 │   │   ├── ComputerName: *string
-│   │   ├── CustomData: *string
 │   │   ├── LinuxConfiguration: *Object (5 properties)
 │   │   │   ├── DisablePasswordAuthentication: *bool
 │   │   │   ├── EnableVMAgentPlatformUpdates: *bool

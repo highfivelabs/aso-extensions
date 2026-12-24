@@ -59,7 +59,7 @@ Certificate: Resource
 │   ├── PropertyBag: genruntime.PropertyBag
 │   ├── ServerFarmReference: *genruntime.ResourceReference
 │   └── Tags: map[string]string
-└── Status: Object (29 properties)
+└── Status: Object (28 properties)
     ├── CanonicalName: *string
     ├── CerBlob: *string
     ├── Conditions: conditions.Condition[]
@@ -81,7 +81,6 @@ Certificate: Resource
     ├── Kind: *string
     ├── Location: *string
     ├── Name: *string
-    ├── Password: *string
     ├── PropertyBag: genruntime.PropertyBag
     ├── PublicKeyHash: *string
     ├── SelfLink: *string
@@ -366,10 +365,9 @@ KubeEnvironment: Resource
     │   │   └── PropertyBag: genruntime.PropertyBag
     │   └── PropertyBag: genruntime.PropertyBag
     ├── Conditions: conditions.Condition[]
-    ├── ContainerAppsConfiguration: *Object (7 properties)
+    ├── ContainerAppsConfiguration: *Object (6 properties)
     │   ├── AppSubnetResourceId: *string
     │   ├── ControlPlaneSubnetResourceId: *string
-    │   ├── DaprAIInstrumentationKey: *string
     │   ├── DockerBridgeCidr: *string
     │   ├── PlatformReservedCidr: *string
     │   ├── PlatformReservedDnsIP: *string
@@ -480,7 +478,7 @@ SitesCertificate: Resource
 │   ├── PropertyBag: genruntime.PropertyBag
 │   ├── ServerFarmReference: *genruntime.ResourceReference
 │   └── Tags: map[string]string
-└── Status: Object (29 properties)
+└── Status: Object (28 properties)
     ├── CanonicalName: *string
     ├── CerBlob: *string
     ├── Conditions: conditions.Condition[]
@@ -502,7 +500,6 @@ SitesCertificate: Resource
     ├── Kind: *string
     ├── Location: *string
     ├── Name: *string
-    ├── Password: *string
     ├── PropertyBag: genruntime.PropertyBag
     ├── PublicKeyHash: *string
     ├── SelfLink: *string
@@ -1722,8 +1719,9 @@ SitesSlot: Resource
 │   │   │   ├── Protocol: *string
 │   │   │   ├── ShareName: *string
 │   │   │   └── Type: *string
-│   │   ├── ConnectionStrings: Object (4 properties)[]
+│   │   ├── ConnectionStrings: Object (5 properties)[]
 │   │   │   ├── ConnectionString: *string
+│   │   │   ├── ConnectionStringFromSecret: *genruntime.SecretReference
 │   │   │   ├── Name: *string
 │   │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   │   └── Type: *string
@@ -2022,7 +2020,7 @@ SitesSlot: Resource
     ├── ResourceGroup: *string
     ├── ScmSiteAlsoStopped: *bool
     ├── ServerFarmId: *string
-    ├── SiteConfig: *Object (74 properties)
+    ├── SiteConfig: *Object (73 properties)
     │   ├── AcrUseManagedIdentityCreds: *bool
     │   ├── AcrUserManagedIdentityID: *string
     │   ├── AlwaysOn: *bool
@@ -2090,8 +2088,7 @@ SitesSlot: Resource
     │   │   ├── ShareName: *string
     │   │   ├── State: *string
     │   │   └── Type: *string
-    │   ├── ConnectionStrings: Object (4 properties)[]
-    │   │   ├── ConnectionString: *string
+    │   ├── ConnectionStrings: Object (3 properties)[]
     │   │   ├── Name: *string
     │   │   ├── PropertyBag: genruntime.PropertyBag
     │   │   └── Type: *string
@@ -2154,12 +2151,6 @@ SitesSlot: Resource
     │   ├── LoadBalancing: *string
     │   ├── LocalMySqlEnabled: *bool
     │   ├── LogsDirectorySizeLimit: *int
-    │   ├── MachineKey: *Object (5 properties)
-    │   │   ├── Decryption: *string
-    │   │   ├── DecryptionKey: *string
-    │   │   ├── PropertyBag: genruntime.PropertyBag
-    │   │   ├── Validation: *string
-    │   │   └── ValidationKey: *string
     │   ├── ManagedPipelineMode: *string
     │   ├── ManagedServiceIdentityId: *int
     │   ├── Metadata: Object (3 properties)[]
@@ -2335,7 +2326,7 @@ SitesSlotsCertificate: Resource
 │   ├── PropertyBag: genruntime.PropertyBag
 │   ├── ServerFarmReference: *genruntime.ResourceReference
 │   └── Tags: map[string]string
-└── Status: Object (29 properties)
+└── Status: Object (28 properties)
     ├── CanonicalName: *string
     ├── CerBlob: *string
     ├── Conditions: conditions.Condition[]
@@ -2357,7 +2348,6 @@ SitesSlotsCertificate: Resource
     ├── Kind: *string
     ├── Location: *string
     ├── Name: *string
-    ├── Password: *string
     ├── PropertyBag: genruntime.PropertyBag
     ├── PublicKeyHash: *string
     ├── SelfLink: *string

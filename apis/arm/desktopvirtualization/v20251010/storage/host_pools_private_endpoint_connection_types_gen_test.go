@@ -240,7 +240,6 @@ func HostPoolsPrivateEndpointConnection_SpecGenerator() *rapid.Generator[HostPoo
 	genString := rapid.String()
 	operatorSpec := rapid.Ptr(HostPoolsPrivateEndpointConnectionOperatorSpecGenerator(), true)
 	privateLinkServiceConnectionState := rapid.Ptr(PrivateLinkServiceConnectionStateGenerator(), true)
-	provisioningState := rapid.Ptr(rapid.String(), true)
 
 	hostPoolsPrivateEndpointConnection_SpecGenerator = rapid.Custom(func(t *rapid.T) HostPoolsPrivateEndpointConnection_Spec {
 		var result HostPoolsPrivateEndpointConnection_Spec
@@ -248,7 +247,6 @@ func HostPoolsPrivateEndpointConnection_SpecGenerator() *rapid.Generator[HostPoo
 		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
 		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
 		result.PrivateLinkServiceConnectionState = privateLinkServiceConnectionState.Draw(t, "PrivateLinkServiceConnectionState")
-		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
 		return result
 	})
 

@@ -231,7 +231,6 @@ type AutomationAccountsWebhook_STATUS struct {
 	Runbook          *RunbookAssociationProperty_STATUS `json:"runbook,omitempty"`
 	SystemData       *SystemData_STATUS                 `json:"systemData,omitempty"`
 	Type             *string                            `json:"type,omitempty"`
-	Uri              *string                            `json:"uri,omitempty"`
 }
 
 var _ genruntime.ConvertibleStatus = &AutomationAccountsWebhook_STATUS{}

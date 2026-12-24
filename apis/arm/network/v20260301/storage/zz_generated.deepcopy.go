@@ -12396,6 +12396,11 @@ func (in *ExplicitProxy) DeepCopyInto(out *ExplicitProxy) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.PacFileFromSecret != nil {
+		in, out := &in.PacFileFromSecret, &out.PacFileFromSecret
+		*out = new(genruntime.SecretReference)
+		**out = **in
+	}
 	if in.PacFilePort != nil {
 		in, out := &in.PacFilePort, &out.PacFilePort
 		*out = new(int)
@@ -12441,11 +12446,6 @@ func (in *ExplicitProxy_STATUS) DeepCopyInto(out *ExplicitProxy_STATUS) {
 	if in.HttpsPort != nil {
 		in, out := &in.HttpsPort, &out.HttpsPort
 		*out = new(int)
-		**out = **in
-	}
-	if in.PacFile != nil {
-		in, out := &in.PacFile, &out.PacFile
-		*out = new(string)
 		**out = **in
 	}
 	if in.PacFilePort != nil {

@@ -981,9 +981,6 @@ type TIDataConnectorDataTypes_STATUS struct {
 }
 
 type ApiKeyAuthModel_STATUS struct {
-	// ApiKey: API Key for the user secret key credential
-	ApiKey *string `json:"apiKey,omitempty"`
-
 	// ApiKeyIdentifier: API Key Identifier
 	ApiKeyIdentifier *string `json:"apiKeyIdentifier,omitempty"`
 
@@ -1085,9 +1082,6 @@ type JwtAuthModel_STATUS struct {
 	// IsJsonRequest: Flag indicating whether the body request is JSON (header Content-Type = application/json), meaning its a
 	// Form URL encoded request (header Content-Type = application/x-www-form-urlencoded).
 	IsJsonRequest *bool `json:"isJsonRequest,omitempty"`
-
-	// Password: The password
-	Password map[string]string `json:"password,omitempty"`
 
 	// QueryParameters: The custom query parameter we want to add once we send request to token endpoint.
 	QueryParameters map[string]string `json:"queryParameters,omitempty"`
@@ -1213,9 +1207,6 @@ type SessionAuthModel_STATUS struct {
 
 	// IsPostPayloadJson: Indicating whether API key is set in HTTP POST payload.
 	IsPostPayloadJson *bool `json:"isPostPayloadJson,omitempty"`
-
-	// Password: The password attribute name.
-	Password map[string]string `json:"password,omitempty"`
 
 	// QueryParameters: Query parameters to session service endpoint.
 	QueryParameters map[string]v1.JSON `json:"queryParameters,omitempty"`

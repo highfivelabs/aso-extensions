@@ -744,7 +744,6 @@ func ConnStringInfo_STATUSGenerator() gopter.Gen {
 
 // AddIndependentPropertyGeneratorsForConnStringInfo_STATUS is a factory method for creating gopter generators
 func AddIndependentPropertyGeneratorsForConnStringInfo_STATUS(gens map[string]gopter.Gen) {
-	gens["ConnectionString"] = gen.PtrOf(gen.AlphaString())
 	gens["Name"] = gen.PtrOf(gen.AlphaString())
 	gens["Type"] = gen.PtrOf(gen.OneConstOf(
 		ConnectionStringType_STATUS_ApiHub,
@@ -2686,7 +2685,6 @@ func AddRelatedPropertyGeneratorsForSiteConfig_STATUS(gens map[string]gopter.Gen
 	gens["HandlerMappings"] = gen.SliceOf(HandlerMapping_STATUSGenerator())
 	gens["IpSecurityRestrictions"] = gen.SliceOf(IpSecurityRestriction_STATUSGenerator())
 	gens["Limits"] = gen.PtrOf(SiteLimits_STATUSGenerator())
-	gens["MachineKey"] = gen.PtrOf(SiteMachineKey_STATUSGenerator())
 	gens["Metadata"] = gen.SliceOf(NameValuePair_STATUSGenerator())
 	gens["Push"] = gen.PtrOf(PushSettings_STATUSGenerator())
 	gens["ScmIpSecurityRestrictions"] = gen.SliceOf(IpSecurityRestriction_STATUSGenerator())
@@ -2829,75 +2827,6 @@ func AddIndependentPropertyGeneratorsForSiteLimits_STATUS(gens map[string]gopter
 	gens["MaxDiskSizeInMb"] = gen.PtrOf(gen.Int())
 	gens["MaxMemoryInMb"] = gen.PtrOf(gen.Int())
 	gens["MaxPercentageCpu"] = gen.PtrOf(gen.Float64())
-}
-
-func Test_SiteMachineKey_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SiteMachineKey_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSiteMachineKey_STATUS, SiteMachineKey_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
-}
-
-// RunJSONSerializationTestForSiteMachineKey_STATUS runs a test to see if a specific instance of SiteMachineKey_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForSiteMachineKey_STATUS(subject SiteMachineKey_STATUS) string {
-	// Serialize to JSON
-	bin, err := json.Marshal(subject)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Deserialize back into memory
-	var actual SiteMachineKey_STATUS
-	err = json.Unmarshal(bin, &actual)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for outcome
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
-// Generator of SiteMachineKey_STATUS instances for property testing - lazily instantiated by
-// SiteMachineKey_STATUSGenerator()
-var siteMachineKey_STATUSGenerator gopter.Gen
-
-// SiteMachineKey_STATUSGenerator returns a generator of SiteMachineKey_STATUS instances for property testing.
-func SiteMachineKey_STATUSGenerator() gopter.Gen {
-	if siteMachineKey_STATUSGenerator != nil {
-		return siteMachineKey_STATUSGenerator
-	}
-
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSiteMachineKey_STATUS(generators)
-	siteMachineKey_STATUSGenerator = gen.Struct(reflect.TypeOf(SiteMachineKey_STATUS{}), generators)
-
-	return siteMachineKey_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSiteMachineKey_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSiteMachineKey_STATUS(gens map[string]gopter.Gen) {
-	gens["Decryption"] = gen.PtrOf(gen.AlphaString())
-	gens["DecryptionKey"] = gen.PtrOf(gen.AlphaString())
-	gens["Validation"] = gen.PtrOf(gen.AlphaString())
-	gens["ValidationKey"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_SiteProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {

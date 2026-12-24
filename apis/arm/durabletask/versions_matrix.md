@@ -3,7 +3,6 @@
 | APIVersion                                        | v20260201 |
 | PrivateEndpointConnectionProperties               | v20260201 |
 | PrivateEndpointConnectionProperties_STATUS        | v20260201 |
-| PrivateEndpointConnectionProvisioningState        | v20260201 |
 | PrivateEndpointConnectionProvisioningState_STATUS | v20260201 |
 | PrivateEndpointConnection_STATUS                  | v20260201 |
 | PrivateEndpointServiceConnectionStatus            | v20260201 |

@@ -84,6 +84,11 @@ func (in *AutomationActionEventHub) DeepCopyInto(out *AutomationActionEventHub) 
 		*out = new(string)
 		**out = **in
 	}
+	if in.ConnectionStringFromSecret != nil {
+		in, out := &in.ConnectionStringFromSecret, &out.ConnectionStringFromSecret
+		*out = new(genruntime.SecretReference)
+		**out = **in
+	}
 	if in.EventHubResourceReference != nil {
 		in, out := &in.EventHubResourceReference, &out.EventHubResourceReference
 		*out = new(genruntime.ResourceReference)
@@ -112,11 +117,6 @@ func (in *AutomationActionEventHub_STATUS) DeepCopyInto(out *AutomationActionEve
 	if in.ActionType != nil {
 		in, out := &in.ActionType, &out.ActionType
 		*out = new(AutomationActionEventHub_ActionType_STATUS)
-		**out = **in
-	}
-	if in.ConnectionString != nil {
-		in, out := &in.ConnectionString, &out.ConnectionString
-		*out = new(string)
 		**out = **in
 	}
 	if in.EventHubResourceId != nil {

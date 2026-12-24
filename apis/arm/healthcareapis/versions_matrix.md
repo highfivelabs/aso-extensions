@@ -39,7 +39,6 @@
 | IotMappingProperties_STATUS                                                  | v20240331 |
 | PrivateEndpointConnectionProperties                                          | v20240331 |
 | PrivateEndpointConnectionProperties_STATUS                                   | v20240331 |
-| PrivateEndpointConnectionProvisioningState                                   | v20240331 |
 | PrivateEndpointConnectionProvisioningState_STATUS                            | v20240331 |
 | PrivateEndpointConnection_STATUS_Workspace_SubResourceEmbedded               | v20240331 |
 | PrivateEndpointConnection_STATUS_Workspaces_Dicomservice_SubResourceEmbedded | v20240331 |

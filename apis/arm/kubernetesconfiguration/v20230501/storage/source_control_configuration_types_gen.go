@@ -225,25 +225,24 @@ func (configuration *SourceControlConfiguration_Spec) ConvertSpecTo(destination 
 // Storage version of v20230501.SourceControlConfiguration_STATUS
 // The SourceControl Configuration object returned in Get & Put response.
 type SourceControlConfiguration_STATUS struct {
-	ComplianceStatus               *ComplianceStatus_STATUS       `json:"complianceStatus,omitempty"`
-	Conditions                     []conditions.Condition         `json:"conditions,omitempty"`
-	ConfigurationProtectedSettings map[string]string              `json:"configurationProtectedSettings,omitempty"`
-	EnableHelmOperator             *bool                          `json:"enableHelmOperator,omitempty"`
-	HelmOperatorProperties         *HelmOperatorProperties_STATUS `json:"helmOperatorProperties,omitempty"`
-	Id                             *string                        `json:"id,omitempty"`
-	Name                           *string                        `json:"name,omitempty"`
-	OperatorInstanceName           *string                        `json:"operatorInstanceName,omitempty"`
-	OperatorNamespace              *string                        `json:"operatorNamespace,omitempty"`
-	OperatorParams                 *string                        `json:"operatorParams,omitempty"`
-	OperatorScope                  *string                        `json:"operatorScope,omitempty"`
-	OperatorType                   *string                        `json:"operatorType,omitempty"`
-	PropertyBag                    genruntime.PropertyBag         `json:"$propertyBag,omitempty"`
-	ProvisioningState              *string                        `json:"provisioningState,omitempty"`
-	RepositoryPublicKey            *string                        `json:"repositoryPublicKey,omitempty"`
-	RepositoryUrl                  *string                        `json:"repositoryUrl,omitempty"`
-	SshKnownHostsContents          *string                        `json:"sshKnownHostsContents,omitempty"`
-	SystemData                     *SystemData_STATUS             `json:"systemData,omitempty"`
-	Type                           *string                        `json:"type,omitempty"`
+	ComplianceStatus       *ComplianceStatus_STATUS       `json:"complianceStatus,omitempty"`
+	Conditions             []conditions.Condition         `json:"conditions,omitempty"`
+	EnableHelmOperator     *bool                          `json:"enableHelmOperator,omitempty"`
+	HelmOperatorProperties *HelmOperatorProperties_STATUS `json:"helmOperatorProperties,omitempty"`
+	Id                     *string                        `json:"id,omitempty"`
+	Name                   *string                        `json:"name,omitempty"`
+	OperatorInstanceName   *string                        `json:"operatorInstanceName,omitempty"`
+	OperatorNamespace      *string                        `json:"operatorNamespace,omitempty"`
+	OperatorParams         *string                        `json:"operatorParams,omitempty"`
+	OperatorScope          *string                        `json:"operatorScope,omitempty"`
+	OperatorType           *string                        `json:"operatorType,omitempty"`
+	PropertyBag            genruntime.PropertyBag         `json:"$propertyBag,omitempty"`
+	ProvisioningState      *string                        `json:"provisioningState,omitempty"`
+	RepositoryPublicKey    *string                        `json:"repositoryPublicKey,omitempty"`
+	RepositoryUrl          *string                        `json:"repositoryUrl,omitempty"`
+	SshKnownHostsContents  *string                        `json:"sshKnownHostsContents,omitempty"`
+	SystemData             *SystemData_STATUS             `json:"systemData,omitempty"`
+	Type                   *string                        `json:"type,omitempty"`
 }
 
 var _ genruntime.ConvertibleStatus = &SourceControlConfiguration_STATUS{}

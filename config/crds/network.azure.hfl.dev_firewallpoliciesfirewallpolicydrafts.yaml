@@ -125,6 +125,22 @@ spec:
                   pacFile:
                     description: 'PacFile: SAS URL for PAC file.'
                     type: string
+                  pacFileFromSecret:
+                    description: 'PacFileFromSecret: SAS URL for PAC file.'
+                    properties:
+                      key:
+                        description: Key is the key in the Kubernetes secret being
+                          referenced
+                        type: string
+                      name:
+                        description: |-
+                          Name is the name of the Kubernetes secret being referenced.
+                          The secret must be in the same namespace as the resource
+                        type: string
+                    required:
+                    - key
+                    - name
+                    type: object
                   pacFilePort:
                     description: 'PacFilePort: Port number for firewall to serve PAC
                       file.'
@@ -587,9 +603,6 @@ spec:
                     description: 'HttpsPort: Port number for explicit proxy https
                       protocol, cannot be greater than 64000.'
                     type: integer
-                  pacFile:
-                    description: 'PacFile: SAS URL for PAC file.'
-                    type: string
                   pacFilePort:
                     description: 'PacFilePort: Port number for firewall to serve PAC
                       file.'

@@ -446,9 +446,10 @@ type DeploymentStacksParametersLink_STATUS struct {
 // Storage version of v20250701.DeploymentStacksTemplateLink
 // Entity representing the reference to the template.
 type DeploymentStacksTemplateLink struct {
-	ContentVersion *string                `json:"contentVersion,omitempty"`
-	PropertyBag    genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	QueryString    *string                `json:"queryString,omitempty"`
+	ContentVersion        *string                     `json:"contentVersion,omitempty"`
+	PropertyBag           genruntime.PropertyBag      `json:"$propertyBag,omitempty"`
+	QueryString           *string                     `json:"queryString,omitempty" optionalSecretPair:"QueryString"`
+	QueryStringFromSecret *genruntime.SecretReference `json:"queryStringFromSecret,omitempty" optionalSecretPair:"QueryString"`
 
 	// Reference: The resourceId of a Template Spec. Use either the id or uri property, but not both.
 	Reference    *genruntime.ResourceReference `armReference:"Id" json:"reference,omitempty"`
@@ -462,7 +463,6 @@ type DeploymentStacksTemplateLink_STATUS struct {
 	ContentVersion *string                `json:"contentVersion,omitempty"`
 	Id             *string                `json:"id,omitempty"`
 	PropertyBag    genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	QueryString    *string                `json:"queryString,omitempty"`
 	RelativePath   *string                `json:"relativePath,omitempty"`
 	Uri            *string                `json:"uri,omitempty"`
 }

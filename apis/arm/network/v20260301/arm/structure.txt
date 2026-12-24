@@ -3161,12 +3161,11 @@ FirewallPoliciesFirewallPolicyDraft_STATUS: Object (6 properties)
 │   │   ├── EnableProxy: *bool
 │   │   ├── RequireProxyForNetworkRules: *bool
 │   │   └── Servers: string[]
-│   ├── ExplicitProxy: *Object (6 properties)
+│   ├── ExplicitProxy: *Object (5 properties)
 │   │   ├── EnableExplicitProxy: *bool
 │   │   ├── EnablePacFile: *bool
 │   │   ├── HttpPort: *int
 │   │   ├── HttpsPort: *int
-│   │   ├── PacFile: *string
 │   │   └── PacFilePort: *int
 │   ├── Insights: *Object (3 properties)
 │   │   ├── IsEnabled: *bool

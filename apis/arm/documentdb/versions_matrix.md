@@ -207,7 +207,6 @@
 | Permission_STATUS                                                         |           | v20240815 | v20260315 |           |
 | PrivateEndpointConnectionProperties                                       | v20240701 | v20240815 |           |           |
 | PrivateEndpointConnectionProperties_STATUS                                | v20240701 | v20240815 |           |           |
-| PrivateEndpointConnectionProvisioningState                                | v20240701 |           |           |           |
 | PrivateEndpointConnectionProvisioningState_STATUS                         | v20240701 |           |           |           |
 | PrivateEndpointProperty                                                   |           | v20240815 |           |           |
 | PrivateEndpointProperty_STATUS                                            |           | v20240815 |           |           |

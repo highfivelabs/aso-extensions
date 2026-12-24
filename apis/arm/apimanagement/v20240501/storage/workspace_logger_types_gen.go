@@ -219,7 +219,6 @@ func (logger *WorkspaceLogger_Spec) ConvertSpecTo(destination genruntime.Convert
 // Storage version of v20240501.WorkspaceLogger_STATUS
 type WorkspaceLogger_STATUS struct {
 	Conditions  []conditions.Condition `json:"conditions,omitempty"`
-	Credentials map[string]string      `json:"credentials,omitempty"`
 	Description *string                `json:"description,omitempty"`
 	Id          *string                `json:"id,omitempty"`
 	IsBuffered  *bool                  `json:"isBuffered,omitempty"`

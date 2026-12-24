@@ -289,9 +289,6 @@ type TemplateLink_STATUS struct {
 	// Id: The resource id of a Template Spec. Use either the id or uri property, but not both.
 	Id *string `json:"id,omitempty"`
 
-	// QueryString: The query string (for example, a SAS token) to be used with the templateLink URI.
-	QueryString *string `json:"queryString,omitempty"`
-
 	// RelativePath: The relativePath property can be used to deploy a linked template at a location relative to the parent. If
 	// the parent template was linked with a TemplateSpec, this will reference an artifact in the TemplateSpec.  If the parent
 	// was linked with a URI, the child deployment will be a combination of the parent and relativePath URIs

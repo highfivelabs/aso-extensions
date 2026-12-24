@@ -4906,7 +4906,10 @@ type DeploymentStacksTemplateLink struct {
 	ContentVersion *string `json:"contentVersion,omitempty"`
 
 	// QueryString: The query string (for example, a SAS token) to be used with the templateLink URI.
-	QueryString *string `json:"queryString,omitempty"`
+	QueryString *string `json:"queryString,omitempty" optionalSecretPair:"QueryString"`
+
+	// QueryStringFromSecret: The query string (for example, a SAS token) to be used with the templateLink URI.
+	QueryStringFromSecret *genruntime.SecretReference `json:"queryStringFromSecret,omitempty" optionalSecretPair:"QueryString"`
 
 	// Reference: The resourceId of a Template Spec. Use either the id or uri property, but not both.
 	Reference *genruntime.ResourceReference `armReference:"Id" json:"reference,omitempty"`
@@ -4950,6 +4953,14 @@ func (link *DeploymentStacksTemplateLink) ConvertToARM(resolved genruntime.Conve
 		queryString := *link.QueryString
 		result.QueryString = &queryString
 	}
+	if link.QueryStringFromSecret != nil {
+		queryStringSecret, err := resolved.ResolvedSecrets.Lookup(*link.QueryStringFromSecret)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property QueryString")
+		}
+		queryString := queryStringSecret
+		result.QueryString = &queryString
+	}
 
 	// Set property "RelativePath":
 	if link.RelativePath != nil {
@@ -4989,6 +5000,8 @@ func (link *DeploymentStacksTemplateLink) PopulateFromARM(owner genruntime.Arbit
 		link.QueryString = &queryString
 	}
 
+	// no assignment for property "QueryStringFromSecret"
+
 	// no assignment for property "Reference"
 
 	// Set property "RelativePath":
@@ -5015,6 +5028,14 @@ func (link *DeploymentStacksTemplateLink) AssignProperties_From_DeploymentStacks
 
 	// QueryString
 	link.QueryString = genruntime.ClonePointerToString(source.QueryString)
+
+	// QueryStringFromSecret
+	if source.QueryStringFromSecret != nil {
+		queryStringFromSecret := source.QueryStringFromSecret.Copy()
+		link.QueryStringFromSecret = &queryStringFromSecret
+	} else {
+		link.QueryStringFromSecret = nil
+	}
 
 	// Reference
 	if source.Reference != nil {
@@ -5044,6 +5065,14 @@ func (link *DeploymentStacksTemplateLink) AssignProperties_To_DeploymentStacksTe
 
 	// QueryString
 	destination.QueryString = genruntime.ClonePointerToString(link.QueryString)
+
+	// QueryStringFromSecret
+	if link.QueryStringFromSecret != nil {
+		queryStringFromSecret := link.QueryStringFromSecret.Copy()
+		destination.QueryStringFromSecret = &queryStringFromSecret
+	} else {
+		destination.QueryStringFromSecret = nil
+	}
 
 	// Reference
 	if link.Reference != nil {
@@ -5076,9 +5105,6 @@ func (link *DeploymentStacksTemplateLink) Initialize_From_DeploymentStacksTempla
 	// ContentVersion
 	link.ContentVersion = genruntime.ClonePointerToString(source.ContentVersion)
 
-	// QueryString
-	link.QueryString = genruntime.ClonePointerToString(source.QueryString)
-
 	// Reference
 	if source.Id != nil {
 		reference := genruntime.CreateResourceReferenceFromARMID(*source.Id)
@@ -5104,9 +5130,6 @@ type DeploymentStacksTemplateLink_STATUS struct {
 
 	// Id: The resourceId of a Template Spec. Use either the id or uri property, but not both.
 	Id *string `json:"id,omitempty"`
-
-	// QueryString: The query string (for example, a SAS token) to be used with the templateLink URI.
-	QueryString *string `json:"queryString,omitempty"`
 
 	// RelativePath: The relativePath property can be used to deploy a linked template at a location relative to the parent. If
 	// the parent template was linked with a TemplateSpec, this will reference an artifact in the TemplateSpec.  If the parent
@@ -5143,12 +5166,6 @@ func (link *DeploymentStacksTemplateLink_STATUS) PopulateFromARM(owner genruntim
 		link.Id = &id
 	}
 
-	// Set property "QueryString":
-	if typedInput.QueryString != nil {
-		queryString := *typedInput.QueryString
-		link.QueryString = &queryString
-	}
-
 	// Set property "RelativePath":
 	if typedInput.RelativePath != nil {
 		relativePath := *typedInput.RelativePath
@@ -5174,9 +5191,6 @@ func (link *DeploymentStacksTemplateLink_STATUS) AssignProperties_From_Deploymen
 	// Id
 	link.Id = genruntime.ClonePointerToString(source.Id)
 
-	// QueryString
-	link.QueryString = genruntime.ClonePointerToString(source.QueryString)
-
 	// RelativePath
 	link.RelativePath = genruntime.ClonePointerToString(source.RelativePath)
 
@@ -5197,9 +5211,6 @@ func (link *DeploymentStacksTemplateLink_STATUS) AssignProperties_To_DeploymentS
 
 	// Id
 	destination.Id = genruntime.ClonePointerToString(link.Id)
-
-	// QueryString
-	destination.QueryString = genruntime.ClonePointerToString(link.QueryString)
 
 	// RelativePath
 	destination.RelativePath = genruntime.ClonePointerToString(link.RelativePath)

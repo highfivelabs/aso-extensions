@@ -96,10 +96,11 @@ TemplateDeployment: Resource
 │   │   │   └── Uri: *string
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   ├── Template: *v1.JSON
-│   │   ├── TemplateLink: *Object (6 properties)
+│   │   ├── TemplateLink: *Object (7 properties)
 │   │   │   ├── ContentVersion: *string
 │   │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   │   ├── QueryString: *string
+│   │   │   ├── QueryStringFromSecret: *genruntime.SecretReference
 │   │   │   ├── Reference: *genruntime.ResourceReference
 │   │   │   ├── RelativePath: *string
 │   │   │   └── Uri: *string
@@ -265,11 +266,10 @@ TemplateDeployment: Resource
     │   │           └── Zones: string[]
     │   ├── ProvisioningState: *string
     │   ├── TemplateHash: *string
-    │   ├── TemplateLink: *Object (6 properties)
+    │   ├── TemplateLink: *Object (5 properties)
     │   │   ├── ContentVersion: *string
     │   │   ├── Id: *string
     │   │   ├── PropertyBag: genruntime.PropertyBag
-    │   │   ├── QueryString: *string
     │   │   ├── RelativePath: *string
     │   │   └── Uri: *string
     │   ├── Timestamp: *string

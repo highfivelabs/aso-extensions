@@ -73,7 +73,6 @@
 | PerformanceCounterConfiguration_STATUS                                                       |           |                  | v20180601preview |                  |           |           |           |                  |
 | PrivateEndpointConnectionProperties                                                          |           |                  |                  |                  |           |           | v20210901 |                  |
 | PrivateEndpointConnectionProperties_STATUS                                                   |           |                  |                  |                  |           |           | v20210901 |                  |
-| PrivateEndpointConnectionProvisioningState                                                   |           |                  |                  |                  |           |           | v20210901 |                  |
 | PrivateEndpointConnectionProvisioningState_STATUS                                            |           |                  |                  |                  |           |           | v20210901 |                  |
 | PrivateEndpointConnection_STATUS                                                             |           |                  |                  |                  |           |           | v20210901 |                  |
 | PrivateEndpointServiceConnectionStatus                                                       |           |                  |                  |                  |           |           | v20210901 |                  |

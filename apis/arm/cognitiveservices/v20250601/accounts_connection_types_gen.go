@@ -5756,18 +5756,6 @@ func (properties *CustomKeysConnectionProperties) Initialize_From_CustomKeysConn
 		properties.Category = nil
 	}
 
-	// Credentials
-	if source.Credentials != nil {
-		var credential CustomKeys
-		err := credential.Initialize_From_CustomKeys_STATUS(source.Credentials)
-		if err != nil {
-			return eris.Wrap(err, "calling Initialize_From_CustomKeys_STATUS() to populate field Credentials")
-		}
-		properties.Credentials = &credential
-	} else {
-		properties.Credentials = nil
-	}
-
 	// Error
 	properties.Error = genruntime.ClonePointerToString(source.Error)
 
@@ -5827,9 +5815,6 @@ type CustomKeysConnectionProperties_STATUS struct {
 	Category                *ConnectionCategory_STATUS `json:"category,omitempty"`
 	CreatedByWorkspaceArmId *string                    `json:"createdByWorkspaceArmId,omitempty"`
 
-	// Credentials: Custom Keys credential object
-	Credentials *CustomKeys_STATUS `json:"credentials,omitempty"`
-
 	// Error: Provides the error message if the connection fails
 	Error      *string `json:"error,omitempty"`
 	ExpiryTime *string `json:"expiryTime,omitempty"`
@@ -5887,17 +5872,6 @@ func (properties *CustomKeysConnectionProperties_STATUS) PopulateFromARM(owner g
 	if typedInput.CreatedByWorkspaceArmId != nil {
 		createdByWorkspaceArmId := *typedInput.CreatedByWorkspaceArmId
 		properties.CreatedByWorkspaceArmId = &createdByWorkspaceArmId
-	}
-
-	// Set property "Credentials":
-	if typedInput.Credentials != nil {
-		var credentials1 CustomKeys_STATUS
-		err := credentials1.PopulateFromARM(owner, *typedInput.Credentials)
-		if err != nil {
-			return err
-		}
-		credentials := credentials1
-		properties.Credentials = &credentials
 	}
 
 	// Set property "Error":
@@ -5995,18 +5969,6 @@ func (properties *CustomKeysConnectionProperties_STATUS) AssignProperties_From_C
 	// CreatedByWorkspaceArmId
 	properties.CreatedByWorkspaceArmId = genruntime.ClonePointerToString(source.CreatedByWorkspaceArmId)
 
-	// Credentials
-	if source.Credentials != nil {
-		var credential CustomKeys_STATUS
-		err := credential.AssignProperties_From_CustomKeys_STATUS(source.Credentials)
-		if err != nil {
-			return eris.Wrap(err, "calling AssignProperties_From_CustomKeys_STATUS() to populate field Credentials")
-		}
-		properties.Credentials = &credential
-	} else {
-		properties.Credentials = nil
-	}
-
 	// Error
 	properties.Error = genruntime.ClonePointerToString(source.Error)
 
@@ -6092,18 +6054,6 @@ func (properties *CustomKeysConnectionProperties_STATUS) AssignProperties_To_Cus
 
 	// CreatedByWorkspaceArmId
 	destination.CreatedByWorkspaceArmId = genruntime.ClonePointerToString(properties.CreatedByWorkspaceArmId)
-
-	// Credentials
-	if properties.Credentials != nil {
-		var credential storage.CustomKeys_STATUS
-		err := properties.Credentials.AssignProperties_To_CustomKeys_STATUS(&credential)
-		if err != nil {
-			return eris.Wrap(err, "calling AssignProperties_To_CustomKeys_STATUS() to populate field Credentials")
-		}
-		destination.Credentials = &credential
-	} else {
-		destination.Credentials = nil
-	}
 
 	// Error
 	destination.Error = genruntime.ClonePointerToString(properties.Error)
@@ -14239,73 +14189,6 @@ func (keys *CustomKeys) AssignProperties_To_CustomKeys(destination *storage.Cust
 	} else {
 		destination.Keys = nil
 	}
-
-	// Update the property bag
-	if len(propertyBag) > 0 {
-		destination.PropertyBag = propertyBag
-	} else {
-		destination.PropertyBag = nil
-	}
-
-	// No error
-	return nil
-}
-
-// Initialize_From_CustomKeys_STATUS populates our CustomKeys from the provided source CustomKeys_STATUS
-func (keys *CustomKeys) Initialize_From_CustomKeys_STATUS(source *CustomKeys_STATUS) error {
-
-	// No error
-	return nil
-}
-
-// Custom Keys credential object
-type CustomKeys_STATUS struct {
-	Keys map[string]string `json:"keys,omitempty"`
-}
-
-var _ genruntime.FromARMConverter = &CustomKeys_STATUS{}
-
-// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
-func (keys *CustomKeys_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
-	return &arm.CustomKeys_STATUS{}
-}
-
-// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
-func (keys *CustomKeys_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
-	typedInput, ok := armInput.(arm.CustomKeys_STATUS)
-	if !ok {
-		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.CustomKeys_STATUS, got %T", armInput)
-	}
-
-	// Set property "Keys":
-	if typedInput.Keys != nil {
-		keys.Keys = make(map[string]string, len(typedInput.Keys))
-		for key, value := range typedInput.Keys {
-			keys.Keys[key] = value
-		}
-	}
-
-	// No error
-	return nil
-}
-
-// AssignProperties_From_CustomKeys_STATUS populates our CustomKeys_STATUS from the provided source CustomKeys_STATUS
-func (keys *CustomKeys_STATUS) AssignProperties_From_CustomKeys_STATUS(source *storage.CustomKeys_STATUS) error {
-
-	// Keys
-	keys.Keys = genruntime.CloneMapOfStringToString(source.Keys)
-
-	// No error
-	return nil
-}
-
-// AssignProperties_To_CustomKeys_STATUS populates the provided destination CustomKeys_STATUS from our CustomKeys_STATUS
-func (keys *CustomKeys_STATUS) AssignProperties_To_CustomKeys_STATUS(destination *storage.CustomKeys_STATUS) error {
-	// Create a new property bag
-	propertyBag := genruntime.NewPropertyBag()
-
-	// Keys
-	destination.Keys = genruntime.CloneMapOfStringToString(keys.Keys)
 
 	// Update the property bag
 	if len(propertyBag) > 0 {

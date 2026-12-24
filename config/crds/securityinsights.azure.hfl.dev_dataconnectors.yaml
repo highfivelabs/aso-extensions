@@ -638,6 +638,23 @@ spec:
                             description: 'ApiKey: API Key for the user secret key
                               credential'
                             type: string
+                          apiKeyFromSecret:
+                            description: 'ApiKeyFromSecret: API Key for the user secret
+                              key credential'
+                            properties:
+                              key:
+                                description: Key is the key in the Kubernetes secret
+                                  being referenced
+                                type: string
+                              name:
+                                description: |-
+                                  Name is the name of the Kubernetes secret being referenced.
+                                  The secret must be in the same namespace as the resource
+                                type: string
+                            required:
+                            - key
+                            - name
+                            type: object
                           apiKeyIdentifier:
                             description: 'ApiKeyIdentifier: API Key Identifier'
                             type: string
@@ -654,7 +671,6 @@ spec:
                             - APIKey
                             type: string
                         required:
-                        - apiKey
                         - apiKeyName
                         - type
                         type: object
@@ -2015,10 +2031,6 @@ spec:
                       apiKey:
                         description: 'APIKey: Mutually exclusive with all other properties'
                         properties:
-                          apiKey:
-                            description: 'ApiKey: API Key for the user secret key
-                              credential'
-                            type: string
                           apiKeyIdentifier:
                             description: 'ApiKeyIdentifier: API Key Identifier'
                             type: string
@@ -2107,11 +2119,6 @@ spec:
                               IsJsonRequest: Flag indicating whether the body request is JSON (header Content-Type = application/json), meaning its a
                               Form URL encoded request (header Content-Type = application/x-www-form-urlencoded).
                             type: boolean
-                          password:
-                            additionalProperties:
-                              type: string
-                            description: 'Password: The password'
-                            type: object
                           queryParameters:
                             additionalProperties:
                               type: string
@@ -2265,11 +2272,6 @@ spec:
                             description: 'IsPostPayloadJson: Indicating whether API
                               key is set in HTTP POST payload.'
                             type: boolean
-                          password:
-                            additionalProperties:
-                              type: string
-                            description: 'Password: The password attribute name.'
-                            type: object
                           queryParameters:
                             additionalProperties:
                               x-kubernetes-preserve-unknown-fields: true

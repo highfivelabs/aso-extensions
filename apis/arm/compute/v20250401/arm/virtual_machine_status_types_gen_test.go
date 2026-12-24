@@ -3035,7 +3035,6 @@ func AddIndependentPropertyGeneratorsForOSProfile_STATUS(gens map[string]gopter.
 	gens["AdminUsername"] = gen.PtrOf(gen.AlphaString())
 	gens["AllowExtensionOperations"] = gen.PtrOf(gen.Bool())
 	gens["ComputerName"] = gen.PtrOf(gen.AlphaString())
-	gens["CustomData"] = gen.PtrOf(gen.AlphaString())
 	gens["RequireGuestProvisionSignal"] = gen.PtrOf(gen.Bool())
 }
 

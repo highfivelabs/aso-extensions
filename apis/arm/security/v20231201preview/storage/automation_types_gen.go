@@ -429,8 +429,9 @@ type augmentConversionForSystemData_STATUS interface {
 
 // Storage version of v20231201preview.AutomationActionEventHub
 type AutomationActionEventHub struct {
-	ActionType       *string `json:"actionType,omitempty"`
-	ConnectionString *string `json:"connectionString,omitempty"`
+	ActionType                 *string                     `json:"actionType,omitempty"`
+	ConnectionString           *string                     `json:"connectionString,omitempty" optionalSecretPair:"ConnectionString"`
+	ConnectionStringFromSecret *genruntime.SecretReference `json:"connectionStringFromSecret,omitempty" optionalSecretPair:"ConnectionString"`
 
 	// EventHubResourceReference: The target Event Hub Azure Resource ID.
 	EventHubResourceReference *genruntime.ResourceReference `armReference:"EventHubResourceId" json:"eventHubResourceReference,omitempty"`
@@ -441,7 +442,6 @@ type AutomationActionEventHub struct {
 // Storage version of v20231201preview.AutomationActionEventHub_STATUS
 type AutomationActionEventHub_STATUS struct {
 	ActionType              *string                `json:"actionType,omitempty"`
-	ConnectionString        *string                `json:"connectionString,omitempty"`
 	EventHubResourceId      *string                `json:"eventHubResourceId,omitempty"`
 	IsTrustedServiceEnabled *bool                  `json:"isTrustedServiceEnabled,omitempty"`
 	PropertyBag             genruntime.PropertyBag `json:"$propertyBag,omitempty"`

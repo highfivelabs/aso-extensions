@@ -24,6 +24,8 @@ import (
 // +kubebuilder:storageversion
 // +kubebuilder:validation:XValidation:rule="!has(oldSelf.spec) || !has(oldSelf.spec.owner) || (has(self.spec) && has(self.spec.owner) && self.spec.owner == oldSelf.spec.owner)",message="spec.owner cannot be changed or removed; delete the object and create it again",fieldPath=".spec.owner",reason=FieldValueForbidden
 // +kubebuilder:validation:XValidation:rule="!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName) == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName == oldSelf.spec.azureName)",message="spec.azureName cannot be changed or removed once set; delete the object and create it again",fieldPath=".spec.azureName",reason=FieldValueForbidden
+// +kubebuilder:validation:XValidation:rule="has(self.spec.operatorSpec) && has(self.spec.operatorSpec.location)",message="operatorSpec.location is required: it is part of the ARM ID",fieldPath=".spec",reason=FieldValueRequired
+// +kubebuilder:validation:XValidation:rule="!(has(oldSelf.spec.operatorSpec) && has(oldSelf.spec.operatorSpec.location)) || (has(self.spec.operatorSpec) && has(self.spec.operatorSpec.location) && self.spec.operatorSpec.location == oldSelf.spec.operatorSpec.location)",message="operatorSpec.location cannot be changed or removed: it is part of the ARM ID; delete the object and create it again",fieldPath=".spec",reason=FieldValueForbidden
 // +kubebuilder:printcolumn:name="Ready",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="Severity",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].severity"
 // +kubebuilder:printcolumn:name="Reason",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].reason"

@@ -2099,8 +2099,7 @@ WorkspaceGroup_Spec: Object (2 properties)
 WorkspaceLogger_STATUS: Object (4 properties)
 ├── Id: *string
 ├── Name: *string
-├── Properties: *Object (5 properties)
-│   ├── Credentials: map[string]string
+├── Properties: *Object (4 properties)
 │   ├── Description: *string
 │   ├── IsBuffered: *bool
 │   ├── LoggerType: *Enum (3 values)

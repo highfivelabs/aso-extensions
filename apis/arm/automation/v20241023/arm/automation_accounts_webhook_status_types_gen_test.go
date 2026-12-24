@@ -141,7 +141,6 @@ func WebhookProperties_STATUSGenerator() *rapid.Generator[WebhookProperties_STAT
 		result.Parameters = parameters.Draw(t, "Parameters")
 		result.RunOn = ptrString.Draw(t, "RunOn")
 		result.Runbook = runbook.Draw(t, "Runbook")
-		result.Uri = ptrString.Draw(t, "Uri")
 		return result
 	})
 

@@ -389,7 +389,6 @@
 | SiteLoadBalancing_STATUS                                                  |           | v20260715 |
 | SiteLogsConfigProperties                                                  |           | v20260715 |
 | SiteLogsConfigProperties_STATUS                                           |           | v20260715 |
-| SiteMachineKey_STATUS                                                     |           | v20260715 |
 | SiteProperties                                                            |           | v20260715 |
 | SiteProperties_STATUS                                                     |           | v20260715 |
 | SiteSourceControlProperties                                               |           | v20260715 |

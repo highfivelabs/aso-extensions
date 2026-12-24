@@ -282,24 +282,19 @@ FlexibleServersMigration: Resource
 
 FlexibleServersPrivateEndpointConnection: Resource
 ├── Owner: FlexibleServer
-├── Spec: Object (5 properties)
+├── Spec: Object (4 properties)
 │   ├── AzureName: string
 │   ├── OperatorSpec: *Object (2 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── Owner: *genruntime.KnownResourceReference
-│   ├── PrivateLinkServiceConnectionState: *Object (3 properties)
-│   │   ├── ActionsRequired: *string
-│   │   ├── Description: *string
-│   │   └── Status: *Enum (3 values)
-│   │       ├── "Approved"
-│   │       ├── "Pending"
-│   │       └── "Rejected"
-│   └── ProvisioningState: *Enum (4 values)
-│       ├── "Creating"
-│       ├── "Deleting"
-│       ├── "Failed"
-│       └── "Succeeded"
+│   └── PrivateLinkServiceConnectionState: *Object (3 properties)
+│       ├── ActionsRequired: *string
+│       ├── Description: *string
+│       └── Status: *Enum (3 values)
+│           ├── "Approved"
+│           ├── "Pending"
+│           └── "Rejected"
 └── Status: Object (9 properties)
     ├── Conditions: conditions.Condition[]
     ├── GroupIds: string[]

@@ -655,11 +655,6 @@ func PrivateLinkScopesPrivateEndpointConnection_SpecGenerator() gopter.Gen {
 // AddIndependentPropertyGeneratorsForPrivateLinkScopesPrivateEndpointConnection_Spec is a factory method for creating gopter generators
 func AddIndependentPropertyGeneratorsForPrivateLinkScopesPrivateEndpointConnection_Spec(gens map[string]gopter.Gen) {
 	gens["AzureName"] = gen.AlphaString()
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		PrivateEndpointConnectionProvisioningState_Creating,
-		PrivateEndpointConnectionProvisioningState_Deleting,
-		PrivateEndpointConnectionProvisioningState_Failed,
-		PrivateEndpointConnectionProvisioningState_Succeeded))
 }
 
 // AddRelatedPropertyGeneratorsForPrivateLinkScopesPrivateEndpointConnection_Spec is a factory method for creating gopter generators

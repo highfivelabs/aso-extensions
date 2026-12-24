@@ -16142,13 +16142,6 @@ func (in *WorkspaceLogger_STATUS) DeepCopyInto(out *WorkspaceLogger_STATUS) {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
-	if in.Credentials != nil {
-		in, out := &in.Credentials, &out.Credentials
-		*out = make(map[string]string, len(*in))
-		for key, val := range *in {
-			(*out)[key] = val
-		}
-	}
 	if in.Description != nil {
 		in, out := &in.Description, &out.Description
 		*out = new(string)

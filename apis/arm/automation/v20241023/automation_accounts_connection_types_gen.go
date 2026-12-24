@@ -584,9 +584,6 @@ type AutomationAccountsConnection_STATUS struct {
 	// Description: Gets or sets the description.
 	Description *string `json:"description,omitempty"`
 
-	// FieldDefinitionValues: Gets the field definition values of the connection.
-	FieldDefinitionValues map[string]string `json:"fieldDefinitionValues,omitempty"`
-
 	// Id: Fully qualified resource ID for the resource. E.g.
 	// "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
 	Id *string `json:"id,omitempty"`
@@ -702,17 +699,6 @@ func (connection *AutomationAccountsConnection_STATUS) PopulateFromARM(owner gen
 		}
 	}
 
-	// Set property "FieldDefinitionValues":
-	// copying flattened property:
-	if typedInput.Properties != nil {
-		if typedInput.Properties.FieldDefinitionValues != nil {
-			connection.FieldDefinitionValues = make(map[string]string, len(typedInput.Properties.FieldDefinitionValues))
-			for key, value := range typedInput.Properties.FieldDefinitionValues {
-				connection.FieldDefinitionValues[key] = value
-			}
-		}
-	}
-
 	// Set property "Id":
 	if typedInput.Id != nil {
 		id := *typedInput.Id
@@ -779,9 +765,6 @@ func (connection *AutomationAccountsConnection_STATUS) AssignProperties_From_Aut
 	// Description
 	connection.Description = genruntime.ClonePointerToString(source.Description)
 
-	// FieldDefinitionValues
-	connection.FieldDefinitionValues = genruntime.CloneMapOfStringToString(source.FieldDefinitionValues)
-
 	// Id
 	connection.Id = genruntime.ClonePointerToString(source.Id)
 
@@ -835,9 +818,6 @@ func (connection *AutomationAccountsConnection_STATUS) AssignProperties_To_Autom
 
 	// Description
 	destination.Description = genruntime.ClonePointerToString(connection.Description)
-
-	// FieldDefinitionValues
-	destination.FieldDefinitionValues = genruntime.CloneMapOfStringToString(connection.FieldDefinitionValues)
 
 	// Id
 	destination.Id = genruntime.ClonePointerToString(connection.Id)

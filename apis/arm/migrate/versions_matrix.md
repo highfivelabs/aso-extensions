@@ -230,7 +230,6 @@
 | PrivateEndpointConnectionProperties                          | v20230101 |           | v20240115 |
 | PrivateEndpointConnectionProperties_ProvisioningState_STATUS | v20230101 |           |           |
 | PrivateEndpointConnectionProperties_STATUS                   | v20230101 |           | v20240115 |
-| PrivateEndpointConnectionProvisioningState                   |           |           | v20240115 |
 | PrivateEndpointConnectionProvisioningState_STATUS            |           |           | v20240115 |
 | PrivateEndpointConnection_STATUS                             | v20230101 |           | v20240115 |
 | PrivateEndpointServiceConnectionStatus                       |           |           | v20240115 |

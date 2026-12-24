@@ -277,17 +277,19 @@ BatchAccountsPool: Resource
 │   │   │   └── Value: *string
 │   │   ├── MaxTaskRetryCount: *int
 │   │   ├── PropertyBag: genruntime.PropertyBag
-│   │   ├── ResourceFiles: Object (8 properties)[]
+│   │   ├── ResourceFiles: Object (10 properties)[]
 │   │   │   ├── AutoStorageContainerName: *string
 │   │   │   ├── BlobPrefix: *string
 │   │   │   ├── FileMode: *string
 │   │   │   ├── FilePath: *string
 │   │   │   ├── HttpUrl: *string
+│   │   │   ├── HttpUrlFromSecret: *genruntime.SecretReference
 │   │   │   ├── IdentityReference: *Object (2 properties)
 │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   │   │   └── ResourceReference: *genruntime.ResourceReference
 │   │   │   ├── PropertyBag: genruntime.PropertyBag
-│   │   │   └── StorageContainerUrl: *string
+│   │   │   ├── StorageContainerUrl: *string
+│   │   │   └── StorageContainerUrlFromSecret: *genruntime.SecretReference
 │   │   ├── UserIdentity: *Object (3 properties)
 │   │   │   ├── AutoUser: *Object (3 properties)
 │   │   │   │   ├── ElevationLevel: *string
@@ -596,17 +598,15 @@ BatchAccountsPool: Resource
     │   │   └── Value: *string
     │   ├── MaxTaskRetryCount: *int
     │   ├── PropertyBag: genruntime.PropertyBag
-    │   ├── ResourceFiles: Object (8 properties)[]
+    │   ├── ResourceFiles: Object (6 properties)[]
     │   │   ├── AutoStorageContainerName: *string
     │   │   ├── BlobPrefix: *string
     │   │   ├── FileMode: *string
     │   │   ├── FilePath: *string
-    │   │   ├── HttpUrl: *string
     │   │   ├── IdentityReference: *Object (2 properties)
     │   │   │   ├── PropertyBag: genruntime.PropertyBag
     │   │   │   └── ResourceId: *string
-    │   │   ├── PropertyBag: genruntime.PropertyBag
-    │   │   └── StorageContainerUrl: *string
+    │   │   └── PropertyBag: genruntime.PropertyBag
     │   ├── UserIdentity: *Object (3 properties)
     │   │   ├── AutoUser: *Object (3 properties)
     │   │   │   ├── ElevationLevel: *string

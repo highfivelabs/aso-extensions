@@ -180,10 +180,7 @@ func VirtualMachineRunCommandProperties_STATUSGenerator() gopter.Gen {
 // AddIndependentPropertyGeneratorsForVirtualMachineRunCommandProperties_STATUS is a factory method for creating gopter generators
 func AddIndependentPropertyGeneratorsForVirtualMachineRunCommandProperties_STATUS(gens map[string]gopter.Gen) {
 	gens["AsyncExecution"] = gen.PtrOf(gen.Bool())
-	gens["ErrorBlobUri"] = gen.PtrOf(gen.AlphaString())
-	gens["OutputBlobUri"] = gen.PtrOf(gen.AlphaString())
 	gens["ProvisioningState"] = gen.PtrOf(gen.AlphaString())
-	gens["RunAsPassword"] = gen.PtrOf(gen.AlphaString())
 	gens["RunAsUser"] = gen.PtrOf(gen.AlphaString())
 	gens["TimeoutInSeconds"] = gen.PtrOf(gen.Int())
 	gens["TreatFailureAsDeploymentFailure"] = gen.PtrOf(gen.Bool())

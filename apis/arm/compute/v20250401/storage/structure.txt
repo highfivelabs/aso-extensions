@@ -392,11 +392,10 @@ RestorePointCollectionsRestorePoint: Resource
     │   ├── HyperVGeneration: *string
     │   ├── LicenseType: *string
     │   ├── Location: *string
-    │   ├── OsProfile: *Object (9 properties)
+    │   ├── OsProfile: *Object (8 properties)
     │   │   ├── AdminUsername: *string
     │   │   ├── AllowExtensionOperations: *bool
     │   │   ├── ComputerName: *string
-    │   │   ├── CustomData: *string
     │   │   ├── LinuxConfiguration: *Object (6 properties)
     │   │   │   ├── DisablePasswordAuthentication: *bool
     │   │   │   ├── EnableVMAgentPlatformUpdates: *bool
@@ -747,12 +746,13 @@ VirtualMachine: Resource
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── OriginalVersion: string
-│   ├── OsProfile: *Object (10 properties)
+│   ├── OsProfile: *Object (11 properties)
 │   │   ├── AdminPassword: *genruntime.SecretReference
 │   │   ├── AdminUsername: *string
 │   │   ├── AllowExtensionOperations: *bool
 │   │   ├── ComputerName: *string
 │   │   ├── CustomData: *string
+│   │   ├── CustomDataFromSecret: *genruntime.SecretReference
 │   │   ├── LinuxConfiguration: *Object (6 properties)
 │   │   │   ├── DisablePasswordAuthentication: *bool
 │   │   │   ├── EnableVMAgentPlatformUpdates: *bool
@@ -1287,11 +1287,10 @@ VirtualMachine: Resource
     │   │   ├── Primary: *bool
     │   │   └── PropertyBag: genruntime.PropertyBag
     │   └── PropertyBag: genruntime.PropertyBag
-    ├── OsProfile: *Object (9 properties)
+    ├── OsProfile: *Object (8 properties)
     │   ├── AdminUsername: *string
     │   ├── AllowExtensionOperations: *bool
     │   ├── ComputerName: *string
-    │   ├── CustomData: *string
     │   ├── LinuxConfiguration: *Object (6 properties)
     │   │   ├── DisablePasswordAuthentication: *bool
     │   │   ├── EnableVMAgentPlatformUpdates: *bool

@@ -11106,9 +11106,6 @@ type SiteConfig_STATUS struct {
 	// LogsDirectorySizeLimit: HTTP logs directory size limit.
 	LogsDirectorySizeLimit *int `json:"logsDirectorySizeLimit,omitempty"`
 
-	// MachineKey: Site MachineKey.
-	MachineKey *SiteMachineKey_STATUS `json:"machineKey,omitempty"`
-
 	// ManagedPipelineMode: Managed pipeline mode.
 	ManagedPipelineMode *ManagedPipelineMode_STATUS `json:"managedPipelineMode,omitempty"`
 
@@ -11514,17 +11511,6 @@ func (config *SiteConfig_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwner
 	if typedInput.LogsDirectorySizeLimit != nil {
 		logsDirectorySizeLimit := *typedInput.LogsDirectorySizeLimit
 		config.LogsDirectorySizeLimit = &logsDirectorySizeLimit
-	}
-
-	// Set property "MachineKey":
-	if typedInput.MachineKey != nil {
-		var machineKey1 SiteMachineKey_STATUS
-		err := machineKey1.PopulateFromARM(owner, *typedInput.MachineKey)
-		if err != nil {
-			return err
-		}
-		machineKey := machineKey1
-		config.MachineKey = &machineKey
 	}
 
 	// Set property "ManagedPipelineMode":
@@ -12061,18 +12047,6 @@ func (config *SiteConfig_STATUS) AssignProperties_From_SiteConfig_STATUS(source 
 	// LogsDirectorySizeLimit
 	config.LogsDirectorySizeLimit = genruntime.ClonePointerToInt(source.LogsDirectorySizeLimit)
 
-	// MachineKey
-	if source.MachineKey != nil {
-		var machineKey SiteMachineKey_STATUS
-		err := machineKey.AssignProperties_From_SiteMachineKey_STATUS(source.MachineKey)
-		if err != nil {
-			return eris.Wrap(err, "calling AssignProperties_From_SiteMachineKey_STATUS() to populate field MachineKey")
-		}
-		config.MachineKey = &machineKey
-	} else {
-		config.MachineKey = nil
-	}
-
 	// ManagedPipelineMode
 	if source.ManagedPipelineMode != nil {
 		managedPipelineMode := *source.ManagedPipelineMode
@@ -12585,18 +12559,6 @@ func (config *SiteConfig_STATUS) AssignProperties_To_SiteConfig_STATUS(destinati
 
 	// LogsDirectorySizeLimit
 	destination.LogsDirectorySizeLimit = genruntime.ClonePointerToInt(config.LogsDirectorySizeLimit)
-
-	// MachineKey
-	if config.MachineKey != nil {
-		var machineKey storage.SiteMachineKey_STATUS
-		err := config.MachineKey.AssignProperties_To_SiteMachineKey_STATUS(&machineKey)
-		if err != nil {
-			return eris.Wrap(err, "calling AssignProperties_To_SiteMachineKey_STATUS() to populate field MachineKey")
-		}
-		destination.MachineKey = &machineKey
-	} else {
-		destination.MachineKey = nil
-	}
 
 	// ManagedPipelineMode
 	if config.ManagedPipelineMode != nil {
@@ -14371,7 +14333,10 @@ func (value *AzureStorageInfoValue_STATUS) AssignProperties_To_AzureStorageInfoV
 // Database connection string information.
 type ConnStringInfo struct {
 	// ConnectionString: Connection string value.
-	ConnectionString *string `json:"connectionString,omitempty"`
+	ConnectionString *string `json:"connectionString,omitempty" optionalSecretPair:"ConnectionString"`
+
+	// ConnectionStringFromSecret: Connection string value.
+	ConnectionStringFromSecret *genruntime.SecretReference `json:"connectionStringFromSecret,omitempty" optionalSecretPair:"ConnectionString"`
 
 	// Name: Name of connection string.
 	Name *string `json:"name,omitempty"`
@@ -14392,6 +14357,14 @@ func (info *ConnStringInfo) ConvertToARM(resolved genruntime.ConvertToARMResolve
 	// Set property "ConnectionString":
 	if info.ConnectionString != nil {
 		connectionString := *info.ConnectionString
+		result.ConnectionString = &connectionString
+	}
+	if info.ConnectionStringFromSecret != nil {
+		connectionStringSecret, err := resolved.ResolvedSecrets.Lookup(*info.ConnectionStringFromSecret)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property ConnectionString")
+		}
+		connectionString := connectionStringSecret
 		result.ConnectionString = &connectionString
 	}
 
@@ -14429,6 +14402,8 @@ func (info *ConnStringInfo) PopulateFromARM(owner genruntime.ArbitraryOwnerRefer
 		info.ConnectionString = &connectionString
 	}
 
+	// no assignment for property "ConnectionStringFromSecret"
+
 	// Set property "Name":
 	if typedInput.Name != nil {
 		name := *typedInput.Name
@@ -14453,6 +14428,14 @@ func (info *ConnStringInfo) AssignProperties_From_ConnStringInfo(source *storage
 	// ConnectionString
 	info.ConnectionString = genruntime.ClonePointerToString(source.ConnectionString)
 
+	// ConnectionStringFromSecret
+	if source.ConnectionStringFromSecret != nil {
+		connectionStringFromSecret := source.ConnectionStringFromSecret.Copy()
+		info.ConnectionStringFromSecret = &connectionStringFromSecret
+	} else {
+		info.ConnectionStringFromSecret = nil
+	}
+
 	// Name
 	info.Name = genruntime.ClonePointerToString(source.Name)
 
@@ -14476,6 +14459,14 @@ func (info *ConnStringInfo) AssignProperties_To_ConnStringInfo(destination *stor
 
 	// ConnectionString
 	destination.ConnectionString = genruntime.ClonePointerToString(info.ConnectionString)
+
+	// ConnectionStringFromSecret
+	if info.ConnectionStringFromSecret != nil {
+		connectionStringFromSecret := info.ConnectionStringFromSecret.Copy()
+		destination.ConnectionStringFromSecret = &connectionStringFromSecret
+	} else {
+		destination.ConnectionStringFromSecret = nil
+	}
 
 	// Name
 	destination.Name = genruntime.ClonePointerToString(info.Name)
@@ -14502,9 +14493,6 @@ func (info *ConnStringInfo) AssignProperties_To_ConnStringInfo(destination *stor
 // Initialize_From_ConnStringInfo_STATUS populates our ConnStringInfo from the provided source ConnStringInfo_STATUS
 func (info *ConnStringInfo) Initialize_From_ConnStringInfo_STATUS(source *ConnStringInfo_STATUS) error {
 
-	// ConnectionString
-	info.ConnectionString = genruntime.ClonePointerToString(source.ConnectionString)
-
 	// Name
 	info.Name = genruntime.ClonePointerToString(source.Name)
 
@@ -14522,9 +14510,6 @@ func (info *ConnStringInfo) Initialize_From_ConnStringInfo_STATUS(source *ConnSt
 
 // Database connection string information.
 type ConnStringInfo_STATUS struct {
-	// ConnectionString: Connection string value.
-	ConnectionString *string `json:"connectionString,omitempty"`
-
 	// Name: Name of connection string.
 	Name *string `json:"name,omitempty"`
 
@@ -14544,12 +14529,6 @@ func (info *ConnStringInfo_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwn
 	typedInput, ok := armInput.(arm.ConnStringInfo_STATUS)
 	if !ok {
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.ConnStringInfo_STATUS, got %T", armInput)
-	}
-
-	// Set property "ConnectionString":
-	if typedInput.ConnectionString != nil {
-		connectionString := *typedInput.ConnectionString
-		info.ConnectionString = &connectionString
 	}
 
 	// Set property "Name":
@@ -14573,9 +14552,6 @@ func (info *ConnStringInfo_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwn
 // AssignProperties_From_ConnStringInfo_STATUS populates our ConnStringInfo_STATUS from the provided source ConnStringInfo_STATUS
 func (info *ConnStringInfo_STATUS) AssignProperties_From_ConnStringInfo_STATUS(source *storage.ConnStringInfo_STATUS) error {
 
-	// ConnectionString
-	info.ConnectionString = genruntime.ClonePointerToString(source.ConnectionString)
-
 	// Name
 	info.Name = genruntime.ClonePointerToString(source.Name)
 
@@ -14596,9 +14572,6 @@ func (info *ConnStringInfo_STATUS) AssignProperties_From_ConnStringInfo_STATUS(s
 func (info *ConnStringInfo_STATUS) AssignProperties_To_ConnStringInfo_STATUS(destination *storage.ConnStringInfo_STATUS) error {
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
-
-	// ConnectionString
-	destination.ConnectionString = genruntime.ClonePointerToString(info.ConnectionString)
 
 	// Name
 	destination.Name = genruntime.ClonePointerToString(info.Name)
@@ -18432,110 +18405,6 @@ var siteLoadBalancing_STATUS_Values = map[string]SiteLoadBalancing_STATUS{
 	"requesthash":                 SiteLoadBalancing_STATUS_RequestHash,
 	"weightedroundrobin":          SiteLoadBalancing_STATUS_WeightedRoundRobin,
 	"weightedtotaltraffic":        SiteLoadBalancing_STATUS_WeightedTotalTraffic,
-}
-
-// MachineKey of an app.
-type SiteMachineKey_STATUS struct {
-	// Decryption: Algorithm used for decryption.
-	Decryption *string `json:"decryption,omitempty"`
-
-	// DecryptionKey: Decryption key.
-	DecryptionKey *string `json:"decryptionKey,omitempty"`
-
-	// Validation: MachineKey validation.
-	Validation *string `json:"validation,omitempty"`
-
-	// ValidationKey: Validation key.
-	ValidationKey *string `json:"validationKey,omitempty"`
-}
-
-var _ genruntime.FromARMConverter = &SiteMachineKey_STATUS{}
-
-// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
-func (machineKey *SiteMachineKey_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
-	return &arm.SiteMachineKey_STATUS{}
-}
-
-// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
-func (machineKey *SiteMachineKey_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
-	typedInput, ok := armInput.(arm.SiteMachineKey_STATUS)
-	if !ok {
-		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.SiteMachineKey_STATUS, got %T", armInput)
-	}
-
-	// Set property "Decryption":
-	if typedInput.Decryption != nil {
-		decryption := *typedInput.Decryption
-		machineKey.Decryption = &decryption
-	}
-
-	// Set property "DecryptionKey":
-	if typedInput.DecryptionKey != nil {
-		decryptionKey := *typedInput.DecryptionKey
-		machineKey.DecryptionKey = &decryptionKey
-	}
-
-	// Set property "Validation":
-	if typedInput.Validation != nil {
-		validation := *typedInput.Validation
-		machineKey.Validation = &validation
-	}
-
-	// Set property "ValidationKey":
-	if typedInput.ValidationKey != nil {
-		validationKey := *typedInput.ValidationKey
-		machineKey.ValidationKey = &validationKey
-	}
-
-	// No error
-	return nil
-}
-
-// AssignProperties_From_SiteMachineKey_STATUS populates our SiteMachineKey_STATUS from the provided source SiteMachineKey_STATUS
-func (machineKey *SiteMachineKey_STATUS) AssignProperties_From_SiteMachineKey_STATUS(source *storage.SiteMachineKey_STATUS) error {
-
-	// Decryption
-	machineKey.Decryption = genruntime.ClonePointerToString(source.Decryption)
-
-	// DecryptionKey
-	machineKey.DecryptionKey = genruntime.ClonePointerToString(source.DecryptionKey)
-
-	// Validation
-	machineKey.Validation = genruntime.ClonePointerToString(source.Validation)
-
-	// ValidationKey
-	machineKey.ValidationKey = genruntime.ClonePointerToString(source.ValidationKey)
-
-	// No error
-	return nil
-}
-
-// AssignProperties_To_SiteMachineKey_STATUS populates the provided destination SiteMachineKey_STATUS from our SiteMachineKey_STATUS
-func (machineKey *SiteMachineKey_STATUS) AssignProperties_To_SiteMachineKey_STATUS(destination *storage.SiteMachineKey_STATUS) error {
-	// Create a new property bag
-	propertyBag := genruntime.NewPropertyBag()
-
-	// Decryption
-	destination.Decryption = genruntime.ClonePointerToString(machineKey.Decryption)
-
-	// DecryptionKey
-	destination.DecryptionKey = genruntime.ClonePointerToString(machineKey.DecryptionKey)
-
-	// Validation
-	destination.Validation = genruntime.ClonePointerToString(machineKey.Validation)
-
-	// ValidationKey
-	destination.ValidationKey = genruntime.ClonePointerToString(machineKey.ValidationKey)
-
-	// Update the property bag
-	if len(propertyBag) > 0 {
-		destination.PropertyBag = propertyBag
-	} else {
-		destination.PropertyBag = nil
-	}
-
-	// No error
-	return nil
 }
 
 // MinTlsVersion: configures the minimum version of TLS required for SSL requests

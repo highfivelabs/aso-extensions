@@ -77,12 +77,11 @@ VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS: Object (7 pro
 ├── Id: *string
 ├── Location: *string
 ├── Name: *string
-├── Properties: *Object (14 properties)
+├── Properties: *Object (11 properties)
 │   ├── AsyncExecution: *bool
 │   ├── ErrorBlobManagedIdentity: *Object (2 properties)
 │   │   ├── ClientId: *string
 │   │   └── ObjectId: *string
-│   ├── ErrorBlobUri: *string
 │   ├── InstanceView: *Object (8 properties)
 │   │   ├── EndTime: *string
 │   │   ├── Error: *string
@@ -110,7 +109,6 @@ VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS: Object (7 pro
 │   ├── OutputBlobManagedIdentity: *Object (2 properties)
 │   │   ├── ClientId: *string
 │   │   └── ObjectId: *string
-│   ├── OutputBlobUri: *string
 │   ├── Parameters: Object (2 properties)[]
 │   │   ├── Name: *string
 │   │   └── Value: *string
@@ -118,16 +116,14 @@ VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS: Object (7 pro
 │   │   ├── Name: *string
 │   │   └── Value: *string
 │   ├── ProvisioningState: *string
-│   ├── RunAsPassword: *string
 │   ├── RunAsUser: *string
-│   ├── Source: *Object (6 properties)
+│   ├── Source: *Object (5 properties)
 │   │   ├── CommandId: *string
 │   │   ├── GalleryScriptReferenceId: *string
 │   │   ├── Script: *string
 │   │   ├── ScriptShell: *Enum (2 values)
 │   │   │   ├── "Default"
 │   │   │   └── "Powershell7"
-│   │   ├── ScriptUri: *string
 │   │   └── ScriptUriManagedIdentity: *Object (2 properties)
 │   │       ├── ClientId: *string
 │   │       └── ObjectId: *string
@@ -191,12 +187,11 @@ VirtualMachineScaleSetsVirtualMachinesRunCommand_STATUS: Object (7 properties)
 ├── Id: *string
 ├── Location: *string
 ├── Name: *string
-├── Properties: *Object (14 properties)
+├── Properties: *Object (11 properties)
 │   ├── AsyncExecution: *bool
 │   ├── ErrorBlobManagedIdentity: *Object (2 properties)
 │   │   ├── ClientId: *string
 │   │   └── ObjectId: *string
-│   ├── ErrorBlobUri: *string
 │   ├── InstanceView: *Object (8 properties)
 │   │   ├── EndTime: *string
 │   │   ├── Error: *string
@@ -224,7 +219,6 @@ VirtualMachineScaleSetsVirtualMachinesRunCommand_STATUS: Object (7 properties)
 │   ├── OutputBlobManagedIdentity: *Object (2 properties)
 │   │   ├── ClientId: *string
 │   │   └── ObjectId: *string
-│   ├── OutputBlobUri: *string
 │   ├── Parameters: Object (2 properties)[]
 │   │   ├── Name: *string
 │   │   └── Value: *string
@@ -232,16 +226,14 @@ VirtualMachineScaleSetsVirtualMachinesRunCommand_STATUS: Object (7 properties)
 │   │   ├── Name: *string
 │   │   └── Value: *string
 │   ├── ProvisioningState: *string
-│   ├── RunAsPassword: *string
 │   ├── RunAsUser: *string
-│   ├── Source: *Object (6 properties)
+│   ├── Source: *Object (5 properties)
 │   │   ├── CommandId: *string
 │   │   ├── GalleryScriptReferenceId: *string
 │   │   ├── Script: *string
 │   │   ├── ScriptShell: *Enum (2 values)
 │   │   │   ├── "Default"
 │   │   │   └── "Powershell7"
-│   │   ├── ScriptUri: *string
 │   │   └── ScriptUriManagedIdentity: *Object (2 properties)
 │   │       ├── ClientId: *string
 │   │       └── ObjectId: *string
@@ -305,12 +297,11 @@ VirtualMachinesDiagnosticRunCommand_STATUS: Object (7 properties)
 ├── Id: *string
 ├── Location: *string
 ├── Name: *string
-├── Properties: *Object (14 properties)
+├── Properties: *Object (11 properties)
 │   ├── AsyncExecution: *bool
 │   ├── ErrorBlobManagedIdentity: *Object (2 properties)
 │   │   ├── ClientId: *string
 │   │   └── ObjectId: *string
-│   ├── ErrorBlobUri: *string
 │   ├── InstanceView: *Object (8 properties)
 │   │   ├── EndTime: *string
 │   │   ├── Error: *string
@@ -338,7 +329,6 @@ VirtualMachinesDiagnosticRunCommand_STATUS: Object (7 properties)
 │   ├── OutputBlobManagedIdentity: *Object (2 properties)
 │   │   ├── ClientId: *string
 │   │   └── ObjectId: *string
-│   ├── OutputBlobUri: *string
 │   ├── Parameters: Object (2 properties)[]
 │   │   ├── Name: *string
 │   │   └── Value: *string
@@ -346,16 +336,14 @@ VirtualMachinesDiagnosticRunCommand_STATUS: Object (7 properties)
 │   │   ├── Name: *string
 │   │   └── Value: *string
 │   ├── ProvisioningState: *string
-│   ├── RunAsPassword: *string
 │   ├── RunAsUser: *string
-│   ├── Source: *Object (6 properties)
+│   ├── Source: *Object (5 properties)
 │   │   ├── CommandId: *string
 │   │   ├── GalleryScriptReferenceId: *string
 │   │   ├── Script: *string
 │   │   ├── ScriptShell: *Enum (2 values)
 │   │   │   ├── "Default"
 │   │   │   └── "Powershell7"
-│   │   ├── ScriptUri: *string
 │   │   └── ScriptUriManagedIdentity: *Object (2 properties)
 │   │       ├── ClientId: *string
 │   │       └── ObjectId: *string

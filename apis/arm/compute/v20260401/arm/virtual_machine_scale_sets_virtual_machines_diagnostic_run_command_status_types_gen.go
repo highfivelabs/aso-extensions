@@ -40,11 +40,6 @@ type VirtualMachineRunCommandProperties_STATUS struct {
 	// https://aka.ms/RunCommandManaged
 	ErrorBlobManagedIdentity *RunCommandManagedIdentity_STATUS `json:"errorBlobManagedIdentity,omitempty"`
 
-	// ErrorBlobUri: Specifies the Azure storage blob where script error stream will be uploaded. Use a SAS URI with read,
-	// append, create, write access OR use managed identity to provide the VM access to the blob. Refer
-	// errorBlobManagedIdentity parameter.
-	ErrorBlobUri *string `json:"errorBlobUri,omitempty"`
-
 	// InstanceView: The virtual machine run command instance view.
 	InstanceView *VirtualMachineRunCommandInstanceView_STATUS `json:"instanceView,omitempty"`
 
@@ -54,11 +49,6 @@ type VirtualMachineRunCommandProperties_STATUS struct {
 	// identity. For more info on managed identity and Run Command, refer https://aka.ms/ManagedIdentity and
 	// https://aka.ms/RunCommandManaged
 	OutputBlobManagedIdentity *RunCommandManagedIdentity_STATUS `json:"outputBlobManagedIdentity,omitempty"`
-
-	// OutputBlobUri: Specifies the Azure storage blob where script output stream will be uploaded. Use a SAS URI with read,
-	// append, create, write access OR use managed identity to provide the VM access to the blob. Refer
-	// outputBlobManagedIdentity parameter.
-	OutputBlobUri *string `json:"outputBlobUri,omitempty"`
 
 	// Parameters: The parameters used by the script.
 	Parameters []RunCommandInputParameter_STATUS `json:"parameters,omitempty"`
@@ -73,9 +63,6 @@ type VirtualMachineRunCommandProperties_STATUS struct {
 	// view of run command in case of script failures to see executionMessage, output, error:
 	// https://aka.ms/runcommandmanaged#get-execution-status-and-results
 	ProvisioningState *string `json:"provisioningState,omitempty"`
-
-	// RunAsPassword: Specifies the user account password on the VM when executing the run command.
-	RunAsPassword *string `json:"runAsPassword,omitempty"`
 
 	// RunAsUser: Specifies the user account on the VM when executing the run command.
 	RunAsUser *string `json:"runAsUser,omitempty"`
@@ -163,10 +150,6 @@ type VirtualMachineRunCommandScriptSource_STATUS struct {
 	// extension. Currently supported only for Windows VMs, script uses Powershell 7 when specified. Powershell 7 must be
 	// already installed on the machine to use Powershell7 parameter value.
 	ScriptShell *ScriptShellTypes_STATUS `json:"scriptShell,omitempty"`
-
-	// ScriptUri: Specifies the script download location. It can be either SAS URI of an Azure storage blob with read access or
-	// public URI.
-	ScriptUri *string `json:"scriptUri,omitempty"`
 
 	// ScriptUriManagedIdentity: User-assigned managed identity that has access to scriptUri in case of Azure storage blob. Use
 	// an empty object in case of system-assigned identity. Make sure the Azure storage blob exists, and managed identity has

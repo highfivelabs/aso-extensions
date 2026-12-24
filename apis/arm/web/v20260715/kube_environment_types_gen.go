@@ -2344,9 +2344,6 @@ func (configuration *ContainerAppsConfiguration) Initialize_From_ContainerAppsCo
 		configuration.ControlPlaneSubnetResourceReference = nil
 	}
 
-	// DaprAIInstrumentationKey
-	configuration.DaprAIInstrumentationKey = genruntime.ClonePointerToString(source.DaprAIInstrumentationKey)
-
 	// DockerBridgeCidr
 	configuration.DockerBridgeCidr = genruntime.ClonePointerToString(source.DockerBridgeCidr)
 
@@ -2370,10 +2367,6 @@ type ContainerAppsConfiguration_STATUS struct {
 	// in the same VNET as the subnet defined in appSubnetResourceId. Must not overlap with the IP range defined in
 	// platformReservedCidr, if defined.
 	ControlPlaneSubnetResourceId *string `json:"controlPlaneSubnetResourceId,omitempty"`
-
-	// DaprAIInstrumentationKey: Azure Monitor instrumentation key used by Dapr to export Service to Service communication
-	// telemetry
-	DaprAIInstrumentationKey *string `json:"daprAIInstrumentationKey,omitempty"`
 
 	// DockerBridgeCidr: CIDR notation IP range assigned to the Docker bridge network. It must not overlap with any Subnet IP
 	// ranges or the IP range defined in platformReservedCidr, if defined.
@@ -2414,12 +2407,6 @@ func (configuration *ContainerAppsConfiguration_STATUS) PopulateFromARM(owner ge
 		configuration.ControlPlaneSubnetResourceId = &controlPlaneSubnetResourceId
 	}
 
-	// Set property "DaprAIInstrumentationKey":
-	if typedInput.DaprAIInstrumentationKey != nil {
-		daprAIInstrumentationKey := *typedInput.DaprAIInstrumentationKey
-		configuration.DaprAIInstrumentationKey = &daprAIInstrumentationKey
-	}
-
 	// Set property "DockerBridgeCidr":
 	if typedInput.DockerBridgeCidr != nil {
 		dockerBridgeCidr := *typedInput.DockerBridgeCidr
@@ -2451,9 +2438,6 @@ func (configuration *ContainerAppsConfiguration_STATUS) AssignProperties_From_Co
 	// ControlPlaneSubnetResourceId
 	configuration.ControlPlaneSubnetResourceId = genruntime.ClonePointerToString(source.ControlPlaneSubnetResourceId)
 
-	// DaprAIInstrumentationKey
-	configuration.DaprAIInstrumentationKey = genruntime.ClonePointerToString(source.DaprAIInstrumentationKey)
-
 	// DockerBridgeCidr
 	configuration.DockerBridgeCidr = genruntime.ClonePointerToString(source.DockerBridgeCidr)
 
@@ -2477,9 +2461,6 @@ func (configuration *ContainerAppsConfiguration_STATUS) AssignProperties_To_Cont
 
 	// ControlPlaneSubnetResourceId
 	destination.ControlPlaneSubnetResourceId = genruntime.ClonePointerToString(configuration.ControlPlaneSubnetResourceId)
-
-	// DaprAIInstrumentationKey
-	destination.DaprAIInstrumentationKey = genruntime.ClonePointerToString(configuration.DaprAIInstrumentationKey)
 
 	// DockerBridgeCidr
 	destination.DockerBridgeCidr = genruntime.ClonePointerToString(configuration.DockerBridgeCidr)

@@ -1366,13 +1366,6 @@ func (in *AutomationAccountsConnection_STATUS) DeepCopyInto(out *AutomationAccou
 		*out = new(string)
 		**out = **in
 	}
-	if in.FieldDefinitionValues != nil {
-		in, out := &in.FieldDefinitionValues, &out.FieldDefinitionValues
-		*out = make(map[string]string, len(*in))
-		for key, val := range *in {
-			(*out)[key] = val
-		}
-	}
 	if in.Id != nil {
 		in, out := &in.Id, &out.Id
 		*out = new(string)
@@ -5937,11 +5930,6 @@ func (in *AutomationAccountsWebhook_STATUS) DeepCopyInto(out *AutomationAccounts
 	}
 	if in.Type != nil {
 		in, out := &in.Type, &out.Type
-		*out = new(string)
-		**out = **in
-	}
-	if in.Uri != nil {
-		in, out := &in.Uri, &out.Uri
 		*out = new(string)
 		**out = **in
 	}

@@ -234,13 +234,12 @@ AutomationAccountsConnection: Resource
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   └── Owner: *genruntime.KnownResourceReference
-└── Status: Object (10 properties)
+└── Status: Object (9 properties)
     ├── Conditions: conditions.Condition[]
     ├── ConnectionType: *Object (1 property)
     │   └── Name: *string
     ├── CreationTime: *string
     ├── Description: *string
-    ├── FieldDefinitionValues: map[string]string
     ├── Id: *string
     ├── LastModifiedTime: *string
     ├── Name: *string
@@ -1473,7 +1472,7 @@ AutomationAccountsWebhook: Resource
 │   ├── Runbook: *Object (1 property)
 │   │   └── Name: *string
 │   └── Uri: *genruntime.SecretReference
-└── Status: Object (16 properties)
+└── Status: Object (15 properties)
     ├── Conditions: conditions.Condition[]
     ├── CreationTime: *string
     ├── Description: *string
@@ -1503,6 +1502,5 @@ AutomationAccountsWebhook: Resource
     │       ├── "Key"
     │       ├── "ManagedIdentity"
     │       └── "User"
-    ├── Type: *string
-    └── Uri: *string
+    └── Type: *string
 

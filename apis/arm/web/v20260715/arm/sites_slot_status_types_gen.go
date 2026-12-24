@@ -665,9 +665,6 @@ type SiteConfig_STATUS struct {
 	// LogsDirectorySizeLimit: HTTP logs directory size limit.
 	LogsDirectorySizeLimit *int `json:"logsDirectorySizeLimit,omitempty"`
 
-	// MachineKey: Site MachineKey.
-	MachineKey *SiteMachineKey_STATUS `json:"machineKey,omitempty"`
-
 	// ManagedPipelineMode: Managed pipeline mode.
 	ManagedPipelineMode *ManagedPipelineMode_STATUS `json:"managedPipelineMode,omitempty"`
 
@@ -882,9 +879,6 @@ type AzureStorageInfoValue_STATUS struct {
 
 // Database connection string information.
 type ConnStringInfo_STATUS struct {
-	// ConnectionString: Connection string value.
-	ConnectionString *string `json:"connectionString,omitempty"`
-
 	// Name: Name of connection string.
 	Name *string `json:"name,omitempty"`
 
@@ -1207,21 +1201,6 @@ var siteLoadBalancing_STATUS_Values = map[string]SiteLoadBalancing_STATUS{
 	"requesthash":                 SiteLoadBalancing_STATUS_RequestHash,
 	"weightedroundrobin":          SiteLoadBalancing_STATUS_WeightedRoundRobin,
 	"weightedtotaltraffic":        SiteLoadBalancing_STATUS_WeightedTotalTraffic,
-}
-
-// MachineKey of an app.
-type SiteMachineKey_STATUS struct {
-	// Decryption: Algorithm used for decryption.
-	Decryption *string `json:"decryption,omitempty"`
-
-	// DecryptionKey: Decryption key.
-	DecryptionKey *string `json:"decryptionKey,omitempty"`
-
-	// Validation: MachineKey validation.
-	Validation *string `json:"validation,omitempty"`
-
-	// ValidationKey: Validation key.
-	ValidationKey *string `json:"validationKey,omitempty"`
 }
 
 // MinTlsVersion: configures the minimum version of TLS required for SSL requests

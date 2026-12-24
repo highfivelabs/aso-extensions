@@ -648,7 +648,6 @@ func ServerGroupsv2PrivateEndpointConnection_SpecGenerator() gopter.Gen {
 func AddIndependentPropertyGeneratorsForServerGroupsv2PrivateEndpointConnection_Spec(gens map[string]gopter.Gen) {
 	gens["AzureName"] = gen.AlphaString()
 	gens["OriginalVersion"] = gen.AlphaString()
-	gens["ProvisioningState"] = gen.PtrOf(gen.AlphaString())
 }
 
 // AddRelatedPropertyGeneratorsForServerGroupsv2PrivateEndpointConnection_Spec is a factory method for creating gopter generators

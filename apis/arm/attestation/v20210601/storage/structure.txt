@@ -62,7 +62,7 @@ AttestationProvider: Resource
 
 AttestationProvidersPrivateEndpointConnection: Resource
 ├── Owner: attestation/v20210601.AttestationProvider
-├── Spec: Object (7 properties)
+├── Spec: Object (6 properties)
 │   ├── AzureName: string
 │   ├── OperatorSpec: *Object (3 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
@@ -75,8 +75,7 @@ AttestationProvidersPrivateEndpointConnection: Resource
 │   │   ├── Description: *string
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   └── Status: *string
-│   ├── PropertyBag: genruntime.PropertyBag
-│   └── ProvisioningState: *string
+│   └── PropertyBag: genruntime.PropertyBag
 └── Status: Object (9 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string

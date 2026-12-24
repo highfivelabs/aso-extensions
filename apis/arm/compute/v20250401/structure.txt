@@ -583,11 +583,10 @@ RestorePointCollectionsRestorePoint: Resource
     │   │   └── "V2"
     │   ├── LicenseType: *string
     │   ├── Location: *string
-    │   ├── OsProfile: *Object (8 properties)
+    │   ├── OsProfile: *Object (7 properties)
     │   │   ├── AdminUsername: *string
     │   │   ├── AllowExtensionOperations: *bool
     │   │   ├── ComputerName: *string
-    │   │   ├── CustomData: *string
     │   │   ├── LinuxConfiguration: *Object (5 properties)
     │   │   │   ├── DisablePasswordAuthentication: *bool
     │   │   │   ├── EnableVMAgentPlatformUpdates: *bool
@@ -973,12 +972,13 @@ VirtualMachine: Resource
 │   ├── OperatorSpec: *Object (2 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   └── SecretExpressions: *core.DestinationExpression[]
-│   ├── OsProfile: *Object (9 properties)
+│   ├── OsProfile: *Object (10 properties)
 │   │   ├── AdminPassword: *genruntime.SecretReference
 │   │   ├── AdminUsername: *string
 │   │   ├── AllowExtensionOperations: *bool
 │   │   ├── ComputerName: *string
 │   │   ├── CustomData: *string
+│   │   ├── CustomDataFromSecret: *genruntime.SecretReference
 │   │   ├── LinuxConfiguration: *Object (5 properties)
 │   │   │   ├── DisablePasswordAuthentication: *bool
 │   │   │   ├── EnableVMAgentPlatformUpdates: *bool
@@ -1725,11 +1725,10 @@ VirtualMachine: Resource
     │       │   └── "Detach"
     │       ├── Id: *string
     │       └── Primary: *bool
-    ├── OsProfile: *Object (8 properties)
+    ├── OsProfile: *Object (7 properties)
     │   ├── AdminUsername: *string
     │   ├── AllowExtensionOperations: *bool
     │   ├── ComputerName: *string
-    │   ├── CustomData: *string
     │   ├── LinuxConfiguration: *Object (5 properties)
     │   │   ├── DisablePasswordAuthentication: *bool
     │   │   ├── EnableVMAgentPlatformUpdates: *bool

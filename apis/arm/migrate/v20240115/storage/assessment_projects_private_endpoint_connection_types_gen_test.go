@@ -240,7 +240,6 @@ func AssessmentProjectsPrivateEndpointConnection_SpecGenerator() *rapid.Generato
 	genString := rapid.String()
 	operatorSpec := rapid.Ptr(AssessmentProjectsPrivateEndpointConnectionOperatorSpecGenerator(), true)
 	privateLinkServiceConnectionState := rapid.Ptr(PrivateLinkServiceConnectionStateGenerator(), true)
-	provisioningState := rapid.Ptr(rapid.String(), true)
 
 	assessmentProjectsPrivateEndpointConnection_SpecGenerator = rapid.Custom(func(t *rapid.T) AssessmentProjectsPrivateEndpointConnection_Spec {
 		var result AssessmentProjectsPrivateEndpointConnection_Spec
@@ -248,7 +247,6 @@ func AssessmentProjectsPrivateEndpointConnection_SpecGenerator() *rapid.Generato
 		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
 		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
 		result.PrivateLinkServiceConnectionState = privateLinkServiceConnectionState.Draw(t, "PrivateLinkServiceConnectionState")
-		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
 		return result
 	})
 

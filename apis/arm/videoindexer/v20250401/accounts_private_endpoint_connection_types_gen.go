@@ -270,9 +270,6 @@ type AccountsPrivateEndpointConnection_Spec struct {
 	// PrivateLinkServiceConnectionState: A collection of information about the state of the connection between service
 	// consumer and provider.
 	PrivateLinkServiceConnectionState *PrivateLinkServiceConnectionState `json:"privateLinkServiceConnectionState,omitempty"`
-
-	// ProvisioningState: The provisioning state of the private endpoint connection resource.
-	ProvisioningState *PrivateEndpointConnectionProvisioningState `json:"provisioningState,omitempty"`
 }
 
 var _ genruntime.ARMTransformer = &AccountsPrivateEndpointConnection_Spec{}
@@ -288,7 +285,7 @@ func (connection *AccountsPrivateEndpointConnection_Spec) ConvertToARM(resolved 
 	result.Name = resolved.Name
 
 	// Set property "Properties":
-	if connection.PrivateLinkServiceConnectionState != nil || connection.ProvisioningState != nil {
+	if connection.PrivateLinkServiceConnectionState != nil {
 		result.Properties = &arm.PrivateEndpointConnectionProperties{}
 	}
 	if connection.PrivateLinkServiceConnectionState != nil {
@@ -298,12 +295,6 @@ func (connection *AccountsPrivateEndpointConnection_Spec) ConvertToARM(resolved 
 		}
 		privateLinkServiceConnectionState := *privateLinkServiceConnectionState_ARM.(*arm.PrivateLinkServiceConnectionState)
 		result.Properties.PrivateLinkServiceConnectionState = &privateLinkServiceConnectionState
-	}
-	if connection.ProvisioningState != nil {
-		var temp string
-		temp = string(*connection.ProvisioningState)
-		provisioningState := arm.PrivateEndpointConnectionProvisioningState(temp)
-		result.Properties.ProvisioningState = &provisioningState
 	}
 	return result, nil
 }
@@ -342,17 +333,6 @@ func (connection *AccountsPrivateEndpointConnection_Spec) PopulateFromARM(owner 
 			}
 			privateLinkServiceConnectionState := privateLinkServiceConnectionState1
 			connection.PrivateLinkServiceConnectionState = &privateLinkServiceConnectionState
-		}
-	}
-
-	// Set property "ProvisioningState":
-	// copying flattened property:
-	if typedInput.Properties != nil {
-		if typedInput.Properties.ProvisioningState != nil {
-			var temp string
-			temp = string(*typedInput.Properties.ProvisioningState)
-			provisioningState := PrivateEndpointConnectionProvisioningState(temp)
-			connection.ProvisioningState = &provisioningState
 		}
 	}
 
@@ -448,15 +428,6 @@ func (connection *AccountsPrivateEndpointConnection_Spec) AssignProperties_From_
 		connection.PrivateLinkServiceConnectionState = nil
 	}
 
-	// ProvisioningState
-	if source.ProvisioningState != nil {
-		provisioningState := *source.ProvisioningState
-		provisioningStateTemp := genruntime.ToEnum(provisioningState, privateEndpointConnectionProvisioningState_Values)
-		connection.ProvisioningState = &provisioningStateTemp
-	} else {
-		connection.ProvisioningState = nil
-	}
-
 	// No error
 	return nil
 }
@@ -504,14 +475,6 @@ func (connection *AccountsPrivateEndpointConnection_Spec) AssignProperties_To_Ac
 		destination.PrivateLinkServiceConnectionState = nil
 	}
 
-	// ProvisioningState
-	if connection.ProvisioningState != nil {
-		provisioningState := string(*connection.ProvisioningState)
-		destination.ProvisioningState = &provisioningState
-	} else {
-		destination.ProvisioningState = nil
-	}
-
 	// Update the property bag
 	if len(propertyBag) > 0 {
 		destination.PropertyBag = propertyBag
@@ -536,14 +499,6 @@ func (connection *AccountsPrivateEndpointConnection_Spec) Initialize_From_Accoun
 		connection.PrivateLinkServiceConnectionState = &privateLinkServiceConnectionState
 	} else {
 		connection.PrivateLinkServiceConnectionState = nil
-	}
-
-	// ProvisioningState
-	if source.ProvisioningState != nil {
-		provisioningState := genruntime.ToEnum(string(*source.ProvisioningState), privateEndpointConnectionProvisioningState_Values)
-		connection.ProvisioningState = &provisioningState
-	} else {
-		connection.ProvisioningState = nil
 	}
 
 	// No error
@@ -1032,25 +987,6 @@ func (endpoint *PrivateEndpoint_STATUS) AssignProperties_To_PrivateEndpoint_STAT
 
 	// No error
 	return nil
-}
-
-// The current provisioning state.
-// +kubebuilder:validation:Enum={"Creating","Deleting","Failed","Succeeded"}
-type PrivateEndpointConnectionProvisioningState string
-
-const (
-	PrivateEndpointConnectionProvisioningState_Creating  = PrivateEndpointConnectionProvisioningState("Creating")
-	PrivateEndpointConnectionProvisioningState_Deleting  = PrivateEndpointConnectionProvisioningState("Deleting")
-	PrivateEndpointConnectionProvisioningState_Failed    = PrivateEndpointConnectionProvisioningState("Failed")
-	PrivateEndpointConnectionProvisioningState_Succeeded = PrivateEndpointConnectionProvisioningState("Succeeded")
-)
-
-// Mapping from string to PrivateEndpointConnectionProvisioningState
-var privateEndpointConnectionProvisioningState_Values = map[string]PrivateEndpointConnectionProvisioningState{
-	"creating":  PrivateEndpointConnectionProvisioningState_Creating,
-	"deleting":  PrivateEndpointConnectionProvisioningState_Deleting,
-	"failed":    PrivateEndpointConnectionProvisioningState_Failed,
-	"succeeded": PrivateEndpointConnectionProvisioningState_Succeeded,
 }
 
 // The current provisioning state.

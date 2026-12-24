@@ -575,6 +575,17 @@ spec:
           rule: '!has(oldSelf.spec) || !has(oldSelf.spec.azureName) || size(oldSelf.spec.azureName)
             == 0 || (has(self.spec) && has(self.spec.azureName) && self.spec.azureName
             == oldSelf.spec.azureName)'
+        - fieldPath: .spec
+          message: 'operatorSpec.location is required: it is part of the ARM ID'
+          reason: FieldValueRequired
+          rule: has(self.spec.operatorSpec) && has(self.spec.operatorSpec.location)
+        - fieldPath: .spec
+          message: 'operatorSpec.location cannot be changed or removed: it is part
+            of the ARM ID; delete the object and create it again'
+          reason: FieldValueForbidden
+          rule: '!(has(oldSelf.spec.operatorSpec) && has(oldSelf.spec.operatorSpec.location))
+            || (has(self.spec.operatorSpec) && has(self.spec.operatorSpec.location)
+            && self.spec.operatorSpec.location == oldSelf.spec.operatorSpec.location)'
     served: true
     storage: true
     subresources:

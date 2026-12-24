@@ -111,7 +111,6 @@ func AddIndependentPropertyGeneratorsForCertificateProperties_STATUS(gens map[st
 		KeyVaultSecretStatus_STATUS_Unknown,
 		KeyVaultSecretStatus_STATUS_UnknownError,
 		KeyVaultSecretStatus_STATUS_WaitingOnCertificateOrder))
-	gens["Password"] = gen.PtrOf(gen.AlphaString())
 	gens["PublicKeyHash"] = gen.PtrOf(gen.AlphaString())
 	gens["SelfLink"] = gen.PtrOf(gen.AlphaString())
 	gens["ServerFarmId"] = gen.PtrOf(gen.AlphaString())

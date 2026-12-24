@@ -63,7 +63,7 @@ StorageSyncService: Resource
 
 StorageSyncServicesPrivateEndpointConnection: Resource
 ├── Owner: storagesync/v20251201.StorageSyncService
-├── Spec: Object (7 properties)
+├── Spec: Object (6 properties)
 │   ├── AzureName: string
 │   ├── OperatorSpec: *Object (3 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
@@ -76,8 +76,7 @@ StorageSyncServicesPrivateEndpointConnection: Resource
 │   │   ├── Description: *string
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   └── Status: *string
-│   ├── PropertyBag: genruntime.PropertyBag
-│   └── ProvisioningState: *string
+│   └── PropertyBag: genruntime.PropertyBag
 └── Status: Object (10 properties)
     ├── Conditions: conditions.Condition[]
     ├── GroupIds: string[]

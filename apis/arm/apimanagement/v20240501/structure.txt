@@ -2593,9 +2593,8 @@ WorkspaceLogger: Resource
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── Owner: *genruntime.KnownResourceReference
 │   └── ResourceReference: *genruntime.ResourceReference
-└── Status: Object (9 properties)
+└── Status: Object (8 properties)
     ├── Conditions: conditions.Condition[]
-    ├── Credentials: map[string]string
     ├── Description: *string
     ├── Id: *string
     ├── IsBuffered: *bool

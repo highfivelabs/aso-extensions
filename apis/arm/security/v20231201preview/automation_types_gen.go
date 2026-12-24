@@ -2421,7 +2421,10 @@ type AutomationActionEventHub struct {
 	ActionType *AutomationActionEventHub_ActionType `json:"actionType,omitempty"`
 
 	// ConnectionString: The target Event Hub connection string (it will not be included in any response).
-	ConnectionString *string `json:"connectionString,omitempty"`
+	ConnectionString *string `json:"connectionString,omitempty" optionalSecretPair:"ConnectionString"`
+
+	// ConnectionStringFromSecret: The target Event Hub connection string (it will not be included in any response).
+	ConnectionStringFromSecret *genruntime.SecretReference `json:"connectionStringFromSecret,omitempty" optionalSecretPair:"ConnectionString"`
 
 	// EventHubResourceReference: The target Event Hub Azure Resource ID.
 	EventHubResourceReference *genruntime.ResourceReference `armReference:"EventHubResourceId" json:"eventHubResourceReference,omitempty"`
@@ -2451,6 +2454,14 @@ func (eventHub *AutomationActionEventHub) ConvertToARM(resolved genruntime.Conve
 	// Set property "ConnectionString":
 	if eventHub.ConnectionString != nil {
 		connectionString := *eventHub.ConnectionString
+		result.ConnectionString = &connectionString
+	}
+	if eventHub.ConnectionStringFromSecret != nil {
+		connectionStringSecret, err := resolved.ResolvedSecrets.Lookup(*eventHub.ConnectionStringFromSecret)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property ConnectionString")
+		}
+		connectionString := connectionStringSecret
 		result.ConnectionString = &connectionString
 	}
 
@@ -2497,6 +2508,8 @@ func (eventHub *AutomationActionEventHub) PopulateFromARM(owner genruntime.Arbit
 		eventHub.ConnectionString = &connectionString
 	}
 
+	// no assignment for property "ConnectionStringFromSecret"
+
 	// no assignment for property "EventHubResourceReference"
 
 	// Set property "IsTrustedServiceEnabled":
@@ -2523,6 +2536,14 @@ func (eventHub *AutomationActionEventHub) AssignProperties_From_AutomationAction
 
 	// ConnectionString
 	eventHub.ConnectionString = genruntime.ClonePointerToString(source.ConnectionString)
+
+	// ConnectionStringFromSecret
+	if source.ConnectionStringFromSecret != nil {
+		connectionStringFromSecret := source.ConnectionStringFromSecret.Copy()
+		eventHub.ConnectionStringFromSecret = &connectionStringFromSecret
+	} else {
+		eventHub.ConnectionStringFromSecret = nil
+	}
 
 	// EventHubResourceReference
 	if source.EventHubResourceReference != nil {
@@ -2559,6 +2580,14 @@ func (eventHub *AutomationActionEventHub) AssignProperties_To_AutomationActionEv
 
 	// ConnectionString
 	destination.ConnectionString = genruntime.ClonePointerToString(eventHub.ConnectionString)
+
+	// ConnectionStringFromSecret
+	if eventHub.ConnectionStringFromSecret != nil {
+		connectionStringFromSecret := eventHub.ConnectionStringFromSecret.Copy()
+		destination.ConnectionStringFromSecret = &connectionStringFromSecret
+	} else {
+		destination.ConnectionStringFromSecret = nil
+	}
 
 	// EventHubResourceReference
 	if eventHub.EventHubResourceReference != nil {
@@ -2598,9 +2627,6 @@ func (eventHub *AutomationActionEventHub) Initialize_From_AutomationActionEventH
 		eventHub.ActionType = nil
 	}
 
-	// ConnectionString
-	eventHub.ConnectionString = genruntime.ClonePointerToString(source.ConnectionString)
-
 	// EventHubResourceReference
 	if source.EventHubResourceId != nil {
 		eventHubResourceReference := genruntime.CreateResourceReferenceFromARMID(*source.EventHubResourceId)
@@ -2624,9 +2650,6 @@ func (eventHub *AutomationActionEventHub) Initialize_From_AutomationActionEventH
 type AutomationActionEventHub_STATUS struct {
 	// ActionType: The type of the action that will be triggered by the Automation
 	ActionType *AutomationActionEventHub_ActionType_STATUS `json:"actionType,omitempty"`
-
-	// ConnectionString: The target Event Hub connection string (it will not be included in any response).
-	ConnectionString *string `json:"connectionString,omitempty"`
 
 	// EventHubResourceId: The target Event Hub Azure Resource ID.
 	EventHubResourceId *string `json:"eventHubResourceId,omitempty"`
@@ -2658,12 +2681,6 @@ func (eventHub *AutomationActionEventHub_STATUS) PopulateFromARM(owner genruntim
 	temp1 = string(typedInput.ActionType)
 	temp = AutomationActionEventHub_ActionType_STATUS(temp1)
 	eventHub.ActionType = &temp
-
-	// Set property "ConnectionString":
-	if typedInput.ConnectionString != nil {
-		connectionString := *typedInput.ConnectionString
-		eventHub.ConnectionString = &connectionString
-	}
 
 	// Set property "EventHubResourceId":
 	if typedInput.EventHubResourceId != nil {
@@ -2699,9 +2716,6 @@ func (eventHub *AutomationActionEventHub_STATUS) AssignProperties_From_Automatio
 		eventHub.ActionType = nil
 	}
 
-	// ConnectionString
-	eventHub.ConnectionString = genruntime.ClonePointerToString(source.ConnectionString)
-
 	// EventHubResourceId
 	eventHub.EventHubResourceId = genruntime.ClonePointerToString(source.EventHubResourceId)
 
@@ -2732,9 +2746,6 @@ func (eventHub *AutomationActionEventHub_STATUS) AssignProperties_To_AutomationA
 	} else {
 		destination.ActionType = nil
 	}
-
-	// ConnectionString
-	destination.ConnectionString = genruntime.ClonePointerToString(eventHub.ConnectionString)
 
 	// EventHubResourceId
 	destination.EventHubResourceId = genruntime.ClonePointerToString(eventHub.EventHubResourceId)

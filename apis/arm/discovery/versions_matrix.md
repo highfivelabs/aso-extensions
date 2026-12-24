@@ -38,7 +38,6 @@
 | NodePoolProperties_ScaleSetPriority_STATUS                     | v20260601 |
 | PrivateEndpointConnectionProperties                            | v20260601 |
 | PrivateEndpointConnectionProperties_STATUS                     | v20260601 |
-| PrivateEndpointConnectionProvisioningState                     | v20260601 |
 | PrivateEndpointConnectionProvisioningState_STATUS              | v20260601 |
 | PrivateEndpointConnection_STATUS_Bookshelf_SubResourceEmbedded | v20260601 |
 | PrivateEndpointConnection_STATUS_Workspace_SubResourceEmbedded | v20260601 |

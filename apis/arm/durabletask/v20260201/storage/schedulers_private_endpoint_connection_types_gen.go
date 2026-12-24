@@ -186,7 +186,6 @@ type SchedulersPrivateEndpointConnection_Spec struct {
 	Owner                             *genruntime.KnownResourceReference `group:"durabletask.azure.hfl.dev" json:"owner,omitempty" kind:"Scheduler"`
 	PrivateLinkServiceConnectionState *PrivateLinkServiceConnectionState `json:"privateLinkServiceConnectionState,omitempty"`
 	PropertyBag                       genruntime.PropertyBag             `json:"$propertyBag,omitempty"`
-	ProvisioningState                 *string                            `json:"provisioningState,omitempty"`
 }
 
 var _ genruntime.ConvertibleSpec = &SchedulersPrivateEndpointConnection_Spec{}

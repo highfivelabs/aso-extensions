@@ -915,30 +915,16 @@ func RunJSONSerializationTestForScriptSource_STATUS(subject ScriptSource_STATUS)
 var scriptSource_STATUSGenerator gopter.Gen
 
 // ScriptSource_STATUSGenerator returns a generator of ScriptSource_STATUS instances for property testing.
-// We first initialize scriptSource_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
 func ScriptSource_STATUSGenerator() gopter.Gen {
 	if scriptSource_STATUSGenerator != nil {
 		return scriptSource_STATUSGenerator
 	}
 
 	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForScriptSource_STATUS(generators)
-	scriptSource_STATUSGenerator = gen.Struct(reflect.TypeOf(ScriptSource_STATUS{}), generators)
-
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForScriptSource_STATUS(generators)
 	AddRelatedPropertyGeneratorsForScriptSource_STATUS(generators)
 	scriptSource_STATUSGenerator = gen.Struct(reflect.TypeOf(ScriptSource_STATUS{}), generators)
 
 	return scriptSource_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForScriptSource_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForScriptSource_STATUS(gens map[string]gopter.Gen) {
-	gens["ScriptLink"] = gen.PtrOf(gen.AlphaString())
 }
 
 // AddRelatedPropertyGeneratorsForScriptSource_STATUS is a factory method for creating gopter generators

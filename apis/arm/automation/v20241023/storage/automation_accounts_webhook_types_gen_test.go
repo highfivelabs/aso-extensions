@@ -193,7 +193,6 @@ func AutomationAccountsWebhook_STATUSGenerator() *rapid.Generator[AutomationAcco
 		result.Runbook = runbook.Draw(t, "Runbook")
 		result.SystemData = systemData.Draw(t, "SystemData")
 		result.Type = ptrString.Draw(t, "Type")
-		result.Uri = ptrString.Draw(t, "Uri")
 		return result
 	})
 

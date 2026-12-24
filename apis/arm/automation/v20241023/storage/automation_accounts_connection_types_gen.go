@@ -212,17 +212,16 @@ func (connection *AutomationAccountsConnection_Spec) ConvertSpecTo(destination g
 
 // Storage version of v20241023.AutomationAccountsConnection_STATUS
 type AutomationAccountsConnection_STATUS struct {
-	Conditions            []conditions.Condition                    `json:"conditions,omitempty"`
-	ConnectionType        *ConnectionTypeAssociationProperty_STATUS `json:"connectionType,omitempty"`
-	CreationTime          *string                                   `json:"creationTime,omitempty"`
-	Description           *string                                   `json:"description,omitempty"`
-	FieldDefinitionValues map[string]string                         `json:"fieldDefinitionValues,omitempty"`
-	Id                    *string                                   `json:"id,omitempty"`
-	LastModifiedTime      *string                                   `json:"lastModifiedTime,omitempty"`
-	Name                  *string                                   `json:"name,omitempty"`
-	PropertyBag           genruntime.PropertyBag                    `json:"$propertyBag,omitempty"`
-	SystemData            *SystemData_STATUS                        `json:"systemData,omitempty"`
-	Type                  *string                                   `json:"type,omitempty"`
+	Conditions       []conditions.Condition                    `json:"conditions,omitempty"`
+	ConnectionType   *ConnectionTypeAssociationProperty_STATUS `json:"connectionType,omitempty"`
+	CreationTime     *string                                   `json:"creationTime,omitempty"`
+	Description      *string                                   `json:"description,omitempty"`
+	Id               *string                                   `json:"id,omitempty"`
+	LastModifiedTime *string                                   `json:"lastModifiedTime,omitempty"`
+	Name             *string                                   `json:"name,omitempty"`
+	PropertyBag      genruntime.PropertyBag                    `json:"$propertyBag,omitempty"`
+	SystemData       *SystemData_STATUS                        `json:"systemData,omitempty"`
+	Type             *string                                   `json:"type,omitempty"`
 }
 
 var _ genruntime.ConvertibleStatus = &AutomationAccountsConnection_STATUS{}

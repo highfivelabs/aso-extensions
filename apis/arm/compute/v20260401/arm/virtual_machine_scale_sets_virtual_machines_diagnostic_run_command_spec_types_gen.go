@@ -50,7 +50,7 @@ type VirtualMachineRunCommandProperties struct {
 	// ErrorBlobUri: Specifies the Azure storage blob where script error stream will be uploaded. Use a SAS URI with read,
 	// append, create, write access OR use managed identity to provide the VM access to the blob. Refer
 	// errorBlobManagedIdentity parameter.
-	ErrorBlobUri *string `json:"errorBlobUri,omitempty"`
+	ErrorBlobUri *string `json:"errorBlobUri,omitempty" optionalSecretPair:"ErrorBlobUri"`
 
 	// OutputBlobManagedIdentity: User-assigned managed identity that has access to outputBlobUri storage blob. Use an empty
 	// object in case of system-assigned identity. Make sure managed identity has been given access to blob's container with
@@ -62,7 +62,7 @@ type VirtualMachineRunCommandProperties struct {
 	// OutputBlobUri: Specifies the Azure storage blob where script output stream will be uploaded. Use a SAS URI with read,
 	// append, create, write access OR use managed identity to provide the VM access to the blob. Refer
 	// outputBlobManagedIdentity parameter.
-	OutputBlobUri *string `json:"outputBlobUri,omitempty"`
+	OutputBlobUri *string `json:"outputBlobUri,omitempty" optionalSecretPair:"OutputBlobUri"`
 
 	// Parameters: The parameters used by the script.
 	Parameters []RunCommandInputParameter `json:"parameters,omitempty"`
@@ -135,7 +135,7 @@ type VirtualMachineRunCommandScriptSource struct {
 
 	// ScriptUri: Specifies the script download location. It can be either SAS URI of an Azure storage blob with read access or
 	// public URI.
-	ScriptUri *string `json:"scriptUri,omitempty"`
+	ScriptUri *string `json:"scriptUri,omitempty" optionalSecretPair:"ScriptUri"`
 
 	// ScriptUriManagedIdentity: User-assigned managed identity that has access to scriptUri in case of Azure storage blob. Use
 	// an empty object in case of system-assigned identity. Make sure the Azure storage blob exists, and managed identity has

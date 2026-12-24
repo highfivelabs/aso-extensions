@@ -71,9 +71,6 @@ type CertificateProperties_STATUS struct {
 	// KeyVaultSecretStatus: Status of the Key Vault secret.
 	KeyVaultSecretStatus *KeyVaultSecretStatus_STATUS `json:"keyVaultSecretStatus,omitempty"`
 
-	// Password: Certificate password.
-	Password *string `json:"password,omitempty"`
-
 	// PublicKeyHash: Public key hash.
 	PublicKeyHash *string `json:"publicKeyHash,omitempty"`
 

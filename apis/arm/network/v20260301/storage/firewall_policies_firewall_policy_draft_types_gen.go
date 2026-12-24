@@ -272,13 +272,14 @@ type DnsSettings_STATUS struct {
 // Storage version of v20260301.ExplicitProxy
 // Explicit Proxy Settings in Firewall Policy.
 type ExplicitProxy struct {
-	EnableExplicitProxy *bool                  `json:"enableExplicitProxy,omitempty"`
-	EnablePacFile       *bool                  `json:"enablePacFile,omitempty"`
-	HttpPort            *int                   `json:"httpPort,omitempty"`
-	HttpsPort           *int                   `json:"httpsPort,omitempty"`
-	PacFile             *string                `json:"pacFile,omitempty"`
-	PacFilePort         *int                   `json:"pacFilePort,omitempty"`
-	PropertyBag         genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	EnableExplicitProxy *bool                       `json:"enableExplicitProxy,omitempty"`
+	EnablePacFile       *bool                       `json:"enablePacFile,omitempty"`
+	HttpPort            *int                        `json:"httpPort,omitempty"`
+	HttpsPort           *int                        `json:"httpsPort,omitempty"`
+	PacFile             *string                     `json:"pacFile,omitempty" optionalSecretPair:"PacFile"`
+	PacFileFromSecret   *genruntime.SecretReference `json:"pacFileFromSecret,omitempty" optionalSecretPair:"PacFile"`
+	PacFilePort         *int                        `json:"pacFilePort,omitempty"`
+	PropertyBag         genruntime.PropertyBag      `json:"$propertyBag,omitempty"`
 }
 
 // Storage version of v20260301.ExplicitProxy_STATUS
@@ -288,7 +289,6 @@ type ExplicitProxy_STATUS struct {
 	EnablePacFile       *bool                  `json:"enablePacFile,omitempty"`
 	HttpPort            *int                   `json:"httpPort,omitempty"`
 	HttpsPort           *int                   `json:"httpsPort,omitempty"`
-	PacFile             *string                `json:"pacFile,omitempty"`
 	PacFilePort         *int                   `json:"pacFilePort,omitempty"`
 	PropertyBag         genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 }

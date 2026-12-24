@@ -87,10 +87,6 @@ type ScriptSource_STATUS struct {
 	// Parameters: Optional. Any input parameters that needs to passed to the script and are accessed within the script for its
 	// execution.
 	Parameters []GalleryScriptParameter_STATUS `json:"parameters,omitempty"`
-
-	// ScriptLink: Required. The link of the source script, it must be a readable storage blob with SAS URI or publicly
-	// accessible URI or managed identity enabled.
-	ScriptLink *string `json:"scriptLink,omitempty"`
 }
 
 // The definition of a parameter that can be passed to a script of a Gallery Script Version.

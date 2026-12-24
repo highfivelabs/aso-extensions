@@ -20,7 +20,6 @@
 | OpenAiServicesForPutRequest_STATUS                        | v20250401 |
 | PrivateEndpointConnectionProperties                       | v20250401 |
 | PrivateEndpointConnectionProperties_STATUS                | v20250401 |
-| PrivateEndpointConnectionProvisioningState                | v20250401 |
 | PrivateEndpointConnectionProvisioningState_STATUS         | v20250401 |
 | PrivateEndpointConnection_STATUS                          | v20250401 |
 | PrivateEndpointServiceConnectionStatus                    | v20250401 |

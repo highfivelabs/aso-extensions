@@ -265,8 +265,24 @@ spec:
                               ScriptLink: Required. The link of the source script, it must be a readable storage blob with SAS URI or publicly
                               accessible URI or managed identity enabled.
                             type: string
-                        required:
-                        - scriptLink
+                          scriptLinkFromSecret:
+                            description: |-
+                              ScriptLinkFromSecret: Required. The link of the source script, it must be a readable storage blob with SAS URI or
+                              publicly accessible URI or managed identity enabled.
+                            properties:
+                              key:
+                                description: Key is the key in the Kubernetes secret
+                                  being referenced
+                                type: string
+                              name:
+                                description: |-
+                                  Name is the name of the Kubernetes secret being referenced.
+                                  The secret must be in the same namespace as the resource
+                                type: string
+                            required:
+                            - key
+                            - name
+                            type: object
                         type: object
                       storageAccountStrategy:
                         description: |-
@@ -786,11 +802,6 @@ spec:
                                   type: string
                               type: object
                             type: array
-                          scriptLink:
-                            description: |-
-                              ScriptLink: Required. The link of the source script, it must be a readable storage blob with SAS URI or publicly
-                              accessible URI or managed identity enabled.
-                            type: string
                         type: object
                       storageAccountStrategy:
                         description: |-

@@ -808,9 +808,10 @@ type Provider_STATUS struct {
 // Storage version of v20250401.TemplateLink
 // Entity representing the reference to the template.
 type TemplateLink struct {
-	ContentVersion *string                `json:"contentVersion,omitempty"`
-	PropertyBag    genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	QueryString    *string                `json:"queryString,omitempty"`
+	ContentVersion        *string                     `json:"contentVersion,omitempty"`
+	PropertyBag           genruntime.PropertyBag      `json:"$propertyBag,omitempty"`
+	QueryString           *string                     `json:"queryString,omitempty" optionalSecretPair:"QueryString"`
+	QueryStringFromSecret *genruntime.SecretReference `json:"queryStringFromSecret,omitempty" optionalSecretPair:"QueryString"`
 
 	// Reference: The resource id of a Template Spec. Use either the id or uri property, but not both.
 	Reference    *genruntime.ResourceReference `armReference:"Id" json:"reference,omitempty"`
@@ -824,7 +825,6 @@ type TemplateLink_STATUS struct {
 	ContentVersion *string                `json:"contentVersion,omitempty"`
 	Id             *string                `json:"id,omitempty"`
 	PropertyBag    genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	QueryString    *string                `json:"queryString,omitempty"`
 	RelativePath   *string                `json:"relativePath,omitempty"`
 	Uri            *string                `json:"uri,omitempty"`
 }

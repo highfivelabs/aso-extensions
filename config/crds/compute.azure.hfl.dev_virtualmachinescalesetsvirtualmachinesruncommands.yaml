@@ -90,6 +90,24 @@ spec:
                   append, create, write access OR use managed identity to provide the VM access to the blob. Refer
                   errorBlobManagedIdentity parameter.
                 type: string
+              errorBlobUriFromSecret:
+                description: |-
+                  ErrorBlobUriFromSecret: Specifies the Azure storage blob where script error stream will be uploaded. Use a SAS URI with
+                  read, append, create, write access OR use managed identity to provide the VM access to the blob. Refer
+                  errorBlobManagedIdentity parameter.
+                properties:
+                  key:
+                    description: Key is the key in the Kubernetes secret being referenced
+                    type: string
+                  name:
+                    description: |-
+                      Name is the name of the Kubernetes secret being referenced.
+                      The secret must be in the same namespace as the resource
+                    type: string
+                required:
+                - key
+                - name
+                type: object
               location:
                 description: 'Location: The geo-location where the resource lives'
                 type: string
@@ -208,6 +226,24 @@ spec:
                   append, create, write access OR use managed identity to provide the VM access to the blob. Refer
                   outputBlobManagedIdentity parameter.
                 type: string
+              outputBlobUriFromSecret:
+                description: |-
+                  OutputBlobUriFromSecret: Specifies the Azure storage blob where script output stream will be uploaded. Use a SAS URI
+                  with read, append, create, write access OR use managed identity to provide the VM access to the blob. Refer
+                  outputBlobManagedIdentity parameter.
+                properties:
+                  key:
+                    description: Key is the key in the Kubernetes secret being referenced
+                    type: string
+                  name:
+                    description: |-
+                      Name is the name of the Kubernetes secret being referenced.
+                      The secret must be in the same namespace as the resource
+                    type: string
+                required:
+                - key
+                - name
+                type: object
               owner:
                 description: |-
                   Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
@@ -330,6 +366,24 @@ spec:
                       ScriptUri: Specifies the script download location. It can be either SAS URI of an Azure storage blob with read access or
                       public URI.
                     type: string
+                  scriptUriFromSecret:
+                    description: |-
+                      ScriptUriFromSecret: Specifies the script download location. It can be either SAS URI of an Azure storage blob with read
+                      access or public URI.
+                    properties:
+                      key:
+                        description: Key is the key in the Kubernetes secret being
+                          referenced
+                        type: string
+                      name:
+                        description: |-
+                          Name is the name of the Kubernetes secret being referenced.
+                          The secret must be in the same namespace as the resource
+                        type: string
+                    required:
+                    - key
+                    - name
+                    type: object
                   scriptUriManagedIdentity:
                     description: |-
                       ScriptUriManagedIdentity: User-assigned managed identity that has access to scriptUri in case of Azure storage blob. Use
@@ -443,12 +497,6 @@ spec:
                       managed identity. ClientId should not be used if this is provided.'
                     type: string
                 type: object
-              errorBlobUri:
-                description: |-
-                  ErrorBlobUri: Specifies the Azure storage blob where script error stream will be uploaded. Use a SAS URI with read,
-                  append, create, write access OR use managed identity to provide the VM access to the blob. Refer
-                  errorBlobManagedIdentity parameter.
-                type: string
               id:
                 description: |-
                   Id: Fully qualified resource ID for the resource. Ex -
@@ -528,12 +576,6 @@ spec:
                       managed identity. ClientId should not be used if this is provided.'
                     type: string
                 type: object
-              outputBlobUri:
-                description: |-
-                  OutputBlobUri: Specifies the Azure storage blob where script output stream will be uploaded. Use a SAS URI with read,
-                  append, create, write access OR use managed identity to provide the VM access to the blob. Refer
-                  outputBlobManagedIdentity parameter.
-                type: string
               parameters:
                 description: 'Parameters: The parameters used by the script.'
                 items:
@@ -569,10 +611,6 @@ spec:
                   view of run command in case of script failures to see executionMessage, output, error:
                   https://aka.ms/runcommandmanaged#get-execution-status-and-results
                 type: string
-              runAsPassword:
-                description: 'RunAsPassword: Specifies the user account password on
-                  the VM when executing the run command.'
-                type: string
               runAsUser:
                 description: 'RunAsUser: Specifies the user account on the VM when
                   executing the run command.'
@@ -600,11 +638,6 @@ spec:
                       ScriptShell: Optional. Specify which shell to use for running the script. These values must match those expected by the
                       extension. Currently supported only for Windows VMs, script uses Powershell 7 when specified. Powershell 7 must be
                       already installed on the machine to use Powershell7 parameter value.
-                    type: string
-                  scriptUri:
-                    description: |-
-                      ScriptUri: Specifies the script download location. It can be either SAS URI of an Azure storage blob with read access or
-                      public URI.
                     type: string
                   scriptUriManagedIdentity:
                     description: |-

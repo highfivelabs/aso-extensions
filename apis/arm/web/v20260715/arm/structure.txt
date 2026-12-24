@@ -35,7 +35,7 @@ Certificate_STATUS: Object (8 properties)
 ├── Kind: *string
 ├── Location: *string
 ├── Name: *string
-├── Properties: *Object (20 properties)
+├── Properties: *Object (19 properties)
 │   ├── CanonicalName: *string
 │   ├── CerBlob: *string
 │   ├── DomainValidationMethod: *string
@@ -62,7 +62,6 @@ Certificate_STATUS: Object (8 properties)
 │   │   ├── "Unknown"
 │   │   ├── "UnknownError"
 │   │   └── "WaitingOnCertificateOrder"
-│   ├── Password: *string
 │   ├── PublicKeyHash: *string
 │   ├── SelfLink: *string
 │   ├── ServerFarmId: *string
@@ -348,10 +347,9 @@ KubeEnvironment_STATUS: Object (9 properties)
 │   │       └── Kind: *Enum (2 values)
 │   │           ├── "LoadBalancer"
 │   │           └── "NodePort"
-│   ├── ContainerAppsConfiguration: *Object (6 properties)
+│   ├── ContainerAppsConfiguration: *Object (5 properties)
 │   │   ├── AppSubnetResourceId: *string
 │   │   ├── ControlPlaneSubnetResourceId: *string
-│   │   ├── DaprAIInstrumentationKey: *string
 │   │   ├── DockerBridgeCidr: *string
 │   │   ├── PlatformReservedCidr: *string
 │   │   └── PlatformReservedDnsIP: *string
@@ -490,7 +488,7 @@ SitesCertificate_STATUS: Object (8 properties)
 ├── Kind: *string
 ├── Location: *string
 ├── Name: *string
-├── Properties: *Object (20 properties)
+├── Properties: *Object (19 properties)
 │   ├── CanonicalName: *string
 │   ├── CerBlob: *string
 │   ├── DomainValidationMethod: *string
@@ -517,7 +515,6 @@ SitesCertificate_STATUS: Object (8 properties)
 │   │   ├── "Unknown"
 │   │   ├── "UnknownError"
 │   │   └── "WaitingOnCertificateOrder"
-│   ├── Password: *string
 │   ├── PublicKeyHash: *string
 │   ├── SelfLink: *string
 │   ├── ServerFarmId: *string
@@ -1677,7 +1674,7 @@ SitesSlot_STATUS: Object (10 properties)
 │   ├── ResourceGroup: *string
 │   ├── ScmSiteAlsoStopped: *bool
 │   ├── ServerFarmId: *string
-│   ├── SiteConfig: *Object (73 properties)
+│   ├── SiteConfig: *Object (72 properties)
 │   │   ├── AcrUseManagedIdentityCreds: *bool
 │   │   ├── AcrUserManagedIdentityID: *string
 │   │   ├── AlwaysOn: *bool
@@ -1744,8 +1741,7 @@ SitesSlot_STATUS: Object (10 properties)
 │   │   │   └── Type: *Enum (2 values)
 │   │   │       ├── "AzureBlob"
 │   │   │       └── "AzureFiles"
-│   │   ├── ConnectionStrings: Object (3 properties)[]
-│   │   │   ├── ConnectionString: *string
+│   │   ├── ConnectionStrings: Object (2 properties)[]
 │   │   │   ├── Name: *string
 │   │   │   └── Type: *Enum (11 values)
 │   │   │       ├── "ApiHub"
@@ -1827,11 +1823,6 @@ SitesSlot_STATUS: Object (10 properties)
 │   │   │   └── "WeightedTotalTraffic"
 │   │   ├── LocalMySqlEnabled: *bool
 │   │   ├── LogsDirectorySizeLimit: *int
-│   │   ├── MachineKey: *Object (4 properties)
-│   │   │   ├── Decryption: *string
-│   │   │   ├── DecryptionKey: *string
-│   │   │   ├── Validation: *string
-│   │   │   └── ValidationKey: *string
 │   │   ├── ManagedPipelineMode: *Enum (2 values)
 │   │   │   ├── "Classic"
 │   │   │   └── "Integrated"
@@ -2461,7 +2452,7 @@ SitesSlotsCertificate_STATUS: Object (8 properties)
 ├── Kind: *string
 ├── Location: *string
 ├── Name: *string
-├── Properties: *Object (20 properties)
+├── Properties: *Object (19 properties)
 │   ├── CanonicalName: *string
 │   ├── CerBlob: *string
 │   ├── DomainValidationMethod: *string
@@ -2488,7 +2479,6 @@ SitesSlotsCertificate_STATUS: Object (8 properties)
 │   │   ├── "Unknown"
 │   │   ├── "UnknownError"
 │   │   └── "WaitingOnCertificateOrder"
-│   ├── Password: *string
 │   ├── PublicKeyHash: *string
 │   ├── SelfLink: *string
 │   ├── ServerFarmId: *string

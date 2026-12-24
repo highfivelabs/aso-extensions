@@ -323,7 +323,6 @@ type ContainerAppsConfiguration struct {
 type ContainerAppsConfiguration_STATUS struct {
 	AppSubnetResourceId          *string                `json:"appSubnetResourceId,omitempty"`
 	ControlPlaneSubnetResourceId *string                `json:"controlPlaneSubnetResourceId,omitempty"`
-	DaprAIInstrumentationKey     *string                `json:"daprAIInstrumentationKey,omitempty"`
 	DockerBridgeCidr             *string                `json:"dockerBridgeCidr,omitempty"`
 	PlatformReservedCidr         *string                `json:"platformReservedCidr,omitempty"`
 	PlatformReservedDnsIP        *string                `json:"platformReservedDnsIP,omitempty"`

@@ -259,7 +259,6 @@ type MongoClustersPrivateEndpointConnectionOperatorSpec struct {
 type PrivateEndpointConnectionProperties struct {
 	PrivateLinkServiceConnectionState *PrivateLinkServiceConnectionState `json:"privateLinkServiceConnectionState,omitempty"`
 	PropertyBag                       genruntime.PropertyBag             `json:"$propertyBag,omitempty"`
-	ProvisioningState                 *string                            `json:"provisioningState,omitempty"`
 }
 
 // Storage version of v20240701.PrivateEndpointConnectionProperties_STATUS

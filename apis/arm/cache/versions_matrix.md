@@ -8,7 +8,6 @@
 | MigrationProvisioningState_STATUS                 |           |           | v20260901 |
 | PrivateEndpointConnectionProperties               | v20241101 | v20250401 |           |
 | PrivateEndpointConnectionProperties_STATUS        | v20241101 | v20250401 |           |
-| PrivateEndpointConnectionProvisioningState        | v20241101 | v20250401 |           |
 | PrivateEndpointConnectionProvisioningState_STATUS | v20241101 | v20250401 |           |
 | PrivateEndpointServiceConnectionStatus            | v20241101 | v20250401 |           |
 | PrivateEndpointServiceConnectionStatus_STATUS     | v20241101 | v20250401 |           |

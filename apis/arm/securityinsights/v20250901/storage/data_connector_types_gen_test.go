@@ -731,7 +731,6 @@ func ApiKeyAuthModel_STATUSGenerator() *rapid.Generator[ApiKeyAuthModel_STATUS] 
 
 	apiKeyAuthModel_STATUSGenerator = rapid.Custom(func(t *rapid.T) ApiKeyAuthModel_STATUS {
 		var result ApiKeyAuthModel_STATUS
-		result.ApiKey = ptrString.Draw(t, "ApiKey")
 		result.ApiKeyIdentifier = ptrString.Draw(t, "ApiKeyIdentifier")
 		result.ApiKeyName = ptrString.Draw(t, "ApiKeyName")
 		result.IsApiKeyInPostPayload = isApiKeyInPostPayload.Draw(t, "IsApiKeyInPostPayload")
@@ -2628,7 +2627,6 @@ func JwtAuthModel_STATUSGenerator() *rapid.Generator[JwtAuthModel_STATUS] {
 		result.Headers = mapOfStringToString.Draw(t, "Headers")
 		result.IsCredentialsInHeaders = ptrBool.Draw(t, "IsCredentialsInHeaders")
 		result.IsJsonRequest = ptrBool.Draw(t, "IsJsonRequest")
-		result.Password = mapOfStringToString.Draw(t, "Password")
 		result.QueryParameters = mapOfStringToString.Draw(t, "QueryParameters")
 		result.RequestTimeoutInSeconds = requestTimeoutInSeconds.Draw(t, "RequestTimeoutInSeconds")
 		result.TokenEndpoint = ptrString.Draw(t, "TokenEndpoint")
@@ -4783,7 +4781,6 @@ func SessionAuthModel_STATUSGenerator() *rapid.Generator[SessionAuthModel_STATUS
 		var result SessionAuthModel_STATUS
 		result.Headers = mapOfStringToString.Draw(t, "Headers")
 		result.IsPostPayloadJson = isPostPayloadJson.Draw(t, "IsPostPayloadJson")
-		result.Password = mapOfStringToString.Draw(t, "Password")
 		result.SessionIdName = ptrString.Draw(t, "SessionIdName")
 		result.SessionLoginRequestUri = ptrString.Draw(t, "SessionLoginRequestUri")
 		result.SessionTimeoutInMinutes = sessionTimeoutInMinutes.Draw(t, "SessionTimeoutInMinutes")

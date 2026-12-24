@@ -310,12 +310,6 @@ spec:
                   - type
                   type: object
                 type: array
-              configurationProtectedSettings:
-                additionalProperties:
-                  type: string
-                description: 'ConfigurationProtectedSettings: Name-value pairs of
-                  protected configuration settings for the configuration'
-                type: object
               enableHelmOperator:
                 description: 'EnableHelmOperator: Option to enable Helm Operator for
                   this git configuration.'

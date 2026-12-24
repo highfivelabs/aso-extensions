@@ -5570,7 +5570,16 @@ type OSProfile struct {
 	// VMs](https://azure.microsoft.com/blog/custom-data-and-cloud-init-on-windows-azure/). For using cloud-init for your Linux
 	// VM, see [Using cloud-init to customize a Linux VM during
 	// creation](https://docs.microsoft.com/azure/virtual-machines/linux/using-cloud-init).
-	CustomData *string `json:"customData,omitempty"`
+	CustomData *string `json:"customData,omitempty" optionalSecretPair:"CustomData"`
+
+	// CustomDataFromSecret: Specifies a base-64 encoded string of custom data. The base-64 encoded string is decoded to a
+	// binary array that is saved as a file on the Virtual Machine. The maximum length of the binary array is 65535 bytes.
+	// Note: Do not pass any secrets or passwords in customData property. This property cannot be updated after the VM is
+	// created. The property 'customData' is passed to the VM to be saved as a file, for more information see [Custom Data on
+	// Azure VMs](https://azure.microsoft.com/blog/custom-data-and-cloud-init-on-windows-azure/). For using cloud-init for your
+	// Linux VM, see [Using cloud-init to customize a Linux VM during
+	// creation](https://docs.microsoft.com/azure/virtual-machines/linux/using-cloud-init).
+	CustomDataFromSecret *genruntime.SecretReference `json:"customDataFromSecret,omitempty" optionalSecretPair:"CustomData"`
 
 	// LinuxConfiguration: Specifies the Linux operating system settings on the virtual machine. For a list of supported Linux
 	// distributions, see [Linux on Azure-Endorsed
@@ -5630,6 +5639,14 @@ func (profile *OSProfile) ConvertToARM(resolved genruntime.ConvertToARMResolvedD
 	// Set property "CustomData":
 	if profile.CustomData != nil {
 		customData := *profile.CustomData
+		result.CustomData = &customData
+	}
+	if profile.CustomDataFromSecret != nil {
+		customDataSecret, err := resolved.ResolvedSecrets.Lookup(*profile.CustomDataFromSecret)
+		if err != nil {
+			return nil, eris.Wrap(err, "looking up secret for property CustomData")
+		}
+		customData := customDataSecret
 		result.CustomData = &customData
 	}
 
@@ -5708,6 +5725,8 @@ func (profile *OSProfile) PopulateFromARM(owner genruntime.ArbitraryOwnerReferen
 		profile.CustomData = &customData
 	}
 
+	// no assignment for property "CustomDataFromSecret"
+
 	// Set property "LinuxConfiguration":
 	if typedInput.LinuxConfiguration != nil {
 		var linuxConfiguration1 LinuxConfiguration
@@ -5777,6 +5796,14 @@ func (profile *OSProfile) AssignProperties_From_OSProfile(source *storage.OSProf
 
 	// CustomData
 	profile.CustomData = genruntime.ClonePointerToString(source.CustomData)
+
+	// CustomDataFromSecret
+	if source.CustomDataFromSecret != nil {
+		customDataFromSecret := source.CustomDataFromSecret.Copy()
+		profile.CustomDataFromSecret = &customDataFromSecret
+	} else {
+		profile.CustomDataFromSecret = nil
+	}
 
 	// LinuxConfiguration
 	if source.LinuxConfiguration != nil {
@@ -5860,6 +5887,14 @@ func (profile *OSProfile) AssignProperties_To_OSProfile(destination *storage.OSP
 	// CustomData
 	destination.CustomData = genruntime.ClonePointerToString(profile.CustomData)
 
+	// CustomDataFromSecret
+	if profile.CustomDataFromSecret != nil {
+		customDataFromSecret := profile.CustomDataFromSecret.Copy()
+		destination.CustomDataFromSecret = &customDataFromSecret
+	} else {
+		destination.CustomDataFromSecret = nil
+	}
+
 	// LinuxConfiguration
 	if profile.LinuxConfiguration != nil {
 		var linuxConfiguration storage.LinuxConfiguration
@@ -5935,9 +5970,6 @@ func (profile *OSProfile) Initialize_From_OSProfile_STATUS(source *OSProfile_STA
 
 	// ComputerName
 	profile.ComputerName = genruntime.ClonePointerToString(source.ComputerName)
-
-	// CustomData
-	profile.CustomData = genruntime.ClonePointerToString(source.CustomData)
 
 	// LinuxConfiguration
 	if source.LinuxConfiguration != nil {
@@ -6015,15 +6047,6 @@ type OSProfile_STATUS struct {
 	// guidelines](https://docs.microsoft.com/azure/azure-resource-manager/management/resource-name-rules).
 	ComputerName *string `json:"computerName,omitempty"`
 
-	// CustomData: Specifies a base-64 encoded string of custom data. The base-64 encoded string is decoded to a binary array
-	// that is saved as a file on the Virtual Machine. The maximum length of the binary array is 65535 bytes. Note: Do not pass
-	// any secrets or passwords in customData property. This property cannot be updated after the VM is created. The property
-	// 'customData' is passed to the VM to be saved as a file, for more information see [Custom Data on Azure
-	// VMs](https://azure.microsoft.com/blog/custom-data-and-cloud-init-on-windows-azure/). For using cloud-init for your Linux
-	// VM, see [Using cloud-init to customize a Linux VM during
-	// creation](https://docs.microsoft.com/azure/virtual-machines/linux/using-cloud-init).
-	CustomData *string `json:"customData,omitempty"`
-
 	// LinuxConfiguration: Specifies the Linux operating system settings on the virtual machine. For a list of supported Linux
 	// distributions, see [Linux on Azure-Endorsed
 	// Distributions](https://docs.microsoft.com/azure/virtual-machines/linux/endorsed-distros).
@@ -6072,12 +6095,6 @@ func (profile *OSProfile_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwner
 	if typedInput.ComputerName != nil {
 		computerName := *typedInput.ComputerName
 		profile.ComputerName = &computerName
-	}
-
-	// Set property "CustomData":
-	if typedInput.CustomData != nil {
-		customData := *typedInput.CustomData
-		profile.CustomData = &customData
 	}
 
 	// Set property "LinuxConfiguration":
@@ -6138,9 +6155,6 @@ func (profile *OSProfile_STATUS) AssignProperties_From_OSProfile_STATUS(source *
 
 	// ComputerName
 	profile.ComputerName = genruntime.ClonePointerToString(source.ComputerName)
-
-	// CustomData
-	profile.CustomData = genruntime.ClonePointerToString(source.CustomData)
 
 	// LinuxConfiguration
 	if source.LinuxConfiguration != nil {
@@ -6212,9 +6226,6 @@ func (profile *OSProfile_STATUS) AssignProperties_To_OSProfile_STATUS(destinatio
 
 	// ComputerName
 	destination.ComputerName = genruntime.ClonePointerToString(profile.ComputerName)
-
-	// CustomData
-	destination.CustomData = genruntime.ClonePointerToString(profile.CustomData)
 
 	// LinuxConfiguration
 	if profile.LinuxConfiguration != nil {

@@ -5,9 +5,8 @@ VirtualMachinesRunCommand_STATUS: Object (6 properties)
 ├── Id: *string
 ├── Location: *string
 ├── Name: *string
-├── Properties: *Object (11 properties)
+├── Properties: *Object (8 properties)
 │   ├── AsyncExecution: *bool
-│   ├── ErrorBlobUri: *string
 │   ├── InstanceView: *Object (8 properties)
 │   │   ├── EndTime: *string
 │   │   ├── Error: *string
@@ -32,7 +31,6 @@ VirtualMachinesRunCommand_STATUS: Object (6 properties)
 │   │       │   └── "Warning"
 │   │       ├── Message: *string
 │   │       └── Time: *string
-│   ├── OutputBlobUri: *string
 │   ├── Parameters: Object (2 properties)[]
 │   │   ├── Name: *string
 │   │   └── Value: *string
@@ -40,12 +38,10 @@ VirtualMachinesRunCommand_STATUS: Object (6 properties)
 │   │   ├── Name: *string
 │   │   └── Value: *string
 │   ├── ProvisioningState: *string
-│   ├── RunAsPassword: *string
 │   ├── RunAsUser: *string
-│   ├── Source: *Object (3 properties)
+│   ├── Source: *Object (2 properties)
 │   │   ├── CommandId: *string
-│   │   ├── Script: *string
-│   │   └── ScriptUri: *string
+│   │   └── Script: *string
 │   └── TimeoutInSeconds: *int
 ├── Tags: map[string]string
 └── Type: *string
