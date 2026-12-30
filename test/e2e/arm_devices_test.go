@@ -99,7 +99,7 @@ func TestIoTHubChildrenAndProvisioningService(t *testing.T) {
 	onDPS := &genruntime.KnownResourceReference{Name: "enroll"}
 	dpsCert := &dps.ProvisioningServicesCertificate{
 		ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "enroll-root"},
-		Spec:       dps.ProvisioningServicesCertificate_Spec{AzureName: "root", Owner: onDPS, Properties: &dps.CertificateProperties{Certificate: ptr("MIIBenrollroot")}},
+		Spec:       dps.ProvisioningServicesCertificate_Spec{AzureName: "root", Owner: onDPS, Properties: &dps.IotdpsCertificateProperties{Certificate: ptr("MIIBenrollroot")}},
 	}
 	dpsConn := &dps.ProvisioningServicesPrivateEndpointConnection{
 		ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "enroll-pe"},
