@@ -18,12 +18,12 @@ factory's daily watch. Change both together; `task upstream:yaml-check`
 | | |
 | --- | --- |
 | Repository | `github.com/Azure/azure-service-operator` |
-| Commit | `b9dcbe48feaf1173f48ab28dd5edc48b514d3f4d` |
-| Commit date | 2026-11-06T03:46:05Z ("fix: detect cycles in owner hierarchy resolution (#5825)") |
+| Commit | `918f8b15d610f1aaf3836280fe0989c5656cae37` |
+| Commit date | 2026-12-09T22:53:52Z ("chore: bump the go-deps group in /v2 with 4 updates (#5894)") |
 | Branch | `main` |
-| Nearest release | `v2.22.0` (2026-10-30); the pin is 16 commits ahead of it |
-| Pinned on | 2026-11-07 |
-| Specs commit | `a2de2d1a53d195c987a30184b2ddd378417ff44e` (the pin's `v2/specs/azure-rest-api-specs` submodule, `github.com/Azure/azure-rest-api-specs`) |
+| Nearest release | `v2.23.0` (2026-11-30); the pin is 16 commits ahead of it, so our builds are `2.23.1-hfl.N` |
+| Pinned on | 2026-12-30 |
+| Specs commit | `744fed9bad952c7cd30a0632d3ea15667fe62554` (the pin's `v2/specs/azure-rest-api-specs` submodule, `github.com/Azure/azure-rest-api-specs`) |
 | How | `git fetch --depth 1 origin <commit>`; used through `replace` in `go.mod`, never vendored or committed |
 
 ## What is copied, from where
