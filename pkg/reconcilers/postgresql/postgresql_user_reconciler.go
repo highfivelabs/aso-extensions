@@ -30,6 +30,7 @@ import (
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
 	"github.com/go-logr/logr"
 	"github.com/rotisserie/eris"
+	corev1 "k8s.io/api/core/v1"
 	"k8s.io/client-go/tools/record"
 	ctrl "sigs.k8s.io/controller-runtime"
 	ctrlconversion "sigs.k8s.io/controller-runtime/pkg/conversion"
@@ -280,7 +281,8 @@ func (r *PostgreSQLUserReconciler) Delete(ctx context.Context, log logr.Logger, 
 	}
 	defer db.Close()
 
-	// Upstream refuses to delete a role bound to another principal.
+	// As upstream: a role bound to another principal, or to none, is left
+	// alone, and the object is let go.
 	if user.Spec.AADUser != nil {
 		exists, err := postgresqlutil.DoesUserExist(ctx, db, user.AzureName())
 		if err != nil {
@@ -289,8 +291,13 @@ func (r *PostgreSQLUserReconciler) Delete(ctx context.Context, log logr.Logger, 
 		if !exists {
 			return ctrl.Result{}, nil
 		}
-		if err := verifyAADRole(ctx, db, user); err != nil {
-			return ctrl.Result{}, conditions.NewReadyConditionImpactingError(err, conditions.ConditionSeverityError, conditions.ReasonFailed)
+		principal, err := postgresqlutil.GetAADPrincipal(ctx, db, user.AzureName())
+		if err != nil {
+			return ctrl.Result{}, err
+		}
+		if err := postgresqlutil.VerifyAADPrincipal(user.AzureName(), principal, user.Spec.AADUser.ObjectID, user.Spec.AADUser.PrincipalType); err != nil {
+			eventRecorder.Eventf(user, corev1.EventTypeWarning, "RoleNotOwned", "Not dropping role %s: %s", user.AzureName(), err.Error())
+			return ctrl.Result{}, nil
 		}
 	}
 

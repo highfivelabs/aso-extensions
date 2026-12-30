@@ -14,6 +14,7 @@ import (
 
 	corev1 "k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/api/errors"
+	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
@@ -292,6 +293,34 @@ func TestPostgreSQLEntraUser(t *testing.T) {
 		}
 		return nil
 	})
+
+	// A role bound to no such principal is refused, and deleting its object
+	// lets the object go and leaves the role.
+	sqlExec(t, pgSuper, `CREATE ROLE "not-ours" LOGIN`)
+	other := &pgv1.User{
+		ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "not-ours"},
+		Spec: pgv1.UserSpec{
+			Owner:   &genruntime.KubernetesOwnerReference{Name: "pg"},
+			AADUser: &pgv1.AADUserSpec{ServerAdminUsername: "aso-team-a"},
+		},
+	}
+	if err := k8s.Create(ctx, other); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, timeout, "User of another's role refused", notReadyWith(other, "not-ours"))
+	if err := k8s.Delete(ctx, other); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, timeout, "object released", func() error {
+		err := k8s.Get(ctx, client.ObjectKeyFromObject(other), &pgv1.User{})
+		if apierrors.IsNotFound(err) {
+			return nil
+		}
+		return fmt.Errorf("still there: %v", err)
+	})
+	if ok, _, err := roleExists("not-ours"); err != nil || !ok {
+		t.Fatalf("role not-ours: exists=%v err=%v", ok, err)
+	}
 }
 
 // Another namespace's identity cannot sign in as team-a's administrator:
