@@ -14,7 +14,6 @@ import (
 
 	corev1 "k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/api/errors"
-	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
@@ -311,13 +310,7 @@ func TestPostgreSQLEntraUser(t *testing.T) {
 	if err := k8s.Delete(ctx, other); err != nil {
 		t.Fatal(err)
 	}
-	eventually(t, timeout, "object released", func() error {
-		err := k8s.Get(ctx, client.ObjectKeyFromObject(other), &pgv1.User{})
-		if apierrors.IsNotFound(err) {
-			return nil
-		}
-		return fmt.Errorf("still there: %v", err)
-	})
+	eventually(t, timeout, "object released", gone(other))
 	if ok, _, err := roleExists("not-ours"); err != nil || !ok {
 		t.Fatalf("role not-ours: exists=%v err=%v", ok, err)
 	}
