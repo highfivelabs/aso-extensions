@@ -45,7 +45,7 @@ func TestLiveProvisioningService(t *testing.T) {
 	cert := &dps.ProvisioningServicesCertificate{}
 	cert.Namespace, cert.Name = ns, "root"
 	cert.Spec = dps.ProvisioningServicesCertificate_Spec{AzureName: "root", Owner: owner("enroll"),
-		Properties: &dps.CertificateProperties{Certificate: ptr(selfSignedCA(t, "aso-extensions live "+name))}}
+		Properties: &dps.IotdpsCertificateProperties{Certificate: ptr(selfSignedCA(t, "aso-extensions live "+name))}}
 	create(t, timeout, cert)
 
 	dpsID := rgID() + "/providers/Microsoft.Devices/provisioningServices/" + name
