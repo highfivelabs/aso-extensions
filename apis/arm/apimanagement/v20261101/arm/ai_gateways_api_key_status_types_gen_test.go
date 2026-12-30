@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_AiGatewayApiKeyProperties_STATUS_WhenSerializedToJson_DeserializesAsEq
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewayApiKeyProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewayApiKeyProperties_STATUS, AiGatewayApiKeyProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewayApiKeyProperties_STATUS)
 }
 
 // RunJSONSerializationTestForAiGatewayApiKeyProperties_STATUS runs a test to see if a specific instance of AiGatewayApiKeyProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewayApiKeyProperties_STATUS(subject AiGatewayApiKeyProperties_STATUS) string {
+func RunJSONSerializationTestForAiGatewayApiKeyProperties_STATUS(t *rapid.T) {
+	subject := AiGatewayApiKeyProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewayApiKeyProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,36 +45,34 @@ func RunJSONSerializationTestForAiGatewayApiKeyProperties_STATUS(subject AiGatew
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewayApiKeyProperties_STATUS instances for property testing - lazily instantiated by
 // AiGatewayApiKeyProperties_STATUSGenerator()
-var aiGatewayApiKeyProperties_STATUSGenerator gopter.Gen
+var aiGatewayApiKeyProperties_STATUSGenerator *rapid.Generator[AiGatewayApiKeyProperties_STATUS]
 
 // AiGatewayApiKeyProperties_STATUSGenerator returns a generator of AiGatewayApiKeyProperties_STATUS instances for property testing.
-func AiGatewayApiKeyProperties_STATUSGenerator() gopter.Gen {
+func AiGatewayApiKeyProperties_STATUSGenerator() *rapid.Generator[AiGatewayApiKeyProperties_STATUS] {
 	if aiGatewayApiKeyProperties_STATUSGenerator != nil {
 		return aiGatewayApiKeyProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayApiKeyProperties_STATUS(generators)
-	aiGatewayApiKeyProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(AiGatewayApiKeyProperties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]AiGatewayProvisioningState_STATUS{AiGatewayProvisioningState_STATUS_Canceled, AiGatewayProvisioningState_STATUS_Failed, AiGatewayProvisioningState_STATUS_Succeeded}), true)
+
+	aiGatewayApiKeyProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) AiGatewayApiKeyProperties_STATUS {
+		var result AiGatewayApiKeyProperties_STATUS
+		result.CreatedDate = ptrString.Draw(t, "CreatedDate")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.ExpirationDate = ptrString.Draw(t, "ExpirationDate")
+		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
+		result.State = ptrString.Draw(t, "State")
+		return result
+	})
 
 	return aiGatewayApiKeyProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAiGatewayApiKeyProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiGatewayApiKeyProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["CreatedDate"] = gen.PtrOf(gen.AlphaString())
-	gens["DisplayName"] = gen.PtrOf(gen.AlphaString())
-	gens["ExpirationDate"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(AiGatewayProvisioningState_STATUS_Canceled, AiGatewayProvisioningState_STATUS_Failed, AiGatewayProvisioningState_STATUS_Succeeded))
-	gens["State"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_AiGatewaysApiKey_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -94,29 +82,23 @@ func Test_AiGatewaysApiKey_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewaysApiKey_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewaysApiKey_STATUS, AiGatewaysApiKey_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewaysApiKey_STATUS)
 }
 
 // RunJSONSerializationTestForAiGatewaysApiKey_STATUS runs a test to see if a specific instance of AiGatewaysApiKey_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewaysApiKey_STATUS(subject AiGatewaysApiKey_STATUS) string {
+func RunJSONSerializationTestForAiGatewaysApiKey_STATUS(t *rapid.T) {
+	subject := AiGatewaysApiKey_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewaysApiKey_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -125,48 +107,34 @@ func RunJSONSerializationTestForAiGatewaysApiKey_STATUS(subject AiGatewaysApiKey
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewaysApiKey_STATUS instances for property testing - lazily instantiated by
 // AiGatewaysApiKey_STATUSGenerator()
-var aiGatewaysApiKey_STATUSGenerator gopter.Gen
+var aiGatewaysApiKey_STATUSGenerator *rapid.Generator[AiGatewaysApiKey_STATUS]
 
 // AiGatewaysApiKey_STATUSGenerator returns a generator of AiGatewaysApiKey_STATUS instances for property testing.
-// We first initialize aiGatewaysApiKey_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func AiGatewaysApiKey_STATUSGenerator() gopter.Gen {
+func AiGatewaysApiKey_STATUSGenerator() *rapid.Generator[AiGatewaysApiKey_STATUS] {
 	if aiGatewaysApiKey_STATUSGenerator != nil {
 		return aiGatewaysApiKey_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewaysApiKey_STATUS(generators)
-	aiGatewaysApiKey_STATUSGenerator = gen.Struct(reflect.TypeOf(AiGatewaysApiKey_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(AiGatewayApiKeyProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewaysApiKey_STATUS(generators)
-	AddRelatedPropertyGeneratorsForAiGatewaysApiKey_STATUS(generators)
-	aiGatewaysApiKey_STATUSGenerator = gen.Struct(reflect.TypeOf(AiGatewaysApiKey_STATUS{}), generators)
+	aiGatewaysApiKey_STATUSGenerator = rapid.Custom(func(t *rapid.T) AiGatewaysApiKey_STATUS {
+		var result AiGatewaysApiKey_STATUS
+		result.ETag = ptrString.Draw(t, "ETag")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return aiGatewaysApiKey_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAiGatewaysApiKey_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiGatewaysApiKey_STATUS(gens map[string]gopter.Gen) {
-	gens["ETag"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForAiGatewaysApiKey_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAiGatewaysApiKey_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(AiGatewayApiKeyProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }

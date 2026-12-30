@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/dbforpostgresql/v20221108/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_ServerGroupsv2FirewallRule_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of ServerGroupsv2FirewallRule round trips to the hub storage version and back losslessly
 func Test_ServerGroupsv2FirewallRule_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_ServerGroupsv2FirewallRule_WhenConvertedToHub_RoundTripsWithoutLoss(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServerGroupsv2FirewallRule to hub returns original",
-		prop.ForAll(RunResourceConversionTestForServerGroupsv2FirewallRule, ServerGroupsv2FirewallRuleGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServerGroupsv2FirewallRuleGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.ServerGroupsv2FirewallRule
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual ServerGroupsv2FirewallRule
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForServerGroupsv2FirewallRule tests if a specific instance of ServerGroupsv2FirewallRule round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForServerGroupsv2FirewallRule(subject ServerGroupsv2FirewallRule) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.ServerGroupsv2FirewallRule
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual ServerGroupsv2FirewallRule
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_ServerGroupsv2FirewallRule_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServerGroupsv2FirewallRule can be assigned to storage and back losslessly
 func Test_ServerGroupsv2FirewallRule_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_ServerGroupsv2FirewallRule_WhenPropertiesConverted_RoundTripsWithoutLo
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServerGroupsv2FirewallRule to ServerGroupsv2FirewallRule via AssignProperties_To_ServerGroupsv2FirewallRule & AssignProperties_From_ServerGroupsv2FirewallRule returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServerGroupsv2FirewallRule, ServerGroupsv2FirewallRuleGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServerGroupsv2FirewallRuleGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServerGroupsv2FirewallRule tests if a specific instance of ServerGroupsv2FirewallRule can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServerGroupsv2FirewallRule(subject ServerGroupsv2FirewallRule) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServerGroupsv2FirewallRule
+		err := copied.AssignProperties_To_ServerGroupsv2FirewallRule(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServerGroupsv2FirewallRule
-	err := copied.AssignProperties_To_ServerGroupsv2FirewallRule(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServerGroupsv2FirewallRule
+		err = actual.AssignProperties_From_ServerGroupsv2FirewallRule(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServerGroupsv2FirewallRule
-	err = actual.AssignProperties_From_ServerGroupsv2FirewallRule(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServerGroupsv2FirewallRule_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_ServerGroupsv2FirewallRule_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServerGroupsv2FirewallRule via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServerGroupsv2FirewallRule, ServerGroupsv2FirewallRuleGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServerGroupsv2FirewallRule)
 }
 
 // RunJSONSerializationTestForServerGroupsv2FirewallRule runs a test to see if a specific instance of ServerGroupsv2FirewallRule round trips to JSON and back losslessly
-func RunJSONSerializationTestForServerGroupsv2FirewallRule(subject ServerGroupsv2FirewallRule) string {
+func RunJSONSerializationTestForServerGroupsv2FirewallRule(t *rapid.T) {
+	subject := ServerGroupsv2FirewallRuleGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServerGroupsv2FirewallRule
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,35 +122,34 @@ func RunJSONSerializationTestForServerGroupsv2FirewallRule(subject ServerGroupsv
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServerGroupsv2FirewallRule instances for property testing - lazily instantiated by
 // ServerGroupsv2FirewallRuleGenerator()
-var serverGroupsv2FirewallRuleGenerator gopter.Gen
+var serverGroupsv2FirewallRuleGenerator *rapid.Generator[ServerGroupsv2FirewallRule]
 
 // ServerGroupsv2FirewallRuleGenerator returns a generator of ServerGroupsv2FirewallRule instances for property testing.
-func ServerGroupsv2FirewallRuleGenerator() gopter.Gen {
+func ServerGroupsv2FirewallRuleGenerator() *rapid.Generator[ServerGroupsv2FirewallRule] {
 	if serverGroupsv2FirewallRuleGenerator != nil {
 		return serverGroupsv2FirewallRuleGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForServerGroupsv2FirewallRule(generators)
-	serverGroupsv2FirewallRuleGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2FirewallRule{}), generators)
+	spec := ServerGroupsv2FirewallRule_SpecGenerator()
+	status := ServerGroupsv2FirewallRule_STATUSGenerator()
+
+	serverGroupsv2FirewallRuleGenerator = rapid.Custom(func(t *rapid.T) ServerGroupsv2FirewallRule {
+		var result ServerGroupsv2FirewallRule
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return serverGroupsv2FirewallRuleGenerator
 }
 
-// AddRelatedPropertyGeneratorsForServerGroupsv2FirewallRule is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServerGroupsv2FirewallRule(gens map[string]gopter.Gen) {
-	gens["Spec"] = ServerGroupsv2FirewallRule_SpecGenerator()
-	gens["Status"] = ServerGroupsv2FirewallRule_STATUSGenerator()
-}
-
+// Test_ServerGroupsv2FirewallRuleOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServerGroupsv2FirewallRuleOperatorSpec can be assigned to storage and back losslessly
 func Test_ServerGroupsv2FirewallRuleOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -187,44 +157,34 @@ func Test_ServerGroupsv2FirewallRuleOperatorSpec_WhenPropertiesConverted_RoundTr
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServerGroupsv2FirewallRuleOperatorSpec to ServerGroupsv2FirewallRuleOperatorSpec via AssignProperties_To_ServerGroupsv2FirewallRuleOperatorSpec & AssignProperties_From_ServerGroupsv2FirewallRuleOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServerGroupsv2FirewallRuleOperatorSpec, ServerGroupsv2FirewallRuleOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServerGroupsv2FirewallRuleOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServerGroupsv2FirewallRuleOperatorSpec tests if a specific instance of ServerGroupsv2FirewallRuleOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServerGroupsv2FirewallRuleOperatorSpec(subject ServerGroupsv2FirewallRuleOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServerGroupsv2FirewallRuleOperatorSpec
+		err := copied.AssignProperties_To_ServerGroupsv2FirewallRuleOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServerGroupsv2FirewallRuleOperatorSpec
-	err := copied.AssignProperties_To_ServerGroupsv2FirewallRuleOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServerGroupsv2FirewallRuleOperatorSpec
+		err = actual.AssignProperties_From_ServerGroupsv2FirewallRuleOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServerGroupsv2FirewallRuleOperatorSpec
-	err = actual.AssignProperties_From_ServerGroupsv2FirewallRuleOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServerGroupsv2FirewallRuleOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -234,29 +194,23 @@ func Test_ServerGroupsv2FirewallRuleOperatorSpec_WhenSerializedToJson_Deserializ
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServerGroupsv2FirewallRuleOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServerGroupsv2FirewallRuleOperatorSpec, ServerGroupsv2FirewallRuleOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServerGroupsv2FirewallRuleOperatorSpec)
 }
 
 // RunJSONSerializationTestForServerGroupsv2FirewallRuleOperatorSpec runs a test to see if a specific instance of ServerGroupsv2FirewallRuleOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServerGroupsv2FirewallRuleOperatorSpec(subject ServerGroupsv2FirewallRuleOperatorSpec) string {
+func RunJSONSerializationTestForServerGroupsv2FirewallRuleOperatorSpec(t *rapid.T) {
+	subject := ServerGroupsv2FirewallRuleOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServerGroupsv2FirewallRuleOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -265,28 +219,26 @@ func RunJSONSerializationTestForServerGroupsv2FirewallRuleOperatorSpec(subject S
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServerGroupsv2FirewallRuleOperatorSpec instances for property testing - lazily instantiated by
 // ServerGroupsv2FirewallRuleOperatorSpecGenerator()
-var serverGroupsv2FirewallRuleOperatorSpecGenerator gopter.Gen
+var serverGroupsv2FirewallRuleOperatorSpecGenerator *rapid.Generator[ServerGroupsv2FirewallRuleOperatorSpec]
 
 // ServerGroupsv2FirewallRuleOperatorSpecGenerator returns a generator of ServerGroupsv2FirewallRuleOperatorSpec instances for property testing.
-func ServerGroupsv2FirewallRuleOperatorSpecGenerator() gopter.Gen {
+func ServerGroupsv2FirewallRuleOperatorSpecGenerator() *rapid.Generator[ServerGroupsv2FirewallRuleOperatorSpec] {
 	if serverGroupsv2FirewallRuleOperatorSpecGenerator != nil {
 		return serverGroupsv2FirewallRuleOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	serverGroupsv2FirewallRuleOperatorSpecGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2FirewallRuleOperatorSpec{}), generators)
+	serverGroupsv2FirewallRuleOperatorSpecGenerator = rapid.Just(ServerGroupsv2FirewallRuleOperatorSpec{})
 
 	return serverGroupsv2FirewallRuleOperatorSpecGenerator
 }
 
+// Test_ServerGroupsv2FirewallRule_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServerGroupsv2FirewallRule_STATUS can be assigned to storage and back losslessly
 func Test_ServerGroupsv2FirewallRule_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -294,44 +246,34 @@ func Test_ServerGroupsv2FirewallRule_STATUS_WhenPropertiesConverted_RoundTripsWi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServerGroupsv2FirewallRule_STATUS to ServerGroupsv2FirewallRule_STATUS via AssignProperties_To_ServerGroupsv2FirewallRule_STATUS & AssignProperties_From_ServerGroupsv2FirewallRule_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServerGroupsv2FirewallRule_STATUS, ServerGroupsv2FirewallRule_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServerGroupsv2FirewallRule_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServerGroupsv2FirewallRule_STATUS tests if a specific instance of ServerGroupsv2FirewallRule_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServerGroupsv2FirewallRule_STATUS(subject ServerGroupsv2FirewallRule_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServerGroupsv2FirewallRule_STATUS
+		err := copied.AssignProperties_To_ServerGroupsv2FirewallRule_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServerGroupsv2FirewallRule_STATUS
-	err := copied.AssignProperties_To_ServerGroupsv2FirewallRule_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServerGroupsv2FirewallRule_STATUS
+		err = actual.AssignProperties_From_ServerGroupsv2FirewallRule_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServerGroupsv2FirewallRule_STATUS
-	err = actual.AssignProperties_From_ServerGroupsv2FirewallRule_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServerGroupsv2FirewallRule_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -341,29 +283,23 @@ func Test_ServerGroupsv2FirewallRule_STATUS_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServerGroupsv2FirewallRule_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServerGroupsv2FirewallRule_STATUS, ServerGroupsv2FirewallRule_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServerGroupsv2FirewallRule_STATUS)
 }
 
 // RunJSONSerializationTestForServerGroupsv2FirewallRule_STATUS runs a test to see if a specific instance of ServerGroupsv2FirewallRule_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForServerGroupsv2FirewallRule_STATUS(subject ServerGroupsv2FirewallRule_STATUS) string {
+func RunJSONSerializationTestForServerGroupsv2FirewallRule_STATUS(t *rapid.T) {
+	subject := ServerGroupsv2FirewallRule_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServerGroupsv2FirewallRule_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -372,57 +308,40 @@ func RunJSONSerializationTestForServerGroupsv2FirewallRule_STATUS(subject Server
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServerGroupsv2FirewallRule_STATUS instances for property testing - lazily instantiated by
 // ServerGroupsv2FirewallRule_STATUSGenerator()
-var serverGroupsv2FirewallRule_STATUSGenerator gopter.Gen
+var serverGroupsv2FirewallRule_STATUSGenerator *rapid.Generator[ServerGroupsv2FirewallRule_STATUS]
 
 // ServerGroupsv2FirewallRule_STATUSGenerator returns a generator of ServerGroupsv2FirewallRule_STATUS instances for property testing.
-// We first initialize serverGroupsv2FirewallRule_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServerGroupsv2FirewallRule_STATUSGenerator() gopter.Gen {
+func ServerGroupsv2FirewallRule_STATUSGenerator() *rapid.Generator[ServerGroupsv2FirewallRule_STATUS] {
 	if serverGroupsv2FirewallRule_STATUSGenerator != nil {
 		return serverGroupsv2FirewallRule_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerGroupsv2FirewallRule_STATUS(generators)
-	serverGroupsv2FirewallRule_STATUSGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2FirewallRule_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_InProgress, ProvisioningState_STATUS_Succeeded}), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerGroupsv2FirewallRule_STATUS(generators)
-	AddRelatedPropertyGeneratorsForServerGroupsv2FirewallRule_STATUS(generators)
-	serverGroupsv2FirewallRule_STATUSGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2FirewallRule_STATUS{}), generators)
+	serverGroupsv2FirewallRule_STATUSGenerator = rapid.Custom(func(t *rapid.T) ServerGroupsv2FirewallRule_STATUS {
+		var result ServerGroupsv2FirewallRule_STATUS
+		result.EndIpAddress = ptrString.Draw(t, "EndIpAddress")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
+		result.StartIpAddress = ptrString.Draw(t, "StartIpAddress")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return serverGroupsv2FirewallRule_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForServerGroupsv2FirewallRule_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServerGroupsv2FirewallRule_STATUS(gens map[string]gopter.Gen) {
-	gens["EndIpAddress"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		ProvisioningState_STATUS_Canceled,
-		ProvisioningState_STATUS_Failed,
-		ProvisioningState_STATUS_InProgress,
-		ProvisioningState_STATUS_Succeeded))
-	gens["StartIpAddress"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForServerGroupsv2FirewallRule_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServerGroupsv2FirewallRule_STATUS(gens map[string]gopter.Gen) {
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
-}
-
+// Test_ServerGroupsv2FirewallRule_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServerGroupsv2FirewallRule_Spec can be assigned to storage and back losslessly
 func Test_ServerGroupsv2FirewallRule_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -430,44 +349,34 @@ func Test_ServerGroupsv2FirewallRule_Spec_WhenPropertiesConverted_RoundTripsWith
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServerGroupsv2FirewallRule_Spec to ServerGroupsv2FirewallRule_Spec via AssignProperties_To_ServerGroupsv2FirewallRule_Spec & AssignProperties_From_ServerGroupsv2FirewallRule_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServerGroupsv2FirewallRule_Spec, ServerGroupsv2FirewallRule_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServerGroupsv2FirewallRule_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServerGroupsv2FirewallRule_Spec tests if a specific instance of ServerGroupsv2FirewallRule_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServerGroupsv2FirewallRule_Spec(subject ServerGroupsv2FirewallRule_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServerGroupsv2FirewallRule_Spec
+		err := copied.AssignProperties_To_ServerGroupsv2FirewallRule_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServerGroupsv2FirewallRule_Spec
-	err := copied.AssignProperties_To_ServerGroupsv2FirewallRule_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServerGroupsv2FirewallRule_Spec
+		err = actual.AssignProperties_From_ServerGroupsv2FirewallRule_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServerGroupsv2FirewallRule_Spec
-	err = actual.AssignProperties_From_ServerGroupsv2FirewallRule_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServerGroupsv2FirewallRule_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -477,29 +386,23 @@ func Test_ServerGroupsv2FirewallRule_Spec_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServerGroupsv2FirewallRule_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServerGroupsv2FirewallRule_Spec, ServerGroupsv2FirewallRule_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServerGroupsv2FirewallRule_Spec)
 }
 
 // RunJSONSerializationTestForServerGroupsv2FirewallRule_Spec runs a test to see if a specific instance of ServerGroupsv2FirewallRule_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServerGroupsv2FirewallRule_Spec(subject ServerGroupsv2FirewallRule_Spec) string {
+func RunJSONSerializationTestForServerGroupsv2FirewallRule_Spec(t *rapid.T) {
+	subject := ServerGroupsv2FirewallRule_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServerGroupsv2FirewallRule_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -508,46 +411,32 @@ func RunJSONSerializationTestForServerGroupsv2FirewallRule_Spec(subject ServerGr
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServerGroupsv2FirewallRule_Spec instances for property testing - lazily instantiated by
 // ServerGroupsv2FirewallRule_SpecGenerator()
-var serverGroupsv2FirewallRule_SpecGenerator gopter.Gen
+var serverGroupsv2FirewallRule_SpecGenerator *rapid.Generator[ServerGroupsv2FirewallRule_Spec]
 
 // ServerGroupsv2FirewallRule_SpecGenerator returns a generator of ServerGroupsv2FirewallRule_Spec instances for property testing.
-// We first initialize serverGroupsv2FirewallRule_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServerGroupsv2FirewallRule_SpecGenerator() gopter.Gen {
+func ServerGroupsv2FirewallRule_SpecGenerator() *rapid.Generator[ServerGroupsv2FirewallRule_Spec] {
 	if serverGroupsv2FirewallRule_SpecGenerator != nil {
 		return serverGroupsv2FirewallRule_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerGroupsv2FirewallRule_Spec(generators)
-	serverGroupsv2FirewallRule_SpecGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2FirewallRule_Spec{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	azureName := rapid.String()
+	operatorSpec := rapid.Ptr(ServerGroupsv2FirewallRuleOperatorSpecGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerGroupsv2FirewallRule_Spec(generators)
-	AddRelatedPropertyGeneratorsForServerGroupsv2FirewallRule_Spec(generators)
-	serverGroupsv2FirewallRule_SpecGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2FirewallRule_Spec{}), generators)
+	serverGroupsv2FirewallRule_SpecGenerator = rapid.Custom(func(t *rapid.T) ServerGroupsv2FirewallRule_Spec {
+		var result ServerGroupsv2FirewallRule_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.EndIpAddress = ptrString.Draw(t, "EndIpAddress")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.StartIpAddress = ptrString.Draw(t, "StartIpAddress")
+		return result
+	})
 
 	return serverGroupsv2FirewallRule_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServerGroupsv2FirewallRule_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServerGroupsv2FirewallRule_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["EndIpAddress"] = gen.PtrOf(gen.AlphaString())
-	gens["StartIpAddress"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForServerGroupsv2FirewallRule_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServerGroupsv2FirewallRule_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(ServerGroupsv2FirewallRuleOperatorSpecGenerator())
 }

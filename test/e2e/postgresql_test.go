@@ -292,6 +292,28 @@ func TestPostgreSQLEntraUser(t *testing.T) {
 		}
 		return nil
 	})
+
+	// A role bound to no such principal is refused, and deleting its object
+	// lets the object go and leaves the role.
+	sqlExec(t, pgSuper, `CREATE ROLE "not-ours" LOGIN`)
+	other := &pgv1.User{
+		ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "not-ours"},
+		Spec: pgv1.UserSpec{
+			Owner:   &genruntime.KubernetesOwnerReference{Name: "pg"},
+			AADUser: &pgv1.AADUserSpec{ServerAdminUsername: "aso-team-a"},
+		},
+	}
+	if err := k8s.Create(ctx, other); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, timeout, "User of another's role refused", notReadyWith(other, "not-ours"))
+	if err := k8s.Delete(ctx, other); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, timeout, "object released", gone(other))
+	if ok, _, err := roleExists("not-ours"); err != nil || !ok {
+		t.Fatalf("role not-ours: exists=%v err=%v", ok, err)
+	}
 }
 
 // Another namespace's identity cannot sign in as team-a's administrator:

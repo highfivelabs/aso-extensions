@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_RunCommandInputParameter_STATUS_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RunCommandInputParameter_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRunCommandInputParameter_STATUS, RunCommandInputParameter_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRunCommandInputParameter_STATUS)
 }
 
 // RunJSONSerializationTestForRunCommandInputParameter_STATUS runs a test to see if a specific instance of RunCommandInputParameter_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForRunCommandInputParameter_STATUS(subject RunCommandInputParameter_STATUS) string {
+func RunJSONSerializationTestForRunCommandInputParameter_STATUS(t *rapid.T) {
+	subject := RunCommandInputParameter_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RunCommandInputParameter_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,32 +45,29 @@ func RunJSONSerializationTestForRunCommandInputParameter_STATUS(subject RunComma
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RunCommandInputParameter_STATUS instances for property testing - lazily instantiated by
 // RunCommandInputParameter_STATUSGenerator()
-var runCommandInputParameter_STATUSGenerator gopter.Gen
+var runCommandInputParameter_STATUSGenerator *rapid.Generator[RunCommandInputParameter_STATUS]
 
 // RunCommandInputParameter_STATUSGenerator returns a generator of RunCommandInputParameter_STATUS instances for property testing.
-func RunCommandInputParameter_STATUSGenerator() gopter.Gen {
+func RunCommandInputParameter_STATUSGenerator() *rapid.Generator[RunCommandInputParameter_STATUS] {
 	if runCommandInputParameter_STATUSGenerator != nil {
 		return runCommandInputParameter_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRunCommandInputParameter_STATUS(generators)
-	runCommandInputParameter_STATUSGenerator = gen.Struct(reflect.TypeOf(RunCommandInputParameter_STATUS{}), generators)
+	name := rapid.Ptr(rapid.String(), true)
+
+	runCommandInputParameter_STATUSGenerator = rapid.Custom(func(t *rapid.T) RunCommandInputParameter_STATUS {
+		var result RunCommandInputParameter_STATUS
+		result.Name = name.Draw(t, "Name")
+		return result
+	})
 
 	return runCommandInputParameter_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForRunCommandInputParameter_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRunCommandInputParameter_STATUS(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_RunCommandManagedIdentity_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -90,29 +77,23 @@ func Test_RunCommandManagedIdentity_STATUS_WhenSerializedToJson_DeserializesAsEq
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RunCommandManagedIdentity_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRunCommandManagedIdentity_STATUS, RunCommandManagedIdentity_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRunCommandManagedIdentity_STATUS)
 }
 
 // RunJSONSerializationTestForRunCommandManagedIdentity_STATUS runs a test to see if a specific instance of RunCommandManagedIdentity_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForRunCommandManagedIdentity_STATUS(subject RunCommandManagedIdentity_STATUS) string {
+func RunJSONSerializationTestForRunCommandManagedIdentity_STATUS(t *rapid.T) {
+	subject := RunCommandManagedIdentity_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RunCommandManagedIdentity_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -121,33 +102,30 @@ func RunJSONSerializationTestForRunCommandManagedIdentity_STATUS(subject RunComm
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RunCommandManagedIdentity_STATUS instances for property testing - lazily instantiated by
 // RunCommandManagedIdentity_STATUSGenerator()
-var runCommandManagedIdentity_STATUSGenerator gopter.Gen
+var runCommandManagedIdentity_STATUSGenerator *rapid.Generator[RunCommandManagedIdentity_STATUS]
 
 // RunCommandManagedIdentity_STATUSGenerator returns a generator of RunCommandManagedIdentity_STATUS instances for property testing.
-func RunCommandManagedIdentity_STATUSGenerator() gopter.Gen {
+func RunCommandManagedIdentity_STATUSGenerator() *rapid.Generator[RunCommandManagedIdentity_STATUS] {
 	if runCommandManagedIdentity_STATUSGenerator != nil {
 		return runCommandManagedIdentity_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRunCommandManagedIdentity_STATUS(generators)
-	runCommandManagedIdentity_STATUSGenerator = gen.Struct(reflect.TypeOf(RunCommandManagedIdentity_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	runCommandManagedIdentity_STATUSGenerator = rapid.Custom(func(t *rapid.T) RunCommandManagedIdentity_STATUS {
+		var result RunCommandManagedIdentity_STATUS
+		result.ClientId = ptrString.Draw(t, "ClientId")
+		result.ObjectId = ptrString.Draw(t, "ObjectId")
+		return result
+	})
 
 	return runCommandManagedIdentity_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForRunCommandManagedIdentity_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRunCommandManagedIdentity_STATUS(gens map[string]gopter.Gen) {
-	gens["ClientId"] = gen.PtrOf(gen.AlphaString())
-	gens["ObjectId"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_VirtualMachineRunCommandInstanceView_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -157,29 +135,23 @@ func Test_VirtualMachineRunCommandInstanceView_STATUS_WhenSerializedToJson_Deser
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of VirtualMachineRunCommandInstanceView_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForVirtualMachineRunCommandInstanceView_STATUS, VirtualMachineRunCommandInstanceView_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForVirtualMachineRunCommandInstanceView_STATUS)
 }
 
 // RunJSONSerializationTestForVirtualMachineRunCommandInstanceView_STATUS runs a test to see if a specific instance of VirtualMachineRunCommandInstanceView_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForVirtualMachineRunCommandInstanceView_STATUS(subject VirtualMachineRunCommandInstanceView_STATUS) string {
+func RunJSONSerializationTestForVirtualMachineRunCommandInstanceView_STATUS(t *rapid.T) {
+	subject := VirtualMachineRunCommandInstanceView_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual VirtualMachineRunCommandInstanceView_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -188,59 +160,39 @@ func RunJSONSerializationTestForVirtualMachineRunCommandInstanceView_STATUS(subj
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of VirtualMachineRunCommandInstanceView_STATUS instances for property testing - lazily instantiated by
 // VirtualMachineRunCommandInstanceView_STATUSGenerator()
-var virtualMachineRunCommandInstanceView_STATUSGenerator gopter.Gen
+var virtualMachineRunCommandInstanceView_STATUSGenerator *rapid.Generator[VirtualMachineRunCommandInstanceView_STATUS]
 
 // VirtualMachineRunCommandInstanceView_STATUSGenerator returns a generator of VirtualMachineRunCommandInstanceView_STATUS instances for property testing.
-// We first initialize virtualMachineRunCommandInstanceView_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func VirtualMachineRunCommandInstanceView_STATUSGenerator() gopter.Gen {
+func VirtualMachineRunCommandInstanceView_STATUSGenerator() *rapid.Generator[VirtualMachineRunCommandInstanceView_STATUS] {
 	if virtualMachineRunCommandInstanceView_STATUSGenerator != nil {
 		return virtualMachineRunCommandInstanceView_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForVirtualMachineRunCommandInstanceView_STATUS(generators)
-	virtualMachineRunCommandInstanceView_STATUSGenerator = gen.Struct(reflect.TypeOf(VirtualMachineRunCommandInstanceView_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	executionState := rapid.Ptr(rapid.SampledFrom([]ExecutionState_STATUS{ExecutionState_STATUS_Canceled, ExecutionState_STATUS_Failed, ExecutionState_STATUS_Pending, ExecutionState_STATUS_Running, ExecutionState_STATUS_Succeeded, ExecutionState_STATUS_TimedOut, ExecutionState_STATUS_Unknown}), true)
+	exitCode := rapid.Ptr(rapid.Int(), true)
+	statuses := rapid.SliceOf(InstanceViewStatus_STATUSGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForVirtualMachineRunCommandInstanceView_STATUS(generators)
-	AddRelatedPropertyGeneratorsForVirtualMachineRunCommandInstanceView_STATUS(generators)
-	virtualMachineRunCommandInstanceView_STATUSGenerator = gen.Struct(reflect.TypeOf(VirtualMachineRunCommandInstanceView_STATUS{}), generators)
+	virtualMachineRunCommandInstanceView_STATUSGenerator = rapid.Custom(func(t *rapid.T) VirtualMachineRunCommandInstanceView_STATUS {
+		var result VirtualMachineRunCommandInstanceView_STATUS
+		result.EndTime = ptrString.Draw(t, "EndTime")
+		result.Error = ptrString.Draw(t, "Error")
+		result.ExecutionMessage = ptrString.Draw(t, "ExecutionMessage")
+		result.ExecutionState = executionState.Draw(t, "ExecutionState")
+		result.ExitCode = exitCode.Draw(t, "ExitCode")
+		result.Output = ptrString.Draw(t, "Output")
+		result.StartTime = ptrString.Draw(t, "StartTime")
+		result.Statuses = statuses.Draw(t, "Statuses")
+		return result
+	})
 
 	return virtualMachineRunCommandInstanceView_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForVirtualMachineRunCommandInstanceView_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForVirtualMachineRunCommandInstanceView_STATUS(gens map[string]gopter.Gen) {
-	gens["EndTime"] = gen.PtrOf(gen.AlphaString())
-	gens["Error"] = gen.PtrOf(gen.AlphaString())
-	gens["ExecutionMessage"] = gen.PtrOf(gen.AlphaString())
-	gens["ExecutionState"] = gen.PtrOf(gen.OneConstOf(
-		ExecutionState_STATUS_Canceled,
-		ExecutionState_STATUS_Failed,
-		ExecutionState_STATUS_Pending,
-		ExecutionState_STATUS_Running,
-		ExecutionState_STATUS_Succeeded,
-		ExecutionState_STATUS_TimedOut,
-		ExecutionState_STATUS_Unknown))
-	gens["ExitCode"] = gen.PtrOf(gen.Int())
-	gens["Output"] = gen.PtrOf(gen.AlphaString())
-	gens["StartTime"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForVirtualMachineRunCommandInstanceView_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForVirtualMachineRunCommandInstanceView_STATUS(gens map[string]gopter.Gen) {
-	gens["Statuses"] = gen.SliceOf(InstanceViewStatus_STATUSGenerator())
 }
 
 func Test_VirtualMachineRunCommandProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -250,29 +202,23 @@ func Test_VirtualMachineRunCommandProperties_STATUS_WhenSerializedToJson_Deseria
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of VirtualMachineRunCommandProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForVirtualMachineRunCommandProperties_STATUS, VirtualMachineRunCommandProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForVirtualMachineRunCommandProperties_STATUS)
 }
 
 // RunJSONSerializationTestForVirtualMachineRunCommandProperties_STATUS runs a test to see if a specific instance of VirtualMachineRunCommandProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForVirtualMachineRunCommandProperties_STATUS(subject VirtualMachineRunCommandProperties_STATUS) string {
+func RunJSONSerializationTestForVirtualMachineRunCommandProperties_STATUS(t *rapid.T) {
+	subject := VirtualMachineRunCommandProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual VirtualMachineRunCommandProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -281,54 +227,44 @@ func RunJSONSerializationTestForVirtualMachineRunCommandProperties_STATUS(subjec
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of VirtualMachineRunCommandProperties_STATUS instances for property testing - lazily instantiated by
 // VirtualMachineRunCommandProperties_STATUSGenerator()
-var virtualMachineRunCommandProperties_STATUSGenerator gopter.Gen
+var virtualMachineRunCommandProperties_STATUSGenerator *rapid.Generator[VirtualMachineRunCommandProperties_STATUS]
 
 // VirtualMachineRunCommandProperties_STATUSGenerator returns a generator of VirtualMachineRunCommandProperties_STATUS instances for property testing.
-// We first initialize virtualMachineRunCommandProperties_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func VirtualMachineRunCommandProperties_STATUSGenerator() gopter.Gen {
+func VirtualMachineRunCommandProperties_STATUSGenerator() *rapid.Generator[VirtualMachineRunCommandProperties_STATUS] {
 	if virtualMachineRunCommandProperties_STATUSGenerator != nil {
 		return virtualMachineRunCommandProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForVirtualMachineRunCommandProperties_STATUS(generators)
-	virtualMachineRunCommandProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(VirtualMachineRunCommandProperties_STATUS{}), generators)
+	ptrBool := rapid.Ptr(rapid.Bool(), true)
+	ptrRunCommandManagedIdentitySTATUS := rapid.Ptr(RunCommandManagedIdentity_STATUSGenerator(), true)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	instanceView := rapid.Ptr(VirtualMachineRunCommandInstanceView_STATUSGenerator(), true)
+	parameters := rapid.SliceOf(RunCommandInputParameter_STATUSGenerator())
+	source := rapid.Ptr(VirtualMachineRunCommandScriptSource_STATUSGenerator(), true)
+	timeoutInSeconds := rapid.Ptr(rapid.Int(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForVirtualMachineRunCommandProperties_STATUS(generators)
-	AddRelatedPropertyGeneratorsForVirtualMachineRunCommandProperties_STATUS(generators)
-	virtualMachineRunCommandProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(VirtualMachineRunCommandProperties_STATUS{}), generators)
+	virtualMachineRunCommandProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) VirtualMachineRunCommandProperties_STATUS {
+		var result VirtualMachineRunCommandProperties_STATUS
+		result.AsyncExecution = ptrBool.Draw(t, "AsyncExecution")
+		result.ErrorBlobManagedIdentity = ptrRunCommandManagedIdentitySTATUS.Draw(t, "ErrorBlobManagedIdentity")
+		result.InstanceView = instanceView.Draw(t, "InstanceView")
+		result.OutputBlobManagedIdentity = ptrRunCommandManagedIdentitySTATUS.Draw(t, "OutputBlobManagedIdentity")
+		result.Parameters = parameters.Draw(t, "Parameters")
+		result.ProvisioningState = ptrString.Draw(t, "ProvisioningState")
+		result.RunAsUser = ptrString.Draw(t, "RunAsUser")
+		result.Source = source.Draw(t, "Source")
+		result.TimeoutInSeconds = timeoutInSeconds.Draw(t, "TimeoutInSeconds")
+		result.TreatFailureAsDeploymentFailure = ptrBool.Draw(t, "TreatFailureAsDeploymentFailure")
+		return result
+	})
 
 	return virtualMachineRunCommandProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForVirtualMachineRunCommandProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForVirtualMachineRunCommandProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["AsyncExecution"] = gen.PtrOf(gen.Bool())
-	gens["ProvisioningState"] = gen.PtrOf(gen.AlphaString())
-	gens["RunAsUser"] = gen.PtrOf(gen.AlphaString())
-	gens["TimeoutInSeconds"] = gen.PtrOf(gen.Int())
-	gens["TreatFailureAsDeploymentFailure"] = gen.PtrOf(gen.Bool())
-}
-
-// AddRelatedPropertyGeneratorsForVirtualMachineRunCommandProperties_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForVirtualMachineRunCommandProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["ErrorBlobManagedIdentity"] = gen.PtrOf(RunCommandManagedIdentity_STATUSGenerator())
-	gens["InstanceView"] = gen.PtrOf(VirtualMachineRunCommandInstanceView_STATUSGenerator())
-	gens["OutputBlobManagedIdentity"] = gen.PtrOf(RunCommandManagedIdentity_STATUSGenerator())
-	gens["Parameters"] = gen.SliceOf(RunCommandInputParameter_STATUSGenerator())
-	gens["Source"] = gen.PtrOf(VirtualMachineRunCommandScriptSource_STATUSGenerator())
 }
 
 func Test_VirtualMachineRunCommandScriptSource_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -338,29 +274,23 @@ func Test_VirtualMachineRunCommandScriptSource_STATUS_WhenSerializedToJson_Deser
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of VirtualMachineRunCommandScriptSource_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForVirtualMachineRunCommandScriptSource_STATUS, VirtualMachineRunCommandScriptSource_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForVirtualMachineRunCommandScriptSource_STATUS)
 }
 
 // RunJSONSerializationTestForVirtualMachineRunCommandScriptSource_STATUS runs a test to see if a specific instance of VirtualMachineRunCommandScriptSource_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForVirtualMachineRunCommandScriptSource_STATUS(subject VirtualMachineRunCommandScriptSource_STATUS) string {
+func RunJSONSerializationTestForVirtualMachineRunCommandScriptSource_STATUS(t *rapid.T) {
+	subject := VirtualMachineRunCommandScriptSource_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual VirtualMachineRunCommandScriptSource_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -369,49 +299,35 @@ func RunJSONSerializationTestForVirtualMachineRunCommandScriptSource_STATUS(subj
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of VirtualMachineRunCommandScriptSource_STATUS instances for property testing - lazily instantiated by
 // VirtualMachineRunCommandScriptSource_STATUSGenerator()
-var virtualMachineRunCommandScriptSource_STATUSGenerator gopter.Gen
+var virtualMachineRunCommandScriptSource_STATUSGenerator *rapid.Generator[VirtualMachineRunCommandScriptSource_STATUS]
 
 // VirtualMachineRunCommandScriptSource_STATUSGenerator returns a generator of VirtualMachineRunCommandScriptSource_STATUS instances for property testing.
-// We first initialize virtualMachineRunCommandScriptSource_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func VirtualMachineRunCommandScriptSource_STATUSGenerator() gopter.Gen {
+func VirtualMachineRunCommandScriptSource_STATUSGenerator() *rapid.Generator[VirtualMachineRunCommandScriptSource_STATUS] {
 	if virtualMachineRunCommandScriptSource_STATUSGenerator != nil {
 		return virtualMachineRunCommandScriptSource_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForVirtualMachineRunCommandScriptSource_STATUS(generators)
-	virtualMachineRunCommandScriptSource_STATUSGenerator = gen.Struct(reflect.TypeOf(VirtualMachineRunCommandScriptSource_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	scriptShell := rapid.Ptr(rapid.SampledFrom([]ScriptShellTypes_STATUS{ScriptShellTypes_STATUS_Default, ScriptShellTypes_STATUS_Powershell7}), true)
+	scriptUriManagedIdentity := rapid.Ptr(RunCommandManagedIdentity_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForVirtualMachineRunCommandScriptSource_STATUS(generators)
-	AddRelatedPropertyGeneratorsForVirtualMachineRunCommandScriptSource_STATUS(generators)
-	virtualMachineRunCommandScriptSource_STATUSGenerator = gen.Struct(reflect.TypeOf(VirtualMachineRunCommandScriptSource_STATUS{}), generators)
+	virtualMachineRunCommandScriptSource_STATUSGenerator = rapid.Custom(func(t *rapid.T) VirtualMachineRunCommandScriptSource_STATUS {
+		var result VirtualMachineRunCommandScriptSource_STATUS
+		result.CommandId = ptrString.Draw(t, "CommandId")
+		result.GalleryScriptReferenceId = ptrString.Draw(t, "GalleryScriptReferenceId")
+		result.Script = ptrString.Draw(t, "Script")
+		result.ScriptShell = scriptShell.Draw(t, "ScriptShell")
+		result.ScriptUriManagedIdentity = scriptUriManagedIdentity.Draw(t, "ScriptUriManagedIdentity")
+		return result
+	})
 
 	return virtualMachineRunCommandScriptSource_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForVirtualMachineRunCommandScriptSource_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForVirtualMachineRunCommandScriptSource_STATUS(gens map[string]gopter.Gen) {
-	gens["CommandId"] = gen.PtrOf(gen.AlphaString())
-	gens["GalleryScriptReferenceId"] = gen.PtrOf(gen.AlphaString())
-	gens["Script"] = gen.PtrOf(gen.AlphaString())
-	gens["ScriptShell"] = gen.PtrOf(gen.OneConstOf(ScriptShellTypes_STATUS_Default, ScriptShellTypes_STATUS_Powershell7))
-}
-
-// AddRelatedPropertyGeneratorsForVirtualMachineRunCommandScriptSource_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForVirtualMachineRunCommandScriptSource_STATUS(gens map[string]gopter.Gen) {
-	gens["ScriptUriManagedIdentity"] = gen.PtrOf(RunCommandManagedIdentity_STATUSGenerator())
 }
 
 func Test_VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -421,29 +337,23 @@ func Test_VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS_When
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForVirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS, VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForVirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS)
 }
 
 // RunJSONSerializationTestForVirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS runs a test to see if a specific instance of VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForVirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS(subject VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS) string {
+func RunJSONSerializationTestForVirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS(t *rapid.T) {
+	subject := VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -452,51 +362,38 @@ func RunJSONSerializationTestForVirtualMachineScaleSetsVirtualMachinesDiagnostic
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS instances for property testing -
 // lazily instantiated by VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUSGenerator()
-var virtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUSGenerator gopter.Gen
+var virtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUSGenerator *rapid.Generator[VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS]
 
 // VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUSGenerator returns a generator of VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS instances for property testing.
-// We first initialize virtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUSGenerator() gopter.Gen {
+func VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUSGenerator() *rapid.Generator[VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS] {
 	if virtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUSGenerator != nil {
 		return virtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForVirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS(generators)
-	virtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUSGenerator = gen.Struct(reflect.TypeOf(VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(VirtualMachineRunCommandProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForVirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS(generators)
-	AddRelatedPropertyGeneratorsForVirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS(generators)
-	virtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUSGenerator = gen.Struct(reflect.TypeOf(VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS{}), generators)
+	virtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUSGenerator = rapid.Custom(func(t *rapid.T) VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS {
+		var result VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Location = ptrString.Draw(t, "Location")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Tags = tags.Draw(t, "Tags")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return virtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForVirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForVirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForVirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForVirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(VirtualMachineRunCommandProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }

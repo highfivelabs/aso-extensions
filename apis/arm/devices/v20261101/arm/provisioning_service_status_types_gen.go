@@ -72,13 +72,13 @@ type IotDpsPropertiesDescription_STATUS struct {
 	IotHubs []IotHubDefinitionDescription_STATUS `json:"iotHubs,omitempty"`
 
 	// IpFilterRules: The IP filter rules.
-	IpFilterRules []IpFilterRule_STATUS `json:"ipFilterRules,omitempty"`
+	IpFilterRules []IotdpsIpFilterRule_STATUS `json:"ipFilterRules,omitempty"`
 
 	// PortalOperationsHostName: Portal endpoint to enable CORS for this provisioning service.
 	PortalOperationsHostName *string `json:"portalOperationsHostName,omitempty"`
 
 	// PrivateEndpointConnections: Private endpoint connections created on this IotHub
-	PrivateEndpointConnections []PrivateEndpointConnection_STATUS `json:"privateEndpointConnections,omitempty"`
+	PrivateEndpointConnections []IotdpsPrivateEndpointConnection_STATUS `json:"privateEndpointConnections,omitempty"`
 
 	// ProvisioningState: The ARM provisioning state of the provisioning service.
 	ProvisioningState *string `json:"provisioningState,omitempty"`
@@ -182,6 +182,28 @@ type DeviceRegistryNamespaceDescription_STATUS struct {
 	SelectedUserAssignedIdentityResourceId *string `json:"selectedUserAssignedIdentityResourceId,omitempty"`
 }
 
+// The IP filter rules for a provisioning Service.
+type IotdpsIpFilterRule_STATUS struct {
+	// Action: The desired action for requests captured by this rule.
+	Action *IpFilterActionType_STATUS `json:"action,omitempty"`
+
+	// FilterName: The name of the IP filter rule.
+	FilterName *string `json:"filterName,omitempty"`
+
+	// IpMask: A string that contains the IP address range in CIDR notation for the rule.
+	IpMask *string `json:"ipMask,omitempty"`
+
+	// Target: Target for requests captured by this rule.
+	Target *IpFilterTargetType_STATUS `json:"target,omitempty"`
+}
+
+// The private endpoint connection of a provisioning service
+type IotdpsPrivateEndpointConnection_STATUS struct {
+	// Id: Fully qualified resource ID for the resource. Ex -
+	// /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	Id *string `json:"id,omitempty"`
+}
+
 // Sku name.
 type IotDpsSku_STATUS string
 
@@ -217,21 +239,6 @@ type IotHubDefinitionDescription_STATUS struct {
 	SelectedUserAssignedIdentityResourceId *string `json:"selectedUserAssignedIdentityResourceId,omitempty"`
 }
 
-// The IP filter rules for a provisioning Service.
-type IpFilterRule_STATUS struct {
-	// Action: The desired action for requests captured by this rule.
-	Action *IpFilterActionType_STATUS `json:"action,omitempty"`
-
-	// FilterName: The name of the IP filter rule.
-	FilterName *string `json:"filterName,omitempty"`
-
-	// IpMask: A string that contains the IP address range in CIDR notation for the rule.
-	IpMask *string `json:"ipMask,omitempty"`
-
-	// Target: Target for requests captured by this rule.
-	Target *IpFilterTargetType_STATUS `json:"target,omitempty"`
-}
-
 // Type of managed service identity (where both SystemAssigned and UserAssigned types are allowed).
 type ManagedServiceIdentityType_STATUS string
 
@@ -248,13 +255,6 @@ var managedServiceIdentityType_STATUS_Values = map[string]ManagedServiceIdentity
 	"systemassigned":              ManagedServiceIdentityType_STATUS_SystemAssigned,
 	"systemassigned,userassigned": ManagedServiceIdentityType_STATUS_SystemAssignedUserAssigned,
 	"userassigned":                ManagedServiceIdentityType_STATUS_UserAssigned,
-}
-
-// The private endpoint connection of a provisioning service
-type PrivateEndpointConnection_STATUS struct {
-	// Id: Fully qualified resource ID for the resource. Ex -
-	// /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-	Id *string `json:"id,omitempty"`
 }
 
 // Whether requests from Public Network are allowed

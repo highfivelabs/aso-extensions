@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ApiTagDescription_Spec_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiTagDescription_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiTagDescription_Spec, ApiTagDescription_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiTagDescription_Spec)
 }
 
 // RunJSONSerializationTestForApiTagDescription_Spec runs a test to see if a specific instance of ApiTagDescription_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiTagDescription_Spec(subject ApiTagDescription_Spec) string {
+func RunJSONSerializationTestForApiTagDescription_Spec(t *rapid.T) {
+	subject := ApiTagDescription_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiTagDescription_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,46 +45,31 @@ func RunJSONSerializationTestForApiTagDescription_Spec(subject ApiTagDescription
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiTagDescription_Spec instances for property testing - lazily instantiated by
 // ApiTagDescription_SpecGenerator()
-var apiTagDescription_SpecGenerator gopter.Gen
+var apiTagDescription_SpecGenerator *rapid.Generator[ApiTagDescription_Spec]
 
 // ApiTagDescription_SpecGenerator returns a generator of ApiTagDescription_Spec instances for property testing.
-// We first initialize apiTagDescription_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ApiTagDescription_SpecGenerator() gopter.Gen {
+func ApiTagDescription_SpecGenerator() *rapid.Generator[ApiTagDescription_Spec] {
 	if apiTagDescription_SpecGenerator != nil {
 		return apiTagDescription_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiTagDescription_Spec(generators)
-	apiTagDescription_SpecGenerator = gen.Struct(reflect.TypeOf(ApiTagDescription_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(TagDescriptionBasePropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiTagDescription_Spec(generators)
-	AddRelatedPropertyGeneratorsForApiTagDescription_Spec(generators)
-	apiTagDescription_SpecGenerator = gen.Struct(reflect.TypeOf(ApiTagDescription_Spec{}), generators)
+	apiTagDescription_SpecGenerator = rapid.Custom(func(t *rapid.T) ApiTagDescription_Spec {
+		var result ApiTagDescription_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return apiTagDescription_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForApiTagDescription_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForApiTagDescription_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForApiTagDescription_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForApiTagDescription_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(TagDescriptionBasePropertiesGenerator())
 }
 
 func Test_TagDescriptionBaseProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -104,29 +79,23 @@ func Test_TagDescriptionBaseProperties_WhenSerializedToJson_DeserializesAsEqual(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TagDescriptionBaseProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTagDescriptionBaseProperties, TagDescriptionBasePropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTagDescriptionBaseProperties)
 }
 
 // RunJSONSerializationTestForTagDescriptionBaseProperties runs a test to see if a specific instance of TagDescriptionBaseProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForTagDescriptionBaseProperties(subject TagDescriptionBaseProperties) string {
+func RunJSONSerializationTestForTagDescriptionBaseProperties(t *rapid.T) {
+	subject := TagDescriptionBasePropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TagDescriptionBaseProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -135,32 +104,29 @@ func RunJSONSerializationTestForTagDescriptionBaseProperties(subject TagDescript
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TagDescriptionBaseProperties instances for property testing - lazily instantiated by
 // TagDescriptionBasePropertiesGenerator()
-var tagDescriptionBasePropertiesGenerator gopter.Gen
+var tagDescriptionBasePropertiesGenerator *rapid.Generator[TagDescriptionBaseProperties]
 
 // TagDescriptionBasePropertiesGenerator returns a generator of TagDescriptionBaseProperties instances for property testing.
-func TagDescriptionBasePropertiesGenerator() gopter.Gen {
+func TagDescriptionBasePropertiesGenerator() *rapid.Generator[TagDescriptionBaseProperties] {
 	if tagDescriptionBasePropertiesGenerator != nil {
 		return tagDescriptionBasePropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTagDescriptionBaseProperties(generators)
-	tagDescriptionBasePropertiesGenerator = gen.Struct(reflect.TypeOf(TagDescriptionBaseProperties{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	tagDescriptionBasePropertiesGenerator = rapid.Custom(func(t *rapid.T) TagDescriptionBaseProperties {
+		var result TagDescriptionBaseProperties
+		result.Description = ptrString.Draw(t, "Description")
+		result.ExternalDocsDescription = ptrString.Draw(t, "ExternalDocsDescription")
+		result.ExternalDocsUrl = ptrString.Draw(t, "ExternalDocsUrl")
+		return result
+	})
 
 	return tagDescriptionBasePropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForTagDescriptionBaseProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForTagDescriptionBaseProperties(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["ExternalDocsDescription"] = gen.PtrOf(gen.AlphaString())
-	gens["ExternalDocsUrl"] = gen.PtrOf(gen.AlphaString())
 }

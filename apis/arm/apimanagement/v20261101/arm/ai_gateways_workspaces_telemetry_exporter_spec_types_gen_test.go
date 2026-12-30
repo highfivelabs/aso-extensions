@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_AiGatewayApplicationInsightsConfiguration_WhenSerializedToJson_Deseria
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewayApplicationInsightsConfiguration via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewayApplicationInsightsConfiguration, AiGatewayApplicationInsightsConfigurationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewayApplicationInsightsConfiguration)
 }
 
 // RunJSONSerializationTestForAiGatewayApplicationInsightsConfiguration runs a test to see if a specific instance of AiGatewayApplicationInsightsConfiguration round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewayApplicationInsightsConfiguration(subject AiGatewayApplicationInsightsConfiguration) string {
+func RunJSONSerializationTestForAiGatewayApplicationInsightsConfiguration(t *rapid.T) {
+	subject := AiGatewayApplicationInsightsConfigurationGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewayApplicationInsightsConfiguration
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,33 +45,30 @@ func RunJSONSerializationTestForAiGatewayApplicationInsightsConfiguration(subjec
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewayApplicationInsightsConfiguration instances for property testing - lazily instantiated by
 // AiGatewayApplicationInsightsConfigurationGenerator()
-var aiGatewayApplicationInsightsConfigurationGenerator gopter.Gen
+var aiGatewayApplicationInsightsConfigurationGenerator *rapid.Generator[AiGatewayApplicationInsightsConfiguration]
 
 // AiGatewayApplicationInsightsConfigurationGenerator returns a generator of AiGatewayApplicationInsightsConfiguration instances for property testing.
-func AiGatewayApplicationInsightsConfigurationGenerator() gopter.Gen {
+func AiGatewayApplicationInsightsConfigurationGenerator() *rapid.Generator[AiGatewayApplicationInsightsConfiguration] {
 	if aiGatewayApplicationInsightsConfigurationGenerator != nil {
 		return aiGatewayApplicationInsightsConfigurationGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayApplicationInsightsConfiguration(generators)
-	aiGatewayApplicationInsightsConfigurationGenerator = gen.Struct(reflect.TypeOf(AiGatewayApplicationInsightsConfiguration{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	aiGatewayApplicationInsightsConfigurationGenerator = rapid.Custom(func(t *rapid.T) AiGatewayApplicationInsightsConfiguration {
+		var result AiGatewayApplicationInsightsConfiguration
+		result.ConnectionString = ptrString.Draw(t, "ConnectionString")
+		result.ResourceId = ptrString.Draw(t, "ResourceId")
+		return result
+	})
 
 	return aiGatewayApplicationInsightsConfigurationGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAiGatewayApplicationInsightsConfiguration is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiGatewayApplicationInsightsConfiguration(gens map[string]gopter.Gen) {
-	gens["ConnectionString"] = gen.PtrOf(gen.AlphaString())
-	gens["ResourceId"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_AiGatewayOpenTelemetryConfiguration_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -91,29 +78,23 @@ func Test_AiGatewayOpenTelemetryConfiguration_WhenSerializedToJson_DeserializesA
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewayOpenTelemetryConfiguration via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewayOpenTelemetryConfiguration, AiGatewayOpenTelemetryConfigurationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewayOpenTelemetryConfiguration)
 }
 
 // RunJSONSerializationTestForAiGatewayOpenTelemetryConfiguration runs a test to see if a specific instance of AiGatewayOpenTelemetryConfiguration round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewayOpenTelemetryConfiguration(subject AiGatewayOpenTelemetryConfiguration) string {
+func RunJSONSerializationTestForAiGatewayOpenTelemetryConfiguration(t *rapid.T) {
+	subject := AiGatewayOpenTelemetryConfigurationGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewayOpenTelemetryConfiguration
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -122,52 +103,39 @@ func RunJSONSerializationTestForAiGatewayOpenTelemetryConfiguration(subject AiGa
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewayOpenTelemetryConfiguration instances for property testing - lazily instantiated by
 // AiGatewayOpenTelemetryConfigurationGenerator()
-var aiGatewayOpenTelemetryConfigurationGenerator gopter.Gen
+var aiGatewayOpenTelemetryConfigurationGenerator *rapid.Generator[AiGatewayOpenTelemetryConfiguration]
 
 // AiGatewayOpenTelemetryConfigurationGenerator returns a generator of AiGatewayOpenTelemetryConfiguration instances for property testing.
-// We first initialize aiGatewayOpenTelemetryConfigurationGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func AiGatewayOpenTelemetryConfigurationGenerator() gopter.Gen {
+func AiGatewayOpenTelemetryConfigurationGenerator() *rapid.Generator[AiGatewayOpenTelemetryConfiguration] {
 	if aiGatewayOpenTelemetryConfigurationGenerator != nil {
 		return aiGatewayOpenTelemetryConfigurationGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayOpenTelemetryConfiguration(generators)
-	aiGatewayOpenTelemetryConfigurationGenerator = gen.Struct(reflect.TypeOf(AiGatewayOpenTelemetryConfiguration{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	credentials := rapid.Ptr(AiGatewayTelemetryCredentialsGenerator(), true)
+	headers := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
+	managedIdentity := rapid.Ptr(AiGatewayTelemetryManagedIdentityGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayOpenTelemetryConfiguration(generators)
-	AddRelatedPropertyGeneratorsForAiGatewayOpenTelemetryConfiguration(generators)
-	aiGatewayOpenTelemetryConfigurationGenerator = gen.Struct(reflect.TypeOf(AiGatewayOpenTelemetryConfiguration{}), generators)
+	aiGatewayOpenTelemetryConfigurationGenerator = rapid.Custom(func(t *rapid.T) AiGatewayOpenTelemetryConfiguration {
+		var result AiGatewayOpenTelemetryConfiguration
+		result.Credentials = credentials.Draw(t, "Credentials")
+		result.Headers = headers.Draw(t, "Headers")
+		result.LogsEndpoint = ptrString.Draw(t, "LogsEndpoint")
+		result.ManagedIdentity = managedIdentity.Draw(t, "ManagedIdentity")
+		result.MetricsEndpoint = ptrString.Draw(t, "MetricsEndpoint")
+		result.TracesEndpoint = ptrString.Draw(t, "TracesEndpoint")
+		return result
+	})
 
 	return aiGatewayOpenTelemetryConfigurationGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAiGatewayOpenTelemetryConfiguration is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiGatewayOpenTelemetryConfiguration(gens map[string]gopter.Gen) {
-	gens["Headers"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["LogsEndpoint"] = gen.PtrOf(gen.AlphaString())
-	gens["MetricsEndpoint"] = gen.PtrOf(gen.AlphaString())
-	gens["TracesEndpoint"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForAiGatewayOpenTelemetryConfiguration is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAiGatewayOpenTelemetryConfiguration(gens map[string]gopter.Gen) {
-	gens["Credentials"] = gen.PtrOf(AiGatewayTelemetryCredentialsGenerator())
-	gens["ManagedIdentity"] = gen.PtrOf(AiGatewayTelemetryManagedIdentityGenerator())
 }
 
 func Test_AiGatewayTelemetryAttributeMapping_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -177,29 +145,23 @@ func Test_AiGatewayTelemetryAttributeMapping_WhenSerializedToJson_DeserializesAs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewayTelemetryAttributeMapping via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewayTelemetryAttributeMapping, AiGatewayTelemetryAttributeMappingGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewayTelemetryAttributeMapping)
 }
 
 // RunJSONSerializationTestForAiGatewayTelemetryAttributeMapping runs a test to see if a specific instance of AiGatewayTelemetryAttributeMapping round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewayTelemetryAttributeMapping(subject AiGatewayTelemetryAttributeMapping) string {
+func RunJSONSerializationTestForAiGatewayTelemetryAttributeMapping(t *rapid.T) {
+	subject := AiGatewayTelemetryAttributeMappingGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewayTelemetryAttributeMapping
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -208,46 +170,31 @@ func RunJSONSerializationTestForAiGatewayTelemetryAttributeMapping(subject AiGat
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewayTelemetryAttributeMapping instances for property testing - lazily instantiated by
 // AiGatewayTelemetryAttributeMappingGenerator()
-var aiGatewayTelemetryAttributeMappingGenerator gopter.Gen
+var aiGatewayTelemetryAttributeMappingGenerator *rapid.Generator[AiGatewayTelemetryAttributeMapping]
 
 // AiGatewayTelemetryAttributeMappingGenerator returns a generator of AiGatewayTelemetryAttributeMapping instances for property testing.
-// We first initialize aiGatewayTelemetryAttributeMappingGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func AiGatewayTelemetryAttributeMappingGenerator() gopter.Gen {
+func AiGatewayTelemetryAttributeMappingGenerator() *rapid.Generator[AiGatewayTelemetryAttributeMapping] {
 	if aiGatewayTelemetryAttributeMappingGenerator != nil {
 		return aiGatewayTelemetryAttributeMappingGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayTelemetryAttributeMapping(generators)
-	aiGatewayTelemetryAttributeMappingGenerator = gen.Struct(reflect.TypeOf(AiGatewayTelemetryAttributeMapping{}), generators)
+	signals := rapid.SliceOf(rapid.SampledFrom([]AiGatewayTelemetrySignal{AiGatewayTelemetrySignal_Logs, AiGatewayTelemetrySignal_Metrics, AiGatewayTelemetrySignal_Traces}))
+	source := rapid.Ptr(AiGatewayTelemetryAttributeSourceGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayTelemetryAttributeMapping(generators)
-	AddRelatedPropertyGeneratorsForAiGatewayTelemetryAttributeMapping(generators)
-	aiGatewayTelemetryAttributeMappingGenerator = gen.Struct(reflect.TypeOf(AiGatewayTelemetryAttributeMapping{}), generators)
+	aiGatewayTelemetryAttributeMappingGenerator = rapid.Custom(func(t *rapid.T) AiGatewayTelemetryAttributeMapping {
+		var result AiGatewayTelemetryAttributeMapping
+		result.Signals = signals.Draw(t, "Signals")
+		result.Source = source.Draw(t, "Source")
+		return result
+	})
 
 	return aiGatewayTelemetryAttributeMappingGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAiGatewayTelemetryAttributeMapping is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiGatewayTelemetryAttributeMapping(gens map[string]gopter.Gen) {
-	gens["Signals"] = gen.SliceOf(gen.OneConstOf(AiGatewayTelemetrySignal_Logs, AiGatewayTelemetrySignal_Metrics, AiGatewayTelemetrySignal_Traces))
-}
-
-// AddRelatedPropertyGeneratorsForAiGatewayTelemetryAttributeMapping is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAiGatewayTelemetryAttributeMapping(gens map[string]gopter.Gen) {
-	gens["Source"] = gen.PtrOf(AiGatewayTelemetryAttributeSourceGenerator())
 }
 
 func Test_AiGatewayTelemetryAttributeSource_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -257,29 +204,23 @@ func Test_AiGatewayTelemetryAttributeSource_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewayTelemetryAttributeSource via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewayTelemetryAttributeSource, AiGatewayTelemetryAttributeSourceGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewayTelemetryAttributeSource)
 }
 
 // RunJSONSerializationTestForAiGatewayTelemetryAttributeSource runs a test to see if a specific instance of AiGatewayTelemetryAttributeSource round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewayTelemetryAttributeSource(subject AiGatewayTelemetryAttributeSource) string {
+func RunJSONSerializationTestForAiGatewayTelemetryAttributeSource(t *rapid.T) {
+	subject := AiGatewayTelemetryAttributeSourceGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewayTelemetryAttributeSource
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -288,33 +229,31 @@ func RunJSONSerializationTestForAiGatewayTelemetryAttributeSource(subject AiGate
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewayTelemetryAttributeSource instances for property testing - lazily instantiated by
 // AiGatewayTelemetryAttributeSourceGenerator()
-var aiGatewayTelemetryAttributeSourceGenerator gopter.Gen
+var aiGatewayTelemetryAttributeSourceGenerator *rapid.Generator[AiGatewayTelemetryAttributeSource]
 
 // AiGatewayTelemetryAttributeSourceGenerator returns a generator of AiGatewayTelemetryAttributeSource instances for property testing.
-func AiGatewayTelemetryAttributeSourceGenerator() gopter.Gen {
+func AiGatewayTelemetryAttributeSourceGenerator() *rapid.Generator[AiGatewayTelemetryAttributeSource] {
 	if aiGatewayTelemetryAttributeSourceGenerator != nil {
 		return aiGatewayTelemetryAttributeSourceGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayTelemetryAttributeSource(generators)
-	aiGatewayTelemetryAttributeSourceGenerator = gen.Struct(reflect.TypeOf(AiGatewayTelemetryAttributeSource{}), generators)
+	kind := rapid.Ptr(rapid.SampledFrom([]AiGatewayTelemetryAttributeSource_Kind{AiGatewayTelemetryAttributeSource_Kind_Claims}), true)
+	value := rapid.Ptr(rapid.String(), true)
+
+	aiGatewayTelemetryAttributeSourceGenerator = rapid.Custom(func(t *rapid.T) AiGatewayTelemetryAttributeSource {
+		var result AiGatewayTelemetryAttributeSource
+		result.Kind = kind.Draw(t, "Kind")
+		result.Value = value.Draw(t, "Value")
+		return result
+	})
 
 	return aiGatewayTelemetryAttributeSourceGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAiGatewayTelemetryAttributeSource is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiGatewayTelemetryAttributeSource(gens map[string]gopter.Gen) {
-	gens["Kind"] = gen.PtrOf(gen.OneConstOf(AiGatewayTelemetryAttributeSource_Kind_Claims))
-	gens["Value"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_AiGatewayTelemetryConfiguration_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -324,29 +263,23 @@ func Test_AiGatewayTelemetryConfiguration_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewayTelemetryConfiguration via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewayTelemetryConfiguration, AiGatewayTelemetryConfigurationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewayTelemetryConfiguration)
 }
 
 // RunJSONSerializationTestForAiGatewayTelemetryConfiguration runs a test to see if a specific instance of AiGatewayTelemetryConfiguration round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewayTelemetryConfiguration(subject AiGatewayTelemetryConfiguration) string {
+func RunJSONSerializationTestForAiGatewayTelemetryConfiguration(t *rapid.T) {
+	subject := AiGatewayTelemetryConfigurationGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewayTelemetryConfiguration
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -355,32 +288,29 @@ func RunJSONSerializationTestForAiGatewayTelemetryConfiguration(subject AiGatewa
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewayTelemetryConfiguration instances for property testing - lazily instantiated by
 // AiGatewayTelemetryConfigurationGenerator()
-var aiGatewayTelemetryConfigurationGenerator gopter.Gen
+var aiGatewayTelemetryConfigurationGenerator *rapid.Generator[AiGatewayTelemetryConfiguration]
 
 // AiGatewayTelemetryConfigurationGenerator returns a generator of AiGatewayTelemetryConfiguration instances for property testing.
-func AiGatewayTelemetryConfigurationGenerator() gopter.Gen {
+func AiGatewayTelemetryConfigurationGenerator() *rapid.Generator[AiGatewayTelemetryConfiguration] {
 	if aiGatewayTelemetryConfigurationGenerator != nil {
 		return aiGatewayTelemetryConfigurationGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForAiGatewayTelemetryConfiguration(generators)
-	aiGatewayTelemetryConfigurationGenerator = gen.Struct(reflect.TypeOf(AiGatewayTelemetryConfiguration{}), generators)
+	attributes := rapid.SliceOf(AiGatewayTelemetryAttributeMappingGenerator())
+
+	aiGatewayTelemetryConfigurationGenerator = rapid.Custom(func(t *rapid.T) AiGatewayTelemetryConfiguration {
+		var result AiGatewayTelemetryConfiguration
+		result.Attributes = attributes.Draw(t, "Attributes")
+		return result
+	})
 
 	return aiGatewayTelemetryConfigurationGenerator
-}
-
-// AddRelatedPropertyGeneratorsForAiGatewayTelemetryConfiguration is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAiGatewayTelemetryConfiguration(gens map[string]gopter.Gen) {
-	gens["Attributes"] = gen.SliceOf(AiGatewayTelemetryAttributeMappingGenerator())
 }
 
 func Test_AiGatewayTelemetryCredentials_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -390,29 +320,23 @@ func Test_AiGatewayTelemetryCredentials_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewayTelemetryCredentials via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewayTelemetryCredentials, AiGatewayTelemetryCredentialsGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewayTelemetryCredentials)
 }
 
 // RunJSONSerializationTestForAiGatewayTelemetryCredentials runs a test to see if a specific instance of AiGatewayTelemetryCredentials round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewayTelemetryCredentials(subject AiGatewayTelemetryCredentials) string {
+func RunJSONSerializationTestForAiGatewayTelemetryCredentials(t *rapid.T) {
+	subject := AiGatewayTelemetryCredentialsGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewayTelemetryCredentials
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -421,48 +345,33 @@ func RunJSONSerializationTestForAiGatewayTelemetryCredentials(subject AiGatewayT
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewayTelemetryCredentials instances for property testing - lazily instantiated by
 // AiGatewayTelemetryCredentialsGenerator()
-var aiGatewayTelemetryCredentialsGenerator gopter.Gen
+var aiGatewayTelemetryCredentialsGenerator *rapid.Generator[AiGatewayTelemetryCredentials]
 
 // AiGatewayTelemetryCredentialsGenerator returns a generator of AiGatewayTelemetryCredentials instances for property testing.
-// We first initialize aiGatewayTelemetryCredentialsGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func AiGatewayTelemetryCredentialsGenerator() gopter.Gen {
+func AiGatewayTelemetryCredentialsGenerator() *rapid.Generator[AiGatewayTelemetryCredentials] {
 	if aiGatewayTelemetryCredentialsGenerator != nil {
 		return aiGatewayTelemetryCredentialsGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayTelemetryCredentials(generators)
-	aiGatewayTelemetryCredentialsGenerator = gen.Struct(reflect.TypeOf(AiGatewayTelemetryCredentials{}), generators)
+	headers := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
+	managedIdentity := rapid.Ptr(AiGatewayTelemetryManagedIdentityGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayTelemetryCredentials(generators)
-	AddRelatedPropertyGeneratorsForAiGatewayTelemetryCredentials(generators)
-	aiGatewayTelemetryCredentialsGenerator = gen.Struct(reflect.TypeOf(AiGatewayTelemetryCredentials{}), generators)
+	aiGatewayTelemetryCredentialsGenerator = rapid.Custom(func(t *rapid.T) AiGatewayTelemetryCredentials {
+		var result AiGatewayTelemetryCredentials
+		result.Headers = headers.Draw(t, "Headers")
+		result.ManagedIdentity = managedIdentity.Draw(t, "ManagedIdentity")
+		return result
+	})
 
 	return aiGatewayTelemetryCredentialsGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAiGatewayTelemetryCredentials is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiGatewayTelemetryCredentials(gens map[string]gopter.Gen) {
-	gens["Headers"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForAiGatewayTelemetryCredentials is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAiGatewayTelemetryCredentials(gens map[string]gopter.Gen) {
-	gens["ManagedIdentity"] = gen.PtrOf(AiGatewayTelemetryManagedIdentityGenerator())
 }
 
 func Test_AiGatewayTelemetryExporterProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -472,29 +381,23 @@ func Test_AiGatewayTelemetryExporterProperties_WhenSerializedToJson_Deserializes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewayTelemetryExporterProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewayTelemetryExporterProperties, AiGatewayTelemetryExporterPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewayTelemetryExporterProperties)
 }
 
 // RunJSONSerializationTestForAiGatewayTelemetryExporterProperties runs a test to see if a specific instance of AiGatewayTelemetryExporterProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewayTelemetryExporterProperties(subject AiGatewayTelemetryExporterProperties) string {
+func RunJSONSerializationTestForAiGatewayTelemetryExporterProperties(t *rapid.T) {
+	subject := AiGatewayTelemetryExporterPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewayTelemetryExporterProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -503,49 +406,37 @@ func RunJSONSerializationTestForAiGatewayTelemetryExporterProperties(subject AiG
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewayTelemetryExporterProperties instances for property testing - lazily instantiated by
 // AiGatewayTelemetryExporterPropertiesGenerator()
-var aiGatewayTelemetryExporterPropertiesGenerator gopter.Gen
+var aiGatewayTelemetryExporterPropertiesGenerator *rapid.Generator[AiGatewayTelemetryExporterProperties]
 
 // AiGatewayTelemetryExporterPropertiesGenerator returns a generator of AiGatewayTelemetryExporterProperties instances for property testing.
-// We first initialize aiGatewayTelemetryExporterPropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func AiGatewayTelemetryExporterPropertiesGenerator() gopter.Gen {
+func AiGatewayTelemetryExporterPropertiesGenerator() *rapid.Generator[AiGatewayTelemetryExporterProperties] {
 	if aiGatewayTelemetryExporterPropertiesGenerator != nil {
 		return aiGatewayTelemetryExporterPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayTelemetryExporterProperties(generators)
-	aiGatewayTelemetryExporterPropertiesGenerator = gen.Struct(reflect.TypeOf(AiGatewayTelemetryExporterProperties{}), generators)
+	applicationInsights := rapid.Ptr(AiGatewayApplicationInsightsConfigurationGenerator(), true)
+	kind := rapid.Ptr(rapid.SampledFrom([]AiGatewayTelemetryExporterKind{AiGatewayTelemetryExporterKind_ApplicationInsights, AiGatewayTelemetryExporterKind_OpenTelemetry}), true)
+	openTelemetry := rapid.Ptr(AiGatewayOpenTelemetryConfigurationGenerator(), true)
+	payloadCapture := rapid.Ptr(rapid.Bool(), true)
+	telemetry := rapid.Ptr(AiGatewayTelemetryConfigurationGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayTelemetryExporterProperties(generators)
-	AddRelatedPropertyGeneratorsForAiGatewayTelemetryExporterProperties(generators)
-	aiGatewayTelemetryExporterPropertiesGenerator = gen.Struct(reflect.TypeOf(AiGatewayTelemetryExporterProperties{}), generators)
+	aiGatewayTelemetryExporterPropertiesGenerator = rapid.Custom(func(t *rapid.T) AiGatewayTelemetryExporterProperties {
+		var result AiGatewayTelemetryExporterProperties
+		result.ApplicationInsights = applicationInsights.Draw(t, "ApplicationInsights")
+		result.Kind = kind.Draw(t, "Kind")
+		result.OpenTelemetry = openTelemetry.Draw(t, "OpenTelemetry")
+		result.PayloadCapture = payloadCapture.Draw(t, "PayloadCapture")
+		result.Telemetry = telemetry.Draw(t, "Telemetry")
+		return result
+	})
 
 	return aiGatewayTelemetryExporterPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAiGatewayTelemetryExporterProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiGatewayTelemetryExporterProperties(gens map[string]gopter.Gen) {
-	gens["Kind"] = gen.PtrOf(gen.OneConstOf(AiGatewayTelemetryExporterKind_ApplicationInsights, AiGatewayTelemetryExporterKind_OpenTelemetry))
-	gens["PayloadCapture"] = gen.PtrOf(gen.Bool())
-}
-
-// AddRelatedPropertyGeneratorsForAiGatewayTelemetryExporterProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAiGatewayTelemetryExporterProperties(gens map[string]gopter.Gen) {
-	gens["ApplicationInsights"] = gen.PtrOf(AiGatewayApplicationInsightsConfigurationGenerator())
-	gens["OpenTelemetry"] = gen.PtrOf(AiGatewayOpenTelemetryConfigurationGenerator())
-	gens["Telemetry"] = gen.PtrOf(AiGatewayTelemetryConfigurationGenerator())
 }
 
 func Test_AiGatewayTelemetryManagedIdentity_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -555,29 +446,23 @@ func Test_AiGatewayTelemetryManagedIdentity_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewayTelemetryManagedIdentity via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewayTelemetryManagedIdentity, AiGatewayTelemetryManagedIdentityGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewayTelemetryManagedIdentity)
 }
 
 // RunJSONSerializationTestForAiGatewayTelemetryManagedIdentity runs a test to see if a specific instance of AiGatewayTelemetryManagedIdentity round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewayTelemetryManagedIdentity(subject AiGatewayTelemetryManagedIdentity) string {
+func RunJSONSerializationTestForAiGatewayTelemetryManagedIdentity(t *rapid.T) {
+	subject := AiGatewayTelemetryManagedIdentityGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewayTelemetryManagedIdentity
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -586,33 +471,30 @@ func RunJSONSerializationTestForAiGatewayTelemetryManagedIdentity(subject AiGate
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewayTelemetryManagedIdentity instances for property testing - lazily instantiated by
 // AiGatewayTelemetryManagedIdentityGenerator()
-var aiGatewayTelemetryManagedIdentityGenerator gopter.Gen
+var aiGatewayTelemetryManagedIdentityGenerator *rapid.Generator[AiGatewayTelemetryManagedIdentity]
 
 // AiGatewayTelemetryManagedIdentityGenerator returns a generator of AiGatewayTelemetryManagedIdentity instances for property testing.
-func AiGatewayTelemetryManagedIdentityGenerator() gopter.Gen {
+func AiGatewayTelemetryManagedIdentityGenerator() *rapid.Generator[AiGatewayTelemetryManagedIdentity] {
 	if aiGatewayTelemetryManagedIdentityGenerator != nil {
 		return aiGatewayTelemetryManagedIdentityGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayTelemetryManagedIdentity(generators)
-	aiGatewayTelemetryManagedIdentityGenerator = gen.Struct(reflect.TypeOf(AiGatewayTelemetryManagedIdentity{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	aiGatewayTelemetryManagedIdentityGenerator = rapid.Custom(func(t *rapid.T) AiGatewayTelemetryManagedIdentity {
+		var result AiGatewayTelemetryManagedIdentity
+		result.ClientId = ptrString.Draw(t, "ClientId")
+		result.Resource = ptrString.Draw(t, "Resource")
+		return result
+	})
 
 	return aiGatewayTelemetryManagedIdentityGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAiGatewayTelemetryManagedIdentity is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiGatewayTelemetryManagedIdentity(gens map[string]gopter.Gen) {
-	gens["ClientId"] = gen.PtrOf(gen.AlphaString())
-	gens["Resource"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_AiGatewaysWorkspacesTelemetryExporter_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -622,29 +504,23 @@ func Test_AiGatewaysWorkspacesTelemetryExporter_Spec_WhenSerializedToJson_Deseri
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewaysWorkspacesTelemetryExporter_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewaysWorkspacesTelemetryExporter_Spec, AiGatewaysWorkspacesTelemetryExporter_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewaysWorkspacesTelemetryExporter_Spec)
 }
 
 // RunJSONSerializationTestForAiGatewaysWorkspacesTelemetryExporter_Spec runs a test to see if a specific instance of AiGatewaysWorkspacesTelemetryExporter_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewaysWorkspacesTelemetryExporter_Spec(subject AiGatewaysWorkspacesTelemetryExporter_Spec) string {
+func RunJSONSerializationTestForAiGatewaysWorkspacesTelemetryExporter_Spec(t *rapid.T) {
+	subject := AiGatewaysWorkspacesTelemetryExporter_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewaysWorkspacesTelemetryExporter_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -653,44 +529,29 @@ func RunJSONSerializationTestForAiGatewaysWorkspacesTelemetryExporter_Spec(subje
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewaysWorkspacesTelemetryExporter_Spec instances for property testing - lazily instantiated by
 // AiGatewaysWorkspacesTelemetryExporter_SpecGenerator()
-var aiGatewaysWorkspacesTelemetryExporter_SpecGenerator gopter.Gen
+var aiGatewaysWorkspacesTelemetryExporter_SpecGenerator *rapid.Generator[AiGatewaysWorkspacesTelemetryExporter_Spec]
 
 // AiGatewaysWorkspacesTelemetryExporter_SpecGenerator returns a generator of AiGatewaysWorkspacesTelemetryExporter_Spec instances for property testing.
-// We first initialize aiGatewaysWorkspacesTelemetryExporter_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func AiGatewaysWorkspacesTelemetryExporter_SpecGenerator() gopter.Gen {
+func AiGatewaysWorkspacesTelemetryExporter_SpecGenerator() *rapid.Generator[AiGatewaysWorkspacesTelemetryExporter_Spec] {
 	if aiGatewaysWorkspacesTelemetryExporter_SpecGenerator != nil {
 		return aiGatewaysWorkspacesTelemetryExporter_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewaysWorkspacesTelemetryExporter_Spec(generators)
-	aiGatewaysWorkspacesTelemetryExporter_SpecGenerator = gen.Struct(reflect.TypeOf(AiGatewaysWorkspacesTelemetryExporter_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(AiGatewayTelemetryExporterPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewaysWorkspacesTelemetryExporter_Spec(generators)
-	AddRelatedPropertyGeneratorsForAiGatewaysWorkspacesTelemetryExporter_Spec(generators)
-	aiGatewaysWorkspacesTelemetryExporter_SpecGenerator = gen.Struct(reflect.TypeOf(AiGatewaysWorkspacesTelemetryExporter_Spec{}), generators)
+	aiGatewaysWorkspacesTelemetryExporter_SpecGenerator = rapid.Custom(func(t *rapid.T) AiGatewaysWorkspacesTelemetryExporter_Spec {
+		var result AiGatewaysWorkspacesTelemetryExporter_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return aiGatewaysWorkspacesTelemetryExporter_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAiGatewaysWorkspacesTelemetryExporter_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiGatewaysWorkspacesTelemetryExporter_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForAiGatewaysWorkspacesTelemetryExporter_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAiGatewaysWorkspacesTelemetryExporter_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(AiGatewayTelemetryExporterPropertiesGenerator())
 }

@@ -580,6 +580,7 @@ func LabsFormula_STATUSGenerator() *rapid.Generator[LabsFormula_STATUS] {
 		var result LabsFormula_STATUS
 		result.Author = ptrString.Draw(t, "Author")
 		result.CreationDate = ptrString.Draw(t, "CreationDate")
+		result.CredentialState = ptrString.Draw(t, "CredentialState")
 		result.Description = ptrString.Draw(t, "Description")
 		result.FormulaContent = formulaContent.Draw(t, "FormulaContent")
 		result.Id = ptrString.Draw(t, "Id")

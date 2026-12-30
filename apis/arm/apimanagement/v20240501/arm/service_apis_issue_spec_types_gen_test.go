@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_IssueContractProperties_WhenSerializedToJson_DeserializesAsEqual(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of IssueContractProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForIssueContractProperties, IssueContractPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForIssueContractProperties)
 }
 
 // RunJSONSerializationTestForIssueContractProperties runs a test to see if a specific instance of IssueContractProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForIssueContractProperties(subject IssueContractProperties) string {
+func RunJSONSerializationTestForIssueContractProperties(t *rapid.T) {
+	subject := IssueContractPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual IssueContractProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,42 +45,35 @@ func RunJSONSerializationTestForIssueContractProperties(subject IssueContractPro
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of IssueContractProperties instances for property testing - lazily instantiated by
 // IssueContractPropertiesGenerator()
-var issueContractPropertiesGenerator gopter.Gen
+var issueContractPropertiesGenerator *rapid.Generator[IssueContractProperties]
 
 // IssueContractPropertiesGenerator returns a generator of IssueContractProperties instances for property testing.
-func IssueContractPropertiesGenerator() gopter.Gen {
+func IssueContractPropertiesGenerator() *rapid.Generator[IssueContractProperties] {
 	if issueContractPropertiesGenerator != nil {
 		return issueContractPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForIssueContractProperties(generators)
-	issueContractPropertiesGenerator = gen.Struct(reflect.TypeOf(IssueContractProperties{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	state := rapid.Ptr(rapid.SampledFrom([]IssueContractProperties_State{IssueContractProperties_State_Closed, IssueContractProperties_State_Open, IssueContractProperties_State_Proposed, IssueContractProperties_State_Removed, IssueContractProperties_State_Resolved}), true)
+
+	issueContractPropertiesGenerator = rapid.Custom(func(t *rapid.T) IssueContractProperties {
+		var result IssueContractProperties
+		result.ApiId = ptrString.Draw(t, "ApiId")
+		result.CreatedDate = ptrString.Draw(t, "CreatedDate")
+		result.Description = ptrString.Draw(t, "Description")
+		result.State = state.Draw(t, "State")
+		result.Title = ptrString.Draw(t, "Title")
+		result.UserId = ptrString.Draw(t, "UserId")
+		return result
+	})
 
 	return issueContractPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForIssueContractProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForIssueContractProperties(gens map[string]gopter.Gen) {
-	gens["ApiId"] = gen.PtrOf(gen.AlphaString())
-	gens["CreatedDate"] = gen.PtrOf(gen.AlphaString())
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["State"] = gen.PtrOf(gen.OneConstOf(
-		IssueContractProperties_State_Closed,
-		IssueContractProperties_State_Open,
-		IssueContractProperties_State_Proposed,
-		IssueContractProperties_State_Removed,
-		IssueContractProperties_State_Resolved))
-	gens["Title"] = gen.PtrOf(gen.AlphaString())
-	gens["UserId"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_ServiceApisIssue_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -100,29 +83,23 @@ func Test_ServiceApisIssue_Spec_WhenSerializedToJson_DeserializesAsEqual(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceApisIssue_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceApisIssue_Spec, ServiceApisIssue_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceApisIssue_Spec)
 }
 
 // RunJSONSerializationTestForServiceApisIssue_Spec runs a test to see if a specific instance of ServiceApisIssue_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceApisIssue_Spec(subject ServiceApisIssue_Spec) string {
+func RunJSONSerializationTestForServiceApisIssue_Spec(t *rapid.T) {
+	subject := ServiceApisIssue_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceApisIssue_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -131,44 +108,29 @@ func RunJSONSerializationTestForServiceApisIssue_Spec(subject ServiceApisIssue_S
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceApisIssue_Spec instances for property testing - lazily instantiated by
 // ServiceApisIssue_SpecGenerator()
-var serviceApisIssue_SpecGenerator gopter.Gen
+var serviceApisIssue_SpecGenerator *rapid.Generator[ServiceApisIssue_Spec]
 
 // ServiceApisIssue_SpecGenerator returns a generator of ServiceApisIssue_Spec instances for property testing.
-// We first initialize serviceApisIssue_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServiceApisIssue_SpecGenerator() gopter.Gen {
+func ServiceApisIssue_SpecGenerator() *rapid.Generator[ServiceApisIssue_Spec] {
 	if serviceApisIssue_SpecGenerator != nil {
 		return serviceApisIssue_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceApisIssue_Spec(generators)
-	serviceApisIssue_SpecGenerator = gen.Struct(reflect.TypeOf(ServiceApisIssue_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(IssueContractPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceApisIssue_Spec(generators)
-	AddRelatedPropertyGeneratorsForServiceApisIssue_Spec(generators)
-	serviceApisIssue_SpecGenerator = gen.Struct(reflect.TypeOf(ServiceApisIssue_Spec{}), generators)
+	serviceApisIssue_SpecGenerator = rapid.Custom(func(t *rapid.T) ServiceApisIssue_Spec {
+		var result ServiceApisIssue_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return serviceApisIssue_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServiceApisIssue_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServiceApisIssue_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForServiceApisIssue_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServiceApisIssue_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(IssueContractPropertiesGenerator())
 }

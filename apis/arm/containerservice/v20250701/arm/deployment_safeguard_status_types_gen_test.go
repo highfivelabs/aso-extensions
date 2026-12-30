@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_DeploymentSafeguard_STATUS_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DeploymentSafeguard_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDeploymentSafeguard_STATUS, DeploymentSafeguard_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDeploymentSafeguard_STATUS)
 }
 
 // RunJSONSerializationTestForDeploymentSafeguard_STATUS runs a test to see if a specific instance of DeploymentSafeguard_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDeploymentSafeguard_STATUS(subject DeploymentSafeguard_STATUS) string {
+func RunJSONSerializationTestForDeploymentSafeguard_STATUS(t *rapid.T) {
+	subject := DeploymentSafeguard_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DeploymentSafeguard_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,50 +45,36 @@ func RunJSONSerializationTestForDeploymentSafeguard_STATUS(subject DeploymentSaf
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DeploymentSafeguard_STATUS instances for property testing - lazily instantiated by
 // DeploymentSafeguard_STATUSGenerator()
-var deploymentSafeguard_STATUSGenerator gopter.Gen
+var deploymentSafeguard_STATUSGenerator *rapid.Generator[DeploymentSafeguard_STATUS]
 
 // DeploymentSafeguard_STATUSGenerator returns a generator of DeploymentSafeguard_STATUS instances for property testing.
-// We first initialize deploymentSafeguard_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func DeploymentSafeguard_STATUSGenerator() gopter.Gen {
+func DeploymentSafeguard_STATUSGenerator() *rapid.Generator[DeploymentSafeguard_STATUS] {
 	if deploymentSafeguard_STATUSGenerator != nil {
 		return deploymentSafeguard_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDeploymentSafeguard_STATUS(generators)
-	deploymentSafeguard_STATUSGenerator = gen.Struct(reflect.TypeOf(DeploymentSafeguard_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(DeploymentSafeguardsProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDeploymentSafeguard_STATUS(generators)
-	AddRelatedPropertyGeneratorsForDeploymentSafeguard_STATUS(generators)
-	deploymentSafeguard_STATUSGenerator = gen.Struct(reflect.TypeOf(DeploymentSafeguard_STATUS{}), generators)
+	deploymentSafeguard_STATUSGenerator = rapid.Custom(func(t *rapid.T) DeploymentSafeguard_STATUS {
+		var result DeploymentSafeguard_STATUS
+		result.ETag = ptrString.Draw(t, "ETag")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return deploymentSafeguard_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDeploymentSafeguard_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDeploymentSafeguard_STATUS(gens map[string]gopter.Gen) {
-	gens["ETag"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForDeploymentSafeguard_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForDeploymentSafeguard_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(DeploymentSafeguardsProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }
 
 func Test_DeploymentSafeguardsProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -108,29 +84,23 @@ func Test_DeploymentSafeguardsProperties_STATUS_WhenSerializedToJson_Deserialize
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DeploymentSafeguardsProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDeploymentSafeguardsProperties_STATUS, DeploymentSafeguardsProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDeploymentSafeguardsProperties_STATUS)
 }
 
 // RunJSONSerializationTestForDeploymentSafeguardsProperties_STATUS runs a test to see if a specific instance of DeploymentSafeguardsProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDeploymentSafeguardsProperties_STATUS(subject DeploymentSafeguardsProperties_STATUS) string {
+func RunJSONSerializationTestForDeploymentSafeguardsProperties_STATUS(t *rapid.T) {
+	subject := DeploymentSafeguardsProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DeploymentSafeguardsProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -139,42 +109,36 @@ func RunJSONSerializationTestForDeploymentSafeguardsProperties_STATUS(subject De
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DeploymentSafeguardsProperties_STATUS instances for property testing - lazily instantiated by
 // DeploymentSafeguardsProperties_STATUSGenerator()
-var deploymentSafeguardsProperties_STATUSGenerator gopter.Gen
+var deploymentSafeguardsProperties_STATUSGenerator *rapid.Generator[DeploymentSafeguardsProperties_STATUS]
 
 // DeploymentSafeguardsProperties_STATUSGenerator returns a generator of DeploymentSafeguardsProperties_STATUS instances for property testing.
-func DeploymentSafeguardsProperties_STATUSGenerator() gopter.Gen {
+func DeploymentSafeguardsProperties_STATUSGenerator() *rapid.Generator[DeploymentSafeguardsProperties_STATUS] {
 	if deploymentSafeguardsProperties_STATUSGenerator != nil {
 		return deploymentSafeguardsProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDeploymentSafeguardsProperties_STATUS(generators)
-	deploymentSafeguardsProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(DeploymentSafeguardsProperties_STATUS{}), generators)
+	sliceOfString := rapid.SliceOf(rapid.String())
+	level := rapid.Ptr(rapid.SampledFrom([]DeploymentSafeguardsLevel_STATUS{DeploymentSafeguardsLevel_STATUS_Enforce, DeploymentSafeguardsLevel_STATUS_Warn}), true)
+	podSecurityStandardsLevel := rapid.Ptr(rapid.SampledFrom([]PodSecurityStandardsLevel_STATUS{PodSecurityStandardsLevel_STATUS_Baseline, PodSecurityStandardsLevel_STATUS_Privileged, PodSecurityStandardsLevel_STATUS_Restricted}), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Creating, ProvisioningState_STATUS_Deleting, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_Succeeded, ProvisioningState_STATUS_Updating}), true)
+
+	deploymentSafeguardsProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) DeploymentSafeguardsProperties_STATUS {
+		var result DeploymentSafeguardsProperties_STATUS
+		result.ExcludedNamespaces = sliceOfString.Draw(t, "ExcludedNamespaces")
+		result.Level = level.Draw(t, "Level")
+		result.PodSecurityStandardsLevel = podSecurityStandardsLevel.Draw(t, "PodSecurityStandardsLevel")
+		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
+		result.SystemExcludedNamespaces = sliceOfString.Draw(t, "SystemExcludedNamespaces")
+		return result
+	})
 
 	return deploymentSafeguardsProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDeploymentSafeguardsProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDeploymentSafeguardsProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["ExcludedNamespaces"] = gen.SliceOf(gen.AlphaString())
-	gens["Level"] = gen.PtrOf(gen.OneConstOf(DeploymentSafeguardsLevel_STATUS_Enforce, DeploymentSafeguardsLevel_STATUS_Warn))
-	gens["PodSecurityStandardsLevel"] = gen.PtrOf(gen.OneConstOf(PodSecurityStandardsLevel_STATUS_Baseline, PodSecurityStandardsLevel_STATUS_Privileged, PodSecurityStandardsLevel_STATUS_Restricted))
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		ProvisioningState_STATUS_Canceled,
-		ProvisioningState_STATUS_Creating,
-		ProvisioningState_STATUS_Deleting,
-		ProvisioningState_STATUS_Failed,
-		ProvisioningState_STATUS_Succeeded,
-		ProvisioningState_STATUS_Updating))
-	gens["SystemExcludedNamespaces"] = gen.SliceOf(gen.AlphaString())
 }
 
 func Test_SystemData_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -184,29 +148,23 @@ func Test_SystemData_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SystemData_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSystemData_STATUS, SystemData_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSystemData_STATUS)
 }
 
 // RunJSONSerializationTestForSystemData_STATUS runs a test to see if a specific instance of SystemData_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForSystemData_STATUS(subject SystemData_STATUS) string {
+func RunJSONSerializationTestForSystemData_STATUS(t *rapid.T) {
+	subject := SystemData_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SystemData_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -215,42 +173,33 @@ func RunJSONSerializationTestForSystemData_STATUS(subject SystemData_STATUS) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SystemData_STATUS instances for property testing - lazily instantiated by SystemData_STATUSGenerator()
-var systemData_STATUSGenerator gopter.Gen
+var systemData_STATUSGenerator *rapid.Generator[SystemData_STATUS]
 
 // SystemData_STATUSGenerator returns a generator of SystemData_STATUS instances for property testing.
-func SystemData_STATUSGenerator() gopter.Gen {
+func SystemData_STATUSGenerator() *rapid.Generator[SystemData_STATUS] {
 	if systemData_STATUSGenerator != nil {
 		return systemData_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSystemData_STATUS(generators)
-	systemData_STATUSGenerator = gen.Struct(reflect.TypeOf(SystemData_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	createdByType := rapid.Ptr(rapid.SampledFrom([]SystemData_CreatedByType_STATUS{SystemData_CreatedByType_STATUS_Application, SystemData_CreatedByType_STATUS_Key, SystemData_CreatedByType_STATUS_ManagedIdentity, SystemData_CreatedByType_STATUS_User}), true)
+	lastModifiedByType := rapid.Ptr(rapid.SampledFrom([]SystemData_LastModifiedByType_STATUS{SystemData_LastModifiedByType_STATUS_Application, SystemData_LastModifiedByType_STATUS_Key, SystemData_LastModifiedByType_STATUS_ManagedIdentity, SystemData_LastModifiedByType_STATUS_User}), true)
+
+	systemData_STATUSGenerator = rapid.Custom(func(t *rapid.T) SystemData_STATUS {
+		var result SystemData_STATUS
+		result.CreatedAt = ptrString.Draw(t, "CreatedAt")
+		result.CreatedBy = ptrString.Draw(t, "CreatedBy")
+		result.CreatedByType = createdByType.Draw(t, "CreatedByType")
+		result.LastModifiedAt = ptrString.Draw(t, "LastModifiedAt")
+		result.LastModifiedBy = ptrString.Draw(t, "LastModifiedBy")
+		result.LastModifiedByType = lastModifiedByType.Draw(t, "LastModifiedByType")
+		return result
+	})
 
 	return systemData_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSystemData_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSystemData_STATUS(gens map[string]gopter.Gen) {
-	gens["CreatedAt"] = gen.PtrOf(gen.AlphaString())
-	gens["CreatedBy"] = gen.PtrOf(gen.AlphaString())
-	gens["CreatedByType"] = gen.PtrOf(gen.OneConstOf(
-		SystemData_CreatedByType_STATUS_Application,
-		SystemData_CreatedByType_STATUS_Key,
-		SystemData_CreatedByType_STATUS_ManagedIdentity,
-		SystemData_CreatedByType_STATUS_User))
-	gens["LastModifiedAt"] = gen.PtrOf(gen.AlphaString())
-	gens["LastModifiedBy"] = gen.PtrOf(gen.AlphaString())
-	gens["LastModifiedByType"] = gen.PtrOf(gen.OneConstOf(
-		SystemData_LastModifiedByType_STATUS_Application,
-		SystemData_LastModifiedByType_STATUS_Key,
-		SystemData_LastModifiedByType_STATUS_ManagedIdentity,
-		SystemData_LastModifiedByType_STATUS_User))
 }

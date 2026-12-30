@@ -9,6 +9,9 @@ type WorkloadSpace_STATUS struct {
 	// "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
 	Id *string `json:"id,omitempty"`
 
+	// Identity: The managed service identities assigned to this resource.
+	Identity *SystemAssignedServiceIdentity_STATUS `json:"identity,omitempty"`
+
 	// Location: The geo-location where the resource lives
 	Location *string `json:"location,omitempty"`
 
@@ -26,6 +29,20 @@ type WorkloadSpace_STATUS struct {
 
 	// Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 	Type *string `json:"type,omitempty"`
+}
+
+// Managed service identity (either system assigned, or none)
+type SystemAssignedServiceIdentity_STATUS struct {
+	// PrincipalId: The service principal ID of the system assigned identity. This property will only be provided for a system
+	// assigned identity.
+	PrincipalId *string `json:"principalId,omitempty"`
+
+	// TenantId: The tenant ID of the system assigned identity. This property will only be provided for a system assigned
+	// identity.
+	TenantId *string `json:"tenantId,omitempty"`
+
+	// Type: Type of managed service identity (either system assigned, or none).
+	Type *SystemAssignedServiceIdentityType_STATUS `json:"type,omitempty"`
 }
 
 // Metadata pertaining to creation and last modification of the resource.
@@ -51,8 +68,29 @@ type SystemData_STATUS struct {
 
 // Properties of a workload space.
 type WorkloadSpaceProperties_STATUS struct {
+	// OperationStatus: Aggregate status across children and dependencies.
+	OperationStatus *AggregateOperationStatus_STATUS `json:"operationStatus,omitempty"`
+
 	// ProvisioningState: The provisioning state of the workload space.
 	ProvisioningState *ProvisioningState_STATUS `json:"provisioningState,omitempty"`
+
+	// State: The readiness of the composed runtime environment.
+	State *WorkloadSpaceState_STATUS `json:"state,omitempty"`
+}
+
+// Aggregate status across workload-space dependencies.
+type AggregateOperationStatus_STATUS struct {
+	// Capabilities: Dependency status for each capability, identified by its resource name.
+	Capabilities []CapabilityDependencyStatus_STATUS `json:"capabilities,omitempty"`
+
+	// KubernetesBinding: The summarized status of Kubernetes runtime bindings.
+	KubernetesBinding *DependencyStatus_STATUS `json:"kubernetesBinding,omitempty"`
+
+	// RuntimeLink: The summarized status of runtime links.
+	RuntimeLink *DependencyStatus_STATUS `json:"runtimeLink,omitempty"`
+
+	// ServerlessBinding: The summarized status of serverless container runtime bindings.
+	ServerlessBinding *DependencyStatus_STATUS `json:"serverlessBinding,omitempty"`
 }
 
 // The provisioning state of a Workload Manager resource.
@@ -77,6 +115,20 @@ var provisioningState_STATUS_Values = map[string]ProvisioningState_STATUS{
 	"provisioning": ProvisioningState_STATUS_Provisioning,
 	"succeeded":    ProvisioningState_STATUS_Succeeded,
 	"updating":     ProvisioningState_STATUS_Updating,
+}
+
+// Type of managed service identity (either system assigned, or none).
+type SystemAssignedServiceIdentityType_STATUS string
+
+const (
+	SystemAssignedServiceIdentityType_STATUS_None           = SystemAssignedServiceIdentityType_STATUS("None")
+	SystemAssignedServiceIdentityType_STATUS_SystemAssigned = SystemAssignedServiceIdentityType_STATUS("SystemAssigned")
+)
+
+// Mapping from string to SystemAssignedServiceIdentityType_STATUS
+var systemAssignedServiceIdentityType_STATUS_Values = map[string]SystemAssignedServiceIdentityType_STATUS{
+	"none":           SystemAssignedServiceIdentityType_STATUS_None,
+	"systemassigned": SystemAssignedServiceIdentityType_STATUS_SystemAssigned,
 }
 
 type SystemData_CreatedByType_STATUS string
@@ -111,4 +163,66 @@ var systemData_LastModifiedByType_STATUS_Values = map[string]SystemData_LastModi
 	"key":             SystemData_LastModifiedByType_STATUS_Key,
 	"managedidentity": SystemData_LastModifiedByType_STATUS_ManagedIdentity,
 	"user":            SystemData_LastModifiedByType_STATUS_User,
+}
+
+// The customer-visible readiness of a workload space.
+type WorkloadSpaceState_STATUS string
+
+const (
+	WorkloadSpaceState_STATUS_Deleting             = WorkloadSpaceState_STATUS("Deleting")
+	WorkloadSpaceState_STATUS_Failed               = WorkloadSpaceState_STATUS("Failed")
+	WorkloadSpaceState_STATUS_PendingConfiguration = WorkloadSpaceState_STATUS("PendingConfiguration")
+	WorkloadSpaceState_STATUS_Ready                = WorkloadSpaceState_STATUS("Ready")
+)
+
+// Mapping from string to WorkloadSpaceState_STATUS
+var workloadSpaceState_STATUS_Values = map[string]WorkloadSpaceState_STATUS{
+	"deleting":             WorkloadSpaceState_STATUS_Deleting,
+	"failed":               WorkloadSpaceState_STATUS_Failed,
+	"pendingconfiguration": WorkloadSpaceState_STATUS_PendingConfiguration,
+	"ready":                WorkloadSpaceState_STATUS_Ready,
+}
+
+// The status of an individual capability within a workload space.
+type CapabilityDependencyStatus_STATUS struct {
+	// Message: Actionable detail when the dependency is not ready.
+	Message *string `json:"message,omitempty"`
+
+	// Name: The capability resource name.
+	Name *string `json:"name,omitempty"`
+
+	// State: The current dependency state.
+	State *DependencyState_STATUS `json:"state,omitempty"`
+}
+
+// The provisioning and readiness status of a workload-space dependency.
+type DependencyStatus_STATUS struct {
+	// Message: Actionable detail when the dependency is not ready.
+	Message *string `json:"message,omitempty"`
+
+	// ProviderResourceId: The provider resource realizing the dependency.
+	ProviderResourceId *string `json:"providerResourceId,omitempty"`
+
+	// State: The current dependency state.
+	State *DependencyState_STATUS `json:"state,omitempty"`
+}
+
+// The state of a dependency involved in composing a workload space.
+type DependencyState_STATUS string
+
+const (
+	DependencyState_STATUS_Failed       = DependencyState_STATUS("Failed")
+	DependencyState_STATUS_InProgress   = DependencyState_STATUS("InProgress")
+	DependencyState_STATUS_NotRequested = DependencyState_STATUS("NotRequested")
+	DependencyState_STATUS_Pending      = DependencyState_STATUS("Pending")
+	DependencyState_STATUS_Succeeded    = DependencyState_STATUS("Succeeded")
+)
+
+// Mapping from string to DependencyState_STATUS
+var dependencyState_STATUS_Values = map[string]DependencyState_STATUS{
+	"failed":       DependencyState_STATUS_Failed,
+	"inprogress":   DependencyState_STATUS_InProgress,
+	"notrequested": DependencyState_STATUS_NotRequested,
+	"pending":      DependencyState_STATUS_Pending,
+	"succeeded":    DependencyState_STATUS_Succeeded,
 }

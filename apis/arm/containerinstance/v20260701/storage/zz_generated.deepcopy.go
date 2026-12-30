@@ -226,8 +226,8 @@ func (in *AzureFileVolume) DeepCopyInto(out *AzureFileVolume) {
 		*out = new(string)
 		**out = **in
 	}
-	if in.UserAssignedIdentityClientId != nil {
-		in, out := &in.UserAssignedIdentityClientId, &out.UserAssignedIdentityClientId
+	if in.UserManagedIdentityClientId != nil {
+		in, out := &in.UserManagedIdentityClientId, &out.UserManagedIdentityClientId
 		*out = new(string)
 		**out = **in
 	}
@@ -273,8 +273,8 @@ func (in *AzureFileVolume_STATUS) DeepCopyInto(out *AzureFileVolume_STATUS) {
 		*out = new(string)
 		**out = **in
 	}
-	if in.UserAssignedIdentityClientId != nil {
-		in, out := &in.UserAssignedIdentityClientId, &out.UserAssignedIdentityClientId
+	if in.UserManagedIdentityClientId != nil {
+		in, out := &in.UserManagedIdentityClientId, &out.UserManagedIdentityClientId
 		*out = new(string)
 		**out = **in
 	}

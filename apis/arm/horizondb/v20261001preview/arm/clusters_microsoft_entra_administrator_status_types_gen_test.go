@@ -124,7 +124,7 @@ func MicrosoftEntraAdministratorProperties_STATUSGenerator() *rapid.Generator[Mi
 
 	ptrString := rapid.Ptr(rapid.String(), true)
 	principalType := rapid.Ptr(rapid.SampledFrom([]PrincipalTypes_STATUS{PrincipalTypes_STATUS_Group, PrincipalTypes_STATUS_ServicePrincipal, PrincipalTypes_STATUS_Unknown, PrincipalTypes_STATUS_User}), true)
-	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_InProgress, ProvisioningState_STATUS_Provisioning, ProvisioningState_STATUS_Succeeded}), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_InProgress, ProvisioningState_STATUS_Provisioning, ProvisioningState_STATUS_Succeeded, ProvisioningState_STATUS_Updating}), true)
 
 	microsoftEntraAdministratorProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) MicrosoftEntraAdministratorProperties_STATUS {
 		var result MicrosoftEntraAdministratorProperties_STATUS

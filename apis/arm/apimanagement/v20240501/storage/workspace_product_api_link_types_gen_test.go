@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_WorkspaceProductApiLink_WhenSerializedToJson_DeserializesAsEqual(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceProductApiLink via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceProductApiLink, WorkspaceProductApiLinkGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceProductApiLink)
 }
 
 // RunJSONSerializationTestForWorkspaceProductApiLink runs a test to see if a specific instance of WorkspaceProductApiLink round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceProductApiLink(subject WorkspaceProductApiLink) string {
+func RunJSONSerializationTestForWorkspaceProductApiLink(t *rapid.T) {
+	subject := WorkspaceProductApiLinkGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceProductApiLink
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,33 +45,31 @@ func RunJSONSerializationTestForWorkspaceProductApiLink(subject WorkspaceProduct
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceProductApiLink instances for property testing - lazily instantiated by
 // WorkspaceProductApiLinkGenerator()
-var workspaceProductApiLinkGenerator gopter.Gen
+var workspaceProductApiLinkGenerator *rapid.Generator[WorkspaceProductApiLink]
 
 // WorkspaceProductApiLinkGenerator returns a generator of WorkspaceProductApiLink instances for property testing.
-func WorkspaceProductApiLinkGenerator() gopter.Gen {
+func WorkspaceProductApiLinkGenerator() *rapid.Generator[WorkspaceProductApiLink] {
 	if workspaceProductApiLinkGenerator != nil {
 		return workspaceProductApiLinkGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForWorkspaceProductApiLink(generators)
-	workspaceProductApiLinkGenerator = gen.Struct(reflect.TypeOf(WorkspaceProductApiLink{}), generators)
+	spec := WorkspaceProductApiLink_SpecGenerator()
+	status := WorkspaceProductApiLink_STATUSGenerator()
+
+	workspaceProductApiLinkGenerator = rapid.Custom(func(t *rapid.T) WorkspaceProductApiLink {
+		var result WorkspaceProductApiLink
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return workspaceProductApiLinkGenerator
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceProductApiLink is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceProductApiLink(gens map[string]gopter.Gen) {
-	gens["Spec"] = WorkspaceProductApiLink_SpecGenerator()
-	gens["Status"] = WorkspaceProductApiLink_STATUSGenerator()
 }
 
 func Test_WorkspaceProductApiLinkOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -91,29 +79,23 @@ func Test_WorkspaceProductApiLinkOperatorSpec_WhenSerializedToJson_DeserializesA
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceProductApiLinkOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceProductApiLinkOperatorSpec, WorkspaceProductApiLinkOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceProductApiLinkOperatorSpec)
 }
 
 // RunJSONSerializationTestForWorkspaceProductApiLinkOperatorSpec runs a test to see if a specific instance of WorkspaceProductApiLinkOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceProductApiLinkOperatorSpec(subject WorkspaceProductApiLinkOperatorSpec) string {
+func RunJSONSerializationTestForWorkspaceProductApiLinkOperatorSpec(t *rapid.T) {
+	subject := WorkspaceProductApiLinkOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceProductApiLinkOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -122,24 +104,21 @@ func RunJSONSerializationTestForWorkspaceProductApiLinkOperatorSpec(subject Work
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceProductApiLinkOperatorSpec instances for property testing - lazily instantiated by
 // WorkspaceProductApiLinkOperatorSpecGenerator()
-var workspaceProductApiLinkOperatorSpecGenerator gopter.Gen
+var workspaceProductApiLinkOperatorSpecGenerator *rapid.Generator[WorkspaceProductApiLinkOperatorSpec]
 
 // WorkspaceProductApiLinkOperatorSpecGenerator returns a generator of WorkspaceProductApiLinkOperatorSpec instances for property testing.
-func WorkspaceProductApiLinkOperatorSpecGenerator() gopter.Gen {
+func WorkspaceProductApiLinkOperatorSpecGenerator() *rapid.Generator[WorkspaceProductApiLinkOperatorSpec] {
 	if workspaceProductApiLinkOperatorSpecGenerator != nil {
 		return workspaceProductApiLinkOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	workspaceProductApiLinkOperatorSpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceProductApiLinkOperatorSpec{}), generators)
+	workspaceProductApiLinkOperatorSpecGenerator = rapid.Just(WorkspaceProductApiLinkOperatorSpec{})
 
 	return workspaceProductApiLinkOperatorSpecGenerator
 }
@@ -151,29 +130,23 @@ func Test_WorkspaceProductApiLink_STATUS_WhenSerializedToJson_DeserializesAsEqua
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceProductApiLink_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceProductApiLink_STATUS, WorkspaceProductApiLink_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceProductApiLink_STATUS)
 }
 
 // RunJSONSerializationTestForWorkspaceProductApiLink_STATUS runs a test to see if a specific instance of WorkspaceProductApiLink_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceProductApiLink_STATUS(subject WorkspaceProductApiLink_STATUS) string {
+func RunJSONSerializationTestForWorkspaceProductApiLink_STATUS(t *rapid.T) {
+	subject := WorkspaceProductApiLink_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceProductApiLink_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -182,35 +155,32 @@ func RunJSONSerializationTestForWorkspaceProductApiLink_STATUS(subject Workspace
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceProductApiLink_STATUS instances for property testing - lazily instantiated by
 // WorkspaceProductApiLink_STATUSGenerator()
-var workspaceProductApiLink_STATUSGenerator gopter.Gen
+var workspaceProductApiLink_STATUSGenerator *rapid.Generator[WorkspaceProductApiLink_STATUS]
 
 // WorkspaceProductApiLink_STATUSGenerator returns a generator of WorkspaceProductApiLink_STATUS instances for property testing.
-func WorkspaceProductApiLink_STATUSGenerator() gopter.Gen {
+func WorkspaceProductApiLink_STATUSGenerator() *rapid.Generator[WorkspaceProductApiLink_STATUS] {
 	if workspaceProductApiLink_STATUSGenerator != nil {
 		return workspaceProductApiLink_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceProductApiLink_STATUS(generators)
-	workspaceProductApiLink_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkspaceProductApiLink_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	workspaceProductApiLink_STATUSGenerator = rapid.Custom(func(t *rapid.T) WorkspaceProductApiLink_STATUS {
+		var result WorkspaceProductApiLink_STATUS
+		result.ApiId = ptrString.Draw(t, "ApiId")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return workspaceProductApiLink_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkspaceProductApiLink_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceProductApiLink_STATUS(gens map[string]gopter.Gen) {
-	gens["ApiId"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_WorkspaceProductApiLink_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -220,29 +190,23 @@ func Test_WorkspaceProductApiLink_Spec_WhenSerializedToJson_DeserializesAsEqual(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceProductApiLink_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceProductApiLink_Spec, WorkspaceProductApiLink_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceProductApiLink_Spec)
 }
 
 // RunJSONSerializationTestForWorkspaceProductApiLink_Spec runs a test to see if a specific instance of WorkspaceProductApiLink_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceProductApiLink_Spec(subject WorkspaceProductApiLink_Spec) string {
+func RunJSONSerializationTestForWorkspaceProductApiLink_Spec(t *rapid.T) {
+	subject := WorkspaceProductApiLink_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceProductApiLink_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -251,45 +215,30 @@ func RunJSONSerializationTestForWorkspaceProductApiLink_Spec(subject WorkspacePr
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceProductApiLink_Spec instances for property testing - lazily instantiated by
 // WorkspaceProductApiLink_SpecGenerator()
-var workspaceProductApiLink_SpecGenerator gopter.Gen
+var workspaceProductApiLink_SpecGenerator *rapid.Generator[WorkspaceProductApiLink_Spec]
 
 // WorkspaceProductApiLink_SpecGenerator returns a generator of WorkspaceProductApiLink_Spec instances for property testing.
-// We first initialize workspaceProductApiLink_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkspaceProductApiLink_SpecGenerator() gopter.Gen {
+func WorkspaceProductApiLink_SpecGenerator() *rapid.Generator[WorkspaceProductApiLink_Spec] {
 	if workspaceProductApiLink_SpecGenerator != nil {
 		return workspaceProductApiLink_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceProductApiLink_Spec(generators)
-	workspaceProductApiLink_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceProductApiLink_Spec{}), generators)
+	genString := rapid.String()
+	operatorSpec := rapid.Ptr(WorkspaceProductApiLinkOperatorSpecGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceProductApiLink_Spec(generators)
-	AddRelatedPropertyGeneratorsForWorkspaceProductApiLink_Spec(generators)
-	workspaceProductApiLink_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceProductApiLink_Spec{}), generators)
+	workspaceProductApiLink_SpecGenerator = rapid.Custom(func(t *rapid.T) WorkspaceProductApiLink_Spec {
+		var result WorkspaceProductApiLink_Spec
+		result.AzureName = genString.Draw(t, "AzureName")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
+		return result
+	})
 
 	return workspaceProductApiLink_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkspaceProductApiLink_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceProductApiLink_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["OriginalVersion"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceProductApiLink_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceProductApiLink_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(WorkspaceProductApiLinkOperatorSpecGenerator())
 }

@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_CertificateKeyVaultProperties_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of CertificateKeyVaultProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForCertificateKeyVaultProperties, CertificateKeyVaultPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForCertificateKeyVaultProperties)
 }
 
 // RunJSONSerializationTestForCertificateKeyVaultProperties runs a test to see if a specific instance of CertificateKeyVaultProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForCertificateKeyVaultProperties(subject CertificateKeyVaultProperties) string {
+func RunJSONSerializationTestForCertificateKeyVaultProperties(t *rapid.T) {
+	subject := CertificateKeyVaultPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual CertificateKeyVaultProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,33 +45,30 @@ func RunJSONSerializationTestForCertificateKeyVaultProperties(subject Certificat
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of CertificateKeyVaultProperties instances for property testing - lazily instantiated by
 // CertificateKeyVaultPropertiesGenerator()
-var certificateKeyVaultPropertiesGenerator gopter.Gen
+var certificateKeyVaultPropertiesGenerator *rapid.Generator[CertificateKeyVaultProperties]
 
 // CertificateKeyVaultPropertiesGenerator returns a generator of CertificateKeyVaultProperties instances for property testing.
-func CertificateKeyVaultPropertiesGenerator() gopter.Gen {
+func CertificateKeyVaultPropertiesGenerator() *rapid.Generator[CertificateKeyVaultProperties] {
 	if certificateKeyVaultPropertiesGenerator != nil {
 		return certificateKeyVaultPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForCertificateKeyVaultProperties(generators)
-	certificateKeyVaultPropertiesGenerator = gen.Struct(reflect.TypeOf(CertificateKeyVaultProperties{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	certificateKeyVaultPropertiesGenerator = rapid.Custom(func(t *rapid.T) CertificateKeyVaultProperties {
+		var result CertificateKeyVaultProperties
+		result.Identity = ptrString.Draw(t, "Identity")
+		result.KeyVaultUrl = ptrString.Draw(t, "KeyVaultUrl")
+		return result
+	})
 
 	return certificateKeyVaultPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForCertificateKeyVaultProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForCertificateKeyVaultProperties(gens map[string]gopter.Gen) {
-	gens["Identity"] = gen.PtrOf(gen.AlphaString())
-	gens["KeyVaultUrl"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_ManagedEnvironmentsCertificate_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -91,29 +78,23 @@ func Test_ManagedEnvironmentsCertificate_Spec_WhenSerializedToJson_DeserializesA
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironmentsCertificate_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironmentsCertificate_Spec, ManagedEnvironmentsCertificate_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironmentsCertificate_Spec)
 }
 
 // RunJSONSerializationTestForManagedEnvironmentsCertificate_Spec runs a test to see if a specific instance of ManagedEnvironmentsCertificate_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironmentsCertificate_Spec(subject ManagedEnvironmentsCertificate_Spec) string {
+func RunJSONSerializationTestForManagedEnvironmentsCertificate_Spec(t *rapid.T) {
+	subject := ManagedEnvironmentsCertificate_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironmentsCertificate_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -122,50 +103,37 @@ func RunJSONSerializationTestForManagedEnvironmentsCertificate_Spec(subject Mana
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironmentsCertificate_Spec instances for property testing - lazily instantiated by
 // ManagedEnvironmentsCertificate_SpecGenerator()
-var managedEnvironmentsCertificate_SpecGenerator gopter.Gen
+var managedEnvironmentsCertificate_SpecGenerator *rapid.Generator[ManagedEnvironmentsCertificate_Spec]
 
 // ManagedEnvironmentsCertificate_SpecGenerator returns a generator of ManagedEnvironmentsCertificate_Spec instances for property testing.
-// We first initialize managedEnvironmentsCertificate_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ManagedEnvironmentsCertificate_SpecGenerator() gopter.Gen {
+func ManagedEnvironmentsCertificate_SpecGenerator() *rapid.Generator[ManagedEnvironmentsCertificate_Spec] {
 	if managedEnvironmentsCertificate_SpecGenerator != nil {
 		return managedEnvironmentsCertificate_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsCertificate_Spec(generators)
-	managedEnvironmentsCertificate_SpecGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsCertificate_Spec{}), generators)
+	location := rapid.Ptr(rapid.String(), true)
+	name := rapid.String()
+	properties := rapid.Ptr(ManagedEnvironments_Certificate_Properties_SpecGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsCertificate_Spec(generators)
-	AddRelatedPropertyGeneratorsForManagedEnvironmentsCertificate_Spec(generators)
-	managedEnvironmentsCertificate_SpecGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsCertificate_Spec{}), generators)
+	managedEnvironmentsCertificate_SpecGenerator = rapid.Custom(func(t *rapid.T) ManagedEnvironmentsCertificate_Spec {
+		var result ManagedEnvironmentsCertificate_Spec
+		result.Location = location.Draw(t, "Location")
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Tags = tags.Draw(t, "Tags")
+		return result
+	})
 
 	return managedEnvironmentsCertificate_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForManagedEnvironmentsCertificate_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedEnvironmentsCertificate_Spec(gens map[string]gopter.Gen) {
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.AlphaString()
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForManagedEnvironmentsCertificate_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedEnvironmentsCertificate_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(ManagedEnvironments_Certificate_Properties_SpecGenerator())
 }
 
 func Test_ManagedEnvironments_Certificate_Properties_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -175,29 +143,23 @@ func Test_ManagedEnvironments_Certificate_Properties_Spec_WhenSerializedToJson_D
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironments_Certificate_Properties_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironments_Certificate_Properties_Spec, ManagedEnvironments_Certificate_Properties_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironments_Certificate_Properties_Spec)
 }
 
 // RunJSONSerializationTestForManagedEnvironments_Certificate_Properties_Spec runs a test to see if a specific instance of ManagedEnvironments_Certificate_Properties_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironments_Certificate_Properties_Spec(subject ManagedEnvironments_Certificate_Properties_Spec) string {
+func RunJSONSerializationTestForManagedEnvironments_Certificate_Properties_Spec(t *rapid.T) {
+	subject := ManagedEnvironments_Certificate_Properties_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironments_Certificate_Properties_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -206,45 +168,30 @@ func RunJSONSerializationTestForManagedEnvironments_Certificate_Properties_Spec(
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironments_Certificate_Properties_Spec instances for property testing - lazily instantiated by
 // ManagedEnvironments_Certificate_Properties_SpecGenerator()
-var managedEnvironments_Certificate_Properties_SpecGenerator gopter.Gen
+var managedEnvironments_Certificate_Properties_SpecGenerator *rapid.Generator[ManagedEnvironments_Certificate_Properties_Spec]
 
 // ManagedEnvironments_Certificate_Properties_SpecGenerator returns a generator of ManagedEnvironments_Certificate_Properties_Spec instances for property testing.
-// We first initialize managedEnvironments_Certificate_Properties_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ManagedEnvironments_Certificate_Properties_SpecGenerator() gopter.Gen {
+func ManagedEnvironments_Certificate_Properties_SpecGenerator() *rapid.Generator[ManagedEnvironments_Certificate_Properties_Spec] {
 	if managedEnvironments_Certificate_Properties_SpecGenerator != nil {
 		return managedEnvironments_Certificate_Properties_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironments_Certificate_Properties_Spec(generators)
-	managedEnvironments_Certificate_Properties_SpecGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironments_Certificate_Properties_Spec{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	certificateKeyVaultProperties := rapid.Ptr(CertificateKeyVaultPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironments_Certificate_Properties_Spec(generators)
-	AddRelatedPropertyGeneratorsForManagedEnvironments_Certificate_Properties_Spec(generators)
-	managedEnvironments_Certificate_Properties_SpecGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironments_Certificate_Properties_Spec{}), generators)
+	managedEnvironments_Certificate_Properties_SpecGenerator = rapid.Custom(func(t *rapid.T) ManagedEnvironments_Certificate_Properties_Spec {
+		var result ManagedEnvironments_Certificate_Properties_Spec
+		result.CertificateKeyVaultProperties = certificateKeyVaultProperties.Draw(t, "CertificateKeyVaultProperties")
+		result.Password = ptrString.Draw(t, "Password")
+		result.Value = ptrString.Draw(t, "Value")
+		return result
+	})
 
 	return managedEnvironments_Certificate_Properties_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForManagedEnvironments_Certificate_Properties_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedEnvironments_Certificate_Properties_Spec(gens map[string]gopter.Gen) {
-	gens["Password"] = gen.PtrOf(gen.AlphaString())
-	gens["Value"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForManagedEnvironments_Certificate_Properties_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedEnvironments_Certificate_Properties_Spec(gens map[string]gopter.Gen) {
-	gens["CertificateKeyVaultProperties"] = gen.PtrOf(CertificateKeyVaultPropertiesGenerator())
 }

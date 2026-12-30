@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ConnectedEnvironmentProperties_WhenSerializedToJson_DeserializesAsEqua
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ConnectedEnvironmentProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForConnectedEnvironmentProperties, ConnectedEnvironmentPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForConnectedEnvironmentProperties)
 }
 
 // RunJSONSerializationTestForConnectedEnvironmentProperties runs a test to see if a specific instance of ConnectedEnvironmentProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForConnectedEnvironmentProperties(subject ConnectedEnvironmentProperties) string {
+func RunJSONSerializationTestForConnectedEnvironmentProperties(t *rapid.T) {
+	subject := ConnectedEnvironmentPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ConnectedEnvironmentProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,47 +45,32 @@ func RunJSONSerializationTestForConnectedEnvironmentProperties(subject Connected
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ConnectedEnvironmentProperties instances for property testing - lazily instantiated by
 // ConnectedEnvironmentPropertiesGenerator()
-var connectedEnvironmentPropertiesGenerator gopter.Gen
+var connectedEnvironmentPropertiesGenerator *rapid.Generator[ConnectedEnvironmentProperties]
 
 // ConnectedEnvironmentPropertiesGenerator returns a generator of ConnectedEnvironmentProperties instances for property testing.
-// We first initialize connectedEnvironmentPropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ConnectedEnvironmentPropertiesGenerator() gopter.Gen {
+func ConnectedEnvironmentPropertiesGenerator() *rapid.Generator[ConnectedEnvironmentProperties] {
 	if connectedEnvironmentPropertiesGenerator != nil {
 		return connectedEnvironmentPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForConnectedEnvironmentProperties(generators)
-	connectedEnvironmentPropertiesGenerator = gen.Struct(reflect.TypeOf(ConnectedEnvironmentProperties{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	customDomainConfiguration := rapid.Ptr(CustomDomainConfigurationGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForConnectedEnvironmentProperties(generators)
-	AddRelatedPropertyGeneratorsForConnectedEnvironmentProperties(generators)
-	connectedEnvironmentPropertiesGenerator = gen.Struct(reflect.TypeOf(ConnectedEnvironmentProperties{}), generators)
+	connectedEnvironmentPropertiesGenerator = rapid.Custom(func(t *rapid.T) ConnectedEnvironmentProperties {
+		var result ConnectedEnvironmentProperties
+		result.CustomDomainConfiguration = customDomainConfiguration.Draw(t, "CustomDomainConfiguration")
+		result.DaprAIConnectionString = ptrString.Draw(t, "DaprAIConnectionString")
+		result.StaticIp = ptrString.Draw(t, "StaticIp")
+		return result
+	})
 
 	return connectedEnvironmentPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForConnectedEnvironmentProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForConnectedEnvironmentProperties(gens map[string]gopter.Gen) {
-	gens["DaprAIConnectionString"] = gen.PtrOf(gen.AlphaString())
-	gens["StaticIp"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForConnectedEnvironmentProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForConnectedEnvironmentProperties(gens map[string]gopter.Gen) {
-	gens["CustomDomainConfiguration"] = gen.PtrOf(CustomDomainConfigurationGenerator())
 }
 
 func Test_ConnectedEnvironment_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -105,29 +80,23 @@ func Test_ConnectedEnvironment_Spec_WhenSerializedToJson_DeserializesAsEqual(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ConnectedEnvironment_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForConnectedEnvironment_Spec, ConnectedEnvironment_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForConnectedEnvironment_Spec)
 }
 
 // RunJSONSerializationTestForConnectedEnvironment_Spec runs a test to see if a specific instance of ConnectedEnvironment_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForConnectedEnvironment_Spec(subject ConnectedEnvironment_Spec) string {
+func RunJSONSerializationTestForConnectedEnvironment_Spec(t *rapid.T) {
+	subject := ConnectedEnvironment_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ConnectedEnvironment_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -136,51 +105,39 @@ func RunJSONSerializationTestForConnectedEnvironment_Spec(subject ConnectedEnvir
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ConnectedEnvironment_Spec instances for property testing - lazily instantiated by
 // ConnectedEnvironment_SpecGenerator()
-var connectedEnvironment_SpecGenerator gopter.Gen
+var connectedEnvironment_SpecGenerator *rapid.Generator[ConnectedEnvironment_Spec]
 
 // ConnectedEnvironment_SpecGenerator returns a generator of ConnectedEnvironment_Spec instances for property testing.
-// We first initialize connectedEnvironment_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ConnectedEnvironment_SpecGenerator() gopter.Gen {
+func ConnectedEnvironment_SpecGenerator() *rapid.Generator[ConnectedEnvironment_Spec] {
 	if connectedEnvironment_SpecGenerator != nil {
 		return connectedEnvironment_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForConnectedEnvironment_Spec(generators)
-	connectedEnvironment_SpecGenerator = gen.Struct(reflect.TypeOf(ConnectedEnvironment_Spec{}), generators)
+	extendedLocation := rapid.Ptr(ExtendedLocationGenerator(), true)
+	location := rapid.Ptr(rapid.String(), true)
+	name := rapid.String()
+	properties := rapid.Ptr(ConnectedEnvironmentPropertiesGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForConnectedEnvironment_Spec(generators)
-	AddRelatedPropertyGeneratorsForConnectedEnvironment_Spec(generators)
-	connectedEnvironment_SpecGenerator = gen.Struct(reflect.TypeOf(ConnectedEnvironment_Spec{}), generators)
+	connectedEnvironment_SpecGenerator = rapid.Custom(func(t *rapid.T) ConnectedEnvironment_Spec {
+		var result ConnectedEnvironment_Spec
+		result.ExtendedLocation = extendedLocation.Draw(t, "ExtendedLocation")
+		result.Location = location.Draw(t, "Location")
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Tags = tags.Draw(t, "Tags")
+		return result
+	})
 
 	return connectedEnvironment_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForConnectedEnvironment_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForConnectedEnvironment_Spec(gens map[string]gopter.Gen) {
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.AlphaString()
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForConnectedEnvironment_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForConnectedEnvironment_Spec(gens map[string]gopter.Gen) {
-	gens["ExtendedLocation"] = gen.PtrOf(ExtendedLocationGenerator())
-	gens["Properties"] = gen.PtrOf(ConnectedEnvironmentPropertiesGenerator())
 }
 
 func Test_CustomDomainConfiguration_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -190,29 +147,23 @@ func Test_CustomDomainConfiguration_WhenSerializedToJson_DeserializesAsEqual(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of CustomDomainConfiguration via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForCustomDomainConfiguration, CustomDomainConfigurationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForCustomDomainConfiguration)
 }
 
 // RunJSONSerializationTestForCustomDomainConfiguration runs a test to see if a specific instance of CustomDomainConfiguration round trips to JSON and back losslessly
-func RunJSONSerializationTestForCustomDomainConfiguration(subject CustomDomainConfiguration) string {
+func RunJSONSerializationTestForCustomDomainConfiguration(t *rapid.T) {
+	subject := CustomDomainConfigurationGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual CustomDomainConfiguration
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -221,48 +172,33 @@ func RunJSONSerializationTestForCustomDomainConfiguration(subject CustomDomainCo
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of CustomDomainConfiguration instances for property testing - lazily instantiated by
 // CustomDomainConfigurationGenerator()
-var customDomainConfigurationGenerator gopter.Gen
+var customDomainConfigurationGenerator *rapid.Generator[CustomDomainConfiguration]
 
 // CustomDomainConfigurationGenerator returns a generator of CustomDomainConfiguration instances for property testing.
-// We first initialize customDomainConfigurationGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func CustomDomainConfigurationGenerator() gopter.Gen {
+func CustomDomainConfigurationGenerator() *rapid.Generator[CustomDomainConfiguration] {
 	if customDomainConfigurationGenerator != nil {
 		return customDomainConfigurationGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForCustomDomainConfiguration(generators)
-	customDomainConfigurationGenerator = gen.Struct(reflect.TypeOf(CustomDomainConfiguration{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	certificateKeyVaultProperties := rapid.Ptr(CertificateKeyVaultPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForCustomDomainConfiguration(generators)
-	AddRelatedPropertyGeneratorsForCustomDomainConfiguration(generators)
-	customDomainConfigurationGenerator = gen.Struct(reflect.TypeOf(CustomDomainConfiguration{}), generators)
+	customDomainConfigurationGenerator = rapid.Custom(func(t *rapid.T) CustomDomainConfiguration {
+		var result CustomDomainConfiguration
+		result.CertificateKeyVaultProperties = certificateKeyVaultProperties.Draw(t, "CertificateKeyVaultProperties")
+		result.CertificatePassword = ptrString.Draw(t, "CertificatePassword")
+		result.CertificateValue = ptrString.Draw(t, "CertificateValue")
+		result.DnsSuffix = ptrString.Draw(t, "DnsSuffix")
+		return result
+	})
 
 	return customDomainConfigurationGenerator
-}
-
-// AddIndependentPropertyGeneratorsForCustomDomainConfiguration is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForCustomDomainConfiguration(gens map[string]gopter.Gen) {
-	gens["CertificatePassword"] = gen.PtrOf(gen.AlphaString())
-	gens["CertificateValue"] = gen.PtrOf(gen.AlphaString())
-	gens["DnsSuffix"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForCustomDomainConfiguration is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForCustomDomainConfiguration(gens map[string]gopter.Gen) {
-	gens["CertificateKeyVaultProperties"] = gen.PtrOf(CertificateKeyVaultPropertiesGenerator())
 }
 
 func Test_ExtendedLocation_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -272,29 +208,23 @@ func Test_ExtendedLocation_WhenSerializedToJson_DeserializesAsEqual(t *testing.T
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ExtendedLocation via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForExtendedLocation, ExtendedLocationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForExtendedLocation)
 }
 
 // RunJSONSerializationTestForExtendedLocation runs a test to see if a specific instance of ExtendedLocation round trips to JSON and back losslessly
-func RunJSONSerializationTestForExtendedLocation(subject ExtendedLocation) string {
+func RunJSONSerializationTestForExtendedLocation(t *rapid.T) {
+	subject := ExtendedLocationGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ExtendedLocation
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -303,30 +233,28 @@ func RunJSONSerializationTestForExtendedLocation(subject ExtendedLocation) strin
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ExtendedLocation instances for property testing - lazily instantiated by ExtendedLocationGenerator()
-var extendedLocationGenerator gopter.Gen
+var extendedLocationGenerator *rapid.Generator[ExtendedLocation]
 
 // ExtendedLocationGenerator returns a generator of ExtendedLocation instances for property testing.
-func ExtendedLocationGenerator() gopter.Gen {
+func ExtendedLocationGenerator() *rapid.Generator[ExtendedLocation] {
 	if extendedLocationGenerator != nil {
 		return extendedLocationGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForExtendedLocation(generators)
-	extendedLocationGenerator = gen.Struct(reflect.TypeOf(ExtendedLocation{}), generators)
+	name := rapid.Ptr(rapid.String(), true)
+	typeVar := rapid.Ptr(rapid.SampledFrom([]ExtendedLocationTypes{ExtendedLocationTypes_CustomLocation}), true)
+
+	extendedLocationGenerator = rapid.Custom(func(t *rapid.T) ExtendedLocation {
+		var result ExtendedLocation
+		result.Name = name.Draw(t, "Name")
+		result.Type = typeVar.Draw(t, "Type")
+		return result
+	})
 
 	return extendedLocationGenerator
-}
-
-// AddIndependentPropertyGeneratorsForExtendedLocation is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForExtendedLocation(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.OneConstOf(ExtendedLocationTypes_CustomLocation))
 }

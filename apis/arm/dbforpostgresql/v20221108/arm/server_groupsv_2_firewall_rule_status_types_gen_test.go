@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_FirewallRuleProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of FirewallRuleProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForFirewallRuleProperties_STATUS, FirewallRuleProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForFirewallRuleProperties_STATUS)
 }
 
 // RunJSONSerializationTestForFirewallRuleProperties_STATUS runs a test to see if a specific instance of FirewallRuleProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForFirewallRuleProperties_STATUS(subject FirewallRuleProperties_STATUS) string {
+func RunJSONSerializationTestForFirewallRuleProperties_STATUS(t *rapid.T) {
+	subject := FirewallRuleProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual FirewallRuleProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,38 +45,32 @@ func RunJSONSerializationTestForFirewallRuleProperties_STATUS(subject FirewallRu
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of FirewallRuleProperties_STATUS instances for property testing - lazily instantiated by
 // FirewallRuleProperties_STATUSGenerator()
-var firewallRuleProperties_STATUSGenerator gopter.Gen
+var firewallRuleProperties_STATUSGenerator *rapid.Generator[FirewallRuleProperties_STATUS]
 
 // FirewallRuleProperties_STATUSGenerator returns a generator of FirewallRuleProperties_STATUS instances for property testing.
-func FirewallRuleProperties_STATUSGenerator() gopter.Gen {
+func FirewallRuleProperties_STATUSGenerator() *rapid.Generator[FirewallRuleProperties_STATUS] {
 	if firewallRuleProperties_STATUSGenerator != nil {
 		return firewallRuleProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFirewallRuleProperties_STATUS(generators)
-	firewallRuleProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(FirewallRuleProperties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_InProgress, ProvisioningState_STATUS_Succeeded}), true)
+
+	firewallRuleProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) FirewallRuleProperties_STATUS {
+		var result FirewallRuleProperties_STATUS
+		result.EndIpAddress = ptrString.Draw(t, "EndIpAddress")
+		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
+		result.StartIpAddress = ptrString.Draw(t, "StartIpAddress")
+		return result
+	})
 
 	return firewallRuleProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForFirewallRuleProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForFirewallRuleProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["EndIpAddress"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		ProvisioningState_STATUS_Canceled,
-		ProvisioningState_STATUS_Failed,
-		ProvisioningState_STATUS_InProgress,
-		ProvisioningState_STATUS_Succeeded))
-	gens["StartIpAddress"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_ServerGroupsv2FirewallRule_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -96,29 +80,23 @@ func Test_ServerGroupsv2FirewallRule_STATUS_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServerGroupsv2FirewallRule_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServerGroupsv2FirewallRule_STATUS, ServerGroupsv2FirewallRule_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServerGroupsv2FirewallRule_STATUS)
 }
 
 // RunJSONSerializationTestForServerGroupsv2FirewallRule_STATUS runs a test to see if a specific instance of ServerGroupsv2FirewallRule_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForServerGroupsv2FirewallRule_STATUS(subject ServerGroupsv2FirewallRule_STATUS) string {
+func RunJSONSerializationTestForServerGroupsv2FirewallRule_STATUS(t *rapid.T) {
+	subject := ServerGroupsv2FirewallRule_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServerGroupsv2FirewallRule_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -127,47 +105,33 @@ func RunJSONSerializationTestForServerGroupsv2FirewallRule_STATUS(subject Server
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServerGroupsv2FirewallRule_STATUS instances for property testing - lazily instantiated by
 // ServerGroupsv2FirewallRule_STATUSGenerator()
-var serverGroupsv2FirewallRule_STATUSGenerator gopter.Gen
+var serverGroupsv2FirewallRule_STATUSGenerator *rapid.Generator[ServerGroupsv2FirewallRule_STATUS]
 
 // ServerGroupsv2FirewallRule_STATUSGenerator returns a generator of ServerGroupsv2FirewallRule_STATUS instances for property testing.
-// We first initialize serverGroupsv2FirewallRule_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServerGroupsv2FirewallRule_STATUSGenerator() gopter.Gen {
+func ServerGroupsv2FirewallRule_STATUSGenerator() *rapid.Generator[ServerGroupsv2FirewallRule_STATUS] {
 	if serverGroupsv2FirewallRule_STATUSGenerator != nil {
 		return serverGroupsv2FirewallRule_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerGroupsv2FirewallRule_STATUS(generators)
-	serverGroupsv2FirewallRule_STATUSGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2FirewallRule_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(FirewallRuleProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerGroupsv2FirewallRule_STATUS(generators)
-	AddRelatedPropertyGeneratorsForServerGroupsv2FirewallRule_STATUS(generators)
-	serverGroupsv2FirewallRule_STATUSGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2FirewallRule_STATUS{}), generators)
+	serverGroupsv2FirewallRule_STATUSGenerator = rapid.Custom(func(t *rapid.T) ServerGroupsv2FirewallRule_STATUS {
+		var result ServerGroupsv2FirewallRule_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return serverGroupsv2FirewallRule_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServerGroupsv2FirewallRule_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServerGroupsv2FirewallRule_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForServerGroupsv2FirewallRule_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServerGroupsv2FirewallRule_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(FirewallRuleProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }

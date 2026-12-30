@@ -571,6 +571,11 @@ func init() {
 	f["WorkspacesOnlineEndpointsDeployment"] = conformanceFixture{spec: func(c *conformanceContext) map[string]any {
 		return map[string]any{"properties": map[string]any{"managed": map[string]any{"endpointComputeType": "Managed", "instanceType": "Standard_DS3_v2"}}}
 	}}
+	// A runtime binding's properties are Managed or Referenced: the smallest
+	// spec has to say which.
+	f["WorkloadSpacesRuntimeBinding"] = conformanceFixture{spec: func(c *conformanceContext) map[string]any {
+		return map[string]any{"properties": map[string]any{"managed": map[string]any{"provisioningMode": "Managed", "managedProfile": map[string]any{}}}}
+	}}
 	// A dedicated SQL pool names a SKU; its auditing and assessment as the
 	// workspace's (synapse.go).
 	f[syn+"WorkspacesSqlPool"] = conformanceFixture{spec: func(c *conformanceContext) map[string]any {

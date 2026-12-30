@@ -190,7 +190,7 @@ func ChangeDataCaptureIdentityAssignmentProperties_STATUSGenerator() *rapid.Gene
 	ptrString := rapid.Ptr(rapid.String(), true)
 	activationState := rapid.Ptr(rapid.SampledFrom([]ChangeDataCaptureIdentityActivationState_STATUS{ChangeDataCaptureIdentityActivationState_STATUS_Activating, ChangeDataCaptureIdentityActivationState_STATUS_Active, ChangeDataCaptureIdentityActivationState_STATUS_Deactivating, ChangeDataCaptureIdentityActivationState_STATUS_Failed, ChangeDataCaptureIdentityActivationState_STATUS_Inactive}), true)
 	effectiveState := rapid.Ptr(rapid.SampledFrom([]ChangeDataCaptureIdentityAssignmentState_STATUS{ChangeDataCaptureIdentityAssignmentState_STATUS_Assigned, ChangeDataCaptureIdentityAssignmentState_STATUS_Assigning, ChangeDataCaptureIdentityAssignmentState_STATUS_Failed, ChangeDataCaptureIdentityAssignmentState_STATUS_Removing}), true)
-	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_InProgress, ProvisioningState_STATUS_Provisioning, ProvisioningState_STATUS_Succeeded}), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_InProgress, ProvisioningState_STATUS_Provisioning, ProvisioningState_STATUS_Succeeded, ProvisioningState_STATUS_Updating}), true)
 	status := rapid.Ptr(ChangeDataCaptureStatus_STATUSGenerator(), true)
 	validation := rapid.Ptr(IdentityValidationStatus_STATUSGenerator(), true)
 

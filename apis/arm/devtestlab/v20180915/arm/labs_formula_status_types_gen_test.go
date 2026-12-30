@@ -174,6 +174,7 @@ func FormulaProperties_STATUSGenerator() *rapid.Generator[FormulaProperties_STAT
 	}
 
 	ptrString := rapid.Ptr(rapid.String(), true)
+	credentialState := rapid.Ptr(rapid.SampledFrom([]FormulaCredentialState_STATUS{FormulaCredentialState_STATUS_NotConfigured, FormulaCredentialState_STATUS_PasswordConfigured, FormulaCredentialState_STATUS_SshKeyConfigured}), true)
 	formulaContent := rapid.Ptr(LabVirtualMachineCreationParameter_STATUSGenerator(), true)
 	vm := rapid.Ptr(FormulaPropertiesFromVm_STATUSGenerator(), true)
 
@@ -181,6 +182,7 @@ func FormulaProperties_STATUSGenerator() *rapid.Generator[FormulaProperties_STAT
 		var result FormulaProperties_STATUS
 		result.Author = ptrString.Draw(t, "Author")
 		result.CreationDate = ptrString.Draw(t, "CreationDate")
+		result.CredentialState = credentialState.Draw(t, "CredentialState")
 		result.Description = ptrString.Draw(t, "Description")
 		result.FormulaContent = formulaContent.Draw(t, "FormulaContent")
 		result.OsType = ptrString.Draw(t, "OsType")

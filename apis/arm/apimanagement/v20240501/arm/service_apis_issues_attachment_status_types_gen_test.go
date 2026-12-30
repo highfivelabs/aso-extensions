@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_IssueAttachmentContractProperties_STATUS_WhenSerializedToJson_Deserial
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of IssueAttachmentContractProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForIssueAttachmentContractProperties_STATUS, IssueAttachmentContractProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForIssueAttachmentContractProperties_STATUS)
 }
 
 // RunJSONSerializationTestForIssueAttachmentContractProperties_STATUS runs a test to see if a specific instance of IssueAttachmentContractProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForIssueAttachmentContractProperties_STATUS(subject IssueAttachmentContractProperties_STATUS) string {
+func RunJSONSerializationTestForIssueAttachmentContractProperties_STATUS(t *rapid.T) {
+	subject := IssueAttachmentContractProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual IssueAttachmentContractProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,34 +45,31 @@ func RunJSONSerializationTestForIssueAttachmentContractProperties_STATUS(subject
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of IssueAttachmentContractProperties_STATUS instances for property testing - lazily instantiated by
 // IssueAttachmentContractProperties_STATUSGenerator()
-var issueAttachmentContractProperties_STATUSGenerator gopter.Gen
+var issueAttachmentContractProperties_STATUSGenerator *rapid.Generator[IssueAttachmentContractProperties_STATUS]
 
 // IssueAttachmentContractProperties_STATUSGenerator returns a generator of IssueAttachmentContractProperties_STATUS instances for property testing.
-func IssueAttachmentContractProperties_STATUSGenerator() gopter.Gen {
+func IssueAttachmentContractProperties_STATUSGenerator() *rapid.Generator[IssueAttachmentContractProperties_STATUS] {
 	if issueAttachmentContractProperties_STATUSGenerator != nil {
 		return issueAttachmentContractProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForIssueAttachmentContractProperties_STATUS(generators)
-	issueAttachmentContractProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(IssueAttachmentContractProperties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	issueAttachmentContractProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) IssueAttachmentContractProperties_STATUS {
+		var result IssueAttachmentContractProperties_STATUS
+		result.Content = ptrString.Draw(t, "Content")
+		result.ContentFormat = ptrString.Draw(t, "ContentFormat")
+		result.Title = ptrString.Draw(t, "Title")
+		return result
+	})
 
 	return issueAttachmentContractProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForIssueAttachmentContractProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForIssueAttachmentContractProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["Content"] = gen.PtrOf(gen.AlphaString())
-	gens["ContentFormat"] = gen.PtrOf(gen.AlphaString())
-	gens["Title"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_ServiceApisIssuesAttachment_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -92,29 +79,23 @@ func Test_ServiceApisIssuesAttachment_STATUS_WhenSerializedToJson_DeserializesAs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceApisIssuesAttachment_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceApisIssuesAttachment_STATUS, ServiceApisIssuesAttachment_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceApisIssuesAttachment_STATUS)
 }
 
 // RunJSONSerializationTestForServiceApisIssuesAttachment_STATUS runs a test to see if a specific instance of ServiceApisIssuesAttachment_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceApisIssuesAttachment_STATUS(subject ServiceApisIssuesAttachment_STATUS) string {
+func RunJSONSerializationTestForServiceApisIssuesAttachment_STATUS(t *rapid.T) {
+	subject := ServiceApisIssuesAttachment_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceApisIssuesAttachment_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -123,46 +104,31 @@ func RunJSONSerializationTestForServiceApisIssuesAttachment_STATUS(subject Servi
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceApisIssuesAttachment_STATUS instances for property testing - lazily instantiated by
 // ServiceApisIssuesAttachment_STATUSGenerator()
-var serviceApisIssuesAttachment_STATUSGenerator gopter.Gen
+var serviceApisIssuesAttachment_STATUSGenerator *rapid.Generator[ServiceApisIssuesAttachment_STATUS]
 
 // ServiceApisIssuesAttachment_STATUSGenerator returns a generator of ServiceApisIssuesAttachment_STATUS instances for property testing.
-// We first initialize serviceApisIssuesAttachment_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServiceApisIssuesAttachment_STATUSGenerator() gopter.Gen {
+func ServiceApisIssuesAttachment_STATUSGenerator() *rapid.Generator[ServiceApisIssuesAttachment_STATUS] {
 	if serviceApisIssuesAttachment_STATUSGenerator != nil {
 		return serviceApisIssuesAttachment_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceApisIssuesAttachment_STATUS(generators)
-	serviceApisIssuesAttachment_STATUSGenerator = gen.Struct(reflect.TypeOf(ServiceApisIssuesAttachment_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(IssueAttachmentContractProperties_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceApisIssuesAttachment_STATUS(generators)
-	AddRelatedPropertyGeneratorsForServiceApisIssuesAttachment_STATUS(generators)
-	serviceApisIssuesAttachment_STATUSGenerator = gen.Struct(reflect.TypeOf(ServiceApisIssuesAttachment_STATUS{}), generators)
+	serviceApisIssuesAttachment_STATUSGenerator = rapid.Custom(func(t *rapid.T) ServiceApisIssuesAttachment_STATUS {
+		var result ServiceApisIssuesAttachment_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return serviceApisIssuesAttachment_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServiceApisIssuesAttachment_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServiceApisIssuesAttachment_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForServiceApisIssuesAttachment_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServiceApisIssuesAttachment_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(IssueAttachmentContractProperties_STATUSGenerator())
 }

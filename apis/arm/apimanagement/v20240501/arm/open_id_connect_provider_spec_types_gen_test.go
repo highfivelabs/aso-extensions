@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_OpenIdConnectProvider_Spec_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of OpenIdConnectProvider_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForOpenIdConnectProvider_Spec, OpenIdConnectProvider_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForOpenIdConnectProvider_Spec)
 }
 
 // RunJSONSerializationTestForOpenIdConnectProvider_Spec runs a test to see if a specific instance of OpenIdConnectProvider_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForOpenIdConnectProvider_Spec(subject OpenIdConnectProvider_Spec) string {
+func RunJSONSerializationTestForOpenIdConnectProvider_Spec(t *rapid.T) {
+	subject := OpenIdConnectProvider_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual OpenIdConnectProvider_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,46 +45,31 @@ func RunJSONSerializationTestForOpenIdConnectProvider_Spec(subject OpenIdConnect
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of OpenIdConnectProvider_Spec instances for property testing - lazily instantiated by
 // OpenIdConnectProvider_SpecGenerator()
-var openIdConnectProvider_SpecGenerator gopter.Gen
+var openIdConnectProvider_SpecGenerator *rapid.Generator[OpenIdConnectProvider_Spec]
 
 // OpenIdConnectProvider_SpecGenerator returns a generator of OpenIdConnectProvider_Spec instances for property testing.
-// We first initialize openIdConnectProvider_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func OpenIdConnectProvider_SpecGenerator() gopter.Gen {
+func OpenIdConnectProvider_SpecGenerator() *rapid.Generator[OpenIdConnectProvider_Spec] {
 	if openIdConnectProvider_SpecGenerator != nil {
 		return openIdConnectProvider_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForOpenIdConnectProvider_Spec(generators)
-	openIdConnectProvider_SpecGenerator = gen.Struct(reflect.TypeOf(OpenIdConnectProvider_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(OpenidConnectProviderContractPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForOpenIdConnectProvider_Spec(generators)
-	AddRelatedPropertyGeneratorsForOpenIdConnectProvider_Spec(generators)
-	openIdConnectProvider_SpecGenerator = gen.Struct(reflect.TypeOf(OpenIdConnectProvider_Spec{}), generators)
+	openIdConnectProvider_SpecGenerator = rapid.Custom(func(t *rapid.T) OpenIdConnectProvider_Spec {
+		var result OpenIdConnectProvider_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return openIdConnectProvider_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForOpenIdConnectProvider_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForOpenIdConnectProvider_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForOpenIdConnectProvider_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForOpenIdConnectProvider_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(OpenidConnectProviderContractPropertiesGenerator())
 }
 
 func Test_OpenidConnectProviderContractProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -104,29 +79,23 @@ func Test_OpenidConnectProviderContractProperties_WhenSerializedToJson_Deseriali
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of OpenidConnectProviderContractProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForOpenidConnectProviderContractProperties, OpenidConnectProviderContractPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForOpenidConnectProviderContractProperties)
 }
 
 // RunJSONSerializationTestForOpenidConnectProviderContractProperties runs a test to see if a specific instance of OpenidConnectProviderContractProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForOpenidConnectProviderContractProperties(subject OpenidConnectProviderContractProperties) string {
+func RunJSONSerializationTestForOpenidConnectProviderContractProperties(t *rapid.T) {
+	subject := OpenidConnectProviderContractPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual OpenidConnectProviderContractProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -135,36 +104,34 @@ func RunJSONSerializationTestForOpenidConnectProviderContractProperties(subject 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of OpenidConnectProviderContractProperties instances for property testing - lazily instantiated by
 // OpenidConnectProviderContractPropertiesGenerator()
-var openidConnectProviderContractPropertiesGenerator gopter.Gen
+var openidConnectProviderContractPropertiesGenerator *rapid.Generator[OpenidConnectProviderContractProperties]
 
 // OpenidConnectProviderContractPropertiesGenerator returns a generator of OpenidConnectProviderContractProperties instances for property testing.
-func OpenidConnectProviderContractPropertiesGenerator() gopter.Gen {
+func OpenidConnectProviderContractPropertiesGenerator() *rapid.Generator[OpenidConnectProviderContractProperties] {
 	if openidConnectProviderContractPropertiesGenerator != nil {
 		return openidConnectProviderContractPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForOpenidConnectProviderContractProperties(generators)
-	openidConnectProviderContractPropertiesGenerator = gen.Struct(reflect.TypeOf(OpenidConnectProviderContractProperties{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	ptrBool := rapid.Ptr(rapid.Bool(), true)
+
+	openidConnectProviderContractPropertiesGenerator = rapid.Custom(func(t *rapid.T) OpenidConnectProviderContractProperties {
+		var result OpenidConnectProviderContractProperties
+		result.ClientId = ptrString.Draw(t, "ClientId")
+		result.ClientSecret = ptrString.Draw(t, "ClientSecret")
+		result.Description = ptrString.Draw(t, "Description")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.MetadataEndpoint = ptrString.Draw(t, "MetadataEndpoint")
+		result.UseInApiDocumentation = ptrBool.Draw(t, "UseInApiDocumentation")
+		result.UseInTestConsole = ptrBool.Draw(t, "UseInTestConsole")
+		return result
+	})
 
 	return openidConnectProviderContractPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForOpenidConnectProviderContractProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForOpenidConnectProviderContractProperties(gens map[string]gopter.Gen) {
-	gens["ClientId"] = gen.PtrOf(gen.AlphaString())
-	gens["ClientSecret"] = gen.PtrOf(gen.AlphaString())
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["DisplayName"] = gen.PtrOf(gen.AlphaString())
-	gens["MetadataEndpoint"] = gen.PtrOf(gen.AlphaString())
-	gens["UseInApiDocumentation"] = gen.PtrOf(gen.Bool())
-	gens["UseInTestConsole"] = gen.PtrOf(gen.Bool())
 }

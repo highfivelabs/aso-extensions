@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_FlexibleServersAdvancedThreatProtectionSetting_WhenSerializedToJson_De
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of FlexibleServersAdvancedThreatProtectionSetting via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForFlexibleServersAdvancedThreatProtectionSetting, FlexibleServersAdvancedThreatProtectionSettingGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForFlexibleServersAdvancedThreatProtectionSetting)
 }
 
 // RunJSONSerializationTestForFlexibleServersAdvancedThreatProtectionSetting runs a test to see if a specific instance of FlexibleServersAdvancedThreatProtectionSetting round trips to JSON and back losslessly
-func RunJSONSerializationTestForFlexibleServersAdvancedThreatProtectionSetting(subject FlexibleServersAdvancedThreatProtectionSetting) string {
+func RunJSONSerializationTestForFlexibleServersAdvancedThreatProtectionSetting(t *rapid.T) {
+	subject := FlexibleServersAdvancedThreatProtectionSettingGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual FlexibleServersAdvancedThreatProtectionSetting
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,33 +45,31 @@ func RunJSONSerializationTestForFlexibleServersAdvancedThreatProtectionSetting(s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of FlexibleServersAdvancedThreatProtectionSetting instances for property testing - lazily instantiated by
 // FlexibleServersAdvancedThreatProtectionSettingGenerator()
-var flexibleServersAdvancedThreatProtectionSettingGenerator gopter.Gen
+var flexibleServersAdvancedThreatProtectionSettingGenerator *rapid.Generator[FlexibleServersAdvancedThreatProtectionSetting]
 
 // FlexibleServersAdvancedThreatProtectionSettingGenerator returns a generator of FlexibleServersAdvancedThreatProtectionSetting instances for property testing.
-func FlexibleServersAdvancedThreatProtectionSettingGenerator() gopter.Gen {
+func FlexibleServersAdvancedThreatProtectionSettingGenerator() *rapid.Generator[FlexibleServersAdvancedThreatProtectionSetting] {
 	if flexibleServersAdvancedThreatProtectionSettingGenerator != nil {
 		return flexibleServersAdvancedThreatProtectionSettingGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForFlexibleServersAdvancedThreatProtectionSetting(generators)
-	flexibleServersAdvancedThreatProtectionSettingGenerator = gen.Struct(reflect.TypeOf(FlexibleServersAdvancedThreatProtectionSetting{}), generators)
+	spec := FlexibleServersAdvancedThreatProtectionSetting_SpecGenerator()
+	status := FlexibleServersAdvancedThreatProtectionSetting_STATUSGenerator()
+
+	flexibleServersAdvancedThreatProtectionSettingGenerator = rapid.Custom(func(t *rapid.T) FlexibleServersAdvancedThreatProtectionSetting {
+		var result FlexibleServersAdvancedThreatProtectionSetting
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return flexibleServersAdvancedThreatProtectionSettingGenerator
-}
-
-// AddRelatedPropertyGeneratorsForFlexibleServersAdvancedThreatProtectionSetting is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForFlexibleServersAdvancedThreatProtectionSetting(gens map[string]gopter.Gen) {
-	gens["Spec"] = FlexibleServersAdvancedThreatProtectionSetting_SpecGenerator()
-	gens["Status"] = FlexibleServersAdvancedThreatProtectionSetting_STATUSGenerator()
 }
 
 func Test_FlexibleServersAdvancedThreatProtectionSettingOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -91,29 +79,23 @@ func Test_FlexibleServersAdvancedThreatProtectionSettingOperatorSpec_WhenSeriali
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of FlexibleServersAdvancedThreatProtectionSettingOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForFlexibleServersAdvancedThreatProtectionSettingOperatorSpec, FlexibleServersAdvancedThreatProtectionSettingOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForFlexibleServersAdvancedThreatProtectionSettingOperatorSpec)
 }
 
 // RunJSONSerializationTestForFlexibleServersAdvancedThreatProtectionSettingOperatorSpec runs a test to see if a specific instance of FlexibleServersAdvancedThreatProtectionSettingOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForFlexibleServersAdvancedThreatProtectionSettingOperatorSpec(subject FlexibleServersAdvancedThreatProtectionSettingOperatorSpec) string {
+func RunJSONSerializationTestForFlexibleServersAdvancedThreatProtectionSettingOperatorSpec(t *rapid.T) {
+	subject := FlexibleServersAdvancedThreatProtectionSettingOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual FlexibleServersAdvancedThreatProtectionSettingOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -122,24 +104,21 @@ func RunJSONSerializationTestForFlexibleServersAdvancedThreatProtectionSettingOp
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of FlexibleServersAdvancedThreatProtectionSettingOperatorSpec instances for property testing - lazily
 // instantiated by FlexibleServersAdvancedThreatProtectionSettingOperatorSpecGenerator()
-var flexibleServersAdvancedThreatProtectionSettingOperatorSpecGenerator gopter.Gen
+var flexibleServersAdvancedThreatProtectionSettingOperatorSpecGenerator *rapid.Generator[FlexibleServersAdvancedThreatProtectionSettingOperatorSpec]
 
 // FlexibleServersAdvancedThreatProtectionSettingOperatorSpecGenerator returns a generator of FlexibleServersAdvancedThreatProtectionSettingOperatorSpec instances for property testing.
-func FlexibleServersAdvancedThreatProtectionSettingOperatorSpecGenerator() gopter.Gen {
+func FlexibleServersAdvancedThreatProtectionSettingOperatorSpecGenerator() *rapid.Generator[FlexibleServersAdvancedThreatProtectionSettingOperatorSpec] {
 	if flexibleServersAdvancedThreatProtectionSettingOperatorSpecGenerator != nil {
 		return flexibleServersAdvancedThreatProtectionSettingOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	flexibleServersAdvancedThreatProtectionSettingOperatorSpecGenerator = gen.Struct(reflect.TypeOf(FlexibleServersAdvancedThreatProtectionSettingOperatorSpec{}), generators)
+	flexibleServersAdvancedThreatProtectionSettingOperatorSpecGenerator = rapid.Just(FlexibleServersAdvancedThreatProtectionSettingOperatorSpec{})
 
 	return flexibleServersAdvancedThreatProtectionSettingOperatorSpecGenerator
 }
@@ -151,29 +130,23 @@ func Test_FlexibleServersAdvancedThreatProtectionSetting_STATUS_WhenSerializedTo
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of FlexibleServersAdvancedThreatProtectionSetting_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForFlexibleServersAdvancedThreatProtectionSetting_STATUS, FlexibleServersAdvancedThreatProtectionSetting_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForFlexibleServersAdvancedThreatProtectionSetting_STATUS)
 }
 
 // RunJSONSerializationTestForFlexibleServersAdvancedThreatProtectionSetting_STATUS runs a test to see if a specific instance of FlexibleServersAdvancedThreatProtectionSetting_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForFlexibleServersAdvancedThreatProtectionSetting_STATUS(subject FlexibleServersAdvancedThreatProtectionSetting_STATUS) string {
+func RunJSONSerializationTestForFlexibleServersAdvancedThreatProtectionSetting_STATUS(t *rapid.T) {
+	subject := FlexibleServersAdvancedThreatProtectionSetting_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual FlexibleServersAdvancedThreatProtectionSetting_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -182,51 +155,36 @@ func RunJSONSerializationTestForFlexibleServersAdvancedThreatProtectionSetting_S
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of FlexibleServersAdvancedThreatProtectionSetting_STATUS instances for property testing - lazily
 // instantiated by FlexibleServersAdvancedThreatProtectionSetting_STATUSGenerator()
-var flexibleServersAdvancedThreatProtectionSetting_STATUSGenerator gopter.Gen
+var flexibleServersAdvancedThreatProtectionSetting_STATUSGenerator *rapid.Generator[FlexibleServersAdvancedThreatProtectionSetting_STATUS]
 
 // FlexibleServersAdvancedThreatProtectionSetting_STATUSGenerator returns a generator of FlexibleServersAdvancedThreatProtectionSetting_STATUS instances for property testing.
-// We first initialize flexibleServersAdvancedThreatProtectionSetting_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func FlexibleServersAdvancedThreatProtectionSetting_STATUSGenerator() gopter.Gen {
+func FlexibleServersAdvancedThreatProtectionSetting_STATUSGenerator() *rapid.Generator[FlexibleServersAdvancedThreatProtectionSetting_STATUS] {
 	if flexibleServersAdvancedThreatProtectionSetting_STATUSGenerator != nil {
 		return flexibleServersAdvancedThreatProtectionSetting_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFlexibleServersAdvancedThreatProtectionSetting_STATUS(generators)
-	flexibleServersAdvancedThreatProtectionSetting_STATUSGenerator = gen.Struct(reflect.TypeOf(FlexibleServersAdvancedThreatProtectionSetting_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFlexibleServersAdvancedThreatProtectionSetting_STATUS(generators)
-	AddRelatedPropertyGeneratorsForFlexibleServersAdvancedThreatProtectionSetting_STATUS(generators)
-	flexibleServersAdvancedThreatProtectionSetting_STATUSGenerator = gen.Struct(reflect.TypeOf(FlexibleServersAdvancedThreatProtectionSetting_STATUS{}), generators)
+	flexibleServersAdvancedThreatProtectionSetting_STATUSGenerator = rapid.Custom(func(t *rapid.T) FlexibleServersAdvancedThreatProtectionSetting_STATUS {
+		var result FlexibleServersAdvancedThreatProtectionSetting_STATUS
+		result.CreationTime = ptrString.Draw(t, "CreationTime")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.ProvisioningState = ptrString.Draw(t, "ProvisioningState")
+		result.State = ptrString.Draw(t, "State")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return flexibleServersAdvancedThreatProtectionSetting_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForFlexibleServersAdvancedThreatProtectionSetting_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForFlexibleServersAdvancedThreatProtectionSetting_STATUS(gens map[string]gopter.Gen) {
-	gens["CreationTime"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.AlphaString())
-	gens["State"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForFlexibleServersAdvancedThreatProtectionSetting_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForFlexibleServersAdvancedThreatProtectionSetting_STATUS(gens map[string]gopter.Gen) {
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }
 
 func Test_FlexibleServersAdvancedThreatProtectionSetting_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -236,29 +194,23 @@ func Test_FlexibleServersAdvancedThreatProtectionSetting_Spec_WhenSerializedToJs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of FlexibleServersAdvancedThreatProtectionSetting_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForFlexibleServersAdvancedThreatProtectionSetting_Spec, FlexibleServersAdvancedThreatProtectionSetting_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForFlexibleServersAdvancedThreatProtectionSetting_Spec)
 }
 
 // RunJSONSerializationTestForFlexibleServersAdvancedThreatProtectionSetting_Spec runs a test to see if a specific instance of FlexibleServersAdvancedThreatProtectionSetting_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForFlexibleServersAdvancedThreatProtectionSetting_Spec(subject FlexibleServersAdvancedThreatProtectionSetting_Spec) string {
+func RunJSONSerializationTestForFlexibleServersAdvancedThreatProtectionSetting_Spec(t *rapid.T) {
+	subject := FlexibleServersAdvancedThreatProtectionSetting_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual FlexibleServersAdvancedThreatProtectionSetting_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -267,48 +219,34 @@ func RunJSONSerializationTestForFlexibleServersAdvancedThreatProtectionSetting_S
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of FlexibleServersAdvancedThreatProtectionSetting_Spec instances for property testing - lazily instantiated
 // by FlexibleServersAdvancedThreatProtectionSetting_SpecGenerator()
-var flexibleServersAdvancedThreatProtectionSetting_SpecGenerator gopter.Gen
+var flexibleServersAdvancedThreatProtectionSetting_SpecGenerator *rapid.Generator[FlexibleServersAdvancedThreatProtectionSetting_Spec]
 
 // FlexibleServersAdvancedThreatProtectionSetting_SpecGenerator returns a generator of FlexibleServersAdvancedThreatProtectionSetting_Spec instances for property testing.
-// We first initialize flexibleServersAdvancedThreatProtectionSetting_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func FlexibleServersAdvancedThreatProtectionSetting_SpecGenerator() gopter.Gen {
+func FlexibleServersAdvancedThreatProtectionSetting_SpecGenerator() *rapid.Generator[FlexibleServersAdvancedThreatProtectionSetting_Spec] {
 	if flexibleServersAdvancedThreatProtectionSetting_SpecGenerator != nil {
 		return flexibleServersAdvancedThreatProtectionSetting_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFlexibleServersAdvancedThreatProtectionSetting_Spec(generators)
-	flexibleServersAdvancedThreatProtectionSetting_SpecGenerator = gen.Struct(reflect.TypeOf(FlexibleServersAdvancedThreatProtectionSetting_Spec{}), generators)
+	genString := rapid.String()
+	operatorSpec := rapid.Ptr(FlexibleServersAdvancedThreatProtectionSettingOperatorSpecGenerator(), true)
+	state := rapid.Ptr(rapid.String(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFlexibleServersAdvancedThreatProtectionSetting_Spec(generators)
-	AddRelatedPropertyGeneratorsForFlexibleServersAdvancedThreatProtectionSetting_Spec(generators)
-	flexibleServersAdvancedThreatProtectionSetting_SpecGenerator = gen.Struct(reflect.TypeOf(FlexibleServersAdvancedThreatProtectionSetting_Spec{}), generators)
+	flexibleServersAdvancedThreatProtectionSetting_SpecGenerator = rapid.Custom(func(t *rapid.T) FlexibleServersAdvancedThreatProtectionSetting_Spec {
+		var result FlexibleServersAdvancedThreatProtectionSetting_Spec
+		result.AzureName = genString.Draw(t, "AzureName")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
+		result.State = state.Draw(t, "State")
+		return result
+	})
 
 	return flexibleServersAdvancedThreatProtectionSetting_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForFlexibleServersAdvancedThreatProtectionSetting_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForFlexibleServersAdvancedThreatProtectionSetting_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["OriginalVersion"] = gen.AlphaString()
-	gens["State"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForFlexibleServersAdvancedThreatProtectionSetting_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForFlexibleServersAdvancedThreatProtectionSetting_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(FlexibleServersAdvancedThreatProtectionSettingOperatorSpecGenerator())
 }
 
 func Test_SystemData_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -318,29 +256,23 @@ func Test_SystemData_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SystemData_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSystemData_STATUS, SystemData_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSystemData_STATUS)
 }
 
 // RunJSONSerializationTestForSystemData_STATUS runs a test to see if a specific instance of SystemData_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForSystemData_STATUS(subject SystemData_STATUS) string {
+func RunJSONSerializationTestForSystemData_STATUS(t *rapid.T) {
+	subject := SystemData_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SystemData_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -349,34 +281,31 @@ func RunJSONSerializationTestForSystemData_STATUS(subject SystemData_STATUS) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SystemData_STATUS instances for property testing - lazily instantiated by SystemData_STATUSGenerator()
-var systemData_STATUSGenerator gopter.Gen
+var systemData_STATUSGenerator *rapid.Generator[SystemData_STATUS]
 
 // SystemData_STATUSGenerator returns a generator of SystemData_STATUS instances for property testing.
-func SystemData_STATUSGenerator() gopter.Gen {
+func SystemData_STATUSGenerator() *rapid.Generator[SystemData_STATUS] {
 	if systemData_STATUSGenerator != nil {
 		return systemData_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSystemData_STATUS(generators)
-	systemData_STATUSGenerator = gen.Struct(reflect.TypeOf(SystemData_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	systemData_STATUSGenerator = rapid.Custom(func(t *rapid.T) SystemData_STATUS {
+		var result SystemData_STATUS
+		result.CreatedAt = ptrString.Draw(t, "CreatedAt")
+		result.CreatedBy = ptrString.Draw(t, "CreatedBy")
+		result.CreatedByType = ptrString.Draw(t, "CreatedByType")
+		result.LastModifiedAt = ptrString.Draw(t, "LastModifiedAt")
+		result.LastModifiedBy = ptrString.Draw(t, "LastModifiedBy")
+		result.LastModifiedByType = ptrString.Draw(t, "LastModifiedByType")
+		return result
+	})
 
 	return systemData_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSystemData_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSystemData_STATUS(gens map[string]gopter.Gen) {
-	gens["CreatedAt"] = gen.PtrOf(gen.AlphaString())
-	gens["CreatedBy"] = gen.PtrOf(gen.AlphaString())
-	gens["CreatedByType"] = gen.PtrOf(gen.AlphaString())
-	gens["LastModifiedAt"] = gen.PtrOf(gen.AlphaString())
-	gens["LastModifiedBy"] = gen.PtrOf(gen.AlphaString())
-	gens["LastModifiedByType"] = gen.PtrOf(gen.AlphaString())
 }

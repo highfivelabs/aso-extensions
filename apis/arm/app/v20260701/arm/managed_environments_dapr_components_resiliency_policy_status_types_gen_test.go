@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS_
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS, DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS)
 }
 
 // RunJSONSerializationTestForDaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS runs a test to see if a specific instance of DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS(subject DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS) string {
+func RunJSONSerializationTestForDaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS(t *rapid.T) {
+	subject := DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,34 +45,31 @@ func RunJSONSerializationTestForDaprComponentResiliencyPolicyCircuitBreakerPolic
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS instances for property testing -
 // lazily instantiated by DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator()
-var daprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator gopter.Gen
+var daprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator *rapid.Generator[DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS]
 
 // DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator returns a generator of DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS instances for property testing.
-func DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator() gopter.Gen {
+func DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator() *rapid.Generator[DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS] {
 	if daprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator != nil {
 		return daprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS(generators)
-	daprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator = gen.Struct(reflect.TypeOf(DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS{}), generators)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+
+	daprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator = rapid.Custom(func(t *rapid.T) DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS {
+		var result DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS
+		result.ConsecutiveErrors = ptrInt.Draw(t, "ConsecutiveErrors")
+		result.IntervalInSeconds = ptrInt.Draw(t, "IntervalInSeconds")
+		result.TimeoutInSeconds = ptrInt.Draw(t, "TimeoutInSeconds")
+		return result
+	})
 
 	return daprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS(gens map[string]gopter.Gen) {
-	gens["ConsecutiveErrors"] = gen.PtrOf(gen.Int())
-	gens["IntervalInSeconds"] = gen.PtrOf(gen.Int())
-	gens["TimeoutInSeconds"] = gen.PtrOf(gen.Int())
 }
 
 func Test_DaprComponentResiliencyPolicyConfiguration_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -92,29 +79,23 @@ func Test_DaprComponentResiliencyPolicyConfiguration_STATUS_WhenSerializedToJson
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DaprComponentResiliencyPolicyConfiguration_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDaprComponentResiliencyPolicyConfiguration_STATUS, DaprComponentResiliencyPolicyConfiguration_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDaprComponentResiliencyPolicyConfiguration_STATUS)
 }
 
 // RunJSONSerializationTestForDaprComponentResiliencyPolicyConfiguration_STATUS runs a test to see if a specific instance of DaprComponentResiliencyPolicyConfiguration_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDaprComponentResiliencyPolicyConfiguration_STATUS(subject DaprComponentResiliencyPolicyConfiguration_STATUS) string {
+func RunJSONSerializationTestForDaprComponentResiliencyPolicyConfiguration_STATUS(t *rapid.T) {
+	subject := DaprComponentResiliencyPolicyConfiguration_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DaprComponentResiliencyPolicyConfiguration_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -123,34 +104,33 @@ func RunJSONSerializationTestForDaprComponentResiliencyPolicyConfiguration_STATU
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DaprComponentResiliencyPolicyConfiguration_STATUS instances for property testing - lazily instantiated
 // by DaprComponentResiliencyPolicyConfiguration_STATUSGenerator()
-var daprComponentResiliencyPolicyConfiguration_STATUSGenerator gopter.Gen
+var daprComponentResiliencyPolicyConfiguration_STATUSGenerator *rapid.Generator[DaprComponentResiliencyPolicyConfiguration_STATUS]
 
 // DaprComponentResiliencyPolicyConfiguration_STATUSGenerator returns a generator of DaprComponentResiliencyPolicyConfiguration_STATUS instances for property testing.
-func DaprComponentResiliencyPolicyConfiguration_STATUSGenerator() gopter.Gen {
+func DaprComponentResiliencyPolicyConfiguration_STATUSGenerator() *rapid.Generator[DaprComponentResiliencyPolicyConfiguration_STATUS] {
 	if daprComponentResiliencyPolicyConfiguration_STATUSGenerator != nil {
 		return daprComponentResiliencyPolicyConfiguration_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForDaprComponentResiliencyPolicyConfiguration_STATUS(generators)
-	daprComponentResiliencyPolicyConfiguration_STATUSGenerator = gen.Struct(reflect.TypeOf(DaprComponentResiliencyPolicyConfiguration_STATUS{}), generators)
+	circuitBreakerPolicy := rapid.Ptr(DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator(), true)
+	httpRetryPolicy := rapid.Ptr(DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator(), true)
+	timeoutPolicy := rapid.Ptr(DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator(), true)
+
+	daprComponentResiliencyPolicyConfiguration_STATUSGenerator = rapid.Custom(func(t *rapid.T) DaprComponentResiliencyPolicyConfiguration_STATUS {
+		var result DaprComponentResiliencyPolicyConfiguration_STATUS
+		result.CircuitBreakerPolicy = circuitBreakerPolicy.Draw(t, "CircuitBreakerPolicy")
+		result.HttpRetryPolicy = httpRetryPolicy.Draw(t, "HttpRetryPolicy")
+		result.TimeoutPolicy = timeoutPolicy.Draw(t, "TimeoutPolicy")
+		return result
+	})
 
 	return daprComponentResiliencyPolicyConfiguration_STATUSGenerator
-}
-
-// AddRelatedPropertyGeneratorsForDaprComponentResiliencyPolicyConfiguration_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForDaprComponentResiliencyPolicyConfiguration_STATUS(gens map[string]gopter.Gen) {
-	gens["CircuitBreakerPolicy"] = gen.PtrOf(DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator())
-	gens["HttpRetryPolicy"] = gen.PtrOf(DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator())
-	gens["TimeoutPolicy"] = gen.PtrOf(DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator())
 }
 
 func Test_DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -160,29 +140,23 @@ func Test_DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS_When
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS, DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS)
 }
 
 // RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS runs a test to see if a specific instance of DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS(subject DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS) string {
+func RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS(t *rapid.T) {
+	subject := DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -191,33 +165,30 @@ func RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryBackOffCon
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS instances for property testing -
 // lazily instantiated by DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator()
-var daprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator gopter.Gen
+var daprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator *rapid.Generator[DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS]
 
 // DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator returns a generator of DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS instances for property testing.
-func DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator() gopter.Gen {
+func DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator() *rapid.Generator[DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS] {
 	if daprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator != nil {
 		return daprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS(generators)
-	daprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator = gen.Struct(reflect.TypeOf(DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS{}), generators)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+
+	daprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator = rapid.Custom(func(t *rapid.T) DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS {
+		var result DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS
+		result.InitialDelayInMilliseconds = ptrInt.Draw(t, "InitialDelayInMilliseconds")
+		result.MaxIntervalInMilliseconds = ptrInt.Draw(t, "MaxIntervalInMilliseconds")
+		return result
+	})
 
 	return daprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS(gens map[string]gopter.Gen) {
-	gens["InitialDelayInMilliseconds"] = gen.PtrOf(gen.Int())
-	gens["MaxIntervalInMilliseconds"] = gen.PtrOf(gen.Int())
 }
 
 func Test_DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -227,29 +198,23 @@ func Test_DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS_WhenS
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS, DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS)
 }
 
 // RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS runs a test to see if a specific instance of DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS(subject DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS) string {
+func RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS(t *rapid.T) {
+	subject := DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -258,46 +223,31 @@ func RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryPolicyConf
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS instances for property testing - lazily
 // instantiated by DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator()
-var daprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator gopter.Gen
+var daprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator *rapid.Generator[DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS]
 
 // DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator returns a generator of DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS instances for property testing.
-// We first initialize daprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator() gopter.Gen {
+func DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator() *rapid.Generator[DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS] {
 	if daprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator != nil {
 		return daprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS(generators)
-	daprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator = gen.Struct(reflect.TypeOf(DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS{}), generators)
+	maxRetries := rapid.Ptr(rapid.Int(), true)
+	retryBackOff := rapid.Ptr(DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS(generators)
-	AddRelatedPropertyGeneratorsForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS(generators)
-	daprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator = gen.Struct(reflect.TypeOf(DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS{}), generators)
+	daprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator = rapid.Custom(func(t *rapid.T) DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS {
+		var result DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS
+		result.MaxRetries = maxRetries.Draw(t, "MaxRetries")
+		result.RetryBackOff = retryBackOff.Draw(t, "RetryBackOff")
+		return result
+	})
 
 	return daprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS(gens map[string]gopter.Gen) {
-	gens["MaxRetries"] = gen.PtrOf(gen.Int())
-}
-
-// AddRelatedPropertyGeneratorsForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS(gens map[string]gopter.Gen) {
-	gens["RetryBackOff"] = gen.PtrOf(DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator())
 }
 
 func Test_DaprComponentResiliencyPolicyProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -307,29 +257,23 @@ func Test_DaprComponentResiliencyPolicyProperties_STATUS_WhenSerializedToJson_De
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DaprComponentResiliencyPolicyProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDaprComponentResiliencyPolicyProperties_STATUS, DaprComponentResiliencyPolicyProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDaprComponentResiliencyPolicyProperties_STATUS)
 }
 
 // RunJSONSerializationTestForDaprComponentResiliencyPolicyProperties_STATUS runs a test to see if a specific instance of DaprComponentResiliencyPolicyProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDaprComponentResiliencyPolicyProperties_STATUS(subject DaprComponentResiliencyPolicyProperties_STATUS) string {
+func RunJSONSerializationTestForDaprComponentResiliencyPolicyProperties_STATUS(t *rapid.T) {
+	subject := DaprComponentResiliencyPolicyProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DaprComponentResiliencyPolicyProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -338,33 +282,30 @@ func RunJSONSerializationTestForDaprComponentResiliencyPolicyProperties_STATUS(s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DaprComponentResiliencyPolicyProperties_STATUS instances for property testing - lazily instantiated by
 // DaprComponentResiliencyPolicyProperties_STATUSGenerator()
-var daprComponentResiliencyPolicyProperties_STATUSGenerator gopter.Gen
+var daprComponentResiliencyPolicyProperties_STATUSGenerator *rapid.Generator[DaprComponentResiliencyPolicyProperties_STATUS]
 
 // DaprComponentResiliencyPolicyProperties_STATUSGenerator returns a generator of DaprComponentResiliencyPolicyProperties_STATUS instances for property testing.
-func DaprComponentResiliencyPolicyProperties_STATUSGenerator() gopter.Gen {
+func DaprComponentResiliencyPolicyProperties_STATUSGenerator() *rapid.Generator[DaprComponentResiliencyPolicyProperties_STATUS] {
 	if daprComponentResiliencyPolicyProperties_STATUSGenerator != nil {
 		return daprComponentResiliencyPolicyProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForDaprComponentResiliencyPolicyProperties_STATUS(generators)
-	daprComponentResiliencyPolicyProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(DaprComponentResiliencyPolicyProperties_STATUS{}), generators)
+	ptrDaprComponentResiliencyPolicyConfigurationSTATUS := rapid.Ptr(DaprComponentResiliencyPolicyConfiguration_STATUSGenerator(), true)
+
+	daprComponentResiliencyPolicyProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) DaprComponentResiliencyPolicyProperties_STATUS {
+		var result DaprComponentResiliencyPolicyProperties_STATUS
+		result.InboundPolicy = ptrDaprComponentResiliencyPolicyConfigurationSTATUS.Draw(t, "InboundPolicy")
+		result.OutboundPolicy = ptrDaprComponentResiliencyPolicyConfigurationSTATUS.Draw(t, "OutboundPolicy")
+		return result
+	})
 
 	return daprComponentResiliencyPolicyProperties_STATUSGenerator
-}
-
-// AddRelatedPropertyGeneratorsForDaprComponentResiliencyPolicyProperties_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForDaprComponentResiliencyPolicyProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["InboundPolicy"] = gen.PtrOf(DaprComponentResiliencyPolicyConfiguration_STATUSGenerator())
-	gens["OutboundPolicy"] = gen.PtrOf(DaprComponentResiliencyPolicyConfiguration_STATUSGenerator())
 }
 
 func Test_DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -374,29 +315,23 @@ func Test_DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS_WhenSer
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS, DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS)
 }
 
 // RunJSONSerializationTestForDaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS runs a test to see if a specific instance of DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS(subject DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS) string {
+func RunJSONSerializationTestForDaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS(t *rapid.T) {
+	subject := DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -405,32 +340,29 @@ func RunJSONSerializationTestForDaprComponentResiliencyPolicyTimeoutPolicyConfig
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS instances for property testing - lazily
 // instantiated by DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator()
-var daprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator gopter.Gen
+var daprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator *rapid.Generator[DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS]
 
 // DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator returns a generator of DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS instances for property testing.
-func DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator() gopter.Gen {
+func DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator() *rapid.Generator[DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS] {
 	if daprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator != nil {
 		return daprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS(generators)
-	daprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator = gen.Struct(reflect.TypeOf(DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS{}), generators)
+	responseTimeoutInSeconds := rapid.Ptr(rapid.Int(), true)
+
+	daprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator = rapid.Custom(func(t *rapid.T) DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS {
+		var result DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS
+		result.ResponseTimeoutInSeconds = responseTimeoutInSeconds.Draw(t, "ResponseTimeoutInSeconds")
+		return result
+	})
 
 	return daprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS(gens map[string]gopter.Gen) {
-	gens["ResponseTimeoutInSeconds"] = gen.PtrOf(gen.Int())
 }
 
 func Test_ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -440,29 +372,23 @@ func Test_ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS_WhenSerialize
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS, ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS)
 }
 
 // RunJSONSerializationTestForManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS runs a test to see if a specific instance of ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS(subject ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS) string {
+func RunJSONSerializationTestForManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS(t *rapid.T) {
+	subject := ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -471,47 +397,33 @@ func RunJSONSerializationTestForManagedEnvironmentsDaprComponentsResiliencyPolic
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS instances for property testing - lazily
 // instantiated by ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator()
-var managedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator gopter.Gen
+var managedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator *rapid.Generator[ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS]
 
 // ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator returns a generator of ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS instances for property testing.
-// We first initialize managedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator() gopter.Gen {
+func ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator() *rapid.Generator[ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS] {
 	if managedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator != nil {
 		return managedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS(generators)
-	managedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(DaprComponentResiliencyPolicyProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS(generators)
-	AddRelatedPropertyGeneratorsForManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS(generators)
-	managedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS{}), generators)
+	managedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator = rapid.Custom(func(t *rapid.T) ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS {
+		var result ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return managedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(DaprComponentResiliencyPolicyProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }

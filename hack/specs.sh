@@ -6,7 +6,8 @@
 # .cache/azure-rest-api-specs: a blob-less, depth-1 fetch with a sparse
 # checkout of the services listed in generator/specs.txt (and
 # specification/common-types, which every service references). The whole
-# repository is several GB; the services we generate are a few MB.
+# repository is several GB; the services we generate are a few MB. Paths in
+# generator/kept-specs.txt come from an older commit instead.
 #
 #   hack/specs.sh          fetch if missing, check out the pin and the services
 
@@ -48,3 +49,12 @@ if ! git -C "${DEST}" cat-file -e "${SPECS_COMMIT}^{commit}" 2>/dev/null; then
 fi
 git -C "${DEST}" -c advice.detachedHead=false checkout --quiet --force "${SPECS_COMMIT}"
 echo "${DEST} is ${SPECS_COMMIT} with: ${dirs[*]}"
+
+while read -r commit path; do
+  [[ -z "${commit}" || "${commit}" == \#* ]] && continue
+  if ! git -C "${DEST}" cat-file -e "${commit}^{commit}" 2>/dev/null; then
+    git -C "${DEST}" fetch --quiet --depth 1 --filter=blob:none origin "${commit}"
+  fi
+  git -C "${DEST}" checkout --quiet "${commit}" -- "${path}"
+  echo "${DEST}: ${path} is kept from ${commit}"
+done < generator/kept-specs.txt

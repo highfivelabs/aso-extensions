@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ErrorAdditionalInfo_STATUS_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ErrorAdditionalInfo_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForErrorAdditionalInfo_STATUS, ErrorAdditionalInfo_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForErrorAdditionalInfo_STATUS)
 }
 
 // RunJSONSerializationTestForErrorAdditionalInfo_STATUS runs a test to see if a specific instance of ErrorAdditionalInfo_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForErrorAdditionalInfo_STATUS(subject ErrorAdditionalInfo_STATUS) string {
+func RunJSONSerializationTestForErrorAdditionalInfo_STATUS(t *rapid.T) {
+	subject := ErrorAdditionalInfo_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ErrorAdditionalInfo_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,32 +45,29 @@ func RunJSONSerializationTestForErrorAdditionalInfo_STATUS(subject ErrorAddition
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ErrorAdditionalInfo_STATUS instances for property testing - lazily instantiated by
 // ErrorAdditionalInfo_STATUSGenerator()
-var errorAdditionalInfo_STATUSGenerator gopter.Gen
+var errorAdditionalInfo_STATUSGenerator *rapid.Generator[ErrorAdditionalInfo_STATUS]
 
 // ErrorAdditionalInfo_STATUSGenerator returns a generator of ErrorAdditionalInfo_STATUS instances for property testing.
-func ErrorAdditionalInfo_STATUSGenerator() gopter.Gen {
+func ErrorAdditionalInfo_STATUSGenerator() *rapid.Generator[ErrorAdditionalInfo_STATUS] {
 	if errorAdditionalInfo_STATUSGenerator != nil {
 		return errorAdditionalInfo_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForErrorAdditionalInfo_STATUS(generators)
-	errorAdditionalInfo_STATUSGenerator = gen.Struct(reflect.TypeOf(ErrorAdditionalInfo_STATUS{}), generators)
+	typeVar := rapid.Ptr(rapid.String(), true)
+
+	errorAdditionalInfo_STATUSGenerator = rapid.Custom(func(t *rapid.T) ErrorAdditionalInfo_STATUS {
+		var result ErrorAdditionalInfo_STATUS
+		result.Type = typeVar.Draw(t, "Type")
+		return result
+	})
 
 	return errorAdditionalInfo_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForErrorAdditionalInfo_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForErrorAdditionalInfo_STATUS(gens map[string]gopter.Gen) {
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_ErrorDetail_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -90,29 +77,23 @@ func Test_ErrorDetail_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ErrorDetail_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForErrorDetail_STATUS, ErrorDetail_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForErrorDetail_STATUS)
 }
 
 // RunJSONSerializationTestForErrorDetail_STATUS runs a test to see if a specific instance of ErrorDetail_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForErrorDetail_STATUS(subject ErrorDetail_STATUS) string {
+func RunJSONSerializationTestForErrorDetail_STATUS(t *rapid.T) {
+	subject := ErrorDetail_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ErrorDetail_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -121,48 +102,34 @@ func RunJSONSerializationTestForErrorDetail_STATUS(subject ErrorDetail_STATUS) s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ErrorDetail_STATUS instances for property testing - lazily instantiated by ErrorDetail_STATUSGenerator()
-var errorDetail_STATUSGenerator gopter.Gen
+var errorDetail_STATUSGenerator *rapid.Generator[ErrorDetail_STATUS]
 
 // ErrorDetail_STATUSGenerator returns a generator of ErrorDetail_STATUS instances for property testing.
-// We first initialize errorDetail_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ErrorDetail_STATUSGenerator() gopter.Gen {
+func ErrorDetail_STATUSGenerator() *rapid.Generator[ErrorDetail_STATUS] {
 	if errorDetail_STATUSGenerator != nil {
 		return errorDetail_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForErrorDetail_STATUS(generators)
-	errorDetail_STATUSGenerator = gen.Struct(reflect.TypeOf(ErrorDetail_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	additionalInfo := rapid.SliceOf(ErrorAdditionalInfo_STATUSGenerator())
+	details := rapid.SliceOf(ErrorDetail_STATUS_UnrolledGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForErrorDetail_STATUS(generators)
-	AddRelatedPropertyGeneratorsForErrorDetail_STATUS(generators)
-	errorDetail_STATUSGenerator = gen.Struct(reflect.TypeOf(ErrorDetail_STATUS{}), generators)
+	errorDetail_STATUSGenerator = rapid.Custom(func(t *rapid.T) ErrorDetail_STATUS {
+		var result ErrorDetail_STATUS
+		result.AdditionalInfo = additionalInfo.Draw(t, "AdditionalInfo")
+		result.Code = ptrString.Draw(t, "Code")
+		result.Details = details.Draw(t, "Details")
+		result.Message = ptrString.Draw(t, "Message")
+		result.Target = ptrString.Draw(t, "Target")
+		return result
+	})
 
 	return errorDetail_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForErrorDetail_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForErrorDetail_STATUS(gens map[string]gopter.Gen) {
-	gens["Code"] = gen.PtrOf(gen.AlphaString())
-	gens["Message"] = gen.PtrOf(gen.AlphaString())
-	gens["Target"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForErrorDetail_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForErrorDetail_STATUS(gens map[string]gopter.Gen) {
-	gens["AdditionalInfo"] = gen.SliceOf(ErrorAdditionalInfo_STATUSGenerator())
-	gens["Details"] = gen.SliceOf(ErrorDetail_STATUS_UnrolledGenerator())
 }
 
 func Test_ErrorDetail_STATUS_Unrolled_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -172,29 +139,23 @@ func Test_ErrorDetail_STATUS_Unrolled_WhenSerializedToJson_DeserializesAsEqual(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ErrorDetail_STATUS_Unrolled via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForErrorDetail_STATUS_Unrolled, ErrorDetail_STATUS_UnrolledGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForErrorDetail_STATUS_Unrolled)
 }
 
 // RunJSONSerializationTestForErrorDetail_STATUS_Unrolled runs a test to see if a specific instance of ErrorDetail_STATUS_Unrolled round trips to JSON and back losslessly
-func RunJSONSerializationTestForErrorDetail_STATUS_Unrolled(subject ErrorDetail_STATUS_Unrolled) string {
+func RunJSONSerializationTestForErrorDetail_STATUS_Unrolled(t *rapid.T) {
+	subject := ErrorDetail_STATUS_UnrolledGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ErrorDetail_STATUS_Unrolled
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -203,48 +164,33 @@ func RunJSONSerializationTestForErrorDetail_STATUS_Unrolled(subject ErrorDetail_
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ErrorDetail_STATUS_Unrolled instances for property testing - lazily instantiated by
 // ErrorDetail_STATUS_UnrolledGenerator()
-var errorDetail_STATUS_UnrolledGenerator gopter.Gen
+var errorDetail_STATUS_UnrolledGenerator *rapid.Generator[ErrorDetail_STATUS_Unrolled]
 
 // ErrorDetail_STATUS_UnrolledGenerator returns a generator of ErrorDetail_STATUS_Unrolled instances for property testing.
-// We first initialize errorDetail_STATUS_UnrolledGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ErrorDetail_STATUS_UnrolledGenerator() gopter.Gen {
+func ErrorDetail_STATUS_UnrolledGenerator() *rapid.Generator[ErrorDetail_STATUS_Unrolled] {
 	if errorDetail_STATUS_UnrolledGenerator != nil {
 		return errorDetail_STATUS_UnrolledGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForErrorDetail_STATUS_Unrolled(generators)
-	errorDetail_STATUS_UnrolledGenerator = gen.Struct(reflect.TypeOf(ErrorDetail_STATUS_Unrolled{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	additionalInfo := rapid.SliceOf(ErrorAdditionalInfo_STATUSGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForErrorDetail_STATUS_Unrolled(generators)
-	AddRelatedPropertyGeneratorsForErrorDetail_STATUS_Unrolled(generators)
-	errorDetail_STATUS_UnrolledGenerator = gen.Struct(reflect.TypeOf(ErrorDetail_STATUS_Unrolled{}), generators)
+	errorDetail_STATUS_UnrolledGenerator = rapid.Custom(func(t *rapid.T) ErrorDetail_STATUS_Unrolled {
+		var result ErrorDetail_STATUS_Unrolled
+		result.AdditionalInfo = additionalInfo.Draw(t, "AdditionalInfo")
+		result.Code = ptrString.Draw(t, "Code")
+		result.Message = ptrString.Draw(t, "Message")
+		result.Target = ptrString.Draw(t, "Target")
+		return result
+	})
 
 	return errorDetail_STATUS_UnrolledGenerator
-}
-
-// AddIndependentPropertyGeneratorsForErrorDetail_STATUS_Unrolled is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForErrorDetail_STATUS_Unrolled(gens map[string]gopter.Gen) {
-	gens["Code"] = gen.PtrOf(gen.AlphaString())
-	gens["Message"] = gen.PtrOf(gen.AlphaString())
-	gens["Target"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForErrorDetail_STATUS_Unrolled is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForErrorDetail_STATUS_Unrolled(gens map[string]gopter.Gen) {
-	gens["AdditionalInfo"] = gen.SliceOf(ErrorAdditionalInfo_STATUSGenerator())
 }
 
 func Test_FleetManagedNamespaceProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -254,29 +200,23 @@ func Test_FleetManagedNamespaceProperties_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of FleetManagedNamespaceProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForFleetManagedNamespaceProperties, FleetManagedNamespacePropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForFleetManagedNamespaceProperties)
 }
 
 // RunJSONSerializationTestForFleetManagedNamespaceProperties runs a test to see if a specific instance of FleetManagedNamespaceProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForFleetManagedNamespaceProperties(subject FleetManagedNamespaceProperties) string {
+func RunJSONSerializationTestForFleetManagedNamespaceProperties(t *rapid.T) {
+	subject := FleetManagedNamespacePropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual FleetManagedNamespaceProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -285,48 +225,34 @@ func RunJSONSerializationTestForFleetManagedNamespaceProperties(subject FleetMan
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of FleetManagedNamespaceProperties instances for property testing - lazily instantiated by
 // FleetManagedNamespacePropertiesGenerator()
-var fleetManagedNamespacePropertiesGenerator gopter.Gen
+var fleetManagedNamespacePropertiesGenerator *rapid.Generator[FleetManagedNamespaceProperties]
 
 // FleetManagedNamespacePropertiesGenerator returns a generator of FleetManagedNamespaceProperties instances for property testing.
-// We first initialize fleetManagedNamespacePropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func FleetManagedNamespacePropertiesGenerator() gopter.Gen {
+func FleetManagedNamespacePropertiesGenerator() *rapid.Generator[FleetManagedNamespaceProperties] {
 	if fleetManagedNamespacePropertiesGenerator != nil {
 		return fleetManagedNamespacePropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFleetManagedNamespaceProperties(generators)
-	fleetManagedNamespacePropertiesGenerator = gen.Struct(reflect.TypeOf(FleetManagedNamespaceProperties{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	managedNamespaceProperties := rapid.Ptr(ManagedNamespacePropertiesGenerator(), true)
+	propagationPolicy := rapid.Ptr(PropagationPolicyGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFleetManagedNamespaceProperties(generators)
-	AddRelatedPropertyGeneratorsForFleetManagedNamespaceProperties(generators)
-	fleetManagedNamespacePropertiesGenerator = gen.Struct(reflect.TypeOf(FleetManagedNamespaceProperties{}), generators)
+	fleetManagedNamespacePropertiesGenerator = rapid.Custom(func(t *rapid.T) FleetManagedNamespaceProperties {
+		var result FleetManagedNamespaceProperties
+		result.AdoptionPolicy = ptrString.Draw(t, "AdoptionPolicy")
+		result.DeletePolicy = ptrString.Draw(t, "DeletePolicy")
+		result.ManagedNamespaceProperties = managedNamespaceProperties.Draw(t, "ManagedNamespaceProperties")
+		result.PropagationPolicy = propagationPolicy.Draw(t, "PropagationPolicy")
+		return result
+	})
 
 	return fleetManagedNamespacePropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForFleetManagedNamespaceProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForFleetManagedNamespaceProperties(gens map[string]gopter.Gen) {
-	gens["AdoptionPolicy"] = gen.PtrOf(gen.AlphaString())
-	gens["DeletePolicy"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForFleetManagedNamespaceProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForFleetManagedNamespaceProperties(gens map[string]gopter.Gen) {
-	gens["ManagedNamespaceProperties"] = gen.PtrOf(ManagedNamespacePropertiesGenerator())
-	gens["PropagationPolicy"] = gen.PtrOf(PropagationPolicyGenerator())
 }
 
 func Test_FleetManagedNamespaceProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -336,29 +262,23 @@ func Test_FleetManagedNamespaceProperties_STATUS_WhenSerializedToJson_Deserializ
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of FleetManagedNamespaceProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForFleetManagedNamespaceProperties_STATUS, FleetManagedNamespaceProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForFleetManagedNamespaceProperties_STATUS)
 }
 
 // RunJSONSerializationTestForFleetManagedNamespaceProperties_STATUS runs a test to see if a specific instance of FleetManagedNamespaceProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForFleetManagedNamespaceProperties_STATUS(subject FleetManagedNamespaceProperties_STATUS) string {
+func RunJSONSerializationTestForFleetManagedNamespaceProperties_STATUS(t *rapid.T) {
+	subject := FleetManagedNamespaceProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual FleetManagedNamespaceProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -367,51 +287,38 @@ func RunJSONSerializationTestForFleetManagedNamespaceProperties_STATUS(subject F
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of FleetManagedNamespaceProperties_STATUS instances for property testing - lazily instantiated by
 // FleetManagedNamespaceProperties_STATUSGenerator()
-var fleetManagedNamespaceProperties_STATUSGenerator gopter.Gen
+var fleetManagedNamespaceProperties_STATUSGenerator *rapid.Generator[FleetManagedNamespaceProperties_STATUS]
 
 // FleetManagedNamespaceProperties_STATUSGenerator returns a generator of FleetManagedNamespaceProperties_STATUS instances for property testing.
-// We first initialize fleetManagedNamespaceProperties_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func FleetManagedNamespaceProperties_STATUSGenerator() gopter.Gen {
+func FleetManagedNamespaceProperties_STATUSGenerator() *rapid.Generator[FleetManagedNamespaceProperties_STATUS] {
 	if fleetManagedNamespaceProperties_STATUSGenerator != nil {
 		return fleetManagedNamespaceProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFleetManagedNamespaceProperties_STATUS(generators)
-	fleetManagedNamespaceProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(FleetManagedNamespaceProperties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	managedNamespaceProperties := rapid.Ptr(ManagedNamespaceProperties_STATUSGenerator(), true)
+	propagationPolicy := rapid.Ptr(PropagationPolicy_STATUSGenerator(), true)
+	status := rapid.Ptr(FleetManagedNamespaceStatus_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFleetManagedNamespaceProperties_STATUS(generators)
-	AddRelatedPropertyGeneratorsForFleetManagedNamespaceProperties_STATUS(generators)
-	fleetManagedNamespaceProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(FleetManagedNamespaceProperties_STATUS{}), generators)
+	fleetManagedNamespaceProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) FleetManagedNamespaceProperties_STATUS {
+		var result FleetManagedNamespaceProperties_STATUS
+		result.AdoptionPolicy = ptrString.Draw(t, "AdoptionPolicy")
+		result.DeletePolicy = ptrString.Draw(t, "DeletePolicy")
+		result.ManagedNamespaceProperties = managedNamespaceProperties.Draw(t, "ManagedNamespaceProperties")
+		result.PortalFqdn = ptrString.Draw(t, "PortalFqdn")
+		result.PropagationPolicy = propagationPolicy.Draw(t, "PropagationPolicy")
+		result.ProvisioningState = ptrString.Draw(t, "ProvisioningState")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return fleetManagedNamespaceProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForFleetManagedNamespaceProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForFleetManagedNamespaceProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["AdoptionPolicy"] = gen.PtrOf(gen.AlphaString())
-	gens["DeletePolicy"] = gen.PtrOf(gen.AlphaString())
-	gens["PortalFqdn"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForFleetManagedNamespaceProperties_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForFleetManagedNamespaceProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["ManagedNamespaceProperties"] = gen.PtrOf(ManagedNamespaceProperties_STATUSGenerator())
-	gens["PropagationPolicy"] = gen.PtrOf(PropagationPolicy_STATUSGenerator())
-	gens["Status"] = gen.PtrOf(FleetManagedNamespaceStatus_STATUSGenerator())
 }
 
 func Test_FleetManagedNamespaceStatus_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -421,29 +328,23 @@ func Test_FleetManagedNamespaceStatus_STATUS_WhenSerializedToJson_DeserializesAs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of FleetManagedNamespaceStatus_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForFleetManagedNamespaceStatus_STATUS, FleetManagedNamespaceStatus_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForFleetManagedNamespaceStatus_STATUS)
 }
 
 // RunJSONSerializationTestForFleetManagedNamespaceStatus_STATUS runs a test to see if a specific instance of FleetManagedNamespaceStatus_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForFleetManagedNamespaceStatus_STATUS(subject FleetManagedNamespaceStatus_STATUS) string {
+func RunJSONSerializationTestForFleetManagedNamespaceStatus_STATUS(t *rapid.T) {
+	subject := FleetManagedNamespaceStatus_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual FleetManagedNamespaceStatus_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -452,46 +353,31 @@ func RunJSONSerializationTestForFleetManagedNamespaceStatus_STATUS(subject Fleet
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of FleetManagedNamespaceStatus_STATUS instances for property testing - lazily instantiated by
 // FleetManagedNamespaceStatus_STATUSGenerator()
-var fleetManagedNamespaceStatus_STATUSGenerator gopter.Gen
+var fleetManagedNamespaceStatus_STATUSGenerator *rapid.Generator[FleetManagedNamespaceStatus_STATUS]
 
 // FleetManagedNamespaceStatus_STATUSGenerator returns a generator of FleetManagedNamespaceStatus_STATUS instances for property testing.
-// We first initialize fleetManagedNamespaceStatus_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func FleetManagedNamespaceStatus_STATUSGenerator() gopter.Gen {
+func FleetManagedNamespaceStatus_STATUSGenerator() *rapid.Generator[FleetManagedNamespaceStatus_STATUS] {
 	if fleetManagedNamespaceStatus_STATUSGenerator != nil {
 		return fleetManagedNamespaceStatus_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFleetManagedNamespaceStatus_STATUS(generators)
-	fleetManagedNamespaceStatus_STATUSGenerator = gen.Struct(reflect.TypeOf(FleetManagedNamespaceStatus_STATUS{}), generators)
+	lastOperationError := rapid.Ptr(ErrorDetail_STATUSGenerator(), true)
+	lastOperationId := rapid.Ptr(rapid.String(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFleetManagedNamespaceStatus_STATUS(generators)
-	AddRelatedPropertyGeneratorsForFleetManagedNamespaceStatus_STATUS(generators)
-	fleetManagedNamespaceStatus_STATUSGenerator = gen.Struct(reflect.TypeOf(FleetManagedNamespaceStatus_STATUS{}), generators)
+	fleetManagedNamespaceStatus_STATUSGenerator = rapid.Custom(func(t *rapid.T) FleetManagedNamespaceStatus_STATUS {
+		var result FleetManagedNamespaceStatus_STATUS
+		result.LastOperationError = lastOperationError.Draw(t, "LastOperationError")
+		result.LastOperationId = lastOperationId.Draw(t, "LastOperationId")
+		return result
+	})
 
 	return fleetManagedNamespaceStatus_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForFleetManagedNamespaceStatus_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForFleetManagedNamespaceStatus_STATUS(gens map[string]gopter.Gen) {
-	gens["LastOperationId"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForFleetManagedNamespaceStatus_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForFleetManagedNamespaceStatus_STATUS(gens map[string]gopter.Gen) {
-	gens["LastOperationError"] = gen.PtrOf(ErrorDetail_STATUSGenerator())
 }
 
 func Test_FleetsManagedNamespace_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -501,29 +387,23 @@ func Test_FleetsManagedNamespace_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of FleetsManagedNamespace via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForFleetsManagedNamespace, FleetsManagedNamespaceGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForFleetsManagedNamespace)
 }
 
 // RunJSONSerializationTestForFleetsManagedNamespace runs a test to see if a specific instance of FleetsManagedNamespace round trips to JSON and back losslessly
-func RunJSONSerializationTestForFleetsManagedNamespace(subject FleetsManagedNamespace) string {
+func RunJSONSerializationTestForFleetsManagedNamespace(t *rapid.T) {
+	subject := FleetsManagedNamespaceGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual FleetsManagedNamespace
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -532,33 +412,31 @@ func RunJSONSerializationTestForFleetsManagedNamespace(subject FleetsManagedName
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of FleetsManagedNamespace instances for property testing - lazily instantiated by
 // FleetsManagedNamespaceGenerator()
-var fleetsManagedNamespaceGenerator gopter.Gen
+var fleetsManagedNamespaceGenerator *rapid.Generator[FleetsManagedNamespace]
 
 // FleetsManagedNamespaceGenerator returns a generator of FleetsManagedNamespace instances for property testing.
-func FleetsManagedNamespaceGenerator() gopter.Gen {
+func FleetsManagedNamespaceGenerator() *rapid.Generator[FleetsManagedNamespace] {
 	if fleetsManagedNamespaceGenerator != nil {
 		return fleetsManagedNamespaceGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForFleetsManagedNamespace(generators)
-	fleetsManagedNamespaceGenerator = gen.Struct(reflect.TypeOf(FleetsManagedNamespace{}), generators)
+	spec := FleetsManagedNamespace_SpecGenerator()
+	status := FleetsManagedNamespace_STATUSGenerator()
+
+	fleetsManagedNamespaceGenerator = rapid.Custom(func(t *rapid.T) FleetsManagedNamespace {
+		var result FleetsManagedNamespace
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return fleetsManagedNamespaceGenerator
-}
-
-// AddRelatedPropertyGeneratorsForFleetsManagedNamespace is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForFleetsManagedNamespace(gens map[string]gopter.Gen) {
-	gens["Spec"] = FleetsManagedNamespace_SpecGenerator()
-	gens["Status"] = FleetsManagedNamespace_STATUSGenerator()
 }
 
 func Test_FleetsManagedNamespaceOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -568,29 +446,23 @@ func Test_FleetsManagedNamespaceOperatorSpec_WhenSerializedToJson_DeserializesAs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of FleetsManagedNamespaceOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForFleetsManagedNamespaceOperatorSpec, FleetsManagedNamespaceOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForFleetsManagedNamespaceOperatorSpec)
 }
 
 // RunJSONSerializationTestForFleetsManagedNamespaceOperatorSpec runs a test to see if a specific instance of FleetsManagedNamespaceOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForFleetsManagedNamespaceOperatorSpec(subject FleetsManagedNamespaceOperatorSpec) string {
+func RunJSONSerializationTestForFleetsManagedNamespaceOperatorSpec(t *rapid.T) {
+	subject := FleetsManagedNamespaceOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual FleetsManagedNamespaceOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -599,24 +471,21 @@ func RunJSONSerializationTestForFleetsManagedNamespaceOperatorSpec(subject Fleet
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of FleetsManagedNamespaceOperatorSpec instances for property testing - lazily instantiated by
 // FleetsManagedNamespaceOperatorSpecGenerator()
-var fleetsManagedNamespaceOperatorSpecGenerator gopter.Gen
+var fleetsManagedNamespaceOperatorSpecGenerator *rapid.Generator[FleetsManagedNamespaceOperatorSpec]
 
 // FleetsManagedNamespaceOperatorSpecGenerator returns a generator of FleetsManagedNamespaceOperatorSpec instances for property testing.
-func FleetsManagedNamespaceOperatorSpecGenerator() gopter.Gen {
+func FleetsManagedNamespaceOperatorSpecGenerator() *rapid.Generator[FleetsManagedNamespaceOperatorSpec] {
 	if fleetsManagedNamespaceOperatorSpecGenerator != nil {
 		return fleetsManagedNamespaceOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	fleetsManagedNamespaceOperatorSpecGenerator = gen.Struct(reflect.TypeOf(FleetsManagedNamespaceOperatorSpec{}), generators)
+	fleetsManagedNamespaceOperatorSpecGenerator = rapid.Just(FleetsManagedNamespaceOperatorSpec{})
 
 	return fleetsManagedNamespaceOperatorSpecGenerator
 }
@@ -628,29 +497,23 @@ func Test_FleetsManagedNamespace_STATUS_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of FleetsManagedNamespace_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForFleetsManagedNamespace_STATUS, FleetsManagedNamespace_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForFleetsManagedNamespace_STATUS)
 }
 
 // RunJSONSerializationTestForFleetsManagedNamespace_STATUS runs a test to see if a specific instance of FleetsManagedNamespace_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForFleetsManagedNamespace_STATUS(subject FleetsManagedNamespace_STATUS) string {
+func RunJSONSerializationTestForFleetsManagedNamespace_STATUS(t *rapid.T) {
+	subject := FleetsManagedNamespace_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual FleetsManagedNamespace_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -659,54 +522,41 @@ func RunJSONSerializationTestForFleetsManagedNamespace_STATUS(subject FleetsMana
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of FleetsManagedNamespace_STATUS instances for property testing - lazily instantiated by
 // FleetsManagedNamespace_STATUSGenerator()
-var fleetsManagedNamespace_STATUSGenerator gopter.Gen
+var fleetsManagedNamespace_STATUSGenerator *rapid.Generator[FleetsManagedNamespace_STATUS]
 
 // FleetsManagedNamespace_STATUSGenerator returns a generator of FleetsManagedNamespace_STATUS instances for property testing.
-// We first initialize fleetsManagedNamespace_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func FleetsManagedNamespace_STATUSGenerator() gopter.Gen {
+func FleetsManagedNamespace_STATUSGenerator() *rapid.Generator[FleetsManagedNamespace_STATUS] {
 	if fleetsManagedNamespace_STATUSGenerator != nil {
 		return fleetsManagedNamespace_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFleetsManagedNamespace_STATUS(generators)
-	fleetsManagedNamespace_STATUSGenerator = gen.Struct(reflect.TypeOf(FleetsManagedNamespace_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(FleetManagedNamespaceProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFleetsManagedNamespace_STATUS(generators)
-	AddRelatedPropertyGeneratorsForFleetsManagedNamespace_STATUS(generators)
-	fleetsManagedNamespace_STATUSGenerator = gen.Struct(reflect.TypeOf(FleetsManagedNamespace_STATUS{}), generators)
+	fleetsManagedNamespace_STATUSGenerator = rapid.Custom(func(t *rapid.T) FleetsManagedNamespace_STATUS {
+		var result FleetsManagedNamespace_STATUS
+		result.ETag = ptrString.Draw(t, "ETag")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Location = ptrString.Draw(t, "Location")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Tags = tags.Draw(t, "Tags")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return fleetsManagedNamespace_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForFleetsManagedNamespace_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForFleetsManagedNamespace_STATUS(gens map[string]gopter.Gen) {
-	gens["ETag"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForFleetsManagedNamespace_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForFleetsManagedNamespace_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(FleetManagedNamespaceProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }
 
 func Test_FleetsManagedNamespace_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -716,29 +566,23 @@ func Test_FleetsManagedNamespace_Spec_WhenSerializedToJson_DeserializesAsEqual(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of FleetsManagedNamespace_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForFleetsManagedNamespace_Spec, FleetsManagedNamespace_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForFleetsManagedNamespace_Spec)
 }
 
 // RunJSONSerializationTestForFleetsManagedNamespace_Spec runs a test to see if a specific instance of FleetsManagedNamespace_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForFleetsManagedNamespace_Spec(subject FleetsManagedNamespace_Spec) string {
+func RunJSONSerializationTestForFleetsManagedNamespace_Spec(t *rapid.T) {
+	subject := FleetsManagedNamespace_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual FleetsManagedNamespace_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -747,52 +591,40 @@ func RunJSONSerializationTestForFleetsManagedNamespace_Spec(subject FleetsManage
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of FleetsManagedNamespace_Spec instances for property testing - lazily instantiated by
 // FleetsManagedNamespace_SpecGenerator()
-var fleetsManagedNamespace_SpecGenerator gopter.Gen
+var fleetsManagedNamespace_SpecGenerator *rapid.Generator[FleetsManagedNamespace_Spec]
 
 // FleetsManagedNamespace_SpecGenerator returns a generator of FleetsManagedNamespace_Spec instances for property testing.
-// We first initialize fleetsManagedNamespace_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func FleetsManagedNamespace_SpecGenerator() gopter.Gen {
+func FleetsManagedNamespace_SpecGenerator() *rapid.Generator[FleetsManagedNamespace_Spec] {
 	if fleetsManagedNamespace_SpecGenerator != nil {
 		return fleetsManagedNamespace_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFleetsManagedNamespace_Spec(generators)
-	fleetsManagedNamespace_SpecGenerator = gen.Struct(reflect.TypeOf(FleetsManagedNamespace_Spec{}), generators)
+	genString := rapid.String()
+	location := rapid.Ptr(rapid.String(), true)
+	operatorSpec := rapid.Ptr(FleetsManagedNamespaceOperatorSpecGenerator(), true)
+	properties := rapid.Ptr(FleetManagedNamespacePropertiesGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFleetsManagedNamespace_Spec(generators)
-	AddRelatedPropertyGeneratorsForFleetsManagedNamespace_Spec(generators)
-	fleetsManagedNamespace_SpecGenerator = gen.Struct(reflect.TypeOf(FleetsManagedNamespace_Spec{}), generators)
+	fleetsManagedNamespace_SpecGenerator = rapid.Custom(func(t *rapid.T) FleetsManagedNamespace_Spec {
+		var result FleetsManagedNamespace_Spec
+		result.AzureName = genString.Draw(t, "AzureName")
+		result.Location = location.Draw(t, "Location")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Tags = tags.Draw(t, "Tags")
+		return result
+	})
 
 	return fleetsManagedNamespace_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForFleetsManagedNamespace_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForFleetsManagedNamespace_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["OriginalVersion"] = gen.AlphaString()
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForFleetsManagedNamespace_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForFleetsManagedNamespace_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(FleetsManagedNamespaceOperatorSpecGenerator())
-	gens["Properties"] = gen.PtrOf(FleetManagedNamespacePropertiesGenerator())
 }
 
 func Test_FleetsNetworkPolicy_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -802,29 +634,23 @@ func Test_FleetsNetworkPolicy_WhenSerializedToJson_DeserializesAsEqual(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of FleetsNetworkPolicy via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForFleetsNetworkPolicy, FleetsNetworkPolicyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForFleetsNetworkPolicy)
 }
 
 // RunJSONSerializationTestForFleetsNetworkPolicy runs a test to see if a specific instance of FleetsNetworkPolicy round trips to JSON and back losslessly
-func RunJSONSerializationTestForFleetsNetworkPolicy(subject FleetsNetworkPolicy) string {
+func RunJSONSerializationTestForFleetsNetworkPolicy(t *rapid.T) {
+	subject := FleetsNetworkPolicyGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual FleetsNetworkPolicy
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -833,33 +659,30 @@ func RunJSONSerializationTestForFleetsNetworkPolicy(subject FleetsNetworkPolicy)
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of FleetsNetworkPolicy instances for property testing - lazily instantiated by
 // FleetsNetworkPolicyGenerator()
-var fleetsNetworkPolicyGenerator gopter.Gen
+var fleetsNetworkPolicyGenerator *rapid.Generator[FleetsNetworkPolicy]
 
 // FleetsNetworkPolicyGenerator returns a generator of FleetsNetworkPolicy instances for property testing.
-func FleetsNetworkPolicyGenerator() gopter.Gen {
+func FleetsNetworkPolicyGenerator() *rapid.Generator[FleetsNetworkPolicy] {
 	if fleetsNetworkPolicyGenerator != nil {
 		return fleetsNetworkPolicyGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFleetsNetworkPolicy(generators)
-	fleetsNetworkPolicyGenerator = gen.Struct(reflect.TypeOf(FleetsNetworkPolicy{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	fleetsNetworkPolicyGenerator = rapid.Custom(func(t *rapid.T) FleetsNetworkPolicy {
+		var result FleetsNetworkPolicy
+		result.Egress = ptrString.Draw(t, "Egress")
+		result.Ingress = ptrString.Draw(t, "Ingress")
+		return result
+	})
 
 	return fleetsNetworkPolicyGenerator
-}
-
-// AddIndependentPropertyGeneratorsForFleetsNetworkPolicy is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForFleetsNetworkPolicy(gens map[string]gopter.Gen) {
-	gens["Egress"] = gen.PtrOf(gen.AlphaString())
-	gens["Ingress"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_FleetsNetworkPolicy_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -869,29 +692,23 @@ func Test_FleetsNetworkPolicy_STATUS_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of FleetsNetworkPolicy_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForFleetsNetworkPolicy_STATUS, FleetsNetworkPolicy_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForFleetsNetworkPolicy_STATUS)
 }
 
 // RunJSONSerializationTestForFleetsNetworkPolicy_STATUS runs a test to see if a specific instance of FleetsNetworkPolicy_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForFleetsNetworkPolicy_STATUS(subject FleetsNetworkPolicy_STATUS) string {
+func RunJSONSerializationTestForFleetsNetworkPolicy_STATUS(t *rapid.T) {
+	subject := FleetsNetworkPolicy_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual FleetsNetworkPolicy_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -900,33 +717,30 @@ func RunJSONSerializationTestForFleetsNetworkPolicy_STATUS(subject FleetsNetwork
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of FleetsNetworkPolicy_STATUS instances for property testing - lazily instantiated by
 // FleetsNetworkPolicy_STATUSGenerator()
-var fleetsNetworkPolicy_STATUSGenerator gopter.Gen
+var fleetsNetworkPolicy_STATUSGenerator *rapid.Generator[FleetsNetworkPolicy_STATUS]
 
 // FleetsNetworkPolicy_STATUSGenerator returns a generator of FleetsNetworkPolicy_STATUS instances for property testing.
-func FleetsNetworkPolicy_STATUSGenerator() gopter.Gen {
+func FleetsNetworkPolicy_STATUSGenerator() *rapid.Generator[FleetsNetworkPolicy_STATUS] {
 	if fleetsNetworkPolicy_STATUSGenerator != nil {
 		return fleetsNetworkPolicy_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFleetsNetworkPolicy_STATUS(generators)
-	fleetsNetworkPolicy_STATUSGenerator = gen.Struct(reflect.TypeOf(FleetsNetworkPolicy_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	fleetsNetworkPolicy_STATUSGenerator = rapid.Custom(func(t *rapid.T) FleetsNetworkPolicy_STATUS {
+		var result FleetsNetworkPolicy_STATUS
+		result.Egress = ptrString.Draw(t, "Egress")
+		result.Ingress = ptrString.Draw(t, "Ingress")
+		return result
+	})
 
 	return fleetsNetworkPolicy_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForFleetsNetworkPolicy_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForFleetsNetworkPolicy_STATUS(gens map[string]gopter.Gen) {
-	gens["Egress"] = gen.PtrOf(gen.AlphaString())
-	gens["Ingress"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_FleetsResourceQuota_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -936,29 +750,23 @@ func Test_FleetsResourceQuota_WhenSerializedToJson_DeserializesAsEqual(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of FleetsResourceQuota via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForFleetsResourceQuota, FleetsResourceQuotaGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForFleetsResourceQuota)
 }
 
 // RunJSONSerializationTestForFleetsResourceQuota runs a test to see if a specific instance of FleetsResourceQuota round trips to JSON and back losslessly
-func RunJSONSerializationTestForFleetsResourceQuota(subject FleetsResourceQuota) string {
+func RunJSONSerializationTestForFleetsResourceQuota(t *rapid.T) {
+	subject := FleetsResourceQuotaGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual FleetsResourceQuota
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -967,35 +775,32 @@ func RunJSONSerializationTestForFleetsResourceQuota(subject FleetsResourceQuota)
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of FleetsResourceQuota instances for property testing - lazily instantiated by
 // FleetsResourceQuotaGenerator()
-var fleetsResourceQuotaGenerator gopter.Gen
+var fleetsResourceQuotaGenerator *rapid.Generator[FleetsResourceQuota]
 
 // FleetsResourceQuotaGenerator returns a generator of FleetsResourceQuota instances for property testing.
-func FleetsResourceQuotaGenerator() gopter.Gen {
+func FleetsResourceQuotaGenerator() *rapid.Generator[FleetsResourceQuota] {
 	if fleetsResourceQuotaGenerator != nil {
 		return fleetsResourceQuotaGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFleetsResourceQuota(generators)
-	fleetsResourceQuotaGenerator = gen.Struct(reflect.TypeOf(FleetsResourceQuota{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	fleetsResourceQuotaGenerator = rapid.Custom(func(t *rapid.T) FleetsResourceQuota {
+		var result FleetsResourceQuota
+		result.CpuLimit = ptrString.Draw(t, "CpuLimit")
+		result.CpuRequest = ptrString.Draw(t, "CpuRequest")
+		result.MemoryLimit = ptrString.Draw(t, "MemoryLimit")
+		result.MemoryRequest = ptrString.Draw(t, "MemoryRequest")
+		return result
+	})
 
 	return fleetsResourceQuotaGenerator
-}
-
-// AddIndependentPropertyGeneratorsForFleetsResourceQuota is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForFleetsResourceQuota(gens map[string]gopter.Gen) {
-	gens["CpuLimit"] = gen.PtrOf(gen.AlphaString())
-	gens["CpuRequest"] = gen.PtrOf(gen.AlphaString())
-	gens["MemoryLimit"] = gen.PtrOf(gen.AlphaString())
-	gens["MemoryRequest"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_FleetsResourceQuota_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1005,29 +810,23 @@ func Test_FleetsResourceQuota_STATUS_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of FleetsResourceQuota_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForFleetsResourceQuota_STATUS, FleetsResourceQuota_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForFleetsResourceQuota_STATUS)
 }
 
 // RunJSONSerializationTestForFleetsResourceQuota_STATUS runs a test to see if a specific instance of FleetsResourceQuota_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForFleetsResourceQuota_STATUS(subject FleetsResourceQuota_STATUS) string {
+func RunJSONSerializationTestForFleetsResourceQuota_STATUS(t *rapid.T) {
+	subject := FleetsResourceQuota_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual FleetsResourceQuota_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1036,35 +835,32 @@ func RunJSONSerializationTestForFleetsResourceQuota_STATUS(subject FleetsResourc
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of FleetsResourceQuota_STATUS instances for property testing - lazily instantiated by
 // FleetsResourceQuota_STATUSGenerator()
-var fleetsResourceQuota_STATUSGenerator gopter.Gen
+var fleetsResourceQuota_STATUSGenerator *rapid.Generator[FleetsResourceQuota_STATUS]
 
 // FleetsResourceQuota_STATUSGenerator returns a generator of FleetsResourceQuota_STATUS instances for property testing.
-func FleetsResourceQuota_STATUSGenerator() gopter.Gen {
+func FleetsResourceQuota_STATUSGenerator() *rapid.Generator[FleetsResourceQuota_STATUS] {
 	if fleetsResourceQuota_STATUSGenerator != nil {
 		return fleetsResourceQuota_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFleetsResourceQuota_STATUS(generators)
-	fleetsResourceQuota_STATUSGenerator = gen.Struct(reflect.TypeOf(FleetsResourceQuota_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	fleetsResourceQuota_STATUSGenerator = rapid.Custom(func(t *rapid.T) FleetsResourceQuota_STATUS {
+		var result FleetsResourceQuota_STATUS
+		result.CpuLimit = ptrString.Draw(t, "CpuLimit")
+		result.CpuRequest = ptrString.Draw(t, "CpuRequest")
+		result.MemoryLimit = ptrString.Draw(t, "MemoryLimit")
+		result.MemoryRequest = ptrString.Draw(t, "MemoryRequest")
+		return result
+	})
 
 	return fleetsResourceQuota_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForFleetsResourceQuota_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForFleetsResourceQuota_STATUS(gens map[string]gopter.Gen) {
-	gens["CpuLimit"] = gen.PtrOf(gen.AlphaString())
-	gens["CpuRequest"] = gen.PtrOf(gen.AlphaString())
-	gens["MemoryLimit"] = gen.PtrOf(gen.AlphaString())
-	gens["MemoryRequest"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_ManagedNamespaceProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1074,29 +870,23 @@ func Test_ManagedNamespaceProperties_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedNamespaceProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedNamespaceProperties, ManagedNamespacePropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedNamespaceProperties)
 }
 
 // RunJSONSerializationTestForManagedNamespaceProperties runs a test to see if a specific instance of ManagedNamespaceProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedNamespaceProperties(subject ManagedNamespaceProperties) string {
+func RunJSONSerializationTestForManagedNamespaceProperties(t *rapid.T) {
+	subject := ManagedNamespacePropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedNamespaceProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1105,52 +895,36 @@ func RunJSONSerializationTestForManagedNamespaceProperties(subject ManagedNamesp
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedNamespaceProperties instances for property testing - lazily instantiated by
 // ManagedNamespacePropertiesGenerator()
-var managedNamespacePropertiesGenerator gopter.Gen
+var managedNamespacePropertiesGenerator *rapid.Generator[ManagedNamespaceProperties]
 
 // ManagedNamespacePropertiesGenerator returns a generator of ManagedNamespaceProperties instances for property testing.
-// We first initialize managedNamespacePropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ManagedNamespacePropertiesGenerator() gopter.Gen {
+func ManagedNamespacePropertiesGenerator() *rapid.Generator[ManagedNamespaceProperties] {
 	if managedNamespacePropertiesGenerator != nil {
 		return managedNamespacePropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedNamespaceProperties(generators)
-	managedNamespacePropertiesGenerator = gen.Struct(reflect.TypeOf(ManagedNamespaceProperties{}), generators)
+	mapOfStringToString := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
+	defaultNetworkPolicy := rapid.Ptr(FleetsNetworkPolicyGenerator(), true)
+	defaultResourceQuota := rapid.Ptr(FleetsResourceQuotaGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedNamespaceProperties(generators)
-	AddRelatedPropertyGeneratorsForManagedNamespaceProperties(generators)
-	managedNamespacePropertiesGenerator = gen.Struct(reflect.TypeOf(ManagedNamespaceProperties{}), generators)
+	managedNamespacePropertiesGenerator = rapid.Custom(func(t *rapid.T) ManagedNamespaceProperties {
+		var result ManagedNamespaceProperties
+		result.Annotations = mapOfStringToString.Draw(t, "Annotations")
+		result.DefaultNetworkPolicy = defaultNetworkPolicy.Draw(t, "DefaultNetworkPolicy")
+		result.DefaultResourceQuota = defaultResourceQuota.Draw(t, "DefaultResourceQuota")
+		result.Labels = mapOfStringToString.Draw(t, "Labels")
+		return result
+	})
 
 	return managedNamespacePropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForManagedNamespaceProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedNamespaceProperties(gens map[string]gopter.Gen) {
-	gens["Annotations"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["Labels"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForManagedNamespaceProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedNamespaceProperties(gens map[string]gopter.Gen) {
-	gens["DefaultNetworkPolicy"] = gen.PtrOf(FleetsNetworkPolicyGenerator())
-	gens["DefaultResourceQuota"] = gen.PtrOf(FleetsResourceQuotaGenerator())
 }
 
 func Test_ManagedNamespaceProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1160,29 +934,23 @@ func Test_ManagedNamespaceProperties_STATUS_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedNamespaceProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedNamespaceProperties_STATUS, ManagedNamespaceProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedNamespaceProperties_STATUS)
 }
 
 // RunJSONSerializationTestForManagedNamespaceProperties_STATUS runs a test to see if a specific instance of ManagedNamespaceProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedNamespaceProperties_STATUS(subject ManagedNamespaceProperties_STATUS) string {
+func RunJSONSerializationTestForManagedNamespaceProperties_STATUS(t *rapid.T) {
+	subject := ManagedNamespaceProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedNamespaceProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1191,52 +959,36 @@ func RunJSONSerializationTestForManagedNamespaceProperties_STATUS(subject Manage
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedNamespaceProperties_STATUS instances for property testing - lazily instantiated by
 // ManagedNamespaceProperties_STATUSGenerator()
-var managedNamespaceProperties_STATUSGenerator gopter.Gen
+var managedNamespaceProperties_STATUSGenerator *rapid.Generator[ManagedNamespaceProperties_STATUS]
 
 // ManagedNamespaceProperties_STATUSGenerator returns a generator of ManagedNamespaceProperties_STATUS instances for property testing.
-// We first initialize managedNamespaceProperties_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ManagedNamespaceProperties_STATUSGenerator() gopter.Gen {
+func ManagedNamespaceProperties_STATUSGenerator() *rapid.Generator[ManagedNamespaceProperties_STATUS] {
 	if managedNamespaceProperties_STATUSGenerator != nil {
 		return managedNamespaceProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedNamespaceProperties_STATUS(generators)
-	managedNamespaceProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(ManagedNamespaceProperties_STATUS{}), generators)
+	mapOfStringToString := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
+	defaultNetworkPolicy := rapid.Ptr(FleetsNetworkPolicy_STATUSGenerator(), true)
+	defaultResourceQuota := rapid.Ptr(FleetsResourceQuota_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedNamespaceProperties_STATUS(generators)
-	AddRelatedPropertyGeneratorsForManagedNamespaceProperties_STATUS(generators)
-	managedNamespaceProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(ManagedNamespaceProperties_STATUS{}), generators)
+	managedNamespaceProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) ManagedNamespaceProperties_STATUS {
+		var result ManagedNamespaceProperties_STATUS
+		result.Annotations = mapOfStringToString.Draw(t, "Annotations")
+		result.DefaultNetworkPolicy = defaultNetworkPolicy.Draw(t, "DefaultNetworkPolicy")
+		result.DefaultResourceQuota = defaultResourceQuota.Draw(t, "DefaultResourceQuota")
+		result.Labels = mapOfStringToString.Draw(t, "Labels")
+		return result
+	})
 
 	return managedNamespaceProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForManagedNamespaceProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedNamespaceProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["Annotations"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["Labels"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForManagedNamespaceProperties_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedNamespaceProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["DefaultNetworkPolicy"] = gen.PtrOf(FleetsNetworkPolicy_STATUSGenerator())
-	gens["DefaultResourceQuota"] = gen.PtrOf(FleetsResourceQuota_STATUSGenerator())
 }
 
 func Test_MetaV1LabelSelector_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1246,29 +998,23 @@ func Test_MetaV1LabelSelector_WhenSerializedToJson_DeserializesAsEqual(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of MetaV1LabelSelector via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForMetaV1LabelSelector, MetaV1LabelSelectorGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForMetaV1LabelSelector)
 }
 
 // RunJSONSerializationTestForMetaV1LabelSelector runs a test to see if a specific instance of MetaV1LabelSelector round trips to JSON and back losslessly
-func RunJSONSerializationTestForMetaV1LabelSelector(subject MetaV1LabelSelector) string {
+func RunJSONSerializationTestForMetaV1LabelSelector(t *rapid.T) {
+	subject := MetaV1LabelSelectorGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual MetaV1LabelSelector
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1277,48 +1023,33 @@ func RunJSONSerializationTestForMetaV1LabelSelector(subject MetaV1LabelSelector)
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of MetaV1LabelSelector instances for property testing - lazily instantiated by
 // MetaV1LabelSelectorGenerator()
-var metaV1LabelSelectorGenerator gopter.Gen
+var metaV1LabelSelectorGenerator *rapid.Generator[MetaV1LabelSelector]
 
 // MetaV1LabelSelectorGenerator returns a generator of MetaV1LabelSelector instances for property testing.
-// We first initialize metaV1LabelSelectorGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func MetaV1LabelSelectorGenerator() gopter.Gen {
+func MetaV1LabelSelectorGenerator() *rapid.Generator[MetaV1LabelSelector] {
 	if metaV1LabelSelectorGenerator != nil {
 		return metaV1LabelSelectorGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForMetaV1LabelSelector(generators)
-	metaV1LabelSelectorGenerator = gen.Struct(reflect.TypeOf(MetaV1LabelSelector{}), generators)
+	matchExpressions := rapid.SliceOf(MetaV1LabelSelectorRequirementGenerator())
+	matchLabels := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForMetaV1LabelSelector(generators)
-	AddRelatedPropertyGeneratorsForMetaV1LabelSelector(generators)
-	metaV1LabelSelectorGenerator = gen.Struct(reflect.TypeOf(MetaV1LabelSelector{}), generators)
+	metaV1LabelSelectorGenerator = rapid.Custom(func(t *rapid.T) MetaV1LabelSelector {
+		var result MetaV1LabelSelector
+		result.MatchExpressions = matchExpressions.Draw(t, "MatchExpressions")
+		result.MatchLabels = matchLabels.Draw(t, "MatchLabels")
+		return result
+	})
 
 	return metaV1LabelSelectorGenerator
-}
-
-// AddIndependentPropertyGeneratorsForMetaV1LabelSelector is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForMetaV1LabelSelector(gens map[string]gopter.Gen) {
-	gens["MatchLabels"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForMetaV1LabelSelector is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForMetaV1LabelSelector(gens map[string]gopter.Gen) {
-	gens["MatchExpressions"] = gen.SliceOf(MetaV1LabelSelectorRequirementGenerator())
 }
 
 func Test_MetaV1LabelSelectorRequirement_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1328,29 +1059,23 @@ func Test_MetaV1LabelSelectorRequirement_WhenSerializedToJson_DeserializesAsEqua
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of MetaV1LabelSelectorRequirement via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForMetaV1LabelSelectorRequirement, MetaV1LabelSelectorRequirementGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForMetaV1LabelSelectorRequirement)
 }
 
 // RunJSONSerializationTestForMetaV1LabelSelectorRequirement runs a test to see if a specific instance of MetaV1LabelSelectorRequirement round trips to JSON and back losslessly
-func RunJSONSerializationTestForMetaV1LabelSelectorRequirement(subject MetaV1LabelSelectorRequirement) string {
+func RunJSONSerializationTestForMetaV1LabelSelectorRequirement(t *rapid.T) {
+	subject := MetaV1LabelSelectorRequirementGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual MetaV1LabelSelectorRequirement
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1359,34 +1084,32 @@ func RunJSONSerializationTestForMetaV1LabelSelectorRequirement(subject MetaV1Lab
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of MetaV1LabelSelectorRequirement instances for property testing - lazily instantiated by
 // MetaV1LabelSelectorRequirementGenerator()
-var metaV1LabelSelectorRequirementGenerator gopter.Gen
+var metaV1LabelSelectorRequirementGenerator *rapid.Generator[MetaV1LabelSelectorRequirement]
 
 // MetaV1LabelSelectorRequirementGenerator returns a generator of MetaV1LabelSelectorRequirement instances for property testing.
-func MetaV1LabelSelectorRequirementGenerator() gopter.Gen {
+func MetaV1LabelSelectorRequirementGenerator() *rapid.Generator[MetaV1LabelSelectorRequirement] {
 	if metaV1LabelSelectorRequirementGenerator != nil {
 		return metaV1LabelSelectorRequirementGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForMetaV1LabelSelectorRequirement(generators)
-	metaV1LabelSelectorRequirementGenerator = gen.Struct(reflect.TypeOf(MetaV1LabelSelectorRequirement{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	values := rapid.SliceOf(rapid.String())
+
+	metaV1LabelSelectorRequirementGenerator = rapid.Custom(func(t *rapid.T) MetaV1LabelSelectorRequirement {
+		var result MetaV1LabelSelectorRequirement
+		result.Key = ptrString.Draw(t, "Key")
+		result.Operator = ptrString.Draw(t, "Operator")
+		result.Values = values.Draw(t, "Values")
+		return result
+	})
 
 	return metaV1LabelSelectorRequirementGenerator
-}
-
-// AddIndependentPropertyGeneratorsForMetaV1LabelSelectorRequirement is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForMetaV1LabelSelectorRequirement(gens map[string]gopter.Gen) {
-	gens["Key"] = gen.PtrOf(gen.AlphaString())
-	gens["Operator"] = gen.PtrOf(gen.AlphaString())
-	gens["Values"] = gen.SliceOf(gen.AlphaString())
 }
 
 func Test_MetaV1LabelSelectorRequirement_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1396,29 +1119,23 @@ func Test_MetaV1LabelSelectorRequirement_STATUS_WhenSerializedToJson_Deserialize
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of MetaV1LabelSelectorRequirement_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForMetaV1LabelSelectorRequirement_STATUS, MetaV1LabelSelectorRequirement_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForMetaV1LabelSelectorRequirement_STATUS)
 }
 
 // RunJSONSerializationTestForMetaV1LabelSelectorRequirement_STATUS runs a test to see if a specific instance of MetaV1LabelSelectorRequirement_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForMetaV1LabelSelectorRequirement_STATUS(subject MetaV1LabelSelectorRequirement_STATUS) string {
+func RunJSONSerializationTestForMetaV1LabelSelectorRequirement_STATUS(t *rapid.T) {
+	subject := MetaV1LabelSelectorRequirement_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual MetaV1LabelSelectorRequirement_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1427,34 +1144,32 @@ func RunJSONSerializationTestForMetaV1LabelSelectorRequirement_STATUS(subject Me
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of MetaV1LabelSelectorRequirement_STATUS instances for property testing - lazily instantiated by
 // MetaV1LabelSelectorRequirement_STATUSGenerator()
-var metaV1LabelSelectorRequirement_STATUSGenerator gopter.Gen
+var metaV1LabelSelectorRequirement_STATUSGenerator *rapid.Generator[MetaV1LabelSelectorRequirement_STATUS]
 
 // MetaV1LabelSelectorRequirement_STATUSGenerator returns a generator of MetaV1LabelSelectorRequirement_STATUS instances for property testing.
-func MetaV1LabelSelectorRequirement_STATUSGenerator() gopter.Gen {
+func MetaV1LabelSelectorRequirement_STATUSGenerator() *rapid.Generator[MetaV1LabelSelectorRequirement_STATUS] {
 	if metaV1LabelSelectorRequirement_STATUSGenerator != nil {
 		return metaV1LabelSelectorRequirement_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForMetaV1LabelSelectorRequirement_STATUS(generators)
-	metaV1LabelSelectorRequirement_STATUSGenerator = gen.Struct(reflect.TypeOf(MetaV1LabelSelectorRequirement_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	values := rapid.SliceOf(rapid.String())
+
+	metaV1LabelSelectorRequirement_STATUSGenerator = rapid.Custom(func(t *rapid.T) MetaV1LabelSelectorRequirement_STATUS {
+		var result MetaV1LabelSelectorRequirement_STATUS
+		result.Key = ptrString.Draw(t, "Key")
+		result.Operator = ptrString.Draw(t, "Operator")
+		result.Values = values.Draw(t, "Values")
+		return result
+	})
 
 	return metaV1LabelSelectorRequirement_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForMetaV1LabelSelectorRequirement_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForMetaV1LabelSelectorRequirement_STATUS(gens map[string]gopter.Gen) {
-	gens["Key"] = gen.PtrOf(gen.AlphaString())
-	gens["Operator"] = gen.PtrOf(gen.AlphaString())
-	gens["Values"] = gen.SliceOf(gen.AlphaString())
 }
 
 func Test_MetaV1LabelSelector_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1464,29 +1179,23 @@ func Test_MetaV1LabelSelector_STATUS_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of MetaV1LabelSelector_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForMetaV1LabelSelector_STATUS, MetaV1LabelSelector_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForMetaV1LabelSelector_STATUS)
 }
 
 // RunJSONSerializationTestForMetaV1LabelSelector_STATUS runs a test to see if a specific instance of MetaV1LabelSelector_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForMetaV1LabelSelector_STATUS(subject MetaV1LabelSelector_STATUS) string {
+func RunJSONSerializationTestForMetaV1LabelSelector_STATUS(t *rapid.T) {
+	subject := MetaV1LabelSelector_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual MetaV1LabelSelector_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1495,48 +1204,33 @@ func RunJSONSerializationTestForMetaV1LabelSelector_STATUS(subject MetaV1LabelSe
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of MetaV1LabelSelector_STATUS instances for property testing - lazily instantiated by
 // MetaV1LabelSelector_STATUSGenerator()
-var metaV1LabelSelector_STATUSGenerator gopter.Gen
+var metaV1LabelSelector_STATUSGenerator *rapid.Generator[MetaV1LabelSelector_STATUS]
 
 // MetaV1LabelSelector_STATUSGenerator returns a generator of MetaV1LabelSelector_STATUS instances for property testing.
-// We first initialize metaV1LabelSelector_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func MetaV1LabelSelector_STATUSGenerator() gopter.Gen {
+func MetaV1LabelSelector_STATUSGenerator() *rapid.Generator[MetaV1LabelSelector_STATUS] {
 	if metaV1LabelSelector_STATUSGenerator != nil {
 		return metaV1LabelSelector_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForMetaV1LabelSelector_STATUS(generators)
-	metaV1LabelSelector_STATUSGenerator = gen.Struct(reflect.TypeOf(MetaV1LabelSelector_STATUS{}), generators)
+	matchExpressions := rapid.SliceOf(MetaV1LabelSelectorRequirement_STATUSGenerator())
+	matchLabels := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForMetaV1LabelSelector_STATUS(generators)
-	AddRelatedPropertyGeneratorsForMetaV1LabelSelector_STATUS(generators)
-	metaV1LabelSelector_STATUSGenerator = gen.Struct(reflect.TypeOf(MetaV1LabelSelector_STATUS{}), generators)
+	metaV1LabelSelector_STATUSGenerator = rapid.Custom(func(t *rapid.T) MetaV1LabelSelector_STATUS {
+		var result MetaV1LabelSelector_STATUS
+		result.MatchExpressions = matchExpressions.Draw(t, "MatchExpressions")
+		result.MatchLabels = matchLabels.Draw(t, "MatchLabels")
+		return result
+	})
 
 	return metaV1LabelSelector_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForMetaV1LabelSelector_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForMetaV1LabelSelector_STATUS(gens map[string]gopter.Gen) {
-	gens["MatchLabels"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForMetaV1LabelSelector_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForMetaV1LabelSelector_STATUS(gens map[string]gopter.Gen) {
-	gens["MatchExpressions"] = gen.SliceOf(MetaV1LabelSelectorRequirement_STATUSGenerator())
 }
 
 func Test_PlacementProfile_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1546,29 +1240,23 @@ func Test_PlacementProfile_WhenSerializedToJson_DeserializesAsEqual(t *testing.T
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PlacementProfile via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPlacementProfile, PlacementProfileGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPlacementProfile)
 }
 
 // RunJSONSerializationTestForPlacementProfile runs a test to see if a specific instance of PlacementProfile round trips to JSON and back losslessly
-func RunJSONSerializationTestForPlacementProfile(subject PlacementProfile) string {
+func RunJSONSerializationTestForPlacementProfile(t *rapid.T) {
+	subject := PlacementProfileGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PlacementProfile
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1577,31 +1265,28 @@ func RunJSONSerializationTestForPlacementProfile(subject PlacementProfile) strin
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PlacementProfile instances for property testing - lazily instantiated by PlacementProfileGenerator()
-var placementProfileGenerator gopter.Gen
+var placementProfileGenerator *rapid.Generator[PlacementProfile]
 
 // PlacementProfileGenerator returns a generator of PlacementProfile instances for property testing.
-func PlacementProfileGenerator() gopter.Gen {
+func PlacementProfileGenerator() *rapid.Generator[PlacementProfile] {
 	if placementProfileGenerator != nil {
 		return placementProfileGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForPlacementProfile(generators)
-	placementProfileGenerator = gen.Struct(reflect.TypeOf(PlacementProfile{}), generators)
+	defaultClusterResourcePlacement := rapid.Ptr(PlacementV1ClusterResourcePlacementSpecGenerator(), true)
+
+	placementProfileGenerator = rapid.Custom(func(t *rapid.T) PlacementProfile {
+		var result PlacementProfile
+		result.DefaultClusterResourcePlacement = defaultClusterResourcePlacement.Draw(t, "DefaultClusterResourcePlacement")
+		return result
+	})
 
 	return placementProfileGenerator
-}
-
-// AddRelatedPropertyGeneratorsForPlacementProfile is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForPlacementProfile(gens map[string]gopter.Gen) {
-	gens["DefaultClusterResourcePlacement"] = gen.PtrOf(PlacementV1ClusterResourcePlacementSpecGenerator())
 }
 
 func Test_PlacementProfile_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1611,29 +1296,23 @@ func Test_PlacementProfile_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PlacementProfile_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPlacementProfile_STATUS, PlacementProfile_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPlacementProfile_STATUS)
 }
 
 // RunJSONSerializationTestForPlacementProfile_STATUS runs a test to see if a specific instance of PlacementProfile_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForPlacementProfile_STATUS(subject PlacementProfile_STATUS) string {
+func RunJSONSerializationTestForPlacementProfile_STATUS(t *rapid.T) {
+	subject := PlacementProfile_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PlacementProfile_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1642,32 +1321,29 @@ func RunJSONSerializationTestForPlacementProfile_STATUS(subject PlacementProfile
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PlacementProfile_STATUS instances for property testing - lazily instantiated by
 // PlacementProfile_STATUSGenerator()
-var placementProfile_STATUSGenerator gopter.Gen
+var placementProfile_STATUSGenerator *rapid.Generator[PlacementProfile_STATUS]
 
 // PlacementProfile_STATUSGenerator returns a generator of PlacementProfile_STATUS instances for property testing.
-func PlacementProfile_STATUSGenerator() gopter.Gen {
+func PlacementProfile_STATUSGenerator() *rapid.Generator[PlacementProfile_STATUS] {
 	if placementProfile_STATUSGenerator != nil {
 		return placementProfile_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForPlacementProfile_STATUS(generators)
-	placementProfile_STATUSGenerator = gen.Struct(reflect.TypeOf(PlacementProfile_STATUS{}), generators)
+	defaultClusterResourcePlacement := rapid.Ptr(PlacementV1ClusterResourcePlacementSpec_STATUSGenerator(), true)
+
+	placementProfile_STATUSGenerator = rapid.Custom(func(t *rapid.T) PlacementProfile_STATUS {
+		var result PlacementProfile_STATUS
+		result.DefaultClusterResourcePlacement = defaultClusterResourcePlacement.Draw(t, "DefaultClusterResourcePlacement")
+		return result
+	})
 
 	return placementProfile_STATUSGenerator
-}
-
-// AddRelatedPropertyGeneratorsForPlacementProfile_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForPlacementProfile_STATUS(gens map[string]gopter.Gen) {
-	gens["DefaultClusterResourcePlacement"] = gen.PtrOf(PlacementV1ClusterResourcePlacementSpec_STATUSGenerator())
 }
 
 func Test_PlacementV1Affinity_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1677,29 +1353,23 @@ func Test_PlacementV1Affinity_WhenSerializedToJson_DeserializesAsEqual(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PlacementV1Affinity via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPlacementV1Affinity, PlacementV1AffinityGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPlacementV1Affinity)
 }
 
 // RunJSONSerializationTestForPlacementV1Affinity runs a test to see if a specific instance of PlacementV1Affinity round trips to JSON and back losslessly
-func RunJSONSerializationTestForPlacementV1Affinity(subject PlacementV1Affinity) string {
+func RunJSONSerializationTestForPlacementV1Affinity(t *rapid.T) {
+	subject := PlacementV1AffinityGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PlacementV1Affinity
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1708,32 +1378,29 @@ func RunJSONSerializationTestForPlacementV1Affinity(subject PlacementV1Affinity)
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PlacementV1Affinity instances for property testing - lazily instantiated by
 // PlacementV1AffinityGenerator()
-var placementV1AffinityGenerator gopter.Gen
+var placementV1AffinityGenerator *rapid.Generator[PlacementV1Affinity]
 
 // PlacementV1AffinityGenerator returns a generator of PlacementV1Affinity instances for property testing.
-func PlacementV1AffinityGenerator() gopter.Gen {
+func PlacementV1AffinityGenerator() *rapid.Generator[PlacementV1Affinity] {
 	if placementV1AffinityGenerator != nil {
 		return placementV1AffinityGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForPlacementV1Affinity(generators)
-	placementV1AffinityGenerator = gen.Struct(reflect.TypeOf(PlacementV1Affinity{}), generators)
+	clusterAffinity := rapid.Ptr(PlacementV1ClusterAffinityGenerator(), true)
+
+	placementV1AffinityGenerator = rapid.Custom(func(t *rapid.T) PlacementV1Affinity {
+		var result PlacementV1Affinity
+		result.ClusterAffinity = clusterAffinity.Draw(t, "ClusterAffinity")
+		return result
+	})
 
 	return placementV1AffinityGenerator
-}
-
-// AddRelatedPropertyGeneratorsForPlacementV1Affinity is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForPlacementV1Affinity(gens map[string]gopter.Gen) {
-	gens["ClusterAffinity"] = gen.PtrOf(PlacementV1ClusterAffinityGenerator())
 }
 
 func Test_PlacementV1Affinity_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1743,29 +1410,23 @@ func Test_PlacementV1Affinity_STATUS_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PlacementV1Affinity_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPlacementV1Affinity_STATUS, PlacementV1Affinity_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPlacementV1Affinity_STATUS)
 }
 
 // RunJSONSerializationTestForPlacementV1Affinity_STATUS runs a test to see if a specific instance of PlacementV1Affinity_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForPlacementV1Affinity_STATUS(subject PlacementV1Affinity_STATUS) string {
+func RunJSONSerializationTestForPlacementV1Affinity_STATUS(t *rapid.T) {
+	subject := PlacementV1Affinity_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PlacementV1Affinity_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1774,32 +1435,29 @@ func RunJSONSerializationTestForPlacementV1Affinity_STATUS(subject PlacementV1Af
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PlacementV1Affinity_STATUS instances for property testing - lazily instantiated by
 // PlacementV1Affinity_STATUSGenerator()
-var placementV1Affinity_STATUSGenerator gopter.Gen
+var placementV1Affinity_STATUSGenerator *rapid.Generator[PlacementV1Affinity_STATUS]
 
 // PlacementV1Affinity_STATUSGenerator returns a generator of PlacementV1Affinity_STATUS instances for property testing.
-func PlacementV1Affinity_STATUSGenerator() gopter.Gen {
+func PlacementV1Affinity_STATUSGenerator() *rapid.Generator[PlacementV1Affinity_STATUS] {
 	if placementV1Affinity_STATUSGenerator != nil {
 		return placementV1Affinity_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForPlacementV1Affinity_STATUS(generators)
-	placementV1Affinity_STATUSGenerator = gen.Struct(reflect.TypeOf(PlacementV1Affinity_STATUS{}), generators)
+	clusterAffinity := rapid.Ptr(PlacementV1ClusterAffinity_STATUSGenerator(), true)
+
+	placementV1Affinity_STATUSGenerator = rapid.Custom(func(t *rapid.T) PlacementV1Affinity_STATUS {
+		var result PlacementV1Affinity_STATUS
+		result.ClusterAffinity = clusterAffinity.Draw(t, "ClusterAffinity")
+		return result
+	})
 
 	return placementV1Affinity_STATUSGenerator
-}
-
-// AddRelatedPropertyGeneratorsForPlacementV1Affinity_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForPlacementV1Affinity_STATUS(gens map[string]gopter.Gen) {
-	gens["ClusterAffinity"] = gen.PtrOf(PlacementV1ClusterAffinity_STATUSGenerator())
 }
 
 func Test_PlacementV1ClusterAffinity_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1809,29 +1467,23 @@ func Test_PlacementV1ClusterAffinity_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PlacementV1ClusterAffinity via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPlacementV1ClusterAffinity, PlacementV1ClusterAffinityGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPlacementV1ClusterAffinity)
 }
 
 // RunJSONSerializationTestForPlacementV1ClusterAffinity runs a test to see if a specific instance of PlacementV1ClusterAffinity round trips to JSON and back losslessly
-func RunJSONSerializationTestForPlacementV1ClusterAffinity(subject PlacementV1ClusterAffinity) string {
+func RunJSONSerializationTestForPlacementV1ClusterAffinity(t *rapid.T) {
+	subject := PlacementV1ClusterAffinityGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PlacementV1ClusterAffinity
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1840,32 +1492,29 @@ func RunJSONSerializationTestForPlacementV1ClusterAffinity(subject PlacementV1Cl
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PlacementV1ClusterAffinity instances for property testing - lazily instantiated by
 // PlacementV1ClusterAffinityGenerator()
-var placementV1ClusterAffinityGenerator gopter.Gen
+var placementV1ClusterAffinityGenerator *rapid.Generator[PlacementV1ClusterAffinity]
 
 // PlacementV1ClusterAffinityGenerator returns a generator of PlacementV1ClusterAffinity instances for property testing.
-func PlacementV1ClusterAffinityGenerator() gopter.Gen {
+func PlacementV1ClusterAffinityGenerator() *rapid.Generator[PlacementV1ClusterAffinity] {
 	if placementV1ClusterAffinityGenerator != nil {
 		return placementV1ClusterAffinityGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForPlacementV1ClusterAffinity(generators)
-	placementV1ClusterAffinityGenerator = gen.Struct(reflect.TypeOf(PlacementV1ClusterAffinity{}), generators)
+	requiredDuringSchedulingIgnoredDuringExecution := rapid.Ptr(PlacementV1ClusterSelectorGenerator(), true)
+
+	placementV1ClusterAffinityGenerator = rapid.Custom(func(t *rapid.T) PlacementV1ClusterAffinity {
+		var result PlacementV1ClusterAffinity
+		result.RequiredDuringSchedulingIgnoredDuringExecution = requiredDuringSchedulingIgnoredDuringExecution.Draw(t, "RequiredDuringSchedulingIgnoredDuringExecution")
+		return result
+	})
 
 	return placementV1ClusterAffinityGenerator
-}
-
-// AddRelatedPropertyGeneratorsForPlacementV1ClusterAffinity is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForPlacementV1ClusterAffinity(gens map[string]gopter.Gen) {
-	gens["RequiredDuringSchedulingIgnoredDuringExecution"] = gen.PtrOf(PlacementV1ClusterSelectorGenerator())
 }
 
 func Test_PlacementV1ClusterAffinity_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1875,29 +1524,23 @@ func Test_PlacementV1ClusterAffinity_STATUS_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PlacementV1ClusterAffinity_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPlacementV1ClusterAffinity_STATUS, PlacementV1ClusterAffinity_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPlacementV1ClusterAffinity_STATUS)
 }
 
 // RunJSONSerializationTestForPlacementV1ClusterAffinity_STATUS runs a test to see if a specific instance of PlacementV1ClusterAffinity_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForPlacementV1ClusterAffinity_STATUS(subject PlacementV1ClusterAffinity_STATUS) string {
+func RunJSONSerializationTestForPlacementV1ClusterAffinity_STATUS(t *rapid.T) {
+	subject := PlacementV1ClusterAffinity_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PlacementV1ClusterAffinity_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1906,32 +1549,29 @@ func RunJSONSerializationTestForPlacementV1ClusterAffinity_STATUS(subject Placem
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PlacementV1ClusterAffinity_STATUS instances for property testing - lazily instantiated by
 // PlacementV1ClusterAffinity_STATUSGenerator()
-var placementV1ClusterAffinity_STATUSGenerator gopter.Gen
+var placementV1ClusterAffinity_STATUSGenerator *rapid.Generator[PlacementV1ClusterAffinity_STATUS]
 
 // PlacementV1ClusterAffinity_STATUSGenerator returns a generator of PlacementV1ClusterAffinity_STATUS instances for property testing.
-func PlacementV1ClusterAffinity_STATUSGenerator() gopter.Gen {
+func PlacementV1ClusterAffinity_STATUSGenerator() *rapid.Generator[PlacementV1ClusterAffinity_STATUS] {
 	if placementV1ClusterAffinity_STATUSGenerator != nil {
 		return placementV1ClusterAffinity_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForPlacementV1ClusterAffinity_STATUS(generators)
-	placementV1ClusterAffinity_STATUSGenerator = gen.Struct(reflect.TypeOf(PlacementV1ClusterAffinity_STATUS{}), generators)
+	requiredDuringSchedulingIgnoredDuringExecution := rapid.Ptr(PlacementV1ClusterSelector_STATUSGenerator(), true)
+
+	placementV1ClusterAffinity_STATUSGenerator = rapid.Custom(func(t *rapid.T) PlacementV1ClusterAffinity_STATUS {
+		var result PlacementV1ClusterAffinity_STATUS
+		result.RequiredDuringSchedulingIgnoredDuringExecution = requiredDuringSchedulingIgnoredDuringExecution.Draw(t, "RequiredDuringSchedulingIgnoredDuringExecution")
+		return result
+	})
 
 	return placementV1ClusterAffinity_STATUSGenerator
-}
-
-// AddRelatedPropertyGeneratorsForPlacementV1ClusterAffinity_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForPlacementV1ClusterAffinity_STATUS(gens map[string]gopter.Gen) {
-	gens["RequiredDuringSchedulingIgnoredDuringExecution"] = gen.PtrOf(PlacementV1ClusterSelector_STATUSGenerator())
 }
 
 func Test_PlacementV1ClusterResourcePlacementSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1941,29 +1581,23 @@ func Test_PlacementV1ClusterResourcePlacementSpec_WhenSerializedToJson_Deseriali
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PlacementV1ClusterResourcePlacementSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPlacementV1ClusterResourcePlacementSpec, PlacementV1ClusterResourcePlacementSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPlacementV1ClusterResourcePlacementSpec)
 }
 
 // RunJSONSerializationTestForPlacementV1ClusterResourcePlacementSpec runs a test to see if a specific instance of PlacementV1ClusterResourcePlacementSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForPlacementV1ClusterResourcePlacementSpec(subject PlacementV1ClusterResourcePlacementSpec) string {
+func RunJSONSerializationTestForPlacementV1ClusterResourcePlacementSpec(t *rapid.T) {
+	subject := PlacementV1ClusterResourcePlacementSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PlacementV1ClusterResourcePlacementSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1972,32 +1606,29 @@ func RunJSONSerializationTestForPlacementV1ClusterResourcePlacementSpec(subject 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PlacementV1ClusterResourcePlacementSpec instances for property testing - lazily instantiated by
 // PlacementV1ClusterResourcePlacementSpecGenerator()
-var placementV1ClusterResourcePlacementSpecGenerator gopter.Gen
+var placementV1ClusterResourcePlacementSpecGenerator *rapid.Generator[PlacementV1ClusterResourcePlacementSpec]
 
 // PlacementV1ClusterResourcePlacementSpecGenerator returns a generator of PlacementV1ClusterResourcePlacementSpec instances for property testing.
-func PlacementV1ClusterResourcePlacementSpecGenerator() gopter.Gen {
+func PlacementV1ClusterResourcePlacementSpecGenerator() *rapid.Generator[PlacementV1ClusterResourcePlacementSpec] {
 	if placementV1ClusterResourcePlacementSpecGenerator != nil {
 		return placementV1ClusterResourcePlacementSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForPlacementV1ClusterResourcePlacementSpec(generators)
-	placementV1ClusterResourcePlacementSpecGenerator = gen.Struct(reflect.TypeOf(PlacementV1ClusterResourcePlacementSpec{}), generators)
+	policy := rapid.Ptr(PlacementV1PlacementPolicyGenerator(), true)
+
+	placementV1ClusterResourcePlacementSpecGenerator = rapid.Custom(func(t *rapid.T) PlacementV1ClusterResourcePlacementSpec {
+		var result PlacementV1ClusterResourcePlacementSpec
+		result.Policy = policy.Draw(t, "Policy")
+		return result
+	})
 
 	return placementV1ClusterResourcePlacementSpecGenerator
-}
-
-// AddRelatedPropertyGeneratorsForPlacementV1ClusterResourcePlacementSpec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForPlacementV1ClusterResourcePlacementSpec(gens map[string]gopter.Gen) {
-	gens["Policy"] = gen.PtrOf(PlacementV1PlacementPolicyGenerator())
 }
 
 func Test_PlacementV1ClusterResourcePlacementSpec_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2007,29 +1638,23 @@ func Test_PlacementV1ClusterResourcePlacementSpec_STATUS_WhenSerializedToJson_De
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PlacementV1ClusterResourcePlacementSpec_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPlacementV1ClusterResourcePlacementSpec_STATUS, PlacementV1ClusterResourcePlacementSpec_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPlacementV1ClusterResourcePlacementSpec_STATUS)
 }
 
 // RunJSONSerializationTestForPlacementV1ClusterResourcePlacementSpec_STATUS runs a test to see if a specific instance of PlacementV1ClusterResourcePlacementSpec_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForPlacementV1ClusterResourcePlacementSpec_STATUS(subject PlacementV1ClusterResourcePlacementSpec_STATUS) string {
+func RunJSONSerializationTestForPlacementV1ClusterResourcePlacementSpec_STATUS(t *rapid.T) {
+	subject := PlacementV1ClusterResourcePlacementSpec_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PlacementV1ClusterResourcePlacementSpec_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2038,32 +1663,29 @@ func RunJSONSerializationTestForPlacementV1ClusterResourcePlacementSpec_STATUS(s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PlacementV1ClusterResourcePlacementSpec_STATUS instances for property testing - lazily instantiated by
 // PlacementV1ClusterResourcePlacementSpec_STATUSGenerator()
-var placementV1ClusterResourcePlacementSpec_STATUSGenerator gopter.Gen
+var placementV1ClusterResourcePlacementSpec_STATUSGenerator *rapid.Generator[PlacementV1ClusterResourcePlacementSpec_STATUS]
 
 // PlacementV1ClusterResourcePlacementSpec_STATUSGenerator returns a generator of PlacementV1ClusterResourcePlacementSpec_STATUS instances for property testing.
-func PlacementV1ClusterResourcePlacementSpec_STATUSGenerator() gopter.Gen {
+func PlacementV1ClusterResourcePlacementSpec_STATUSGenerator() *rapid.Generator[PlacementV1ClusterResourcePlacementSpec_STATUS] {
 	if placementV1ClusterResourcePlacementSpec_STATUSGenerator != nil {
 		return placementV1ClusterResourcePlacementSpec_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForPlacementV1ClusterResourcePlacementSpec_STATUS(generators)
-	placementV1ClusterResourcePlacementSpec_STATUSGenerator = gen.Struct(reflect.TypeOf(PlacementV1ClusterResourcePlacementSpec_STATUS{}), generators)
+	policy := rapid.Ptr(PlacementV1PlacementPolicy_STATUSGenerator(), true)
+
+	placementV1ClusterResourcePlacementSpec_STATUSGenerator = rapid.Custom(func(t *rapid.T) PlacementV1ClusterResourcePlacementSpec_STATUS {
+		var result PlacementV1ClusterResourcePlacementSpec_STATUS
+		result.Policy = policy.Draw(t, "Policy")
+		return result
+	})
 
 	return placementV1ClusterResourcePlacementSpec_STATUSGenerator
-}
-
-// AddRelatedPropertyGeneratorsForPlacementV1ClusterResourcePlacementSpec_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForPlacementV1ClusterResourcePlacementSpec_STATUS(gens map[string]gopter.Gen) {
-	gens["Policy"] = gen.PtrOf(PlacementV1PlacementPolicy_STATUSGenerator())
 }
 
 func Test_PlacementV1ClusterSelector_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2073,29 +1695,23 @@ func Test_PlacementV1ClusterSelector_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PlacementV1ClusterSelector via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPlacementV1ClusterSelector, PlacementV1ClusterSelectorGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPlacementV1ClusterSelector)
 }
 
 // RunJSONSerializationTestForPlacementV1ClusterSelector runs a test to see if a specific instance of PlacementV1ClusterSelector round trips to JSON and back losslessly
-func RunJSONSerializationTestForPlacementV1ClusterSelector(subject PlacementV1ClusterSelector) string {
+func RunJSONSerializationTestForPlacementV1ClusterSelector(t *rapid.T) {
+	subject := PlacementV1ClusterSelectorGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PlacementV1ClusterSelector
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2104,32 +1720,29 @@ func RunJSONSerializationTestForPlacementV1ClusterSelector(subject PlacementV1Cl
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PlacementV1ClusterSelector instances for property testing - lazily instantiated by
 // PlacementV1ClusterSelectorGenerator()
-var placementV1ClusterSelectorGenerator gopter.Gen
+var placementV1ClusterSelectorGenerator *rapid.Generator[PlacementV1ClusterSelector]
 
 // PlacementV1ClusterSelectorGenerator returns a generator of PlacementV1ClusterSelector instances for property testing.
-func PlacementV1ClusterSelectorGenerator() gopter.Gen {
+func PlacementV1ClusterSelectorGenerator() *rapid.Generator[PlacementV1ClusterSelector] {
 	if placementV1ClusterSelectorGenerator != nil {
 		return placementV1ClusterSelectorGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForPlacementV1ClusterSelector(generators)
-	placementV1ClusterSelectorGenerator = gen.Struct(reflect.TypeOf(PlacementV1ClusterSelector{}), generators)
+	clusterSelectorTerms := rapid.SliceOf(PlacementV1ClusterSelectorTermGenerator())
+
+	placementV1ClusterSelectorGenerator = rapid.Custom(func(t *rapid.T) PlacementV1ClusterSelector {
+		var result PlacementV1ClusterSelector
+		result.ClusterSelectorTerms = clusterSelectorTerms.Draw(t, "ClusterSelectorTerms")
+		return result
+	})
 
 	return placementV1ClusterSelectorGenerator
-}
-
-// AddRelatedPropertyGeneratorsForPlacementV1ClusterSelector is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForPlacementV1ClusterSelector(gens map[string]gopter.Gen) {
-	gens["ClusterSelectorTerms"] = gen.SliceOf(PlacementV1ClusterSelectorTermGenerator())
 }
 
 func Test_PlacementV1ClusterSelectorTerm_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2139,29 +1752,23 @@ func Test_PlacementV1ClusterSelectorTerm_WhenSerializedToJson_DeserializesAsEqua
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PlacementV1ClusterSelectorTerm via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPlacementV1ClusterSelectorTerm, PlacementV1ClusterSelectorTermGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPlacementV1ClusterSelectorTerm)
 }
 
 // RunJSONSerializationTestForPlacementV1ClusterSelectorTerm runs a test to see if a specific instance of PlacementV1ClusterSelectorTerm round trips to JSON and back losslessly
-func RunJSONSerializationTestForPlacementV1ClusterSelectorTerm(subject PlacementV1ClusterSelectorTerm) string {
+func RunJSONSerializationTestForPlacementV1ClusterSelectorTerm(t *rapid.T) {
+	subject := PlacementV1ClusterSelectorTermGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PlacementV1ClusterSelectorTerm
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2170,33 +1777,31 @@ func RunJSONSerializationTestForPlacementV1ClusterSelectorTerm(subject Placement
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PlacementV1ClusterSelectorTerm instances for property testing - lazily instantiated by
 // PlacementV1ClusterSelectorTermGenerator()
-var placementV1ClusterSelectorTermGenerator gopter.Gen
+var placementV1ClusterSelectorTermGenerator *rapid.Generator[PlacementV1ClusterSelectorTerm]
 
 // PlacementV1ClusterSelectorTermGenerator returns a generator of PlacementV1ClusterSelectorTerm instances for property testing.
-func PlacementV1ClusterSelectorTermGenerator() gopter.Gen {
+func PlacementV1ClusterSelectorTermGenerator() *rapid.Generator[PlacementV1ClusterSelectorTerm] {
 	if placementV1ClusterSelectorTermGenerator != nil {
 		return placementV1ClusterSelectorTermGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForPlacementV1ClusterSelectorTerm(generators)
-	placementV1ClusterSelectorTermGenerator = gen.Struct(reflect.TypeOf(PlacementV1ClusterSelectorTerm{}), generators)
+	labelSelector := rapid.Ptr(MetaV1LabelSelectorGenerator(), true)
+	propertySelector := rapid.Ptr(PlacementV1PropertySelectorGenerator(), true)
+
+	placementV1ClusterSelectorTermGenerator = rapid.Custom(func(t *rapid.T) PlacementV1ClusterSelectorTerm {
+		var result PlacementV1ClusterSelectorTerm
+		result.LabelSelector = labelSelector.Draw(t, "LabelSelector")
+		result.PropertySelector = propertySelector.Draw(t, "PropertySelector")
+		return result
+	})
 
 	return placementV1ClusterSelectorTermGenerator
-}
-
-// AddRelatedPropertyGeneratorsForPlacementV1ClusterSelectorTerm is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForPlacementV1ClusterSelectorTerm(gens map[string]gopter.Gen) {
-	gens["LabelSelector"] = gen.PtrOf(MetaV1LabelSelectorGenerator())
-	gens["PropertySelector"] = gen.PtrOf(PlacementV1PropertySelectorGenerator())
 }
 
 func Test_PlacementV1ClusterSelectorTerm_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2206,29 +1811,23 @@ func Test_PlacementV1ClusterSelectorTerm_STATUS_WhenSerializedToJson_Deserialize
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PlacementV1ClusterSelectorTerm_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPlacementV1ClusterSelectorTerm_STATUS, PlacementV1ClusterSelectorTerm_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPlacementV1ClusterSelectorTerm_STATUS)
 }
 
 // RunJSONSerializationTestForPlacementV1ClusterSelectorTerm_STATUS runs a test to see if a specific instance of PlacementV1ClusterSelectorTerm_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForPlacementV1ClusterSelectorTerm_STATUS(subject PlacementV1ClusterSelectorTerm_STATUS) string {
+func RunJSONSerializationTestForPlacementV1ClusterSelectorTerm_STATUS(t *rapid.T) {
+	subject := PlacementV1ClusterSelectorTerm_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PlacementV1ClusterSelectorTerm_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2237,33 +1836,31 @@ func RunJSONSerializationTestForPlacementV1ClusterSelectorTerm_STATUS(subject Pl
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PlacementV1ClusterSelectorTerm_STATUS instances for property testing - lazily instantiated by
 // PlacementV1ClusterSelectorTerm_STATUSGenerator()
-var placementV1ClusterSelectorTerm_STATUSGenerator gopter.Gen
+var placementV1ClusterSelectorTerm_STATUSGenerator *rapid.Generator[PlacementV1ClusterSelectorTerm_STATUS]
 
 // PlacementV1ClusterSelectorTerm_STATUSGenerator returns a generator of PlacementV1ClusterSelectorTerm_STATUS instances for property testing.
-func PlacementV1ClusterSelectorTerm_STATUSGenerator() gopter.Gen {
+func PlacementV1ClusterSelectorTerm_STATUSGenerator() *rapid.Generator[PlacementV1ClusterSelectorTerm_STATUS] {
 	if placementV1ClusterSelectorTerm_STATUSGenerator != nil {
 		return placementV1ClusterSelectorTerm_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForPlacementV1ClusterSelectorTerm_STATUS(generators)
-	placementV1ClusterSelectorTerm_STATUSGenerator = gen.Struct(reflect.TypeOf(PlacementV1ClusterSelectorTerm_STATUS{}), generators)
+	labelSelector := rapid.Ptr(MetaV1LabelSelector_STATUSGenerator(), true)
+	propertySelector := rapid.Ptr(PlacementV1PropertySelector_STATUSGenerator(), true)
+
+	placementV1ClusterSelectorTerm_STATUSGenerator = rapid.Custom(func(t *rapid.T) PlacementV1ClusterSelectorTerm_STATUS {
+		var result PlacementV1ClusterSelectorTerm_STATUS
+		result.LabelSelector = labelSelector.Draw(t, "LabelSelector")
+		result.PropertySelector = propertySelector.Draw(t, "PropertySelector")
+		return result
+	})
 
 	return placementV1ClusterSelectorTerm_STATUSGenerator
-}
-
-// AddRelatedPropertyGeneratorsForPlacementV1ClusterSelectorTerm_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForPlacementV1ClusterSelectorTerm_STATUS(gens map[string]gopter.Gen) {
-	gens["LabelSelector"] = gen.PtrOf(MetaV1LabelSelector_STATUSGenerator())
-	gens["PropertySelector"] = gen.PtrOf(PlacementV1PropertySelector_STATUSGenerator())
 }
 
 func Test_PlacementV1ClusterSelector_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2273,29 +1870,23 @@ func Test_PlacementV1ClusterSelector_STATUS_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PlacementV1ClusterSelector_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPlacementV1ClusterSelector_STATUS, PlacementV1ClusterSelector_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPlacementV1ClusterSelector_STATUS)
 }
 
 // RunJSONSerializationTestForPlacementV1ClusterSelector_STATUS runs a test to see if a specific instance of PlacementV1ClusterSelector_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForPlacementV1ClusterSelector_STATUS(subject PlacementV1ClusterSelector_STATUS) string {
+func RunJSONSerializationTestForPlacementV1ClusterSelector_STATUS(t *rapid.T) {
+	subject := PlacementV1ClusterSelector_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PlacementV1ClusterSelector_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2304,32 +1895,29 @@ func RunJSONSerializationTestForPlacementV1ClusterSelector_STATUS(subject Placem
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PlacementV1ClusterSelector_STATUS instances for property testing - lazily instantiated by
 // PlacementV1ClusterSelector_STATUSGenerator()
-var placementV1ClusterSelector_STATUSGenerator gopter.Gen
+var placementV1ClusterSelector_STATUSGenerator *rapid.Generator[PlacementV1ClusterSelector_STATUS]
 
 // PlacementV1ClusterSelector_STATUSGenerator returns a generator of PlacementV1ClusterSelector_STATUS instances for property testing.
-func PlacementV1ClusterSelector_STATUSGenerator() gopter.Gen {
+func PlacementV1ClusterSelector_STATUSGenerator() *rapid.Generator[PlacementV1ClusterSelector_STATUS] {
 	if placementV1ClusterSelector_STATUSGenerator != nil {
 		return placementV1ClusterSelector_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForPlacementV1ClusterSelector_STATUS(generators)
-	placementV1ClusterSelector_STATUSGenerator = gen.Struct(reflect.TypeOf(PlacementV1ClusterSelector_STATUS{}), generators)
+	clusterSelectorTerms := rapid.SliceOf(PlacementV1ClusterSelectorTerm_STATUSGenerator())
+
+	placementV1ClusterSelector_STATUSGenerator = rapid.Custom(func(t *rapid.T) PlacementV1ClusterSelector_STATUS {
+		var result PlacementV1ClusterSelector_STATUS
+		result.ClusterSelectorTerms = clusterSelectorTerms.Draw(t, "ClusterSelectorTerms")
+		return result
+	})
 
 	return placementV1ClusterSelector_STATUSGenerator
-}
-
-// AddRelatedPropertyGeneratorsForPlacementV1ClusterSelector_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForPlacementV1ClusterSelector_STATUS(gens map[string]gopter.Gen) {
-	gens["ClusterSelectorTerms"] = gen.SliceOf(PlacementV1ClusterSelectorTerm_STATUSGenerator())
 }
 
 func Test_PlacementV1PlacementPolicy_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2339,29 +1927,23 @@ func Test_PlacementV1PlacementPolicy_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PlacementV1PlacementPolicy via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPlacementV1PlacementPolicy, PlacementV1PlacementPolicyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPlacementV1PlacementPolicy)
 }
 
 // RunJSONSerializationTestForPlacementV1PlacementPolicy runs a test to see if a specific instance of PlacementV1PlacementPolicy round trips to JSON and back losslessly
-func RunJSONSerializationTestForPlacementV1PlacementPolicy(subject PlacementV1PlacementPolicy) string {
+func RunJSONSerializationTestForPlacementV1PlacementPolicy(t *rapid.T) {
+	subject := PlacementV1PlacementPolicyGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PlacementV1PlacementPolicy
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2370,48 +1952,35 @@ func RunJSONSerializationTestForPlacementV1PlacementPolicy(subject PlacementV1Pl
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PlacementV1PlacementPolicy instances for property testing - lazily instantiated by
 // PlacementV1PlacementPolicyGenerator()
-var placementV1PlacementPolicyGenerator gopter.Gen
+var placementV1PlacementPolicyGenerator *rapid.Generator[PlacementV1PlacementPolicy]
 
 // PlacementV1PlacementPolicyGenerator returns a generator of PlacementV1PlacementPolicy instances for property testing.
-// We first initialize placementV1PlacementPolicyGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func PlacementV1PlacementPolicyGenerator() gopter.Gen {
+func PlacementV1PlacementPolicyGenerator() *rapid.Generator[PlacementV1PlacementPolicy] {
 	if placementV1PlacementPolicyGenerator != nil {
 		return placementV1PlacementPolicyGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPlacementV1PlacementPolicy(generators)
-	placementV1PlacementPolicyGenerator = gen.Struct(reflect.TypeOf(PlacementV1PlacementPolicy{}), generators)
+	affinity := rapid.Ptr(PlacementV1AffinityGenerator(), true)
+	clusterNames := rapid.SliceOf(rapid.String())
+	placementType := rapid.Ptr(rapid.String(), true)
+	tolerations := rapid.SliceOf(PlacementV1TolerationGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPlacementV1PlacementPolicy(generators)
-	AddRelatedPropertyGeneratorsForPlacementV1PlacementPolicy(generators)
-	placementV1PlacementPolicyGenerator = gen.Struct(reflect.TypeOf(PlacementV1PlacementPolicy{}), generators)
+	placementV1PlacementPolicyGenerator = rapid.Custom(func(t *rapid.T) PlacementV1PlacementPolicy {
+		var result PlacementV1PlacementPolicy
+		result.Affinity = affinity.Draw(t, "Affinity")
+		result.ClusterNames = clusterNames.Draw(t, "ClusterNames")
+		result.PlacementType = placementType.Draw(t, "PlacementType")
+		result.Tolerations = tolerations.Draw(t, "Tolerations")
+		return result
+	})
 
 	return placementV1PlacementPolicyGenerator
-}
-
-// AddIndependentPropertyGeneratorsForPlacementV1PlacementPolicy is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForPlacementV1PlacementPolicy(gens map[string]gopter.Gen) {
-	gens["ClusterNames"] = gen.SliceOf(gen.AlphaString())
-	gens["PlacementType"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForPlacementV1PlacementPolicy is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForPlacementV1PlacementPolicy(gens map[string]gopter.Gen) {
-	gens["Affinity"] = gen.PtrOf(PlacementV1AffinityGenerator())
-	gens["Tolerations"] = gen.SliceOf(PlacementV1TolerationGenerator())
 }
 
 func Test_PlacementV1PlacementPolicy_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2421,29 +1990,23 @@ func Test_PlacementV1PlacementPolicy_STATUS_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PlacementV1PlacementPolicy_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPlacementV1PlacementPolicy_STATUS, PlacementV1PlacementPolicy_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPlacementV1PlacementPolicy_STATUS)
 }
 
 // RunJSONSerializationTestForPlacementV1PlacementPolicy_STATUS runs a test to see if a specific instance of PlacementV1PlacementPolicy_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForPlacementV1PlacementPolicy_STATUS(subject PlacementV1PlacementPolicy_STATUS) string {
+func RunJSONSerializationTestForPlacementV1PlacementPolicy_STATUS(t *rapid.T) {
+	subject := PlacementV1PlacementPolicy_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PlacementV1PlacementPolicy_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2452,48 +2015,35 @@ func RunJSONSerializationTestForPlacementV1PlacementPolicy_STATUS(subject Placem
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PlacementV1PlacementPolicy_STATUS instances for property testing - lazily instantiated by
 // PlacementV1PlacementPolicy_STATUSGenerator()
-var placementV1PlacementPolicy_STATUSGenerator gopter.Gen
+var placementV1PlacementPolicy_STATUSGenerator *rapid.Generator[PlacementV1PlacementPolicy_STATUS]
 
 // PlacementV1PlacementPolicy_STATUSGenerator returns a generator of PlacementV1PlacementPolicy_STATUS instances for property testing.
-// We first initialize placementV1PlacementPolicy_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func PlacementV1PlacementPolicy_STATUSGenerator() gopter.Gen {
+func PlacementV1PlacementPolicy_STATUSGenerator() *rapid.Generator[PlacementV1PlacementPolicy_STATUS] {
 	if placementV1PlacementPolicy_STATUSGenerator != nil {
 		return placementV1PlacementPolicy_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPlacementV1PlacementPolicy_STATUS(generators)
-	placementV1PlacementPolicy_STATUSGenerator = gen.Struct(reflect.TypeOf(PlacementV1PlacementPolicy_STATUS{}), generators)
+	affinity := rapid.Ptr(PlacementV1Affinity_STATUSGenerator(), true)
+	clusterNames := rapid.SliceOf(rapid.String())
+	placementType := rapid.Ptr(rapid.String(), true)
+	tolerations := rapid.SliceOf(PlacementV1Toleration_STATUSGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPlacementV1PlacementPolicy_STATUS(generators)
-	AddRelatedPropertyGeneratorsForPlacementV1PlacementPolicy_STATUS(generators)
-	placementV1PlacementPolicy_STATUSGenerator = gen.Struct(reflect.TypeOf(PlacementV1PlacementPolicy_STATUS{}), generators)
+	placementV1PlacementPolicy_STATUSGenerator = rapid.Custom(func(t *rapid.T) PlacementV1PlacementPolicy_STATUS {
+		var result PlacementV1PlacementPolicy_STATUS
+		result.Affinity = affinity.Draw(t, "Affinity")
+		result.ClusterNames = clusterNames.Draw(t, "ClusterNames")
+		result.PlacementType = placementType.Draw(t, "PlacementType")
+		result.Tolerations = tolerations.Draw(t, "Tolerations")
+		return result
+	})
 
 	return placementV1PlacementPolicy_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForPlacementV1PlacementPolicy_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForPlacementV1PlacementPolicy_STATUS(gens map[string]gopter.Gen) {
-	gens["ClusterNames"] = gen.SliceOf(gen.AlphaString())
-	gens["PlacementType"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForPlacementV1PlacementPolicy_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForPlacementV1PlacementPolicy_STATUS(gens map[string]gopter.Gen) {
-	gens["Affinity"] = gen.PtrOf(PlacementV1Affinity_STATUSGenerator())
-	gens["Tolerations"] = gen.SliceOf(PlacementV1Toleration_STATUSGenerator())
 }
 
 func Test_PlacementV1PropertySelector_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2503,29 +2053,23 @@ func Test_PlacementV1PropertySelector_WhenSerializedToJson_DeserializesAsEqual(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PlacementV1PropertySelector via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPlacementV1PropertySelector, PlacementV1PropertySelectorGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPlacementV1PropertySelector)
 }
 
 // RunJSONSerializationTestForPlacementV1PropertySelector runs a test to see if a specific instance of PlacementV1PropertySelector round trips to JSON and back losslessly
-func RunJSONSerializationTestForPlacementV1PropertySelector(subject PlacementV1PropertySelector) string {
+func RunJSONSerializationTestForPlacementV1PropertySelector(t *rapid.T) {
+	subject := PlacementV1PropertySelectorGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PlacementV1PropertySelector
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2534,32 +2078,29 @@ func RunJSONSerializationTestForPlacementV1PropertySelector(subject PlacementV1P
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PlacementV1PropertySelector instances for property testing - lazily instantiated by
 // PlacementV1PropertySelectorGenerator()
-var placementV1PropertySelectorGenerator gopter.Gen
+var placementV1PropertySelectorGenerator *rapid.Generator[PlacementV1PropertySelector]
 
 // PlacementV1PropertySelectorGenerator returns a generator of PlacementV1PropertySelector instances for property testing.
-func PlacementV1PropertySelectorGenerator() gopter.Gen {
+func PlacementV1PropertySelectorGenerator() *rapid.Generator[PlacementV1PropertySelector] {
 	if placementV1PropertySelectorGenerator != nil {
 		return placementV1PropertySelectorGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForPlacementV1PropertySelector(generators)
-	placementV1PropertySelectorGenerator = gen.Struct(reflect.TypeOf(PlacementV1PropertySelector{}), generators)
+	matchExpressions := rapid.SliceOf(PlacementV1PropertySelectorRequirementGenerator())
+
+	placementV1PropertySelectorGenerator = rapid.Custom(func(t *rapid.T) PlacementV1PropertySelector {
+		var result PlacementV1PropertySelector
+		result.MatchExpressions = matchExpressions.Draw(t, "MatchExpressions")
+		return result
+	})
 
 	return placementV1PropertySelectorGenerator
-}
-
-// AddRelatedPropertyGeneratorsForPlacementV1PropertySelector is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForPlacementV1PropertySelector(gens map[string]gopter.Gen) {
-	gens["MatchExpressions"] = gen.SliceOf(PlacementV1PropertySelectorRequirementGenerator())
 }
 
 func Test_PlacementV1PropertySelectorRequirement_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2569,29 +2110,23 @@ func Test_PlacementV1PropertySelectorRequirement_WhenSerializedToJson_Deserializ
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PlacementV1PropertySelectorRequirement via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPlacementV1PropertySelectorRequirement, PlacementV1PropertySelectorRequirementGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPlacementV1PropertySelectorRequirement)
 }
 
 // RunJSONSerializationTestForPlacementV1PropertySelectorRequirement runs a test to see if a specific instance of PlacementV1PropertySelectorRequirement round trips to JSON and back losslessly
-func RunJSONSerializationTestForPlacementV1PropertySelectorRequirement(subject PlacementV1PropertySelectorRequirement) string {
+func RunJSONSerializationTestForPlacementV1PropertySelectorRequirement(t *rapid.T) {
+	subject := PlacementV1PropertySelectorRequirementGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PlacementV1PropertySelectorRequirement
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2600,34 +2135,32 @@ func RunJSONSerializationTestForPlacementV1PropertySelectorRequirement(subject P
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PlacementV1PropertySelectorRequirement instances for property testing - lazily instantiated by
 // PlacementV1PropertySelectorRequirementGenerator()
-var placementV1PropertySelectorRequirementGenerator gopter.Gen
+var placementV1PropertySelectorRequirementGenerator *rapid.Generator[PlacementV1PropertySelectorRequirement]
 
 // PlacementV1PropertySelectorRequirementGenerator returns a generator of PlacementV1PropertySelectorRequirement instances for property testing.
-func PlacementV1PropertySelectorRequirementGenerator() gopter.Gen {
+func PlacementV1PropertySelectorRequirementGenerator() *rapid.Generator[PlacementV1PropertySelectorRequirement] {
 	if placementV1PropertySelectorRequirementGenerator != nil {
 		return placementV1PropertySelectorRequirementGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPlacementV1PropertySelectorRequirement(generators)
-	placementV1PropertySelectorRequirementGenerator = gen.Struct(reflect.TypeOf(PlacementV1PropertySelectorRequirement{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	values := rapid.SliceOf(rapid.String())
+
+	placementV1PropertySelectorRequirementGenerator = rapid.Custom(func(t *rapid.T) PlacementV1PropertySelectorRequirement {
+		var result PlacementV1PropertySelectorRequirement
+		result.Name = ptrString.Draw(t, "Name")
+		result.Operator = ptrString.Draw(t, "Operator")
+		result.Values = values.Draw(t, "Values")
+		return result
+	})
 
 	return placementV1PropertySelectorRequirementGenerator
-}
-
-// AddIndependentPropertyGeneratorsForPlacementV1PropertySelectorRequirement is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForPlacementV1PropertySelectorRequirement(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Operator"] = gen.PtrOf(gen.AlphaString())
-	gens["Values"] = gen.SliceOf(gen.AlphaString())
 }
 
 func Test_PlacementV1PropertySelectorRequirement_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2637,29 +2170,23 @@ func Test_PlacementV1PropertySelectorRequirement_STATUS_WhenSerializedToJson_Des
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PlacementV1PropertySelectorRequirement_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPlacementV1PropertySelectorRequirement_STATUS, PlacementV1PropertySelectorRequirement_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPlacementV1PropertySelectorRequirement_STATUS)
 }
 
 // RunJSONSerializationTestForPlacementV1PropertySelectorRequirement_STATUS runs a test to see if a specific instance of PlacementV1PropertySelectorRequirement_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForPlacementV1PropertySelectorRequirement_STATUS(subject PlacementV1PropertySelectorRequirement_STATUS) string {
+func RunJSONSerializationTestForPlacementV1PropertySelectorRequirement_STATUS(t *rapid.T) {
+	subject := PlacementV1PropertySelectorRequirement_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PlacementV1PropertySelectorRequirement_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2668,34 +2195,32 @@ func RunJSONSerializationTestForPlacementV1PropertySelectorRequirement_STATUS(su
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PlacementV1PropertySelectorRequirement_STATUS instances for property testing - lazily instantiated by
 // PlacementV1PropertySelectorRequirement_STATUSGenerator()
-var placementV1PropertySelectorRequirement_STATUSGenerator gopter.Gen
+var placementV1PropertySelectorRequirement_STATUSGenerator *rapid.Generator[PlacementV1PropertySelectorRequirement_STATUS]
 
 // PlacementV1PropertySelectorRequirement_STATUSGenerator returns a generator of PlacementV1PropertySelectorRequirement_STATUS instances for property testing.
-func PlacementV1PropertySelectorRequirement_STATUSGenerator() gopter.Gen {
+func PlacementV1PropertySelectorRequirement_STATUSGenerator() *rapid.Generator[PlacementV1PropertySelectorRequirement_STATUS] {
 	if placementV1PropertySelectorRequirement_STATUSGenerator != nil {
 		return placementV1PropertySelectorRequirement_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPlacementV1PropertySelectorRequirement_STATUS(generators)
-	placementV1PropertySelectorRequirement_STATUSGenerator = gen.Struct(reflect.TypeOf(PlacementV1PropertySelectorRequirement_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	values := rapid.SliceOf(rapid.String())
+
+	placementV1PropertySelectorRequirement_STATUSGenerator = rapid.Custom(func(t *rapid.T) PlacementV1PropertySelectorRequirement_STATUS {
+		var result PlacementV1PropertySelectorRequirement_STATUS
+		result.Name = ptrString.Draw(t, "Name")
+		result.Operator = ptrString.Draw(t, "Operator")
+		result.Values = values.Draw(t, "Values")
+		return result
+	})
 
 	return placementV1PropertySelectorRequirement_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForPlacementV1PropertySelectorRequirement_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForPlacementV1PropertySelectorRequirement_STATUS(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Operator"] = gen.PtrOf(gen.AlphaString())
-	gens["Values"] = gen.SliceOf(gen.AlphaString())
 }
 
 func Test_PlacementV1PropertySelector_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2705,29 +2230,23 @@ func Test_PlacementV1PropertySelector_STATUS_WhenSerializedToJson_DeserializesAs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PlacementV1PropertySelector_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPlacementV1PropertySelector_STATUS, PlacementV1PropertySelector_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPlacementV1PropertySelector_STATUS)
 }
 
 // RunJSONSerializationTestForPlacementV1PropertySelector_STATUS runs a test to see if a specific instance of PlacementV1PropertySelector_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForPlacementV1PropertySelector_STATUS(subject PlacementV1PropertySelector_STATUS) string {
+func RunJSONSerializationTestForPlacementV1PropertySelector_STATUS(t *rapid.T) {
+	subject := PlacementV1PropertySelector_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PlacementV1PropertySelector_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2736,32 +2255,29 @@ func RunJSONSerializationTestForPlacementV1PropertySelector_STATUS(subject Place
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PlacementV1PropertySelector_STATUS instances for property testing - lazily instantiated by
 // PlacementV1PropertySelector_STATUSGenerator()
-var placementV1PropertySelector_STATUSGenerator gopter.Gen
+var placementV1PropertySelector_STATUSGenerator *rapid.Generator[PlacementV1PropertySelector_STATUS]
 
 // PlacementV1PropertySelector_STATUSGenerator returns a generator of PlacementV1PropertySelector_STATUS instances for property testing.
-func PlacementV1PropertySelector_STATUSGenerator() gopter.Gen {
+func PlacementV1PropertySelector_STATUSGenerator() *rapid.Generator[PlacementV1PropertySelector_STATUS] {
 	if placementV1PropertySelector_STATUSGenerator != nil {
 		return placementV1PropertySelector_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForPlacementV1PropertySelector_STATUS(generators)
-	placementV1PropertySelector_STATUSGenerator = gen.Struct(reflect.TypeOf(PlacementV1PropertySelector_STATUS{}), generators)
+	matchExpressions := rapid.SliceOf(PlacementV1PropertySelectorRequirement_STATUSGenerator())
+
+	placementV1PropertySelector_STATUSGenerator = rapid.Custom(func(t *rapid.T) PlacementV1PropertySelector_STATUS {
+		var result PlacementV1PropertySelector_STATUS
+		result.MatchExpressions = matchExpressions.Draw(t, "MatchExpressions")
+		return result
+	})
 
 	return placementV1PropertySelector_STATUSGenerator
-}
-
-// AddRelatedPropertyGeneratorsForPlacementV1PropertySelector_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForPlacementV1PropertySelector_STATUS(gens map[string]gopter.Gen) {
-	gens["MatchExpressions"] = gen.SliceOf(PlacementV1PropertySelectorRequirement_STATUSGenerator())
 }
 
 func Test_PlacementV1Toleration_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2771,29 +2287,23 @@ func Test_PlacementV1Toleration_WhenSerializedToJson_DeserializesAsEqual(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PlacementV1Toleration via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPlacementV1Toleration, PlacementV1TolerationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPlacementV1Toleration)
 }
 
 // RunJSONSerializationTestForPlacementV1Toleration runs a test to see if a specific instance of PlacementV1Toleration round trips to JSON and back losslessly
-func RunJSONSerializationTestForPlacementV1Toleration(subject PlacementV1Toleration) string {
+func RunJSONSerializationTestForPlacementV1Toleration(t *rapid.T) {
+	subject := PlacementV1TolerationGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PlacementV1Toleration
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2802,35 +2312,32 @@ func RunJSONSerializationTestForPlacementV1Toleration(subject PlacementV1Tolerat
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PlacementV1Toleration instances for property testing - lazily instantiated by
 // PlacementV1TolerationGenerator()
-var placementV1TolerationGenerator gopter.Gen
+var placementV1TolerationGenerator *rapid.Generator[PlacementV1Toleration]
 
 // PlacementV1TolerationGenerator returns a generator of PlacementV1Toleration instances for property testing.
-func PlacementV1TolerationGenerator() gopter.Gen {
+func PlacementV1TolerationGenerator() *rapid.Generator[PlacementV1Toleration] {
 	if placementV1TolerationGenerator != nil {
 		return placementV1TolerationGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPlacementV1Toleration(generators)
-	placementV1TolerationGenerator = gen.Struct(reflect.TypeOf(PlacementV1Toleration{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	placementV1TolerationGenerator = rapid.Custom(func(t *rapid.T) PlacementV1Toleration {
+		var result PlacementV1Toleration
+		result.Effect = ptrString.Draw(t, "Effect")
+		result.Key = ptrString.Draw(t, "Key")
+		result.Operator = ptrString.Draw(t, "Operator")
+		result.Value = ptrString.Draw(t, "Value")
+		return result
+	})
 
 	return placementV1TolerationGenerator
-}
-
-// AddIndependentPropertyGeneratorsForPlacementV1Toleration is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForPlacementV1Toleration(gens map[string]gopter.Gen) {
-	gens["Effect"] = gen.PtrOf(gen.AlphaString())
-	gens["Key"] = gen.PtrOf(gen.AlphaString())
-	gens["Operator"] = gen.PtrOf(gen.AlphaString())
-	gens["Value"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_PlacementV1Toleration_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2840,29 +2347,23 @@ func Test_PlacementV1Toleration_STATUS_WhenSerializedToJson_DeserializesAsEqual(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PlacementV1Toleration_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPlacementV1Toleration_STATUS, PlacementV1Toleration_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPlacementV1Toleration_STATUS)
 }
 
 // RunJSONSerializationTestForPlacementV1Toleration_STATUS runs a test to see if a specific instance of PlacementV1Toleration_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForPlacementV1Toleration_STATUS(subject PlacementV1Toleration_STATUS) string {
+func RunJSONSerializationTestForPlacementV1Toleration_STATUS(t *rapid.T) {
+	subject := PlacementV1Toleration_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PlacementV1Toleration_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2871,35 +2372,32 @@ func RunJSONSerializationTestForPlacementV1Toleration_STATUS(subject PlacementV1
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PlacementV1Toleration_STATUS instances for property testing - lazily instantiated by
 // PlacementV1Toleration_STATUSGenerator()
-var placementV1Toleration_STATUSGenerator gopter.Gen
+var placementV1Toleration_STATUSGenerator *rapid.Generator[PlacementV1Toleration_STATUS]
 
 // PlacementV1Toleration_STATUSGenerator returns a generator of PlacementV1Toleration_STATUS instances for property testing.
-func PlacementV1Toleration_STATUSGenerator() gopter.Gen {
+func PlacementV1Toleration_STATUSGenerator() *rapid.Generator[PlacementV1Toleration_STATUS] {
 	if placementV1Toleration_STATUSGenerator != nil {
 		return placementV1Toleration_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPlacementV1Toleration_STATUS(generators)
-	placementV1Toleration_STATUSGenerator = gen.Struct(reflect.TypeOf(PlacementV1Toleration_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	placementV1Toleration_STATUSGenerator = rapid.Custom(func(t *rapid.T) PlacementV1Toleration_STATUS {
+		var result PlacementV1Toleration_STATUS
+		result.Effect = ptrString.Draw(t, "Effect")
+		result.Key = ptrString.Draw(t, "Key")
+		result.Operator = ptrString.Draw(t, "Operator")
+		result.Value = ptrString.Draw(t, "Value")
+		return result
+	})
 
 	return placementV1Toleration_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForPlacementV1Toleration_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForPlacementV1Toleration_STATUS(gens map[string]gopter.Gen) {
-	gens["Effect"] = gen.PtrOf(gen.AlphaString())
-	gens["Key"] = gen.PtrOf(gen.AlphaString())
-	gens["Operator"] = gen.PtrOf(gen.AlphaString())
-	gens["Value"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_PropagationPolicy_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2909,29 +2407,23 @@ func Test_PropagationPolicy_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PropagationPolicy via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPropagationPolicy, PropagationPolicyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPropagationPolicy)
 }
 
 // RunJSONSerializationTestForPropagationPolicy runs a test to see if a specific instance of PropagationPolicy round trips to JSON and back losslessly
-func RunJSONSerializationTestForPropagationPolicy(subject PropagationPolicy) string {
+func RunJSONSerializationTestForPropagationPolicy(t *rapid.T) {
+	subject := PropagationPolicyGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PropagationPolicy
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2940,45 +2432,30 @@ func RunJSONSerializationTestForPropagationPolicy(subject PropagationPolicy) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PropagationPolicy instances for property testing - lazily instantiated by PropagationPolicyGenerator()
-var propagationPolicyGenerator gopter.Gen
+var propagationPolicyGenerator *rapid.Generator[PropagationPolicy]
 
 // PropagationPolicyGenerator returns a generator of PropagationPolicy instances for property testing.
-// We first initialize propagationPolicyGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func PropagationPolicyGenerator() gopter.Gen {
+func PropagationPolicyGenerator() *rapid.Generator[PropagationPolicy] {
 	if propagationPolicyGenerator != nil {
 		return propagationPolicyGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPropagationPolicy(generators)
-	propagationPolicyGenerator = gen.Struct(reflect.TypeOf(PropagationPolicy{}), generators)
+	placementProfile := rapid.Ptr(PlacementProfileGenerator(), true)
+	typeVar := rapid.Ptr(rapid.String(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPropagationPolicy(generators)
-	AddRelatedPropertyGeneratorsForPropagationPolicy(generators)
-	propagationPolicyGenerator = gen.Struct(reflect.TypeOf(PropagationPolicy{}), generators)
+	propagationPolicyGenerator = rapid.Custom(func(t *rapid.T) PropagationPolicy {
+		var result PropagationPolicy
+		result.PlacementProfile = placementProfile.Draw(t, "PlacementProfile")
+		result.Type = typeVar.Draw(t, "Type")
+		return result
+	})
 
 	return propagationPolicyGenerator
-}
-
-// AddIndependentPropertyGeneratorsForPropagationPolicy is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForPropagationPolicy(gens map[string]gopter.Gen) {
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForPropagationPolicy is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForPropagationPolicy(gens map[string]gopter.Gen) {
-	gens["PlacementProfile"] = gen.PtrOf(PlacementProfileGenerator())
 }
 
 func Test_PropagationPolicy_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2988,29 +2465,23 @@ func Test_PropagationPolicy_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PropagationPolicy_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPropagationPolicy_STATUS, PropagationPolicy_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPropagationPolicy_STATUS)
 }
 
 // RunJSONSerializationTestForPropagationPolicy_STATUS runs a test to see if a specific instance of PropagationPolicy_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForPropagationPolicy_STATUS(subject PropagationPolicy_STATUS) string {
+func RunJSONSerializationTestForPropagationPolicy_STATUS(t *rapid.T) {
+	subject := PropagationPolicy_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PropagationPolicy_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -3019,46 +2490,31 @@ func RunJSONSerializationTestForPropagationPolicy_STATUS(subject PropagationPoli
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PropagationPolicy_STATUS instances for property testing - lazily instantiated by
 // PropagationPolicy_STATUSGenerator()
-var propagationPolicy_STATUSGenerator gopter.Gen
+var propagationPolicy_STATUSGenerator *rapid.Generator[PropagationPolicy_STATUS]
 
 // PropagationPolicy_STATUSGenerator returns a generator of PropagationPolicy_STATUS instances for property testing.
-// We first initialize propagationPolicy_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func PropagationPolicy_STATUSGenerator() gopter.Gen {
+func PropagationPolicy_STATUSGenerator() *rapid.Generator[PropagationPolicy_STATUS] {
 	if propagationPolicy_STATUSGenerator != nil {
 		return propagationPolicy_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPropagationPolicy_STATUS(generators)
-	propagationPolicy_STATUSGenerator = gen.Struct(reflect.TypeOf(PropagationPolicy_STATUS{}), generators)
+	placementProfile := rapid.Ptr(PlacementProfile_STATUSGenerator(), true)
+	typeVar := rapid.Ptr(rapid.String(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPropagationPolicy_STATUS(generators)
-	AddRelatedPropertyGeneratorsForPropagationPolicy_STATUS(generators)
-	propagationPolicy_STATUSGenerator = gen.Struct(reflect.TypeOf(PropagationPolicy_STATUS{}), generators)
+	propagationPolicy_STATUSGenerator = rapid.Custom(func(t *rapid.T) PropagationPolicy_STATUS {
+		var result PropagationPolicy_STATUS
+		result.PlacementProfile = placementProfile.Draw(t, "PlacementProfile")
+		result.Type = typeVar.Draw(t, "Type")
+		return result
+	})
 
 	return propagationPolicy_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForPropagationPolicy_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForPropagationPolicy_STATUS(gens map[string]gopter.Gen) {
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForPropagationPolicy_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForPropagationPolicy_STATUS(gens map[string]gopter.Gen) {
-	gens["PlacementProfile"] = gen.PtrOf(PlacementProfile_STATUSGenerator())
 }
 
 func Test_SystemData_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -3068,29 +2524,23 @@ func Test_SystemData_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SystemData_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSystemData_STATUS, SystemData_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSystemData_STATUS)
 }
 
 // RunJSONSerializationTestForSystemData_STATUS runs a test to see if a specific instance of SystemData_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForSystemData_STATUS(subject SystemData_STATUS) string {
+func RunJSONSerializationTestForSystemData_STATUS(t *rapid.T) {
+	subject := SystemData_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SystemData_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -3099,34 +2549,31 @@ func RunJSONSerializationTestForSystemData_STATUS(subject SystemData_STATUS) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SystemData_STATUS instances for property testing - lazily instantiated by SystemData_STATUSGenerator()
-var systemData_STATUSGenerator gopter.Gen
+var systemData_STATUSGenerator *rapid.Generator[SystemData_STATUS]
 
 // SystemData_STATUSGenerator returns a generator of SystemData_STATUS instances for property testing.
-func SystemData_STATUSGenerator() gopter.Gen {
+func SystemData_STATUSGenerator() *rapid.Generator[SystemData_STATUS] {
 	if systemData_STATUSGenerator != nil {
 		return systemData_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSystemData_STATUS(generators)
-	systemData_STATUSGenerator = gen.Struct(reflect.TypeOf(SystemData_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	systemData_STATUSGenerator = rapid.Custom(func(t *rapid.T) SystemData_STATUS {
+		var result SystemData_STATUS
+		result.CreatedAt = ptrString.Draw(t, "CreatedAt")
+		result.CreatedBy = ptrString.Draw(t, "CreatedBy")
+		result.CreatedByType = ptrString.Draw(t, "CreatedByType")
+		result.LastModifiedAt = ptrString.Draw(t, "LastModifiedAt")
+		result.LastModifiedBy = ptrString.Draw(t, "LastModifiedBy")
+		result.LastModifiedByType = ptrString.Draw(t, "LastModifiedByType")
+		return result
+	})
 
 	return systemData_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSystemData_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSystemData_STATUS(gens map[string]gopter.Gen) {
-	gens["CreatedAt"] = gen.PtrOf(gen.AlphaString())
-	gens["CreatedBy"] = gen.PtrOf(gen.AlphaString())
-	gens["CreatedByType"] = gen.PtrOf(gen.AlphaString())
-	gens["LastModifiedAt"] = gen.PtrOf(gen.AlphaString())
-	gens["LastModifiedBy"] = gen.PtrOf(gen.AlphaString())
-	gens["LastModifiedByType"] = gen.PtrOf(gen.AlphaString())
 }

@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ServiceApisTool_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceApisTool_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceApisTool_STATUS, ServiceApisTool_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceApisTool_STATUS)
 }
 
 // RunJSONSerializationTestForServiceApisTool_STATUS runs a test to see if a specific instance of ServiceApisTool_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceApisTool_STATUS(subject ServiceApisTool_STATUS) string {
+func RunJSONSerializationTestForServiceApisTool_STATUS(t *rapid.T) {
+	subject := ServiceApisTool_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceApisTool_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,49 +45,35 @@ func RunJSONSerializationTestForServiceApisTool_STATUS(subject ServiceApisTool_S
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceApisTool_STATUS instances for property testing - lazily instantiated by
 // ServiceApisTool_STATUSGenerator()
-var serviceApisTool_STATUSGenerator gopter.Gen
+var serviceApisTool_STATUSGenerator *rapid.Generator[ServiceApisTool_STATUS]
 
 // ServiceApisTool_STATUSGenerator returns a generator of ServiceApisTool_STATUS instances for property testing.
-// We first initialize serviceApisTool_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServiceApisTool_STATUSGenerator() gopter.Gen {
+func ServiceApisTool_STATUSGenerator() *rapid.Generator[ServiceApisTool_STATUS] {
 	if serviceApisTool_STATUSGenerator != nil {
 		return serviceApisTool_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceApisTool_STATUS(generators)
-	serviceApisTool_STATUSGenerator = gen.Struct(reflect.TypeOf(ServiceApisTool_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(ToolContractProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceApisTool_STATUS(generators)
-	AddRelatedPropertyGeneratorsForServiceApisTool_STATUS(generators)
-	serviceApisTool_STATUSGenerator = gen.Struct(reflect.TypeOf(ServiceApisTool_STATUS{}), generators)
+	serviceApisTool_STATUSGenerator = rapid.Custom(func(t *rapid.T) ServiceApisTool_STATUS {
+		var result ServiceApisTool_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return serviceApisTool_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServiceApisTool_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServiceApisTool_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForServiceApisTool_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServiceApisTool_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(ToolContractProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }
 
 func Test_ToolContractProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -107,29 +83,23 @@ func Test_ToolContractProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ToolContractProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForToolContractProperties_STATUS, ToolContractProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForToolContractProperties_STATUS)
 }
 
 // RunJSONSerializationTestForToolContractProperties_STATUS runs a test to see if a specific instance of ToolContractProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForToolContractProperties_STATUS(subject ToolContractProperties_STATUS) string {
+func RunJSONSerializationTestForToolContractProperties_STATUS(t *rapid.T) {
+	subject := ToolContractProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ToolContractProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -138,32 +108,29 @@ func RunJSONSerializationTestForToolContractProperties_STATUS(subject ToolContra
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ToolContractProperties_STATUS instances for property testing - lazily instantiated by
 // ToolContractProperties_STATUSGenerator()
-var toolContractProperties_STATUSGenerator gopter.Gen
+var toolContractProperties_STATUSGenerator *rapid.Generator[ToolContractProperties_STATUS]
 
 // ToolContractProperties_STATUSGenerator returns a generator of ToolContractProperties_STATUS instances for property testing.
-func ToolContractProperties_STATUSGenerator() gopter.Gen {
+func ToolContractProperties_STATUSGenerator() *rapid.Generator[ToolContractProperties_STATUS] {
 	if toolContractProperties_STATUSGenerator != nil {
 		return toolContractProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForToolContractProperties_STATUS(generators)
-	toolContractProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(ToolContractProperties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	toolContractProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) ToolContractProperties_STATUS {
+		var result ToolContractProperties_STATUS
+		result.Description = ptrString.Draw(t, "Description")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.OperationId = ptrString.Draw(t, "OperationId")
+		return result
+	})
 
 	return toolContractProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForToolContractProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForToolContractProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["DisplayName"] = gen.PtrOf(gen.AlphaString())
-	gens["OperationId"] = gen.PtrOf(gen.AlphaString())
 }

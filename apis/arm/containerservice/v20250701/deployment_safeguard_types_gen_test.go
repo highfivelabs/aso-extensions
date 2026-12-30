@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/containerservice/v20250701/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_DeploymentSafeguard_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of DeploymentSafeguard round trips to the hub storage version and back losslessly
 func Test_DeploymentSafeguard_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_DeploymentSafeguard_WhenConvertedToHub_RoundTripsWithoutLoss(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from DeploymentSafeguard to hub returns original",
-		prop.ForAll(RunResourceConversionTestForDeploymentSafeguard, DeploymentSafeguardGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := DeploymentSafeguardGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.DeploymentSafeguard
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual DeploymentSafeguard
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForDeploymentSafeguard tests if a specific instance of DeploymentSafeguard round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForDeploymentSafeguard(subject DeploymentSafeguard) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.DeploymentSafeguard
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual DeploymentSafeguard
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_DeploymentSafeguard_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of DeploymentSafeguard can be assigned to storage and back losslessly
 func Test_DeploymentSafeguard_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_DeploymentSafeguard_WhenPropertiesConverted_RoundTripsWithoutLoss(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from DeploymentSafeguard to DeploymentSafeguard via AssignProperties_To_DeploymentSafeguard & AssignProperties_From_DeploymentSafeguard returns original",
-		prop.ForAll(RunPropertyAssignmentTestForDeploymentSafeguard, DeploymentSafeguardGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := DeploymentSafeguardGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForDeploymentSafeguard tests if a specific instance of DeploymentSafeguard can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForDeploymentSafeguard(subject DeploymentSafeguard) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.DeploymentSafeguard
+		err := copied.AssignProperties_To_DeploymentSafeguard(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.DeploymentSafeguard
-	err := copied.AssignProperties_To_DeploymentSafeguard(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual DeploymentSafeguard
+		err = actual.AssignProperties_From_DeploymentSafeguard(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual DeploymentSafeguard
-	err = actual.AssignProperties_From_DeploymentSafeguard(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_DeploymentSafeguard_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_DeploymentSafeguard_WhenSerializedToJson_DeserializesAsEqual(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DeploymentSafeguard via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDeploymentSafeguard, DeploymentSafeguardGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDeploymentSafeguard)
 }
 
 // RunJSONSerializationTestForDeploymentSafeguard runs a test to see if a specific instance of DeploymentSafeguard round trips to JSON and back losslessly
-func RunJSONSerializationTestForDeploymentSafeguard(subject DeploymentSafeguard) string {
+func RunJSONSerializationTestForDeploymentSafeguard(t *rapid.T) {
+	subject := DeploymentSafeguardGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DeploymentSafeguard
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,35 +122,34 @@ func RunJSONSerializationTestForDeploymentSafeguard(subject DeploymentSafeguard)
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DeploymentSafeguard instances for property testing - lazily instantiated by
 // DeploymentSafeguardGenerator()
-var deploymentSafeguardGenerator gopter.Gen
+var deploymentSafeguardGenerator *rapid.Generator[DeploymentSafeguard]
 
 // DeploymentSafeguardGenerator returns a generator of DeploymentSafeguard instances for property testing.
-func DeploymentSafeguardGenerator() gopter.Gen {
+func DeploymentSafeguardGenerator() *rapid.Generator[DeploymentSafeguard] {
 	if deploymentSafeguardGenerator != nil {
 		return deploymentSafeguardGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForDeploymentSafeguard(generators)
-	deploymentSafeguardGenerator = gen.Struct(reflect.TypeOf(DeploymentSafeguard{}), generators)
+	spec := DeploymentSafeguard_SpecGenerator()
+	status := DeploymentSafeguard_STATUSGenerator()
+
+	deploymentSafeguardGenerator = rapid.Custom(func(t *rapid.T) DeploymentSafeguard {
+		var result DeploymentSafeguard
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return deploymentSafeguardGenerator
 }
 
-// AddRelatedPropertyGeneratorsForDeploymentSafeguard is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForDeploymentSafeguard(gens map[string]gopter.Gen) {
-	gens["Spec"] = DeploymentSafeguard_SpecGenerator()
-	gens["Status"] = DeploymentSafeguard_STATUSGenerator()
-}
-
+// Test_DeploymentSafeguardOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of DeploymentSafeguardOperatorSpec can be assigned to storage and back losslessly
 func Test_DeploymentSafeguardOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -187,44 +157,34 @@ func Test_DeploymentSafeguardOperatorSpec_WhenPropertiesConverted_RoundTripsWith
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from DeploymentSafeguardOperatorSpec to DeploymentSafeguardOperatorSpec via AssignProperties_To_DeploymentSafeguardOperatorSpec & AssignProperties_From_DeploymentSafeguardOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForDeploymentSafeguardOperatorSpec, DeploymentSafeguardOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := DeploymentSafeguardOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForDeploymentSafeguardOperatorSpec tests if a specific instance of DeploymentSafeguardOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForDeploymentSafeguardOperatorSpec(subject DeploymentSafeguardOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.DeploymentSafeguardOperatorSpec
+		err := copied.AssignProperties_To_DeploymentSafeguardOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.DeploymentSafeguardOperatorSpec
-	err := copied.AssignProperties_To_DeploymentSafeguardOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual DeploymentSafeguardOperatorSpec
+		err = actual.AssignProperties_From_DeploymentSafeguardOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual DeploymentSafeguardOperatorSpec
-	err = actual.AssignProperties_From_DeploymentSafeguardOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_DeploymentSafeguardOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -234,29 +194,23 @@ func Test_DeploymentSafeguardOperatorSpec_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DeploymentSafeguardOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDeploymentSafeguardOperatorSpec, DeploymentSafeguardOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDeploymentSafeguardOperatorSpec)
 }
 
 // RunJSONSerializationTestForDeploymentSafeguardOperatorSpec runs a test to see if a specific instance of DeploymentSafeguardOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForDeploymentSafeguardOperatorSpec(subject DeploymentSafeguardOperatorSpec) string {
+func RunJSONSerializationTestForDeploymentSafeguardOperatorSpec(t *rapid.T) {
+	subject := DeploymentSafeguardOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DeploymentSafeguardOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -265,28 +219,26 @@ func RunJSONSerializationTestForDeploymentSafeguardOperatorSpec(subject Deployme
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DeploymentSafeguardOperatorSpec instances for property testing - lazily instantiated by
 // DeploymentSafeguardOperatorSpecGenerator()
-var deploymentSafeguardOperatorSpecGenerator gopter.Gen
+var deploymentSafeguardOperatorSpecGenerator *rapid.Generator[DeploymentSafeguardOperatorSpec]
 
 // DeploymentSafeguardOperatorSpecGenerator returns a generator of DeploymentSafeguardOperatorSpec instances for property testing.
-func DeploymentSafeguardOperatorSpecGenerator() gopter.Gen {
+func DeploymentSafeguardOperatorSpecGenerator() *rapid.Generator[DeploymentSafeguardOperatorSpec] {
 	if deploymentSafeguardOperatorSpecGenerator != nil {
 		return deploymentSafeguardOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	deploymentSafeguardOperatorSpecGenerator = gen.Struct(reflect.TypeOf(DeploymentSafeguardOperatorSpec{}), generators)
+	deploymentSafeguardOperatorSpecGenerator = rapid.Just(DeploymentSafeguardOperatorSpec{})
 
 	return deploymentSafeguardOperatorSpecGenerator
 }
 
+// Test_DeploymentSafeguard_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of DeploymentSafeguard_STATUS can be assigned to storage and back losslessly
 func Test_DeploymentSafeguard_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -294,44 +246,34 @@ func Test_DeploymentSafeguard_STATUS_WhenPropertiesConverted_RoundTripsWithoutLo
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from DeploymentSafeguard_STATUS to DeploymentSafeguard_STATUS via AssignProperties_To_DeploymentSafeguard_STATUS & AssignProperties_From_DeploymentSafeguard_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForDeploymentSafeguard_STATUS, DeploymentSafeguard_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := DeploymentSafeguard_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForDeploymentSafeguard_STATUS tests if a specific instance of DeploymentSafeguard_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForDeploymentSafeguard_STATUS(subject DeploymentSafeguard_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.DeploymentSafeguard_STATUS
+		err := copied.AssignProperties_To_DeploymentSafeguard_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.DeploymentSafeguard_STATUS
-	err := copied.AssignProperties_To_DeploymentSafeguard_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual DeploymentSafeguard_STATUS
+		err = actual.AssignProperties_From_DeploymentSafeguard_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual DeploymentSafeguard_STATUS
-	err = actual.AssignProperties_From_DeploymentSafeguard_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_DeploymentSafeguard_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -341,29 +283,23 @@ func Test_DeploymentSafeguard_STATUS_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DeploymentSafeguard_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDeploymentSafeguard_STATUS, DeploymentSafeguard_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDeploymentSafeguard_STATUS)
 }
 
 // RunJSONSerializationTestForDeploymentSafeguard_STATUS runs a test to see if a specific instance of DeploymentSafeguard_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDeploymentSafeguard_STATUS(subject DeploymentSafeguard_STATUS) string {
+func RunJSONSerializationTestForDeploymentSafeguard_STATUS(t *rapid.T) {
+	subject := DeploymentSafeguard_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DeploymentSafeguard_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -372,62 +308,46 @@ func RunJSONSerializationTestForDeploymentSafeguard_STATUS(subject DeploymentSaf
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DeploymentSafeguard_STATUS instances for property testing - lazily instantiated by
 // DeploymentSafeguard_STATUSGenerator()
-var deploymentSafeguard_STATUSGenerator gopter.Gen
+var deploymentSafeguard_STATUSGenerator *rapid.Generator[DeploymentSafeguard_STATUS]
 
 // DeploymentSafeguard_STATUSGenerator returns a generator of DeploymentSafeguard_STATUS instances for property testing.
-// We first initialize deploymentSafeguard_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func DeploymentSafeguard_STATUSGenerator() gopter.Gen {
+func DeploymentSafeguard_STATUSGenerator() *rapid.Generator[DeploymentSafeguard_STATUS] {
 	if deploymentSafeguard_STATUSGenerator != nil {
 		return deploymentSafeguard_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDeploymentSafeguard_STATUS(generators)
-	deploymentSafeguard_STATUSGenerator = gen.Struct(reflect.TypeOf(DeploymentSafeguard_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	sliceOfString := rapid.SliceOf(rapid.String())
+	level := rapid.Ptr(rapid.SampledFrom([]DeploymentSafeguardsLevel_STATUS{DeploymentSafeguardsLevel_STATUS_Enforce, DeploymentSafeguardsLevel_STATUS_Warn}), true)
+	podSecurityStandardsLevel := rapid.Ptr(rapid.SampledFrom([]PodSecurityStandardsLevel_STATUS{PodSecurityStandardsLevel_STATUS_Baseline, PodSecurityStandardsLevel_STATUS_Privileged, PodSecurityStandardsLevel_STATUS_Restricted}), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Creating, ProvisioningState_STATUS_Deleting, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_Succeeded, ProvisioningState_STATUS_Updating}), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDeploymentSafeguard_STATUS(generators)
-	AddRelatedPropertyGeneratorsForDeploymentSafeguard_STATUS(generators)
-	deploymentSafeguard_STATUSGenerator = gen.Struct(reflect.TypeOf(DeploymentSafeguard_STATUS{}), generators)
+	deploymentSafeguard_STATUSGenerator = rapid.Custom(func(t *rapid.T) DeploymentSafeguard_STATUS {
+		var result DeploymentSafeguard_STATUS
+		result.ETag = ptrString.Draw(t, "ETag")
+		result.ExcludedNamespaces = sliceOfString.Draw(t, "ExcludedNamespaces")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Level = level.Draw(t, "Level")
+		result.Name = ptrString.Draw(t, "Name")
+		result.PodSecurityStandardsLevel = podSecurityStandardsLevel.Draw(t, "PodSecurityStandardsLevel")
+		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.SystemExcludedNamespaces = sliceOfString.Draw(t, "SystemExcludedNamespaces")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return deploymentSafeguard_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForDeploymentSafeguard_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDeploymentSafeguard_STATUS(gens map[string]gopter.Gen) {
-	gens["ETag"] = gen.PtrOf(gen.AlphaString())
-	gens["ExcludedNamespaces"] = gen.SliceOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Level"] = gen.PtrOf(gen.OneConstOf(DeploymentSafeguardsLevel_STATUS_Enforce, DeploymentSafeguardsLevel_STATUS_Warn))
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["PodSecurityStandardsLevel"] = gen.PtrOf(gen.OneConstOf(PodSecurityStandardsLevel_STATUS_Baseline, PodSecurityStandardsLevel_STATUS_Privileged, PodSecurityStandardsLevel_STATUS_Restricted))
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		ProvisioningState_STATUS_Canceled,
-		ProvisioningState_STATUS_Creating,
-		ProvisioningState_STATUS_Deleting,
-		ProvisioningState_STATUS_Failed,
-		ProvisioningState_STATUS_Succeeded,
-		ProvisioningState_STATUS_Updating))
-	gens["SystemExcludedNamespaces"] = gen.SliceOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForDeploymentSafeguard_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForDeploymentSafeguard_STATUS(gens map[string]gopter.Gen) {
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
-}
-
+// Test_DeploymentSafeguard_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of DeploymentSafeguard_Spec can be assigned to storage and back losslessly
 func Test_DeploymentSafeguard_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -435,44 +355,34 @@ func Test_DeploymentSafeguard_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from DeploymentSafeguard_Spec to DeploymentSafeguard_Spec via AssignProperties_To_DeploymentSafeguard_Spec & AssignProperties_From_DeploymentSafeguard_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForDeploymentSafeguard_Spec, DeploymentSafeguard_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := DeploymentSafeguard_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForDeploymentSafeguard_Spec tests if a specific instance of DeploymentSafeguard_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForDeploymentSafeguard_Spec(subject DeploymentSafeguard_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.DeploymentSafeguard_Spec
+		err := copied.AssignProperties_To_DeploymentSafeguard_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.DeploymentSafeguard_Spec
-	err := copied.AssignProperties_To_DeploymentSafeguard_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual DeploymentSafeguard_Spec
+		err = actual.AssignProperties_From_DeploymentSafeguard_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual DeploymentSafeguard_Spec
-	err = actual.AssignProperties_From_DeploymentSafeguard_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_DeploymentSafeguard_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -482,29 +392,23 @@ func Test_DeploymentSafeguard_Spec_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DeploymentSafeguard_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDeploymentSafeguard_Spec, DeploymentSafeguard_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDeploymentSafeguard_Spec)
 }
 
 // RunJSONSerializationTestForDeploymentSafeguard_Spec runs a test to see if a specific instance of DeploymentSafeguard_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForDeploymentSafeguard_Spec(subject DeploymentSafeguard_Spec) string {
+func RunJSONSerializationTestForDeploymentSafeguard_Spec(t *rapid.T) {
+	subject := DeploymentSafeguard_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DeploymentSafeguard_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -513,50 +417,38 @@ func RunJSONSerializationTestForDeploymentSafeguard_Spec(subject DeploymentSafeg
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DeploymentSafeguard_Spec instances for property testing - lazily instantiated by
 // DeploymentSafeguard_SpecGenerator()
-var deploymentSafeguard_SpecGenerator gopter.Gen
+var deploymentSafeguard_SpecGenerator *rapid.Generator[DeploymentSafeguard_Spec]
 
 // DeploymentSafeguard_SpecGenerator returns a generator of DeploymentSafeguard_Spec instances for property testing.
-// We first initialize deploymentSafeguard_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func DeploymentSafeguard_SpecGenerator() gopter.Gen {
+func DeploymentSafeguard_SpecGenerator() *rapid.Generator[DeploymentSafeguard_Spec] {
 	if deploymentSafeguard_SpecGenerator != nil {
 		return deploymentSafeguard_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDeploymentSafeguard_Spec(generators)
-	deploymentSafeguard_SpecGenerator = gen.Struct(reflect.TypeOf(DeploymentSafeguard_Spec{}), generators)
+	excludedNamespaces := rapid.SliceOf(rapid.String())
+	level := rapid.Ptr(rapid.SampledFrom([]DeploymentSafeguardsLevel{DeploymentSafeguardsLevel_Enforce, DeploymentSafeguardsLevel_Warn}), true)
+	operatorSpec := rapid.Ptr(DeploymentSafeguardOperatorSpecGenerator(), true)
+	podSecurityStandardsLevel := rapid.Ptr(rapid.SampledFrom([]PodSecurityStandardsLevel{PodSecurityStandardsLevel_Baseline, PodSecurityStandardsLevel_Privileged, PodSecurityStandardsLevel_Restricted}), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDeploymentSafeguard_Spec(generators)
-	AddRelatedPropertyGeneratorsForDeploymentSafeguard_Spec(generators)
-	deploymentSafeguard_SpecGenerator = gen.Struct(reflect.TypeOf(DeploymentSafeguard_Spec{}), generators)
+	deploymentSafeguard_SpecGenerator = rapid.Custom(func(t *rapid.T) DeploymentSafeguard_Spec {
+		var result DeploymentSafeguard_Spec
+		result.ExcludedNamespaces = excludedNamespaces.Draw(t, "ExcludedNamespaces")
+		result.Level = level.Draw(t, "Level")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.PodSecurityStandardsLevel = podSecurityStandardsLevel.Draw(t, "PodSecurityStandardsLevel")
+		return result
+	})
 
 	return deploymentSafeguard_SpecGenerator
 }
 
-// AddIndependentPropertyGeneratorsForDeploymentSafeguard_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDeploymentSafeguard_Spec(gens map[string]gopter.Gen) {
-	gens["ExcludedNamespaces"] = gen.SliceOf(gen.AlphaString())
-	gens["Level"] = gen.PtrOf(gen.OneConstOf(DeploymentSafeguardsLevel_Enforce, DeploymentSafeguardsLevel_Warn))
-	gens["PodSecurityStandardsLevel"] = gen.PtrOf(gen.OneConstOf(PodSecurityStandardsLevel_Baseline, PodSecurityStandardsLevel_Privileged, PodSecurityStandardsLevel_Restricted))
-}
-
-// AddRelatedPropertyGeneratorsForDeploymentSafeguard_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForDeploymentSafeguard_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(DeploymentSafeguardOperatorSpecGenerator())
-}
-
+// Test_SystemData_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of SystemData_STATUS can be assigned to storage and back losslessly
 func Test_SystemData_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -564,44 +456,34 @@ func Test_SystemData_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from SystemData_STATUS to SystemData_STATUS via AssignProperties_To_SystemData_STATUS & AssignProperties_From_SystemData_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForSystemData_STATUS, SystemData_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := SystemData_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForSystemData_STATUS tests if a specific instance of SystemData_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForSystemData_STATUS(subject SystemData_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.SystemData_STATUS
+		err := copied.AssignProperties_To_SystemData_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.SystemData_STATUS
-	err := copied.AssignProperties_To_SystemData_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual SystemData_STATUS
+		err = actual.AssignProperties_From_SystemData_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual SystemData_STATUS
-	err = actual.AssignProperties_From_SystemData_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_SystemData_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -611,29 +493,23 @@ func Test_SystemData_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SystemData_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSystemData_STATUS, SystemData_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSystemData_STATUS)
 }
 
 // RunJSONSerializationTestForSystemData_STATUS runs a test to see if a specific instance of SystemData_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForSystemData_STATUS(subject SystemData_STATUS) string {
+func RunJSONSerializationTestForSystemData_STATUS(t *rapid.T) {
+	subject := SystemData_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SystemData_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -642,42 +518,33 @@ func RunJSONSerializationTestForSystemData_STATUS(subject SystemData_STATUS) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SystemData_STATUS instances for property testing - lazily instantiated by SystemData_STATUSGenerator()
-var systemData_STATUSGenerator gopter.Gen
+var systemData_STATUSGenerator *rapid.Generator[SystemData_STATUS]
 
 // SystemData_STATUSGenerator returns a generator of SystemData_STATUS instances for property testing.
-func SystemData_STATUSGenerator() gopter.Gen {
+func SystemData_STATUSGenerator() *rapid.Generator[SystemData_STATUS] {
 	if systemData_STATUSGenerator != nil {
 		return systemData_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSystemData_STATUS(generators)
-	systemData_STATUSGenerator = gen.Struct(reflect.TypeOf(SystemData_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	createdByType := rapid.Ptr(rapid.SampledFrom([]SystemData_CreatedByType_STATUS{SystemData_CreatedByType_STATUS_Application, SystemData_CreatedByType_STATUS_Key, SystemData_CreatedByType_STATUS_ManagedIdentity, SystemData_CreatedByType_STATUS_User}), true)
+	lastModifiedByType := rapid.Ptr(rapid.SampledFrom([]SystemData_LastModifiedByType_STATUS{SystemData_LastModifiedByType_STATUS_Application, SystemData_LastModifiedByType_STATUS_Key, SystemData_LastModifiedByType_STATUS_ManagedIdentity, SystemData_LastModifiedByType_STATUS_User}), true)
+
+	systemData_STATUSGenerator = rapid.Custom(func(t *rapid.T) SystemData_STATUS {
+		var result SystemData_STATUS
+		result.CreatedAt = ptrString.Draw(t, "CreatedAt")
+		result.CreatedBy = ptrString.Draw(t, "CreatedBy")
+		result.CreatedByType = createdByType.Draw(t, "CreatedByType")
+		result.LastModifiedAt = ptrString.Draw(t, "LastModifiedAt")
+		result.LastModifiedBy = ptrString.Draw(t, "LastModifiedBy")
+		result.LastModifiedByType = lastModifiedByType.Draw(t, "LastModifiedByType")
+		return result
+	})
 
 	return systemData_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSystemData_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSystemData_STATUS(gens map[string]gopter.Gen) {
-	gens["CreatedAt"] = gen.PtrOf(gen.AlphaString())
-	gens["CreatedBy"] = gen.PtrOf(gen.AlphaString())
-	gens["CreatedByType"] = gen.PtrOf(gen.OneConstOf(
-		SystemData_CreatedByType_STATUS_Application,
-		SystemData_CreatedByType_STATUS_Key,
-		SystemData_CreatedByType_STATUS_ManagedIdentity,
-		SystemData_CreatedByType_STATUS_User))
-	gens["LastModifiedAt"] = gen.PtrOf(gen.AlphaString())
-	gens["LastModifiedBy"] = gen.PtrOf(gen.AlphaString())
-	gens["LastModifiedByType"] = gen.PtrOf(gen.OneConstOf(
-		SystemData_LastModifiedByType_STATUS_Application,
-		SystemData_LastModifiedByType_STATUS_Key,
-		SystemData_LastModifiedByType_STATUS_ManagedIdentity,
-		SystemData_LastModifiedByType_STATUS_User))
 }

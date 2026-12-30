@@ -60,7 +60,7 @@ type IotDpsPropertiesDescription struct {
 	IotHubs []IotHubDefinitionDescription `json:"iotHubs,omitempty"`
 
 	// IpFilterRules: The IP filter rules.
-	IpFilterRules []IpFilterRule `json:"ipFilterRules,omitempty"`
+	IpFilterRules []IotdpsIpFilterRule `json:"ipFilterRules,omitempty"`
 
 	// PortalOperationsHostName: Portal endpoint to enable CORS for this provisioning service.
 	PortalOperationsHostName *string `json:"portalOperationsHostName,omitempty"`
@@ -108,6 +108,21 @@ var allocationPolicy_Values = map[string]AllocationPolicy{
 	"static":     AllocationPolicy_Static,
 }
 
+// The IP filter rules for a provisioning Service.
+type IotdpsIpFilterRule struct {
+	// Action: The desired action for requests captured by this rule.
+	Action *IpFilterActionType `json:"action,omitempty"`
+
+	// FilterName: The name of the IP filter rule.
+	FilterName *string `json:"filterName,omitempty"`
+
+	// IpMask: A string that contains the IP address range in CIDR notation for the rule.
+	IpMask *string `json:"ipMask,omitempty"`
+
+	// Target: Target for requests captured by this rule.
+	Target *IpFilterTargetType `json:"target,omitempty"`
+}
+
 // Sku name.
 // +kubebuilder:validation:Enum={"S1"}
 type IotDpsSku string
@@ -142,21 +157,6 @@ type IotHubDefinitionDescription struct {
 	// SelectedUserAssignedIdentityResourceId: The selected user-assigned identity resource Id associated with IoT hub. This is
 	// required when authenticationType is UserAssigned.
 	SelectedUserAssignedIdentityResourceId *string `json:"selectedUserAssignedIdentityResourceId,omitempty"`
-}
-
-// The IP filter rules for a provisioning Service.
-type IpFilterRule struct {
-	// Action: The desired action for requests captured by this rule.
-	Action *IpFilterActionType `json:"action,omitempty"`
-
-	// FilterName: The name of the IP filter rule.
-	FilterName *string `json:"filterName,omitempty"`
-
-	// IpMask: A string that contains the IP address range in CIDR notation for the rule.
-	IpMask *string `json:"ipMask,omitempty"`
-
-	// Target: Target for requests captured by this rule.
-	Target *IpFilterTargetType `json:"target,omitempty"`
 }
 
 // Type of managed service identity (where both SystemAssigned and UserAssigned types are allowed).

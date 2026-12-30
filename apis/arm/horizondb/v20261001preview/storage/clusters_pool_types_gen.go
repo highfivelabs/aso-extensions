@@ -186,7 +186,6 @@ type ClustersPool_Spec struct {
 	Owner       *genruntime.KnownResourceReference `group:"horizondb.azure.hfl.dev" json:"owner,omitempty" kind:"Cluster"`
 	Properties  *PoolProperties                    `json:"properties,omitempty"`
 	PropertyBag genruntime.PropertyBag             `json:"$propertyBag,omitempty"`
-	Tags        map[string]string                  `json:"tags,omitempty"`
 }
 
 var _ genruntime.ConvertibleSpec = &ClustersPool_Spec{}
@@ -217,7 +216,6 @@ type ClustersPool_STATUS struct {
 	Properties  *PoolProperties_STATUS `json:"properties,omitempty"`
 	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 	SystemData  *SystemData_STATUS     `json:"systemData,omitempty"`
-	Tags        map[string]string      `json:"tags,omitempty"`
 	Type        *string                `json:"type,omitempty"`
 }
 
@@ -315,9 +313,10 @@ type PoolParameterGroupReference struct {
 	ApplyMethod *string `json:"applyMethod,omitempty"`
 
 	// +kubebuilder:validation:Required
-	// ParameterGroupResourceReference: The Azure resource ID of the associated parameter group. Initial pool creation in this
-	// API version requires the corresponding Microsoft.HorizonDb/locations/parameterGroups resource. For an existing pool, PUT
-	// can specify either the corresponding default group or a customer-created Microsoft.HorizonDb/parameterGroups resource.
+	// ParameterGroupResourceReference: The Azure resource ID of the associated parameter group. When the parameter group is
+	// supplied during initial pool creation in this API version, the ID must identify the corresponding
+	// Microsoft.HorizonDb/locations/parameterGroups resource. For an existing pool, PUT can specify either the corresponding
+	// default group or a customer-created Microsoft.HorizonDb/parameterGroups resource.
 	ParameterGroupResourceReference *genruntime.ResourceReference `armReference:"ParameterGroupResourceId" json:"parameterGroupResourceReference,omitempty"`
 	PropertyBag                     genruntime.PropertyBag        `json:"$propertyBag,omitempty"`
 }

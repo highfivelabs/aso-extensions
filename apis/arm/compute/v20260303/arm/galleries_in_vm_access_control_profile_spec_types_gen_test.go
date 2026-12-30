@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_GalleriesInVMAccessControlProfile_Spec_WhenSerializedToJson_Deserializ
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleriesInVMAccessControlProfile_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleriesInVMAccessControlProfile_Spec, GalleriesInVMAccessControlProfile_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleriesInVMAccessControlProfile_Spec)
 }
 
 // RunJSONSerializationTestForGalleriesInVMAccessControlProfile_Spec runs a test to see if a specific instance of GalleriesInVMAccessControlProfile_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleriesInVMAccessControlProfile_Spec(subject GalleriesInVMAccessControlProfile_Spec) string {
+func RunJSONSerializationTestForGalleriesInVMAccessControlProfile_Spec(t *rapid.T) {
+	subject := GalleriesInVMAccessControlProfile_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleriesInVMAccessControlProfile_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,50 +45,37 @@ func RunJSONSerializationTestForGalleriesInVMAccessControlProfile_Spec(subject G
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleriesInVMAccessControlProfile_Spec instances for property testing - lazily instantiated by
 // GalleriesInVMAccessControlProfile_SpecGenerator()
-var galleriesInVMAccessControlProfile_SpecGenerator gopter.Gen
+var galleriesInVMAccessControlProfile_SpecGenerator *rapid.Generator[GalleriesInVMAccessControlProfile_Spec]
 
 // GalleriesInVMAccessControlProfile_SpecGenerator returns a generator of GalleriesInVMAccessControlProfile_Spec instances for property testing.
-// We first initialize galleriesInVMAccessControlProfile_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func GalleriesInVMAccessControlProfile_SpecGenerator() gopter.Gen {
+func GalleriesInVMAccessControlProfile_SpecGenerator() *rapid.Generator[GalleriesInVMAccessControlProfile_Spec] {
 	if galleriesInVMAccessControlProfile_SpecGenerator != nil {
 		return galleriesInVMAccessControlProfile_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleriesInVMAccessControlProfile_Spec(generators)
-	galleriesInVMAccessControlProfile_SpecGenerator = gen.Struct(reflect.TypeOf(GalleriesInVMAccessControlProfile_Spec{}), generators)
+	location := rapid.Ptr(rapid.String(), true)
+	name := rapid.String()
+	properties := rapid.Ptr(GalleryInVMAccessControlProfilePropertiesGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleriesInVMAccessControlProfile_Spec(generators)
-	AddRelatedPropertyGeneratorsForGalleriesInVMAccessControlProfile_Spec(generators)
-	galleriesInVMAccessControlProfile_SpecGenerator = gen.Struct(reflect.TypeOf(GalleriesInVMAccessControlProfile_Spec{}), generators)
+	galleriesInVMAccessControlProfile_SpecGenerator = rapid.Custom(func(t *rapid.T) GalleriesInVMAccessControlProfile_Spec {
+		var result GalleriesInVMAccessControlProfile_Spec
+		result.Location = location.Draw(t, "Location")
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Tags = tags.Draw(t, "Tags")
+		return result
+	})
 
 	return galleriesInVMAccessControlProfile_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGalleriesInVMAccessControlProfile_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGalleriesInVMAccessControlProfile_Spec(gens map[string]gopter.Gen) {
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.AlphaString()
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForGalleriesInVMAccessControlProfile_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGalleriesInVMAccessControlProfile_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(GalleryInVMAccessControlProfilePropertiesGenerator())
 }
 
 func Test_GalleryInVMAccessControlProfileProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -108,29 +85,23 @@ func Test_GalleryInVMAccessControlProfileProperties_WhenSerializedToJson_Deseria
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleryInVMAccessControlProfileProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleryInVMAccessControlProfileProperties, GalleryInVMAccessControlProfilePropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleryInVMAccessControlProfileProperties)
 }
 
 // RunJSONSerializationTestForGalleryInVMAccessControlProfileProperties runs a test to see if a specific instance of GalleryInVMAccessControlProfileProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleryInVMAccessControlProfileProperties(subject GalleryInVMAccessControlProfileProperties) string {
+func RunJSONSerializationTestForGalleryInVMAccessControlProfileProperties(t *rapid.T) {
+	subject := GalleryInVMAccessControlProfilePropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleryInVMAccessControlProfileProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -139,32 +110,31 @@ func RunJSONSerializationTestForGalleryInVMAccessControlProfileProperties(subjec
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleryInVMAccessControlProfileProperties instances for property testing - lazily instantiated by
 // GalleryInVMAccessControlProfilePropertiesGenerator()
-var galleryInVMAccessControlProfilePropertiesGenerator gopter.Gen
+var galleryInVMAccessControlProfilePropertiesGenerator *rapid.Generator[GalleryInVMAccessControlProfileProperties]
 
 // GalleryInVMAccessControlProfilePropertiesGenerator returns a generator of GalleryInVMAccessControlProfileProperties instances for property testing.
-func GalleryInVMAccessControlProfilePropertiesGenerator() gopter.Gen {
+func GalleryInVMAccessControlProfilePropertiesGenerator() *rapid.Generator[GalleryInVMAccessControlProfileProperties] {
 	if galleryInVMAccessControlProfilePropertiesGenerator != nil {
 		return galleryInVMAccessControlProfilePropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryInVMAccessControlProfileProperties(generators)
-	galleryInVMAccessControlProfilePropertiesGenerator = gen.Struct(reflect.TypeOf(GalleryInVMAccessControlProfileProperties{}), generators)
+	applicableHostEndpoint := rapid.Ptr(rapid.SampledFrom([]EndpointTypes{EndpointTypes_IMDS, EndpointTypes_WireServer}), true)
+	description := rapid.Ptr(rapid.String(), true)
+	osType := rapid.Ptr(rapid.SampledFrom([]CommonOperatingSystemTypes{CommonOperatingSystemTypes_Linux, CommonOperatingSystemTypes_Windows}), true)
+
+	galleryInVMAccessControlProfilePropertiesGenerator = rapid.Custom(func(t *rapid.T) GalleryInVMAccessControlProfileProperties {
+		var result GalleryInVMAccessControlProfileProperties
+		result.ApplicableHostEndpoint = applicableHostEndpoint.Draw(t, "ApplicableHostEndpoint")
+		result.Description = description.Draw(t, "Description")
+		result.OsType = osType.Draw(t, "OsType")
+		return result
+	})
 
 	return galleryInVMAccessControlProfilePropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGalleryInVMAccessControlProfileProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGalleryInVMAccessControlProfileProperties(gens map[string]gopter.Gen) {
-	gens["ApplicableHostEndpoint"] = gen.PtrOf(gen.OneConstOf(EndpointTypes_IMDS, EndpointTypes_WireServer))
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["OsType"] = gen.PtrOf(gen.OneConstOf(CommonOperatingSystemTypes_Linux, CommonOperatingSystemTypes_Windows))
 }

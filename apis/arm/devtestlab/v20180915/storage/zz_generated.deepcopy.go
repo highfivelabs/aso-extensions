@@ -3637,6 +3637,11 @@ func (in *LabsFormula_STATUS) DeepCopyInto(out *LabsFormula_STATUS) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.CredentialState != nil {
+		in, out := &in.CredentialState, &out.CredentialState
+		*out = new(string)
+		**out = **in
+	}
 	if in.Description != nil {
 		in, out := &in.Description, &out.Description
 		*out = new(string)

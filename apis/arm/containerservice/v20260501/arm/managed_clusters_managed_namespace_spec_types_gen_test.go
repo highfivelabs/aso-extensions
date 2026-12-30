@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ManagedClustersManagedNamespace_Spec_WhenSerializedToJson_Deserializes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedClustersManagedNamespace_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedClustersManagedNamespace_Spec, ManagedClustersManagedNamespace_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedClustersManagedNamespace_Spec)
 }
 
 // RunJSONSerializationTestForManagedClustersManagedNamespace_Spec runs a test to see if a specific instance of ManagedClustersManagedNamespace_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedClustersManagedNamespace_Spec(subject ManagedClustersManagedNamespace_Spec) string {
+func RunJSONSerializationTestForManagedClustersManagedNamespace_Spec(t *rapid.T) {
+	subject := ManagedClustersManagedNamespace_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedClustersManagedNamespace_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,50 +45,37 @@ func RunJSONSerializationTestForManagedClustersManagedNamespace_Spec(subject Man
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedClustersManagedNamespace_Spec instances for property testing - lazily instantiated by
 // ManagedClustersManagedNamespace_SpecGenerator()
-var managedClustersManagedNamespace_SpecGenerator gopter.Gen
+var managedClustersManagedNamespace_SpecGenerator *rapid.Generator[ManagedClustersManagedNamespace_Spec]
 
 // ManagedClustersManagedNamespace_SpecGenerator returns a generator of ManagedClustersManagedNamespace_Spec instances for property testing.
-// We first initialize managedClustersManagedNamespace_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ManagedClustersManagedNamespace_SpecGenerator() gopter.Gen {
+func ManagedClustersManagedNamespace_SpecGenerator() *rapid.Generator[ManagedClustersManagedNamespace_Spec] {
 	if managedClustersManagedNamespace_SpecGenerator != nil {
 		return managedClustersManagedNamespace_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedClustersManagedNamespace_Spec(generators)
-	managedClustersManagedNamespace_SpecGenerator = gen.Struct(reflect.TypeOf(ManagedClustersManagedNamespace_Spec{}), generators)
+	location := rapid.Ptr(rapid.String(), true)
+	name := rapid.String()
+	properties := rapid.Ptr(NamespacePropertiesGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedClustersManagedNamespace_Spec(generators)
-	AddRelatedPropertyGeneratorsForManagedClustersManagedNamespace_Spec(generators)
-	managedClustersManagedNamespace_SpecGenerator = gen.Struct(reflect.TypeOf(ManagedClustersManagedNamespace_Spec{}), generators)
+	managedClustersManagedNamespace_SpecGenerator = rapid.Custom(func(t *rapid.T) ManagedClustersManagedNamespace_Spec {
+		var result ManagedClustersManagedNamespace_Spec
+		result.Location = location.Draw(t, "Location")
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Tags = tags.Draw(t, "Tags")
+		return result
+	})
 
 	return managedClustersManagedNamespace_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForManagedClustersManagedNamespace_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedClustersManagedNamespace_Spec(gens map[string]gopter.Gen) {
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.AlphaString()
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForManagedClustersManagedNamespace_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedClustersManagedNamespace_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(NamespacePropertiesGenerator())
 }
 
 func Test_NamespaceProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -108,29 +85,23 @@ func Test_NamespaceProperties_WhenSerializedToJson_DeserializesAsEqual(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of NamespaceProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForNamespaceProperties, NamespacePropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForNamespaceProperties)
 }
 
 // RunJSONSerializationTestForNamespaceProperties runs a test to see if a specific instance of NamespaceProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForNamespaceProperties(subject NamespaceProperties) string {
+func RunJSONSerializationTestForNamespaceProperties(t *rapid.T) {
+	subject := NamespacePropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual NamespaceProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -139,54 +110,40 @@ func RunJSONSerializationTestForNamespaceProperties(subject NamespaceProperties)
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of NamespaceProperties instances for property testing - lazily instantiated by
 // NamespacePropertiesGenerator()
-var namespacePropertiesGenerator gopter.Gen
+var namespacePropertiesGenerator *rapid.Generator[NamespaceProperties]
 
 // NamespacePropertiesGenerator returns a generator of NamespaceProperties instances for property testing.
-// We first initialize namespacePropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func NamespacePropertiesGenerator() gopter.Gen {
+func NamespacePropertiesGenerator() *rapid.Generator[NamespaceProperties] {
 	if namespacePropertiesGenerator != nil {
 		return namespacePropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForNamespaceProperties(generators)
-	namespacePropertiesGenerator = gen.Struct(reflect.TypeOf(NamespaceProperties{}), generators)
+	mapOfStringToString := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
+	adoptionPolicy := rapid.Ptr(rapid.SampledFrom([]AdoptionPolicy{AdoptionPolicy_Always, AdoptionPolicy_IfIdentical, AdoptionPolicy_Never}), true)
+	defaultNetworkPolicy := rapid.Ptr(NetworkPoliciesGenerator(), true)
+	defaultResourceQuota := rapid.Ptr(ResourceQuotaGenerator(), true)
+	deletePolicy := rapid.Ptr(rapid.SampledFrom([]DeletePolicy{DeletePolicy_Delete, DeletePolicy_Keep}), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForNamespaceProperties(generators)
-	AddRelatedPropertyGeneratorsForNamespaceProperties(generators)
-	namespacePropertiesGenerator = gen.Struct(reflect.TypeOf(NamespaceProperties{}), generators)
+	namespacePropertiesGenerator = rapid.Custom(func(t *rapid.T) NamespaceProperties {
+		var result NamespaceProperties
+		result.AdoptionPolicy = adoptionPolicy.Draw(t, "AdoptionPolicy")
+		result.Annotations = mapOfStringToString.Draw(t, "Annotations")
+		result.DefaultNetworkPolicy = defaultNetworkPolicy.Draw(t, "DefaultNetworkPolicy")
+		result.DefaultResourceQuota = defaultResourceQuota.Draw(t, "DefaultResourceQuota")
+		result.DeletePolicy = deletePolicy.Draw(t, "DeletePolicy")
+		result.Labels = mapOfStringToString.Draw(t, "Labels")
+		return result
+	})
 
 	return namespacePropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForNamespaceProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForNamespaceProperties(gens map[string]gopter.Gen) {
-	gens["AdoptionPolicy"] = gen.PtrOf(gen.OneConstOf(AdoptionPolicy_Always, AdoptionPolicy_IfIdentical, AdoptionPolicy_Never))
-	gens["Annotations"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["DeletePolicy"] = gen.PtrOf(gen.OneConstOf(DeletePolicy_Delete, DeletePolicy_Keep))
-	gens["Labels"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForNamespaceProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForNamespaceProperties(gens map[string]gopter.Gen) {
-	gens["DefaultNetworkPolicy"] = gen.PtrOf(NetworkPoliciesGenerator())
-	gens["DefaultResourceQuota"] = gen.PtrOf(ResourceQuotaGenerator())
 }
 
 func Test_NetworkPolicies_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -196,29 +153,23 @@ func Test_NetworkPolicies_WhenSerializedToJson_DeserializesAsEqual(t *testing.T)
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of NetworkPolicies via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForNetworkPolicies, NetworkPoliciesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForNetworkPolicies)
 }
 
 // RunJSONSerializationTestForNetworkPolicies runs a test to see if a specific instance of NetworkPolicies round trips to JSON and back losslessly
-func RunJSONSerializationTestForNetworkPolicies(subject NetworkPolicies) string {
+func RunJSONSerializationTestForNetworkPolicies(t *rapid.T) {
+	subject := NetworkPoliciesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual NetworkPolicies
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -227,32 +178,30 @@ func RunJSONSerializationTestForNetworkPolicies(subject NetworkPolicies) string 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of NetworkPolicies instances for property testing - lazily instantiated by NetworkPoliciesGenerator()
-var networkPoliciesGenerator gopter.Gen
+var networkPoliciesGenerator *rapid.Generator[NetworkPolicies]
 
 // NetworkPoliciesGenerator returns a generator of NetworkPolicies instances for property testing.
-func NetworkPoliciesGenerator() gopter.Gen {
+func NetworkPoliciesGenerator() *rapid.Generator[NetworkPolicies] {
 	if networkPoliciesGenerator != nil {
 		return networkPoliciesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForNetworkPolicies(generators)
-	networkPoliciesGenerator = gen.Struct(reflect.TypeOf(NetworkPolicies{}), generators)
+	egress := rapid.Ptr(rapid.SampledFrom([]NetworkPolicies_Egress{NetworkPolicies_Egress_AllowAll, NetworkPolicies_Egress_AllowSameNamespace, NetworkPolicies_Egress_DenyAll}), true)
+	ingress := rapid.Ptr(rapid.SampledFrom([]NetworkPolicies_Ingress{NetworkPolicies_Ingress_AllowAll, NetworkPolicies_Ingress_AllowSameNamespace, NetworkPolicies_Ingress_DenyAll}), true)
+
+	networkPoliciesGenerator = rapid.Custom(func(t *rapid.T) NetworkPolicies {
+		var result NetworkPolicies
+		result.Egress = egress.Draw(t, "Egress")
+		result.Ingress = ingress.Draw(t, "Ingress")
+		return result
+	})
 
 	return networkPoliciesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForNetworkPolicies is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForNetworkPolicies(gens map[string]gopter.Gen) {
-	gens["Egress"] = gen.PtrOf(gen.OneConstOf(NetworkPolicies_Egress_AllowAll, NetworkPolicies_Egress_AllowSameNamespace, NetworkPolicies_Egress_DenyAll))
-	gens["Ingress"] = gen.PtrOf(gen.OneConstOf(NetworkPolicies_Ingress_AllowAll, NetworkPolicies_Ingress_AllowSameNamespace, NetworkPolicies_Ingress_DenyAll))
 }
 
 func Test_ResourceQuota_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -262,29 +211,23 @@ func Test_ResourceQuota_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ResourceQuota via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForResourceQuota, ResourceQuotaGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForResourceQuota)
 }
 
 // RunJSONSerializationTestForResourceQuota runs a test to see if a specific instance of ResourceQuota round trips to JSON and back losslessly
-func RunJSONSerializationTestForResourceQuota(subject ResourceQuota) string {
+func RunJSONSerializationTestForResourceQuota(t *rapid.T) {
+	subject := ResourceQuotaGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ResourceQuota
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -293,32 +236,29 @@ func RunJSONSerializationTestForResourceQuota(subject ResourceQuota) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ResourceQuota instances for property testing - lazily instantiated by ResourceQuotaGenerator()
-var resourceQuotaGenerator gopter.Gen
+var resourceQuotaGenerator *rapid.Generator[ResourceQuota]
 
 // ResourceQuotaGenerator returns a generator of ResourceQuota instances for property testing.
-func ResourceQuotaGenerator() gopter.Gen {
+func ResourceQuotaGenerator() *rapid.Generator[ResourceQuota] {
 	if resourceQuotaGenerator != nil {
 		return resourceQuotaGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForResourceQuota(generators)
-	resourceQuotaGenerator = gen.Struct(reflect.TypeOf(ResourceQuota{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	resourceQuotaGenerator = rapid.Custom(func(t *rapid.T) ResourceQuota {
+		var result ResourceQuota
+		result.CpuLimit = ptrString.Draw(t, "CpuLimit")
+		result.CpuRequest = ptrString.Draw(t, "CpuRequest")
+		result.MemoryLimit = ptrString.Draw(t, "MemoryLimit")
+		result.MemoryRequest = ptrString.Draw(t, "MemoryRequest")
+		return result
+	})
 
 	return resourceQuotaGenerator
-}
-
-// AddIndependentPropertyGeneratorsForResourceQuota is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForResourceQuota(gens map[string]gopter.Gen) {
-	gens["CpuLimit"] = gen.PtrOf(gen.AlphaString())
-	gens["CpuRequest"] = gen.PtrOf(gen.AlphaString())
-	gens["MemoryLimit"] = gen.PtrOf(gen.AlphaString())
-	gens["MemoryRequest"] = gen.PtrOf(gen.AlphaString())
 }

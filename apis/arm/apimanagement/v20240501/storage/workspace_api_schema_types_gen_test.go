@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_WorkspaceApiSchema_WhenSerializedToJson_DeserializesAsEqual(t *testing
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceApiSchema via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceApiSchema, WorkspaceApiSchemaGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceApiSchema)
 }
 
 // RunJSONSerializationTestForWorkspaceApiSchema runs a test to see if a specific instance of WorkspaceApiSchema round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceApiSchema(subject WorkspaceApiSchema) string {
+func RunJSONSerializationTestForWorkspaceApiSchema(t *rapid.T) {
+	subject := WorkspaceApiSchemaGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceApiSchema
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,32 +45,30 @@ func RunJSONSerializationTestForWorkspaceApiSchema(subject WorkspaceApiSchema) s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceApiSchema instances for property testing - lazily instantiated by WorkspaceApiSchemaGenerator()
-var workspaceApiSchemaGenerator gopter.Gen
+var workspaceApiSchemaGenerator *rapid.Generator[WorkspaceApiSchema]
 
 // WorkspaceApiSchemaGenerator returns a generator of WorkspaceApiSchema instances for property testing.
-func WorkspaceApiSchemaGenerator() gopter.Gen {
+func WorkspaceApiSchemaGenerator() *rapid.Generator[WorkspaceApiSchema] {
 	if workspaceApiSchemaGenerator != nil {
 		return workspaceApiSchemaGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForWorkspaceApiSchema(generators)
-	workspaceApiSchemaGenerator = gen.Struct(reflect.TypeOf(WorkspaceApiSchema{}), generators)
+	spec := WorkspaceApiSchema_SpecGenerator()
+	status := WorkspaceApiSchema_STATUSGenerator()
+
+	workspaceApiSchemaGenerator = rapid.Custom(func(t *rapid.T) WorkspaceApiSchema {
+		var result WorkspaceApiSchema
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return workspaceApiSchemaGenerator
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceApiSchema is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceApiSchema(gens map[string]gopter.Gen) {
-	gens["Spec"] = WorkspaceApiSchema_SpecGenerator()
-	gens["Status"] = WorkspaceApiSchema_STATUSGenerator()
 }
 
 func Test_WorkspaceApiSchemaOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -90,29 +78,23 @@ func Test_WorkspaceApiSchemaOperatorSpec_WhenSerializedToJson_DeserializesAsEqua
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceApiSchemaOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceApiSchemaOperatorSpec, WorkspaceApiSchemaOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceApiSchemaOperatorSpec)
 }
 
 // RunJSONSerializationTestForWorkspaceApiSchemaOperatorSpec runs a test to see if a specific instance of WorkspaceApiSchemaOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceApiSchemaOperatorSpec(subject WorkspaceApiSchemaOperatorSpec) string {
+func RunJSONSerializationTestForWorkspaceApiSchemaOperatorSpec(t *rapid.T) {
+	subject := WorkspaceApiSchemaOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceApiSchemaOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -121,24 +103,21 @@ func RunJSONSerializationTestForWorkspaceApiSchemaOperatorSpec(subject Workspace
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceApiSchemaOperatorSpec instances for property testing - lazily instantiated by
 // WorkspaceApiSchemaOperatorSpecGenerator()
-var workspaceApiSchemaOperatorSpecGenerator gopter.Gen
+var workspaceApiSchemaOperatorSpecGenerator *rapid.Generator[WorkspaceApiSchemaOperatorSpec]
 
 // WorkspaceApiSchemaOperatorSpecGenerator returns a generator of WorkspaceApiSchemaOperatorSpec instances for property testing.
-func WorkspaceApiSchemaOperatorSpecGenerator() gopter.Gen {
+func WorkspaceApiSchemaOperatorSpecGenerator() *rapid.Generator[WorkspaceApiSchemaOperatorSpec] {
 	if workspaceApiSchemaOperatorSpecGenerator != nil {
 		return workspaceApiSchemaOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	workspaceApiSchemaOperatorSpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceApiSchemaOperatorSpec{}), generators)
+	workspaceApiSchemaOperatorSpecGenerator = rapid.Just(WorkspaceApiSchemaOperatorSpec{})
 
 	return workspaceApiSchemaOperatorSpecGenerator
 }
@@ -150,29 +129,23 @@ func Test_WorkspaceApiSchema_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceApiSchema_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceApiSchema_STATUS, WorkspaceApiSchema_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceApiSchema_STATUS)
 }
 
 // RunJSONSerializationTestForWorkspaceApiSchema_STATUS runs a test to see if a specific instance of WorkspaceApiSchema_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceApiSchema_STATUS(subject WorkspaceApiSchema_STATUS) string {
+func RunJSONSerializationTestForWorkspaceApiSchema_STATUS(t *rapid.T) {
+	subject := WorkspaceApiSchema_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceApiSchema_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -181,50 +154,35 @@ func RunJSONSerializationTestForWorkspaceApiSchema_STATUS(subject WorkspaceApiSc
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceApiSchema_STATUS instances for property testing - lazily instantiated by
 // WorkspaceApiSchema_STATUSGenerator()
-var workspaceApiSchema_STATUSGenerator gopter.Gen
+var workspaceApiSchema_STATUSGenerator *rapid.Generator[WorkspaceApiSchema_STATUS]
 
 // WorkspaceApiSchema_STATUSGenerator returns a generator of WorkspaceApiSchema_STATUS instances for property testing.
-// We first initialize workspaceApiSchema_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkspaceApiSchema_STATUSGenerator() gopter.Gen {
+func WorkspaceApiSchema_STATUSGenerator() *rapid.Generator[WorkspaceApiSchema_STATUS] {
 	if workspaceApiSchema_STATUSGenerator != nil {
 		return workspaceApiSchema_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceApiSchema_STATUS(generators)
-	workspaceApiSchema_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkspaceApiSchema_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	document := rapid.Ptr(SchemaDocumentProperties_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceApiSchema_STATUS(generators)
-	AddRelatedPropertyGeneratorsForWorkspaceApiSchema_STATUS(generators)
-	workspaceApiSchema_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkspaceApiSchema_STATUS{}), generators)
+	workspaceApiSchema_STATUSGenerator = rapid.Custom(func(t *rapid.T) WorkspaceApiSchema_STATUS {
+		var result WorkspaceApiSchema_STATUS
+		result.ContentType = ptrString.Draw(t, "ContentType")
+		result.Document = document.Draw(t, "Document")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.ProvisioningState = ptrString.Draw(t, "ProvisioningState")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return workspaceApiSchema_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkspaceApiSchema_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceApiSchema_STATUS(gens map[string]gopter.Gen) {
-	gens["ContentType"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceApiSchema_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceApiSchema_STATUS(gens map[string]gopter.Gen) {
-	gens["Document"] = gen.PtrOf(SchemaDocumentProperties_STATUSGenerator())
 }
 
 func Test_WorkspaceApiSchema_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -234,29 +192,23 @@ func Test_WorkspaceApiSchema_Spec_WhenSerializedToJson_DeserializesAsEqual(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceApiSchema_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceApiSchema_Spec, WorkspaceApiSchema_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceApiSchema_Spec)
 }
 
 // RunJSONSerializationTestForWorkspaceApiSchema_Spec runs a test to see if a specific instance of WorkspaceApiSchema_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceApiSchema_Spec(subject WorkspaceApiSchema_Spec) string {
+func RunJSONSerializationTestForWorkspaceApiSchema_Spec(t *rapid.T) {
+	subject := WorkspaceApiSchema_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceApiSchema_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -265,47 +217,34 @@ func RunJSONSerializationTestForWorkspaceApiSchema_Spec(subject WorkspaceApiSche
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceApiSchema_Spec instances for property testing - lazily instantiated by
 // WorkspaceApiSchema_SpecGenerator()
-var workspaceApiSchema_SpecGenerator gopter.Gen
+var workspaceApiSchema_SpecGenerator *rapid.Generator[WorkspaceApiSchema_Spec]
 
 // WorkspaceApiSchema_SpecGenerator returns a generator of WorkspaceApiSchema_Spec instances for property testing.
-// We first initialize workspaceApiSchema_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkspaceApiSchema_SpecGenerator() gopter.Gen {
+func WorkspaceApiSchema_SpecGenerator() *rapid.Generator[WorkspaceApiSchema_Spec] {
 	if workspaceApiSchema_SpecGenerator != nil {
 		return workspaceApiSchema_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceApiSchema_Spec(generators)
-	workspaceApiSchema_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceApiSchema_Spec{}), generators)
+	genString := rapid.String()
+	contentType := rapid.Ptr(rapid.String(), true)
+	document := rapid.Ptr(SchemaDocumentPropertiesGenerator(), true)
+	operatorSpec := rapid.Ptr(WorkspaceApiSchemaOperatorSpecGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceApiSchema_Spec(generators)
-	AddRelatedPropertyGeneratorsForWorkspaceApiSchema_Spec(generators)
-	workspaceApiSchema_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceApiSchema_Spec{}), generators)
+	workspaceApiSchema_SpecGenerator = rapid.Custom(func(t *rapid.T) WorkspaceApiSchema_Spec {
+		var result WorkspaceApiSchema_Spec
+		result.AzureName = genString.Draw(t, "AzureName")
+		result.ContentType = contentType.Draw(t, "ContentType")
+		result.Document = document.Draw(t, "Document")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
+		return result
+	})
 
 	return workspaceApiSchema_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkspaceApiSchema_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceApiSchema_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["ContentType"] = gen.PtrOf(gen.AlphaString())
-	gens["OriginalVersion"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceApiSchema_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceApiSchema_Spec(gens map[string]gopter.Gen) {
-	gens["Document"] = gen.PtrOf(SchemaDocumentPropertiesGenerator())
-	gens["OperatorSpec"] = gen.PtrOf(WorkspaceApiSchemaOperatorSpecGenerator())
 }

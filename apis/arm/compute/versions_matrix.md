@@ -19,6 +19,7 @@
 | AdditionalReplicaSet_STATUS                                       |           |           |           |           | v20260303 |           |                  |
 | AdditionalUnattendContent                                         |           |           | v20250401 |           |           |           |                  |
 | AdditionalUnattendContent_STATUS                                  |           |           | v20250401 |           |           |           |                  |
+| AggregateOperationStatus_STATUS                                   |           |           |           |           |           |           | v20261101preview |
 | AggregatedReplicationState_STATUS                                 |           |           |           |           | v20260303 |           |                  |
 | AllInstancesDown                                                  |           |           | v20250401 |           |           |           |                  |
 | AllInstancesDown_STATUS                                           |           |           | v20250401 |           |           |           |                  |
@@ -36,10 +37,16 @@
 | BootDiagnostics_STATUS                                            |           |           | v20250401 |           |           |           |                  |
 | CachingTypes                                                      |           |           | v20250401 |           |           |           |                  |
 | CachingTypes_STATUS                                               |           |           | v20250401 |           |           |           |                  |
+| CapabilityDependencyStatus_STATUS                                 |           |           |           |           |           |           | v20261101preview |
 | CapabilityKind                                                    |           |           |           |           |           |           | v20261101preview |
 | CapabilityKind_STATUS                                             |           |           |           |           |           |           | v20261101preview |
 | CapabilityProperties                                              |           |           |           |           |           |           | v20261101preview |
 | CapabilityProperties_STATUS                                       |           |           |           |           |           |           | v20261101preview |
+| CapabilityProperties_VersionPolicy                                |           |           |           |           |           |           | v20261101preview |
+| CapabilityProperties_VersionPolicy_STATUS                         |           |           |           |           |           |           | v20261101preview |
+| CapabilitySetting                                                 |           |           |           |           |           |           | v20261101preview |
+| CapabilitySetting_STATUS                                          |           |           |           |           |           |           | v20261101preview |
+| CapabilityState_STATUS                                            |           |           |           |           |           |           | v20261101preview |
 | CapacityProfile                                                   |           |           |           |           |           |           | v20261101preview |
 | CapacityProfile_STATUS                                            |           |           |           |           |           |           | v20261101preview |
 | CapacityReservationProfile                                        |           |           | v20250401 |           |           |           |                  |
@@ -114,6 +121,8 @@
 | DedicatedHostProperties_STATUS                                    |           |           | v20250401 |           |           |           |                  |
 | DeleteOptions                                                     |           |           | v20250401 |           |           |           |                  |
 | DeleteOptions_STATUS                                              |           |           | v20250401 |           |           |           |                  |
+| DependencyState_STATUS                                            |           |           |           |           |           |           | v20261101preview |
+| DependencyStatus_STATUS                                           |           |           |           |           |           |           | v20261101preview |
 | DiagnosticsProfile                                                |           |           | v20250401 |           |           |           |                  |
 | DiagnosticsProfile_STATUS                                         |           |           | v20250401 |           |           |           |                  |
 | DiffDiskOptions                                                   |           |           | v20250401 |           |           |           |                  |
@@ -464,6 +473,8 @@
 | RuntimeLinkProperties_STATUS                                      |           |           |           |           |           |           | v20261101preview |
 | RuntimeNetworkProfile                                             |           |           |           |           |           |           | v20261101preview |
 | RuntimeNetworkProfile_STATUS                                      |           |           |           |           |           |           | v20261101preview |
+| RuntimeOwnership_STATUS                                           |           |           |           |           |           |           | v20261101preview |
+| RuntimeState_STATUS                                               |           |           |           |           |           |           | v20261101preview |
 | ScheduledEventsAdditionalPublishingTargets                        |           |           | v20250401 |           |           |           |                  |
 | ScheduledEventsAdditionalPublishingTargets_STATUS                 |           |           | v20250401 |           |           |           |                  |
 | ScheduledEventsPolicy                                             |           |           | v20250401 |           |           |           |                  |
@@ -525,6 +536,10 @@
 | SubResourceReadOnly_STATUS                                        |           |           | v20250401 |           |           | v20260401 |                  |
 | SubResourceWithColocationStatus_STATUS                            |           |           | v20250401 |           |           |           |                  |
 | SubResource_STATUS                                                |           | v20241104 | v20250401 |           |           | v20260401 |                  |
+| SystemAssignedServiceIdentity                                     |           |           |           |           |           |           | v20261101preview |
+| SystemAssignedServiceIdentityType                                 |           |           |           |           |           |           | v20261101preview |
+| SystemAssignedServiceIdentityType_STATUS                          |           |           |           |           |           |           | v20261101preview |
+| SystemAssignedServiceIdentity_STATUS                              |           |           |           |           |           |           | v20261101preview |
 | SystemData                                                        |           | v20241104 |           |           |           |           |                  |
 | SystemData_CreatedByType                                          |           | v20241104 |           |           |           |           |                  |
 | SystemData_CreatedByType_STATUS                                   |           | v20241104 | v20250401 | v20260302 | v20260303 | v20260401 | v20261101preview |
@@ -568,8 +583,6 @@
 | VaultCertificate_STATUS                                           |           |           | v20250401 |           |           |           |                  |
 | VaultSecretGroup                                                  |           |           | v20250401 |           |           |           |                  |
 | VaultSecretGroup_STATUS                                           |           |           | v20250401 |           |           |           |                  |
-| VersionPolicy                                                     |           |           |           |           |           |           | v20261101preview |
-| VersionPolicy_STATUS                                              |           |           |           |           |           |           | v20261101preview |
 | VirtualHardDisk                                                   |           |           | v20250401 |           |           |           |                  |
 | VirtualHardDisk_STATUS                                            |           |           | v20250401 |           |           |           |                  |
 | VirtualMachine                                                    |           |           | v20250401 |           |           |           |                  |
@@ -649,6 +662,7 @@
 | WindowsVMGuestPatchMode_STATUS                                    |           |           | v20250401 |           |           |           |                  |
 | WorkloadSpace                                                     |           |           |           |           |           |           | v20261101preview |
 | WorkloadSpaceProperties_STATUS                                    |           |           |           |           |           |           | v20261101preview |
+| WorkloadSpaceState_STATUS                                         |           |           |           |           |           |           | v20261101preview |
 | WorkloadSpace_STATUS                                              |           |           |           |           |           |           | v20261101preview |
 | WorkloadSpace_Spec                                                |           |           |           |           |           |           | v20261101preview |
 | WorkloadSpacesCapability                                          |           |           |           |           |           |           | v20261101preview |

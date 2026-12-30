@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_KeyVaultContractCreateProperties_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of KeyVaultContractCreateProperties can be assigned to storage and back losslessly
 func Test_KeyVaultContractCreateProperties_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,44 +22,34 @@ func Test_KeyVaultContractCreateProperties_WhenPropertiesConverted_RoundTripsWit
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from KeyVaultContractCreateProperties to KeyVaultContractCreateProperties via AssignProperties_To_KeyVaultContractCreateProperties & AssignProperties_From_KeyVaultContractCreateProperties returns original",
-		prop.ForAll(RunPropertyAssignmentTestForKeyVaultContractCreateProperties, KeyVaultContractCreatePropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := KeyVaultContractCreatePropertiesGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForKeyVaultContractCreateProperties tests if a specific instance of KeyVaultContractCreateProperties can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForKeyVaultContractCreateProperties(subject KeyVaultContractCreateProperties) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.KeyVaultContractCreateProperties
+		err := copied.AssignProperties_To_KeyVaultContractCreateProperties(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.KeyVaultContractCreateProperties
-	err := copied.AssignProperties_To_KeyVaultContractCreateProperties(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual KeyVaultContractCreateProperties
+		err = actual.AssignProperties_From_KeyVaultContractCreateProperties(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual KeyVaultContractCreateProperties
-	err = actual.AssignProperties_From_KeyVaultContractCreateProperties(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_KeyVaultContractCreateProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -72,29 +59,23 @@ func Test_KeyVaultContractCreateProperties_WhenSerializedToJson_DeserializesAsEq
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of KeyVaultContractCreateProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForKeyVaultContractCreateProperties, KeyVaultContractCreatePropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForKeyVaultContractCreateProperties)
 }
 
 // RunJSONSerializationTestForKeyVaultContractCreateProperties runs a test to see if a specific instance of KeyVaultContractCreateProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForKeyVaultContractCreateProperties(subject KeyVaultContractCreateProperties) string {
+func RunJSONSerializationTestForKeyVaultContractCreateProperties(t *rapid.T) {
+	subject := KeyVaultContractCreatePropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual KeyVaultContractCreateProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -103,35 +84,33 @@ func RunJSONSerializationTestForKeyVaultContractCreateProperties(subject KeyVaul
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of KeyVaultContractCreateProperties instances for property testing - lazily instantiated by
 // KeyVaultContractCreatePropertiesGenerator()
-var keyVaultContractCreatePropertiesGenerator gopter.Gen
+var keyVaultContractCreatePropertiesGenerator *rapid.Generator[KeyVaultContractCreateProperties]
 
 // KeyVaultContractCreatePropertiesGenerator returns a generator of KeyVaultContractCreateProperties instances for property testing.
-func KeyVaultContractCreatePropertiesGenerator() gopter.Gen {
+func KeyVaultContractCreatePropertiesGenerator() *rapid.Generator[KeyVaultContractCreateProperties] {
 	if keyVaultContractCreatePropertiesGenerator != nil {
 		return keyVaultContractCreatePropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForKeyVaultContractCreateProperties(generators)
-	keyVaultContractCreatePropertiesGenerator = gen.Struct(reflect.TypeOf(KeyVaultContractCreateProperties{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	keyVaultContractCreatePropertiesGenerator = rapid.Custom(func(t *rapid.T) KeyVaultContractCreateProperties {
+		var result KeyVaultContractCreateProperties
+		result.IdentityClientId = ptrString.Draw(t, "IdentityClientId")
+		result.SecretIdentifier = ptrString.Draw(t, "SecretIdentifier")
+		return result
+	})
 
 	return keyVaultContractCreatePropertiesGenerator
 }
 
-// AddIndependentPropertyGeneratorsForKeyVaultContractCreateProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForKeyVaultContractCreateProperties(gens map[string]gopter.Gen) {
-	gens["IdentityClientId"] = gen.PtrOf(gen.AlphaString())
-	gens["SecretIdentifier"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_KeyVaultContractProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of KeyVaultContractProperties_STATUS can be assigned to storage and back losslessly
 func Test_KeyVaultContractProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -139,44 +118,34 @@ func Test_KeyVaultContractProperties_STATUS_WhenPropertiesConverted_RoundTripsWi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from KeyVaultContractProperties_STATUS to KeyVaultContractProperties_STATUS via AssignProperties_To_KeyVaultContractProperties_STATUS & AssignProperties_From_KeyVaultContractProperties_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForKeyVaultContractProperties_STATUS, KeyVaultContractProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := KeyVaultContractProperties_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForKeyVaultContractProperties_STATUS tests if a specific instance of KeyVaultContractProperties_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForKeyVaultContractProperties_STATUS(subject KeyVaultContractProperties_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.KeyVaultContractProperties_STATUS
+		err := copied.AssignProperties_To_KeyVaultContractProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.KeyVaultContractProperties_STATUS
-	err := copied.AssignProperties_To_KeyVaultContractProperties_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual KeyVaultContractProperties_STATUS
+		err = actual.AssignProperties_From_KeyVaultContractProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual KeyVaultContractProperties_STATUS
-	err = actual.AssignProperties_From_KeyVaultContractProperties_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_KeyVaultContractProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -186,29 +155,23 @@ func Test_KeyVaultContractProperties_STATUS_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of KeyVaultContractProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForKeyVaultContractProperties_STATUS, KeyVaultContractProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForKeyVaultContractProperties_STATUS)
 }
 
 // RunJSONSerializationTestForKeyVaultContractProperties_STATUS runs a test to see if a specific instance of KeyVaultContractProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForKeyVaultContractProperties_STATUS(subject KeyVaultContractProperties_STATUS) string {
+func RunJSONSerializationTestForKeyVaultContractProperties_STATUS(t *rapid.T) {
+	subject := KeyVaultContractProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual KeyVaultContractProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -217,49 +180,35 @@ func RunJSONSerializationTestForKeyVaultContractProperties_STATUS(subject KeyVau
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of KeyVaultContractProperties_STATUS instances for property testing - lazily instantiated by
 // KeyVaultContractProperties_STATUSGenerator()
-var keyVaultContractProperties_STATUSGenerator gopter.Gen
+var keyVaultContractProperties_STATUSGenerator *rapid.Generator[KeyVaultContractProperties_STATUS]
 
 // KeyVaultContractProperties_STATUSGenerator returns a generator of KeyVaultContractProperties_STATUS instances for property testing.
-// We first initialize keyVaultContractProperties_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func KeyVaultContractProperties_STATUSGenerator() gopter.Gen {
+func KeyVaultContractProperties_STATUSGenerator() *rapid.Generator[KeyVaultContractProperties_STATUS] {
 	if keyVaultContractProperties_STATUSGenerator != nil {
 		return keyVaultContractProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForKeyVaultContractProperties_STATUS(generators)
-	keyVaultContractProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(KeyVaultContractProperties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	lastStatus := rapid.Ptr(KeyVaultLastAccessStatusContractProperties_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForKeyVaultContractProperties_STATUS(generators)
-	AddRelatedPropertyGeneratorsForKeyVaultContractProperties_STATUS(generators)
-	keyVaultContractProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(KeyVaultContractProperties_STATUS{}), generators)
+	keyVaultContractProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) KeyVaultContractProperties_STATUS {
+		var result KeyVaultContractProperties_STATUS
+		result.IdentityClientId = ptrString.Draw(t, "IdentityClientId")
+		result.LastStatus = lastStatus.Draw(t, "LastStatus")
+		result.SecretIdentifier = ptrString.Draw(t, "SecretIdentifier")
+		return result
+	})
 
 	return keyVaultContractProperties_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForKeyVaultContractProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForKeyVaultContractProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["IdentityClientId"] = gen.PtrOf(gen.AlphaString())
-	gens["SecretIdentifier"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForKeyVaultContractProperties_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForKeyVaultContractProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["LastStatus"] = gen.PtrOf(KeyVaultLastAccessStatusContractProperties_STATUSGenerator())
-}
-
+// Test_KeyVaultLastAccessStatusContractProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of KeyVaultLastAccessStatusContractProperties_STATUS can be assigned to storage and back losslessly
 func Test_KeyVaultLastAccessStatusContractProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -267,44 +216,34 @@ func Test_KeyVaultLastAccessStatusContractProperties_STATUS_WhenPropertiesConver
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from KeyVaultLastAccessStatusContractProperties_STATUS to KeyVaultLastAccessStatusContractProperties_STATUS via AssignProperties_To_KeyVaultLastAccessStatusContractProperties_STATUS & AssignProperties_From_KeyVaultLastAccessStatusContractProperties_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForKeyVaultLastAccessStatusContractProperties_STATUS, KeyVaultLastAccessStatusContractProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := KeyVaultLastAccessStatusContractProperties_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForKeyVaultLastAccessStatusContractProperties_STATUS tests if a specific instance of KeyVaultLastAccessStatusContractProperties_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForKeyVaultLastAccessStatusContractProperties_STATUS(subject KeyVaultLastAccessStatusContractProperties_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.KeyVaultLastAccessStatusContractProperties_STATUS
+		err := copied.AssignProperties_To_KeyVaultLastAccessStatusContractProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.KeyVaultLastAccessStatusContractProperties_STATUS
-	err := copied.AssignProperties_To_KeyVaultLastAccessStatusContractProperties_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual KeyVaultLastAccessStatusContractProperties_STATUS
+		err = actual.AssignProperties_From_KeyVaultLastAccessStatusContractProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual KeyVaultLastAccessStatusContractProperties_STATUS
-	err = actual.AssignProperties_From_KeyVaultLastAccessStatusContractProperties_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_KeyVaultLastAccessStatusContractProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -314,29 +253,23 @@ func Test_KeyVaultLastAccessStatusContractProperties_STATUS_WhenSerializedToJson
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of KeyVaultLastAccessStatusContractProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForKeyVaultLastAccessStatusContractProperties_STATUS, KeyVaultLastAccessStatusContractProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForKeyVaultLastAccessStatusContractProperties_STATUS)
 }
 
 // RunJSONSerializationTestForKeyVaultLastAccessStatusContractProperties_STATUS runs a test to see if a specific instance of KeyVaultLastAccessStatusContractProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForKeyVaultLastAccessStatusContractProperties_STATUS(subject KeyVaultLastAccessStatusContractProperties_STATUS) string {
+func RunJSONSerializationTestForKeyVaultLastAccessStatusContractProperties_STATUS(t *rapid.T) {
+	subject := KeyVaultLastAccessStatusContractProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual KeyVaultLastAccessStatusContractProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -345,36 +278,34 @@ func RunJSONSerializationTestForKeyVaultLastAccessStatusContractProperties_STATU
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of KeyVaultLastAccessStatusContractProperties_STATUS instances for property testing - lazily instantiated
 // by KeyVaultLastAccessStatusContractProperties_STATUSGenerator()
-var keyVaultLastAccessStatusContractProperties_STATUSGenerator gopter.Gen
+var keyVaultLastAccessStatusContractProperties_STATUSGenerator *rapid.Generator[KeyVaultLastAccessStatusContractProperties_STATUS]
 
 // KeyVaultLastAccessStatusContractProperties_STATUSGenerator returns a generator of KeyVaultLastAccessStatusContractProperties_STATUS instances for property testing.
-func KeyVaultLastAccessStatusContractProperties_STATUSGenerator() gopter.Gen {
+func KeyVaultLastAccessStatusContractProperties_STATUSGenerator() *rapid.Generator[KeyVaultLastAccessStatusContractProperties_STATUS] {
 	if keyVaultLastAccessStatusContractProperties_STATUSGenerator != nil {
 		return keyVaultLastAccessStatusContractProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForKeyVaultLastAccessStatusContractProperties_STATUS(generators)
-	keyVaultLastAccessStatusContractProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(KeyVaultLastAccessStatusContractProperties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	keyVaultLastAccessStatusContractProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) KeyVaultLastAccessStatusContractProperties_STATUS {
+		var result KeyVaultLastAccessStatusContractProperties_STATUS
+		result.Code = ptrString.Draw(t, "Code")
+		result.Message = ptrString.Draw(t, "Message")
+		result.TimeStampUtc = ptrString.Draw(t, "TimeStampUtc")
+		return result
+	})
 
 	return keyVaultLastAccessStatusContractProperties_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForKeyVaultLastAccessStatusContractProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForKeyVaultLastAccessStatusContractProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["Code"] = gen.PtrOf(gen.AlphaString())
-	gens["Message"] = gen.PtrOf(gen.AlphaString())
-	gens["TimeStampUtc"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_WorkspaceCertificate_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of WorkspaceCertificate round trips to the hub storage version and back losslessly
 func Test_WorkspaceCertificate_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -382,47 +313,37 @@ func Test_WorkspaceCertificate_WhenConvertedToHub_RoundTripsWithoutLoss(t *testi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceCertificate to hub returns original",
-		prop.ForAll(RunResourceConversionTestForWorkspaceCertificate, WorkspaceCertificateGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceCertificateGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.WorkspaceCertificate
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual WorkspaceCertificate
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForWorkspaceCertificate tests if a specific instance of WorkspaceCertificate round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForWorkspaceCertificate(subject WorkspaceCertificate) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.WorkspaceCertificate
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual WorkspaceCertificate
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_WorkspaceCertificate_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceCertificate can be assigned to storage and back losslessly
 func Test_WorkspaceCertificate_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -430,44 +351,34 @@ func Test_WorkspaceCertificate_WhenPropertiesConverted_RoundTripsWithoutLoss(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceCertificate to WorkspaceCertificate via AssignProperties_To_WorkspaceCertificate & AssignProperties_From_WorkspaceCertificate returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceCertificate, WorkspaceCertificateGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceCertificateGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceCertificate tests if a specific instance of WorkspaceCertificate can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceCertificate(subject WorkspaceCertificate) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceCertificate
+		err := copied.AssignProperties_To_WorkspaceCertificate(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceCertificate
-	err := copied.AssignProperties_To_WorkspaceCertificate(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceCertificate
+		err = actual.AssignProperties_From_WorkspaceCertificate(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceCertificate
-	err = actual.AssignProperties_From_WorkspaceCertificate(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceCertificate_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -477,29 +388,23 @@ func Test_WorkspaceCertificate_WhenSerializedToJson_DeserializesAsEqual(t *testi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceCertificate via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceCertificate, WorkspaceCertificateGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceCertificate)
 }
 
 // RunJSONSerializationTestForWorkspaceCertificate runs a test to see if a specific instance of WorkspaceCertificate round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceCertificate(subject WorkspaceCertificate) string {
+func RunJSONSerializationTestForWorkspaceCertificate(t *rapid.T) {
+	subject := WorkspaceCertificateGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceCertificate
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -508,35 +413,34 @@ func RunJSONSerializationTestForWorkspaceCertificate(subject WorkspaceCertificat
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceCertificate instances for property testing - lazily instantiated by
 // WorkspaceCertificateGenerator()
-var workspaceCertificateGenerator gopter.Gen
+var workspaceCertificateGenerator *rapid.Generator[WorkspaceCertificate]
 
 // WorkspaceCertificateGenerator returns a generator of WorkspaceCertificate instances for property testing.
-func WorkspaceCertificateGenerator() gopter.Gen {
+func WorkspaceCertificateGenerator() *rapid.Generator[WorkspaceCertificate] {
 	if workspaceCertificateGenerator != nil {
 		return workspaceCertificateGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForWorkspaceCertificate(generators)
-	workspaceCertificateGenerator = gen.Struct(reflect.TypeOf(WorkspaceCertificate{}), generators)
+	spec := WorkspaceCertificate_SpecGenerator()
+	status := WorkspaceCertificate_STATUSGenerator()
+
+	workspaceCertificateGenerator = rapid.Custom(func(t *rapid.T) WorkspaceCertificate {
+		var result WorkspaceCertificate
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return workspaceCertificateGenerator
 }
 
-// AddRelatedPropertyGeneratorsForWorkspaceCertificate is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceCertificate(gens map[string]gopter.Gen) {
-	gens["Spec"] = WorkspaceCertificate_SpecGenerator()
-	gens["Status"] = WorkspaceCertificate_STATUSGenerator()
-}
-
+// Test_WorkspaceCertificateOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceCertificateOperatorSpec can be assigned to storage and back losslessly
 func Test_WorkspaceCertificateOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -544,44 +448,34 @@ func Test_WorkspaceCertificateOperatorSpec_WhenPropertiesConverted_RoundTripsWit
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceCertificateOperatorSpec to WorkspaceCertificateOperatorSpec via AssignProperties_To_WorkspaceCertificateOperatorSpec & AssignProperties_From_WorkspaceCertificateOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceCertificateOperatorSpec, WorkspaceCertificateOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceCertificateOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceCertificateOperatorSpec tests if a specific instance of WorkspaceCertificateOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceCertificateOperatorSpec(subject WorkspaceCertificateOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceCertificateOperatorSpec
+		err := copied.AssignProperties_To_WorkspaceCertificateOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceCertificateOperatorSpec
-	err := copied.AssignProperties_To_WorkspaceCertificateOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceCertificateOperatorSpec
+		err = actual.AssignProperties_From_WorkspaceCertificateOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceCertificateOperatorSpec
-	err = actual.AssignProperties_From_WorkspaceCertificateOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceCertificateOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -591,29 +485,23 @@ func Test_WorkspaceCertificateOperatorSpec_WhenSerializedToJson_DeserializesAsEq
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceCertificateOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceCertificateOperatorSpec, WorkspaceCertificateOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceCertificateOperatorSpec)
 }
 
 // RunJSONSerializationTestForWorkspaceCertificateOperatorSpec runs a test to see if a specific instance of WorkspaceCertificateOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceCertificateOperatorSpec(subject WorkspaceCertificateOperatorSpec) string {
+func RunJSONSerializationTestForWorkspaceCertificateOperatorSpec(t *rapid.T) {
+	subject := WorkspaceCertificateOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceCertificateOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -622,28 +510,26 @@ func RunJSONSerializationTestForWorkspaceCertificateOperatorSpec(subject Workspa
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceCertificateOperatorSpec instances for property testing - lazily instantiated by
 // WorkspaceCertificateOperatorSpecGenerator()
-var workspaceCertificateOperatorSpecGenerator gopter.Gen
+var workspaceCertificateOperatorSpecGenerator *rapid.Generator[WorkspaceCertificateOperatorSpec]
 
 // WorkspaceCertificateOperatorSpecGenerator returns a generator of WorkspaceCertificateOperatorSpec instances for property testing.
-func WorkspaceCertificateOperatorSpecGenerator() gopter.Gen {
+func WorkspaceCertificateOperatorSpecGenerator() *rapid.Generator[WorkspaceCertificateOperatorSpec] {
 	if workspaceCertificateOperatorSpecGenerator != nil {
 		return workspaceCertificateOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	workspaceCertificateOperatorSpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceCertificateOperatorSpec{}), generators)
+	workspaceCertificateOperatorSpecGenerator = rapid.Just(WorkspaceCertificateOperatorSpec{})
 
 	return workspaceCertificateOperatorSpecGenerator
 }
 
+// Test_WorkspaceCertificate_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceCertificate_STATUS can be assigned to storage and back losslessly
 func Test_WorkspaceCertificate_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -651,44 +537,34 @@ func Test_WorkspaceCertificate_STATUS_WhenPropertiesConverted_RoundTripsWithoutL
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceCertificate_STATUS to WorkspaceCertificate_STATUS via AssignProperties_To_WorkspaceCertificate_STATUS & AssignProperties_From_WorkspaceCertificate_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceCertificate_STATUS, WorkspaceCertificate_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceCertificate_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceCertificate_STATUS tests if a specific instance of WorkspaceCertificate_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceCertificate_STATUS(subject WorkspaceCertificate_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceCertificate_STATUS
+		err := copied.AssignProperties_To_WorkspaceCertificate_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceCertificate_STATUS
-	err := copied.AssignProperties_To_WorkspaceCertificate_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceCertificate_STATUS
+		err = actual.AssignProperties_From_WorkspaceCertificate_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceCertificate_STATUS
-	err = actual.AssignProperties_From_WorkspaceCertificate_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceCertificate_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -698,29 +574,23 @@ func Test_WorkspaceCertificate_STATUS_WhenSerializedToJson_DeserializesAsEqual(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceCertificate_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceCertificate_STATUS, WorkspaceCertificate_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceCertificate_STATUS)
 }
 
 // RunJSONSerializationTestForWorkspaceCertificate_STATUS runs a test to see if a specific instance of WorkspaceCertificate_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceCertificate_STATUS(subject WorkspaceCertificate_STATUS) string {
+func RunJSONSerializationTestForWorkspaceCertificate_STATUS(t *rapid.T) {
+	subject := WorkspaceCertificate_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceCertificate_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -729,53 +599,39 @@ func RunJSONSerializationTestForWorkspaceCertificate_STATUS(subject WorkspaceCer
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceCertificate_STATUS instances for property testing - lazily instantiated by
 // WorkspaceCertificate_STATUSGenerator()
-var workspaceCertificate_STATUSGenerator gopter.Gen
+var workspaceCertificate_STATUSGenerator *rapid.Generator[WorkspaceCertificate_STATUS]
 
 // WorkspaceCertificate_STATUSGenerator returns a generator of WorkspaceCertificate_STATUS instances for property testing.
-// We first initialize workspaceCertificate_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkspaceCertificate_STATUSGenerator() gopter.Gen {
+func WorkspaceCertificate_STATUSGenerator() *rapid.Generator[WorkspaceCertificate_STATUS] {
 	if workspaceCertificate_STATUSGenerator != nil {
 		return workspaceCertificate_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceCertificate_STATUS(generators)
-	workspaceCertificate_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkspaceCertificate_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	keyVault := rapid.Ptr(KeyVaultContractProperties_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceCertificate_STATUS(generators)
-	AddRelatedPropertyGeneratorsForWorkspaceCertificate_STATUS(generators)
-	workspaceCertificate_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkspaceCertificate_STATUS{}), generators)
+	workspaceCertificate_STATUSGenerator = rapid.Custom(func(t *rapid.T) WorkspaceCertificate_STATUS {
+		var result WorkspaceCertificate_STATUS
+		result.ExpirationDate = ptrString.Draw(t, "ExpirationDate")
+		result.Id = ptrString.Draw(t, "Id")
+		result.KeyVault = keyVault.Draw(t, "KeyVault")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Subject = ptrString.Draw(t, "Subject")
+		result.Thumbprint = ptrString.Draw(t, "Thumbprint")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return workspaceCertificate_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForWorkspaceCertificate_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceCertificate_STATUS(gens map[string]gopter.Gen) {
-	gens["ExpirationDate"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Subject"] = gen.PtrOf(gen.AlphaString())
-	gens["Thumbprint"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceCertificate_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceCertificate_STATUS(gens map[string]gopter.Gen) {
-	gens["KeyVault"] = gen.PtrOf(KeyVaultContractProperties_STATUSGenerator())
-}
-
+// Test_WorkspaceCertificate_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceCertificate_Spec can be assigned to storage and back losslessly
 func Test_WorkspaceCertificate_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -783,44 +639,34 @@ func Test_WorkspaceCertificate_Spec_WhenPropertiesConverted_RoundTripsWithoutLos
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceCertificate_Spec to WorkspaceCertificate_Spec via AssignProperties_To_WorkspaceCertificate_Spec & AssignProperties_From_WorkspaceCertificate_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceCertificate_Spec, WorkspaceCertificate_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceCertificate_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceCertificate_Spec tests if a specific instance of WorkspaceCertificate_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceCertificate_Spec(subject WorkspaceCertificate_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceCertificate_Spec
+		err := copied.AssignProperties_To_WorkspaceCertificate_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceCertificate_Spec
-	err := copied.AssignProperties_To_WorkspaceCertificate_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceCertificate_Spec
+		err = actual.AssignProperties_From_WorkspaceCertificate_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceCertificate_Spec
-	err = actual.AssignProperties_From_WorkspaceCertificate_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceCertificate_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -830,29 +676,23 @@ func Test_WorkspaceCertificate_Spec_WhenSerializedToJson_DeserializesAsEqual(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceCertificate_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceCertificate_Spec, WorkspaceCertificate_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceCertificate_Spec)
 }
 
 // RunJSONSerializationTestForWorkspaceCertificate_Spec runs a test to see if a specific instance of WorkspaceCertificate_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceCertificate_Spec(subject WorkspaceCertificate_Spec) string {
+func RunJSONSerializationTestForWorkspaceCertificate_Spec(t *rapid.T) {
+	subject := WorkspaceCertificate_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceCertificate_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -861,45 +701,31 @@ func RunJSONSerializationTestForWorkspaceCertificate_Spec(subject WorkspaceCerti
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceCertificate_Spec instances for property testing - lazily instantiated by
 // WorkspaceCertificate_SpecGenerator()
-var workspaceCertificate_SpecGenerator gopter.Gen
+var workspaceCertificate_SpecGenerator *rapid.Generator[WorkspaceCertificate_Spec]
 
 // WorkspaceCertificate_SpecGenerator returns a generator of WorkspaceCertificate_Spec instances for property testing.
-// We first initialize workspaceCertificate_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkspaceCertificate_SpecGenerator() gopter.Gen {
+func WorkspaceCertificate_SpecGenerator() *rapid.Generator[WorkspaceCertificate_Spec] {
 	if workspaceCertificate_SpecGenerator != nil {
 		return workspaceCertificate_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceCertificate_Spec(generators)
-	workspaceCertificate_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceCertificate_Spec{}), generators)
+	azureName := rapid.String()
+	keyVault := rapid.Ptr(KeyVaultContractCreatePropertiesGenerator(), true)
+	operatorSpec := rapid.Ptr(WorkspaceCertificateOperatorSpecGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceCertificate_Spec(generators)
-	AddRelatedPropertyGeneratorsForWorkspaceCertificate_Spec(generators)
-	workspaceCertificate_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceCertificate_Spec{}), generators)
+	workspaceCertificate_SpecGenerator = rapid.Custom(func(t *rapid.T) WorkspaceCertificate_Spec {
+		var result WorkspaceCertificate_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.KeyVault = keyVault.Draw(t, "KeyVault")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		return result
+	})
 
 	return workspaceCertificate_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkspaceCertificate_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceCertificate_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceCertificate_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceCertificate_Spec(gens map[string]gopter.Gen) {
-	gens["KeyVault"] = gen.PtrOf(KeyVaultContractCreatePropertiesGenerator())
-	gens["OperatorSpec"] = gen.PtrOf(WorkspaceCertificateOperatorSpecGenerator())
 }

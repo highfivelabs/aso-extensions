@@ -1132,3 +1132,8 @@ upstream's); the catalog's chart tests do that.
   50 tags.
 
 **Fixed path pairs (f95).** A resource under a pair that is no resource of its own (a Sentinel workspace's `threatIntelligence/main`, Defender for Cloud's `locations/{l}` in a resource group) needs only the scope above the pair (`fixedParents` in `pkg/fakecloud/arm/arm.go`). Not shown: whether Azure refuses a location that is not the subscription's Defender for Cloud location.
+
+The PostgreSQL fake exposes `pgaadauth_list_principals(false)` from its
+role-comment bindings, allowing the reconciler to verify principal ownership
+before adoption or deletion. Real Azure uses security labels; this fake
+does not validate Azure's permissions or column layout.

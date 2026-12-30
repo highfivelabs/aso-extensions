@@ -90,6 +90,15 @@ BEGIN
   PERFORM pgaadauth_bind(rolename, 'aadauth,oid=' || objectid || ',type=' || objecttype);
   RETURN 'Created role for "' || rolename || '"';
 END $$;`)
+	w(`CREATE FUNCTION pgaadauth_list_principals(isadmin boolean)
+RETURNS TABLE(rolname text, objectid text, principaltype text)
+LANGUAGE sql AS $$
+ SELECT r.rolname::text,
+        substring(shobj_description(r.oid, 'pg_authid') from 'oid=([^,]+)'),
+        substring(shobj_description(r.oid, 'pg_authid') from 'type=([^,]+)')
+ FROM pg_roles r
+ WHERE shobj_description(r.oid, 'pg_authid') LIKE 'aadauth,%%'
+$$;`)
 	w("REVOKE ALL ON FUNCTION pgaadauth_bind(text, text) FROM PUBLIC;")
 	return b.String()
 }

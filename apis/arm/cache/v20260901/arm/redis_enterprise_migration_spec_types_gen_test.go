@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_AzureCacheForRedisMigrationProperties_WhenSerializedToJson_Deserialize
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AzureCacheForRedisMigrationProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAzureCacheForRedisMigrationProperties, AzureCacheForRedisMigrationPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAzureCacheForRedisMigrationProperties)
 }
 
 // RunJSONSerializationTestForAzureCacheForRedisMigrationProperties runs a test to see if a specific instance of AzureCacheForRedisMigrationProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForAzureCacheForRedisMigrationProperties(subject AzureCacheForRedisMigrationProperties) string {
+func RunJSONSerializationTestForAzureCacheForRedisMigrationProperties(t *rapid.T) {
+	subject := AzureCacheForRedisMigrationPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AzureCacheForRedisMigrationProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,36 +45,35 @@ func RunJSONSerializationTestForAzureCacheForRedisMigrationProperties(subject Az
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AzureCacheForRedisMigrationProperties instances for property testing - lazily instantiated by
 // AzureCacheForRedisMigrationPropertiesGenerator()
-var azureCacheForRedisMigrationPropertiesGenerator gopter.Gen
+var azureCacheForRedisMigrationPropertiesGenerator *rapid.Generator[AzureCacheForRedisMigrationProperties]
 
 // AzureCacheForRedisMigrationPropertiesGenerator returns a generator of AzureCacheForRedisMigrationProperties instances for property testing.
-func AzureCacheForRedisMigrationPropertiesGenerator() gopter.Gen {
+func AzureCacheForRedisMigrationPropertiesGenerator() *rapid.Generator[AzureCacheForRedisMigrationProperties] {
 	if azureCacheForRedisMigrationPropertiesGenerator != nil {
 		return azureCacheForRedisMigrationPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAzureCacheForRedisMigrationProperties(generators)
-	azureCacheForRedisMigrationPropertiesGenerator = gen.Struct(reflect.TypeOf(AzureCacheForRedisMigrationProperties{}), generators)
+	ptrBool := rapid.Ptr(rapid.Bool(), true)
+	sourceResourceId := rapid.Ptr(rapid.String(), true)
+	sourceType := rapid.SampledFrom([]SourceType{SourceType_AzureCacheForRedis})
+
+	azureCacheForRedisMigrationPropertiesGenerator = rapid.Custom(func(t *rapid.T) AzureCacheForRedisMigrationProperties {
+		var result AzureCacheForRedisMigrationProperties
+		result.ForceMigrate = ptrBool.Draw(t, "ForceMigrate")
+		result.SkipDataMigration = ptrBool.Draw(t, "SkipDataMigration")
+		result.SourceResourceId = sourceResourceId.Draw(t, "SourceResourceId")
+		result.SourceType = sourceType.Draw(t, "SourceType")
+		result.SwitchDns = ptrBool.Draw(t, "SwitchDns")
+		return result
+	})
 
 	return azureCacheForRedisMigrationPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAzureCacheForRedisMigrationProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAzureCacheForRedisMigrationProperties(gens map[string]gopter.Gen) {
-	gens["ForceMigrate"] = gen.PtrOf(gen.Bool())
-	gens["SkipDataMigration"] = gen.PtrOf(gen.Bool())
-	gens["SourceResourceId"] = gen.PtrOf(gen.AlphaString())
-	gens["SourceType"] = gen.OneConstOf(SourceType_AzureCacheForRedis)
-	gens["SwitchDns"] = gen.PtrOf(gen.Bool())
 }
 
 func Test_MigrationProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -94,29 +83,23 @@ func Test_MigrationProperties_WhenSerializedToJson_DeserializesAsEqual(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of MigrationProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForMigrationProperties, MigrationPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForMigrationProperties)
 }
 
 // RunJSONSerializationTestForMigrationProperties runs a test to see if a specific instance of MigrationProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForMigrationProperties(subject MigrationProperties) string {
+func RunJSONSerializationTestForMigrationProperties(t *rapid.T) {
+	subject := MigrationPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual MigrationProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -125,41 +108,33 @@ func RunJSONSerializationTestForMigrationProperties(subject MigrationProperties)
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of MigrationProperties instances for property testing - lazily instantiated by
 // MigrationPropertiesGenerator()
-var migrationPropertiesGenerator gopter.Gen
+var migrationPropertiesGenerator *rapid.Generator[MigrationProperties]
 
 // MigrationPropertiesGenerator returns a generator of MigrationProperties instances for property testing.
-func MigrationPropertiesGenerator() gopter.Gen {
+func MigrationPropertiesGenerator() *rapid.Generator[MigrationProperties] {
 	if migrationPropertiesGenerator != nil {
 		return migrationPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForMigrationProperties(generators)
-
 	// handle OneOf by choosing only one field to instantiate
-	var gens []gopter.Gen
-	for propName, propGen := range generators {
-		props := map[string]gopter.Gen{propName: propGen}
-		gens = append(gens, gen.Struct(reflect.TypeOf(MigrationProperties{}), props))
-	}
-	migrationPropertiesGenerator = gen.OneGenOf(gens...)
+	var gens []*rapid.Generator[MigrationProperties]
+	gens = append(gens, rapid.Custom(func(t *rapid.T) MigrationProperties {
+		var result MigrationProperties
+		result.AzureCacheForRedis = rapid.Map(AzureCacheForRedisMigrationPropertiesGenerator(), func(it AzureCacheForRedisMigrationProperties) *AzureCacheForRedisMigrationProperties {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "AzureCacheForRedis")
+		return result
+	}))
+	migrationPropertiesGenerator = rapid.OneOf(gens...)
 
 	return migrationPropertiesGenerator
-}
-
-// AddRelatedPropertyGeneratorsForMigrationProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForMigrationProperties(gens map[string]gopter.Gen) {
-	gens["AzureCacheForRedis"] = AzureCacheForRedisMigrationPropertiesGenerator().Map(func(it AzureCacheForRedisMigrationProperties) *AzureCacheForRedisMigrationProperties {
-		return &it
-	}) // generate one case for OneOf type
 }
 
 func Test_RedisEnterpriseMigration_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -169,29 +144,23 @@ func Test_RedisEnterpriseMigration_Spec_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RedisEnterpriseMigration_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRedisEnterpriseMigration_Spec, RedisEnterpriseMigration_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRedisEnterpriseMigration_Spec)
 }
 
 // RunJSONSerializationTestForRedisEnterpriseMigration_Spec runs a test to see if a specific instance of RedisEnterpriseMigration_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForRedisEnterpriseMigration_Spec(subject RedisEnterpriseMigration_Spec) string {
+func RunJSONSerializationTestForRedisEnterpriseMigration_Spec(t *rapid.T) {
+	subject := RedisEnterpriseMigration_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RedisEnterpriseMigration_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -200,44 +169,29 @@ func RunJSONSerializationTestForRedisEnterpriseMigration_Spec(subject RedisEnter
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RedisEnterpriseMigration_Spec instances for property testing - lazily instantiated by
 // RedisEnterpriseMigration_SpecGenerator()
-var redisEnterpriseMigration_SpecGenerator gopter.Gen
+var redisEnterpriseMigration_SpecGenerator *rapid.Generator[RedisEnterpriseMigration_Spec]
 
 // RedisEnterpriseMigration_SpecGenerator returns a generator of RedisEnterpriseMigration_Spec instances for property testing.
-// We first initialize redisEnterpriseMigration_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func RedisEnterpriseMigration_SpecGenerator() gopter.Gen {
+func RedisEnterpriseMigration_SpecGenerator() *rapid.Generator[RedisEnterpriseMigration_Spec] {
 	if redisEnterpriseMigration_SpecGenerator != nil {
 		return redisEnterpriseMigration_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRedisEnterpriseMigration_Spec(generators)
-	redisEnterpriseMigration_SpecGenerator = gen.Struct(reflect.TypeOf(RedisEnterpriseMigration_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(MigrationPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRedisEnterpriseMigration_Spec(generators)
-	AddRelatedPropertyGeneratorsForRedisEnterpriseMigration_Spec(generators)
-	redisEnterpriseMigration_SpecGenerator = gen.Struct(reflect.TypeOf(RedisEnterpriseMigration_Spec{}), generators)
+	redisEnterpriseMigration_SpecGenerator = rapid.Custom(func(t *rapid.T) RedisEnterpriseMigration_Spec {
+		var result RedisEnterpriseMigration_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return redisEnterpriseMigration_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForRedisEnterpriseMigration_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRedisEnterpriseMigration_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForRedisEnterpriseMigration_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForRedisEnterpriseMigration_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(MigrationPropertiesGenerator())
 }

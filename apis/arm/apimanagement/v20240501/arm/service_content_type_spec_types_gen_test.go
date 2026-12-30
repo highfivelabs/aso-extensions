@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ContentTypeContractProperties_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ContentTypeContractProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForContentTypeContractProperties, ContentTypeContractPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForContentTypeContractProperties)
 }
 
 // RunJSONSerializationTestForContentTypeContractProperties runs a test to see if a specific instance of ContentTypeContractProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForContentTypeContractProperties(subject ContentTypeContractProperties) string {
+func RunJSONSerializationTestForContentTypeContractProperties(t *rapid.T) {
+	subject := ContentTypeContractPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ContentTypeContractProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,35 +45,32 @@ func RunJSONSerializationTestForContentTypeContractProperties(subject ContentTyp
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ContentTypeContractProperties instances for property testing - lazily instantiated by
 // ContentTypeContractPropertiesGenerator()
-var contentTypeContractPropertiesGenerator gopter.Gen
+var contentTypeContractPropertiesGenerator *rapid.Generator[ContentTypeContractProperties]
 
 // ContentTypeContractPropertiesGenerator returns a generator of ContentTypeContractProperties instances for property testing.
-func ContentTypeContractPropertiesGenerator() gopter.Gen {
+func ContentTypeContractPropertiesGenerator() *rapid.Generator[ContentTypeContractProperties] {
 	if contentTypeContractPropertiesGenerator != nil {
 		return contentTypeContractPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForContentTypeContractProperties(generators)
-	contentTypeContractPropertiesGenerator = gen.Struct(reflect.TypeOf(ContentTypeContractProperties{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	contentTypeContractPropertiesGenerator = rapid.Custom(func(t *rapid.T) ContentTypeContractProperties {
+		var result ContentTypeContractProperties
+		result.Description = ptrString.Draw(t, "Description")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Version = ptrString.Draw(t, "Version")
+		return result
+	})
 
 	return contentTypeContractPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForContentTypeContractProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForContentTypeContractProperties(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Version"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_ServiceContentType_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -93,29 +80,23 @@ func Test_ServiceContentType_Spec_WhenSerializedToJson_DeserializesAsEqual(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceContentType_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceContentType_Spec, ServiceContentType_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceContentType_Spec)
 }
 
 // RunJSONSerializationTestForServiceContentType_Spec runs a test to see if a specific instance of ServiceContentType_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceContentType_Spec(subject ServiceContentType_Spec) string {
+func RunJSONSerializationTestForServiceContentType_Spec(t *rapid.T) {
+	subject := ServiceContentType_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceContentType_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -124,44 +105,29 @@ func RunJSONSerializationTestForServiceContentType_Spec(subject ServiceContentTy
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceContentType_Spec instances for property testing - lazily instantiated by
 // ServiceContentType_SpecGenerator()
-var serviceContentType_SpecGenerator gopter.Gen
+var serviceContentType_SpecGenerator *rapid.Generator[ServiceContentType_Spec]
 
 // ServiceContentType_SpecGenerator returns a generator of ServiceContentType_Spec instances for property testing.
-// We first initialize serviceContentType_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServiceContentType_SpecGenerator() gopter.Gen {
+func ServiceContentType_SpecGenerator() *rapid.Generator[ServiceContentType_Spec] {
 	if serviceContentType_SpecGenerator != nil {
 		return serviceContentType_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceContentType_Spec(generators)
-	serviceContentType_SpecGenerator = gen.Struct(reflect.TypeOf(ServiceContentType_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(ContentTypeContractPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceContentType_Spec(generators)
-	AddRelatedPropertyGeneratorsForServiceContentType_Spec(generators)
-	serviceContentType_SpecGenerator = gen.Struct(reflect.TypeOf(ServiceContentType_Spec{}), generators)
+	serviceContentType_SpecGenerator = rapid.Custom(func(t *rapid.T) ServiceContentType_Spec {
+		var result ServiceContentType_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return serviceContentType_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServiceContentType_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServiceContentType_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForServiceContentType_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServiceContentType_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(ContentTypeContractPropertiesGenerator())
 }

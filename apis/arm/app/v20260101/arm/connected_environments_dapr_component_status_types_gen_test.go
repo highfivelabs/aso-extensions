@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ConnectedEnvironmentsDaprComponent_STATUS_WhenSerializedToJson_Deseria
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ConnectedEnvironmentsDaprComponent_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForConnectedEnvironmentsDaprComponent_STATUS, ConnectedEnvironmentsDaprComponent_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForConnectedEnvironmentsDaprComponent_STATUS)
 }
 
 // RunJSONSerializationTestForConnectedEnvironmentsDaprComponent_STATUS runs a test to see if a specific instance of ConnectedEnvironmentsDaprComponent_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForConnectedEnvironmentsDaprComponent_STATUS(subject ConnectedEnvironmentsDaprComponent_STATUS) string {
+func RunJSONSerializationTestForConnectedEnvironmentsDaprComponent_STATUS(t *rapid.T) {
+	subject := ConnectedEnvironmentsDaprComponent_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ConnectedEnvironmentsDaprComponent_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,49 +45,35 @@ func RunJSONSerializationTestForConnectedEnvironmentsDaprComponent_STATUS(subjec
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ConnectedEnvironmentsDaprComponent_STATUS instances for property testing - lazily instantiated by
 // ConnectedEnvironmentsDaprComponent_STATUSGenerator()
-var connectedEnvironmentsDaprComponent_STATUSGenerator gopter.Gen
+var connectedEnvironmentsDaprComponent_STATUSGenerator *rapid.Generator[ConnectedEnvironmentsDaprComponent_STATUS]
 
 // ConnectedEnvironmentsDaprComponent_STATUSGenerator returns a generator of ConnectedEnvironmentsDaprComponent_STATUS instances for property testing.
-// We first initialize connectedEnvironmentsDaprComponent_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ConnectedEnvironmentsDaprComponent_STATUSGenerator() gopter.Gen {
+func ConnectedEnvironmentsDaprComponent_STATUSGenerator() *rapid.Generator[ConnectedEnvironmentsDaprComponent_STATUS] {
 	if connectedEnvironmentsDaprComponent_STATUSGenerator != nil {
 		return connectedEnvironmentsDaprComponent_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForConnectedEnvironmentsDaprComponent_STATUS(generators)
-	connectedEnvironmentsDaprComponent_STATUSGenerator = gen.Struct(reflect.TypeOf(ConnectedEnvironmentsDaprComponent_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(DaprComponentProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForConnectedEnvironmentsDaprComponent_STATUS(generators)
-	AddRelatedPropertyGeneratorsForConnectedEnvironmentsDaprComponent_STATUS(generators)
-	connectedEnvironmentsDaprComponent_STATUSGenerator = gen.Struct(reflect.TypeOf(ConnectedEnvironmentsDaprComponent_STATUS{}), generators)
+	connectedEnvironmentsDaprComponent_STATUSGenerator = rapid.Custom(func(t *rapid.T) ConnectedEnvironmentsDaprComponent_STATUS {
+		var result ConnectedEnvironmentsDaprComponent_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return connectedEnvironmentsDaprComponent_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForConnectedEnvironmentsDaprComponent_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForConnectedEnvironmentsDaprComponent_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForConnectedEnvironmentsDaprComponent_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForConnectedEnvironmentsDaprComponent_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(DaprComponentProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }
 
 func Test_DaprComponentProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -107,29 +83,23 @@ func Test_DaprComponentProperties_STATUS_WhenSerializedToJson_DeserializesAsEqua
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DaprComponentProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDaprComponentProperties_STATUS, DaprComponentProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDaprComponentProperties_STATUS)
 }
 
 // RunJSONSerializationTestForDaprComponentProperties_STATUS runs a test to see if a specific instance of DaprComponentProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDaprComponentProperties_STATUS(subject DaprComponentProperties_STATUS) string {
+func RunJSONSerializationTestForDaprComponentProperties_STATUS(t *rapid.T) {
+	subject := DaprComponentProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DaprComponentProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -138,59 +108,43 @@ func RunJSONSerializationTestForDaprComponentProperties_STATUS(subject DaprCompo
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DaprComponentProperties_STATUS instances for property testing - lazily instantiated by
 // DaprComponentProperties_STATUSGenerator()
-var daprComponentProperties_STATUSGenerator gopter.Gen
+var daprComponentProperties_STATUSGenerator *rapid.Generator[DaprComponentProperties_STATUS]
 
 // DaprComponentProperties_STATUSGenerator returns a generator of DaprComponentProperties_STATUS instances for property testing.
-// We first initialize daprComponentProperties_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func DaprComponentProperties_STATUSGenerator() gopter.Gen {
+func DaprComponentProperties_STATUSGenerator() *rapid.Generator[DaprComponentProperties_STATUS] {
 	if daprComponentProperties_STATUSGenerator != nil {
 		return daprComponentProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDaprComponentProperties_STATUS(generators)
-	daprComponentProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(DaprComponentProperties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	ignoreErrors := rapid.Ptr(rapid.Bool(), true)
+	metadata := rapid.SliceOf(DaprMetadata_STATUSGenerator())
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]DaprComponentProvisioningState_STATUS{DaprComponentProvisioningState_STATUS_Canceled, DaprComponentProvisioningState_STATUS_Deleting, DaprComponentProvisioningState_STATUS_Failed, DaprComponentProvisioningState_STATUS_InProgress, DaprComponentProvisioningState_STATUS_Succeeded}), true)
+	scopes := rapid.SliceOf(rapid.String())
+	secrets := rapid.SliceOf(Secret_STATUSGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDaprComponentProperties_STATUS(generators)
-	AddRelatedPropertyGeneratorsForDaprComponentProperties_STATUS(generators)
-	daprComponentProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(DaprComponentProperties_STATUS{}), generators)
+	daprComponentProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) DaprComponentProperties_STATUS {
+		var result DaprComponentProperties_STATUS
+		result.ComponentType = ptrString.Draw(t, "ComponentType")
+		result.DeploymentErrors = ptrString.Draw(t, "DeploymentErrors")
+		result.IgnoreErrors = ignoreErrors.Draw(t, "IgnoreErrors")
+		result.InitTimeout = ptrString.Draw(t, "InitTimeout")
+		result.Metadata = metadata.Draw(t, "Metadata")
+		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
+		result.Scopes = scopes.Draw(t, "Scopes")
+		result.SecretStoreComponent = ptrString.Draw(t, "SecretStoreComponent")
+		result.Secrets = secrets.Draw(t, "Secrets")
+		result.Version = ptrString.Draw(t, "Version")
+		return result
+	})
 
 	return daprComponentProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDaprComponentProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDaprComponentProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["ComponentType"] = gen.PtrOf(gen.AlphaString())
-	gens["DeploymentErrors"] = gen.PtrOf(gen.AlphaString())
-	gens["IgnoreErrors"] = gen.PtrOf(gen.Bool())
-	gens["InitTimeout"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		DaprComponentProvisioningState_STATUS_Canceled,
-		DaprComponentProvisioningState_STATUS_Deleting,
-		DaprComponentProvisioningState_STATUS_Failed,
-		DaprComponentProvisioningState_STATUS_InProgress,
-		DaprComponentProvisioningState_STATUS_Succeeded))
-	gens["Scopes"] = gen.SliceOf(gen.AlphaString())
-	gens["SecretStoreComponent"] = gen.PtrOf(gen.AlphaString())
-	gens["Version"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForDaprComponentProperties_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForDaprComponentProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["Metadata"] = gen.SliceOf(DaprMetadata_STATUSGenerator())
-	gens["Secrets"] = gen.SliceOf(Secret_STATUSGenerator())
 }
 
 func Test_DaprMetadata_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -200,29 +154,23 @@ func Test_DaprMetadata_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DaprMetadata_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDaprMetadata_STATUS, DaprMetadata_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDaprMetadata_STATUS)
 }
 
 // RunJSONSerializationTestForDaprMetadata_STATUS runs a test to see if a specific instance of DaprMetadata_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDaprMetadata_STATUS(subject DaprMetadata_STATUS) string {
+func RunJSONSerializationTestForDaprMetadata_STATUS(t *rapid.T) {
+	subject := DaprMetadata_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DaprMetadata_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -231,34 +179,31 @@ func RunJSONSerializationTestForDaprMetadata_STATUS(subject DaprMetadata_STATUS)
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DaprMetadata_STATUS instances for property testing - lazily instantiated by
 // DaprMetadata_STATUSGenerator()
-var daprMetadata_STATUSGenerator gopter.Gen
+var daprMetadata_STATUSGenerator *rapid.Generator[DaprMetadata_STATUS]
 
 // DaprMetadata_STATUSGenerator returns a generator of DaprMetadata_STATUS instances for property testing.
-func DaprMetadata_STATUSGenerator() gopter.Gen {
+func DaprMetadata_STATUSGenerator() *rapid.Generator[DaprMetadata_STATUS] {
 	if daprMetadata_STATUSGenerator != nil {
 		return daprMetadata_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDaprMetadata_STATUS(generators)
-	daprMetadata_STATUSGenerator = gen.Struct(reflect.TypeOf(DaprMetadata_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	daprMetadata_STATUSGenerator = rapid.Custom(func(t *rapid.T) DaprMetadata_STATUS {
+		var result DaprMetadata_STATUS
+		result.Name = ptrString.Draw(t, "Name")
+		result.SecretRef = ptrString.Draw(t, "SecretRef")
+		result.Value = ptrString.Draw(t, "Value")
+		return result
+	})
 
 	return daprMetadata_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDaprMetadata_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDaprMetadata_STATUS(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["SecretRef"] = gen.PtrOf(gen.AlphaString())
-	gens["Value"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_Secret_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -268,29 +213,23 @@ func Test_Secret_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of Secret_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSecret_STATUS, Secret_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSecret_STATUS)
 }
 
 // RunJSONSerializationTestForSecret_STATUS runs a test to see if a specific instance of Secret_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForSecret_STATUS(subject Secret_STATUS) string {
+func RunJSONSerializationTestForSecret_STATUS(t *rapid.T) {
+	subject := Secret_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual Secret_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -299,31 +238,28 @@ func RunJSONSerializationTestForSecret_STATUS(subject Secret_STATUS) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of Secret_STATUS instances for property testing - lazily instantiated by Secret_STATUSGenerator()
-var secret_STATUSGenerator gopter.Gen
+var secret_STATUSGenerator *rapid.Generator[Secret_STATUS]
 
 // Secret_STATUSGenerator returns a generator of Secret_STATUS instances for property testing.
-func Secret_STATUSGenerator() gopter.Gen {
+func Secret_STATUSGenerator() *rapid.Generator[Secret_STATUS] {
 	if secret_STATUSGenerator != nil {
 		return secret_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSecret_STATUS(generators)
-	secret_STATUSGenerator = gen.Struct(reflect.TypeOf(Secret_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	secret_STATUSGenerator = rapid.Custom(func(t *rapid.T) Secret_STATUS {
+		var result Secret_STATUS
+		result.Identity = ptrString.Draw(t, "Identity")
+		result.KeyVaultUrl = ptrString.Draw(t, "KeyVaultUrl")
+		result.Name = ptrString.Draw(t, "Name")
+		return result
+	})
 
 	return secret_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSecret_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSecret_STATUS(gens map[string]gopter.Gen) {
-	gens["Identity"] = gen.PtrOf(gen.AlphaString())
-	gens["KeyVaultUrl"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
 }

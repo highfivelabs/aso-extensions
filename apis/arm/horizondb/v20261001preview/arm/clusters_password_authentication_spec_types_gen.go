@@ -31,8 +31,9 @@ func (authentication *ClustersPasswordAuthentication_Spec) GetType() string {
 
 // Properties of the service-created PostgreSQL username-and-password authentication method.
 type PasswordAuthenticationProperties struct {
-	// AdministratorLogin: The PostgreSQL administrator login name. This value is not returned in responses. After it is set,
-	// renaming is not supported. Setting the login requires password authentication state to be Enabled in the same request.
+	// AdministratorLogin: The PostgreSQL administrator login name. This value is returned in responses after it is set. After
+	// it is set, renaming is not supported. Setting the login requires password authentication state to be Enabled in the same
+	// request.
 	AdministratorLogin *string `json:"administratorLogin,omitempty" optionalSecretPair:"AdministratorLogin"`
 
 	// AdministratorLoginPassword: The PostgreSQL administrator password. Setting the password requires password authentication

@@ -93,10 +93,6 @@ IotHubsPrivateEndpointConnection: Resource
     ├── PropertyBag: genruntime.PropertyBag
     └── Type: *string
 
-augmentConversionForCertificateProperties: Interface
-
-augmentConversionForCertificateProperties_STATUS: Interface
-
 augmentConversionForPrivateEndpointConnectionProperties: Interface
 
 augmentConversionForPrivateEndpointConnectionProperties_STATUS: Interface

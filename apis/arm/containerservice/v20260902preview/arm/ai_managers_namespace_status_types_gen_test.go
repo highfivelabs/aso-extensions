@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_AIManagerNamespaceProperties_STATUS_WhenSerializedToJson_DeserializesA
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AIManagerNamespaceProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAIManagerNamespaceProperties_STATUS, AIManagerNamespaceProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAIManagerNamespaceProperties_STATUS)
 }
 
 // RunJSONSerializationTestForAIManagerNamespaceProperties_STATUS runs a test to see if a specific instance of AIManagerNamespaceProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForAIManagerNamespaceProperties_STATUS(subject AIManagerNamespaceProperties_STATUS) string {
+func RunJSONSerializationTestForAIManagerNamespaceProperties_STATUS(t *rapid.T) {
+	subject := AIManagerNamespaceProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AIManagerNamespaceProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,44 +45,34 @@ func RunJSONSerializationTestForAIManagerNamespaceProperties_STATUS(subject AIMa
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AIManagerNamespaceProperties_STATUS instances for property testing - lazily instantiated by
 // AIManagerNamespaceProperties_STATUSGenerator()
-var aiManagerNamespaceProperties_STATUSGenerator gopter.Gen
+var aiManagerNamespaceProperties_STATUSGenerator *rapid.Generator[AIManagerNamespaceProperties_STATUS]
 
 // AIManagerNamespaceProperties_STATUSGenerator returns a generator of AIManagerNamespaceProperties_STATUS instances for property testing.
-func AIManagerNamespaceProperties_STATUSGenerator() gopter.Gen {
+func AIManagerNamespaceProperties_STATUSGenerator() *rapid.Generator[AIManagerNamespaceProperties_STATUS] {
 	if aiManagerNamespaceProperties_STATUSGenerator != nil {
 		return aiManagerNamespaceProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAIManagerNamespaceProperties_STATUS(generators)
-	aiManagerNamespaceProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(AIManagerNamespaceProperties_STATUS{}), generators)
+	mapOfStringToString := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]AIManagerNamespaceProvisioningState_STATUS{AIManagerNamespaceProvisioningState_STATUS_Canceled, AIManagerNamespaceProvisioningState_STATUS_Creating, AIManagerNamespaceProvisioningState_STATUS_Deleting, AIManagerNamespaceProvisioningState_STATUS_Failed, AIManagerNamespaceProvisioningState_STATUS_Succeeded, AIManagerNamespaceProvisioningState_STATUS_Updating}), true)
+
+	aiManagerNamespaceProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) AIManagerNamespaceProperties_STATUS {
+		var result AIManagerNamespaceProperties_STATUS
+		result.Annotations = mapOfStringToString.Draw(t, "Annotations")
+		result.Labels = mapOfStringToString.Draw(t, "Labels")
+		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
+		return result
+	})
 
 	return aiManagerNamespaceProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAIManagerNamespaceProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAIManagerNamespaceProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["Annotations"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["Labels"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		AIManagerNamespaceProvisioningState_STATUS_Canceled,
-		AIManagerNamespaceProvisioningState_STATUS_Creating,
-		AIManagerNamespaceProvisioningState_STATUS_Deleting,
-		AIManagerNamespaceProvisioningState_STATUS_Failed,
-		AIManagerNamespaceProvisioningState_STATUS_Succeeded,
-		AIManagerNamespaceProvisioningState_STATUS_Updating))
 }
 
 func Test_AiManagersNamespace_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -102,29 +82,23 @@ func Test_AiManagersNamespace_STATUS_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiManagersNamespace_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiManagersNamespace_STATUS, AiManagersNamespace_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiManagersNamespace_STATUS)
 }
 
 // RunJSONSerializationTestForAiManagersNamespace_STATUS runs a test to see if a specific instance of AiManagersNamespace_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiManagersNamespace_STATUS(subject AiManagersNamespace_STATUS) string {
+func RunJSONSerializationTestForAiManagersNamespace_STATUS(t *rapid.T) {
+	subject := AiManagersNamespace_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiManagersNamespace_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -133,48 +107,34 @@ func RunJSONSerializationTestForAiManagersNamespace_STATUS(subject AiManagersNam
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiManagersNamespace_STATUS instances for property testing - lazily instantiated by
 // AiManagersNamespace_STATUSGenerator()
-var aiManagersNamespace_STATUSGenerator gopter.Gen
+var aiManagersNamespace_STATUSGenerator *rapid.Generator[AiManagersNamespace_STATUS]
 
 // AiManagersNamespace_STATUSGenerator returns a generator of AiManagersNamespace_STATUS instances for property testing.
-// We first initialize aiManagersNamespace_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func AiManagersNamespace_STATUSGenerator() gopter.Gen {
+func AiManagersNamespace_STATUSGenerator() *rapid.Generator[AiManagersNamespace_STATUS] {
 	if aiManagersNamespace_STATUSGenerator != nil {
 		return aiManagersNamespace_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiManagersNamespace_STATUS(generators)
-	aiManagersNamespace_STATUSGenerator = gen.Struct(reflect.TypeOf(AiManagersNamespace_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(AIManagerNamespaceProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiManagersNamespace_STATUS(generators)
-	AddRelatedPropertyGeneratorsForAiManagersNamespace_STATUS(generators)
-	aiManagersNamespace_STATUSGenerator = gen.Struct(reflect.TypeOf(AiManagersNamespace_STATUS{}), generators)
+	aiManagersNamespace_STATUSGenerator = rapid.Custom(func(t *rapid.T) AiManagersNamespace_STATUS {
+		var result AiManagersNamespace_STATUS
+		result.ETag = ptrString.Draw(t, "ETag")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return aiManagersNamespace_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAiManagersNamespace_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiManagersNamespace_STATUS(gens map[string]gopter.Gen) {
-	gens["ETag"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForAiManagersNamespace_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAiManagersNamespace_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(AIManagerNamespaceProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }

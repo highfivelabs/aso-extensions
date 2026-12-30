@@ -13,19 +13,19 @@ import (
 	"testing"
 )
 
-func Test_CertificateProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+func Test_IotdpsCertificateProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 	t.Parallel()
 
 	if testing.Short() {
 		return
 	}
 
-	rapid.Check(t, RunJSONSerializationTestForCertificateProperties)
+	rapid.Check(t, RunJSONSerializationTestForIotdpsCertificateProperties)
 }
 
-// RunJSONSerializationTestForCertificateProperties runs a test to see if a specific instance of CertificateProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForCertificateProperties(t *rapid.T) {
-	subject := CertificatePropertiesGenerator().Draw(t, "subject")
+// RunJSONSerializationTestForIotdpsCertificateProperties runs a test to see if a specific instance of IotdpsCertificateProperties round trips to JSON and back losslessly
+func RunJSONSerializationTestForIotdpsCertificateProperties(t *rapid.T) {
+	subject := IotdpsCertificatePropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
@@ -33,7 +33,7 @@ func RunJSONSerializationTestForCertificateProperties(t *rapid.T) {
 	}
 
 	// Deserialize back into memory
-	var actual CertificateProperties
+	var actual IotdpsCertificateProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
 		t.Fatal(err)
@@ -49,27 +49,27 @@ func RunJSONSerializationTestForCertificateProperties(t *rapid.T) {
 	}
 }
 
-// Generator of CertificateProperties instances for property testing - lazily instantiated by
-// CertificatePropertiesGenerator()
-var certificatePropertiesGenerator *rapid.Generator[CertificateProperties]
+// Generator of IotdpsCertificateProperties instances for property testing - lazily instantiated by
+// IotdpsCertificatePropertiesGenerator()
+var iotdpsCertificatePropertiesGenerator *rapid.Generator[IotdpsCertificateProperties]
 
-// CertificatePropertiesGenerator returns a generator of CertificateProperties instances for property testing.
-func CertificatePropertiesGenerator() *rapid.Generator[CertificateProperties] {
-	if certificatePropertiesGenerator != nil {
-		return certificatePropertiesGenerator
+// IotdpsCertificatePropertiesGenerator returns a generator of IotdpsCertificateProperties instances for property testing.
+func IotdpsCertificatePropertiesGenerator() *rapid.Generator[IotdpsCertificateProperties] {
+	if iotdpsCertificatePropertiesGenerator != nil {
+		return iotdpsCertificatePropertiesGenerator
 	}
 
 	certificate := rapid.Ptr(rapid.String(), true)
 	isVerified := rapid.Ptr(rapid.Bool(), true)
 
-	certificatePropertiesGenerator = rapid.Custom(func(t *rapid.T) CertificateProperties {
-		var result CertificateProperties
+	iotdpsCertificatePropertiesGenerator = rapid.Custom(func(t *rapid.T) IotdpsCertificateProperties {
+		var result IotdpsCertificateProperties
 		result.Certificate = certificate.Draw(t, "Certificate")
 		result.IsVerified = isVerified.Draw(t, "IsVerified")
 		return result
 	})
 
-	return certificatePropertiesGenerator
+	return iotdpsCertificatePropertiesGenerator
 }
 
 func Test_ProvisioningServicesCertificate_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -119,7 +119,7 @@ func ProvisioningServicesCertificate_SpecGenerator() *rapid.Generator[Provisioni
 	}
 
 	name := rapid.String()
-	properties := rapid.Ptr(CertificatePropertiesGenerator(), true)
+	properties := rapid.Ptr(IotdpsCertificatePropertiesGenerator(), true)
 
 	provisioningServicesCertificate_SpecGenerator = rapid.Custom(func(t *rapid.T) ProvisioningServicesCertificate_Spec {
 		var result ProvisioningServicesCertificate_Spec

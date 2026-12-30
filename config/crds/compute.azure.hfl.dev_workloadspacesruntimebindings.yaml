@@ -63,16 +63,11 @@ spec:
                   doesn't have to be.
                 type: string
               kind:
-                description: |-
-                  Kind: Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g.
-                  ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this
-                  value.
+                description: 'Kind: The runtime technology, fixed when the binding
+                  is created.'
                 enum:
                 - Kubernetes
                 - ServerlessContainers
-                type: string
-              location:
-                description: 'Location: The geo-location where the resource lives'
                 type: string
               operatorSpec:
                 description: |-
@@ -265,6 +260,8 @@ spec:
                                 - scope
                                 type: object
                             type: object
+                        required:
+                        - executionIdentity
                         type: object
                       managedProfile:
                         description: 'ManagedProfile: The limited service-managed
@@ -288,6 +285,7 @@ spec:
                               egress.'
                             enum:
                             - CustomerManaged
+                            - ServiceManaged
                             type: string
                           subnetResourceReference:
                             description: 'SubnetResourceReference: The customer-provided
@@ -401,6 +399,8 @@ spec:
                                 - scope
                                 type: object
                             type: object
+                        required:
+                        - executionIdentity
                         type: object
                       networkProfile:
                         description: 'NetworkProfile: The runtime network configuration
@@ -411,6 +411,7 @@ spec:
                               egress.'
                             enum:
                             - CustomerManaged
+                            - ServiceManaged
                             type: string
                           subnetResourceReference:
                             description: 'SubnetResourceReference: The customer-provided
@@ -467,14 +468,10 @@ spec:
                     - resourceReference
                     type: object
                 type: object
-              tags:
-                additionalProperties:
-                  type: string
-                description: 'Tags: Resource tags.'
-                type: object
             required:
-            - location
+            - kind
             - owner
+            - properties
             type: object
           status:
             properties:
@@ -532,13 +529,8 @@ spec:
                   "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
                 type: string
               kind:
-                description: |-
-                  Kind: Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g.
-                  ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this
-                  value.
-                type: string
-              location:
-                description: 'Location: The geo-location where the resource lives'
+                description: 'Kind: The runtime technology, fixed when the binding
+                  is created.'
                 type: string
               name:
                 description: 'Name: The name of the resource'
@@ -609,6 +601,10 @@ spec:
                               runtime binding kind is ServerlessContainers.'
                             type: string
                         type: object
+                      message:
+                        description: 'Message: Actionable detail when the binding
+                          is not ready.'
+                        type: string
                       networkProfile:
                         description: 'NetworkProfile: The runtime network configuration
                           for a managed runtime.'
@@ -622,6 +618,9 @@ spec:
                               subnet used by the runtime.'
                             type: string
                         type: object
+                      ownership:
+                        description: 'Ownership: The ownership of the provider resource.'
+                        type: string
                       providerResourceId:
                         description: 'ProviderResourceId: The provider resource created
                           or referenced by the binding.'
@@ -633,6 +632,10 @@ spec:
                       provisioningState:
                         description: 'ProvisioningState: The provisioning state of
                           the runtime binding.'
+                        type: string
+                      state:
+                        description: 'State: Runtime readiness, independent of the
+                          most recent write operation.'
                         type: string
                     type: object
                   referenced:
@@ -684,6 +687,10 @@ spec:
                                 type: object
                             type: object
                         type: object
+                      message:
+                        description: 'Message: Actionable detail when the binding
+                          is not ready.'
+                        type: string
                       networkProfile:
                         description: 'NetworkProfile: The runtime network configuration
                           for a managed runtime.'
@@ -697,6 +704,9 @@ spec:
                               subnet used by the runtime.'
                             type: string
                         type: object
+                      ownership:
+                        description: 'Ownership: The ownership of the provider resource.'
+                        type: string
                       providerResourceId:
                         description: 'ProviderResourceId: The provider resource created
                           or referenced by the binding.'
@@ -712,6 +722,10 @@ spec:
                       resourceId:
                         description: 'ResourceId: The existing customer-owned runtime
                           resource.'
+                        type: string
+                      state:
+                        description: 'State: Runtime readiness, independent of the
+                          most recent write operation.'
                         type: string
                     type: object
                 type: object
@@ -741,11 +755,6 @@ spec:
                     description: 'LastModifiedByType: The type of identity that last
                       modified the resource.'
                     type: string
-                type: object
-              tags:
-                additionalProperties:
-                  type: string
-                description: 'Tags: Resource tags.'
                 type: object
               type:
                 description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"

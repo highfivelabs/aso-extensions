@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20261101preview/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_ExecutionIdentity_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ExecutionIdentity can be assigned to storage and back losslessly
 func Test_ExecutionIdentity_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,44 +22,34 @@ func Test_ExecutionIdentity_WhenPropertiesConverted_RoundTripsWithoutLoss(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ExecutionIdentity to ExecutionIdentity via AssignProperties_To_ExecutionIdentity & AssignProperties_From_ExecutionIdentity returns original",
-		prop.ForAll(RunPropertyAssignmentTestForExecutionIdentity, ExecutionIdentityGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ExecutionIdentityGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForExecutionIdentity tests if a specific instance of ExecutionIdentity can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForExecutionIdentity(subject ExecutionIdentity) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ExecutionIdentity
+		err := copied.AssignProperties_To_ExecutionIdentity(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ExecutionIdentity
-	err := copied.AssignProperties_To_ExecutionIdentity(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ExecutionIdentity
+		err = actual.AssignProperties_From_ExecutionIdentity(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ExecutionIdentity
-	err = actual.AssignProperties_From_ExecutionIdentity(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ExecutionIdentity_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -72,29 +59,23 @@ func Test_ExecutionIdentity_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ExecutionIdentity via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForExecutionIdentity, ExecutionIdentityGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForExecutionIdentity)
 }
 
 // RunJSONSerializationTestForExecutionIdentity runs a test to see if a specific instance of ExecutionIdentity round trips to JSON and back losslessly
-func RunJSONSerializationTestForExecutionIdentity(subject ExecutionIdentity) string {
+func RunJSONSerializationTestForExecutionIdentity(t *rapid.T) {
+	subject := ExecutionIdentityGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ExecutionIdentity
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -103,45 +84,43 @@ func RunJSONSerializationTestForExecutionIdentity(subject ExecutionIdentity) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ExecutionIdentity instances for property testing - lazily instantiated by ExecutionIdentityGenerator()
-var executionIdentityGenerator gopter.Gen
+var executionIdentityGenerator *rapid.Generator[ExecutionIdentity]
 
 // ExecutionIdentityGenerator returns a generator of ExecutionIdentity instances for property testing.
-func ExecutionIdentityGenerator() gopter.Gen {
+func ExecutionIdentityGenerator() *rapid.Generator[ExecutionIdentity] {
 	if executionIdentityGenerator != nil {
 		return executionIdentityGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForExecutionIdentity(generators)
-
 	// handle OneOf by choosing only one field to instantiate
-	var gens []gopter.Gen
-	for propName, propGen := range generators {
-		props := map[string]gopter.Gen{propName: propGen}
-		gens = append(gens, gen.Struct(reflect.TypeOf(ExecutionIdentity{}), props))
-	}
-	executionIdentityGenerator = gen.OneGenOf(gens...)
+	var gens []*rapid.Generator[ExecutionIdentity]
+	gens = append(gens, rapid.Custom(func(t *rapid.T) ExecutionIdentity {
+		var result ExecutionIdentity
+		result.Referenced = rapid.Map(ReferencedExecutionIdentityGenerator(), func(it ReferencedExecutionIdentity) *ReferencedExecutionIdentity {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "Referenced")
+		return result
+	}))
+	gens = append(gens, rapid.Custom(func(t *rapid.T) ExecutionIdentity {
+		var result ExecutionIdentity
+		result.ServiceManaged = rapid.Map(ServiceManagedExecutionIdentityGenerator(), func(it ServiceManagedExecutionIdentity) *ServiceManagedExecutionIdentity {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "ServiceManaged")
+		return result
+	}))
+	executionIdentityGenerator = rapid.OneOf(gens...)
 
 	return executionIdentityGenerator
 }
 
-// AddRelatedPropertyGeneratorsForExecutionIdentity is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForExecutionIdentity(gens map[string]gopter.Gen) {
-	gens["Referenced"] = ReferencedExecutionIdentityGenerator().Map(func(it ReferencedExecutionIdentity) *ReferencedExecutionIdentity {
-		return &it
-	}) // generate one case for OneOf type
-	gens["ServiceManaged"] = ServiceManagedExecutionIdentityGenerator().Map(func(it ServiceManagedExecutionIdentity) *ServiceManagedExecutionIdentity {
-		return &it
-	}) // generate one case for OneOf type
-}
-
+// Test_ExecutionIdentity_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ExecutionIdentity_STATUS can be assigned to storage and back losslessly
 func Test_ExecutionIdentity_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -149,44 +128,34 @@ func Test_ExecutionIdentity_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ExecutionIdentity_STATUS to ExecutionIdentity_STATUS via AssignProperties_To_ExecutionIdentity_STATUS & AssignProperties_From_ExecutionIdentity_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForExecutionIdentity_STATUS, ExecutionIdentity_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ExecutionIdentity_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForExecutionIdentity_STATUS tests if a specific instance of ExecutionIdentity_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForExecutionIdentity_STATUS(subject ExecutionIdentity_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ExecutionIdentity_STATUS
+		err := copied.AssignProperties_To_ExecutionIdentity_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ExecutionIdentity_STATUS
-	err := copied.AssignProperties_To_ExecutionIdentity_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ExecutionIdentity_STATUS
+		err = actual.AssignProperties_From_ExecutionIdentity_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ExecutionIdentity_STATUS
-	err = actual.AssignProperties_From_ExecutionIdentity_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ExecutionIdentity_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -196,29 +165,23 @@ func Test_ExecutionIdentity_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ExecutionIdentity_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForExecutionIdentity_STATUS, ExecutionIdentity_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForExecutionIdentity_STATUS)
 }
 
 // RunJSONSerializationTestForExecutionIdentity_STATUS runs a test to see if a specific instance of ExecutionIdentity_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForExecutionIdentity_STATUS(subject ExecutionIdentity_STATUS) string {
+func RunJSONSerializationTestForExecutionIdentity_STATUS(t *rapid.T) {
+	subject := ExecutionIdentity_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ExecutionIdentity_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -227,46 +190,44 @@ func RunJSONSerializationTestForExecutionIdentity_STATUS(subject ExecutionIdenti
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ExecutionIdentity_STATUS instances for property testing - lazily instantiated by
 // ExecutionIdentity_STATUSGenerator()
-var executionIdentity_STATUSGenerator gopter.Gen
+var executionIdentity_STATUSGenerator *rapid.Generator[ExecutionIdentity_STATUS]
 
 // ExecutionIdentity_STATUSGenerator returns a generator of ExecutionIdentity_STATUS instances for property testing.
-func ExecutionIdentity_STATUSGenerator() gopter.Gen {
+func ExecutionIdentity_STATUSGenerator() *rapid.Generator[ExecutionIdentity_STATUS] {
 	if executionIdentity_STATUSGenerator != nil {
 		return executionIdentity_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForExecutionIdentity_STATUS(generators)
-
 	// handle OneOf by choosing only one field to instantiate
-	var gens []gopter.Gen
-	for propName, propGen := range generators {
-		props := map[string]gopter.Gen{propName: propGen}
-		gens = append(gens, gen.Struct(reflect.TypeOf(ExecutionIdentity_STATUS{}), props))
-	}
-	executionIdentity_STATUSGenerator = gen.OneGenOf(gens...)
+	var gens []*rapid.Generator[ExecutionIdentity_STATUS]
+	gens = append(gens, rapid.Custom(func(t *rapid.T) ExecutionIdentity_STATUS {
+		var result ExecutionIdentity_STATUS
+		result.Referenced = rapid.Map(ReferencedExecutionIdentity_STATUSGenerator(), func(it ReferencedExecutionIdentity_STATUS) *ReferencedExecutionIdentity_STATUS {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "Referenced")
+		return result
+	}))
+	gens = append(gens, rapid.Custom(func(t *rapid.T) ExecutionIdentity_STATUS {
+		var result ExecutionIdentity_STATUS
+		result.ServiceManaged = rapid.Map(ServiceManagedExecutionIdentity_STATUSGenerator(), func(it ServiceManagedExecutionIdentity_STATUS) *ServiceManagedExecutionIdentity_STATUS {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "ServiceManaged")
+		return result
+	}))
+	executionIdentity_STATUSGenerator = rapid.OneOf(gens...)
 
 	return executionIdentity_STATUSGenerator
 }
 
-// AddRelatedPropertyGeneratorsForExecutionIdentity_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForExecutionIdentity_STATUS(gens map[string]gopter.Gen) {
-	gens["Referenced"] = ReferencedExecutionIdentity_STATUSGenerator().Map(func(it ReferencedExecutionIdentity_STATUS) *ReferencedExecutionIdentity_STATUS {
-		return &it
-	}) // generate one case for OneOf type
-	gens["ServiceManaged"] = ServiceManagedExecutionIdentity_STATUSGenerator().Map(func(it ServiceManagedExecutionIdentity_STATUS) *ServiceManagedExecutionIdentity_STATUS {
-		return &it
-	}) // generate one case for OneOf type
-}
-
+// Test_ManagedRuntimeBindingProperties_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ManagedRuntimeBindingProperties can be assigned to storage and back losslessly
 func Test_ManagedRuntimeBindingProperties_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -274,44 +235,34 @@ func Test_ManagedRuntimeBindingProperties_WhenPropertiesConverted_RoundTripsWith
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ManagedRuntimeBindingProperties to ManagedRuntimeBindingProperties via AssignProperties_To_ManagedRuntimeBindingProperties & AssignProperties_From_ManagedRuntimeBindingProperties returns original",
-		prop.ForAll(RunPropertyAssignmentTestForManagedRuntimeBindingProperties, ManagedRuntimeBindingPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ManagedRuntimeBindingPropertiesGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForManagedRuntimeBindingProperties tests if a specific instance of ManagedRuntimeBindingProperties can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForManagedRuntimeBindingProperties(subject ManagedRuntimeBindingProperties) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ManagedRuntimeBindingProperties
+		err := copied.AssignProperties_To_ManagedRuntimeBindingProperties(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ManagedRuntimeBindingProperties
-	err := copied.AssignProperties_To_ManagedRuntimeBindingProperties(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ManagedRuntimeBindingProperties
+		err = actual.AssignProperties_From_ManagedRuntimeBindingProperties(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ManagedRuntimeBindingProperties
-	err = actual.AssignProperties_From_ManagedRuntimeBindingProperties(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ManagedRuntimeBindingProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -321,29 +272,23 @@ func Test_ManagedRuntimeBindingProperties_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedRuntimeBindingProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedRuntimeBindingProperties, ManagedRuntimeBindingPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedRuntimeBindingProperties)
 }
 
 // RunJSONSerializationTestForManagedRuntimeBindingProperties runs a test to see if a specific instance of ManagedRuntimeBindingProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedRuntimeBindingProperties(subject ManagedRuntimeBindingProperties) string {
+func RunJSONSerializationTestForManagedRuntimeBindingProperties(t *rapid.T) {
+	subject := ManagedRuntimeBindingPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedRuntimeBindingProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -352,50 +297,38 @@ func RunJSONSerializationTestForManagedRuntimeBindingProperties(subject ManagedR
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedRuntimeBindingProperties instances for property testing - lazily instantiated by
 // ManagedRuntimeBindingPropertiesGenerator()
-var managedRuntimeBindingPropertiesGenerator gopter.Gen
+var managedRuntimeBindingPropertiesGenerator *rapid.Generator[ManagedRuntimeBindingProperties]
 
 // ManagedRuntimeBindingPropertiesGenerator returns a generator of ManagedRuntimeBindingProperties instances for property testing.
-// We first initialize managedRuntimeBindingPropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ManagedRuntimeBindingPropertiesGenerator() gopter.Gen {
+func ManagedRuntimeBindingPropertiesGenerator() *rapid.Generator[ManagedRuntimeBindingProperties] {
 	if managedRuntimeBindingPropertiesGenerator != nil {
 		return managedRuntimeBindingPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedRuntimeBindingProperties(generators)
-	managedRuntimeBindingPropertiesGenerator = gen.Struct(reflect.TypeOf(ManagedRuntimeBindingProperties{}), generators)
+	identityProfile := rapid.Ptr(RuntimeIdentityProfileGenerator(), true)
+	managedProfile := rapid.Ptr(ManagedRuntimeProfileGenerator(), true)
+	networkProfile := rapid.Ptr(RuntimeNetworkProfileGenerator(), true)
+	provisioningMode := rapid.Ptr(rapid.SampledFrom([]ManagedRuntimeBindingProperties_ProvisioningMode{ManagedRuntimeBindingProperties_ProvisioningMode_Managed}), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedRuntimeBindingProperties(generators)
-	AddRelatedPropertyGeneratorsForManagedRuntimeBindingProperties(generators)
-	managedRuntimeBindingPropertiesGenerator = gen.Struct(reflect.TypeOf(ManagedRuntimeBindingProperties{}), generators)
+	managedRuntimeBindingPropertiesGenerator = rapid.Custom(func(t *rapid.T) ManagedRuntimeBindingProperties {
+		var result ManagedRuntimeBindingProperties
+		result.IdentityProfile = identityProfile.Draw(t, "IdentityProfile")
+		result.ManagedProfile = managedProfile.Draw(t, "ManagedProfile")
+		result.NetworkProfile = networkProfile.Draw(t, "NetworkProfile")
+		result.ProvisioningMode = provisioningMode.Draw(t, "ProvisioningMode")
+		return result
+	})
 
 	return managedRuntimeBindingPropertiesGenerator
 }
 
-// AddIndependentPropertyGeneratorsForManagedRuntimeBindingProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedRuntimeBindingProperties(gens map[string]gopter.Gen) {
-	gens["ProvisioningMode"] = gen.PtrOf(gen.OneConstOf(ManagedRuntimeBindingProperties_ProvisioningMode_Managed))
-}
-
-// AddRelatedPropertyGeneratorsForManagedRuntimeBindingProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedRuntimeBindingProperties(gens map[string]gopter.Gen) {
-	gens["IdentityProfile"] = gen.PtrOf(RuntimeIdentityProfileGenerator())
-	gens["ManagedProfile"] = gen.PtrOf(ManagedRuntimeProfileGenerator())
-	gens["NetworkProfile"] = gen.PtrOf(RuntimeNetworkProfileGenerator())
-}
-
+// Test_ManagedRuntimeBindingProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ManagedRuntimeBindingProperties_STATUS can be assigned to storage and back losslessly
 func Test_ManagedRuntimeBindingProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -403,44 +336,34 @@ func Test_ManagedRuntimeBindingProperties_STATUS_WhenPropertiesConverted_RoundTr
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ManagedRuntimeBindingProperties_STATUS to ManagedRuntimeBindingProperties_STATUS via AssignProperties_To_ManagedRuntimeBindingProperties_STATUS & AssignProperties_From_ManagedRuntimeBindingProperties_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForManagedRuntimeBindingProperties_STATUS, ManagedRuntimeBindingProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ManagedRuntimeBindingProperties_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForManagedRuntimeBindingProperties_STATUS tests if a specific instance of ManagedRuntimeBindingProperties_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForManagedRuntimeBindingProperties_STATUS(subject ManagedRuntimeBindingProperties_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ManagedRuntimeBindingProperties_STATUS
+		err := copied.AssignProperties_To_ManagedRuntimeBindingProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ManagedRuntimeBindingProperties_STATUS
-	err := copied.AssignProperties_To_ManagedRuntimeBindingProperties_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ManagedRuntimeBindingProperties_STATUS
+		err = actual.AssignProperties_From_ManagedRuntimeBindingProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ManagedRuntimeBindingProperties_STATUS
-	err = actual.AssignProperties_From_ManagedRuntimeBindingProperties_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ManagedRuntimeBindingProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -450,29 +373,23 @@ func Test_ManagedRuntimeBindingProperties_STATUS_WhenSerializedToJson_Deserializ
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedRuntimeBindingProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedRuntimeBindingProperties_STATUS, ManagedRuntimeBindingProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedRuntimeBindingProperties_STATUS)
 }
 
 // RunJSONSerializationTestForManagedRuntimeBindingProperties_STATUS runs a test to see if a specific instance of ManagedRuntimeBindingProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedRuntimeBindingProperties_STATUS(subject ManagedRuntimeBindingProperties_STATUS) string {
+func RunJSONSerializationTestForManagedRuntimeBindingProperties_STATUS(t *rapid.T) {
+	subject := ManagedRuntimeBindingProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedRuntimeBindingProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -481,59 +398,47 @@ func RunJSONSerializationTestForManagedRuntimeBindingProperties_STATUS(subject M
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedRuntimeBindingProperties_STATUS instances for property testing - lazily instantiated by
 // ManagedRuntimeBindingProperties_STATUSGenerator()
-var managedRuntimeBindingProperties_STATUSGenerator gopter.Gen
+var managedRuntimeBindingProperties_STATUSGenerator *rapid.Generator[ManagedRuntimeBindingProperties_STATUS]
 
 // ManagedRuntimeBindingProperties_STATUSGenerator returns a generator of ManagedRuntimeBindingProperties_STATUS instances for property testing.
-// We first initialize managedRuntimeBindingProperties_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ManagedRuntimeBindingProperties_STATUSGenerator() gopter.Gen {
+func ManagedRuntimeBindingProperties_STATUSGenerator() *rapid.Generator[ManagedRuntimeBindingProperties_STATUS] {
 	if managedRuntimeBindingProperties_STATUSGenerator != nil {
 		return managedRuntimeBindingProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedRuntimeBindingProperties_STATUS(generators)
-	managedRuntimeBindingProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(ManagedRuntimeBindingProperties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	identityProfile := rapid.Ptr(RuntimeIdentityProfile_STATUSGenerator(), true)
+	managedProfile := rapid.Ptr(ManagedRuntimeProfile_STATUSGenerator(), true)
+	networkProfile := rapid.Ptr(RuntimeNetworkProfile_STATUSGenerator(), true)
+	ownership := rapid.Ptr(rapid.SampledFrom([]RuntimeOwnership_STATUS{RuntimeOwnership_STATUS_Created, RuntimeOwnership_STATUS_Referenced}), true)
+	provisioningMode := rapid.Ptr(rapid.SampledFrom([]ManagedRuntimeBindingProperties_ProvisioningMode_STATUS{ManagedRuntimeBindingProperties_ProvisioningMode_STATUS_Managed}), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Accepted, ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Deleting, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_Provisioning, ProvisioningState_STATUS_Succeeded, ProvisioningState_STATUS_Updating}), true)
+	state := rapid.Ptr(rapid.SampledFrom([]RuntimeState_STATUS{RuntimeState_STATUS_Failed, RuntimeState_STATUS_Pending, RuntimeState_STATUS_Provisioning, RuntimeState_STATUS_Ready}), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedRuntimeBindingProperties_STATUS(generators)
-	AddRelatedPropertyGeneratorsForManagedRuntimeBindingProperties_STATUS(generators)
-	managedRuntimeBindingProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(ManagedRuntimeBindingProperties_STATUS{}), generators)
+	managedRuntimeBindingProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) ManagedRuntimeBindingProperties_STATUS {
+		var result ManagedRuntimeBindingProperties_STATUS
+		result.IdentityProfile = identityProfile.Draw(t, "IdentityProfile")
+		result.ManagedProfile = managedProfile.Draw(t, "ManagedProfile")
+		result.Message = ptrString.Draw(t, "Message")
+		result.NetworkProfile = networkProfile.Draw(t, "NetworkProfile")
+		result.Ownership = ownership.Draw(t, "Ownership")
+		result.ProviderResourceId = ptrString.Draw(t, "ProviderResourceId")
+		result.ProvisioningMode = provisioningMode.Draw(t, "ProvisioningMode")
+		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
+		result.State = state.Draw(t, "State")
+		return result
+	})
 
 	return managedRuntimeBindingProperties_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForManagedRuntimeBindingProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedRuntimeBindingProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["ProviderResourceId"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningMode"] = gen.PtrOf(gen.OneConstOf(ManagedRuntimeBindingProperties_ProvisioningMode_STATUS_Managed))
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		ProvisioningState_STATUS_Accepted,
-		ProvisioningState_STATUS_Canceled,
-		ProvisioningState_STATUS_Deleting,
-		ProvisioningState_STATUS_Failed,
-		ProvisioningState_STATUS_Provisioning,
-		ProvisioningState_STATUS_Succeeded,
-		ProvisioningState_STATUS_Updating))
-}
-
-// AddRelatedPropertyGeneratorsForManagedRuntimeBindingProperties_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedRuntimeBindingProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["IdentityProfile"] = gen.PtrOf(RuntimeIdentityProfile_STATUSGenerator())
-	gens["ManagedProfile"] = gen.PtrOf(ManagedRuntimeProfile_STATUSGenerator())
-	gens["NetworkProfile"] = gen.PtrOf(RuntimeNetworkProfile_STATUSGenerator())
-}
-
+// Test_ManagedRuntimeProfile_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ManagedRuntimeProfile can be assigned to storage and back losslessly
 func Test_ManagedRuntimeProfile_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -541,44 +446,34 @@ func Test_ManagedRuntimeProfile_WhenPropertiesConverted_RoundTripsWithoutLoss(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ManagedRuntimeProfile to ManagedRuntimeProfile via AssignProperties_To_ManagedRuntimeProfile & AssignProperties_From_ManagedRuntimeProfile returns original",
-		prop.ForAll(RunPropertyAssignmentTestForManagedRuntimeProfile, ManagedRuntimeProfileGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ManagedRuntimeProfileGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForManagedRuntimeProfile tests if a specific instance of ManagedRuntimeProfile can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForManagedRuntimeProfile(subject ManagedRuntimeProfile) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ManagedRuntimeProfile
+		err := copied.AssignProperties_To_ManagedRuntimeProfile(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ManagedRuntimeProfile
-	err := copied.AssignProperties_To_ManagedRuntimeProfile(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ManagedRuntimeProfile
+		err = actual.AssignProperties_From_ManagedRuntimeProfile(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ManagedRuntimeProfile
-	err = actual.AssignProperties_From_ManagedRuntimeProfile(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ManagedRuntimeProfile_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -588,29 +483,23 @@ func Test_ManagedRuntimeProfile_WhenSerializedToJson_DeserializesAsEqual(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedRuntimeProfile via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedRuntimeProfile, ManagedRuntimeProfileGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedRuntimeProfile)
 }
 
 // RunJSONSerializationTestForManagedRuntimeProfile runs a test to see if a specific instance of ManagedRuntimeProfile round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedRuntimeProfile(subject ManagedRuntimeProfile) string {
+func RunJSONSerializationTestForManagedRuntimeProfile(t *rapid.T) {
+	subject := ManagedRuntimeProfileGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedRuntimeProfile
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -619,35 +508,33 @@ func RunJSONSerializationTestForManagedRuntimeProfile(subject ManagedRuntimeProf
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedRuntimeProfile instances for property testing - lazily instantiated by
 // ManagedRuntimeProfileGenerator()
-var managedRuntimeProfileGenerator gopter.Gen
+var managedRuntimeProfileGenerator *rapid.Generator[ManagedRuntimeProfile]
 
 // ManagedRuntimeProfileGenerator returns a generator of ManagedRuntimeProfile instances for property testing.
-func ManagedRuntimeProfileGenerator() gopter.Gen {
+func ManagedRuntimeProfileGenerator() *rapid.Generator[ManagedRuntimeProfile] {
 	if managedRuntimeProfileGenerator != nil {
 		return managedRuntimeProfileGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedRuntimeProfile(generators)
-	managedRuntimeProfileGenerator = gen.Struct(reflect.TypeOf(ManagedRuntimeProfile{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	managedRuntimeProfileGenerator = rapid.Custom(func(t *rapid.T) ManagedRuntimeProfile {
+		var result ManagedRuntimeProfile
+		result.Offering = ptrString.Draw(t, "Offering")
+		result.Provider = ptrString.Draw(t, "Provider")
+		return result
+	})
 
 	return managedRuntimeProfileGenerator
 }
 
-// AddIndependentPropertyGeneratorsForManagedRuntimeProfile is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedRuntimeProfile(gens map[string]gopter.Gen) {
-	gens["Offering"] = gen.PtrOf(gen.AlphaString())
-	gens["Provider"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_ManagedRuntimeProfile_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ManagedRuntimeProfile_STATUS can be assigned to storage and back losslessly
 func Test_ManagedRuntimeProfile_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -655,44 +542,34 @@ func Test_ManagedRuntimeProfile_STATUS_WhenPropertiesConverted_RoundTripsWithout
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ManagedRuntimeProfile_STATUS to ManagedRuntimeProfile_STATUS via AssignProperties_To_ManagedRuntimeProfile_STATUS & AssignProperties_From_ManagedRuntimeProfile_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForManagedRuntimeProfile_STATUS, ManagedRuntimeProfile_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ManagedRuntimeProfile_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForManagedRuntimeProfile_STATUS tests if a specific instance of ManagedRuntimeProfile_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForManagedRuntimeProfile_STATUS(subject ManagedRuntimeProfile_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ManagedRuntimeProfile_STATUS
+		err := copied.AssignProperties_To_ManagedRuntimeProfile_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ManagedRuntimeProfile_STATUS
-	err := copied.AssignProperties_To_ManagedRuntimeProfile_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ManagedRuntimeProfile_STATUS
+		err = actual.AssignProperties_From_ManagedRuntimeProfile_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ManagedRuntimeProfile_STATUS
-	err = actual.AssignProperties_From_ManagedRuntimeProfile_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ManagedRuntimeProfile_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -702,29 +579,23 @@ func Test_ManagedRuntimeProfile_STATUS_WhenSerializedToJson_DeserializesAsEqual(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedRuntimeProfile_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedRuntimeProfile_STATUS, ManagedRuntimeProfile_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedRuntimeProfile_STATUS)
 }
 
 // RunJSONSerializationTestForManagedRuntimeProfile_STATUS runs a test to see if a specific instance of ManagedRuntimeProfile_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedRuntimeProfile_STATUS(subject ManagedRuntimeProfile_STATUS) string {
+func RunJSONSerializationTestForManagedRuntimeProfile_STATUS(t *rapid.T) {
+	subject := ManagedRuntimeProfile_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedRuntimeProfile_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -733,35 +604,33 @@ func RunJSONSerializationTestForManagedRuntimeProfile_STATUS(subject ManagedRunt
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedRuntimeProfile_STATUS instances for property testing - lazily instantiated by
 // ManagedRuntimeProfile_STATUSGenerator()
-var managedRuntimeProfile_STATUSGenerator gopter.Gen
+var managedRuntimeProfile_STATUSGenerator *rapid.Generator[ManagedRuntimeProfile_STATUS]
 
 // ManagedRuntimeProfile_STATUSGenerator returns a generator of ManagedRuntimeProfile_STATUS instances for property testing.
-func ManagedRuntimeProfile_STATUSGenerator() gopter.Gen {
+func ManagedRuntimeProfile_STATUSGenerator() *rapid.Generator[ManagedRuntimeProfile_STATUS] {
 	if managedRuntimeProfile_STATUSGenerator != nil {
 		return managedRuntimeProfile_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedRuntimeProfile_STATUS(generators)
-	managedRuntimeProfile_STATUSGenerator = gen.Struct(reflect.TypeOf(ManagedRuntimeProfile_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	managedRuntimeProfile_STATUSGenerator = rapid.Custom(func(t *rapid.T) ManagedRuntimeProfile_STATUS {
+		var result ManagedRuntimeProfile_STATUS
+		result.Offering = ptrString.Draw(t, "Offering")
+		result.Provider = ptrString.Draw(t, "Provider")
+		return result
+	})
 
 	return managedRuntimeProfile_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForManagedRuntimeProfile_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedRuntimeProfile_STATUS(gens map[string]gopter.Gen) {
-	gens["Offering"] = gen.PtrOf(gen.AlphaString())
-	gens["Provider"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_ReferencedExecutionIdentity_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ReferencedExecutionIdentity can be assigned to storage and back losslessly
 func Test_ReferencedExecutionIdentity_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -769,44 +638,34 @@ func Test_ReferencedExecutionIdentity_WhenPropertiesConverted_RoundTripsWithoutL
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ReferencedExecutionIdentity to ReferencedExecutionIdentity via AssignProperties_To_ReferencedExecutionIdentity & AssignProperties_From_ReferencedExecutionIdentity returns original",
-		prop.ForAll(RunPropertyAssignmentTestForReferencedExecutionIdentity, ReferencedExecutionIdentityGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ReferencedExecutionIdentityGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForReferencedExecutionIdentity tests if a specific instance of ReferencedExecutionIdentity can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForReferencedExecutionIdentity(subject ReferencedExecutionIdentity) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ReferencedExecutionIdentity
+		err := copied.AssignProperties_To_ReferencedExecutionIdentity(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ReferencedExecutionIdentity
-	err := copied.AssignProperties_To_ReferencedExecutionIdentity(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ReferencedExecutionIdentity
+		err = actual.AssignProperties_From_ReferencedExecutionIdentity(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ReferencedExecutionIdentity
-	err = actual.AssignProperties_From_ReferencedExecutionIdentity(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ReferencedExecutionIdentity_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -816,29 +675,23 @@ func Test_ReferencedExecutionIdentity_WhenSerializedToJson_DeserializesAsEqual(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ReferencedExecutionIdentity via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForReferencedExecutionIdentity, ReferencedExecutionIdentityGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForReferencedExecutionIdentity)
 }
 
 // RunJSONSerializationTestForReferencedExecutionIdentity runs a test to see if a specific instance of ReferencedExecutionIdentity round trips to JSON and back losslessly
-func RunJSONSerializationTestForReferencedExecutionIdentity(subject ReferencedExecutionIdentity) string {
+func RunJSONSerializationTestForReferencedExecutionIdentity(t *rapid.T) {
+	subject := ReferencedExecutionIdentityGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ReferencedExecutionIdentity
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -847,35 +700,34 @@ func RunJSONSerializationTestForReferencedExecutionIdentity(subject ReferencedEx
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ReferencedExecutionIdentity instances for property testing - lazily instantiated by
 // ReferencedExecutionIdentityGenerator()
-var referencedExecutionIdentityGenerator gopter.Gen
+var referencedExecutionIdentityGenerator *rapid.Generator[ReferencedExecutionIdentity]
 
 // ReferencedExecutionIdentityGenerator returns a generator of ReferencedExecutionIdentity instances for property testing.
-func ReferencedExecutionIdentityGenerator() gopter.Gen {
+func ReferencedExecutionIdentityGenerator() *rapid.Generator[ReferencedExecutionIdentity] {
 	if referencedExecutionIdentityGenerator != nil {
 		return referencedExecutionIdentityGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForReferencedExecutionIdentity(generators)
-	referencedExecutionIdentityGenerator = gen.Struct(reflect.TypeOf(ReferencedExecutionIdentity{}), generators)
+	provisioningMode := rapid.Ptr(rapid.SampledFrom([]ReferencedExecutionIdentity_ProvisioningMode{ReferencedExecutionIdentity_ProvisioningMode_Referenced}), true)
+	scope := rapid.Ptr(rapid.SampledFrom([]ExecutionIdentityScope{ExecutionIdentityScope_SandboxGroup}), true)
+
+	referencedExecutionIdentityGenerator = rapid.Custom(func(t *rapid.T) ReferencedExecutionIdentity {
+		var result ReferencedExecutionIdentity
+		result.ProvisioningMode = provisioningMode.Draw(t, "ProvisioningMode")
+		result.Scope = scope.Draw(t, "Scope")
+		return result
+	})
 
 	return referencedExecutionIdentityGenerator
 }
 
-// AddIndependentPropertyGeneratorsForReferencedExecutionIdentity is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForReferencedExecutionIdentity(gens map[string]gopter.Gen) {
-	gens["ProvisioningMode"] = gen.PtrOf(gen.OneConstOf(ReferencedExecutionIdentity_ProvisioningMode_Referenced))
-	gens["Scope"] = gen.PtrOf(gen.OneConstOf(ExecutionIdentityScope_SandboxGroup))
-}
-
+// Test_ReferencedExecutionIdentity_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ReferencedExecutionIdentity_STATUS can be assigned to storage and back losslessly
 func Test_ReferencedExecutionIdentity_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -883,44 +735,34 @@ func Test_ReferencedExecutionIdentity_STATUS_WhenPropertiesConverted_RoundTripsW
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ReferencedExecutionIdentity_STATUS to ReferencedExecutionIdentity_STATUS via AssignProperties_To_ReferencedExecutionIdentity_STATUS & AssignProperties_From_ReferencedExecutionIdentity_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForReferencedExecutionIdentity_STATUS, ReferencedExecutionIdentity_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ReferencedExecutionIdentity_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForReferencedExecutionIdentity_STATUS tests if a specific instance of ReferencedExecutionIdentity_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForReferencedExecutionIdentity_STATUS(subject ReferencedExecutionIdentity_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ReferencedExecutionIdentity_STATUS
+		err := copied.AssignProperties_To_ReferencedExecutionIdentity_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ReferencedExecutionIdentity_STATUS
-	err := copied.AssignProperties_To_ReferencedExecutionIdentity_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ReferencedExecutionIdentity_STATUS
+		err = actual.AssignProperties_From_ReferencedExecutionIdentity_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ReferencedExecutionIdentity_STATUS
-	err = actual.AssignProperties_From_ReferencedExecutionIdentity_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ReferencedExecutionIdentity_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -930,29 +772,23 @@ func Test_ReferencedExecutionIdentity_STATUS_WhenSerializedToJson_DeserializesAs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ReferencedExecutionIdentity_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForReferencedExecutionIdentity_STATUS, ReferencedExecutionIdentity_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForReferencedExecutionIdentity_STATUS)
 }
 
 // RunJSONSerializationTestForReferencedExecutionIdentity_STATUS runs a test to see if a specific instance of ReferencedExecutionIdentity_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForReferencedExecutionIdentity_STATUS(subject ReferencedExecutionIdentity_STATUS) string {
+func RunJSONSerializationTestForReferencedExecutionIdentity_STATUS(t *rapid.T) {
+	subject := ReferencedExecutionIdentity_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ReferencedExecutionIdentity_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -961,36 +797,36 @@ func RunJSONSerializationTestForReferencedExecutionIdentity_STATUS(subject Refer
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ReferencedExecutionIdentity_STATUS instances for property testing - lazily instantiated by
 // ReferencedExecutionIdentity_STATUSGenerator()
-var referencedExecutionIdentity_STATUSGenerator gopter.Gen
+var referencedExecutionIdentity_STATUSGenerator *rapid.Generator[ReferencedExecutionIdentity_STATUS]
 
 // ReferencedExecutionIdentity_STATUSGenerator returns a generator of ReferencedExecutionIdentity_STATUS instances for property testing.
-func ReferencedExecutionIdentity_STATUSGenerator() gopter.Gen {
+func ReferencedExecutionIdentity_STATUSGenerator() *rapid.Generator[ReferencedExecutionIdentity_STATUS] {
 	if referencedExecutionIdentity_STATUSGenerator != nil {
 		return referencedExecutionIdentity_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForReferencedExecutionIdentity_STATUS(generators)
-	referencedExecutionIdentity_STATUSGenerator = gen.Struct(reflect.TypeOf(ReferencedExecutionIdentity_STATUS{}), generators)
+	provisioningMode := rapid.Ptr(rapid.SampledFrom([]ReferencedExecutionIdentity_ProvisioningMode_STATUS{ReferencedExecutionIdentity_ProvisioningMode_STATUS_Referenced}), true)
+	scope := rapid.Ptr(rapid.SampledFrom([]ExecutionIdentityScope_STATUS{ExecutionIdentityScope_STATUS_SandboxGroup}), true)
+	userAssignedIdentityResourceId := rapid.Ptr(rapid.String(), true)
+
+	referencedExecutionIdentity_STATUSGenerator = rapid.Custom(func(t *rapid.T) ReferencedExecutionIdentity_STATUS {
+		var result ReferencedExecutionIdentity_STATUS
+		result.ProvisioningMode = provisioningMode.Draw(t, "ProvisioningMode")
+		result.Scope = scope.Draw(t, "Scope")
+		result.UserAssignedIdentityResourceId = userAssignedIdentityResourceId.Draw(t, "UserAssignedIdentityResourceId")
+		return result
+	})
 
 	return referencedExecutionIdentity_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForReferencedExecutionIdentity_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForReferencedExecutionIdentity_STATUS(gens map[string]gopter.Gen) {
-	gens["ProvisioningMode"] = gen.PtrOf(gen.OneConstOf(ReferencedExecutionIdentity_ProvisioningMode_STATUS_Referenced))
-	gens["Scope"] = gen.PtrOf(gen.OneConstOf(ExecutionIdentityScope_STATUS_SandboxGroup))
-	gens["UserAssignedIdentityResourceId"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_ReferencedRuntimeBindingProperties_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ReferencedRuntimeBindingProperties can be assigned to storage and back losslessly
 func Test_ReferencedRuntimeBindingProperties_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -998,44 +834,34 @@ func Test_ReferencedRuntimeBindingProperties_WhenPropertiesConverted_RoundTripsW
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ReferencedRuntimeBindingProperties to ReferencedRuntimeBindingProperties via AssignProperties_To_ReferencedRuntimeBindingProperties & AssignProperties_From_ReferencedRuntimeBindingProperties returns original",
-		prop.ForAll(RunPropertyAssignmentTestForReferencedRuntimeBindingProperties, ReferencedRuntimeBindingPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ReferencedRuntimeBindingPropertiesGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForReferencedRuntimeBindingProperties tests if a specific instance of ReferencedRuntimeBindingProperties can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForReferencedRuntimeBindingProperties(subject ReferencedRuntimeBindingProperties) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ReferencedRuntimeBindingProperties
+		err := copied.AssignProperties_To_ReferencedRuntimeBindingProperties(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ReferencedRuntimeBindingProperties
-	err := copied.AssignProperties_To_ReferencedRuntimeBindingProperties(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ReferencedRuntimeBindingProperties
+		err = actual.AssignProperties_From_ReferencedRuntimeBindingProperties(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ReferencedRuntimeBindingProperties
-	err = actual.AssignProperties_From_ReferencedRuntimeBindingProperties(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ReferencedRuntimeBindingProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1045,29 +871,23 @@ func Test_ReferencedRuntimeBindingProperties_WhenSerializedToJson_DeserializesAs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ReferencedRuntimeBindingProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForReferencedRuntimeBindingProperties, ReferencedRuntimeBindingPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForReferencedRuntimeBindingProperties)
 }
 
 // RunJSONSerializationTestForReferencedRuntimeBindingProperties runs a test to see if a specific instance of ReferencedRuntimeBindingProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForReferencedRuntimeBindingProperties(subject ReferencedRuntimeBindingProperties) string {
+func RunJSONSerializationTestForReferencedRuntimeBindingProperties(t *rapid.T) {
+	subject := ReferencedRuntimeBindingPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ReferencedRuntimeBindingProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1076,49 +896,36 @@ func RunJSONSerializationTestForReferencedRuntimeBindingProperties(subject Refer
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ReferencedRuntimeBindingProperties instances for property testing - lazily instantiated by
 // ReferencedRuntimeBindingPropertiesGenerator()
-var referencedRuntimeBindingPropertiesGenerator gopter.Gen
+var referencedRuntimeBindingPropertiesGenerator *rapid.Generator[ReferencedRuntimeBindingProperties]
 
 // ReferencedRuntimeBindingPropertiesGenerator returns a generator of ReferencedRuntimeBindingProperties instances for property testing.
-// We first initialize referencedRuntimeBindingPropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ReferencedRuntimeBindingPropertiesGenerator() gopter.Gen {
+func ReferencedRuntimeBindingPropertiesGenerator() *rapid.Generator[ReferencedRuntimeBindingProperties] {
 	if referencedRuntimeBindingPropertiesGenerator != nil {
 		return referencedRuntimeBindingPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForReferencedRuntimeBindingProperties(generators)
-	referencedRuntimeBindingPropertiesGenerator = gen.Struct(reflect.TypeOf(ReferencedRuntimeBindingProperties{}), generators)
+	identityProfile := rapid.Ptr(RuntimeIdentityProfileGenerator(), true)
+	networkProfile := rapid.Ptr(RuntimeNetworkProfileGenerator(), true)
+	provisioningMode := rapid.Ptr(rapid.SampledFrom([]ReferencedRuntimeBindingProperties_ProvisioningMode{ReferencedRuntimeBindingProperties_ProvisioningMode_Referenced}), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForReferencedRuntimeBindingProperties(generators)
-	AddRelatedPropertyGeneratorsForReferencedRuntimeBindingProperties(generators)
-	referencedRuntimeBindingPropertiesGenerator = gen.Struct(reflect.TypeOf(ReferencedRuntimeBindingProperties{}), generators)
+	referencedRuntimeBindingPropertiesGenerator = rapid.Custom(func(t *rapid.T) ReferencedRuntimeBindingProperties {
+		var result ReferencedRuntimeBindingProperties
+		result.IdentityProfile = identityProfile.Draw(t, "IdentityProfile")
+		result.NetworkProfile = networkProfile.Draw(t, "NetworkProfile")
+		result.ProvisioningMode = provisioningMode.Draw(t, "ProvisioningMode")
+		return result
+	})
 
 	return referencedRuntimeBindingPropertiesGenerator
 }
 
-// AddIndependentPropertyGeneratorsForReferencedRuntimeBindingProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForReferencedRuntimeBindingProperties(gens map[string]gopter.Gen) {
-	gens["ProvisioningMode"] = gen.PtrOf(gen.OneConstOf(ReferencedRuntimeBindingProperties_ProvisioningMode_Referenced))
-}
-
-// AddRelatedPropertyGeneratorsForReferencedRuntimeBindingProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForReferencedRuntimeBindingProperties(gens map[string]gopter.Gen) {
-	gens["IdentityProfile"] = gen.PtrOf(RuntimeIdentityProfileGenerator())
-	gens["NetworkProfile"] = gen.PtrOf(RuntimeNetworkProfileGenerator())
-}
-
+// Test_ReferencedRuntimeBindingProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ReferencedRuntimeBindingProperties_STATUS can be assigned to storage and back losslessly
 func Test_ReferencedRuntimeBindingProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1126,44 +933,34 @@ func Test_ReferencedRuntimeBindingProperties_STATUS_WhenPropertiesConverted_Roun
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ReferencedRuntimeBindingProperties_STATUS to ReferencedRuntimeBindingProperties_STATUS via AssignProperties_To_ReferencedRuntimeBindingProperties_STATUS & AssignProperties_From_ReferencedRuntimeBindingProperties_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForReferencedRuntimeBindingProperties_STATUS, ReferencedRuntimeBindingProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ReferencedRuntimeBindingProperties_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForReferencedRuntimeBindingProperties_STATUS tests if a specific instance of ReferencedRuntimeBindingProperties_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForReferencedRuntimeBindingProperties_STATUS(subject ReferencedRuntimeBindingProperties_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ReferencedRuntimeBindingProperties_STATUS
+		err := copied.AssignProperties_To_ReferencedRuntimeBindingProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ReferencedRuntimeBindingProperties_STATUS
-	err := copied.AssignProperties_To_ReferencedRuntimeBindingProperties_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ReferencedRuntimeBindingProperties_STATUS
+		err = actual.AssignProperties_From_ReferencedRuntimeBindingProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ReferencedRuntimeBindingProperties_STATUS
-	err = actual.AssignProperties_From_ReferencedRuntimeBindingProperties_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ReferencedRuntimeBindingProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1173,29 +970,23 @@ func Test_ReferencedRuntimeBindingProperties_STATUS_WhenSerializedToJson_Deseria
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ReferencedRuntimeBindingProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForReferencedRuntimeBindingProperties_STATUS, ReferencedRuntimeBindingProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForReferencedRuntimeBindingProperties_STATUS)
 }
 
 // RunJSONSerializationTestForReferencedRuntimeBindingProperties_STATUS runs a test to see if a specific instance of ReferencedRuntimeBindingProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForReferencedRuntimeBindingProperties_STATUS(subject ReferencedRuntimeBindingProperties_STATUS) string {
+func RunJSONSerializationTestForReferencedRuntimeBindingProperties_STATUS(t *rapid.T) {
+	subject := ReferencedRuntimeBindingProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ReferencedRuntimeBindingProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1204,59 +995,46 @@ func RunJSONSerializationTestForReferencedRuntimeBindingProperties_STATUS(subjec
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ReferencedRuntimeBindingProperties_STATUS instances for property testing - lazily instantiated by
 // ReferencedRuntimeBindingProperties_STATUSGenerator()
-var referencedRuntimeBindingProperties_STATUSGenerator gopter.Gen
+var referencedRuntimeBindingProperties_STATUSGenerator *rapid.Generator[ReferencedRuntimeBindingProperties_STATUS]
 
 // ReferencedRuntimeBindingProperties_STATUSGenerator returns a generator of ReferencedRuntimeBindingProperties_STATUS instances for property testing.
-// We first initialize referencedRuntimeBindingProperties_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ReferencedRuntimeBindingProperties_STATUSGenerator() gopter.Gen {
+func ReferencedRuntimeBindingProperties_STATUSGenerator() *rapid.Generator[ReferencedRuntimeBindingProperties_STATUS] {
 	if referencedRuntimeBindingProperties_STATUSGenerator != nil {
 		return referencedRuntimeBindingProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForReferencedRuntimeBindingProperties_STATUS(generators)
-	referencedRuntimeBindingProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(ReferencedRuntimeBindingProperties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	identityProfile := rapid.Ptr(RuntimeIdentityProfile_STATUSGenerator(), true)
+	networkProfile := rapid.Ptr(RuntimeNetworkProfile_STATUSGenerator(), true)
+	ownership := rapid.Ptr(rapid.SampledFrom([]RuntimeOwnership_STATUS{RuntimeOwnership_STATUS_Created, RuntimeOwnership_STATUS_Referenced}), true)
+	provisioningMode := rapid.Ptr(rapid.SampledFrom([]ReferencedRuntimeBindingProperties_ProvisioningMode_STATUS{ReferencedRuntimeBindingProperties_ProvisioningMode_STATUS_Referenced}), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Accepted, ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Deleting, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_Provisioning, ProvisioningState_STATUS_Succeeded, ProvisioningState_STATUS_Updating}), true)
+	state := rapid.Ptr(rapid.SampledFrom([]RuntimeState_STATUS{RuntimeState_STATUS_Failed, RuntimeState_STATUS_Pending, RuntimeState_STATUS_Provisioning, RuntimeState_STATUS_Ready}), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForReferencedRuntimeBindingProperties_STATUS(generators)
-	AddRelatedPropertyGeneratorsForReferencedRuntimeBindingProperties_STATUS(generators)
-	referencedRuntimeBindingProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(ReferencedRuntimeBindingProperties_STATUS{}), generators)
+	referencedRuntimeBindingProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) ReferencedRuntimeBindingProperties_STATUS {
+		var result ReferencedRuntimeBindingProperties_STATUS
+		result.IdentityProfile = identityProfile.Draw(t, "IdentityProfile")
+		result.Message = ptrString.Draw(t, "Message")
+		result.NetworkProfile = networkProfile.Draw(t, "NetworkProfile")
+		result.Ownership = ownership.Draw(t, "Ownership")
+		result.ProviderResourceId = ptrString.Draw(t, "ProviderResourceId")
+		result.ProvisioningMode = provisioningMode.Draw(t, "ProvisioningMode")
+		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
+		result.ResourceId = ptrString.Draw(t, "ResourceId")
+		result.State = state.Draw(t, "State")
+		return result
+	})
 
 	return referencedRuntimeBindingProperties_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForReferencedRuntimeBindingProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForReferencedRuntimeBindingProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["ProviderResourceId"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningMode"] = gen.PtrOf(gen.OneConstOf(ReferencedRuntimeBindingProperties_ProvisioningMode_STATUS_Referenced))
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		ProvisioningState_STATUS_Accepted,
-		ProvisioningState_STATUS_Canceled,
-		ProvisioningState_STATUS_Deleting,
-		ProvisioningState_STATUS_Failed,
-		ProvisioningState_STATUS_Provisioning,
-		ProvisioningState_STATUS_Succeeded,
-		ProvisioningState_STATUS_Updating))
-	gens["ResourceId"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForReferencedRuntimeBindingProperties_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForReferencedRuntimeBindingProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["IdentityProfile"] = gen.PtrOf(RuntimeIdentityProfile_STATUSGenerator())
-	gens["NetworkProfile"] = gen.PtrOf(RuntimeNetworkProfile_STATUSGenerator())
-}
-
+// Test_RuntimeBindingProperties_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of RuntimeBindingProperties can be assigned to storage and back losslessly
 func Test_RuntimeBindingProperties_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1264,44 +1042,34 @@ func Test_RuntimeBindingProperties_WhenPropertiesConverted_RoundTripsWithoutLoss
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from RuntimeBindingProperties to RuntimeBindingProperties via AssignProperties_To_RuntimeBindingProperties & AssignProperties_From_RuntimeBindingProperties returns original",
-		prop.ForAll(RunPropertyAssignmentTestForRuntimeBindingProperties, RuntimeBindingPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := RuntimeBindingPropertiesGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForRuntimeBindingProperties tests if a specific instance of RuntimeBindingProperties can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForRuntimeBindingProperties(subject RuntimeBindingProperties) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.RuntimeBindingProperties
+		err := copied.AssignProperties_To_RuntimeBindingProperties(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.RuntimeBindingProperties
-	err := copied.AssignProperties_To_RuntimeBindingProperties(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual RuntimeBindingProperties
+		err = actual.AssignProperties_From_RuntimeBindingProperties(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual RuntimeBindingProperties
-	err = actual.AssignProperties_From_RuntimeBindingProperties(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_RuntimeBindingProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1311,29 +1079,23 @@ func Test_RuntimeBindingProperties_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RuntimeBindingProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRuntimeBindingProperties, RuntimeBindingPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRuntimeBindingProperties)
 }
 
 // RunJSONSerializationTestForRuntimeBindingProperties runs a test to see if a specific instance of RuntimeBindingProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForRuntimeBindingProperties(subject RuntimeBindingProperties) string {
+func RunJSONSerializationTestForRuntimeBindingProperties(t *rapid.T) {
+	subject := RuntimeBindingPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RuntimeBindingProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1342,46 +1104,44 @@ func RunJSONSerializationTestForRuntimeBindingProperties(subject RuntimeBindingP
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RuntimeBindingProperties instances for property testing - lazily instantiated by
 // RuntimeBindingPropertiesGenerator()
-var runtimeBindingPropertiesGenerator gopter.Gen
+var runtimeBindingPropertiesGenerator *rapid.Generator[RuntimeBindingProperties]
 
 // RuntimeBindingPropertiesGenerator returns a generator of RuntimeBindingProperties instances for property testing.
-func RuntimeBindingPropertiesGenerator() gopter.Gen {
+func RuntimeBindingPropertiesGenerator() *rapid.Generator[RuntimeBindingProperties] {
 	if runtimeBindingPropertiesGenerator != nil {
 		return runtimeBindingPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForRuntimeBindingProperties(generators)
-
 	// handle OneOf by choosing only one field to instantiate
-	var gens []gopter.Gen
-	for propName, propGen := range generators {
-		props := map[string]gopter.Gen{propName: propGen}
-		gens = append(gens, gen.Struct(reflect.TypeOf(RuntimeBindingProperties{}), props))
-	}
-	runtimeBindingPropertiesGenerator = gen.OneGenOf(gens...)
+	var gens []*rapid.Generator[RuntimeBindingProperties]
+	gens = append(gens, rapid.Custom(func(t *rapid.T) RuntimeBindingProperties {
+		var result RuntimeBindingProperties
+		result.Managed = rapid.Map(ManagedRuntimeBindingPropertiesGenerator(), func(it ManagedRuntimeBindingProperties) *ManagedRuntimeBindingProperties {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "Managed")
+		return result
+	}))
+	gens = append(gens, rapid.Custom(func(t *rapid.T) RuntimeBindingProperties {
+		var result RuntimeBindingProperties
+		result.Referenced = rapid.Map(ReferencedRuntimeBindingPropertiesGenerator(), func(it ReferencedRuntimeBindingProperties) *ReferencedRuntimeBindingProperties {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "Referenced")
+		return result
+	}))
+	runtimeBindingPropertiesGenerator = rapid.OneOf(gens...)
 
 	return runtimeBindingPropertiesGenerator
 }
 
-// AddRelatedPropertyGeneratorsForRuntimeBindingProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForRuntimeBindingProperties(gens map[string]gopter.Gen) {
-	gens["Managed"] = ManagedRuntimeBindingPropertiesGenerator().Map(func(it ManagedRuntimeBindingProperties) *ManagedRuntimeBindingProperties {
-		return &it
-	}) // generate one case for OneOf type
-	gens["Referenced"] = ReferencedRuntimeBindingPropertiesGenerator().Map(func(it ReferencedRuntimeBindingProperties) *ReferencedRuntimeBindingProperties {
-		return &it
-	}) // generate one case for OneOf type
-}
-
+// Test_RuntimeBindingProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of RuntimeBindingProperties_STATUS can be assigned to storage and back losslessly
 func Test_RuntimeBindingProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1389,44 +1149,34 @@ func Test_RuntimeBindingProperties_STATUS_WhenPropertiesConverted_RoundTripsWith
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from RuntimeBindingProperties_STATUS to RuntimeBindingProperties_STATUS via AssignProperties_To_RuntimeBindingProperties_STATUS & AssignProperties_From_RuntimeBindingProperties_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForRuntimeBindingProperties_STATUS, RuntimeBindingProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := RuntimeBindingProperties_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForRuntimeBindingProperties_STATUS tests if a specific instance of RuntimeBindingProperties_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForRuntimeBindingProperties_STATUS(subject RuntimeBindingProperties_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.RuntimeBindingProperties_STATUS
+		err := copied.AssignProperties_To_RuntimeBindingProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.RuntimeBindingProperties_STATUS
-	err := copied.AssignProperties_To_RuntimeBindingProperties_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual RuntimeBindingProperties_STATUS
+		err = actual.AssignProperties_From_RuntimeBindingProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual RuntimeBindingProperties_STATUS
-	err = actual.AssignProperties_From_RuntimeBindingProperties_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_RuntimeBindingProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1436,29 +1186,23 @@ func Test_RuntimeBindingProperties_STATUS_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RuntimeBindingProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRuntimeBindingProperties_STATUS, RuntimeBindingProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRuntimeBindingProperties_STATUS)
 }
 
 // RunJSONSerializationTestForRuntimeBindingProperties_STATUS runs a test to see if a specific instance of RuntimeBindingProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForRuntimeBindingProperties_STATUS(subject RuntimeBindingProperties_STATUS) string {
+func RunJSONSerializationTestForRuntimeBindingProperties_STATUS(t *rapid.T) {
+	subject := RuntimeBindingProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RuntimeBindingProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1467,46 +1211,44 @@ func RunJSONSerializationTestForRuntimeBindingProperties_STATUS(subject RuntimeB
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RuntimeBindingProperties_STATUS instances for property testing - lazily instantiated by
 // RuntimeBindingProperties_STATUSGenerator()
-var runtimeBindingProperties_STATUSGenerator gopter.Gen
+var runtimeBindingProperties_STATUSGenerator *rapid.Generator[RuntimeBindingProperties_STATUS]
 
 // RuntimeBindingProperties_STATUSGenerator returns a generator of RuntimeBindingProperties_STATUS instances for property testing.
-func RuntimeBindingProperties_STATUSGenerator() gopter.Gen {
+func RuntimeBindingProperties_STATUSGenerator() *rapid.Generator[RuntimeBindingProperties_STATUS] {
 	if runtimeBindingProperties_STATUSGenerator != nil {
 		return runtimeBindingProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForRuntimeBindingProperties_STATUS(generators)
-
 	// handle OneOf by choosing only one field to instantiate
-	var gens []gopter.Gen
-	for propName, propGen := range generators {
-		props := map[string]gopter.Gen{propName: propGen}
-		gens = append(gens, gen.Struct(reflect.TypeOf(RuntimeBindingProperties_STATUS{}), props))
-	}
-	runtimeBindingProperties_STATUSGenerator = gen.OneGenOf(gens...)
+	var gens []*rapid.Generator[RuntimeBindingProperties_STATUS]
+	gens = append(gens, rapid.Custom(func(t *rapid.T) RuntimeBindingProperties_STATUS {
+		var result RuntimeBindingProperties_STATUS
+		result.Managed = rapid.Map(ManagedRuntimeBindingProperties_STATUSGenerator(), func(it ManagedRuntimeBindingProperties_STATUS) *ManagedRuntimeBindingProperties_STATUS {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "Managed")
+		return result
+	}))
+	gens = append(gens, rapid.Custom(func(t *rapid.T) RuntimeBindingProperties_STATUS {
+		var result RuntimeBindingProperties_STATUS
+		result.Referenced = rapid.Map(ReferencedRuntimeBindingProperties_STATUSGenerator(), func(it ReferencedRuntimeBindingProperties_STATUS) *ReferencedRuntimeBindingProperties_STATUS {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "Referenced")
+		return result
+	}))
+	runtimeBindingProperties_STATUSGenerator = rapid.OneOf(gens...)
 
 	return runtimeBindingProperties_STATUSGenerator
 }
 
-// AddRelatedPropertyGeneratorsForRuntimeBindingProperties_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForRuntimeBindingProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["Managed"] = ManagedRuntimeBindingProperties_STATUSGenerator().Map(func(it ManagedRuntimeBindingProperties_STATUS) *ManagedRuntimeBindingProperties_STATUS {
-		return &it
-	}) // generate one case for OneOf type
-	gens["Referenced"] = ReferencedRuntimeBindingProperties_STATUSGenerator().Map(func(it ReferencedRuntimeBindingProperties_STATUS) *ReferencedRuntimeBindingProperties_STATUS {
-		return &it
-	}) // generate one case for OneOf type
-}
-
+// Test_RuntimeIdentityProfile_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of RuntimeIdentityProfile can be assigned to storage and back losslessly
 func Test_RuntimeIdentityProfile_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1514,44 +1256,34 @@ func Test_RuntimeIdentityProfile_WhenPropertiesConverted_RoundTripsWithoutLoss(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from RuntimeIdentityProfile to RuntimeIdentityProfile via AssignProperties_To_RuntimeIdentityProfile & AssignProperties_From_RuntimeIdentityProfile returns original",
-		prop.ForAll(RunPropertyAssignmentTestForRuntimeIdentityProfile, RuntimeIdentityProfileGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := RuntimeIdentityProfileGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForRuntimeIdentityProfile tests if a specific instance of RuntimeIdentityProfile can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForRuntimeIdentityProfile(subject RuntimeIdentityProfile) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.RuntimeIdentityProfile
+		err := copied.AssignProperties_To_RuntimeIdentityProfile(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.RuntimeIdentityProfile
-	err := copied.AssignProperties_To_RuntimeIdentityProfile(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual RuntimeIdentityProfile
+		err = actual.AssignProperties_From_RuntimeIdentityProfile(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual RuntimeIdentityProfile
-	err = actual.AssignProperties_From_RuntimeIdentityProfile(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_RuntimeIdentityProfile_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1561,29 +1293,23 @@ func Test_RuntimeIdentityProfile_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RuntimeIdentityProfile via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRuntimeIdentityProfile, RuntimeIdentityProfileGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRuntimeIdentityProfile)
 }
 
 // RunJSONSerializationTestForRuntimeIdentityProfile runs a test to see if a specific instance of RuntimeIdentityProfile round trips to JSON and back losslessly
-func RunJSONSerializationTestForRuntimeIdentityProfile(subject RuntimeIdentityProfile) string {
+func RunJSONSerializationTestForRuntimeIdentityProfile(t *rapid.T) {
+	subject := RuntimeIdentityProfileGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RuntimeIdentityProfile
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1592,34 +1318,32 @@ func RunJSONSerializationTestForRuntimeIdentityProfile(subject RuntimeIdentityPr
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RuntimeIdentityProfile instances for property testing - lazily instantiated by
 // RuntimeIdentityProfileGenerator()
-var runtimeIdentityProfileGenerator gopter.Gen
+var runtimeIdentityProfileGenerator *rapid.Generator[RuntimeIdentityProfile]
 
 // RuntimeIdentityProfileGenerator returns a generator of RuntimeIdentityProfile instances for property testing.
-func RuntimeIdentityProfileGenerator() gopter.Gen {
+func RuntimeIdentityProfileGenerator() *rapid.Generator[RuntimeIdentityProfile] {
 	if runtimeIdentityProfileGenerator != nil {
 		return runtimeIdentityProfileGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForRuntimeIdentityProfile(generators)
-	runtimeIdentityProfileGenerator = gen.Struct(reflect.TypeOf(RuntimeIdentityProfile{}), generators)
+	executionIdentity := rapid.Ptr(ExecutionIdentityGenerator(), true)
+
+	runtimeIdentityProfileGenerator = rapid.Custom(func(t *rapid.T) RuntimeIdentityProfile {
+		var result RuntimeIdentityProfile
+		result.ExecutionIdentity = executionIdentity.Draw(t, "ExecutionIdentity")
+		return result
+	})
 
 	return runtimeIdentityProfileGenerator
 }
 
-// AddRelatedPropertyGeneratorsForRuntimeIdentityProfile is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForRuntimeIdentityProfile(gens map[string]gopter.Gen) {
-	gens["ExecutionIdentity"] = gen.PtrOf(ExecutionIdentityGenerator())
-}
-
+// Test_RuntimeIdentityProfile_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of RuntimeIdentityProfile_STATUS can be assigned to storage and back losslessly
 func Test_RuntimeIdentityProfile_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1627,44 +1351,34 @@ func Test_RuntimeIdentityProfile_STATUS_WhenPropertiesConverted_RoundTripsWithou
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from RuntimeIdentityProfile_STATUS to RuntimeIdentityProfile_STATUS via AssignProperties_To_RuntimeIdentityProfile_STATUS & AssignProperties_From_RuntimeIdentityProfile_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForRuntimeIdentityProfile_STATUS, RuntimeIdentityProfile_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := RuntimeIdentityProfile_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForRuntimeIdentityProfile_STATUS tests if a specific instance of RuntimeIdentityProfile_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForRuntimeIdentityProfile_STATUS(subject RuntimeIdentityProfile_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.RuntimeIdentityProfile_STATUS
+		err := copied.AssignProperties_To_RuntimeIdentityProfile_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.RuntimeIdentityProfile_STATUS
-	err := copied.AssignProperties_To_RuntimeIdentityProfile_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual RuntimeIdentityProfile_STATUS
+		err = actual.AssignProperties_From_RuntimeIdentityProfile_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual RuntimeIdentityProfile_STATUS
-	err = actual.AssignProperties_From_RuntimeIdentityProfile_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_RuntimeIdentityProfile_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1674,29 +1388,23 @@ func Test_RuntimeIdentityProfile_STATUS_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RuntimeIdentityProfile_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRuntimeIdentityProfile_STATUS, RuntimeIdentityProfile_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRuntimeIdentityProfile_STATUS)
 }
 
 // RunJSONSerializationTestForRuntimeIdentityProfile_STATUS runs a test to see if a specific instance of RuntimeIdentityProfile_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForRuntimeIdentityProfile_STATUS(subject RuntimeIdentityProfile_STATUS) string {
+func RunJSONSerializationTestForRuntimeIdentityProfile_STATUS(t *rapid.T) {
+	subject := RuntimeIdentityProfile_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RuntimeIdentityProfile_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1705,34 +1413,32 @@ func RunJSONSerializationTestForRuntimeIdentityProfile_STATUS(subject RuntimeIde
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RuntimeIdentityProfile_STATUS instances for property testing - lazily instantiated by
 // RuntimeIdentityProfile_STATUSGenerator()
-var runtimeIdentityProfile_STATUSGenerator gopter.Gen
+var runtimeIdentityProfile_STATUSGenerator *rapid.Generator[RuntimeIdentityProfile_STATUS]
 
 // RuntimeIdentityProfile_STATUSGenerator returns a generator of RuntimeIdentityProfile_STATUS instances for property testing.
-func RuntimeIdentityProfile_STATUSGenerator() gopter.Gen {
+func RuntimeIdentityProfile_STATUSGenerator() *rapid.Generator[RuntimeIdentityProfile_STATUS] {
 	if runtimeIdentityProfile_STATUSGenerator != nil {
 		return runtimeIdentityProfile_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForRuntimeIdentityProfile_STATUS(generators)
-	runtimeIdentityProfile_STATUSGenerator = gen.Struct(reflect.TypeOf(RuntimeIdentityProfile_STATUS{}), generators)
+	executionIdentity := rapid.Ptr(ExecutionIdentity_STATUSGenerator(), true)
+
+	runtimeIdentityProfile_STATUSGenerator = rapid.Custom(func(t *rapid.T) RuntimeIdentityProfile_STATUS {
+		var result RuntimeIdentityProfile_STATUS
+		result.ExecutionIdentity = executionIdentity.Draw(t, "ExecutionIdentity")
+		return result
+	})
 
 	return runtimeIdentityProfile_STATUSGenerator
 }
 
-// AddRelatedPropertyGeneratorsForRuntimeIdentityProfile_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForRuntimeIdentityProfile_STATUS(gens map[string]gopter.Gen) {
-	gens["ExecutionIdentity"] = gen.PtrOf(ExecutionIdentity_STATUSGenerator())
-}
-
+// Test_RuntimeNetworkProfile_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of RuntimeNetworkProfile can be assigned to storage and back losslessly
 func Test_RuntimeNetworkProfile_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1740,44 +1446,34 @@ func Test_RuntimeNetworkProfile_WhenPropertiesConverted_RoundTripsWithoutLoss(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from RuntimeNetworkProfile to RuntimeNetworkProfile via AssignProperties_To_RuntimeNetworkProfile & AssignProperties_From_RuntimeNetworkProfile returns original",
-		prop.ForAll(RunPropertyAssignmentTestForRuntimeNetworkProfile, RuntimeNetworkProfileGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := RuntimeNetworkProfileGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForRuntimeNetworkProfile tests if a specific instance of RuntimeNetworkProfile can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForRuntimeNetworkProfile(subject RuntimeNetworkProfile) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.RuntimeNetworkProfile
+		err := copied.AssignProperties_To_RuntimeNetworkProfile(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.RuntimeNetworkProfile
-	err := copied.AssignProperties_To_RuntimeNetworkProfile(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual RuntimeNetworkProfile
+		err = actual.AssignProperties_From_RuntimeNetworkProfile(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual RuntimeNetworkProfile
-	err = actual.AssignProperties_From_RuntimeNetworkProfile(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_RuntimeNetworkProfile_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1787,29 +1483,23 @@ func Test_RuntimeNetworkProfile_WhenSerializedToJson_DeserializesAsEqual(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RuntimeNetworkProfile via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRuntimeNetworkProfile, RuntimeNetworkProfileGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRuntimeNetworkProfile)
 }
 
 // RunJSONSerializationTestForRuntimeNetworkProfile runs a test to see if a specific instance of RuntimeNetworkProfile round trips to JSON and back losslessly
-func RunJSONSerializationTestForRuntimeNetworkProfile(subject RuntimeNetworkProfile) string {
+func RunJSONSerializationTestForRuntimeNetworkProfile(t *rapid.T) {
+	subject := RuntimeNetworkProfileGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RuntimeNetworkProfile
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1818,34 +1508,32 @@ func RunJSONSerializationTestForRuntimeNetworkProfile(subject RuntimeNetworkProf
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RuntimeNetworkProfile instances for property testing - lazily instantiated by
 // RuntimeNetworkProfileGenerator()
-var runtimeNetworkProfileGenerator gopter.Gen
+var runtimeNetworkProfileGenerator *rapid.Generator[RuntimeNetworkProfile]
 
 // RuntimeNetworkProfileGenerator returns a generator of RuntimeNetworkProfile instances for property testing.
-func RuntimeNetworkProfileGenerator() gopter.Gen {
+func RuntimeNetworkProfileGenerator() *rapid.Generator[RuntimeNetworkProfile] {
 	if runtimeNetworkProfileGenerator != nil {
 		return runtimeNetworkProfileGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRuntimeNetworkProfile(generators)
-	runtimeNetworkProfileGenerator = gen.Struct(reflect.TypeOf(RuntimeNetworkProfile{}), generators)
+	egressMode := rapid.Ptr(rapid.SampledFrom([]EgressMode{EgressMode_CustomerManaged, EgressMode_ServiceManaged}), true)
+
+	runtimeNetworkProfileGenerator = rapid.Custom(func(t *rapid.T) RuntimeNetworkProfile {
+		var result RuntimeNetworkProfile
+		result.EgressMode = egressMode.Draw(t, "EgressMode")
+		return result
+	})
 
 	return runtimeNetworkProfileGenerator
 }
 
-// AddIndependentPropertyGeneratorsForRuntimeNetworkProfile is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRuntimeNetworkProfile(gens map[string]gopter.Gen) {
-	gens["EgressMode"] = gen.PtrOf(gen.OneConstOf(EgressMode_CustomerManaged))
-}
-
+// Test_RuntimeNetworkProfile_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of RuntimeNetworkProfile_STATUS can be assigned to storage and back losslessly
 func Test_RuntimeNetworkProfile_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1853,44 +1541,34 @@ func Test_RuntimeNetworkProfile_STATUS_WhenPropertiesConverted_RoundTripsWithout
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from RuntimeNetworkProfile_STATUS to RuntimeNetworkProfile_STATUS via AssignProperties_To_RuntimeNetworkProfile_STATUS & AssignProperties_From_RuntimeNetworkProfile_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForRuntimeNetworkProfile_STATUS, RuntimeNetworkProfile_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := RuntimeNetworkProfile_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForRuntimeNetworkProfile_STATUS tests if a specific instance of RuntimeNetworkProfile_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForRuntimeNetworkProfile_STATUS(subject RuntimeNetworkProfile_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.RuntimeNetworkProfile_STATUS
+		err := copied.AssignProperties_To_RuntimeNetworkProfile_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.RuntimeNetworkProfile_STATUS
-	err := copied.AssignProperties_To_RuntimeNetworkProfile_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual RuntimeNetworkProfile_STATUS
+		err = actual.AssignProperties_From_RuntimeNetworkProfile_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual RuntimeNetworkProfile_STATUS
-	err = actual.AssignProperties_From_RuntimeNetworkProfile_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_RuntimeNetworkProfile_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1900,29 +1578,23 @@ func Test_RuntimeNetworkProfile_STATUS_WhenSerializedToJson_DeserializesAsEqual(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RuntimeNetworkProfile_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRuntimeNetworkProfile_STATUS, RuntimeNetworkProfile_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRuntimeNetworkProfile_STATUS)
 }
 
 // RunJSONSerializationTestForRuntimeNetworkProfile_STATUS runs a test to see if a specific instance of RuntimeNetworkProfile_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForRuntimeNetworkProfile_STATUS(subject RuntimeNetworkProfile_STATUS) string {
+func RunJSONSerializationTestForRuntimeNetworkProfile_STATUS(t *rapid.T) {
+	subject := RuntimeNetworkProfile_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RuntimeNetworkProfile_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1931,35 +1603,34 @@ func RunJSONSerializationTestForRuntimeNetworkProfile_STATUS(subject RuntimeNetw
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RuntimeNetworkProfile_STATUS instances for property testing - lazily instantiated by
 // RuntimeNetworkProfile_STATUSGenerator()
-var runtimeNetworkProfile_STATUSGenerator gopter.Gen
+var runtimeNetworkProfile_STATUSGenerator *rapid.Generator[RuntimeNetworkProfile_STATUS]
 
 // RuntimeNetworkProfile_STATUSGenerator returns a generator of RuntimeNetworkProfile_STATUS instances for property testing.
-func RuntimeNetworkProfile_STATUSGenerator() gopter.Gen {
+func RuntimeNetworkProfile_STATUSGenerator() *rapid.Generator[RuntimeNetworkProfile_STATUS] {
 	if runtimeNetworkProfile_STATUSGenerator != nil {
 		return runtimeNetworkProfile_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRuntimeNetworkProfile_STATUS(generators)
-	runtimeNetworkProfile_STATUSGenerator = gen.Struct(reflect.TypeOf(RuntimeNetworkProfile_STATUS{}), generators)
+	egressMode := rapid.Ptr(rapid.SampledFrom([]EgressMode_STATUS{EgressMode_STATUS_CustomerManaged, EgressMode_STATUS_ServiceManaged}), true)
+	subnetResourceId := rapid.Ptr(rapid.String(), true)
+
+	runtimeNetworkProfile_STATUSGenerator = rapid.Custom(func(t *rapid.T) RuntimeNetworkProfile_STATUS {
+		var result RuntimeNetworkProfile_STATUS
+		result.EgressMode = egressMode.Draw(t, "EgressMode")
+		result.SubnetResourceId = subnetResourceId.Draw(t, "SubnetResourceId")
+		return result
+	})
 
 	return runtimeNetworkProfile_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForRuntimeNetworkProfile_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRuntimeNetworkProfile_STATUS(gens map[string]gopter.Gen) {
-	gens["EgressMode"] = gen.PtrOf(gen.OneConstOf(EgressMode_STATUS_CustomerManaged))
-	gens["SubnetResourceId"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_ServiceManagedExecutionIdentity_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServiceManagedExecutionIdentity can be assigned to storage and back losslessly
 func Test_ServiceManagedExecutionIdentity_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1967,44 +1638,34 @@ func Test_ServiceManagedExecutionIdentity_WhenPropertiesConverted_RoundTripsWith
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServiceManagedExecutionIdentity to ServiceManagedExecutionIdentity via AssignProperties_To_ServiceManagedExecutionIdentity & AssignProperties_From_ServiceManagedExecutionIdentity returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServiceManagedExecutionIdentity, ServiceManagedExecutionIdentityGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServiceManagedExecutionIdentityGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServiceManagedExecutionIdentity tests if a specific instance of ServiceManagedExecutionIdentity can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServiceManagedExecutionIdentity(subject ServiceManagedExecutionIdentity) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServiceManagedExecutionIdentity
+		err := copied.AssignProperties_To_ServiceManagedExecutionIdentity(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServiceManagedExecutionIdentity
-	err := copied.AssignProperties_To_ServiceManagedExecutionIdentity(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServiceManagedExecutionIdentity
+		err = actual.AssignProperties_From_ServiceManagedExecutionIdentity(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServiceManagedExecutionIdentity
-	err = actual.AssignProperties_From_ServiceManagedExecutionIdentity(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServiceManagedExecutionIdentity_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2014,29 +1675,23 @@ func Test_ServiceManagedExecutionIdentity_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceManagedExecutionIdentity via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceManagedExecutionIdentity, ServiceManagedExecutionIdentityGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceManagedExecutionIdentity)
 }
 
 // RunJSONSerializationTestForServiceManagedExecutionIdentity runs a test to see if a specific instance of ServiceManagedExecutionIdentity round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceManagedExecutionIdentity(subject ServiceManagedExecutionIdentity) string {
+func RunJSONSerializationTestForServiceManagedExecutionIdentity(t *rapid.T) {
+	subject := ServiceManagedExecutionIdentityGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceManagedExecutionIdentity
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2045,35 +1700,34 @@ func RunJSONSerializationTestForServiceManagedExecutionIdentity(subject ServiceM
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceManagedExecutionIdentity instances for property testing - lazily instantiated by
 // ServiceManagedExecutionIdentityGenerator()
-var serviceManagedExecutionIdentityGenerator gopter.Gen
+var serviceManagedExecutionIdentityGenerator *rapid.Generator[ServiceManagedExecutionIdentity]
 
 // ServiceManagedExecutionIdentityGenerator returns a generator of ServiceManagedExecutionIdentity instances for property testing.
-func ServiceManagedExecutionIdentityGenerator() gopter.Gen {
+func ServiceManagedExecutionIdentityGenerator() *rapid.Generator[ServiceManagedExecutionIdentity] {
 	if serviceManagedExecutionIdentityGenerator != nil {
 		return serviceManagedExecutionIdentityGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceManagedExecutionIdentity(generators)
-	serviceManagedExecutionIdentityGenerator = gen.Struct(reflect.TypeOf(ServiceManagedExecutionIdentity{}), generators)
+	provisioningMode := rapid.Ptr(rapid.SampledFrom([]ServiceManagedExecutionIdentity_ProvisioningMode{ServiceManagedExecutionIdentity_ProvisioningMode_ServiceManaged}), true)
+	scope := rapid.Ptr(rapid.SampledFrom([]ExecutionIdentityScope{ExecutionIdentityScope_SandboxGroup}), true)
+
+	serviceManagedExecutionIdentityGenerator = rapid.Custom(func(t *rapid.T) ServiceManagedExecutionIdentity {
+		var result ServiceManagedExecutionIdentity
+		result.ProvisioningMode = provisioningMode.Draw(t, "ProvisioningMode")
+		result.Scope = scope.Draw(t, "Scope")
+		return result
+	})
 
 	return serviceManagedExecutionIdentityGenerator
 }
 
-// AddIndependentPropertyGeneratorsForServiceManagedExecutionIdentity is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServiceManagedExecutionIdentity(gens map[string]gopter.Gen) {
-	gens["ProvisioningMode"] = gen.PtrOf(gen.OneConstOf(ServiceManagedExecutionIdentity_ProvisioningMode_ServiceManaged))
-	gens["Scope"] = gen.PtrOf(gen.OneConstOf(ExecutionIdentityScope_SandboxGroup))
-}
-
+// Test_ServiceManagedExecutionIdentity_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServiceManagedExecutionIdentity_STATUS can be assigned to storage and back losslessly
 func Test_ServiceManagedExecutionIdentity_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -2081,44 +1735,34 @@ func Test_ServiceManagedExecutionIdentity_STATUS_WhenPropertiesConverted_RoundTr
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServiceManagedExecutionIdentity_STATUS to ServiceManagedExecutionIdentity_STATUS via AssignProperties_To_ServiceManagedExecutionIdentity_STATUS & AssignProperties_From_ServiceManagedExecutionIdentity_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServiceManagedExecutionIdentity_STATUS, ServiceManagedExecutionIdentity_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServiceManagedExecutionIdentity_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServiceManagedExecutionIdentity_STATUS tests if a specific instance of ServiceManagedExecutionIdentity_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServiceManagedExecutionIdentity_STATUS(subject ServiceManagedExecutionIdentity_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServiceManagedExecutionIdentity_STATUS
+		err := copied.AssignProperties_To_ServiceManagedExecutionIdentity_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServiceManagedExecutionIdentity_STATUS
-	err := copied.AssignProperties_To_ServiceManagedExecutionIdentity_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServiceManagedExecutionIdentity_STATUS
+		err = actual.AssignProperties_From_ServiceManagedExecutionIdentity_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServiceManagedExecutionIdentity_STATUS
-	err = actual.AssignProperties_From_ServiceManagedExecutionIdentity_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServiceManagedExecutionIdentity_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2128,29 +1772,23 @@ func Test_ServiceManagedExecutionIdentity_STATUS_WhenSerializedToJson_Deserializ
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceManagedExecutionIdentity_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceManagedExecutionIdentity_STATUS, ServiceManagedExecutionIdentity_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceManagedExecutionIdentity_STATUS)
 }
 
 // RunJSONSerializationTestForServiceManagedExecutionIdentity_STATUS runs a test to see if a specific instance of ServiceManagedExecutionIdentity_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceManagedExecutionIdentity_STATUS(subject ServiceManagedExecutionIdentity_STATUS) string {
+func RunJSONSerializationTestForServiceManagedExecutionIdentity_STATUS(t *rapid.T) {
+	subject := ServiceManagedExecutionIdentity_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceManagedExecutionIdentity_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2159,36 +1797,36 @@ func RunJSONSerializationTestForServiceManagedExecutionIdentity_STATUS(subject S
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceManagedExecutionIdentity_STATUS instances for property testing - lazily instantiated by
 // ServiceManagedExecutionIdentity_STATUSGenerator()
-var serviceManagedExecutionIdentity_STATUSGenerator gopter.Gen
+var serviceManagedExecutionIdentity_STATUSGenerator *rapid.Generator[ServiceManagedExecutionIdentity_STATUS]
 
 // ServiceManagedExecutionIdentity_STATUSGenerator returns a generator of ServiceManagedExecutionIdentity_STATUS instances for property testing.
-func ServiceManagedExecutionIdentity_STATUSGenerator() gopter.Gen {
+func ServiceManagedExecutionIdentity_STATUSGenerator() *rapid.Generator[ServiceManagedExecutionIdentity_STATUS] {
 	if serviceManagedExecutionIdentity_STATUSGenerator != nil {
 		return serviceManagedExecutionIdentity_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceManagedExecutionIdentity_STATUS(generators)
-	serviceManagedExecutionIdentity_STATUSGenerator = gen.Struct(reflect.TypeOf(ServiceManagedExecutionIdentity_STATUS{}), generators)
+	provisioningMode := rapid.Ptr(rapid.SampledFrom([]ServiceManagedExecutionIdentity_ProvisioningMode_STATUS{ServiceManagedExecutionIdentity_ProvisioningMode_STATUS_ServiceManaged}), true)
+	scope := rapid.Ptr(rapid.SampledFrom([]ExecutionIdentityScope_STATUS{ExecutionIdentityScope_STATUS_SandboxGroup}), true)
+	userAssignedIdentityResourceId := rapid.Ptr(rapid.String(), true)
+
+	serviceManagedExecutionIdentity_STATUSGenerator = rapid.Custom(func(t *rapid.T) ServiceManagedExecutionIdentity_STATUS {
+		var result ServiceManagedExecutionIdentity_STATUS
+		result.ProvisioningMode = provisioningMode.Draw(t, "ProvisioningMode")
+		result.Scope = scope.Draw(t, "Scope")
+		result.UserAssignedIdentityResourceId = userAssignedIdentityResourceId.Draw(t, "UserAssignedIdentityResourceId")
+		return result
+	})
 
 	return serviceManagedExecutionIdentity_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForServiceManagedExecutionIdentity_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServiceManagedExecutionIdentity_STATUS(gens map[string]gopter.Gen) {
-	gens["ProvisioningMode"] = gen.PtrOf(gen.OneConstOf(ServiceManagedExecutionIdentity_ProvisioningMode_STATUS_ServiceManaged))
-	gens["Scope"] = gen.PtrOf(gen.OneConstOf(ExecutionIdentityScope_STATUS_SandboxGroup))
-	gens["UserAssignedIdentityResourceId"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_WorkloadSpacesRuntimeBinding_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of WorkloadSpacesRuntimeBinding round trips to the hub storage version and back losslessly
 func Test_WorkloadSpacesRuntimeBinding_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -2196,47 +1834,37 @@ func Test_WorkloadSpacesRuntimeBinding_WhenConvertedToHub_RoundTripsWithoutLoss(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkloadSpacesRuntimeBinding to hub returns original",
-		prop.ForAll(RunResourceConversionTestForWorkloadSpacesRuntimeBinding, WorkloadSpacesRuntimeBindingGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkloadSpacesRuntimeBindingGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.WorkloadSpacesRuntimeBinding
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual WorkloadSpacesRuntimeBinding
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForWorkloadSpacesRuntimeBinding tests if a specific instance of WorkloadSpacesRuntimeBinding round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForWorkloadSpacesRuntimeBinding(subject WorkloadSpacesRuntimeBinding) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.WorkloadSpacesRuntimeBinding
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual WorkloadSpacesRuntimeBinding
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_WorkloadSpacesRuntimeBinding_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkloadSpacesRuntimeBinding can be assigned to storage and back losslessly
 func Test_WorkloadSpacesRuntimeBinding_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -2244,44 +1872,34 @@ func Test_WorkloadSpacesRuntimeBinding_WhenPropertiesConverted_RoundTripsWithout
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkloadSpacesRuntimeBinding to WorkloadSpacesRuntimeBinding via AssignProperties_To_WorkloadSpacesRuntimeBinding & AssignProperties_From_WorkloadSpacesRuntimeBinding returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkloadSpacesRuntimeBinding, WorkloadSpacesRuntimeBindingGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkloadSpacesRuntimeBindingGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkloadSpacesRuntimeBinding tests if a specific instance of WorkloadSpacesRuntimeBinding can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkloadSpacesRuntimeBinding(subject WorkloadSpacesRuntimeBinding) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkloadSpacesRuntimeBinding
+		err := copied.AssignProperties_To_WorkloadSpacesRuntimeBinding(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkloadSpacesRuntimeBinding
-	err := copied.AssignProperties_To_WorkloadSpacesRuntimeBinding(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkloadSpacesRuntimeBinding
+		err = actual.AssignProperties_From_WorkloadSpacesRuntimeBinding(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkloadSpacesRuntimeBinding
-	err = actual.AssignProperties_From_WorkloadSpacesRuntimeBinding(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkloadSpacesRuntimeBinding_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2291,29 +1909,23 @@ func Test_WorkloadSpacesRuntimeBinding_WhenSerializedToJson_DeserializesAsEqual(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkloadSpacesRuntimeBinding via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkloadSpacesRuntimeBinding, WorkloadSpacesRuntimeBindingGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkloadSpacesRuntimeBinding)
 }
 
 // RunJSONSerializationTestForWorkloadSpacesRuntimeBinding runs a test to see if a specific instance of WorkloadSpacesRuntimeBinding round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkloadSpacesRuntimeBinding(subject WorkloadSpacesRuntimeBinding) string {
+func RunJSONSerializationTestForWorkloadSpacesRuntimeBinding(t *rapid.T) {
+	subject := WorkloadSpacesRuntimeBindingGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkloadSpacesRuntimeBinding
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2322,35 +1934,34 @@ func RunJSONSerializationTestForWorkloadSpacesRuntimeBinding(subject WorkloadSpa
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkloadSpacesRuntimeBinding instances for property testing - lazily instantiated by
 // WorkloadSpacesRuntimeBindingGenerator()
-var workloadSpacesRuntimeBindingGenerator gopter.Gen
+var workloadSpacesRuntimeBindingGenerator *rapid.Generator[WorkloadSpacesRuntimeBinding]
 
 // WorkloadSpacesRuntimeBindingGenerator returns a generator of WorkloadSpacesRuntimeBinding instances for property testing.
-func WorkloadSpacesRuntimeBindingGenerator() gopter.Gen {
+func WorkloadSpacesRuntimeBindingGenerator() *rapid.Generator[WorkloadSpacesRuntimeBinding] {
 	if workloadSpacesRuntimeBindingGenerator != nil {
 		return workloadSpacesRuntimeBindingGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForWorkloadSpacesRuntimeBinding(generators)
-	workloadSpacesRuntimeBindingGenerator = gen.Struct(reflect.TypeOf(WorkloadSpacesRuntimeBinding{}), generators)
+	spec := WorkloadSpacesRuntimeBinding_SpecGenerator()
+	status := WorkloadSpacesRuntimeBinding_STATUSGenerator()
+
+	workloadSpacesRuntimeBindingGenerator = rapid.Custom(func(t *rapid.T) WorkloadSpacesRuntimeBinding {
+		var result WorkloadSpacesRuntimeBinding
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return workloadSpacesRuntimeBindingGenerator
 }
 
-// AddRelatedPropertyGeneratorsForWorkloadSpacesRuntimeBinding is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkloadSpacesRuntimeBinding(gens map[string]gopter.Gen) {
-	gens["Spec"] = WorkloadSpacesRuntimeBinding_SpecGenerator()
-	gens["Status"] = WorkloadSpacesRuntimeBinding_STATUSGenerator()
-}
-
+// Test_WorkloadSpacesRuntimeBindingOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkloadSpacesRuntimeBindingOperatorSpec can be assigned to storage and back losslessly
 func Test_WorkloadSpacesRuntimeBindingOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -2358,44 +1969,34 @@ func Test_WorkloadSpacesRuntimeBindingOperatorSpec_WhenPropertiesConverted_Round
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkloadSpacesRuntimeBindingOperatorSpec to WorkloadSpacesRuntimeBindingOperatorSpec via AssignProperties_To_WorkloadSpacesRuntimeBindingOperatorSpec & AssignProperties_From_WorkloadSpacesRuntimeBindingOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkloadSpacesRuntimeBindingOperatorSpec, WorkloadSpacesRuntimeBindingOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkloadSpacesRuntimeBindingOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkloadSpacesRuntimeBindingOperatorSpec tests if a specific instance of WorkloadSpacesRuntimeBindingOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkloadSpacesRuntimeBindingOperatorSpec(subject WorkloadSpacesRuntimeBindingOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkloadSpacesRuntimeBindingOperatorSpec
+		err := copied.AssignProperties_To_WorkloadSpacesRuntimeBindingOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkloadSpacesRuntimeBindingOperatorSpec
-	err := copied.AssignProperties_To_WorkloadSpacesRuntimeBindingOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkloadSpacesRuntimeBindingOperatorSpec
+		err = actual.AssignProperties_From_WorkloadSpacesRuntimeBindingOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkloadSpacesRuntimeBindingOperatorSpec
-	err = actual.AssignProperties_From_WorkloadSpacesRuntimeBindingOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkloadSpacesRuntimeBindingOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2405,29 +2006,23 @@ func Test_WorkloadSpacesRuntimeBindingOperatorSpec_WhenSerializedToJson_Deserial
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkloadSpacesRuntimeBindingOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkloadSpacesRuntimeBindingOperatorSpec, WorkloadSpacesRuntimeBindingOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkloadSpacesRuntimeBindingOperatorSpec)
 }
 
 // RunJSONSerializationTestForWorkloadSpacesRuntimeBindingOperatorSpec runs a test to see if a specific instance of WorkloadSpacesRuntimeBindingOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkloadSpacesRuntimeBindingOperatorSpec(subject WorkloadSpacesRuntimeBindingOperatorSpec) string {
+func RunJSONSerializationTestForWorkloadSpacesRuntimeBindingOperatorSpec(t *rapid.T) {
+	subject := WorkloadSpacesRuntimeBindingOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkloadSpacesRuntimeBindingOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2436,28 +2031,26 @@ func RunJSONSerializationTestForWorkloadSpacesRuntimeBindingOperatorSpec(subject
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkloadSpacesRuntimeBindingOperatorSpec instances for property testing - lazily instantiated by
 // WorkloadSpacesRuntimeBindingOperatorSpecGenerator()
-var workloadSpacesRuntimeBindingOperatorSpecGenerator gopter.Gen
+var workloadSpacesRuntimeBindingOperatorSpecGenerator *rapid.Generator[WorkloadSpacesRuntimeBindingOperatorSpec]
 
 // WorkloadSpacesRuntimeBindingOperatorSpecGenerator returns a generator of WorkloadSpacesRuntimeBindingOperatorSpec instances for property testing.
-func WorkloadSpacesRuntimeBindingOperatorSpecGenerator() gopter.Gen {
+func WorkloadSpacesRuntimeBindingOperatorSpecGenerator() *rapid.Generator[WorkloadSpacesRuntimeBindingOperatorSpec] {
 	if workloadSpacesRuntimeBindingOperatorSpecGenerator != nil {
 		return workloadSpacesRuntimeBindingOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	workloadSpacesRuntimeBindingOperatorSpecGenerator = gen.Struct(reflect.TypeOf(WorkloadSpacesRuntimeBindingOperatorSpec{}), generators)
+	workloadSpacesRuntimeBindingOperatorSpecGenerator = rapid.Just(WorkloadSpacesRuntimeBindingOperatorSpec{})
 
 	return workloadSpacesRuntimeBindingOperatorSpecGenerator
 }
 
+// Test_WorkloadSpacesRuntimeBinding_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkloadSpacesRuntimeBinding_STATUS can be assigned to storage and back losslessly
 func Test_WorkloadSpacesRuntimeBinding_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -2465,44 +2058,34 @@ func Test_WorkloadSpacesRuntimeBinding_STATUS_WhenPropertiesConverted_RoundTrips
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkloadSpacesRuntimeBinding_STATUS to WorkloadSpacesRuntimeBinding_STATUS via AssignProperties_To_WorkloadSpacesRuntimeBinding_STATUS & AssignProperties_From_WorkloadSpacesRuntimeBinding_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkloadSpacesRuntimeBinding_STATUS, WorkloadSpacesRuntimeBinding_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkloadSpacesRuntimeBinding_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkloadSpacesRuntimeBinding_STATUS tests if a specific instance of WorkloadSpacesRuntimeBinding_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkloadSpacesRuntimeBinding_STATUS(subject WorkloadSpacesRuntimeBinding_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkloadSpacesRuntimeBinding_STATUS
+		err := copied.AssignProperties_To_WorkloadSpacesRuntimeBinding_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkloadSpacesRuntimeBinding_STATUS
-	err := copied.AssignProperties_To_WorkloadSpacesRuntimeBinding_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkloadSpacesRuntimeBinding_STATUS
+		err = actual.AssignProperties_From_WorkloadSpacesRuntimeBinding_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkloadSpacesRuntimeBinding_STATUS
-	err = actual.AssignProperties_From_WorkloadSpacesRuntimeBinding_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkloadSpacesRuntimeBinding_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2512,29 +2095,23 @@ func Test_WorkloadSpacesRuntimeBinding_STATUS_WhenSerializedToJson_DeserializesA
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkloadSpacesRuntimeBinding_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkloadSpacesRuntimeBinding_STATUS, WorkloadSpacesRuntimeBinding_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkloadSpacesRuntimeBinding_STATUS)
 }
 
 // RunJSONSerializationTestForWorkloadSpacesRuntimeBinding_STATUS runs a test to see if a specific instance of WorkloadSpacesRuntimeBinding_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkloadSpacesRuntimeBinding_STATUS(subject WorkloadSpacesRuntimeBinding_STATUS) string {
+func RunJSONSerializationTestForWorkloadSpacesRuntimeBinding_STATUS(t *rapid.T) {
+	subject := WorkloadSpacesRuntimeBinding_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkloadSpacesRuntimeBinding_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2543,56 +2120,40 @@ func RunJSONSerializationTestForWorkloadSpacesRuntimeBinding_STATUS(subject Work
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkloadSpacesRuntimeBinding_STATUS instances for property testing - lazily instantiated by
 // WorkloadSpacesRuntimeBinding_STATUSGenerator()
-var workloadSpacesRuntimeBinding_STATUSGenerator gopter.Gen
+var workloadSpacesRuntimeBinding_STATUSGenerator *rapid.Generator[WorkloadSpacesRuntimeBinding_STATUS]
 
 // WorkloadSpacesRuntimeBinding_STATUSGenerator returns a generator of WorkloadSpacesRuntimeBinding_STATUS instances for property testing.
-// We first initialize workloadSpacesRuntimeBinding_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkloadSpacesRuntimeBinding_STATUSGenerator() gopter.Gen {
+func WorkloadSpacesRuntimeBinding_STATUSGenerator() *rapid.Generator[WorkloadSpacesRuntimeBinding_STATUS] {
 	if workloadSpacesRuntimeBinding_STATUSGenerator != nil {
 		return workloadSpacesRuntimeBinding_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkloadSpacesRuntimeBinding_STATUS(generators)
-	workloadSpacesRuntimeBinding_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkloadSpacesRuntimeBinding_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	kind := rapid.Ptr(rapid.SampledFrom([]RuntimeBindingKind_STATUS{RuntimeBindingKind_STATUS_Kubernetes, RuntimeBindingKind_STATUS_ServerlessContainers}), true)
+	properties := rapid.Ptr(RuntimeBindingProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkloadSpacesRuntimeBinding_STATUS(generators)
-	AddRelatedPropertyGeneratorsForWorkloadSpacesRuntimeBinding_STATUS(generators)
-	workloadSpacesRuntimeBinding_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkloadSpacesRuntimeBinding_STATUS{}), generators)
+	workloadSpacesRuntimeBinding_STATUSGenerator = rapid.Custom(func(t *rapid.T) WorkloadSpacesRuntimeBinding_STATUS {
+		var result WorkloadSpacesRuntimeBinding_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Kind = kind.Draw(t, "Kind")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return workloadSpacesRuntimeBinding_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForWorkloadSpacesRuntimeBinding_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkloadSpacesRuntimeBinding_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Kind"] = gen.PtrOf(gen.OneConstOf(RuntimeBindingKind_STATUS_Kubernetes, RuntimeBindingKind_STATUS_ServerlessContainers))
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForWorkloadSpacesRuntimeBinding_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkloadSpacesRuntimeBinding_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(RuntimeBindingProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
-}
-
+// Test_WorkloadSpacesRuntimeBinding_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkloadSpacesRuntimeBinding_Spec can be assigned to storage and back losslessly
 func Test_WorkloadSpacesRuntimeBinding_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -2600,44 +2161,34 @@ func Test_WorkloadSpacesRuntimeBinding_Spec_WhenPropertiesConverted_RoundTripsWi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkloadSpacesRuntimeBinding_Spec to WorkloadSpacesRuntimeBinding_Spec via AssignProperties_To_WorkloadSpacesRuntimeBinding_Spec & AssignProperties_From_WorkloadSpacesRuntimeBinding_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkloadSpacesRuntimeBinding_Spec, WorkloadSpacesRuntimeBinding_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkloadSpacesRuntimeBinding_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkloadSpacesRuntimeBinding_Spec tests if a specific instance of WorkloadSpacesRuntimeBinding_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkloadSpacesRuntimeBinding_Spec(subject WorkloadSpacesRuntimeBinding_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkloadSpacesRuntimeBinding_Spec
+		err := copied.AssignProperties_To_WorkloadSpacesRuntimeBinding_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkloadSpacesRuntimeBinding_Spec
-	err := copied.AssignProperties_To_WorkloadSpacesRuntimeBinding_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkloadSpacesRuntimeBinding_Spec
+		err = actual.AssignProperties_From_WorkloadSpacesRuntimeBinding_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkloadSpacesRuntimeBinding_Spec
-	err = actual.AssignProperties_From_WorkloadSpacesRuntimeBinding_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkloadSpacesRuntimeBinding_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2647,29 +2198,23 @@ func Test_WorkloadSpacesRuntimeBinding_Spec_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkloadSpacesRuntimeBinding_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkloadSpacesRuntimeBinding_Spec, WorkloadSpacesRuntimeBinding_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkloadSpacesRuntimeBinding_Spec)
 }
 
 // RunJSONSerializationTestForWorkloadSpacesRuntimeBinding_Spec runs a test to see if a specific instance of WorkloadSpacesRuntimeBinding_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkloadSpacesRuntimeBinding_Spec(subject WorkloadSpacesRuntimeBinding_Spec) string {
+func RunJSONSerializationTestForWorkloadSpacesRuntimeBinding_Spec(t *rapid.T) {
+	subject := WorkloadSpacesRuntimeBinding_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkloadSpacesRuntimeBinding_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2678,50 +2223,33 @@ func RunJSONSerializationTestForWorkloadSpacesRuntimeBinding_Spec(subject Worklo
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkloadSpacesRuntimeBinding_Spec instances for property testing - lazily instantiated by
 // WorkloadSpacesRuntimeBinding_SpecGenerator()
-var workloadSpacesRuntimeBinding_SpecGenerator gopter.Gen
+var workloadSpacesRuntimeBinding_SpecGenerator *rapid.Generator[WorkloadSpacesRuntimeBinding_Spec]
 
 // WorkloadSpacesRuntimeBinding_SpecGenerator returns a generator of WorkloadSpacesRuntimeBinding_Spec instances for property testing.
-// We first initialize workloadSpacesRuntimeBinding_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkloadSpacesRuntimeBinding_SpecGenerator() gopter.Gen {
+func WorkloadSpacesRuntimeBinding_SpecGenerator() *rapid.Generator[WorkloadSpacesRuntimeBinding_Spec] {
 	if workloadSpacesRuntimeBinding_SpecGenerator != nil {
 		return workloadSpacesRuntimeBinding_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkloadSpacesRuntimeBinding_Spec(generators)
-	workloadSpacesRuntimeBinding_SpecGenerator = gen.Struct(reflect.TypeOf(WorkloadSpacesRuntimeBinding_Spec{}), generators)
+	azureName := rapid.String()
+	kind := rapid.Ptr(rapid.SampledFrom([]RuntimeBindingKind{RuntimeBindingKind_Kubernetes, RuntimeBindingKind_ServerlessContainers}), true)
+	operatorSpec := rapid.Ptr(WorkloadSpacesRuntimeBindingOperatorSpecGenerator(), true)
+	properties := rapid.Ptr(RuntimeBindingPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkloadSpacesRuntimeBinding_Spec(generators)
-	AddRelatedPropertyGeneratorsForWorkloadSpacesRuntimeBinding_Spec(generators)
-	workloadSpacesRuntimeBinding_SpecGenerator = gen.Struct(reflect.TypeOf(WorkloadSpacesRuntimeBinding_Spec{}), generators)
+	workloadSpacesRuntimeBinding_SpecGenerator = rapid.Custom(func(t *rapid.T) WorkloadSpacesRuntimeBinding_Spec {
+		var result WorkloadSpacesRuntimeBinding_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.Kind = kind.Draw(t, "Kind")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return workloadSpacesRuntimeBinding_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkloadSpacesRuntimeBinding_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkloadSpacesRuntimeBinding_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["Kind"] = gen.PtrOf(gen.OneConstOf(RuntimeBindingKind_Kubernetes, RuntimeBindingKind_ServerlessContainers))
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForWorkloadSpacesRuntimeBinding_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkloadSpacesRuntimeBinding_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(WorkloadSpacesRuntimeBindingOperatorSpecGenerator())
-	gens["Properties"] = gen.PtrOf(RuntimeBindingPropertiesGenerator())
 }

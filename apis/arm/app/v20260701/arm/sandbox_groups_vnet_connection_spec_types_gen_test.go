@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_SandboxGroupsVnetConnection_Spec_WhenSerializedToJson_DeserializesAsEq
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SandboxGroupsVnetConnection_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSandboxGroupsVnetConnection_Spec, SandboxGroupsVnetConnection_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSandboxGroupsVnetConnection_Spec)
 }
 
 // RunJSONSerializationTestForSandboxGroupsVnetConnection_Spec runs a test to see if a specific instance of SandboxGroupsVnetConnection_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForSandboxGroupsVnetConnection_Spec(subject SandboxGroupsVnetConnection_Spec) string {
+func RunJSONSerializationTestForSandboxGroupsVnetConnection_Spec(t *rapid.T) {
+	subject := SandboxGroupsVnetConnection_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SandboxGroupsVnetConnection_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,46 +45,31 @@ func RunJSONSerializationTestForSandboxGroupsVnetConnection_Spec(subject Sandbox
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SandboxGroupsVnetConnection_Spec instances for property testing - lazily instantiated by
 // SandboxGroupsVnetConnection_SpecGenerator()
-var sandboxGroupsVnetConnection_SpecGenerator gopter.Gen
+var sandboxGroupsVnetConnection_SpecGenerator *rapid.Generator[SandboxGroupsVnetConnection_Spec]
 
 // SandboxGroupsVnetConnection_SpecGenerator returns a generator of SandboxGroupsVnetConnection_Spec instances for property testing.
-// We first initialize sandboxGroupsVnetConnection_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func SandboxGroupsVnetConnection_SpecGenerator() gopter.Gen {
+func SandboxGroupsVnetConnection_SpecGenerator() *rapid.Generator[SandboxGroupsVnetConnection_Spec] {
 	if sandboxGroupsVnetConnection_SpecGenerator != nil {
 		return sandboxGroupsVnetConnection_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSandboxGroupsVnetConnection_Spec(generators)
-	sandboxGroupsVnetConnection_SpecGenerator = gen.Struct(reflect.TypeOf(SandboxGroupsVnetConnection_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(VnetConnectionPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSandboxGroupsVnetConnection_Spec(generators)
-	AddRelatedPropertyGeneratorsForSandboxGroupsVnetConnection_Spec(generators)
-	sandboxGroupsVnetConnection_SpecGenerator = gen.Struct(reflect.TypeOf(SandboxGroupsVnetConnection_Spec{}), generators)
+	sandboxGroupsVnetConnection_SpecGenerator = rapid.Custom(func(t *rapid.T) SandboxGroupsVnetConnection_Spec {
+		var result SandboxGroupsVnetConnection_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return sandboxGroupsVnetConnection_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSandboxGroupsVnetConnection_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSandboxGroupsVnetConnection_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForSandboxGroupsVnetConnection_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForSandboxGroupsVnetConnection_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(VnetConnectionPropertiesGenerator())
 }
 
 func Test_VnetConnectionProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -104,29 +79,23 @@ func Test_VnetConnectionProperties_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of VnetConnectionProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForVnetConnectionProperties, VnetConnectionPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForVnetConnectionProperties)
 }
 
 // RunJSONSerializationTestForVnetConnectionProperties runs a test to see if a specific instance of VnetConnectionProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForVnetConnectionProperties(subject VnetConnectionProperties) string {
+func RunJSONSerializationTestForVnetConnectionProperties(t *rapid.T) {
+	subject := VnetConnectionPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual VnetConnectionProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -135,30 +104,27 @@ func RunJSONSerializationTestForVnetConnectionProperties(subject VnetConnectionP
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of VnetConnectionProperties instances for property testing - lazily instantiated by
 // VnetConnectionPropertiesGenerator()
-var vnetConnectionPropertiesGenerator gopter.Gen
+var vnetConnectionPropertiesGenerator *rapid.Generator[VnetConnectionProperties]
 
 // VnetConnectionPropertiesGenerator returns a generator of VnetConnectionProperties instances for property testing.
-func VnetConnectionPropertiesGenerator() gopter.Gen {
+func VnetConnectionPropertiesGenerator() *rapid.Generator[VnetConnectionProperties] {
 	if vnetConnectionPropertiesGenerator != nil {
 		return vnetConnectionPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForVnetConnectionProperties(generators)
-	vnetConnectionPropertiesGenerator = gen.Struct(reflect.TypeOf(VnetConnectionProperties{}), generators)
+	subnetId := rapid.Ptr(rapid.String(), true)
+
+	vnetConnectionPropertiesGenerator = rapid.Custom(func(t *rapid.T) VnetConnectionProperties {
+		var result VnetConnectionProperties
+		result.SubnetId = subnetId.Draw(t, "SubnetId")
+		return result
+	})
 
 	return vnetConnectionPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForVnetConnectionProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForVnetConnectionProperties(gens map[string]gopter.Gen) {
-	gens["SubnetId"] = gen.PtrOf(gen.AlphaString())
 }

@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ApiReleaseContractProperties_WhenSerializedToJson_DeserializesAsEqual(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiReleaseContractProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiReleaseContractProperties, ApiReleaseContractPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiReleaseContractProperties)
 }
 
 // RunJSONSerializationTestForApiReleaseContractProperties runs a test to see if a specific instance of ApiReleaseContractProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiReleaseContractProperties(subject ApiReleaseContractProperties) string {
+func RunJSONSerializationTestForApiReleaseContractProperties(t *rapid.T) {
+	subject := ApiReleaseContractPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiReleaseContractProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,33 +45,30 @@ func RunJSONSerializationTestForApiReleaseContractProperties(subject ApiReleaseC
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiReleaseContractProperties instances for property testing - lazily instantiated by
 // ApiReleaseContractPropertiesGenerator()
-var apiReleaseContractPropertiesGenerator gopter.Gen
+var apiReleaseContractPropertiesGenerator *rapid.Generator[ApiReleaseContractProperties]
 
 // ApiReleaseContractPropertiesGenerator returns a generator of ApiReleaseContractProperties instances for property testing.
-func ApiReleaseContractPropertiesGenerator() gopter.Gen {
+func ApiReleaseContractPropertiesGenerator() *rapid.Generator[ApiReleaseContractProperties] {
 	if apiReleaseContractPropertiesGenerator != nil {
 		return apiReleaseContractPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiReleaseContractProperties(generators)
-	apiReleaseContractPropertiesGenerator = gen.Struct(reflect.TypeOf(ApiReleaseContractProperties{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	apiReleaseContractPropertiesGenerator = rapid.Custom(func(t *rapid.T) ApiReleaseContractProperties {
+		var result ApiReleaseContractProperties
+		result.ApiId = ptrString.Draw(t, "ApiId")
+		result.Notes = ptrString.Draw(t, "Notes")
+		return result
+	})
 
 	return apiReleaseContractPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForApiReleaseContractProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForApiReleaseContractProperties(gens map[string]gopter.Gen) {
-	gens["ApiId"] = gen.PtrOf(gen.AlphaString())
-	gens["Notes"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_ApiRelease_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -91,29 +78,23 @@ func Test_ApiRelease_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T)
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiRelease_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiRelease_Spec, ApiRelease_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiRelease_Spec)
 }
 
 // RunJSONSerializationTestForApiRelease_Spec runs a test to see if a specific instance of ApiRelease_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiRelease_Spec(subject ApiRelease_Spec) string {
+func RunJSONSerializationTestForApiRelease_Spec(t *rapid.T) {
+	subject := ApiRelease_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiRelease_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -122,43 +103,28 @@ func RunJSONSerializationTestForApiRelease_Spec(subject ApiRelease_Spec) string 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiRelease_Spec instances for property testing - lazily instantiated by ApiRelease_SpecGenerator()
-var apiRelease_SpecGenerator gopter.Gen
+var apiRelease_SpecGenerator *rapid.Generator[ApiRelease_Spec]
 
 // ApiRelease_SpecGenerator returns a generator of ApiRelease_Spec instances for property testing.
-// We first initialize apiRelease_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ApiRelease_SpecGenerator() gopter.Gen {
+func ApiRelease_SpecGenerator() *rapid.Generator[ApiRelease_Spec] {
 	if apiRelease_SpecGenerator != nil {
 		return apiRelease_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiRelease_Spec(generators)
-	apiRelease_SpecGenerator = gen.Struct(reflect.TypeOf(ApiRelease_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(ApiReleaseContractPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiRelease_Spec(generators)
-	AddRelatedPropertyGeneratorsForApiRelease_Spec(generators)
-	apiRelease_SpecGenerator = gen.Struct(reflect.TypeOf(ApiRelease_Spec{}), generators)
+	apiRelease_SpecGenerator = rapid.Custom(func(t *rapid.T) ApiRelease_Spec {
+		var result ApiRelease_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return apiRelease_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForApiRelease_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForApiRelease_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForApiRelease_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForApiRelease_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(ApiReleaseContractPropertiesGenerator())
 }

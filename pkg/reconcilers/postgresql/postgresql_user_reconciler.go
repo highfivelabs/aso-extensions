@@ -30,6 +30,7 @@ import (
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
 	"github.com/go-logr/logr"
 	"github.com/rotisserie/eris"
+	corev1 "k8s.io/api/core/v1"
 	"k8s.io/client-go/tools/record"
 	ctrl "sigs.k8s.io/controller-runtime"
 	ctrlconversion "sigs.k8s.io/controller-runtime/pkg/conversion"
@@ -137,6 +138,9 @@ func (r *PostgreSQLUserReconciler) CreateOrUpdate(
 			if err != nil {
 				return ctrl.Result{}, eris.Wrap(err, "failed to create user")
 			}
+		}
+		if err := verifyAADRole(ctx, db, user); err != nil {
+			return ctrl.Result{}, conditions.NewReadyConditionImpactingError(err, conditions.ConditionSeverityError, conditions.ReasonFailed)
 		}
 	} else {
 		log.V(logStatus).Info("Creating PostgreSql user")
@@ -276,6 +280,26 @@ func (r *PostgreSQLUserReconciler) Delete(ctx context.Context, log logr.Logger, 
 		return ctrl.Result{}, err
 	}
 	defer db.Close()
+
+	// As upstream: a role bound to another principal, or to none, is left
+	// alone, and the object is let go.
+	if user.Spec.AADUser != nil {
+		exists, err := postgresqlutil.DoesUserExist(ctx, db, user.AzureName())
+		if err != nil {
+			return ctrl.Result{}, err
+		}
+		if !exists {
+			return ctrl.Result{}, nil
+		}
+		principal, err := postgresqlutil.GetAADPrincipal(ctx, db, user.AzureName())
+		if err != nil {
+			return ctrl.Result{}, err
+		}
+		if err := postgresqlutil.VerifyAADPrincipal(user.AzureName(), principal, user.Spec.AADUser.ObjectID, user.Spec.AADUser.PrincipalType); err != nil {
+			eventRecorder.Eventf(user, corev1.EventTypeWarning, "RoleNotOwned", "Not dropping role %s: %s", user.AzureName(), err.Error())
+			return ctrl.Result{}, nil
+		}
+	}
 
 	// PostgreSQL refuses to drop a role that holds privileges in any
 	// database: revoke its schema and default privileges first, in the
@@ -484,4 +508,13 @@ func (r *PostgreSQLUserReconciler) connectToDBAAD(ctx context.Context, log logr.
 	}
 
 	return db, nil
+}
+
+// verifyAADRole applies the pinned upstream principal ownership check before mutation.
+func verifyAADRole(ctx context.Context, db *sql.DB, user *asopostgresql.User) error {
+	principal, err := postgresqlutil.GetAADPrincipal(ctx, db, user.AzureName())
+	if err != nil {
+		return err
+	}
+	return postgresqlutil.VerifyAADPrincipal(user.AzureName(), principal, user.Spec.AADUser.ObjectID, user.Spec.AADUser.PrincipalType)
 }

@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_WorkspaceSchema_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceSchema_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceSchema_STATUS, WorkspaceSchema_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceSchema_STATUS)
 }
 
 // RunJSONSerializationTestForWorkspaceSchema_STATUS runs a test to see if a specific instance of WorkspaceSchema_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceSchema_STATUS(subject WorkspaceSchema_STATUS) string {
+func RunJSONSerializationTestForWorkspaceSchema_STATUS(t *rapid.T) {
+	subject := WorkspaceSchema_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceSchema_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,46 +45,31 @@ func RunJSONSerializationTestForWorkspaceSchema_STATUS(subject WorkspaceSchema_S
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceSchema_STATUS instances for property testing - lazily instantiated by
 // WorkspaceSchema_STATUSGenerator()
-var workspaceSchema_STATUSGenerator gopter.Gen
+var workspaceSchema_STATUSGenerator *rapid.Generator[WorkspaceSchema_STATUS]
 
 // WorkspaceSchema_STATUSGenerator returns a generator of WorkspaceSchema_STATUS instances for property testing.
-// We first initialize workspaceSchema_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkspaceSchema_STATUSGenerator() gopter.Gen {
+func WorkspaceSchema_STATUSGenerator() *rapid.Generator[WorkspaceSchema_STATUS] {
 	if workspaceSchema_STATUSGenerator != nil {
 		return workspaceSchema_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceSchema_STATUS(generators)
-	workspaceSchema_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkspaceSchema_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(GlobalSchemaContractProperties_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceSchema_STATUS(generators)
-	AddRelatedPropertyGeneratorsForWorkspaceSchema_STATUS(generators)
-	workspaceSchema_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkspaceSchema_STATUS{}), generators)
+	workspaceSchema_STATUSGenerator = rapid.Custom(func(t *rapid.T) WorkspaceSchema_STATUS {
+		var result WorkspaceSchema_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return workspaceSchema_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkspaceSchema_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceSchema_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceSchema_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceSchema_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(GlobalSchemaContractProperties_STATUSGenerator())
 }

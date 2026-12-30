@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ManagedEnvironmentsMaintenanceConfiguration_STATUS_WhenSerializedToJso
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironmentsMaintenanceConfiguration_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironmentsMaintenanceConfiguration_STATUS, ManagedEnvironmentsMaintenanceConfiguration_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironmentsMaintenanceConfiguration_STATUS)
 }
 
 // RunJSONSerializationTestForManagedEnvironmentsMaintenanceConfiguration_STATUS runs a test to see if a specific instance of ManagedEnvironmentsMaintenanceConfiguration_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironmentsMaintenanceConfiguration_STATUS(subject ManagedEnvironmentsMaintenanceConfiguration_STATUS) string {
+func RunJSONSerializationTestForManagedEnvironmentsMaintenanceConfiguration_STATUS(t *rapid.T) {
+	subject := ManagedEnvironmentsMaintenanceConfiguration_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironmentsMaintenanceConfiguration_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,49 +45,35 @@ func RunJSONSerializationTestForManagedEnvironmentsMaintenanceConfiguration_STAT
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironmentsMaintenanceConfiguration_STATUS instances for property testing - lazily instantiated
 // by ManagedEnvironmentsMaintenanceConfiguration_STATUSGenerator()
-var managedEnvironmentsMaintenanceConfiguration_STATUSGenerator gopter.Gen
+var managedEnvironmentsMaintenanceConfiguration_STATUSGenerator *rapid.Generator[ManagedEnvironmentsMaintenanceConfiguration_STATUS]
 
 // ManagedEnvironmentsMaintenanceConfiguration_STATUSGenerator returns a generator of ManagedEnvironmentsMaintenanceConfiguration_STATUS instances for property testing.
-// We first initialize managedEnvironmentsMaintenanceConfiguration_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ManagedEnvironmentsMaintenanceConfiguration_STATUSGenerator() gopter.Gen {
+func ManagedEnvironmentsMaintenanceConfiguration_STATUSGenerator() *rapid.Generator[ManagedEnvironmentsMaintenanceConfiguration_STATUS] {
 	if managedEnvironmentsMaintenanceConfiguration_STATUSGenerator != nil {
 		return managedEnvironmentsMaintenanceConfiguration_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsMaintenanceConfiguration_STATUS(generators)
-	managedEnvironmentsMaintenanceConfiguration_STATUSGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsMaintenanceConfiguration_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(ScheduledEntries_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsMaintenanceConfiguration_STATUS(generators)
-	AddRelatedPropertyGeneratorsForManagedEnvironmentsMaintenanceConfiguration_STATUS(generators)
-	managedEnvironmentsMaintenanceConfiguration_STATUSGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsMaintenanceConfiguration_STATUS{}), generators)
+	managedEnvironmentsMaintenanceConfiguration_STATUSGenerator = rapid.Custom(func(t *rapid.T) ManagedEnvironmentsMaintenanceConfiguration_STATUS {
+		var result ManagedEnvironmentsMaintenanceConfiguration_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return managedEnvironmentsMaintenanceConfiguration_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForManagedEnvironmentsMaintenanceConfiguration_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedEnvironmentsMaintenanceConfiguration_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForManagedEnvironmentsMaintenanceConfiguration_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedEnvironmentsMaintenanceConfiguration_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(ScheduledEntries_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }
 
 func Test_ScheduledEntries_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -107,29 +83,23 @@ func Test_ScheduledEntries_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ScheduledEntries_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForScheduledEntries_STATUS, ScheduledEntries_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForScheduledEntries_STATUS)
 }
 
 // RunJSONSerializationTestForScheduledEntries_STATUS runs a test to see if a specific instance of ScheduledEntries_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForScheduledEntries_STATUS(subject ScheduledEntries_STATUS) string {
+func RunJSONSerializationTestForScheduledEntries_STATUS(t *rapid.T) {
+	subject := ScheduledEntries_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ScheduledEntries_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -138,32 +108,29 @@ func RunJSONSerializationTestForScheduledEntries_STATUS(subject ScheduledEntries
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ScheduledEntries_STATUS instances for property testing - lazily instantiated by
 // ScheduledEntries_STATUSGenerator()
-var scheduledEntries_STATUSGenerator gopter.Gen
+var scheduledEntries_STATUSGenerator *rapid.Generator[ScheduledEntries_STATUS]
 
 // ScheduledEntries_STATUSGenerator returns a generator of ScheduledEntries_STATUS instances for property testing.
-func ScheduledEntries_STATUSGenerator() gopter.Gen {
+func ScheduledEntries_STATUSGenerator() *rapid.Generator[ScheduledEntries_STATUS] {
 	if scheduledEntries_STATUSGenerator != nil {
 		return scheduledEntries_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForScheduledEntries_STATUS(generators)
-	scheduledEntries_STATUSGenerator = gen.Struct(reflect.TypeOf(ScheduledEntries_STATUS{}), generators)
+	scheduledEntries := rapid.SliceOf(ScheduledEntry_STATUSGenerator())
+
+	scheduledEntries_STATUSGenerator = rapid.Custom(func(t *rapid.T) ScheduledEntries_STATUS {
+		var result ScheduledEntries_STATUS
+		result.ScheduledEntries = scheduledEntries.Draw(t, "ScheduledEntries")
+		return result
+	})
 
 	return scheduledEntries_STATUSGenerator
-}
-
-// AddRelatedPropertyGeneratorsForScheduledEntries_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForScheduledEntries_STATUS(gens map[string]gopter.Gen) {
-	gens["ScheduledEntries"] = gen.SliceOf(ScheduledEntry_STATUSGenerator())
 }
 
 func Test_ScheduledEntry_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -173,29 +140,23 @@ func Test_ScheduledEntry_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ScheduledEntry_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForScheduledEntry_STATUS, ScheduledEntry_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForScheduledEntry_STATUS)
 }
 
 // RunJSONSerializationTestForScheduledEntry_STATUS runs a test to see if a specific instance of ScheduledEntry_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForScheduledEntry_STATUS(subject ScheduledEntry_STATUS) string {
+func RunJSONSerializationTestForScheduledEntry_STATUS(t *rapid.T) {
+	subject := ScheduledEntry_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ScheduledEntry_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -204,39 +165,30 @@ func RunJSONSerializationTestForScheduledEntry_STATUS(subject ScheduledEntry_STA
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ScheduledEntry_STATUS instances for property testing - lazily instantiated by
 // ScheduledEntry_STATUSGenerator()
-var scheduledEntry_STATUSGenerator gopter.Gen
+var scheduledEntry_STATUSGenerator *rapid.Generator[ScheduledEntry_STATUS]
 
 // ScheduledEntry_STATUSGenerator returns a generator of ScheduledEntry_STATUS instances for property testing.
-func ScheduledEntry_STATUSGenerator() gopter.Gen {
+func ScheduledEntry_STATUSGenerator() *rapid.Generator[ScheduledEntry_STATUS] {
 	if scheduledEntry_STATUSGenerator != nil {
 		return scheduledEntry_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForScheduledEntry_STATUS(generators)
-	scheduledEntry_STATUSGenerator = gen.Struct(reflect.TypeOf(ScheduledEntry_STATUS{}), generators)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+	weekDay := rapid.Ptr(rapid.SampledFrom([]WeekDay_STATUS{WeekDay_STATUS_Friday, WeekDay_STATUS_Monday, WeekDay_STATUS_Saturday, WeekDay_STATUS_Sunday, WeekDay_STATUS_Thursday, WeekDay_STATUS_Tuesday, WeekDay_STATUS_Wednesday}), true)
+
+	scheduledEntry_STATUSGenerator = rapid.Custom(func(t *rapid.T) ScheduledEntry_STATUS {
+		var result ScheduledEntry_STATUS
+		result.DurationHours = ptrInt.Draw(t, "DurationHours")
+		result.StartHourUtc = ptrInt.Draw(t, "StartHourUtc")
+		result.WeekDay = weekDay.Draw(t, "WeekDay")
+		return result
+	})
 
 	return scheduledEntry_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForScheduledEntry_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForScheduledEntry_STATUS(gens map[string]gopter.Gen) {
-	gens["DurationHours"] = gen.PtrOf(gen.Int())
-	gens["StartHourUtc"] = gen.PtrOf(gen.Int())
-	gens["WeekDay"] = gen.PtrOf(gen.OneConstOf(
-		WeekDay_STATUS_Friday,
-		WeekDay_STATUS_Monday,
-		WeekDay_STATUS_Saturday,
-		WeekDay_STATUS_Sunday,
-		WeekDay_STATUS_Thursday,
-		WeekDay_STATUS_Tuesday,
-		WeekDay_STATUS_Wednesday))
 }

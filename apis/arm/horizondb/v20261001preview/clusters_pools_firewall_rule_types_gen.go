@@ -252,9 +252,9 @@ type ClustersPoolsFirewallRuleList struct {
 }
 
 type ClustersPoolsFirewallRule_Spec struct {
-	// +kubebuilder:validation:MaxLength=128
+	// +kubebuilder:validation:MaxLength=80
 	// +kubebuilder:validation:MinLength=1
-	// +kubebuilder:validation:Pattern="^[a-zA-Z0-9][-a-zA-Z0-9]*[a-zA-Z0-9]$"
+	// +kubebuilder:validation:Pattern="^[a-zA-Z0-9](?:[a-zA-Z0-9_.-]{0,78}[a-zA-Z0-9_])?$"
 	// AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
 	// doesn't have to be.
 	AzureName string `json:"azureName,omitempty"`

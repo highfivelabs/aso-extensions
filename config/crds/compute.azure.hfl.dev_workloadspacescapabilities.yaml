@@ -63,15 +63,11 @@ spec:
                   doesn't have to be.
                 type: string
               kind:
-                description: |-
-                  Kind: Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g.
-                  ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this
-                  value.
+                description: 'Kind: The capability to enable, fixed when the capability
+                  is created.'
                 enum:
                 - AgentSandbox
-                type: string
-              location:
-                description: 'Location: The geo-location where the resource lives'
+                - PodSnapshotRestore
                 type: string
               operatorSpec:
                 description: |-
@@ -185,23 +181,37 @@ spec:
                 description: 'Properties: The resource-specific properties for this
                   resource.'
                 properties:
+                  settings:
+                    description: |-
+                      Settings: Capability-specific configuration entries. AKS core capabilities require this collection to be empty or
+                      omitted.
+                    items:
+                      description: A named capability-specific configuration value.
+                      properties:
+                        name:
+                          description: 'Name: The name of the capability-specific
+                            setting.'
+                          type: string
+                        value:
+                          description: 'Value: The string value of the capability-specific
+                            setting.'
+                          type: string
+                      required:
+                      - name
+                      - value
+                      type: object
+                    type: array
                   versionPolicy:
                     description: 'VersionPolicy: The version selection policy for
                       the capability.'
                     enum:
                     - ServiceManaged
                     type: string
-                required:
-                - versionPolicy
-                type: object
-              tags:
-                additionalProperties:
-                  type: string
-                description: 'Tags: Resource tags.'
                 type: object
             required:
-            - location
+            - kind
             - owner
+            - properties
             type: object
           status:
             properties:
@@ -259,13 +269,8 @@ spec:
                   "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
                 type: string
               kind:
-                description: |-
-                  Kind: Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g.
-                  ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this
-                  value.
-                type: string
-              location:
-                description: 'Location: The geo-location where the resource lives'
+                description: 'Kind: The capability to enable, fixed when the capability
+                  is created.'
                 type: string
               name:
                 description: 'Name: The name of the resource'
@@ -274,13 +279,34 @@ spec:
                 description: 'Properties: The resource-specific properties for this
                   resource.'
                 properties:
-                  effectiveVersion:
-                    description: 'EffectiveVersion: The effective capability version
-                      selected by the service.'
+                  message:
+                    description: 'Message: Actionable detail when the capability is
+                      not ready.'
                     type: string
                   provisioningState:
                     description: 'ProvisioningState: The provisioning state of the
                       capability.'
+                    type: string
+                  settings:
+                    description: |-
+                      Settings: Capability-specific configuration entries. AKS core capabilities require this collection to be empty or
+                      omitted.
+                    items:
+                      description: A named capability-specific configuration value.
+                      properties:
+                        name:
+                          description: 'Name: The name of the capability-specific
+                            setting.'
+                          type: string
+                        value:
+                          description: 'Value: The string value of the capability-specific
+                            setting.'
+                          type: string
+                      type: object
+                    type: array
+                  state:
+                    description: 'State: Capability readiness, independent of the
+                      most recent write operation.'
                     type: string
                   versionPolicy:
                     description: 'VersionPolicy: The version selection policy for
@@ -313,11 +339,6 @@ spec:
                     description: 'LastModifiedByType: The type of identity that last
                       modified the resource.'
                     type: string
-                type: object
-              tags:
-                additionalProperties:
-                  type: string
-                description: 'Tags: Resource tags.'
                 type: object
               type:
                 description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"

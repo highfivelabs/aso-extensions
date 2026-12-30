@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_IdentityProviderCreateContractProperties_WhenSerializedToJson_Deserial
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of IdentityProviderCreateContractProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForIdentityProviderCreateContractProperties, IdentityProviderCreateContractPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForIdentityProviderCreateContractProperties)
 }
 
 // RunJSONSerializationTestForIdentityProviderCreateContractProperties runs a test to see if a specific instance of IdentityProviderCreateContractProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForIdentityProviderCreateContractProperties(subject IdentityProviderCreateContractProperties) string {
+func RunJSONSerializationTestForIdentityProviderCreateContractProperties(t *rapid.T) {
+	subject := IdentityProviderCreateContractPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual IdentityProviderCreateContractProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,48 +45,41 @@ func RunJSONSerializationTestForIdentityProviderCreateContractProperties(subject
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of IdentityProviderCreateContractProperties instances for property testing - lazily instantiated by
 // IdentityProviderCreateContractPropertiesGenerator()
-var identityProviderCreateContractPropertiesGenerator gopter.Gen
+var identityProviderCreateContractPropertiesGenerator *rapid.Generator[IdentityProviderCreateContractProperties]
 
 // IdentityProviderCreateContractPropertiesGenerator returns a generator of IdentityProviderCreateContractProperties instances for property testing.
-func IdentityProviderCreateContractPropertiesGenerator() gopter.Gen {
+func IdentityProviderCreateContractPropertiesGenerator() *rapid.Generator[IdentityProviderCreateContractProperties] {
 	if identityProviderCreateContractPropertiesGenerator != nil {
 		return identityProviderCreateContractPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForIdentityProviderCreateContractProperties(generators)
-	identityProviderCreateContractPropertiesGenerator = gen.Struct(reflect.TypeOf(IdentityProviderCreateContractProperties{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	allowedTenants := rapid.SliceOf(rapid.String())
+	typeVar := rapid.Ptr(rapid.SampledFrom([]IdentityProviderCreateContractProperties_Type{IdentityProviderCreateContractProperties_Type_Aad, IdentityProviderCreateContractProperties_Type_AadB2C, IdentityProviderCreateContractProperties_Type_Facebook, IdentityProviderCreateContractProperties_Type_Google, IdentityProviderCreateContractProperties_Type_Microsoft, IdentityProviderCreateContractProperties_Type_Twitter}), true)
+
+	identityProviderCreateContractPropertiesGenerator = rapid.Custom(func(t *rapid.T) IdentityProviderCreateContractProperties {
+		var result IdentityProviderCreateContractProperties
+		result.AllowedTenants = allowedTenants.Draw(t, "AllowedTenants")
+		result.Authority = ptrString.Draw(t, "Authority")
+		result.ClientId = ptrString.Draw(t, "ClientId")
+		result.ClientLibrary = ptrString.Draw(t, "ClientLibrary")
+		result.ClientSecret = ptrString.Draw(t, "ClientSecret")
+		result.PasswordResetPolicyName = ptrString.Draw(t, "PasswordResetPolicyName")
+		result.ProfileEditingPolicyName = ptrString.Draw(t, "ProfileEditingPolicyName")
+		result.SigninPolicyName = ptrString.Draw(t, "SigninPolicyName")
+		result.SigninTenant = ptrString.Draw(t, "SigninTenant")
+		result.SignupPolicyName = ptrString.Draw(t, "SignupPolicyName")
+		result.Type = typeVar.Draw(t, "Type")
+		return result
+	})
 
 	return identityProviderCreateContractPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForIdentityProviderCreateContractProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForIdentityProviderCreateContractProperties(gens map[string]gopter.Gen) {
-	gens["AllowedTenants"] = gen.SliceOf(gen.AlphaString())
-	gens["Authority"] = gen.PtrOf(gen.AlphaString())
-	gens["ClientId"] = gen.PtrOf(gen.AlphaString())
-	gens["ClientLibrary"] = gen.PtrOf(gen.AlphaString())
-	gens["ClientSecret"] = gen.PtrOf(gen.AlphaString())
-	gens["PasswordResetPolicyName"] = gen.PtrOf(gen.AlphaString())
-	gens["ProfileEditingPolicyName"] = gen.PtrOf(gen.AlphaString())
-	gens["SigninPolicyName"] = gen.PtrOf(gen.AlphaString())
-	gens["SigninTenant"] = gen.PtrOf(gen.AlphaString())
-	gens["SignupPolicyName"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.OneConstOf(
-		IdentityProviderCreateContractProperties_Type_Aad,
-		IdentityProviderCreateContractProperties_Type_AadB2C,
-		IdentityProviderCreateContractProperties_Type_Facebook,
-		IdentityProviderCreateContractProperties_Type_Google,
-		IdentityProviderCreateContractProperties_Type_Microsoft,
-		IdentityProviderCreateContractProperties_Type_Twitter))
 }
 
 func Test_IdentityProvider_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -106,29 +89,23 @@ func Test_IdentityProvider_Spec_WhenSerializedToJson_DeserializesAsEqual(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of IdentityProvider_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForIdentityProvider_Spec, IdentityProvider_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForIdentityProvider_Spec)
 }
 
 // RunJSONSerializationTestForIdentityProvider_Spec runs a test to see if a specific instance of IdentityProvider_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForIdentityProvider_Spec(subject IdentityProvider_Spec) string {
+func RunJSONSerializationTestForIdentityProvider_Spec(t *rapid.T) {
+	subject := IdentityProvider_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual IdentityProvider_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -137,44 +114,29 @@ func RunJSONSerializationTestForIdentityProvider_Spec(subject IdentityProvider_S
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of IdentityProvider_Spec instances for property testing - lazily instantiated by
 // IdentityProvider_SpecGenerator()
-var identityProvider_SpecGenerator gopter.Gen
+var identityProvider_SpecGenerator *rapid.Generator[IdentityProvider_Spec]
 
 // IdentityProvider_SpecGenerator returns a generator of IdentityProvider_Spec instances for property testing.
-// We first initialize identityProvider_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func IdentityProvider_SpecGenerator() gopter.Gen {
+func IdentityProvider_SpecGenerator() *rapid.Generator[IdentityProvider_Spec] {
 	if identityProvider_SpecGenerator != nil {
 		return identityProvider_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForIdentityProvider_Spec(generators)
-	identityProvider_SpecGenerator = gen.Struct(reflect.TypeOf(IdentityProvider_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(IdentityProviderCreateContractPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForIdentityProvider_Spec(generators)
-	AddRelatedPropertyGeneratorsForIdentityProvider_Spec(generators)
-	identityProvider_SpecGenerator = gen.Struct(reflect.TypeOf(IdentityProvider_Spec{}), generators)
+	identityProvider_SpecGenerator = rapid.Custom(func(t *rapid.T) IdentityProvider_Spec {
+		var result IdentityProvider_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return identityProvider_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForIdentityProvider_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForIdentityProvider_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForIdentityProvider_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForIdentityProvider_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(IdentityProviderCreateContractPropertiesGenerator())
 }

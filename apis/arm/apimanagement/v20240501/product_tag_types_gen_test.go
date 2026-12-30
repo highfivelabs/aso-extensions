@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_ProductTag_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of ProductTag round trips to the hub storage version and back losslessly
 func Test_ProductTag_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_ProductTag_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ProductTag to hub returns original",
-		prop.ForAll(RunResourceConversionTestForProductTag, ProductTagGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ProductTagGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.ProductTag
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual ProductTag
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForProductTag tests if a specific instance of ProductTag round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForProductTag(subject ProductTag) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.ProductTag
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual ProductTag
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_ProductTag_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ProductTag can be assigned to storage and back losslessly
 func Test_ProductTag_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_ProductTag_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T)
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ProductTag to ProductTag via AssignProperties_To_ProductTag & AssignProperties_From_ProductTag returns original",
-		prop.ForAll(RunPropertyAssignmentTestForProductTag, ProductTagGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ProductTagGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForProductTag tests if a specific instance of ProductTag can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForProductTag(subject ProductTag) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ProductTag
+		err := copied.AssignProperties_To_ProductTag(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ProductTag
-	err := copied.AssignProperties_To_ProductTag(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ProductTag
+		err = actual.AssignProperties_From_ProductTag(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ProductTag
-	err = actual.AssignProperties_From_ProductTag(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ProductTag_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_ProductTag_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ProductTag via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForProductTag, ProductTagGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForProductTag)
 }
 
 // RunJSONSerializationTestForProductTag runs a test to see if a specific instance of ProductTag round trips to JSON and back losslessly
-func RunJSONSerializationTestForProductTag(subject ProductTag) string {
+func RunJSONSerializationTestForProductTag(t *rapid.T) {
+	subject := ProductTagGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ProductTag
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,34 +122,33 @@ func RunJSONSerializationTestForProductTag(subject ProductTag) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ProductTag instances for property testing - lazily instantiated by ProductTagGenerator()
-var productTagGenerator gopter.Gen
+var productTagGenerator *rapid.Generator[ProductTag]
 
 // ProductTagGenerator returns a generator of ProductTag instances for property testing.
-func ProductTagGenerator() gopter.Gen {
+func ProductTagGenerator() *rapid.Generator[ProductTag] {
 	if productTagGenerator != nil {
 		return productTagGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForProductTag(generators)
-	productTagGenerator = gen.Struct(reflect.TypeOf(ProductTag{}), generators)
+	spec := ProductTag_SpecGenerator()
+	status := ProductTag_STATUSGenerator()
+
+	productTagGenerator = rapid.Custom(func(t *rapid.T) ProductTag {
+		var result ProductTag
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return productTagGenerator
 }
 
-// AddRelatedPropertyGeneratorsForProductTag is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForProductTag(gens map[string]gopter.Gen) {
-	gens["Spec"] = ProductTag_SpecGenerator()
-	gens["Status"] = ProductTag_STATUSGenerator()
-}
-
+// Test_ProductTagOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ProductTagOperatorSpec can be assigned to storage and back losslessly
 func Test_ProductTagOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -186,44 +156,34 @@ func Test_ProductTagOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ProductTagOperatorSpec to ProductTagOperatorSpec via AssignProperties_To_ProductTagOperatorSpec & AssignProperties_From_ProductTagOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForProductTagOperatorSpec, ProductTagOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ProductTagOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForProductTagOperatorSpec tests if a specific instance of ProductTagOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForProductTagOperatorSpec(subject ProductTagOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ProductTagOperatorSpec
+		err := copied.AssignProperties_To_ProductTagOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ProductTagOperatorSpec
-	err := copied.AssignProperties_To_ProductTagOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ProductTagOperatorSpec
+		err = actual.AssignProperties_From_ProductTagOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ProductTagOperatorSpec
-	err = actual.AssignProperties_From_ProductTagOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ProductTagOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -233,29 +193,23 @@ func Test_ProductTagOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ProductTagOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForProductTagOperatorSpec, ProductTagOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForProductTagOperatorSpec)
 }
 
 // RunJSONSerializationTestForProductTagOperatorSpec runs a test to see if a specific instance of ProductTagOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForProductTagOperatorSpec(subject ProductTagOperatorSpec) string {
+func RunJSONSerializationTestForProductTagOperatorSpec(t *rapid.T) {
+	subject := ProductTagOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ProductTagOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -264,28 +218,26 @@ func RunJSONSerializationTestForProductTagOperatorSpec(subject ProductTagOperato
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ProductTagOperatorSpec instances for property testing - lazily instantiated by
 // ProductTagOperatorSpecGenerator()
-var productTagOperatorSpecGenerator gopter.Gen
+var productTagOperatorSpecGenerator *rapid.Generator[ProductTagOperatorSpec]
 
 // ProductTagOperatorSpecGenerator returns a generator of ProductTagOperatorSpec instances for property testing.
-func ProductTagOperatorSpecGenerator() gopter.Gen {
+func ProductTagOperatorSpecGenerator() *rapid.Generator[ProductTagOperatorSpec] {
 	if productTagOperatorSpecGenerator != nil {
 		return productTagOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	productTagOperatorSpecGenerator = gen.Struct(reflect.TypeOf(ProductTagOperatorSpec{}), generators)
+	productTagOperatorSpecGenerator = rapid.Just(ProductTagOperatorSpec{})
 
 	return productTagOperatorSpecGenerator
 }
 
+// Test_ProductTag_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ProductTag_STATUS can be assigned to storage and back losslessly
 func Test_ProductTag_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -293,44 +245,34 @@ func Test_ProductTag_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ProductTag_STATUS to ProductTag_STATUS via AssignProperties_To_ProductTag_STATUS & AssignProperties_From_ProductTag_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForProductTag_STATUS, ProductTag_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ProductTag_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForProductTag_STATUS tests if a specific instance of ProductTag_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForProductTag_STATUS(subject ProductTag_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ProductTag_STATUS
+		err := copied.AssignProperties_To_ProductTag_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ProductTag_STATUS
-	err := copied.AssignProperties_To_ProductTag_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ProductTag_STATUS
+		err = actual.AssignProperties_From_ProductTag_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ProductTag_STATUS
-	err = actual.AssignProperties_From_ProductTag_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ProductTag_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -340,29 +282,23 @@ func Test_ProductTag_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ProductTag_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForProductTag_STATUS, ProductTag_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForProductTag_STATUS)
 }
 
 // RunJSONSerializationTestForProductTag_STATUS runs a test to see if a specific instance of ProductTag_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForProductTag_STATUS(subject ProductTag_STATUS) string {
+func RunJSONSerializationTestForProductTag_STATUS(t *rapid.T) {
+	subject := ProductTag_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ProductTag_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -371,36 +307,34 @@ func RunJSONSerializationTestForProductTag_STATUS(subject ProductTag_STATUS) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ProductTag_STATUS instances for property testing - lazily instantiated by ProductTag_STATUSGenerator()
-var productTag_STATUSGenerator gopter.Gen
+var productTag_STATUSGenerator *rapid.Generator[ProductTag_STATUS]
 
 // ProductTag_STATUSGenerator returns a generator of ProductTag_STATUS instances for property testing.
-func ProductTag_STATUSGenerator() gopter.Gen {
+func ProductTag_STATUSGenerator() *rapid.Generator[ProductTag_STATUS] {
 	if productTag_STATUSGenerator != nil {
 		return productTag_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForProductTag_STATUS(generators)
-	productTag_STATUSGenerator = gen.Struct(reflect.TypeOf(ProductTag_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	productTag_STATUSGenerator = rapid.Custom(func(t *rapid.T) ProductTag_STATUS {
+		var result ProductTag_STATUS
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return productTag_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForProductTag_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForProductTag_STATUS(gens map[string]gopter.Gen) {
-	gens["DisplayName"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_ProductTag_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ProductTag_Spec can be assigned to storage and back losslessly
 func Test_ProductTag_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -408,44 +342,34 @@ func Test_ProductTag_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ProductTag_Spec to ProductTag_Spec via AssignProperties_To_ProductTag_Spec & AssignProperties_From_ProductTag_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForProductTag_Spec, ProductTag_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ProductTag_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForProductTag_Spec tests if a specific instance of ProductTag_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForProductTag_Spec(subject ProductTag_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ProductTag_Spec
+		err := copied.AssignProperties_To_ProductTag_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ProductTag_Spec
-	err := copied.AssignProperties_To_ProductTag_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ProductTag_Spec
+		err = actual.AssignProperties_From_ProductTag_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ProductTag_Spec
-	err = actual.AssignProperties_From_ProductTag_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ProductTag_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -455,29 +379,23 @@ func Test_ProductTag_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T)
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ProductTag_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForProductTag_Spec, ProductTag_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForProductTag_Spec)
 }
 
 // RunJSONSerializationTestForProductTag_Spec runs a test to see if a specific instance of ProductTag_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForProductTag_Spec(subject ProductTag_Spec) string {
+func RunJSONSerializationTestForProductTag_Spec(t *rapid.T) {
+	subject := ProductTag_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ProductTag_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -486,43 +404,28 @@ func RunJSONSerializationTestForProductTag_Spec(subject ProductTag_Spec) string 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ProductTag_Spec instances for property testing - lazily instantiated by ProductTag_SpecGenerator()
-var productTag_SpecGenerator gopter.Gen
+var productTag_SpecGenerator *rapid.Generator[ProductTag_Spec]
 
 // ProductTag_SpecGenerator returns a generator of ProductTag_Spec instances for property testing.
-// We first initialize productTag_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ProductTag_SpecGenerator() gopter.Gen {
+func ProductTag_SpecGenerator() *rapid.Generator[ProductTag_Spec] {
 	if productTag_SpecGenerator != nil {
 		return productTag_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForProductTag_Spec(generators)
-	productTag_SpecGenerator = gen.Struct(reflect.TypeOf(ProductTag_Spec{}), generators)
+	azureName := rapid.String()
+	operatorSpec := rapid.Ptr(ProductTagOperatorSpecGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForProductTag_Spec(generators)
-	AddRelatedPropertyGeneratorsForProductTag_Spec(generators)
-	productTag_SpecGenerator = gen.Struct(reflect.TypeOf(ProductTag_Spec{}), generators)
+	productTag_SpecGenerator = rapid.Custom(func(t *rapid.T) ProductTag_Spec {
+		var result ProductTag_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		return result
+	})
 
 	return productTag_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForProductTag_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForProductTag_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForProductTag_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForProductTag_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(ProductTagOperatorSpecGenerator())
 }

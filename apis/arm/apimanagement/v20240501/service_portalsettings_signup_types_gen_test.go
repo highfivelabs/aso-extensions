@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_ServicePortalsettingsSignup_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of ServicePortalsettingsSignup round trips to the hub storage version and back losslessly
 func Test_ServicePortalsettingsSignup_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_ServicePortalsettingsSignup_WhenConvertedToHub_RoundTripsWithoutLoss(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServicePortalsettingsSignup to hub returns original",
-		prop.ForAll(RunResourceConversionTestForServicePortalsettingsSignup, ServicePortalsettingsSignupGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServicePortalsettingsSignupGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.ServicePortalsettingsSignup
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual ServicePortalsettingsSignup
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForServicePortalsettingsSignup tests if a specific instance of ServicePortalsettingsSignup round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForServicePortalsettingsSignup(subject ServicePortalsettingsSignup) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.ServicePortalsettingsSignup
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual ServicePortalsettingsSignup
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_ServicePortalsettingsSignup_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServicePortalsettingsSignup can be assigned to storage and back losslessly
 func Test_ServicePortalsettingsSignup_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_ServicePortalsettingsSignup_WhenPropertiesConverted_RoundTripsWithoutL
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServicePortalsettingsSignup to ServicePortalsettingsSignup via AssignProperties_To_ServicePortalsettingsSignup & AssignProperties_From_ServicePortalsettingsSignup returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServicePortalsettingsSignup, ServicePortalsettingsSignupGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServicePortalsettingsSignupGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServicePortalsettingsSignup tests if a specific instance of ServicePortalsettingsSignup can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServicePortalsettingsSignup(subject ServicePortalsettingsSignup) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServicePortalsettingsSignup
+		err := copied.AssignProperties_To_ServicePortalsettingsSignup(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServicePortalsettingsSignup
-	err := copied.AssignProperties_To_ServicePortalsettingsSignup(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServicePortalsettingsSignup
+		err = actual.AssignProperties_From_ServicePortalsettingsSignup(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServicePortalsettingsSignup
-	err = actual.AssignProperties_From_ServicePortalsettingsSignup(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServicePortalsettingsSignup_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_ServicePortalsettingsSignup_WhenSerializedToJson_DeserializesAsEqual(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServicePortalsettingsSignup via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServicePortalsettingsSignup, ServicePortalsettingsSignupGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServicePortalsettingsSignup)
 }
 
 // RunJSONSerializationTestForServicePortalsettingsSignup runs a test to see if a specific instance of ServicePortalsettingsSignup round trips to JSON and back losslessly
-func RunJSONSerializationTestForServicePortalsettingsSignup(subject ServicePortalsettingsSignup) string {
+func RunJSONSerializationTestForServicePortalsettingsSignup(t *rapid.T) {
+	subject := ServicePortalsettingsSignupGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServicePortalsettingsSignup
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,35 +122,34 @@ func RunJSONSerializationTestForServicePortalsettingsSignup(subject ServicePorta
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServicePortalsettingsSignup instances for property testing - lazily instantiated by
 // ServicePortalsettingsSignupGenerator()
-var servicePortalsettingsSignupGenerator gopter.Gen
+var servicePortalsettingsSignupGenerator *rapid.Generator[ServicePortalsettingsSignup]
 
 // ServicePortalsettingsSignupGenerator returns a generator of ServicePortalsettingsSignup instances for property testing.
-func ServicePortalsettingsSignupGenerator() gopter.Gen {
+func ServicePortalsettingsSignupGenerator() *rapid.Generator[ServicePortalsettingsSignup] {
 	if servicePortalsettingsSignupGenerator != nil {
 		return servicePortalsettingsSignupGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForServicePortalsettingsSignup(generators)
-	servicePortalsettingsSignupGenerator = gen.Struct(reflect.TypeOf(ServicePortalsettingsSignup{}), generators)
+	spec := ServicePortalsettingsSignup_SpecGenerator()
+	status := ServicePortalsettingsSignup_STATUSGenerator()
+
+	servicePortalsettingsSignupGenerator = rapid.Custom(func(t *rapid.T) ServicePortalsettingsSignup {
+		var result ServicePortalsettingsSignup
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return servicePortalsettingsSignupGenerator
 }
 
-// AddRelatedPropertyGeneratorsForServicePortalsettingsSignup is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServicePortalsettingsSignup(gens map[string]gopter.Gen) {
-	gens["Spec"] = ServicePortalsettingsSignup_SpecGenerator()
-	gens["Status"] = ServicePortalsettingsSignup_STATUSGenerator()
-}
-
+// Test_ServicePortalsettingsSignupOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServicePortalsettingsSignupOperatorSpec can be assigned to storage and back losslessly
 func Test_ServicePortalsettingsSignupOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -187,44 +157,34 @@ func Test_ServicePortalsettingsSignupOperatorSpec_WhenPropertiesConverted_RoundT
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServicePortalsettingsSignupOperatorSpec to ServicePortalsettingsSignupOperatorSpec via AssignProperties_To_ServicePortalsettingsSignupOperatorSpec & AssignProperties_From_ServicePortalsettingsSignupOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServicePortalsettingsSignupOperatorSpec, ServicePortalsettingsSignupOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServicePortalsettingsSignupOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServicePortalsettingsSignupOperatorSpec tests if a specific instance of ServicePortalsettingsSignupOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServicePortalsettingsSignupOperatorSpec(subject ServicePortalsettingsSignupOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServicePortalsettingsSignupOperatorSpec
+		err := copied.AssignProperties_To_ServicePortalsettingsSignupOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServicePortalsettingsSignupOperatorSpec
-	err := copied.AssignProperties_To_ServicePortalsettingsSignupOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServicePortalsettingsSignupOperatorSpec
+		err = actual.AssignProperties_From_ServicePortalsettingsSignupOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServicePortalsettingsSignupOperatorSpec
-	err = actual.AssignProperties_From_ServicePortalsettingsSignupOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServicePortalsettingsSignupOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -234,29 +194,23 @@ func Test_ServicePortalsettingsSignupOperatorSpec_WhenSerializedToJson_Deseriali
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServicePortalsettingsSignupOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServicePortalsettingsSignupOperatorSpec, ServicePortalsettingsSignupOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServicePortalsettingsSignupOperatorSpec)
 }
 
 // RunJSONSerializationTestForServicePortalsettingsSignupOperatorSpec runs a test to see if a specific instance of ServicePortalsettingsSignupOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServicePortalsettingsSignupOperatorSpec(subject ServicePortalsettingsSignupOperatorSpec) string {
+func RunJSONSerializationTestForServicePortalsettingsSignupOperatorSpec(t *rapid.T) {
+	subject := ServicePortalsettingsSignupOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServicePortalsettingsSignupOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -265,28 +219,26 @@ func RunJSONSerializationTestForServicePortalsettingsSignupOperatorSpec(subject 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServicePortalsettingsSignupOperatorSpec instances for property testing - lazily instantiated by
 // ServicePortalsettingsSignupOperatorSpecGenerator()
-var servicePortalsettingsSignupOperatorSpecGenerator gopter.Gen
+var servicePortalsettingsSignupOperatorSpecGenerator *rapid.Generator[ServicePortalsettingsSignupOperatorSpec]
 
 // ServicePortalsettingsSignupOperatorSpecGenerator returns a generator of ServicePortalsettingsSignupOperatorSpec instances for property testing.
-func ServicePortalsettingsSignupOperatorSpecGenerator() gopter.Gen {
+func ServicePortalsettingsSignupOperatorSpecGenerator() *rapid.Generator[ServicePortalsettingsSignupOperatorSpec] {
 	if servicePortalsettingsSignupOperatorSpecGenerator != nil {
 		return servicePortalsettingsSignupOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	servicePortalsettingsSignupOperatorSpecGenerator = gen.Struct(reflect.TypeOf(ServicePortalsettingsSignupOperatorSpec{}), generators)
+	servicePortalsettingsSignupOperatorSpecGenerator = rapid.Just(ServicePortalsettingsSignupOperatorSpec{})
 
 	return servicePortalsettingsSignupOperatorSpecGenerator
 }
 
+// Test_ServicePortalsettingsSignup_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServicePortalsettingsSignup_STATUS can be assigned to storage and back losslessly
 func Test_ServicePortalsettingsSignup_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -294,44 +246,34 @@ func Test_ServicePortalsettingsSignup_STATUS_WhenPropertiesConverted_RoundTripsW
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServicePortalsettingsSignup_STATUS to ServicePortalsettingsSignup_STATUS via AssignProperties_To_ServicePortalsettingsSignup_STATUS & AssignProperties_From_ServicePortalsettingsSignup_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServicePortalsettingsSignup_STATUS, ServicePortalsettingsSignup_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServicePortalsettingsSignup_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServicePortalsettingsSignup_STATUS tests if a specific instance of ServicePortalsettingsSignup_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServicePortalsettingsSignup_STATUS(subject ServicePortalsettingsSignup_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServicePortalsettingsSignup_STATUS
+		err := copied.AssignProperties_To_ServicePortalsettingsSignup_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServicePortalsettingsSignup_STATUS
-	err := copied.AssignProperties_To_ServicePortalsettingsSignup_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServicePortalsettingsSignup_STATUS
+		err = actual.AssignProperties_From_ServicePortalsettingsSignup_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServicePortalsettingsSignup_STATUS
-	err = actual.AssignProperties_From_ServicePortalsettingsSignup_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServicePortalsettingsSignup_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -341,29 +283,23 @@ func Test_ServicePortalsettingsSignup_STATUS_WhenSerializedToJson_DeserializesAs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServicePortalsettingsSignup_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServicePortalsettingsSignup_STATUS, ServicePortalsettingsSignup_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServicePortalsettingsSignup_STATUS)
 }
 
 // RunJSONSerializationTestForServicePortalsettingsSignup_STATUS runs a test to see if a specific instance of ServicePortalsettingsSignup_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForServicePortalsettingsSignup_STATUS(subject ServicePortalsettingsSignup_STATUS) string {
+func RunJSONSerializationTestForServicePortalsettingsSignup_STATUS(t *rapid.T) {
+	subject := ServicePortalsettingsSignup_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServicePortalsettingsSignup_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -372,51 +308,38 @@ func RunJSONSerializationTestForServicePortalsettingsSignup_STATUS(subject Servi
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServicePortalsettingsSignup_STATUS instances for property testing - lazily instantiated by
 // ServicePortalsettingsSignup_STATUSGenerator()
-var servicePortalsettingsSignup_STATUSGenerator gopter.Gen
+var servicePortalsettingsSignup_STATUSGenerator *rapid.Generator[ServicePortalsettingsSignup_STATUS]
 
 // ServicePortalsettingsSignup_STATUSGenerator returns a generator of ServicePortalsettingsSignup_STATUS instances for property testing.
-// We first initialize servicePortalsettingsSignup_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServicePortalsettingsSignup_STATUSGenerator() gopter.Gen {
+func ServicePortalsettingsSignup_STATUSGenerator() *rapid.Generator[ServicePortalsettingsSignup_STATUS] {
 	if servicePortalsettingsSignup_STATUSGenerator != nil {
 		return servicePortalsettingsSignup_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServicePortalsettingsSignup_STATUS(generators)
-	servicePortalsettingsSignup_STATUSGenerator = gen.Struct(reflect.TypeOf(ServicePortalsettingsSignup_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	enabled := rapid.Ptr(rapid.Bool(), true)
+	termsOfService := rapid.Ptr(TermsOfServiceProperties_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServicePortalsettingsSignup_STATUS(generators)
-	AddRelatedPropertyGeneratorsForServicePortalsettingsSignup_STATUS(generators)
-	servicePortalsettingsSignup_STATUSGenerator = gen.Struct(reflect.TypeOf(ServicePortalsettingsSignup_STATUS{}), generators)
+	servicePortalsettingsSignup_STATUSGenerator = rapid.Custom(func(t *rapid.T) ServicePortalsettingsSignup_STATUS {
+		var result ServicePortalsettingsSignup_STATUS
+		result.Enabled = enabled.Draw(t, "Enabled")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.TermsOfService = termsOfService.Draw(t, "TermsOfService")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return servicePortalsettingsSignup_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForServicePortalsettingsSignup_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServicePortalsettingsSignup_STATUS(gens map[string]gopter.Gen) {
-	gens["Enabled"] = gen.PtrOf(gen.Bool())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForServicePortalsettingsSignup_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServicePortalsettingsSignup_STATUS(gens map[string]gopter.Gen) {
-	gens["TermsOfService"] = gen.PtrOf(TermsOfServiceProperties_STATUSGenerator())
-}
-
+// Test_ServicePortalsettingsSignup_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServicePortalsettingsSignup_Spec can be assigned to storage and back losslessly
 func Test_ServicePortalsettingsSignup_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -424,44 +347,34 @@ func Test_ServicePortalsettingsSignup_Spec_WhenPropertiesConverted_RoundTripsWit
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServicePortalsettingsSignup_Spec to ServicePortalsettingsSignup_Spec via AssignProperties_To_ServicePortalsettingsSignup_Spec & AssignProperties_From_ServicePortalsettingsSignup_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServicePortalsettingsSignup_Spec, ServicePortalsettingsSignup_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServicePortalsettingsSignup_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServicePortalsettingsSignup_Spec tests if a specific instance of ServicePortalsettingsSignup_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServicePortalsettingsSignup_Spec(subject ServicePortalsettingsSignup_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServicePortalsettingsSignup_Spec
+		err := copied.AssignProperties_To_ServicePortalsettingsSignup_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServicePortalsettingsSignup_Spec
-	err := copied.AssignProperties_To_ServicePortalsettingsSignup_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServicePortalsettingsSignup_Spec
+		err = actual.AssignProperties_From_ServicePortalsettingsSignup_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServicePortalsettingsSignup_Spec
-	err = actual.AssignProperties_From_ServicePortalsettingsSignup_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServicePortalsettingsSignup_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -471,29 +384,23 @@ func Test_ServicePortalsettingsSignup_Spec_WhenSerializedToJson_DeserializesAsEq
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServicePortalsettingsSignup_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServicePortalsettingsSignup_Spec, ServicePortalsettingsSignup_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServicePortalsettingsSignup_Spec)
 }
 
 // RunJSONSerializationTestForServicePortalsettingsSignup_Spec runs a test to see if a specific instance of ServicePortalsettingsSignup_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServicePortalsettingsSignup_Spec(subject ServicePortalsettingsSignup_Spec) string {
+func RunJSONSerializationTestForServicePortalsettingsSignup_Spec(t *rapid.T) {
+	subject := ServicePortalsettingsSignup_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServicePortalsettingsSignup_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -502,49 +409,36 @@ func RunJSONSerializationTestForServicePortalsettingsSignup_Spec(subject Service
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServicePortalsettingsSignup_Spec instances for property testing - lazily instantiated by
 // ServicePortalsettingsSignup_SpecGenerator()
-var servicePortalsettingsSignup_SpecGenerator gopter.Gen
+var servicePortalsettingsSignup_SpecGenerator *rapid.Generator[ServicePortalsettingsSignup_Spec]
 
 // ServicePortalsettingsSignup_SpecGenerator returns a generator of ServicePortalsettingsSignup_Spec instances for property testing.
-// We first initialize servicePortalsettingsSignup_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServicePortalsettingsSignup_SpecGenerator() gopter.Gen {
+func ServicePortalsettingsSignup_SpecGenerator() *rapid.Generator[ServicePortalsettingsSignup_Spec] {
 	if servicePortalsettingsSignup_SpecGenerator != nil {
 		return servicePortalsettingsSignup_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServicePortalsettingsSignup_Spec(generators)
-	servicePortalsettingsSignup_SpecGenerator = gen.Struct(reflect.TypeOf(ServicePortalsettingsSignup_Spec{}), generators)
+	enabled := rapid.Ptr(rapid.Bool(), true)
+	operatorSpec := rapid.Ptr(ServicePortalsettingsSignupOperatorSpecGenerator(), true)
+	termsOfService := rapid.Ptr(TermsOfServicePropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServicePortalsettingsSignup_Spec(generators)
-	AddRelatedPropertyGeneratorsForServicePortalsettingsSignup_Spec(generators)
-	servicePortalsettingsSignup_SpecGenerator = gen.Struct(reflect.TypeOf(ServicePortalsettingsSignup_Spec{}), generators)
+	servicePortalsettingsSignup_SpecGenerator = rapid.Custom(func(t *rapid.T) ServicePortalsettingsSignup_Spec {
+		var result ServicePortalsettingsSignup_Spec
+		result.Enabled = enabled.Draw(t, "Enabled")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.TermsOfService = termsOfService.Draw(t, "TermsOfService")
+		return result
+	})
 
 	return servicePortalsettingsSignup_SpecGenerator
 }
 
-// AddIndependentPropertyGeneratorsForServicePortalsettingsSignup_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServicePortalsettingsSignup_Spec(gens map[string]gopter.Gen) {
-	gens["Enabled"] = gen.PtrOf(gen.Bool())
-}
-
-// AddRelatedPropertyGeneratorsForServicePortalsettingsSignup_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServicePortalsettingsSignup_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(ServicePortalsettingsSignupOperatorSpecGenerator())
-	gens["TermsOfService"] = gen.PtrOf(TermsOfServicePropertiesGenerator())
-}
-
+// Test_TermsOfServiceProperties_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of TermsOfServiceProperties can be assigned to storage and back losslessly
 func Test_TermsOfServiceProperties_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -552,44 +446,34 @@ func Test_TermsOfServiceProperties_WhenPropertiesConverted_RoundTripsWithoutLoss
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from TermsOfServiceProperties to TermsOfServiceProperties via AssignProperties_To_TermsOfServiceProperties & AssignProperties_From_TermsOfServiceProperties returns original",
-		prop.ForAll(RunPropertyAssignmentTestForTermsOfServiceProperties, TermsOfServicePropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := TermsOfServicePropertiesGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForTermsOfServiceProperties tests if a specific instance of TermsOfServiceProperties can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForTermsOfServiceProperties(subject TermsOfServiceProperties) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.TermsOfServiceProperties
+		err := copied.AssignProperties_To_TermsOfServiceProperties(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.TermsOfServiceProperties
-	err := copied.AssignProperties_To_TermsOfServiceProperties(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual TermsOfServiceProperties
+		err = actual.AssignProperties_From_TermsOfServiceProperties(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual TermsOfServiceProperties
-	err = actual.AssignProperties_From_TermsOfServiceProperties(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_TermsOfServiceProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -599,29 +483,23 @@ func Test_TermsOfServiceProperties_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TermsOfServiceProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTermsOfServiceProperties, TermsOfServicePropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTermsOfServiceProperties)
 }
 
 // RunJSONSerializationTestForTermsOfServiceProperties runs a test to see if a specific instance of TermsOfServiceProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForTermsOfServiceProperties(subject TermsOfServiceProperties) string {
+func RunJSONSerializationTestForTermsOfServiceProperties(t *rapid.T) {
+	subject := TermsOfServicePropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TermsOfServiceProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -630,36 +508,35 @@ func RunJSONSerializationTestForTermsOfServiceProperties(subject TermsOfServiceP
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TermsOfServiceProperties instances for property testing - lazily instantiated by
 // TermsOfServicePropertiesGenerator()
-var termsOfServicePropertiesGenerator gopter.Gen
+var termsOfServicePropertiesGenerator *rapid.Generator[TermsOfServiceProperties]
 
 // TermsOfServicePropertiesGenerator returns a generator of TermsOfServiceProperties instances for property testing.
-func TermsOfServicePropertiesGenerator() gopter.Gen {
+func TermsOfServicePropertiesGenerator() *rapid.Generator[TermsOfServiceProperties] {
 	if termsOfServicePropertiesGenerator != nil {
 		return termsOfServicePropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTermsOfServiceProperties(generators)
-	termsOfServicePropertiesGenerator = gen.Struct(reflect.TypeOf(TermsOfServiceProperties{}), generators)
+	ptrBool := rapid.Ptr(rapid.Bool(), true)
+	text := rapid.Ptr(rapid.String(), true)
+
+	termsOfServicePropertiesGenerator = rapid.Custom(func(t *rapid.T) TermsOfServiceProperties {
+		var result TermsOfServiceProperties
+		result.ConsentRequired = ptrBool.Draw(t, "ConsentRequired")
+		result.Enabled = ptrBool.Draw(t, "Enabled")
+		result.Text = text.Draw(t, "Text")
+		return result
+	})
 
 	return termsOfServicePropertiesGenerator
 }
 
-// AddIndependentPropertyGeneratorsForTermsOfServiceProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForTermsOfServiceProperties(gens map[string]gopter.Gen) {
-	gens["ConsentRequired"] = gen.PtrOf(gen.Bool())
-	gens["Enabled"] = gen.PtrOf(gen.Bool())
-	gens["Text"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_TermsOfServiceProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of TermsOfServiceProperties_STATUS can be assigned to storage and back losslessly
 func Test_TermsOfServiceProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -667,44 +544,34 @@ func Test_TermsOfServiceProperties_STATUS_WhenPropertiesConverted_RoundTripsWith
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from TermsOfServiceProperties_STATUS to TermsOfServiceProperties_STATUS via AssignProperties_To_TermsOfServiceProperties_STATUS & AssignProperties_From_TermsOfServiceProperties_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForTermsOfServiceProperties_STATUS, TermsOfServiceProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := TermsOfServiceProperties_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForTermsOfServiceProperties_STATUS tests if a specific instance of TermsOfServiceProperties_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForTermsOfServiceProperties_STATUS(subject TermsOfServiceProperties_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.TermsOfServiceProperties_STATUS
+		err := copied.AssignProperties_To_TermsOfServiceProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.TermsOfServiceProperties_STATUS
-	err := copied.AssignProperties_To_TermsOfServiceProperties_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual TermsOfServiceProperties_STATUS
+		err = actual.AssignProperties_From_TermsOfServiceProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual TermsOfServiceProperties_STATUS
-	err = actual.AssignProperties_From_TermsOfServiceProperties_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_TermsOfServiceProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -714,29 +581,23 @@ func Test_TermsOfServiceProperties_STATUS_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TermsOfServiceProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTermsOfServiceProperties_STATUS, TermsOfServiceProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTermsOfServiceProperties_STATUS)
 }
 
 // RunJSONSerializationTestForTermsOfServiceProperties_STATUS runs a test to see if a specific instance of TermsOfServiceProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForTermsOfServiceProperties_STATUS(subject TermsOfServiceProperties_STATUS) string {
+func RunJSONSerializationTestForTermsOfServiceProperties_STATUS(t *rapid.T) {
+	subject := TermsOfServiceProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TermsOfServiceProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -745,32 +606,30 @@ func RunJSONSerializationTestForTermsOfServiceProperties_STATUS(subject TermsOfS
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TermsOfServiceProperties_STATUS instances for property testing - lazily instantiated by
 // TermsOfServiceProperties_STATUSGenerator()
-var termsOfServiceProperties_STATUSGenerator gopter.Gen
+var termsOfServiceProperties_STATUSGenerator *rapid.Generator[TermsOfServiceProperties_STATUS]
 
 // TermsOfServiceProperties_STATUSGenerator returns a generator of TermsOfServiceProperties_STATUS instances for property testing.
-func TermsOfServiceProperties_STATUSGenerator() gopter.Gen {
+func TermsOfServiceProperties_STATUSGenerator() *rapid.Generator[TermsOfServiceProperties_STATUS] {
 	if termsOfServiceProperties_STATUSGenerator != nil {
 		return termsOfServiceProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTermsOfServiceProperties_STATUS(generators)
-	termsOfServiceProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(TermsOfServiceProperties_STATUS{}), generators)
+	ptrBool := rapid.Ptr(rapid.Bool(), true)
+	text := rapid.Ptr(rapid.String(), true)
+
+	termsOfServiceProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) TermsOfServiceProperties_STATUS {
+		var result TermsOfServiceProperties_STATUS
+		result.ConsentRequired = ptrBool.Draw(t, "ConsentRequired")
+		result.Enabled = ptrBool.Draw(t, "Enabled")
+		result.Text = text.Draw(t, "Text")
+		return result
+	})
 
 	return termsOfServiceProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForTermsOfServiceProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForTermsOfServiceProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["ConsentRequired"] = gen.PtrOf(gen.Bool())
-	gens["Enabled"] = gen.PtrOf(gen.Bool())
-	gens["Text"] = gen.PtrOf(gen.AlphaString())
 }

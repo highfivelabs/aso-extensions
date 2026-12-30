@@ -6,28 +6,80 @@ APIVersion: Enum (1 value)
 
 WorkloadSpace: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
-├── Spec: Object (5 properties)
+├── Spec: Object (6 properties)
 │   ├── AzureName: string
+│   ├── Identity: *Object (1 property)
+│   │   └── Type: *Enum (2 values)
+│   │       ├── "None"
+│   │       └── "SystemAssigned"
 │   ├── Location: *string
 │   ├── OperatorSpec: *Object (2 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── Owner: *genruntime.KnownResourceReference
 │   └── Tags: map[string]string
-└── Status: Object (8 properties)
+└── Status: Object (9 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string
+    ├── Identity: *Object (3 properties)
+    │   ├── PrincipalId: *string
+    │   ├── TenantId: *string
+    │   └── Type: *Enum (2 values)
+    │       ├── "None"
+    │       └── "SystemAssigned"
     ├── Location: *string
     ├── Name: *string
-    ├── Properties: *Object (1 property)
-    │   └── ProvisioningState: *Enum (7 values)
-    │       ├── "Accepted"
-    │       ├── "Canceled"
+    ├── Properties: *Object (3 properties)
+    │   ├── OperationStatus: *Object (4 properties)
+    │   │   ├── Capabilities: Object (3 properties)[]
+    │   │   │   ├── Message: *string
+    │   │   │   ├── Name: *string
+    │   │   │   └── State: *Enum (5 values)
+    │   │   │       ├── "Failed"
+    │   │   │       ├── "InProgress"
+    │   │   │       ├── "NotRequested"
+    │   │   │       ├── "Pending"
+    │   │   │       └── "Succeeded"
+    │   │   ├── KubernetesBinding: *Object (3 properties)
+    │   │   │   ├── Message: *string
+    │   │   │   ├── ProviderResourceId: *string
+    │   │   │   └── State: *Enum (5 values)
+    │   │   │       ├── "Failed"
+    │   │   │       ├── "InProgress"
+    │   │   │       ├── "NotRequested"
+    │   │   │       ├── "Pending"
+    │   │   │       └── "Succeeded"
+    │   │   ├── RuntimeLink: *Object (3 properties)
+    │   │   │   ├── Message: *string
+    │   │   │   ├── ProviderResourceId: *string
+    │   │   │   └── State: *Enum (5 values)
+    │   │   │       ├── "Failed"
+    │   │   │       ├── "InProgress"
+    │   │   │       ├── "NotRequested"
+    │   │   │       ├── "Pending"
+    │   │   │       └── "Succeeded"
+    │   │   └── ServerlessBinding: *Object (3 properties)
+    │   │       ├── Message: *string
+    │   │       ├── ProviderResourceId: *string
+    │   │       └── State: *Enum (5 values)
+    │   │           ├── "Failed"
+    │   │           ├── "InProgress"
+    │   │           ├── "NotRequested"
+    │   │           ├── "Pending"
+    │   │           └── "Succeeded"
+    │   ├── ProvisioningState: *Enum (7 values)
+    │   │   ├── "Accepted"
+    │   │   ├── "Canceled"
+    │   │   ├── "Deleting"
+    │   │   ├── "Failed"
+    │   │   ├── "Provisioning"
+    │   │   ├── "Succeeded"
+    │   │   └── "Updating"
+    │   └── State: *Enum (4 values)
     │       ├── "Deleting"
     │       ├── "Failed"
-    │       ├── "Provisioning"
-    │       ├── "Succeeded"
-    │       └── "Updating"
+    │       ├── "PendingConfiguration"
+    │       └── "Ready"
     ├── SystemData: *Object (6 properties)
     │   ├── CreatedAt: *string
     │   ├── CreatedBy: *string
@@ -48,28 +100,30 @@ WorkloadSpace: Resource
 
 WorkloadSpacesCapability: Resource
 ├── Owner: WorkloadSpace
-├── Spec: Object (7 properties)
+├── Spec: Object (5 properties)
 │   ├── AzureName: string
-│   ├── Kind: *Enum (1 value)
-│   │   └── "AgentSandbox"
-│   ├── Location: *string
+│   ├── Kind: *Enum (2 values)
+│   │   ├── "AgentSandbox"
+│   │   └── "PodSnapshotRestore"
 │   ├── OperatorSpec: *Object (2 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── Owner: *genruntime.KnownResourceReference
-│   ├── Properties: *Object (1 property)
-│   │   └── VersionPolicy: *Enum (1 value)
-│   │       └── "ServiceManaged"
-│   └── Tags: map[string]string
-└── Status: Object (9 properties)
+│   └── Properties: *Object (2 properties)
+│       ├── Settings: Object (2 properties)[]
+│       │   ├── Name: *string
+│       │   └── Value: *string
+│       └── VersionPolicy: *Enum (1 value)
+│           └── "ServiceManaged"
+└── Status: Object (7 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string
-    ├── Kind: *Enum (1 value)
-    │   └── "AgentSandbox"
-    ├── Location: *string
+    ├── Kind: *Enum (2 values)
+    │   ├── "AgentSandbox"
+    │   └── "PodSnapshotRestore"
     ├── Name: *string
-    ├── Properties: *Object (3 properties)
-    │   ├── EffectiveVersion: *string
+    ├── Properties: *Object (5 properties)
+    │   ├── Message: *string
     │   ├── ProvisioningState: *Enum (7 values)
     │   │   ├── "Accepted"
     │   │   ├── "Canceled"
@@ -78,6 +132,13 @@ WorkloadSpacesCapability: Resource
     │   │   ├── "Provisioning"
     │   │   ├── "Succeeded"
     │   │   └── "Updating"
+    │   ├── Settings: Object (2 properties)[]
+    │   │   ├── Name: *string
+    │   │   └── Value: *string
+    │   ├── State: *Enum (3 values)
+    │   │   ├── "Failed"
+    │   │   ├── "Pending"
+    │   │   └── "Ready"
     │   └── VersionPolicy: *Enum (1 value)
     │       └── "ServiceManaged"
     ├── SystemData: *Object (6 properties)
@@ -95,77 +156,75 @@ WorkloadSpacesCapability: Resource
     │       ├── "Key"
     │       ├── "ManagedIdentity"
     │       └── "User"
-    ├── Tags: map[string]string
     └── Type: *string
 
 WorkloadSpacesRuntimeBinding: Resource
 ├── Owner: WorkloadSpace
-├── Spec: Object (7 properties)
+├── Spec: Object (5 properties)
 │   ├── AzureName: string
 │   ├── Kind: *Enum (2 values)
 │   │   ├── "Kubernetes"
 │   │   └── "ServerlessContainers"
-│   ├── Location: *string
 │   ├── OperatorSpec: *Object (2 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── Owner: *genruntime.KnownResourceReference
-│   ├── Properties: *Object (2 properties)
-│   │   ├── Managed: *Object (4 properties)
-│   │   │   ├── IdentityProfile: *Object (1 property)
-│   │   │   │   └── ExecutionIdentity: *Object (2 properties)
-│   │   │   │       ├── Referenced: *Object (3 properties)
-│   │   │   │       │   ├── ProvisioningMode: *Enum (1 value)
-│   │   │   │       │   │   └── "Referenced"
-│   │   │   │       │   ├── Scope: *Enum (1 value)
-│   │   │   │       │   │   └── "SandboxGroup"
-│   │   │   │       │   └── UserAssignedIdentityResourceReference: *genruntime.ResourceReference
-│   │   │   │       └── ServiceManaged: *Object (2 properties)
-│   │   │   │           ├── ProvisioningMode: *Enum (1 value)
-│   │   │   │           │   └── "ServiceManaged"
-│   │   │   │           └── Scope: *Enum (1 value)
-│   │   │   │               └── "SandboxGroup"
-│   │   │   ├── ManagedProfile: *Object (2 properties)
-│   │   │   │   ├── Offering: *string
-│   │   │   │   └── Provider: *string
-│   │   │   ├── NetworkProfile: *Object (2 properties)
-│   │   │   │   ├── EgressMode: *Enum (1 value)
-│   │   │   │   │   └── "CustomerManaged"
-│   │   │   │   └── SubnetResourceReference: *genruntime.ResourceReference
-│   │   │   └── ProvisioningMode: *Enum (1 value)
-│   │   │       └── "Managed"
-│   │   └── Referenced: *Object (4 properties)
-│   │       ├── IdentityProfile: *Object (1 property)
-│   │       │   └── ExecutionIdentity: *Object (2 properties)
-│   │       │       ├── Referenced: *Object (3 properties)
-│   │       │       │   ├── ProvisioningMode: *Enum (1 value)
-│   │       │       │   │   └── "Referenced"
-│   │       │       │   ├── Scope: *Enum (1 value)
-│   │       │       │   │   └── "SandboxGroup"
-│   │       │       │   └── UserAssignedIdentityResourceReference: *genruntime.ResourceReference
-│   │       │       └── ServiceManaged: *Object (2 properties)
-│   │       │           ├── ProvisioningMode: *Enum (1 value)
-│   │       │           │   └── "ServiceManaged"
-│   │       │           └── Scope: *Enum (1 value)
-│   │       │               └── "SandboxGroup"
-│   │       ├── NetworkProfile: *Object (2 properties)
-│   │       │   ├── EgressMode: *Enum (1 value)
-│   │       │   │   └── "CustomerManaged"
-│   │       │   └── SubnetResourceReference: *genruntime.ResourceReference
-│   │       ├── ProvisioningMode: *Enum (1 value)
-│   │       │   └── "Referenced"
-│   │       └── ResourceReference: *genruntime.ResourceReference
-│   └── Tags: map[string]string
-└── Status: Object (9 properties)
+│   └── Properties: *Object (2 properties)
+│       ├── Managed: *Object (4 properties)
+│       │   ├── IdentityProfile: *Object (1 property)
+│       │   │   └── ExecutionIdentity: *Object (2 properties)
+│       │   │       ├── Referenced: *Object (3 properties)
+│       │   │       │   ├── ProvisioningMode: *Enum (1 value)
+│       │   │       │   │   └── "Referenced"
+│       │   │       │   ├── Scope: *Enum (1 value)
+│       │   │       │   │   └── "SandboxGroup"
+│       │   │       │   └── UserAssignedIdentityResourceReference: *genruntime.ResourceReference
+│       │   │       └── ServiceManaged: *Object (2 properties)
+│       │   │           ├── ProvisioningMode: *Enum (1 value)
+│       │   │           │   └── "ServiceManaged"
+│       │   │           └── Scope: *Enum (1 value)
+│       │   │               └── "SandboxGroup"
+│       │   ├── ManagedProfile: *Object (2 properties)
+│       │   │   ├── Offering: *string
+│       │   │   └── Provider: *string
+│       │   ├── NetworkProfile: *Object (2 properties)
+│       │   │   ├── EgressMode: *Enum (2 values)
+│       │   │   │   ├── "CustomerManaged"
+│       │   │   │   └── "ServiceManaged"
+│       │   │   └── SubnetResourceReference: *genruntime.ResourceReference
+│       │   └── ProvisioningMode: *Enum (1 value)
+│       │       └── "Managed"
+│       └── Referenced: *Object (4 properties)
+│           ├── IdentityProfile: *Object (1 property)
+│           │   └── ExecutionIdentity: *Object (2 properties)
+│           │       ├── Referenced: *Object (3 properties)
+│           │       │   ├── ProvisioningMode: *Enum (1 value)
+│           │       │   │   └── "Referenced"
+│           │       │   ├── Scope: *Enum (1 value)
+│           │       │   │   └── "SandboxGroup"
+│           │       │   └── UserAssignedIdentityResourceReference: *genruntime.ResourceReference
+│           │       └── ServiceManaged: *Object (2 properties)
+│           │           ├── ProvisioningMode: *Enum (1 value)
+│           │           │   └── "ServiceManaged"
+│           │           └── Scope: *Enum (1 value)
+│           │               └── "SandboxGroup"
+│           ├── NetworkProfile: *Object (2 properties)
+│           │   ├── EgressMode: *Enum (2 values)
+│           │   │   ├── "CustomerManaged"
+│           │   │   └── "ServiceManaged"
+│           │   └── SubnetResourceReference: *genruntime.ResourceReference
+│           ├── ProvisioningMode: *Enum (1 value)
+│           │   └── "Referenced"
+│           └── ResourceReference: *genruntime.ResourceReference
+└── Status: Object (7 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string
     ├── Kind: *Enum (2 values)
     │   ├── "Kubernetes"
     │   └── "ServerlessContainers"
-    ├── Location: *string
     ├── Name: *string
     ├── Properties: *Object (2 properties)
-    │   ├── Managed: *Object (6 properties)
+    │   ├── Managed: *Object (9 properties)
     │   │   ├── IdentityProfile: *Object (1 property)
     │   │   │   └── ExecutionIdentity: *Object (2 properties)
     │   │   │       ├── Referenced: *Object (3 properties)
@@ -183,22 +242,32 @@ WorkloadSpacesRuntimeBinding: Resource
     │   │   ├── ManagedProfile: *Object (2 properties)
     │   │   │   ├── Offering: *string
     │   │   │   └── Provider: *string
+    │   │   ├── Message: *string
     │   │   ├── NetworkProfile: *Object (2 properties)
-    │   │   │   ├── EgressMode: *Enum (1 value)
-    │   │   │   │   └── "CustomerManaged"
+    │   │   │   ├── EgressMode: *Enum (2 values)
+    │   │   │   │   ├── "CustomerManaged"
+    │   │   │   │   └── "ServiceManaged"
     │   │   │   └── SubnetResourceId: *string
+    │   │   ├── Ownership: *Enum (2 values)
+    │   │   │   ├── "Created"
+    │   │   │   └── "Referenced"
     │   │   ├── ProviderResourceId: *string
     │   │   ├── ProvisioningMode: *Enum (1 value)
     │   │   │   └── "Managed"
-    │   │   └── ProvisioningState: *Enum (7 values)
-    │   │       ├── "Accepted"
-    │   │       ├── "Canceled"
-    │   │       ├── "Deleting"
+    │   │   ├── ProvisioningState: *Enum (7 values)
+    │   │   │   ├── "Accepted"
+    │   │   │   ├── "Canceled"
+    │   │   │   ├── "Deleting"
+    │   │   │   ├── "Failed"
+    │   │   │   ├── "Provisioning"
+    │   │   │   ├── "Succeeded"
+    │   │   │   └── "Updating"
+    │   │   └── State: *Enum (4 values)
     │   │       ├── "Failed"
+    │   │       ├── "Pending"
     │   │       ├── "Provisioning"
-    │   │       ├── "Succeeded"
-    │   │       └── "Updating"
-    │   └── Referenced: *Object (6 properties)
+    │   │       └── "Ready"
+    │   └── Referenced: *Object (9 properties)
     │       ├── IdentityProfile: *Object (1 property)
     │       │   └── ExecutionIdentity: *Object (2 properties)
     │       │       ├── Referenced: *Object (3 properties)
@@ -213,10 +282,15 @@ WorkloadSpacesRuntimeBinding: Resource
     │       │           ├── Scope: *Enum (1 value)
     │       │           │   └── "SandboxGroup"
     │       │           └── UserAssignedIdentityResourceId: *string
+    │       ├── Message: *string
     │       ├── NetworkProfile: *Object (2 properties)
-    │       │   ├── EgressMode: *Enum (1 value)
-    │       │   │   └── "CustomerManaged"
+    │       │   ├── EgressMode: *Enum (2 values)
+    │       │   │   ├── "CustomerManaged"
+    │       │   │   └── "ServiceManaged"
     │       │   └── SubnetResourceId: *string
+    │       ├── Ownership: *Enum (2 values)
+    │       │   ├── "Created"
+    │       │   └── "Referenced"
     │       ├── ProviderResourceId: *string
     │       ├── ProvisioningMode: *Enum (1 value)
     │       │   └── "Referenced"
@@ -228,7 +302,12 @@ WorkloadSpacesRuntimeBinding: Resource
     │       │   ├── "Provisioning"
     │       │   ├── "Succeeded"
     │       │   └── "Updating"
-    │       └── ResourceId: *string
+    │       ├── ResourceId: *string
+    │       └── State: *Enum (4 values)
+    │           ├── "Failed"
+    │           ├── "Pending"
+    │           ├── "Provisioning"
+    │           └── "Ready"
     ├── SystemData: *Object (6 properties)
     │   ├── CreatedAt: *string
     │   ├── CreatedBy: *string
@@ -244,51 +323,55 @@ WorkloadSpacesRuntimeBinding: Resource
     │       ├── "Key"
     │       ├── "ManagedIdentity"
     │       └── "User"
-    ├── Tags: map[string]string
     └── Type: *string
 
 WorkloadSpacesRuntimeLink: Resource
 ├── Owner: WorkloadSpace
-├── Spec: Object (6 properties)
+├── Spec: Object (4 properties)
 │   ├── AzureName: string
-│   ├── Location: *string
 │   ├── OperatorSpec: *Object (2 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── Owner: *genruntime.KnownResourceReference
-│   ├── Properties: *Object (4 properties)
-│   │   ├── CapacityProfile: *Object (2 properties)
-│   │   │   ├── MaximumNodes: Validated<*int> (1 rule)
-│   │   │   │   └── Rule 0: Minimum: 0
-│   │   │   └── MinimumNodes: Validated<*int> (1 rule)
-│   │   │       └── Rule 0: Minimum: 0
-│   │   ├── ExecutionBindingResourceReference: *genruntime.ResourceReference
-│   │   ├── IntegrationProfile: *Object (1 property)
-│   │   │   └── ManagedIdentityResourceReference: *genruntime.ResourceReference
-│   │   └── OrchestratorBindingResourceReference: *genruntime.ResourceReference
-│   └── Tags: map[string]string
-└── Status: Object (8 properties)
+│   └── Properties: *Object (5 properties)
+│       ├── CapacityProfile: *Object (2 properties)
+│       │   ├── MaximumNodes: Validated<*int> (1 rule)
+│       │   │   └── Rule 0: Minimum: 0
+│       │   └── MinimumNodes: Validated<*int> (1 rule)
+│       │       └── Rule 0: Minimum: 0
+│       ├── ExecutionBindingResourceReference: *genruntime.ResourceReference
+│       ├── IntegrationProfile: *Object (1 property)
+│       │   └── ManagedIdentityResourceReference: *genruntime.ResourceReference
+│       ├── OrchestratorBindingResourceReference: *genruntime.ResourceReference
+│       └── SubnetResourceReference: *genruntime.ResourceReference
+└── Status: Object (6 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string
-    ├── Location: *string
     ├── Name: *string
-    ├── Properties: *Object (6 properties)
+    ├── Properties: *Object (9 properties)
     │   ├── CapacityProfile: *Object (2 properties)
     │   │   ├── MaximumNodes: *int
     │   │   └── MinimumNodes: *int
     │   ├── ExecutionBindingResourceId: *string
     │   ├── IntegrationProfile: *Object (1 property)
     │   │   └── ManagedIdentityResourceId: *string
+    │   ├── Message: *string
     │   ├── OrchestratorBindingResourceId: *string
     │   ├── ProviderResourceId: *string
-    │   └── ProvisioningState: *Enum (7 values)
-    │       ├── "Accepted"
-    │       ├── "Canceled"
-    │       ├── "Deleting"
-    │       ├── "Failed"
-    │       ├── "Provisioning"
-    │       ├── "Succeeded"
-    │       └── "Updating"
+    │   ├── ProvisioningState: *Enum (7 values)
+    │   │   ├── "Accepted"
+    │   │   ├── "Canceled"
+    │   │   ├── "Deleting"
+    │   │   ├── "Failed"
+    │   │   ├── "Provisioning"
+    │   │   ├── "Succeeded"
+    │   │   └── "Updating"
+    │   ├── State: *Enum (4 values)
+    │   │   ├── "Failed"
+    │   │   ├── "Pending"
+    │   │   ├── "Provisioning"
+    │   │   └── "Ready"
+    │   └── SubnetResourceId: *string
     ├── SystemData: *Object (6 properties)
     │   ├── CreatedAt: *string
     │   ├── CreatedBy: *string
@@ -304,6 +387,5 @@ WorkloadSpacesRuntimeLink: Resource
     │       ├── "Key"
     │       ├── "ManagedIdentity"
     │       └── "User"
-    ├── Tags: map[string]string
     └── Type: *string
 

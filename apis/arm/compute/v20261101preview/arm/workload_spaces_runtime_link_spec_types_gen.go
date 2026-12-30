@@ -6,15 +6,10 @@ package arm
 import "github.com/Azure/azure-service-operator/v2/pkg/genruntime"
 
 type WorkloadSpacesRuntimeLink_Spec struct {
-	// Location: The geo-location where the resource lives
-	Location *string `json:"location,omitempty"`
-	Name     string  `json:"name,omitempty"`
+	Name string `json:"name,omitempty"`
 
 	// Properties: The resource-specific properties for this resource.
 	Properties *RuntimeLinkProperties `json:"properties,omitempty"`
-
-	// Tags: Resource tags.
-	Tags map[string]string `json:"tags,omitempty"`
 }
 
 var _ genruntime.ARMResourceSpec = &WorkloadSpacesRuntimeLink_Spec{}
@@ -36,7 +31,7 @@ func (link *WorkloadSpacesRuntimeLink_Spec) GetType() string {
 
 // Properties of a relationship between runtime bindings.
 type RuntimeLinkProperties struct {
-	// CapacityProfile: The mutable capacity policy for the runtime composition.
+	// CapacityProfile: Accepted capacity intent only.
 	CapacityProfile *CapacityProfile `json:"capacityProfile,omitempty"`
 
 	// ExecutionBindingResourceId: The optional sibling runtime binding that provides execution.
@@ -47,6 +42,10 @@ type RuntimeLinkProperties struct {
 
 	// OrchestratorBindingResourceId: The sibling runtime binding that provides orchestration.
 	OrchestratorBindingResourceId *string `json:"orchestratorBindingResourceId,omitempty"`
+
+	// SubnetResourceId: The dedicated managed virtual node pool subnet in the bindings' shared virtual network. Required for
+	// customer networks; otherwise uses the space-owned subnet. Immutable after creation.
+	SubnetResourceId *string `json:"subnetResourceId,omitempty"`
 }
 
 // Capacity policy for the runtime composition.

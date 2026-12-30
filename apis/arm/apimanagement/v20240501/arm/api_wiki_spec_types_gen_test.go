@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ApiWiki_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiWiki_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiWiki_Spec, ApiWiki_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiWiki_Spec)
 }
 
 // RunJSONSerializationTestForApiWiki_Spec runs a test to see if a specific instance of ApiWiki_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiWiki_Spec(subject ApiWiki_Spec) string {
+func RunJSONSerializationTestForApiWiki_Spec(t *rapid.T) {
+	subject := ApiWiki_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiWiki_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,45 +45,30 @@ func RunJSONSerializationTestForApiWiki_Spec(subject ApiWiki_Spec) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiWiki_Spec instances for property testing - lazily instantiated by ApiWiki_SpecGenerator()
-var apiWiki_SpecGenerator gopter.Gen
+var apiWiki_SpecGenerator *rapid.Generator[ApiWiki_Spec]
 
 // ApiWiki_SpecGenerator returns a generator of ApiWiki_Spec instances for property testing.
-// We first initialize apiWiki_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ApiWiki_SpecGenerator() gopter.Gen {
+func ApiWiki_SpecGenerator() *rapid.Generator[ApiWiki_Spec] {
 	if apiWiki_SpecGenerator != nil {
 		return apiWiki_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiWiki_Spec(generators)
-	apiWiki_SpecGenerator = gen.Struct(reflect.TypeOf(ApiWiki_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(WikiContractPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiWiki_Spec(generators)
-	AddRelatedPropertyGeneratorsForApiWiki_Spec(generators)
-	apiWiki_SpecGenerator = gen.Struct(reflect.TypeOf(ApiWiki_Spec{}), generators)
+	apiWiki_SpecGenerator = rapid.Custom(func(t *rapid.T) ApiWiki_Spec {
+		var result ApiWiki_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return apiWiki_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForApiWiki_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForApiWiki_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForApiWiki_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForApiWiki_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(WikiContractPropertiesGenerator())
 }
 
 func Test_WikiContractProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -103,29 +78,23 @@ func Test_WikiContractProperties_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WikiContractProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWikiContractProperties, WikiContractPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWikiContractProperties)
 }
 
 // RunJSONSerializationTestForWikiContractProperties runs a test to see if a specific instance of WikiContractProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForWikiContractProperties(subject WikiContractProperties) string {
+func RunJSONSerializationTestForWikiContractProperties(t *rapid.T) {
+	subject := WikiContractPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WikiContractProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -134,32 +103,29 @@ func RunJSONSerializationTestForWikiContractProperties(subject WikiContractPrope
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WikiContractProperties instances for property testing - lazily instantiated by
 // WikiContractPropertiesGenerator()
-var wikiContractPropertiesGenerator gopter.Gen
+var wikiContractPropertiesGenerator *rapid.Generator[WikiContractProperties]
 
 // WikiContractPropertiesGenerator returns a generator of WikiContractProperties instances for property testing.
-func WikiContractPropertiesGenerator() gopter.Gen {
+func WikiContractPropertiesGenerator() *rapid.Generator[WikiContractProperties] {
 	if wikiContractPropertiesGenerator != nil {
 		return wikiContractPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForWikiContractProperties(generators)
-	wikiContractPropertiesGenerator = gen.Struct(reflect.TypeOf(WikiContractProperties{}), generators)
+	documents := rapid.SliceOf(WikiDocumentationContractGenerator())
+
+	wikiContractPropertiesGenerator = rapid.Custom(func(t *rapid.T) WikiContractProperties {
+		var result WikiContractProperties
+		result.Documents = documents.Draw(t, "Documents")
+		return result
+	})
 
 	return wikiContractPropertiesGenerator
-}
-
-// AddRelatedPropertyGeneratorsForWikiContractProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWikiContractProperties(gens map[string]gopter.Gen) {
-	gens["Documents"] = gen.SliceOf(WikiDocumentationContractGenerator())
 }
 
 func Test_WikiDocumentationContract_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -169,29 +135,23 @@ func Test_WikiDocumentationContract_WhenSerializedToJson_DeserializesAsEqual(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WikiDocumentationContract via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWikiDocumentationContract, WikiDocumentationContractGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWikiDocumentationContract)
 }
 
 // RunJSONSerializationTestForWikiDocumentationContract runs a test to see if a specific instance of WikiDocumentationContract round trips to JSON and back losslessly
-func RunJSONSerializationTestForWikiDocumentationContract(subject WikiDocumentationContract) string {
+func RunJSONSerializationTestForWikiDocumentationContract(t *rapid.T) {
+	subject := WikiDocumentationContractGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WikiDocumentationContract
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -200,30 +160,27 @@ func RunJSONSerializationTestForWikiDocumentationContract(subject WikiDocumentat
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WikiDocumentationContract instances for property testing - lazily instantiated by
 // WikiDocumentationContractGenerator()
-var wikiDocumentationContractGenerator gopter.Gen
+var wikiDocumentationContractGenerator *rapid.Generator[WikiDocumentationContract]
 
 // WikiDocumentationContractGenerator returns a generator of WikiDocumentationContract instances for property testing.
-func WikiDocumentationContractGenerator() gopter.Gen {
+func WikiDocumentationContractGenerator() *rapid.Generator[WikiDocumentationContract] {
 	if wikiDocumentationContractGenerator != nil {
 		return wikiDocumentationContractGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWikiDocumentationContract(generators)
-	wikiDocumentationContractGenerator = gen.Struct(reflect.TypeOf(WikiDocumentationContract{}), generators)
+	documentationId := rapid.Ptr(rapid.String(), true)
+
+	wikiDocumentationContractGenerator = rapid.Custom(func(t *rapid.T) WikiDocumentationContract {
+		var result WikiDocumentationContract
+		result.DocumentationId = documentationId.Draw(t, "DocumentationId")
+		return result
+	})
 
 	return wikiDocumentationContractGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWikiDocumentationContract is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWikiDocumentationContract(gens map[string]gopter.Gen) {
-	gens["DocumentationId"] = gen.PtrOf(gen.AlphaString())
 }

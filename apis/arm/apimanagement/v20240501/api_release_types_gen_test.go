@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_ApiRelease_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of ApiRelease round trips to the hub storage version and back losslessly
 func Test_ApiRelease_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_ApiRelease_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ApiRelease to hub returns original",
-		prop.ForAll(RunResourceConversionTestForApiRelease, ApiReleaseGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ApiReleaseGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.ApiRelease
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual ApiRelease
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForApiRelease tests if a specific instance of ApiRelease round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForApiRelease(subject ApiRelease) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.ApiRelease
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual ApiRelease
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_ApiRelease_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ApiRelease can be assigned to storage and back losslessly
 func Test_ApiRelease_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_ApiRelease_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T)
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ApiRelease to ApiRelease via AssignProperties_To_ApiRelease & AssignProperties_From_ApiRelease returns original",
-		prop.ForAll(RunPropertyAssignmentTestForApiRelease, ApiReleaseGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ApiReleaseGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForApiRelease tests if a specific instance of ApiRelease can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForApiRelease(subject ApiRelease) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ApiRelease
+		err := copied.AssignProperties_To_ApiRelease(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ApiRelease
-	err := copied.AssignProperties_To_ApiRelease(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ApiRelease
+		err = actual.AssignProperties_From_ApiRelease(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ApiRelease
-	err = actual.AssignProperties_From_ApiRelease(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ApiRelease_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_ApiRelease_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiRelease via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiRelease, ApiReleaseGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiRelease)
 }
 
 // RunJSONSerializationTestForApiRelease runs a test to see if a specific instance of ApiRelease round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiRelease(subject ApiRelease) string {
+func RunJSONSerializationTestForApiRelease(t *rapid.T) {
+	subject := ApiReleaseGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiRelease
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,34 +122,33 @@ func RunJSONSerializationTestForApiRelease(subject ApiRelease) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiRelease instances for property testing - lazily instantiated by ApiReleaseGenerator()
-var apiReleaseGenerator gopter.Gen
+var apiReleaseGenerator *rapid.Generator[ApiRelease]
 
 // ApiReleaseGenerator returns a generator of ApiRelease instances for property testing.
-func ApiReleaseGenerator() gopter.Gen {
+func ApiReleaseGenerator() *rapid.Generator[ApiRelease] {
 	if apiReleaseGenerator != nil {
 		return apiReleaseGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForApiRelease(generators)
-	apiReleaseGenerator = gen.Struct(reflect.TypeOf(ApiRelease{}), generators)
+	spec := ApiRelease_SpecGenerator()
+	status := ApiRelease_STATUSGenerator()
+
+	apiReleaseGenerator = rapid.Custom(func(t *rapid.T) ApiRelease {
+		var result ApiRelease
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return apiReleaseGenerator
 }
 
-// AddRelatedPropertyGeneratorsForApiRelease is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForApiRelease(gens map[string]gopter.Gen) {
-	gens["Spec"] = ApiRelease_SpecGenerator()
-	gens["Status"] = ApiRelease_STATUSGenerator()
-}
-
+// Test_ApiReleaseOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ApiReleaseOperatorSpec can be assigned to storage and back losslessly
 func Test_ApiReleaseOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -186,44 +156,34 @@ func Test_ApiReleaseOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ApiReleaseOperatorSpec to ApiReleaseOperatorSpec via AssignProperties_To_ApiReleaseOperatorSpec & AssignProperties_From_ApiReleaseOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForApiReleaseOperatorSpec, ApiReleaseOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ApiReleaseOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForApiReleaseOperatorSpec tests if a specific instance of ApiReleaseOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForApiReleaseOperatorSpec(subject ApiReleaseOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ApiReleaseOperatorSpec
+		err := copied.AssignProperties_To_ApiReleaseOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ApiReleaseOperatorSpec
-	err := copied.AssignProperties_To_ApiReleaseOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ApiReleaseOperatorSpec
+		err = actual.AssignProperties_From_ApiReleaseOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ApiReleaseOperatorSpec
-	err = actual.AssignProperties_From_ApiReleaseOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ApiReleaseOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -233,29 +193,23 @@ func Test_ApiReleaseOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiReleaseOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiReleaseOperatorSpec, ApiReleaseOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiReleaseOperatorSpec)
 }
 
 // RunJSONSerializationTestForApiReleaseOperatorSpec runs a test to see if a specific instance of ApiReleaseOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiReleaseOperatorSpec(subject ApiReleaseOperatorSpec) string {
+func RunJSONSerializationTestForApiReleaseOperatorSpec(t *rapid.T) {
+	subject := ApiReleaseOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiReleaseOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -264,28 +218,26 @@ func RunJSONSerializationTestForApiReleaseOperatorSpec(subject ApiReleaseOperato
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiReleaseOperatorSpec instances for property testing - lazily instantiated by
 // ApiReleaseOperatorSpecGenerator()
-var apiReleaseOperatorSpecGenerator gopter.Gen
+var apiReleaseOperatorSpecGenerator *rapid.Generator[ApiReleaseOperatorSpec]
 
 // ApiReleaseOperatorSpecGenerator returns a generator of ApiReleaseOperatorSpec instances for property testing.
-func ApiReleaseOperatorSpecGenerator() gopter.Gen {
+func ApiReleaseOperatorSpecGenerator() *rapid.Generator[ApiReleaseOperatorSpec] {
 	if apiReleaseOperatorSpecGenerator != nil {
 		return apiReleaseOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	apiReleaseOperatorSpecGenerator = gen.Struct(reflect.TypeOf(ApiReleaseOperatorSpec{}), generators)
+	apiReleaseOperatorSpecGenerator = rapid.Just(ApiReleaseOperatorSpec{})
 
 	return apiReleaseOperatorSpecGenerator
 }
 
+// Test_ApiRelease_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ApiRelease_STATUS can be assigned to storage and back losslessly
 func Test_ApiRelease_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -293,44 +245,34 @@ func Test_ApiRelease_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ApiRelease_STATUS to ApiRelease_STATUS via AssignProperties_To_ApiRelease_STATUS & AssignProperties_From_ApiRelease_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForApiRelease_STATUS, ApiRelease_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ApiRelease_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForApiRelease_STATUS tests if a specific instance of ApiRelease_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForApiRelease_STATUS(subject ApiRelease_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ApiRelease_STATUS
+		err := copied.AssignProperties_To_ApiRelease_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ApiRelease_STATUS
-	err := copied.AssignProperties_To_ApiRelease_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ApiRelease_STATUS
+		err = actual.AssignProperties_From_ApiRelease_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ApiRelease_STATUS
-	err = actual.AssignProperties_From_ApiRelease_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ApiRelease_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -340,29 +282,23 @@ func Test_ApiRelease_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiRelease_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiRelease_STATUS, ApiRelease_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiRelease_STATUS)
 }
 
 // RunJSONSerializationTestForApiRelease_STATUS runs a test to see if a specific instance of ApiRelease_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiRelease_STATUS(subject ApiRelease_STATUS) string {
+func RunJSONSerializationTestForApiRelease_STATUS(t *rapid.T) {
+	subject := ApiRelease_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiRelease_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -371,39 +307,37 @@ func RunJSONSerializationTestForApiRelease_STATUS(subject ApiRelease_STATUS) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiRelease_STATUS instances for property testing - lazily instantiated by ApiRelease_STATUSGenerator()
-var apiRelease_STATUSGenerator gopter.Gen
+var apiRelease_STATUSGenerator *rapid.Generator[ApiRelease_STATUS]
 
 // ApiRelease_STATUSGenerator returns a generator of ApiRelease_STATUS instances for property testing.
-func ApiRelease_STATUSGenerator() gopter.Gen {
+func ApiRelease_STATUSGenerator() *rapid.Generator[ApiRelease_STATUS] {
 	if apiRelease_STATUSGenerator != nil {
 		return apiRelease_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiRelease_STATUS(generators)
-	apiRelease_STATUSGenerator = gen.Struct(reflect.TypeOf(ApiRelease_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	apiRelease_STATUSGenerator = rapid.Custom(func(t *rapid.T) ApiRelease_STATUS {
+		var result ApiRelease_STATUS
+		result.ApiId = ptrString.Draw(t, "ApiId")
+		result.CreatedDateTime = ptrString.Draw(t, "CreatedDateTime")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Notes = ptrString.Draw(t, "Notes")
+		result.Type = ptrString.Draw(t, "Type")
+		result.UpdatedDateTime = ptrString.Draw(t, "UpdatedDateTime")
+		return result
+	})
 
 	return apiRelease_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForApiRelease_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForApiRelease_STATUS(gens map[string]gopter.Gen) {
-	gens["ApiId"] = gen.PtrOf(gen.AlphaString())
-	gens["CreatedDateTime"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Notes"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-	gens["UpdatedDateTime"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_ApiRelease_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ApiRelease_Spec can be assigned to storage and back losslessly
 func Test_ApiRelease_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -411,44 +345,34 @@ func Test_ApiRelease_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ApiRelease_Spec to ApiRelease_Spec via AssignProperties_To_ApiRelease_Spec & AssignProperties_From_ApiRelease_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForApiRelease_Spec, ApiRelease_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ApiRelease_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForApiRelease_Spec tests if a specific instance of ApiRelease_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForApiRelease_Spec(subject ApiRelease_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ApiRelease_Spec
+		err := copied.AssignProperties_To_ApiRelease_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ApiRelease_Spec
-	err := copied.AssignProperties_To_ApiRelease_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ApiRelease_Spec
+		err = actual.AssignProperties_From_ApiRelease_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ApiRelease_Spec
-	err = actual.AssignProperties_From_ApiRelease_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ApiRelease_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -458,29 +382,23 @@ func Test_ApiRelease_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T)
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiRelease_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiRelease_Spec, ApiRelease_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiRelease_Spec)
 }
 
 // RunJSONSerializationTestForApiRelease_Spec runs a test to see if a specific instance of ApiRelease_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiRelease_Spec(subject ApiRelease_Spec) string {
+func RunJSONSerializationTestForApiRelease_Spec(t *rapid.T) {
+	subject := ApiRelease_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiRelease_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -489,44 +407,30 @@ func RunJSONSerializationTestForApiRelease_Spec(subject ApiRelease_Spec) string 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiRelease_Spec instances for property testing - lazily instantiated by ApiRelease_SpecGenerator()
-var apiRelease_SpecGenerator gopter.Gen
+var apiRelease_SpecGenerator *rapid.Generator[ApiRelease_Spec]
 
 // ApiRelease_SpecGenerator returns a generator of ApiRelease_Spec instances for property testing.
-// We first initialize apiRelease_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ApiRelease_SpecGenerator() gopter.Gen {
+func ApiRelease_SpecGenerator() *rapid.Generator[ApiRelease_Spec] {
 	if apiRelease_SpecGenerator != nil {
 		return apiRelease_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiRelease_Spec(generators)
-	apiRelease_SpecGenerator = gen.Struct(reflect.TypeOf(ApiRelease_Spec{}), generators)
+	azureName := rapid.String()
+	notes := rapid.Ptr(rapid.String(), true)
+	operatorSpec := rapid.Ptr(ApiReleaseOperatorSpecGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiRelease_Spec(generators)
-	AddRelatedPropertyGeneratorsForApiRelease_Spec(generators)
-	apiRelease_SpecGenerator = gen.Struct(reflect.TypeOf(ApiRelease_Spec{}), generators)
+	apiRelease_SpecGenerator = rapid.Custom(func(t *rapid.T) ApiRelease_Spec {
+		var result ApiRelease_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.Notes = notes.Draw(t, "Notes")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		return result
+	})
 
 	return apiRelease_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForApiRelease_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForApiRelease_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["Notes"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForApiRelease_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForApiRelease_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(ApiReleaseOperatorSpecGenerator())
 }

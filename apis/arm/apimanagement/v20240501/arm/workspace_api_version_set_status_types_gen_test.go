@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ApiVersionSetContractProperties_STATUS_WhenSerializedToJson_Deserializ
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiVersionSetContractProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiVersionSetContractProperties_STATUS, ApiVersionSetContractProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiVersionSetContractProperties_STATUS)
 }
 
 // RunJSONSerializationTestForApiVersionSetContractProperties_STATUS runs a test to see if a specific instance of ApiVersionSetContractProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiVersionSetContractProperties_STATUS(subject ApiVersionSetContractProperties_STATUS) string {
+func RunJSONSerializationTestForApiVersionSetContractProperties_STATUS(t *rapid.T) {
+	subject := ApiVersionSetContractProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiVersionSetContractProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,36 +45,34 @@ func RunJSONSerializationTestForApiVersionSetContractProperties_STATUS(subject A
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiVersionSetContractProperties_STATUS instances for property testing - lazily instantiated by
 // ApiVersionSetContractProperties_STATUSGenerator()
-var apiVersionSetContractProperties_STATUSGenerator gopter.Gen
+var apiVersionSetContractProperties_STATUSGenerator *rapid.Generator[ApiVersionSetContractProperties_STATUS]
 
 // ApiVersionSetContractProperties_STATUSGenerator returns a generator of ApiVersionSetContractProperties_STATUS instances for property testing.
-func ApiVersionSetContractProperties_STATUSGenerator() gopter.Gen {
+func ApiVersionSetContractProperties_STATUSGenerator() *rapid.Generator[ApiVersionSetContractProperties_STATUS] {
 	if apiVersionSetContractProperties_STATUSGenerator != nil {
 		return apiVersionSetContractProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiVersionSetContractProperties_STATUS(generators)
-	apiVersionSetContractProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(ApiVersionSetContractProperties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	versioningScheme := rapid.Ptr(rapid.SampledFrom([]ApiVersionSetContractProperties_VersioningScheme_STATUS{ApiVersionSetContractProperties_VersioningScheme_STATUS_Header, ApiVersionSetContractProperties_VersioningScheme_STATUS_Query, ApiVersionSetContractProperties_VersioningScheme_STATUS_Segment}), true)
+
+	apiVersionSetContractProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) ApiVersionSetContractProperties_STATUS {
+		var result ApiVersionSetContractProperties_STATUS
+		result.Description = ptrString.Draw(t, "Description")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.VersionHeaderName = ptrString.Draw(t, "VersionHeaderName")
+		result.VersionQueryName = ptrString.Draw(t, "VersionQueryName")
+		result.VersioningScheme = versioningScheme.Draw(t, "VersioningScheme")
+		return result
+	})
 
 	return apiVersionSetContractProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForApiVersionSetContractProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForApiVersionSetContractProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["DisplayName"] = gen.PtrOf(gen.AlphaString())
-	gens["VersionHeaderName"] = gen.PtrOf(gen.AlphaString())
-	gens["VersionQueryName"] = gen.PtrOf(gen.AlphaString())
-	gens["VersioningScheme"] = gen.PtrOf(gen.OneConstOf(ApiVersionSetContractProperties_VersioningScheme_STATUS_Header, ApiVersionSetContractProperties_VersioningScheme_STATUS_Query, ApiVersionSetContractProperties_VersioningScheme_STATUS_Segment))
 }
 
 func Test_WorkspaceApiVersionSet_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -94,29 +82,23 @@ func Test_WorkspaceApiVersionSet_STATUS_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceApiVersionSet_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceApiVersionSet_STATUS, WorkspaceApiVersionSet_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceApiVersionSet_STATUS)
 }
 
 // RunJSONSerializationTestForWorkspaceApiVersionSet_STATUS runs a test to see if a specific instance of WorkspaceApiVersionSet_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceApiVersionSet_STATUS(subject WorkspaceApiVersionSet_STATUS) string {
+func RunJSONSerializationTestForWorkspaceApiVersionSet_STATUS(t *rapid.T) {
+	subject := WorkspaceApiVersionSet_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceApiVersionSet_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -125,46 +107,31 @@ func RunJSONSerializationTestForWorkspaceApiVersionSet_STATUS(subject WorkspaceA
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceApiVersionSet_STATUS instances for property testing - lazily instantiated by
 // WorkspaceApiVersionSet_STATUSGenerator()
-var workspaceApiVersionSet_STATUSGenerator gopter.Gen
+var workspaceApiVersionSet_STATUSGenerator *rapid.Generator[WorkspaceApiVersionSet_STATUS]
 
 // WorkspaceApiVersionSet_STATUSGenerator returns a generator of WorkspaceApiVersionSet_STATUS instances for property testing.
-// We first initialize workspaceApiVersionSet_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkspaceApiVersionSet_STATUSGenerator() gopter.Gen {
+func WorkspaceApiVersionSet_STATUSGenerator() *rapid.Generator[WorkspaceApiVersionSet_STATUS] {
 	if workspaceApiVersionSet_STATUSGenerator != nil {
 		return workspaceApiVersionSet_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceApiVersionSet_STATUS(generators)
-	workspaceApiVersionSet_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkspaceApiVersionSet_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(ApiVersionSetContractProperties_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceApiVersionSet_STATUS(generators)
-	AddRelatedPropertyGeneratorsForWorkspaceApiVersionSet_STATUS(generators)
-	workspaceApiVersionSet_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkspaceApiVersionSet_STATUS{}), generators)
+	workspaceApiVersionSet_STATUSGenerator = rapid.Custom(func(t *rapid.T) WorkspaceApiVersionSet_STATUS {
+		var result WorkspaceApiVersionSet_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return workspaceApiVersionSet_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkspaceApiVersionSet_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceApiVersionSet_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceApiVersionSet_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceApiVersionSet_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(ApiVersionSetContractProperties_STATUSGenerator())
 }

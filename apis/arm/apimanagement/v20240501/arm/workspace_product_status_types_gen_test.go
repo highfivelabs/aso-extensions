@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ProductContractProperties_STATUS_WhenSerializedToJson_DeserializesAsEq
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ProductContractProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForProductContractProperties_STATUS, ProductContractProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForProductContractProperties_STATUS)
 }
 
 // RunJSONSerializationTestForProductContractProperties_STATUS runs a test to see if a specific instance of ProductContractProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForProductContractProperties_STATUS(subject ProductContractProperties_STATUS) string {
+func RunJSONSerializationTestForProductContractProperties_STATUS(t *rapid.T) {
+	subject := ProductContractProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ProductContractProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,38 +45,38 @@ func RunJSONSerializationTestForProductContractProperties_STATUS(subject Product
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ProductContractProperties_STATUS instances for property testing - lazily instantiated by
 // ProductContractProperties_STATUSGenerator()
-var productContractProperties_STATUSGenerator gopter.Gen
+var productContractProperties_STATUSGenerator *rapid.Generator[ProductContractProperties_STATUS]
 
 // ProductContractProperties_STATUSGenerator returns a generator of ProductContractProperties_STATUS instances for property testing.
-func ProductContractProperties_STATUSGenerator() gopter.Gen {
+func ProductContractProperties_STATUSGenerator() *rapid.Generator[ProductContractProperties_STATUS] {
 	if productContractProperties_STATUSGenerator != nil {
 		return productContractProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForProductContractProperties_STATUS(generators)
-	productContractProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(ProductContractProperties_STATUS{}), generators)
+	ptrBool := rapid.Ptr(rapid.Bool(), true)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	state := rapid.Ptr(rapid.SampledFrom([]ProductContractProperties_State_STATUS{ProductContractProperties_State_STATUS_NotPublished, ProductContractProperties_State_STATUS_Published}), true)
+	subscriptionsLimit := rapid.Ptr(rapid.Int(), true)
+
+	productContractProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) ProductContractProperties_STATUS {
+		var result ProductContractProperties_STATUS
+		result.ApprovalRequired = ptrBool.Draw(t, "ApprovalRequired")
+		result.Description = ptrString.Draw(t, "Description")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.State = state.Draw(t, "State")
+		result.SubscriptionRequired = ptrBool.Draw(t, "SubscriptionRequired")
+		result.SubscriptionsLimit = subscriptionsLimit.Draw(t, "SubscriptionsLimit")
+		result.Terms = ptrString.Draw(t, "Terms")
+		return result
+	})
 
 	return productContractProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForProductContractProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForProductContractProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["ApprovalRequired"] = gen.PtrOf(gen.Bool())
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["DisplayName"] = gen.PtrOf(gen.AlphaString())
-	gens["State"] = gen.PtrOf(gen.OneConstOf(ProductContractProperties_State_STATUS_NotPublished, ProductContractProperties_State_STATUS_Published))
-	gens["SubscriptionRequired"] = gen.PtrOf(gen.Bool())
-	gens["SubscriptionsLimit"] = gen.PtrOf(gen.Int())
-	gens["Terms"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_WorkspaceProduct_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -96,29 +86,23 @@ func Test_WorkspaceProduct_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceProduct_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceProduct_STATUS, WorkspaceProduct_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceProduct_STATUS)
 }
 
 // RunJSONSerializationTestForWorkspaceProduct_STATUS runs a test to see if a specific instance of WorkspaceProduct_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceProduct_STATUS(subject WorkspaceProduct_STATUS) string {
+func RunJSONSerializationTestForWorkspaceProduct_STATUS(t *rapid.T) {
+	subject := WorkspaceProduct_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceProduct_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -127,46 +111,31 @@ func RunJSONSerializationTestForWorkspaceProduct_STATUS(subject WorkspaceProduct
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceProduct_STATUS instances for property testing - lazily instantiated by
 // WorkspaceProduct_STATUSGenerator()
-var workspaceProduct_STATUSGenerator gopter.Gen
+var workspaceProduct_STATUSGenerator *rapid.Generator[WorkspaceProduct_STATUS]
 
 // WorkspaceProduct_STATUSGenerator returns a generator of WorkspaceProduct_STATUS instances for property testing.
-// We first initialize workspaceProduct_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkspaceProduct_STATUSGenerator() gopter.Gen {
+func WorkspaceProduct_STATUSGenerator() *rapid.Generator[WorkspaceProduct_STATUS] {
 	if workspaceProduct_STATUSGenerator != nil {
 		return workspaceProduct_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceProduct_STATUS(generators)
-	workspaceProduct_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkspaceProduct_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(ProductContractProperties_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceProduct_STATUS(generators)
-	AddRelatedPropertyGeneratorsForWorkspaceProduct_STATUS(generators)
-	workspaceProduct_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkspaceProduct_STATUS{}), generators)
+	workspaceProduct_STATUSGenerator = rapid.Custom(func(t *rapid.T) WorkspaceProduct_STATUS {
+		var result WorkspaceProduct_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return workspaceProduct_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkspaceProduct_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceProduct_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceProduct_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceProduct_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(ProductContractProperties_STATUSGenerator())
 }

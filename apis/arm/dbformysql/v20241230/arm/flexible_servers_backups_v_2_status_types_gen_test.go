@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_FlexibleServersBackupsV2_STATUS_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of FlexibleServersBackupsV2_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForFlexibleServersBackupsV2_STATUS, FlexibleServersBackupsV2_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForFlexibleServersBackupsV2_STATUS)
 }
 
 // RunJSONSerializationTestForFlexibleServersBackupsV2_STATUS runs a test to see if a specific instance of FlexibleServersBackupsV2_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForFlexibleServersBackupsV2_STATUS(subject FlexibleServersBackupsV2_STATUS) string {
+func RunJSONSerializationTestForFlexibleServersBackupsV2_STATUS(t *rapid.T) {
+	subject := FlexibleServersBackupsV2_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual FlexibleServersBackupsV2_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,49 +45,35 @@ func RunJSONSerializationTestForFlexibleServersBackupsV2_STATUS(subject Flexible
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of FlexibleServersBackupsV2_STATUS instances for property testing - lazily instantiated by
 // FlexibleServersBackupsV2_STATUSGenerator()
-var flexibleServersBackupsV2_STATUSGenerator gopter.Gen
+var flexibleServersBackupsV2_STATUSGenerator *rapid.Generator[FlexibleServersBackupsV2_STATUS]
 
 // FlexibleServersBackupsV2_STATUSGenerator returns a generator of FlexibleServersBackupsV2_STATUS instances for property testing.
-// We first initialize flexibleServersBackupsV2_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func FlexibleServersBackupsV2_STATUSGenerator() gopter.Gen {
+func FlexibleServersBackupsV2_STATUSGenerator() *rapid.Generator[FlexibleServersBackupsV2_STATUS] {
 	if flexibleServersBackupsV2_STATUSGenerator != nil {
 		return flexibleServersBackupsV2_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFlexibleServersBackupsV2_STATUS(generators)
-	flexibleServersBackupsV2_STATUSGenerator = gen.Struct(reflect.TypeOf(FlexibleServersBackupsV2_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(ServerBackupPropertiesV2_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFlexibleServersBackupsV2_STATUS(generators)
-	AddRelatedPropertyGeneratorsForFlexibleServersBackupsV2_STATUS(generators)
-	flexibleServersBackupsV2_STATUSGenerator = gen.Struct(reflect.TypeOf(FlexibleServersBackupsV2_STATUS{}), generators)
+	flexibleServersBackupsV2_STATUSGenerator = rapid.Custom(func(t *rapid.T) FlexibleServersBackupsV2_STATUS {
+		var result FlexibleServersBackupsV2_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return flexibleServersBackupsV2_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForFlexibleServersBackupsV2_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForFlexibleServersBackupsV2_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForFlexibleServersBackupsV2_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForFlexibleServersBackupsV2_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(ServerBackupPropertiesV2_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }
 
 func Test_ServerBackupPropertiesV2_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -107,29 +83,23 @@ func Test_ServerBackupPropertiesV2_STATUS_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServerBackupPropertiesV2_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServerBackupPropertiesV2_STATUS, ServerBackupPropertiesV2_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServerBackupPropertiesV2_STATUS)
 }
 
 // RunJSONSerializationTestForServerBackupPropertiesV2_STATUS runs a test to see if a specific instance of ServerBackupPropertiesV2_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForServerBackupPropertiesV2_STATUS(subject ServerBackupPropertiesV2_STATUS) string {
+func RunJSONSerializationTestForServerBackupPropertiesV2_STATUS(t *rapid.T) {
+	subject := ServerBackupPropertiesV2_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServerBackupPropertiesV2_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -138,39 +108,33 @@ func RunJSONSerializationTestForServerBackupPropertiesV2_STATUS(subject ServerBa
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServerBackupPropertiesV2_STATUS instances for property testing - lazily instantiated by
 // ServerBackupPropertiesV2_STATUSGenerator()
-var serverBackupPropertiesV2_STATUSGenerator gopter.Gen
+var serverBackupPropertiesV2_STATUSGenerator *rapid.Generator[ServerBackupPropertiesV2_STATUS]
 
 // ServerBackupPropertiesV2_STATUSGenerator returns a generator of ServerBackupPropertiesV2_STATUS instances for property testing.
-func ServerBackupPropertiesV2_STATUSGenerator() gopter.Gen {
+func ServerBackupPropertiesV2_STATUSGenerator() *rapid.Generator[ServerBackupPropertiesV2_STATUS] {
 	if serverBackupPropertiesV2_STATUSGenerator != nil {
 		return serverBackupPropertiesV2_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerBackupPropertiesV2_STATUS(generators)
-	serverBackupPropertiesV2_STATUSGenerator = gen.Struct(reflect.TypeOf(ServerBackupPropertiesV2_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	backupType := rapid.Ptr(rapid.SampledFrom([]BackupType_STATUS{BackupType_STATUS_FULL}), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Creating, ProvisioningState_STATUS_Deleting, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_Succeeded}), true)
+
+	serverBackupPropertiesV2_STATUSGenerator = rapid.Custom(func(t *rapid.T) ServerBackupPropertiesV2_STATUS {
+		var result ServerBackupPropertiesV2_STATUS
+		result.BackupNameV2 = ptrString.Draw(t, "BackupNameV2")
+		result.BackupType = backupType.Draw(t, "BackupType")
+		result.CompletedTime = ptrString.Draw(t, "CompletedTime")
+		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
+		result.Source = ptrString.Draw(t, "Source")
+		return result
+	})
 
 	return serverBackupPropertiesV2_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServerBackupPropertiesV2_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServerBackupPropertiesV2_STATUS(gens map[string]gopter.Gen) {
-	gens["BackupNameV2"] = gen.PtrOf(gen.AlphaString())
-	gens["BackupType"] = gen.PtrOf(gen.OneConstOf(BackupType_STATUS_FULL))
-	gens["CompletedTime"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		ProvisioningState_STATUS_Canceled,
-		ProvisioningState_STATUS_Creating,
-		ProvisioningState_STATUS_Deleting,
-		ProvisioningState_STATUS_Failed,
-		ProvisioningState_STATUS_Succeeded))
-	gens["Source"] = gen.PtrOf(gen.AlphaString())
 }

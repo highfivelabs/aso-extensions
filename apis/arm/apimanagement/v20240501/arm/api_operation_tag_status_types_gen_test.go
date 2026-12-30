@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ApiOperationTag_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiOperationTag_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiOperationTag_STATUS, ApiOperationTag_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiOperationTag_STATUS)
 }
 
 // RunJSONSerializationTestForApiOperationTag_STATUS runs a test to see if a specific instance of ApiOperationTag_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiOperationTag_STATUS(subject ApiOperationTag_STATUS) string {
+func RunJSONSerializationTestForApiOperationTag_STATUS(t *rapid.T) {
+	subject := ApiOperationTag_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiOperationTag_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,48 +45,33 @@ func RunJSONSerializationTestForApiOperationTag_STATUS(subject ApiOperationTag_S
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiOperationTag_STATUS instances for property testing - lazily instantiated by
 // ApiOperationTag_STATUSGenerator()
-var apiOperationTag_STATUSGenerator gopter.Gen
+var apiOperationTag_STATUSGenerator *rapid.Generator[ApiOperationTag_STATUS]
 
 // ApiOperationTag_STATUSGenerator returns a generator of ApiOperationTag_STATUS instances for property testing.
-// We first initialize apiOperationTag_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ApiOperationTag_STATUSGenerator() gopter.Gen {
+func ApiOperationTag_STATUSGenerator() *rapid.Generator[ApiOperationTag_STATUS] {
 	if apiOperationTag_STATUSGenerator != nil {
 		return apiOperationTag_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiOperationTag_STATUS(generators)
-	apiOperationTag_STATUSGenerator = gen.Struct(reflect.TypeOf(ApiOperationTag_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(TagContractProperties_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiOperationTag_STATUS(generators)
-	AddRelatedPropertyGeneratorsForApiOperationTag_STATUS(generators)
-	apiOperationTag_STATUSGenerator = gen.Struct(reflect.TypeOf(ApiOperationTag_STATUS{}), generators)
+	apiOperationTag_STATUSGenerator = rapid.Custom(func(t *rapid.T) ApiOperationTag_STATUS {
+		var result ApiOperationTag_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return apiOperationTag_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForApiOperationTag_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForApiOperationTag_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForApiOperationTag_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForApiOperationTag_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(TagContractProperties_STATUSGenerator())
 }
 
 func Test_TagContractProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -106,29 +81,23 @@ func Test_TagContractProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TagContractProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTagContractProperties_STATUS, TagContractProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTagContractProperties_STATUS)
 }
 
 // RunJSONSerializationTestForTagContractProperties_STATUS runs a test to see if a specific instance of TagContractProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForTagContractProperties_STATUS(subject TagContractProperties_STATUS) string {
+func RunJSONSerializationTestForTagContractProperties_STATUS(t *rapid.T) {
+	subject := TagContractProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TagContractProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -137,30 +106,27 @@ func RunJSONSerializationTestForTagContractProperties_STATUS(subject TagContract
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TagContractProperties_STATUS instances for property testing - lazily instantiated by
 // TagContractProperties_STATUSGenerator()
-var tagContractProperties_STATUSGenerator gopter.Gen
+var tagContractProperties_STATUSGenerator *rapid.Generator[TagContractProperties_STATUS]
 
 // TagContractProperties_STATUSGenerator returns a generator of TagContractProperties_STATUS instances for property testing.
-func TagContractProperties_STATUSGenerator() gopter.Gen {
+func TagContractProperties_STATUSGenerator() *rapid.Generator[TagContractProperties_STATUS] {
 	if tagContractProperties_STATUSGenerator != nil {
 		return tagContractProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTagContractProperties_STATUS(generators)
-	tagContractProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(TagContractProperties_STATUS{}), generators)
+	displayName := rapid.Ptr(rapid.String(), true)
+
+	tagContractProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) TagContractProperties_STATUS {
+		var result TagContractProperties_STATUS
+		result.DisplayName = displayName.Draw(t, "DisplayName")
+		return result
+	})
 
 	return tagContractProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForTagContractProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForTagContractProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["DisplayName"] = gen.PtrOf(gen.AlphaString())
 }

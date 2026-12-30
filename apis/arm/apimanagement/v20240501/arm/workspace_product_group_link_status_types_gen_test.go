@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_WorkspaceProductGroupLink_STATUS_WhenSerializedToJson_DeserializesAsEq
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceProductGroupLink_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceProductGroupLink_STATUS, WorkspaceProductGroupLink_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceProductGroupLink_STATUS)
 }
 
 // RunJSONSerializationTestForWorkspaceProductGroupLink_STATUS runs a test to see if a specific instance of WorkspaceProductGroupLink_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceProductGroupLink_STATUS(subject WorkspaceProductGroupLink_STATUS) string {
+func RunJSONSerializationTestForWorkspaceProductGroupLink_STATUS(t *rapid.T) {
+	subject := WorkspaceProductGroupLink_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceProductGroupLink_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,46 +45,31 @@ func RunJSONSerializationTestForWorkspaceProductGroupLink_STATUS(subject Workspa
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceProductGroupLink_STATUS instances for property testing - lazily instantiated by
 // WorkspaceProductGroupLink_STATUSGenerator()
-var workspaceProductGroupLink_STATUSGenerator gopter.Gen
+var workspaceProductGroupLink_STATUSGenerator *rapid.Generator[WorkspaceProductGroupLink_STATUS]
 
 // WorkspaceProductGroupLink_STATUSGenerator returns a generator of WorkspaceProductGroupLink_STATUS instances for property testing.
-// We first initialize workspaceProductGroupLink_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkspaceProductGroupLink_STATUSGenerator() gopter.Gen {
+func WorkspaceProductGroupLink_STATUSGenerator() *rapid.Generator[WorkspaceProductGroupLink_STATUS] {
 	if workspaceProductGroupLink_STATUSGenerator != nil {
 		return workspaceProductGroupLink_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceProductGroupLink_STATUS(generators)
-	workspaceProductGroupLink_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkspaceProductGroupLink_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(ProductGroupLinkContractProperties_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceProductGroupLink_STATUS(generators)
-	AddRelatedPropertyGeneratorsForWorkspaceProductGroupLink_STATUS(generators)
-	workspaceProductGroupLink_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkspaceProductGroupLink_STATUS{}), generators)
+	workspaceProductGroupLink_STATUSGenerator = rapid.Custom(func(t *rapid.T) WorkspaceProductGroupLink_STATUS {
+		var result WorkspaceProductGroupLink_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return workspaceProductGroupLink_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkspaceProductGroupLink_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceProductGroupLink_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceProductGroupLink_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceProductGroupLink_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(ProductGroupLinkContractProperties_STATUSGenerator())
 }

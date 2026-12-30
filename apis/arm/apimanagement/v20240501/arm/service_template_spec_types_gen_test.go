@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_EmailTemplateParametersContractProperties_WhenSerializedToJson_Deseria
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of EmailTemplateParametersContractProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForEmailTemplateParametersContractProperties, EmailTemplateParametersContractPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForEmailTemplateParametersContractProperties)
 }
 
 // RunJSONSerializationTestForEmailTemplateParametersContractProperties runs a test to see if a specific instance of EmailTemplateParametersContractProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForEmailTemplateParametersContractProperties(subject EmailTemplateParametersContractProperties) string {
+func RunJSONSerializationTestForEmailTemplateParametersContractProperties(t *rapid.T) {
+	subject := EmailTemplateParametersContractPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual EmailTemplateParametersContractProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,34 +45,31 @@ func RunJSONSerializationTestForEmailTemplateParametersContractProperties(subjec
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of EmailTemplateParametersContractProperties instances for property testing - lazily instantiated by
 // EmailTemplateParametersContractPropertiesGenerator()
-var emailTemplateParametersContractPropertiesGenerator gopter.Gen
+var emailTemplateParametersContractPropertiesGenerator *rapid.Generator[EmailTemplateParametersContractProperties]
 
 // EmailTemplateParametersContractPropertiesGenerator returns a generator of EmailTemplateParametersContractProperties instances for property testing.
-func EmailTemplateParametersContractPropertiesGenerator() gopter.Gen {
+func EmailTemplateParametersContractPropertiesGenerator() *rapid.Generator[EmailTemplateParametersContractProperties] {
 	if emailTemplateParametersContractPropertiesGenerator != nil {
 		return emailTemplateParametersContractPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForEmailTemplateParametersContractProperties(generators)
-	emailTemplateParametersContractPropertiesGenerator = gen.Struct(reflect.TypeOf(EmailTemplateParametersContractProperties{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	emailTemplateParametersContractPropertiesGenerator = rapid.Custom(func(t *rapid.T) EmailTemplateParametersContractProperties {
+		var result EmailTemplateParametersContractProperties
+		result.Description = ptrString.Draw(t, "Description")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Title = ptrString.Draw(t, "Title")
+		return result
+	})
 
 	return emailTemplateParametersContractPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForEmailTemplateParametersContractProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForEmailTemplateParametersContractProperties(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Title"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_EmailTemplateUpdateParameterProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -92,29 +79,23 @@ func Test_EmailTemplateUpdateParameterProperties_WhenSerializedToJson_Deserializ
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of EmailTemplateUpdateParameterProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForEmailTemplateUpdateParameterProperties, EmailTemplateUpdateParameterPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForEmailTemplateUpdateParameterProperties)
 }
 
 // RunJSONSerializationTestForEmailTemplateUpdateParameterProperties runs a test to see if a specific instance of EmailTemplateUpdateParameterProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForEmailTemplateUpdateParameterProperties(subject EmailTemplateUpdateParameterProperties) string {
+func RunJSONSerializationTestForEmailTemplateUpdateParameterProperties(t *rapid.T) {
+	subject := EmailTemplateUpdateParameterPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual EmailTemplateUpdateParameterProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -123,49 +104,34 @@ func RunJSONSerializationTestForEmailTemplateUpdateParameterProperties(subject E
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of EmailTemplateUpdateParameterProperties instances for property testing - lazily instantiated by
 // EmailTemplateUpdateParameterPropertiesGenerator()
-var emailTemplateUpdateParameterPropertiesGenerator gopter.Gen
+var emailTemplateUpdateParameterPropertiesGenerator *rapid.Generator[EmailTemplateUpdateParameterProperties]
 
 // EmailTemplateUpdateParameterPropertiesGenerator returns a generator of EmailTemplateUpdateParameterProperties instances for property testing.
-// We first initialize emailTemplateUpdateParameterPropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func EmailTemplateUpdateParameterPropertiesGenerator() gopter.Gen {
+func EmailTemplateUpdateParameterPropertiesGenerator() *rapid.Generator[EmailTemplateUpdateParameterProperties] {
 	if emailTemplateUpdateParameterPropertiesGenerator != nil {
 		return emailTemplateUpdateParameterPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForEmailTemplateUpdateParameterProperties(generators)
-	emailTemplateUpdateParameterPropertiesGenerator = gen.Struct(reflect.TypeOf(EmailTemplateUpdateParameterProperties{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	parameters := rapid.SliceOf(EmailTemplateParametersContractPropertiesGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForEmailTemplateUpdateParameterProperties(generators)
-	AddRelatedPropertyGeneratorsForEmailTemplateUpdateParameterProperties(generators)
-	emailTemplateUpdateParameterPropertiesGenerator = gen.Struct(reflect.TypeOf(EmailTemplateUpdateParameterProperties{}), generators)
+	emailTemplateUpdateParameterPropertiesGenerator = rapid.Custom(func(t *rapid.T) EmailTemplateUpdateParameterProperties {
+		var result EmailTemplateUpdateParameterProperties
+		result.Body = ptrString.Draw(t, "Body")
+		result.Description = ptrString.Draw(t, "Description")
+		result.Parameters = parameters.Draw(t, "Parameters")
+		result.Subject = ptrString.Draw(t, "Subject")
+		result.Title = ptrString.Draw(t, "Title")
+		return result
+	})
 
 	return emailTemplateUpdateParameterPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForEmailTemplateUpdateParameterProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForEmailTemplateUpdateParameterProperties(gens map[string]gopter.Gen) {
-	gens["Body"] = gen.PtrOf(gen.AlphaString())
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["Subject"] = gen.PtrOf(gen.AlphaString())
-	gens["Title"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForEmailTemplateUpdateParameterProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForEmailTemplateUpdateParameterProperties(gens map[string]gopter.Gen) {
-	gens["Parameters"] = gen.SliceOf(EmailTemplateParametersContractPropertiesGenerator())
 }
 
 func Test_ServiceTemplate_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -175,29 +141,23 @@ func Test_ServiceTemplate_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceTemplate_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceTemplate_Spec, ServiceTemplate_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceTemplate_Spec)
 }
 
 // RunJSONSerializationTestForServiceTemplate_Spec runs a test to see if a specific instance of ServiceTemplate_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceTemplate_Spec(subject ServiceTemplate_Spec) string {
+func RunJSONSerializationTestForServiceTemplate_Spec(t *rapid.T) {
+	subject := ServiceTemplate_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceTemplate_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -206,44 +166,29 @@ func RunJSONSerializationTestForServiceTemplate_Spec(subject ServiceTemplate_Spe
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceTemplate_Spec instances for property testing - lazily instantiated by
 // ServiceTemplate_SpecGenerator()
-var serviceTemplate_SpecGenerator gopter.Gen
+var serviceTemplate_SpecGenerator *rapid.Generator[ServiceTemplate_Spec]
 
 // ServiceTemplate_SpecGenerator returns a generator of ServiceTemplate_Spec instances for property testing.
-// We first initialize serviceTemplate_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServiceTemplate_SpecGenerator() gopter.Gen {
+func ServiceTemplate_SpecGenerator() *rapid.Generator[ServiceTemplate_Spec] {
 	if serviceTemplate_SpecGenerator != nil {
 		return serviceTemplate_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceTemplate_Spec(generators)
-	serviceTemplate_SpecGenerator = gen.Struct(reflect.TypeOf(ServiceTemplate_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(EmailTemplateUpdateParameterPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceTemplate_Spec(generators)
-	AddRelatedPropertyGeneratorsForServiceTemplate_Spec(generators)
-	serviceTemplate_SpecGenerator = gen.Struct(reflect.TypeOf(ServiceTemplate_Spec{}), generators)
+	serviceTemplate_SpecGenerator = rapid.Custom(func(t *rapid.T) ServiceTemplate_Spec {
+		var result ServiceTemplate_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return serviceTemplate_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServiceTemplate_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServiceTemplate_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForServiceTemplate_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServiceTemplate_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(EmailTemplateUpdateParameterPropertiesGenerator())
 }

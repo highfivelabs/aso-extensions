@@ -398,7 +398,7 @@ func ChangeDataCaptureDestinationProperties_STATUSGenerator() *rapid.Generator[C
 	desiredState := rapid.Ptr(rapid.SampledFrom([]ChangeDataCaptureDesiredState_STATUS{ChangeDataCaptureDesiredState_STATUS_Disabled, ChangeDataCaptureDesiredState_STATUS_Enabled}), true)
 	destination := rapid.Ptr(ChangeDataCaptureDestinationDetails_STATUSGenerator(), true)
 	effectiveState := rapid.Ptr(rapid.SampledFrom([]ChangeDataCaptureDestinationEffectiveState_STATUS{ChangeDataCaptureDestinationEffectiveState_STATUS_Degraded, ChangeDataCaptureDestinationEffectiveState_STATUS_Disabled, ChangeDataCaptureDestinationEffectiveState_STATUS_Disabling, ChangeDataCaptureDestinationEffectiveState_STATUS_Enabled, ChangeDataCaptureDestinationEffectiveState_STATUS_Enabling, ChangeDataCaptureDestinationEffectiveState_STATUS_Failed, ChangeDataCaptureDestinationEffectiveState_STATUS_WaitingForIdentity}), true)
-	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_InProgress, ProvisioningState_STATUS_Provisioning, ProvisioningState_STATUS_Succeeded}), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_InProgress, ProvisioningState_STATUS_Provisioning, ProvisioningState_STATUS_Succeeded, ProvisioningState_STATUS_Updating}), true)
 	status := rapid.Ptr(ChangeDataCaptureStatus_STATUSGenerator(), true)
 
 	changeDataCaptureDestinationProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) ChangeDataCaptureDestinationProperties_STATUS {

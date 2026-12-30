@@ -171,9 +171,6 @@ func ClustersPool_STATUSGenerator() *rapid.Generator[ClustersPool_STATUS] {
 	ptrString := rapid.Ptr(rapid.String(), true)
 	properties := rapid.Ptr(PoolProperties_STATUSGenerator(), true)
 	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
-	tags := rapid.MapOf(
-		rapid.String(),
-		rapid.String())
 
 	clustersPool_STATUSGenerator = rapid.Custom(func(t *rapid.T) ClustersPool_STATUS {
 		var result ClustersPool_STATUS
@@ -181,7 +178,6 @@ func ClustersPool_STATUSGenerator() *rapid.Generator[ClustersPool_STATUS] {
 		result.Name = ptrString.Draw(t, "Name")
 		result.Properties = properties.Draw(t, "Properties")
 		result.SystemData = systemData.Draw(t, "SystemData")
-		result.Tags = tags.Draw(t, "Tags")
 		result.Type = ptrString.Draw(t, "Type")
 		return result
 	})
@@ -237,9 +233,6 @@ func ClustersPool_SpecGenerator() *rapid.Generator[ClustersPool_Spec] {
 	genString := rapid.String()
 	operatorSpec := rapid.Ptr(ClustersPoolOperatorSpecGenerator(), true)
 	properties := rapid.Ptr(PoolPropertiesGenerator(), true)
-	tags := rapid.MapOf(
-		rapid.String(),
-		rapid.String())
 
 	clustersPool_SpecGenerator = rapid.Custom(func(t *rapid.T) ClustersPool_Spec {
 		var result ClustersPool_Spec
@@ -247,7 +240,6 @@ func ClustersPool_SpecGenerator() *rapid.Generator[ClustersPool_Spec] {
 		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
 		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
 		result.Properties = properties.Draw(t, "Properties")
-		result.Tags = tags.Draw(t, "Tags")
 		return result
 	})
 

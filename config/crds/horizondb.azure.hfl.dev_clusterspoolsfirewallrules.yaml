@@ -61,9 +61,9 @@ spec:
                 description: |-
                   AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
                   doesn't have to be.
-                maxLength: 128
+                maxLength: 80
                 minLength: 1
-                pattern: ^[a-zA-Z0-9][-a-zA-Z0-9]*[a-zA-Z0-9]$
+                pattern: ^[a-zA-Z0-9](?:[a-zA-Z0-9_.-]{0,78}[a-zA-Z0-9_])?$
                 type: string
               operatorSpec:
                 description: |-

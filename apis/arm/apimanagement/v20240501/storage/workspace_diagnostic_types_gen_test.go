@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_WorkspaceDiagnostic_WhenSerializedToJson_DeserializesAsEqual(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceDiagnostic via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceDiagnostic, WorkspaceDiagnosticGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceDiagnostic)
 }
 
 // RunJSONSerializationTestForWorkspaceDiagnostic runs a test to see if a specific instance of WorkspaceDiagnostic round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceDiagnostic(subject WorkspaceDiagnostic) string {
+func RunJSONSerializationTestForWorkspaceDiagnostic(t *rapid.T) {
+	subject := WorkspaceDiagnosticGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceDiagnostic
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,33 +45,31 @@ func RunJSONSerializationTestForWorkspaceDiagnostic(subject WorkspaceDiagnostic)
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceDiagnostic instances for property testing - lazily instantiated by
 // WorkspaceDiagnosticGenerator()
-var workspaceDiagnosticGenerator gopter.Gen
+var workspaceDiagnosticGenerator *rapid.Generator[WorkspaceDiagnostic]
 
 // WorkspaceDiagnosticGenerator returns a generator of WorkspaceDiagnostic instances for property testing.
-func WorkspaceDiagnosticGenerator() gopter.Gen {
+func WorkspaceDiagnosticGenerator() *rapid.Generator[WorkspaceDiagnostic] {
 	if workspaceDiagnosticGenerator != nil {
 		return workspaceDiagnosticGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForWorkspaceDiagnostic(generators)
-	workspaceDiagnosticGenerator = gen.Struct(reflect.TypeOf(WorkspaceDiagnostic{}), generators)
+	spec := WorkspaceDiagnostic_SpecGenerator()
+	status := WorkspaceDiagnostic_STATUSGenerator()
+
+	workspaceDiagnosticGenerator = rapid.Custom(func(t *rapid.T) WorkspaceDiagnostic {
+		var result WorkspaceDiagnostic
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return workspaceDiagnosticGenerator
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceDiagnostic is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceDiagnostic(gens map[string]gopter.Gen) {
-	gens["Spec"] = WorkspaceDiagnostic_SpecGenerator()
-	gens["Status"] = WorkspaceDiagnostic_STATUSGenerator()
 }
 
 func Test_WorkspaceDiagnosticOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -91,29 +79,23 @@ func Test_WorkspaceDiagnosticOperatorSpec_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceDiagnosticOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceDiagnosticOperatorSpec, WorkspaceDiagnosticOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceDiagnosticOperatorSpec)
 }
 
 // RunJSONSerializationTestForWorkspaceDiagnosticOperatorSpec runs a test to see if a specific instance of WorkspaceDiagnosticOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceDiagnosticOperatorSpec(subject WorkspaceDiagnosticOperatorSpec) string {
+func RunJSONSerializationTestForWorkspaceDiagnosticOperatorSpec(t *rapid.T) {
+	subject := WorkspaceDiagnosticOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceDiagnosticOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -122,24 +104,21 @@ func RunJSONSerializationTestForWorkspaceDiagnosticOperatorSpec(subject Workspac
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceDiagnosticOperatorSpec instances for property testing - lazily instantiated by
 // WorkspaceDiagnosticOperatorSpecGenerator()
-var workspaceDiagnosticOperatorSpecGenerator gopter.Gen
+var workspaceDiagnosticOperatorSpecGenerator *rapid.Generator[WorkspaceDiagnosticOperatorSpec]
 
 // WorkspaceDiagnosticOperatorSpecGenerator returns a generator of WorkspaceDiagnosticOperatorSpec instances for property testing.
-func WorkspaceDiagnosticOperatorSpecGenerator() gopter.Gen {
+func WorkspaceDiagnosticOperatorSpecGenerator() *rapid.Generator[WorkspaceDiagnosticOperatorSpec] {
 	if workspaceDiagnosticOperatorSpecGenerator != nil {
 		return workspaceDiagnosticOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	workspaceDiagnosticOperatorSpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceDiagnosticOperatorSpec{}), generators)
+	workspaceDiagnosticOperatorSpecGenerator = rapid.Just(WorkspaceDiagnosticOperatorSpec{})
 
 	return workspaceDiagnosticOperatorSpecGenerator
 }
@@ -151,29 +130,23 @@ func Test_WorkspaceDiagnostic_STATUS_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceDiagnostic_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceDiagnostic_STATUS, WorkspaceDiagnostic_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceDiagnostic_STATUS)
 }
 
 // RunJSONSerializationTestForWorkspaceDiagnostic_STATUS runs a test to see if a specific instance of WorkspaceDiagnostic_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceDiagnostic_STATUS(subject WorkspaceDiagnostic_STATUS) string {
+func RunJSONSerializationTestForWorkspaceDiagnostic_STATUS(t *rapid.T) {
+	subject := WorkspaceDiagnostic_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceDiagnostic_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -182,57 +155,44 @@ func RunJSONSerializationTestForWorkspaceDiagnostic_STATUS(subject WorkspaceDiag
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceDiagnostic_STATUS instances for property testing - lazily instantiated by
 // WorkspaceDiagnostic_STATUSGenerator()
-var workspaceDiagnostic_STATUSGenerator gopter.Gen
+var workspaceDiagnostic_STATUSGenerator *rapid.Generator[WorkspaceDiagnostic_STATUS]
 
 // WorkspaceDiagnostic_STATUSGenerator returns a generator of WorkspaceDiagnostic_STATUS instances for property testing.
-// We first initialize workspaceDiagnostic_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkspaceDiagnostic_STATUSGenerator() gopter.Gen {
+func WorkspaceDiagnostic_STATUSGenerator() *rapid.Generator[WorkspaceDiagnostic_STATUS] {
 	if workspaceDiagnostic_STATUSGenerator != nil {
 		return workspaceDiagnostic_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceDiagnostic_STATUS(generators)
-	workspaceDiagnostic_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkspaceDiagnostic_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	ptrPipelineDiagnosticSettingsSTATUS := rapid.Ptr(PipelineDiagnosticSettings_STATUSGenerator(), true)
+	ptrBool := rapid.Ptr(rapid.Bool(), true)
+	sampling := rapid.Ptr(SamplingSettings_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceDiagnostic_STATUS(generators)
-	AddRelatedPropertyGeneratorsForWorkspaceDiagnostic_STATUS(generators)
-	workspaceDiagnostic_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkspaceDiagnostic_STATUS{}), generators)
+	workspaceDiagnostic_STATUSGenerator = rapid.Custom(func(t *rapid.T) WorkspaceDiagnostic_STATUS {
+		var result WorkspaceDiagnostic_STATUS
+		result.AlwaysLog = ptrString.Draw(t, "AlwaysLog")
+		result.Backend = ptrPipelineDiagnosticSettingsSTATUS.Draw(t, "Backend")
+		result.Frontend = ptrPipelineDiagnosticSettingsSTATUS.Draw(t, "Frontend")
+		result.HttpCorrelationProtocol = ptrString.Draw(t, "HttpCorrelationProtocol")
+		result.Id = ptrString.Draw(t, "Id")
+		result.LogClientIp = ptrBool.Draw(t, "LogClientIp")
+		result.LoggerId = ptrString.Draw(t, "LoggerId")
+		result.Metrics = ptrBool.Draw(t, "Metrics")
+		result.Name = ptrString.Draw(t, "Name")
+		result.OperationNameFormat = ptrString.Draw(t, "OperationNameFormat")
+		result.Sampling = sampling.Draw(t, "Sampling")
+		result.Type = ptrString.Draw(t, "Type")
+		result.Verbosity = ptrString.Draw(t, "Verbosity")
+		return result
+	})
 
 	return workspaceDiagnostic_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkspaceDiagnostic_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceDiagnostic_STATUS(gens map[string]gopter.Gen) {
-	gens["AlwaysLog"] = gen.PtrOf(gen.AlphaString())
-	gens["HttpCorrelationProtocol"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["LogClientIp"] = gen.PtrOf(gen.Bool())
-	gens["LoggerId"] = gen.PtrOf(gen.AlphaString())
-	gens["Metrics"] = gen.PtrOf(gen.Bool())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["OperationNameFormat"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-	gens["Verbosity"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceDiagnostic_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceDiagnostic_STATUS(gens map[string]gopter.Gen) {
-	gens["Backend"] = gen.PtrOf(PipelineDiagnosticSettings_STATUSGenerator())
-	gens["Frontend"] = gen.PtrOf(PipelineDiagnosticSettings_STATUSGenerator())
-	gens["Sampling"] = gen.PtrOf(SamplingSettings_STATUSGenerator())
 }
 
 func Test_WorkspaceDiagnostic_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -242,29 +202,23 @@ func Test_WorkspaceDiagnostic_Spec_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceDiagnostic_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceDiagnostic_Spec, WorkspaceDiagnostic_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceDiagnostic_Spec)
 }
 
 // RunJSONSerializationTestForWorkspaceDiagnostic_Spec runs a test to see if a specific instance of WorkspaceDiagnostic_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceDiagnostic_Spec(subject WorkspaceDiagnostic_Spec) string {
+func RunJSONSerializationTestForWorkspaceDiagnostic_Spec(t *rapid.T) {
+	subject := WorkspaceDiagnostic_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceDiagnostic_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -273,54 +227,43 @@ func RunJSONSerializationTestForWorkspaceDiagnostic_Spec(subject WorkspaceDiagno
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceDiagnostic_Spec instances for property testing - lazily instantiated by
 // WorkspaceDiagnostic_SpecGenerator()
-var workspaceDiagnostic_SpecGenerator gopter.Gen
+var workspaceDiagnostic_SpecGenerator *rapid.Generator[WorkspaceDiagnostic_Spec]
 
 // WorkspaceDiagnostic_SpecGenerator returns a generator of WorkspaceDiagnostic_Spec instances for property testing.
-// We first initialize workspaceDiagnostic_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkspaceDiagnostic_SpecGenerator() gopter.Gen {
+func WorkspaceDiagnostic_SpecGenerator() *rapid.Generator[WorkspaceDiagnostic_Spec] {
 	if workspaceDiagnostic_SpecGenerator != nil {
 		return workspaceDiagnostic_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceDiagnostic_Spec(generators)
-	workspaceDiagnostic_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceDiagnostic_Spec{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	genString := rapid.String()
+	ptrPipelineDiagnosticSettings := rapid.Ptr(PipelineDiagnosticSettingsGenerator(), true)
+	ptrBool := rapid.Ptr(rapid.Bool(), true)
+	operatorSpec := rapid.Ptr(WorkspaceDiagnosticOperatorSpecGenerator(), true)
+	sampling := rapid.Ptr(SamplingSettingsGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceDiagnostic_Spec(generators)
-	AddRelatedPropertyGeneratorsForWorkspaceDiagnostic_Spec(generators)
-	workspaceDiagnostic_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceDiagnostic_Spec{}), generators)
+	workspaceDiagnostic_SpecGenerator = rapid.Custom(func(t *rapid.T) WorkspaceDiagnostic_Spec {
+		var result WorkspaceDiagnostic_Spec
+		result.AlwaysLog = ptrString.Draw(t, "AlwaysLog")
+		result.AzureName = genString.Draw(t, "AzureName")
+		result.Backend = ptrPipelineDiagnosticSettings.Draw(t, "Backend")
+		result.Frontend = ptrPipelineDiagnosticSettings.Draw(t, "Frontend")
+		result.HttpCorrelationProtocol = ptrString.Draw(t, "HttpCorrelationProtocol")
+		result.LogClientIp = ptrBool.Draw(t, "LogClientIp")
+		result.Metrics = ptrBool.Draw(t, "Metrics")
+		result.OperationNameFormat = ptrString.Draw(t, "OperationNameFormat")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
+		result.Sampling = sampling.Draw(t, "Sampling")
+		result.Verbosity = ptrString.Draw(t, "Verbosity")
+		return result
+	})
 
 	return workspaceDiagnostic_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkspaceDiagnostic_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceDiagnostic_Spec(gens map[string]gopter.Gen) {
-	gens["AlwaysLog"] = gen.PtrOf(gen.AlphaString())
-	gens["AzureName"] = gen.AlphaString()
-	gens["HttpCorrelationProtocol"] = gen.PtrOf(gen.AlphaString())
-	gens["LogClientIp"] = gen.PtrOf(gen.Bool())
-	gens["Metrics"] = gen.PtrOf(gen.Bool())
-	gens["OperationNameFormat"] = gen.PtrOf(gen.AlphaString())
-	gens["OriginalVersion"] = gen.AlphaString()
-	gens["Verbosity"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceDiagnostic_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceDiagnostic_Spec(gens map[string]gopter.Gen) {
-	gens["Backend"] = gen.PtrOf(PipelineDiagnosticSettingsGenerator())
-	gens["Frontend"] = gen.PtrOf(PipelineDiagnosticSettingsGenerator())
-	gens["OperatorSpec"] = gen.PtrOf(WorkspaceDiagnosticOperatorSpecGenerator())
-	gens["Sampling"] = gen.PtrOf(SamplingSettingsGenerator())
 }

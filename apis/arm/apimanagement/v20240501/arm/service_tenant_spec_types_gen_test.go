@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_AccessInformationCreateParameterProperties_WhenSerializedToJson_Deseri
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AccessInformationCreateParameterProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAccessInformationCreateParameterProperties, AccessInformationCreateParameterPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAccessInformationCreateParameterProperties)
 }
 
 // RunJSONSerializationTestForAccessInformationCreateParameterProperties runs a test to see if a specific instance of AccessInformationCreateParameterProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForAccessInformationCreateParameterProperties(subject AccessInformationCreateParameterProperties) string {
+func RunJSONSerializationTestForAccessInformationCreateParameterProperties(t *rapid.T) {
+	subject := AccessInformationCreateParameterPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AccessInformationCreateParameterProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,35 +45,33 @@ func RunJSONSerializationTestForAccessInformationCreateParameterProperties(subje
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AccessInformationCreateParameterProperties instances for property testing - lazily instantiated by
 // AccessInformationCreateParameterPropertiesGenerator()
-var accessInformationCreateParameterPropertiesGenerator gopter.Gen
+var accessInformationCreateParameterPropertiesGenerator *rapid.Generator[AccessInformationCreateParameterProperties]
 
 // AccessInformationCreateParameterPropertiesGenerator returns a generator of AccessInformationCreateParameterProperties instances for property testing.
-func AccessInformationCreateParameterPropertiesGenerator() gopter.Gen {
+func AccessInformationCreateParameterPropertiesGenerator() *rapid.Generator[AccessInformationCreateParameterProperties] {
 	if accessInformationCreateParameterPropertiesGenerator != nil {
 		return accessInformationCreateParameterPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAccessInformationCreateParameterProperties(generators)
-	accessInformationCreateParameterPropertiesGenerator = gen.Struct(reflect.TypeOf(AccessInformationCreateParameterProperties{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	enabled := rapid.Ptr(rapid.Bool(), true)
+
+	accessInformationCreateParameterPropertiesGenerator = rapid.Custom(func(t *rapid.T) AccessInformationCreateParameterProperties {
+		var result AccessInformationCreateParameterProperties
+		result.Enabled = enabled.Draw(t, "Enabled")
+		result.PrimaryKey = ptrString.Draw(t, "PrimaryKey")
+		result.PrincipalId = ptrString.Draw(t, "PrincipalId")
+		result.SecondaryKey = ptrString.Draw(t, "SecondaryKey")
+		return result
+	})
 
 	return accessInformationCreateParameterPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAccessInformationCreateParameterProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAccessInformationCreateParameterProperties(gens map[string]gopter.Gen) {
-	gens["Enabled"] = gen.PtrOf(gen.Bool())
-	gens["PrimaryKey"] = gen.PtrOf(gen.AlphaString())
-	gens["PrincipalId"] = gen.PtrOf(gen.AlphaString())
-	gens["SecondaryKey"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_ServiceTenant_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -93,29 +81,23 @@ func Test_ServiceTenant_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceTenant_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceTenant_Spec, ServiceTenant_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceTenant_Spec)
 }
 
 // RunJSONSerializationTestForServiceTenant_Spec runs a test to see if a specific instance of ServiceTenant_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceTenant_Spec(subject ServiceTenant_Spec) string {
+func RunJSONSerializationTestForServiceTenant_Spec(t *rapid.T) {
+	subject := ServiceTenant_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceTenant_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -124,43 +106,28 @@ func RunJSONSerializationTestForServiceTenant_Spec(subject ServiceTenant_Spec) s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceTenant_Spec instances for property testing - lazily instantiated by ServiceTenant_SpecGenerator()
-var serviceTenant_SpecGenerator gopter.Gen
+var serviceTenant_SpecGenerator *rapid.Generator[ServiceTenant_Spec]
 
 // ServiceTenant_SpecGenerator returns a generator of ServiceTenant_Spec instances for property testing.
-// We first initialize serviceTenant_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServiceTenant_SpecGenerator() gopter.Gen {
+func ServiceTenant_SpecGenerator() *rapid.Generator[ServiceTenant_Spec] {
 	if serviceTenant_SpecGenerator != nil {
 		return serviceTenant_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceTenant_Spec(generators)
-	serviceTenant_SpecGenerator = gen.Struct(reflect.TypeOf(ServiceTenant_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(AccessInformationCreateParameterPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceTenant_Spec(generators)
-	AddRelatedPropertyGeneratorsForServiceTenant_Spec(generators)
-	serviceTenant_SpecGenerator = gen.Struct(reflect.TypeOf(ServiceTenant_Spec{}), generators)
+	serviceTenant_SpecGenerator = rapid.Custom(func(t *rapid.T) ServiceTenant_Spec {
+		var result ServiceTenant_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return serviceTenant_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServiceTenant_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServiceTenant_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForServiceTenant_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServiceTenant_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(AccessInformationCreateParameterPropertiesGenerator())
 }

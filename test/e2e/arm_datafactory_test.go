@@ -358,9 +358,14 @@ func TestDataFactoryLinkedServices(t *testing.T) {
 		Owner: onFactory, Properties: &datafactory.AzureDatabricksLinkedService{Type: ptr(datafactory.AzureDatabricksLinkedService_Type_AzureDatabricks),
 			Domain: js(`"https://adb-1.azuredatabricks.net"`), AccessToken: secure("databricks"), ExistingClusterId: js(`"0101-etl"`)}}}
 	objs := []conditioned{vault, blob, adls, sql, dw, synapse, cosmos, rest, http, databricks}
+	// The vault first: sql names it, and a refusal for naming what is not
+	// there yet (a 400) is retried only after minutes.
 	for _, o := range objs {
 		if err := k8s.Create(ctx, o); err != nil {
 			t.Fatal(err)
+		}
+		if o == vault {
+			eventually(t, timeout, "vault Ready", ready(vault))
 		}
 	}
 	for _, o := range objs {

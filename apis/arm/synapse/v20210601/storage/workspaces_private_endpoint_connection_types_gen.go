@@ -29,7 +29,7 @@ import (
 // +kubebuilder:printcolumn:name="Message",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].message"
 // Storage version of v20210601.WorkspacesPrivateEndpointConnection
 // Generator information:
-// - Generated from: /synapse/resource-manager/Microsoft.Synapse/stable/2021-06-01/privateEndpointConnections.json
+// - Generated from: /synapse/resource-manager/Microsoft.Synapse/Synapse/stable/2021-06-01/privateEndpointConnections.json
 // - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Synapse/workspaces/{workspaceName}/privateEndpointConnections/{privateEndpointConnectionName}
 type WorkspacesPrivateEndpointConnection struct {
 	metav1.TypeMeta   `json:",inline"`
@@ -163,7 +163,7 @@ func (connection *WorkspacesPrivateEndpointConnection) OriginalGVK() *schema.Gro
 // +kubebuilder:object:root=true
 // Storage version of v20210601.WorkspacesPrivateEndpointConnection
 // Generator information:
-// - Generated from: /synapse/resource-manager/Microsoft.Synapse/stable/2021-06-01/privateEndpointConnections.json
+// - Generated from: /synapse/resource-manager/Microsoft.Synapse/Synapse/stable/2021-06-01/privateEndpointConnections.json
 // - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Synapse/workspaces/{workspaceName}/privateEndpointConnections/{privateEndpointConnectionName}
 type WorkspacesPrivateEndpointConnectionList struct {
 	metav1.TypeMeta `json:",inline"`

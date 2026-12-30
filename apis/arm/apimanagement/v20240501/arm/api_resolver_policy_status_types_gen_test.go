@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ApiResolverPolicy_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiResolverPolicy_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiResolverPolicy_STATUS, ApiResolverPolicy_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiResolverPolicy_STATUS)
 }
 
 // RunJSONSerializationTestForApiResolverPolicy_STATUS runs a test to see if a specific instance of ApiResolverPolicy_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiResolverPolicy_STATUS(subject ApiResolverPolicy_STATUS) string {
+func RunJSONSerializationTestForApiResolverPolicy_STATUS(t *rapid.T) {
+	subject := ApiResolverPolicy_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiResolverPolicy_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,46 +45,31 @@ func RunJSONSerializationTestForApiResolverPolicy_STATUS(subject ApiResolverPoli
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiResolverPolicy_STATUS instances for property testing - lazily instantiated by
 // ApiResolverPolicy_STATUSGenerator()
-var apiResolverPolicy_STATUSGenerator gopter.Gen
+var apiResolverPolicy_STATUSGenerator *rapid.Generator[ApiResolverPolicy_STATUS]
 
 // ApiResolverPolicy_STATUSGenerator returns a generator of ApiResolverPolicy_STATUS instances for property testing.
-// We first initialize apiResolverPolicy_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ApiResolverPolicy_STATUSGenerator() gopter.Gen {
+func ApiResolverPolicy_STATUSGenerator() *rapid.Generator[ApiResolverPolicy_STATUS] {
 	if apiResolverPolicy_STATUSGenerator != nil {
 		return apiResolverPolicy_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiResolverPolicy_STATUS(generators)
-	apiResolverPolicy_STATUSGenerator = gen.Struct(reflect.TypeOf(ApiResolverPolicy_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(PolicyContractProperties_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiResolverPolicy_STATUS(generators)
-	AddRelatedPropertyGeneratorsForApiResolverPolicy_STATUS(generators)
-	apiResolverPolicy_STATUSGenerator = gen.Struct(reflect.TypeOf(ApiResolverPolicy_STATUS{}), generators)
+	apiResolverPolicy_STATUSGenerator = rapid.Custom(func(t *rapid.T) ApiResolverPolicy_STATUS {
+		var result ApiResolverPolicy_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return apiResolverPolicy_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForApiResolverPolicy_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForApiResolverPolicy_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForApiResolverPolicy_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForApiResolverPolicy_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(PolicyContractProperties_STATUSGenerator())
 }

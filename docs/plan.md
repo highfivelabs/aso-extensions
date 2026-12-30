@@ -15,7 +15,10 @@ how identity works, and what is left.
 
 ## 1. How Azure Service Operator v2 is built
 
-Read at the pin in `UPSTREAM.md` (main, 16 commits after v2.22.0).
+Read at the pin in `UPSTREAM.md` (main, 16 commits after v2.23.0).
+The [2026-12-30 pin review](pin-review-2026-12-30.md) supersedes older
+upstream-gap statements for BotService, DefenderForStorageSetting and
+PostgreSQL Entra users/database privileges.
 
 - **Generated from the Azure REST API specs.** ASO's generator
   (`v2/tools/generator`) reads the OpenAPI specs of

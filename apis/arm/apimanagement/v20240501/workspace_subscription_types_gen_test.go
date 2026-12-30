@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_WorkspaceSubscription_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of WorkspaceSubscription round trips to the hub storage version and back losslessly
 func Test_WorkspaceSubscription_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_WorkspaceSubscription_WhenConvertedToHub_RoundTripsWithoutLoss(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceSubscription to hub returns original",
-		prop.ForAll(RunResourceConversionTestForWorkspaceSubscription, WorkspaceSubscriptionGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceSubscriptionGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.WorkspaceSubscription
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual WorkspaceSubscription
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForWorkspaceSubscription tests if a specific instance of WorkspaceSubscription round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForWorkspaceSubscription(subject WorkspaceSubscription) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.WorkspaceSubscription
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual WorkspaceSubscription
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_WorkspaceSubscription_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceSubscription can be assigned to storage and back losslessly
 func Test_WorkspaceSubscription_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_WorkspaceSubscription_WhenPropertiesConverted_RoundTripsWithoutLoss(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceSubscription to WorkspaceSubscription via AssignProperties_To_WorkspaceSubscription & AssignProperties_From_WorkspaceSubscription returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceSubscription, WorkspaceSubscriptionGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceSubscriptionGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceSubscription tests if a specific instance of WorkspaceSubscription can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceSubscription(subject WorkspaceSubscription) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceSubscription
+		err := copied.AssignProperties_To_WorkspaceSubscription(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceSubscription
-	err := copied.AssignProperties_To_WorkspaceSubscription(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceSubscription
+		err = actual.AssignProperties_From_WorkspaceSubscription(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceSubscription
-	err = actual.AssignProperties_From_WorkspaceSubscription(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceSubscription_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_WorkspaceSubscription_WhenSerializedToJson_DeserializesAsEqual(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceSubscription via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceSubscription, WorkspaceSubscriptionGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceSubscription)
 }
 
 // RunJSONSerializationTestForWorkspaceSubscription runs a test to see if a specific instance of WorkspaceSubscription round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceSubscription(subject WorkspaceSubscription) string {
+func RunJSONSerializationTestForWorkspaceSubscription(t *rapid.T) {
+	subject := WorkspaceSubscriptionGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceSubscription
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,35 +122,34 @@ func RunJSONSerializationTestForWorkspaceSubscription(subject WorkspaceSubscript
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceSubscription instances for property testing - lazily instantiated by
 // WorkspaceSubscriptionGenerator()
-var workspaceSubscriptionGenerator gopter.Gen
+var workspaceSubscriptionGenerator *rapid.Generator[WorkspaceSubscription]
 
 // WorkspaceSubscriptionGenerator returns a generator of WorkspaceSubscription instances for property testing.
-func WorkspaceSubscriptionGenerator() gopter.Gen {
+func WorkspaceSubscriptionGenerator() *rapid.Generator[WorkspaceSubscription] {
 	if workspaceSubscriptionGenerator != nil {
 		return workspaceSubscriptionGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForWorkspaceSubscription(generators)
-	workspaceSubscriptionGenerator = gen.Struct(reflect.TypeOf(WorkspaceSubscription{}), generators)
+	spec := WorkspaceSubscription_SpecGenerator()
+	status := WorkspaceSubscription_STATUSGenerator()
+
+	workspaceSubscriptionGenerator = rapid.Custom(func(t *rapid.T) WorkspaceSubscription {
+		var result WorkspaceSubscription
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return workspaceSubscriptionGenerator
 }
 
-// AddRelatedPropertyGeneratorsForWorkspaceSubscription is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceSubscription(gens map[string]gopter.Gen) {
-	gens["Spec"] = WorkspaceSubscription_SpecGenerator()
-	gens["Status"] = WorkspaceSubscription_STATUSGenerator()
-}
-
+// Test_WorkspaceSubscriptionOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceSubscriptionOperatorSpec can be assigned to storage and back losslessly
 func Test_WorkspaceSubscriptionOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -187,44 +157,34 @@ func Test_WorkspaceSubscriptionOperatorSpec_WhenPropertiesConverted_RoundTripsWi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceSubscriptionOperatorSpec to WorkspaceSubscriptionOperatorSpec via AssignProperties_To_WorkspaceSubscriptionOperatorSpec & AssignProperties_From_WorkspaceSubscriptionOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceSubscriptionOperatorSpec, WorkspaceSubscriptionOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceSubscriptionOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceSubscriptionOperatorSpec tests if a specific instance of WorkspaceSubscriptionOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceSubscriptionOperatorSpec(subject WorkspaceSubscriptionOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceSubscriptionOperatorSpec
+		err := copied.AssignProperties_To_WorkspaceSubscriptionOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceSubscriptionOperatorSpec
-	err := copied.AssignProperties_To_WorkspaceSubscriptionOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceSubscriptionOperatorSpec
+		err = actual.AssignProperties_From_WorkspaceSubscriptionOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceSubscriptionOperatorSpec
-	err = actual.AssignProperties_From_WorkspaceSubscriptionOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceSubscriptionOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -234,29 +194,23 @@ func Test_WorkspaceSubscriptionOperatorSpec_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceSubscriptionOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceSubscriptionOperatorSpec, WorkspaceSubscriptionOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceSubscriptionOperatorSpec)
 }
 
 // RunJSONSerializationTestForWorkspaceSubscriptionOperatorSpec runs a test to see if a specific instance of WorkspaceSubscriptionOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceSubscriptionOperatorSpec(subject WorkspaceSubscriptionOperatorSpec) string {
+func RunJSONSerializationTestForWorkspaceSubscriptionOperatorSpec(t *rapid.T) {
+	subject := WorkspaceSubscriptionOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceSubscriptionOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -265,28 +219,26 @@ func RunJSONSerializationTestForWorkspaceSubscriptionOperatorSpec(subject Worksp
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceSubscriptionOperatorSpec instances for property testing - lazily instantiated by
 // WorkspaceSubscriptionOperatorSpecGenerator()
-var workspaceSubscriptionOperatorSpecGenerator gopter.Gen
+var workspaceSubscriptionOperatorSpecGenerator *rapid.Generator[WorkspaceSubscriptionOperatorSpec]
 
 // WorkspaceSubscriptionOperatorSpecGenerator returns a generator of WorkspaceSubscriptionOperatorSpec instances for property testing.
-func WorkspaceSubscriptionOperatorSpecGenerator() gopter.Gen {
+func WorkspaceSubscriptionOperatorSpecGenerator() *rapid.Generator[WorkspaceSubscriptionOperatorSpec] {
 	if workspaceSubscriptionOperatorSpecGenerator != nil {
 		return workspaceSubscriptionOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	workspaceSubscriptionOperatorSpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceSubscriptionOperatorSpec{}), generators)
+	workspaceSubscriptionOperatorSpecGenerator = rapid.Just(WorkspaceSubscriptionOperatorSpec{})
 
 	return workspaceSubscriptionOperatorSpecGenerator
 }
 
+// Test_WorkspaceSubscription_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceSubscription_STATUS can be assigned to storage and back losslessly
 func Test_WorkspaceSubscription_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -294,44 +246,34 @@ func Test_WorkspaceSubscription_STATUS_WhenPropertiesConverted_RoundTripsWithout
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceSubscription_STATUS to WorkspaceSubscription_STATUS via AssignProperties_To_WorkspaceSubscription_STATUS & AssignProperties_From_WorkspaceSubscription_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceSubscription_STATUS, WorkspaceSubscription_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceSubscription_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceSubscription_STATUS tests if a specific instance of WorkspaceSubscription_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceSubscription_STATUS(subject WorkspaceSubscription_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceSubscription_STATUS
+		err := copied.AssignProperties_To_WorkspaceSubscription_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceSubscription_STATUS
-	err := copied.AssignProperties_To_WorkspaceSubscription_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceSubscription_STATUS
+		err = actual.AssignProperties_From_WorkspaceSubscription_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceSubscription_STATUS
-	err = actual.AssignProperties_From_WorkspaceSubscription_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceSubscription_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -341,29 +283,23 @@ func Test_WorkspaceSubscription_STATUS_WhenSerializedToJson_DeserializesAsEqual(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceSubscription_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceSubscription_STATUS, WorkspaceSubscription_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceSubscription_STATUS)
 }
 
 // RunJSONSerializationTestForWorkspaceSubscription_STATUS runs a test to see if a specific instance of WorkspaceSubscription_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceSubscription_STATUS(subject WorkspaceSubscription_STATUS) string {
+func RunJSONSerializationTestForWorkspaceSubscription_STATUS(t *rapid.T) {
+	subject := WorkspaceSubscription_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceSubscription_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -372,53 +308,47 @@ func RunJSONSerializationTestForWorkspaceSubscription_STATUS(subject WorkspaceSu
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceSubscription_STATUS instances for property testing - lazily instantiated by
 // WorkspaceSubscription_STATUSGenerator()
-var workspaceSubscription_STATUSGenerator gopter.Gen
+var workspaceSubscription_STATUSGenerator *rapid.Generator[WorkspaceSubscription_STATUS]
 
 // WorkspaceSubscription_STATUSGenerator returns a generator of WorkspaceSubscription_STATUS instances for property testing.
-func WorkspaceSubscription_STATUSGenerator() gopter.Gen {
+func WorkspaceSubscription_STATUSGenerator() *rapid.Generator[WorkspaceSubscription_STATUS] {
 	if workspaceSubscription_STATUSGenerator != nil {
 		return workspaceSubscription_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceSubscription_STATUS(generators)
-	workspaceSubscription_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkspaceSubscription_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	allowTracing := rapid.Ptr(rapid.Bool(), true)
+	state := rapid.Ptr(rapid.SampledFrom([]SubscriptionContractProperties_State_STATUS{SubscriptionContractProperties_State_STATUS_Active, SubscriptionContractProperties_State_STATUS_Cancelled, SubscriptionContractProperties_State_STATUS_Expired, SubscriptionContractProperties_State_STATUS_Rejected, SubscriptionContractProperties_State_STATUS_Submitted, SubscriptionContractProperties_State_STATUS_Suspended}), true)
+
+	workspaceSubscription_STATUSGenerator = rapid.Custom(func(t *rapid.T) WorkspaceSubscription_STATUS {
+		var result WorkspaceSubscription_STATUS
+		result.AllowTracing = allowTracing.Draw(t, "AllowTracing")
+		result.CreatedDate = ptrString.Draw(t, "CreatedDate")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.EndDate = ptrString.Draw(t, "EndDate")
+		result.ExpirationDate = ptrString.Draw(t, "ExpirationDate")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.NotificationDate = ptrString.Draw(t, "NotificationDate")
+		result.OwnerId = ptrString.Draw(t, "OwnerId")
+		result.Scope = ptrString.Draw(t, "Scope")
+		result.StartDate = ptrString.Draw(t, "StartDate")
+		result.State = state.Draw(t, "State")
+		result.StateComment = ptrString.Draw(t, "StateComment")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return workspaceSubscription_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForWorkspaceSubscription_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceSubscription_STATUS(gens map[string]gopter.Gen) {
-	gens["AllowTracing"] = gen.PtrOf(gen.Bool())
-	gens["CreatedDate"] = gen.PtrOf(gen.AlphaString())
-	gens["DisplayName"] = gen.PtrOf(gen.AlphaString())
-	gens["EndDate"] = gen.PtrOf(gen.AlphaString())
-	gens["ExpirationDate"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["NotificationDate"] = gen.PtrOf(gen.AlphaString())
-	gens["OwnerId"] = gen.PtrOf(gen.AlphaString())
-	gens["Scope"] = gen.PtrOf(gen.AlphaString())
-	gens["StartDate"] = gen.PtrOf(gen.AlphaString())
-	gens["State"] = gen.PtrOf(gen.OneConstOf(
-		SubscriptionContractProperties_State_STATUS_Active,
-		SubscriptionContractProperties_State_STATUS_Cancelled,
-		SubscriptionContractProperties_State_STATUS_Expired,
-		SubscriptionContractProperties_State_STATUS_Rejected,
-		SubscriptionContractProperties_State_STATUS_Submitted,
-		SubscriptionContractProperties_State_STATUS_Suspended))
-	gens["StateComment"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_WorkspaceSubscription_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceSubscription_Spec can be assigned to storage and back losslessly
 func Test_WorkspaceSubscription_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -426,44 +356,34 @@ func Test_WorkspaceSubscription_Spec_WhenPropertiesConverted_RoundTripsWithoutLo
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceSubscription_Spec to WorkspaceSubscription_Spec via AssignProperties_To_WorkspaceSubscription_Spec & AssignProperties_From_WorkspaceSubscription_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceSubscription_Spec, WorkspaceSubscription_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceSubscription_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceSubscription_Spec tests if a specific instance of WorkspaceSubscription_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceSubscription_Spec(subject WorkspaceSubscription_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceSubscription_Spec
+		err := copied.AssignProperties_To_WorkspaceSubscription_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceSubscription_Spec
-	err := copied.AssignProperties_To_WorkspaceSubscription_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceSubscription_Spec
+		err = actual.AssignProperties_From_WorkspaceSubscription_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceSubscription_Spec
-	err = actual.AssignProperties_From_WorkspaceSubscription_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceSubscription_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -473,29 +393,23 @@ func Test_WorkspaceSubscription_Spec_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceSubscription_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceSubscription_Spec, WorkspaceSubscription_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceSubscription_Spec)
 }
 
 // RunJSONSerializationTestForWorkspaceSubscription_Spec runs a test to see if a specific instance of WorkspaceSubscription_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceSubscription_Spec(subject WorkspaceSubscription_Spec) string {
+func RunJSONSerializationTestForWorkspaceSubscription_Spec(t *rapid.T) {
+	subject := WorkspaceSubscription_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceSubscription_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -504,54 +418,37 @@ func RunJSONSerializationTestForWorkspaceSubscription_Spec(subject WorkspaceSubs
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceSubscription_Spec instances for property testing - lazily instantiated by
 // WorkspaceSubscription_SpecGenerator()
-var workspaceSubscription_SpecGenerator gopter.Gen
+var workspaceSubscription_SpecGenerator *rapid.Generator[WorkspaceSubscription_Spec]
 
 // WorkspaceSubscription_SpecGenerator returns a generator of WorkspaceSubscription_Spec instances for property testing.
-// We first initialize workspaceSubscription_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkspaceSubscription_SpecGenerator() gopter.Gen {
+func WorkspaceSubscription_SpecGenerator() *rapid.Generator[WorkspaceSubscription_Spec] {
 	if workspaceSubscription_SpecGenerator != nil {
 		return workspaceSubscription_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceSubscription_Spec(generators)
-	workspaceSubscription_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceSubscription_Spec{}), generators)
+	allowTracing := rapid.Ptr(rapid.Bool(), true)
+	azureName := rapid.String()
+	displayName := rapid.Ptr(rapid.String(), true)
+	operatorSpec := rapid.Ptr(WorkspaceSubscriptionOperatorSpecGenerator(), true)
+	scope := rapid.Ptr(rapid.String(), true)
+	state := rapid.Ptr(rapid.SampledFrom([]SubscriptionCreateParameterProperties_State{SubscriptionCreateParameterProperties_State_Active, SubscriptionCreateParameterProperties_State_Cancelled, SubscriptionCreateParameterProperties_State_Expired, SubscriptionCreateParameterProperties_State_Rejected, SubscriptionCreateParameterProperties_State_Submitted, SubscriptionCreateParameterProperties_State_Suspended}), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceSubscription_Spec(generators)
-	AddRelatedPropertyGeneratorsForWorkspaceSubscription_Spec(generators)
-	workspaceSubscription_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceSubscription_Spec{}), generators)
+	workspaceSubscription_SpecGenerator = rapid.Custom(func(t *rapid.T) WorkspaceSubscription_Spec {
+		var result WorkspaceSubscription_Spec
+		result.AllowTracing = allowTracing.Draw(t, "AllowTracing")
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.DisplayName = displayName.Draw(t, "DisplayName")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.Scope = scope.Draw(t, "Scope")
+		result.State = state.Draw(t, "State")
+		return result
+	})
 
 	return workspaceSubscription_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkspaceSubscription_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceSubscription_Spec(gens map[string]gopter.Gen) {
-	gens["AllowTracing"] = gen.PtrOf(gen.Bool())
-	gens["AzureName"] = gen.AlphaString()
-	gens["DisplayName"] = gen.PtrOf(gen.AlphaString())
-	gens["Scope"] = gen.PtrOf(gen.AlphaString())
-	gens["State"] = gen.PtrOf(gen.OneConstOf(
-		SubscriptionCreateParameterProperties_State_Active,
-		SubscriptionCreateParameterProperties_State_Cancelled,
-		SubscriptionCreateParameterProperties_State_Expired,
-		SubscriptionCreateParameterProperties_State_Rejected,
-		SubscriptionCreateParameterProperties_State_Submitted,
-		SubscriptionCreateParameterProperties_State_Suspended))
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceSubscription_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceSubscription_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(WorkspaceSubscriptionOperatorSpecGenerator())
 }

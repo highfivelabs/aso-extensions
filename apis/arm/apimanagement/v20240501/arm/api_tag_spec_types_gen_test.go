@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ApiTag_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiTag_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiTag_Spec, ApiTag_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiTag_Spec)
 }
 
 // RunJSONSerializationTestForApiTag_Spec runs a test to see if a specific instance of ApiTag_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiTag_Spec(subject ApiTag_Spec) string {
+func RunJSONSerializationTestForApiTag_Spec(t *rapid.T) {
+	subject := ApiTag_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiTag_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,29 +45,26 @@ func RunJSONSerializationTestForApiTag_Spec(subject ApiTag_Spec) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiTag_Spec instances for property testing - lazily instantiated by ApiTag_SpecGenerator()
-var apiTag_SpecGenerator gopter.Gen
+var apiTag_SpecGenerator *rapid.Generator[ApiTag_Spec]
 
 // ApiTag_SpecGenerator returns a generator of ApiTag_Spec instances for property testing.
-func ApiTag_SpecGenerator() gopter.Gen {
+func ApiTag_SpecGenerator() *rapid.Generator[ApiTag_Spec] {
 	if apiTag_SpecGenerator != nil {
 		return apiTag_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiTag_Spec(generators)
-	apiTag_SpecGenerator = gen.Struct(reflect.TypeOf(ApiTag_Spec{}), generators)
+	name := rapid.String()
+
+	apiTag_SpecGenerator = rapid.Custom(func(t *rapid.T) ApiTag_Spec {
+		var result ApiTag_Spec
+		result.Name = name.Draw(t, "Name")
+		return result
+	})
 
 	return apiTag_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForApiTag_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForApiTag_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
 }

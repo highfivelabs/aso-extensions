@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ApiResolver_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiResolver_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiResolver_STATUS, ApiResolver_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiResolver_STATUS)
 }
 
 // RunJSONSerializationTestForApiResolver_STATUS runs a test to see if a specific instance of ApiResolver_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiResolver_STATUS(subject ApiResolver_STATUS) string {
+func RunJSONSerializationTestForApiResolver_STATUS(t *rapid.T) {
+	subject := ApiResolver_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiResolver_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,47 +45,32 @@ func RunJSONSerializationTestForApiResolver_STATUS(subject ApiResolver_STATUS) s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiResolver_STATUS instances for property testing - lazily instantiated by ApiResolver_STATUSGenerator()
-var apiResolver_STATUSGenerator gopter.Gen
+var apiResolver_STATUSGenerator *rapid.Generator[ApiResolver_STATUS]
 
 // ApiResolver_STATUSGenerator returns a generator of ApiResolver_STATUS instances for property testing.
-// We first initialize apiResolver_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ApiResolver_STATUSGenerator() gopter.Gen {
+func ApiResolver_STATUSGenerator() *rapid.Generator[ApiResolver_STATUS] {
 	if apiResolver_STATUSGenerator != nil {
 		return apiResolver_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiResolver_STATUS(generators)
-	apiResolver_STATUSGenerator = gen.Struct(reflect.TypeOf(ApiResolver_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(ResolverEntityBaseContract_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiResolver_STATUS(generators)
-	AddRelatedPropertyGeneratorsForApiResolver_STATUS(generators)
-	apiResolver_STATUSGenerator = gen.Struct(reflect.TypeOf(ApiResolver_STATUS{}), generators)
+	apiResolver_STATUSGenerator = rapid.Custom(func(t *rapid.T) ApiResolver_STATUS {
+		var result ApiResolver_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return apiResolver_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForApiResolver_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForApiResolver_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForApiResolver_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForApiResolver_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(ResolverEntityBaseContract_STATUSGenerator())
 }
 
 func Test_ResolverEntityBaseContract_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -105,29 +80,23 @@ func Test_ResolverEntityBaseContract_STATUS_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ResolverEntityBaseContract_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForResolverEntityBaseContract_STATUS, ResolverEntityBaseContract_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForResolverEntityBaseContract_STATUS)
 }
 
 // RunJSONSerializationTestForResolverEntityBaseContract_STATUS runs a test to see if a specific instance of ResolverEntityBaseContract_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForResolverEntityBaseContract_STATUS(subject ResolverEntityBaseContract_STATUS) string {
+func RunJSONSerializationTestForResolverEntityBaseContract_STATUS(t *rapid.T) {
+	subject := ResolverEntityBaseContract_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ResolverEntityBaseContract_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -136,32 +105,29 @@ func RunJSONSerializationTestForResolverEntityBaseContract_STATUS(subject Resolv
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ResolverEntityBaseContract_STATUS instances for property testing - lazily instantiated by
 // ResolverEntityBaseContract_STATUSGenerator()
-var resolverEntityBaseContract_STATUSGenerator gopter.Gen
+var resolverEntityBaseContract_STATUSGenerator *rapid.Generator[ResolverEntityBaseContract_STATUS]
 
 // ResolverEntityBaseContract_STATUSGenerator returns a generator of ResolverEntityBaseContract_STATUS instances for property testing.
-func ResolverEntityBaseContract_STATUSGenerator() gopter.Gen {
+func ResolverEntityBaseContract_STATUSGenerator() *rapid.Generator[ResolverEntityBaseContract_STATUS] {
 	if resolverEntityBaseContract_STATUSGenerator != nil {
 		return resolverEntityBaseContract_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForResolverEntityBaseContract_STATUS(generators)
-	resolverEntityBaseContract_STATUSGenerator = gen.Struct(reflect.TypeOf(ResolverEntityBaseContract_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	resolverEntityBaseContract_STATUSGenerator = rapid.Custom(func(t *rapid.T) ResolverEntityBaseContract_STATUS {
+		var result ResolverEntityBaseContract_STATUS
+		result.Description = ptrString.Draw(t, "Description")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.Path = ptrString.Draw(t, "Path")
+		return result
+	})
 
 	return resolverEntityBaseContract_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForResolverEntityBaseContract_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForResolverEntityBaseContract_STATUS(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["DisplayName"] = gen.PtrOf(gen.AlphaString())
-	gens["Path"] = gen.PtrOf(gen.AlphaString())
 }

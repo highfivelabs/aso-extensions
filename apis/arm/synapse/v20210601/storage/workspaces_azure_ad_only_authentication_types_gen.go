@@ -28,7 +28,7 @@ import (
 // +kubebuilder:printcolumn:name="Message",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].message"
 // Storage version of v20210601.WorkspacesAzureADOnlyAuthentication
 // Generator information:
-// - Generated from: /synapse/resource-manager/Microsoft.Synapse/stable/2021-06-01/azureADOnlyAuthentication.json
+// - Generated from: /synapse/resource-manager/Microsoft.Synapse/Synapse/stable/2021-06-01/azureADOnlyAuthentication.json
 // - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Synapse/workspaces/{workspaceName}/azureADOnlyAuthentications/default
 type WorkspacesAzureADOnlyAuthentication struct {
 	metav1.TypeMeta   `json:",inline"`
@@ -158,7 +158,7 @@ func (authentication *WorkspacesAzureADOnlyAuthentication) OriginalGVK() *schema
 // +kubebuilder:object:root=true
 // Storage version of v20210601.WorkspacesAzureADOnlyAuthentication
 // Generator information:
-// - Generated from: /synapse/resource-manager/Microsoft.Synapse/stable/2021-06-01/azureADOnlyAuthentication.json
+// - Generated from: /synapse/resource-manager/Microsoft.Synapse/Synapse/stable/2021-06-01/azureADOnlyAuthentication.json
 // - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Synapse/workspaces/{workspaceName}/azureADOnlyAuthentications/default
 type WorkspacesAzureADOnlyAuthenticationList struct {
 	metav1.TypeMeta `json:",inline"`

@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ApiSchema_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiSchema via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiSchema, ApiSchemaGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiSchema)
 }
 
 // RunJSONSerializationTestForApiSchema runs a test to see if a specific instance of ApiSchema round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiSchema(subject ApiSchema) string {
+func RunJSONSerializationTestForApiSchema(t *rapid.T) {
+	subject := ApiSchemaGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiSchema
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,32 +45,30 @@ func RunJSONSerializationTestForApiSchema(subject ApiSchema) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiSchema instances for property testing - lazily instantiated by ApiSchemaGenerator()
-var apiSchemaGenerator gopter.Gen
+var apiSchemaGenerator *rapid.Generator[ApiSchema]
 
 // ApiSchemaGenerator returns a generator of ApiSchema instances for property testing.
-func ApiSchemaGenerator() gopter.Gen {
+func ApiSchemaGenerator() *rapid.Generator[ApiSchema] {
 	if apiSchemaGenerator != nil {
 		return apiSchemaGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForApiSchema(generators)
-	apiSchemaGenerator = gen.Struct(reflect.TypeOf(ApiSchema{}), generators)
+	spec := ApiSchema_SpecGenerator()
+	status := ApiSchema_STATUSGenerator()
+
+	apiSchemaGenerator = rapid.Custom(func(t *rapid.T) ApiSchema {
+		var result ApiSchema
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return apiSchemaGenerator
-}
-
-// AddRelatedPropertyGeneratorsForApiSchema is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForApiSchema(gens map[string]gopter.Gen) {
-	gens["Spec"] = ApiSchema_SpecGenerator()
-	gens["Status"] = ApiSchema_STATUSGenerator()
 }
 
 func Test_ApiSchemaOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -90,29 +78,23 @@ func Test_ApiSchemaOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiSchemaOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiSchemaOperatorSpec, ApiSchemaOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiSchemaOperatorSpec)
 }
 
 // RunJSONSerializationTestForApiSchemaOperatorSpec runs a test to see if a specific instance of ApiSchemaOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiSchemaOperatorSpec(subject ApiSchemaOperatorSpec) string {
+func RunJSONSerializationTestForApiSchemaOperatorSpec(t *rapid.T) {
+	subject := ApiSchemaOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiSchemaOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -121,24 +103,21 @@ func RunJSONSerializationTestForApiSchemaOperatorSpec(subject ApiSchemaOperatorS
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiSchemaOperatorSpec instances for property testing - lazily instantiated by
 // ApiSchemaOperatorSpecGenerator()
-var apiSchemaOperatorSpecGenerator gopter.Gen
+var apiSchemaOperatorSpecGenerator *rapid.Generator[ApiSchemaOperatorSpec]
 
 // ApiSchemaOperatorSpecGenerator returns a generator of ApiSchemaOperatorSpec instances for property testing.
-func ApiSchemaOperatorSpecGenerator() gopter.Gen {
+func ApiSchemaOperatorSpecGenerator() *rapid.Generator[ApiSchemaOperatorSpec] {
 	if apiSchemaOperatorSpecGenerator != nil {
 		return apiSchemaOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	apiSchemaOperatorSpecGenerator = gen.Struct(reflect.TypeOf(ApiSchemaOperatorSpec{}), generators)
+	apiSchemaOperatorSpecGenerator = rapid.Just(ApiSchemaOperatorSpec{})
 
 	return apiSchemaOperatorSpecGenerator
 }
@@ -150,29 +129,23 @@ func Test_ApiSchema_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiSchema_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiSchema_STATUS, ApiSchema_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiSchema_STATUS)
 }
 
 // RunJSONSerializationTestForApiSchema_STATUS runs a test to see if a specific instance of ApiSchema_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiSchema_STATUS(subject ApiSchema_STATUS) string {
+func RunJSONSerializationTestForApiSchema_STATUS(t *rapid.T) {
+	subject := ApiSchema_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiSchema_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -181,49 +154,34 @@ func RunJSONSerializationTestForApiSchema_STATUS(subject ApiSchema_STATUS) strin
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiSchema_STATUS instances for property testing - lazily instantiated by ApiSchema_STATUSGenerator()
-var apiSchema_STATUSGenerator gopter.Gen
+var apiSchema_STATUSGenerator *rapid.Generator[ApiSchema_STATUS]
 
 // ApiSchema_STATUSGenerator returns a generator of ApiSchema_STATUS instances for property testing.
-// We first initialize apiSchema_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ApiSchema_STATUSGenerator() gopter.Gen {
+func ApiSchema_STATUSGenerator() *rapid.Generator[ApiSchema_STATUS] {
 	if apiSchema_STATUSGenerator != nil {
 		return apiSchema_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiSchema_STATUS(generators)
-	apiSchema_STATUSGenerator = gen.Struct(reflect.TypeOf(ApiSchema_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	document := rapid.Ptr(SchemaDocumentProperties_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiSchema_STATUS(generators)
-	AddRelatedPropertyGeneratorsForApiSchema_STATUS(generators)
-	apiSchema_STATUSGenerator = gen.Struct(reflect.TypeOf(ApiSchema_STATUS{}), generators)
+	apiSchema_STATUSGenerator = rapid.Custom(func(t *rapid.T) ApiSchema_STATUS {
+		var result ApiSchema_STATUS
+		result.ContentType = ptrString.Draw(t, "ContentType")
+		result.Document = document.Draw(t, "Document")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.ProvisioningState = ptrString.Draw(t, "ProvisioningState")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return apiSchema_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForApiSchema_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForApiSchema_STATUS(gens map[string]gopter.Gen) {
-	gens["ContentType"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForApiSchema_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForApiSchema_STATUS(gens map[string]gopter.Gen) {
-	gens["Document"] = gen.PtrOf(SchemaDocumentProperties_STATUSGenerator())
 }
 
 func Test_ApiSchema_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -233,29 +191,23 @@ func Test_ApiSchema_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiSchema_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiSchema_Spec, ApiSchema_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiSchema_Spec)
 }
 
 // RunJSONSerializationTestForApiSchema_Spec runs a test to see if a specific instance of ApiSchema_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiSchema_Spec(subject ApiSchema_Spec) string {
+func RunJSONSerializationTestForApiSchema_Spec(t *rapid.T) {
+	subject := ApiSchema_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiSchema_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -264,48 +216,35 @@ func RunJSONSerializationTestForApiSchema_Spec(subject ApiSchema_Spec) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiSchema_Spec instances for property testing - lazily instantiated by ApiSchema_SpecGenerator()
-var apiSchema_SpecGenerator gopter.Gen
+var apiSchema_SpecGenerator *rapid.Generator[ApiSchema_Spec]
 
 // ApiSchema_SpecGenerator returns a generator of ApiSchema_Spec instances for property testing.
-// We first initialize apiSchema_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ApiSchema_SpecGenerator() gopter.Gen {
+func ApiSchema_SpecGenerator() *rapid.Generator[ApiSchema_Spec] {
 	if apiSchema_SpecGenerator != nil {
 		return apiSchema_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiSchema_Spec(generators)
-	apiSchema_SpecGenerator = gen.Struct(reflect.TypeOf(ApiSchema_Spec{}), generators)
+	genString := rapid.String()
+	contentType := rapid.Ptr(rapid.String(), true)
+	document := rapid.Ptr(SchemaDocumentPropertiesGenerator(), true)
+	operatorSpec := rapid.Ptr(ApiSchemaOperatorSpecGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiSchema_Spec(generators)
-	AddRelatedPropertyGeneratorsForApiSchema_Spec(generators)
-	apiSchema_SpecGenerator = gen.Struct(reflect.TypeOf(ApiSchema_Spec{}), generators)
+	apiSchema_SpecGenerator = rapid.Custom(func(t *rapid.T) ApiSchema_Spec {
+		var result ApiSchema_Spec
+		result.AzureName = genString.Draw(t, "AzureName")
+		result.ContentType = contentType.Draw(t, "ContentType")
+		result.Document = document.Draw(t, "Document")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
+		return result
+	})
 
 	return apiSchema_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForApiSchema_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForApiSchema_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["ContentType"] = gen.PtrOf(gen.AlphaString())
-	gens["OriginalVersion"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForApiSchema_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForApiSchema_Spec(gens map[string]gopter.Gen) {
-	gens["Document"] = gen.PtrOf(SchemaDocumentPropertiesGenerator())
-	gens["OperatorSpec"] = gen.PtrOf(ApiSchemaOperatorSpecGenerator())
 }
 
 func Test_SchemaDocumentProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -315,29 +254,23 @@ func Test_SchemaDocumentProperties_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SchemaDocumentProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSchemaDocumentProperties, SchemaDocumentPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSchemaDocumentProperties)
 }
 
 // RunJSONSerializationTestForSchemaDocumentProperties runs a test to see if a specific instance of SchemaDocumentProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForSchemaDocumentProperties(subject SchemaDocumentProperties) string {
+func RunJSONSerializationTestForSchemaDocumentProperties(t *rapid.T) {
+	subject := SchemaDocumentPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SchemaDocumentProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -346,32 +279,29 @@ func RunJSONSerializationTestForSchemaDocumentProperties(subject SchemaDocumentP
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SchemaDocumentProperties instances for property testing - lazily instantiated by
 // SchemaDocumentPropertiesGenerator()
-var schemaDocumentPropertiesGenerator gopter.Gen
+var schemaDocumentPropertiesGenerator *rapid.Generator[SchemaDocumentProperties]
 
 // SchemaDocumentPropertiesGenerator returns a generator of SchemaDocumentProperties instances for property testing.
-func SchemaDocumentPropertiesGenerator() gopter.Gen {
+func SchemaDocumentPropertiesGenerator() *rapid.Generator[SchemaDocumentProperties] {
 	if schemaDocumentPropertiesGenerator != nil {
 		return schemaDocumentPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSchemaDocumentProperties(generators)
-	schemaDocumentPropertiesGenerator = gen.Struct(reflect.TypeOf(SchemaDocumentProperties{}), generators)
+	value := rapid.Ptr(rapid.String(), true)
+
+	schemaDocumentPropertiesGenerator = rapid.Custom(func(t *rapid.T) SchemaDocumentProperties {
+		var result SchemaDocumentProperties
+		result.Value = value.Draw(t, "Value")
+		return result
+	})
 
 	return schemaDocumentPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSchemaDocumentProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSchemaDocumentProperties(gens map[string]gopter.Gen) {
-	gens["Value"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_SchemaDocumentProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -381,29 +311,23 @@ func Test_SchemaDocumentProperties_STATUS_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SchemaDocumentProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSchemaDocumentProperties_STATUS, SchemaDocumentProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSchemaDocumentProperties_STATUS)
 }
 
 // RunJSONSerializationTestForSchemaDocumentProperties_STATUS runs a test to see if a specific instance of SchemaDocumentProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForSchemaDocumentProperties_STATUS(subject SchemaDocumentProperties_STATUS) string {
+func RunJSONSerializationTestForSchemaDocumentProperties_STATUS(t *rapid.T) {
+	subject := SchemaDocumentProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SchemaDocumentProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -412,30 +336,27 @@ func RunJSONSerializationTestForSchemaDocumentProperties_STATUS(subject SchemaDo
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SchemaDocumentProperties_STATUS instances for property testing - lazily instantiated by
 // SchemaDocumentProperties_STATUSGenerator()
-var schemaDocumentProperties_STATUSGenerator gopter.Gen
+var schemaDocumentProperties_STATUSGenerator *rapid.Generator[SchemaDocumentProperties_STATUS]
 
 // SchemaDocumentProperties_STATUSGenerator returns a generator of SchemaDocumentProperties_STATUS instances for property testing.
-func SchemaDocumentProperties_STATUSGenerator() gopter.Gen {
+func SchemaDocumentProperties_STATUSGenerator() *rapid.Generator[SchemaDocumentProperties_STATUS] {
 	if schemaDocumentProperties_STATUSGenerator != nil {
 		return schemaDocumentProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSchemaDocumentProperties_STATUS(generators)
-	schemaDocumentProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(SchemaDocumentProperties_STATUS{}), generators)
+	value := rapid.Ptr(rapid.String(), true)
+
+	schemaDocumentProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) SchemaDocumentProperties_STATUS {
+		var result SchemaDocumentProperties_STATUS
+		result.Value = value.Draw(t, "Value")
+		return result
+	})
 
 	return schemaDocumentProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSchemaDocumentProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSchemaDocumentProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["Value"] = gen.PtrOf(gen.AlphaString())
 }

@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_WorkspaceTag_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceTag_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceTag_Spec, WorkspaceTag_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceTag_Spec)
 }
 
 // RunJSONSerializationTestForWorkspaceTag_Spec runs a test to see if a specific instance of WorkspaceTag_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceTag_Spec(subject WorkspaceTag_Spec) string {
+func RunJSONSerializationTestForWorkspaceTag_Spec(t *rapid.T) {
+	subject := WorkspaceTag_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceTag_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,43 +45,28 @@ func RunJSONSerializationTestForWorkspaceTag_Spec(subject WorkspaceTag_Spec) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceTag_Spec instances for property testing - lazily instantiated by WorkspaceTag_SpecGenerator()
-var workspaceTag_SpecGenerator gopter.Gen
+var workspaceTag_SpecGenerator *rapid.Generator[WorkspaceTag_Spec]
 
 // WorkspaceTag_SpecGenerator returns a generator of WorkspaceTag_Spec instances for property testing.
-// We first initialize workspaceTag_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkspaceTag_SpecGenerator() gopter.Gen {
+func WorkspaceTag_SpecGenerator() *rapid.Generator[WorkspaceTag_Spec] {
 	if workspaceTag_SpecGenerator != nil {
 		return workspaceTag_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceTag_Spec(generators)
-	workspaceTag_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceTag_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(TagContractPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceTag_Spec(generators)
-	AddRelatedPropertyGeneratorsForWorkspaceTag_Spec(generators)
-	workspaceTag_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceTag_Spec{}), generators)
+	workspaceTag_SpecGenerator = rapid.Custom(func(t *rapid.T) WorkspaceTag_Spec {
+		var result WorkspaceTag_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return workspaceTag_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkspaceTag_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceTag_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceTag_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceTag_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(TagContractPropertiesGenerator())
 }

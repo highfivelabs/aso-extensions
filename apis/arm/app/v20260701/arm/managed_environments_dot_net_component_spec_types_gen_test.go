@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_DotNetComponentConfigurationProperty_WhenSerializedToJson_Deserializes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DotNetComponentConfigurationProperty via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDotNetComponentConfigurationProperty, DotNetComponentConfigurationPropertyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDotNetComponentConfigurationProperty)
 }
 
 // RunJSONSerializationTestForDotNetComponentConfigurationProperty runs a test to see if a specific instance of DotNetComponentConfigurationProperty round trips to JSON and back losslessly
-func RunJSONSerializationTestForDotNetComponentConfigurationProperty(subject DotNetComponentConfigurationProperty) string {
+func RunJSONSerializationTestForDotNetComponentConfigurationProperty(t *rapid.T) {
+	subject := DotNetComponentConfigurationPropertyGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DotNetComponentConfigurationProperty
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,33 +45,30 @@ func RunJSONSerializationTestForDotNetComponentConfigurationProperty(subject Dot
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DotNetComponentConfigurationProperty instances for property testing - lazily instantiated by
 // DotNetComponentConfigurationPropertyGenerator()
-var dotNetComponentConfigurationPropertyGenerator gopter.Gen
+var dotNetComponentConfigurationPropertyGenerator *rapid.Generator[DotNetComponentConfigurationProperty]
 
 // DotNetComponentConfigurationPropertyGenerator returns a generator of DotNetComponentConfigurationProperty instances for property testing.
-func DotNetComponentConfigurationPropertyGenerator() gopter.Gen {
+func DotNetComponentConfigurationPropertyGenerator() *rapid.Generator[DotNetComponentConfigurationProperty] {
 	if dotNetComponentConfigurationPropertyGenerator != nil {
 		return dotNetComponentConfigurationPropertyGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDotNetComponentConfigurationProperty(generators)
-	dotNetComponentConfigurationPropertyGenerator = gen.Struct(reflect.TypeOf(DotNetComponentConfigurationProperty{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	dotNetComponentConfigurationPropertyGenerator = rapid.Custom(func(t *rapid.T) DotNetComponentConfigurationProperty {
+		var result DotNetComponentConfigurationProperty
+		result.PropertyName = ptrString.Draw(t, "PropertyName")
+		result.Value = ptrString.Draw(t, "Value")
+		return result
+	})
 
 	return dotNetComponentConfigurationPropertyGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDotNetComponentConfigurationProperty is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDotNetComponentConfigurationProperty(gens map[string]gopter.Gen) {
-	gens["PropertyName"] = gen.PtrOf(gen.AlphaString())
-	gens["Value"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_DotNetComponentProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -91,29 +78,23 @@ func Test_DotNetComponentProperties_WhenSerializedToJson_DeserializesAsEqual(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DotNetComponentProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDotNetComponentProperties, DotNetComponentPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDotNetComponentProperties)
 }
 
 // RunJSONSerializationTestForDotNetComponentProperties runs a test to see if a specific instance of DotNetComponentProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForDotNetComponentProperties(subject DotNetComponentProperties) string {
+func RunJSONSerializationTestForDotNetComponentProperties(t *rapid.T) {
+	subject := DotNetComponentPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DotNetComponentProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -122,47 +103,33 @@ func RunJSONSerializationTestForDotNetComponentProperties(subject DotNetComponen
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DotNetComponentProperties instances for property testing - lazily instantiated by
 // DotNetComponentPropertiesGenerator()
-var dotNetComponentPropertiesGenerator gopter.Gen
+var dotNetComponentPropertiesGenerator *rapid.Generator[DotNetComponentProperties]
 
 // DotNetComponentPropertiesGenerator returns a generator of DotNetComponentProperties instances for property testing.
-// We first initialize dotNetComponentPropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func DotNetComponentPropertiesGenerator() gopter.Gen {
+func DotNetComponentPropertiesGenerator() *rapid.Generator[DotNetComponentProperties] {
 	if dotNetComponentPropertiesGenerator != nil {
 		return dotNetComponentPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDotNetComponentProperties(generators)
-	dotNetComponentPropertiesGenerator = gen.Struct(reflect.TypeOf(DotNetComponentProperties{}), generators)
+	componentType := rapid.Ptr(rapid.SampledFrom([]DotNetComponentType{DotNetComponentType_AspireDashboard}), true)
+	configurations := rapid.SliceOf(DotNetComponentConfigurationPropertyGenerator())
+	serviceBinds := rapid.SliceOf(DotNetComponentServiceBindGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDotNetComponentProperties(generators)
-	AddRelatedPropertyGeneratorsForDotNetComponentProperties(generators)
-	dotNetComponentPropertiesGenerator = gen.Struct(reflect.TypeOf(DotNetComponentProperties{}), generators)
+	dotNetComponentPropertiesGenerator = rapid.Custom(func(t *rapid.T) DotNetComponentProperties {
+		var result DotNetComponentProperties
+		result.ComponentType = componentType.Draw(t, "ComponentType")
+		result.Configurations = configurations.Draw(t, "Configurations")
+		result.ServiceBinds = serviceBinds.Draw(t, "ServiceBinds")
+		return result
+	})
 
 	return dotNetComponentPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDotNetComponentProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDotNetComponentProperties(gens map[string]gopter.Gen) {
-	gens["ComponentType"] = gen.PtrOf(gen.OneConstOf(DotNetComponentType_AspireDashboard))
-}
-
-// AddRelatedPropertyGeneratorsForDotNetComponentProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForDotNetComponentProperties(gens map[string]gopter.Gen) {
-	gens["Configurations"] = gen.SliceOf(DotNetComponentConfigurationPropertyGenerator())
-	gens["ServiceBinds"] = gen.SliceOf(DotNetComponentServiceBindGenerator())
 }
 
 func Test_DotNetComponentServiceBind_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -172,29 +139,23 @@ func Test_DotNetComponentServiceBind_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DotNetComponentServiceBind via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDotNetComponentServiceBind, DotNetComponentServiceBindGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDotNetComponentServiceBind)
 }
 
 // RunJSONSerializationTestForDotNetComponentServiceBind runs a test to see if a specific instance of DotNetComponentServiceBind round trips to JSON and back losslessly
-func RunJSONSerializationTestForDotNetComponentServiceBind(subject DotNetComponentServiceBind) string {
+func RunJSONSerializationTestForDotNetComponentServiceBind(t *rapid.T) {
+	subject := DotNetComponentServiceBindGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DotNetComponentServiceBind
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -203,33 +164,30 @@ func RunJSONSerializationTestForDotNetComponentServiceBind(subject DotNetCompone
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DotNetComponentServiceBind instances for property testing - lazily instantiated by
 // DotNetComponentServiceBindGenerator()
-var dotNetComponentServiceBindGenerator gopter.Gen
+var dotNetComponentServiceBindGenerator *rapid.Generator[DotNetComponentServiceBind]
 
 // DotNetComponentServiceBindGenerator returns a generator of DotNetComponentServiceBind instances for property testing.
-func DotNetComponentServiceBindGenerator() gopter.Gen {
+func DotNetComponentServiceBindGenerator() *rapid.Generator[DotNetComponentServiceBind] {
 	if dotNetComponentServiceBindGenerator != nil {
 		return dotNetComponentServiceBindGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDotNetComponentServiceBind(generators)
-	dotNetComponentServiceBindGenerator = gen.Struct(reflect.TypeOf(DotNetComponentServiceBind{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	dotNetComponentServiceBindGenerator = rapid.Custom(func(t *rapid.T) DotNetComponentServiceBind {
+		var result DotNetComponentServiceBind
+		result.Name = ptrString.Draw(t, "Name")
+		result.ServiceId = ptrString.Draw(t, "ServiceId")
+		return result
+	})
 
 	return dotNetComponentServiceBindGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDotNetComponentServiceBind is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDotNetComponentServiceBind(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["ServiceId"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_ManagedEnvironmentsDotNetComponent_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -239,29 +197,23 @@ func Test_ManagedEnvironmentsDotNetComponent_Spec_WhenSerializedToJson_Deseriali
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironmentsDotNetComponent_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironmentsDotNetComponent_Spec, ManagedEnvironmentsDotNetComponent_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironmentsDotNetComponent_Spec)
 }
 
 // RunJSONSerializationTestForManagedEnvironmentsDotNetComponent_Spec runs a test to see if a specific instance of ManagedEnvironmentsDotNetComponent_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironmentsDotNetComponent_Spec(subject ManagedEnvironmentsDotNetComponent_Spec) string {
+func RunJSONSerializationTestForManagedEnvironmentsDotNetComponent_Spec(t *rapid.T) {
+	subject := ManagedEnvironmentsDotNetComponent_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironmentsDotNetComponent_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -270,44 +222,29 @@ func RunJSONSerializationTestForManagedEnvironmentsDotNetComponent_Spec(subject 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironmentsDotNetComponent_Spec instances for property testing - lazily instantiated by
 // ManagedEnvironmentsDotNetComponent_SpecGenerator()
-var managedEnvironmentsDotNetComponent_SpecGenerator gopter.Gen
+var managedEnvironmentsDotNetComponent_SpecGenerator *rapid.Generator[ManagedEnvironmentsDotNetComponent_Spec]
 
 // ManagedEnvironmentsDotNetComponent_SpecGenerator returns a generator of ManagedEnvironmentsDotNetComponent_Spec instances for property testing.
-// We first initialize managedEnvironmentsDotNetComponent_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ManagedEnvironmentsDotNetComponent_SpecGenerator() gopter.Gen {
+func ManagedEnvironmentsDotNetComponent_SpecGenerator() *rapid.Generator[ManagedEnvironmentsDotNetComponent_Spec] {
 	if managedEnvironmentsDotNetComponent_SpecGenerator != nil {
 		return managedEnvironmentsDotNetComponent_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsDotNetComponent_Spec(generators)
-	managedEnvironmentsDotNetComponent_SpecGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsDotNetComponent_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(DotNetComponentPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsDotNetComponent_Spec(generators)
-	AddRelatedPropertyGeneratorsForManagedEnvironmentsDotNetComponent_Spec(generators)
-	managedEnvironmentsDotNetComponent_SpecGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsDotNetComponent_Spec{}), generators)
+	managedEnvironmentsDotNetComponent_SpecGenerator = rapid.Custom(func(t *rapid.T) ManagedEnvironmentsDotNetComponent_Spec {
+		var result ManagedEnvironmentsDotNetComponent_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return managedEnvironmentsDotNetComponent_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForManagedEnvironmentsDotNetComponent_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedEnvironmentsDotNetComponent_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForManagedEnvironmentsDotNetComponent_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedEnvironmentsDotNetComponent_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(DotNetComponentPropertiesGenerator())
 }

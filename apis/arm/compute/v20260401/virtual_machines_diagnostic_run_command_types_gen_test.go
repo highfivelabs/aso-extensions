@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20260401/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_VirtualMachinesDiagnosticRunCommand_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of VirtualMachinesDiagnosticRunCommand round trips to the hub storage version and back losslessly
 func Test_VirtualMachinesDiagnosticRunCommand_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_VirtualMachinesDiagnosticRunCommand_WhenConvertedToHub_RoundTripsWitho
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from VirtualMachinesDiagnosticRunCommand to hub returns original",
-		prop.ForAll(RunResourceConversionTestForVirtualMachinesDiagnosticRunCommand, VirtualMachinesDiagnosticRunCommandGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := VirtualMachinesDiagnosticRunCommandGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.VirtualMachinesDiagnosticRunCommand
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual VirtualMachinesDiagnosticRunCommand
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForVirtualMachinesDiagnosticRunCommand tests if a specific instance of VirtualMachinesDiagnosticRunCommand round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForVirtualMachinesDiagnosticRunCommand(subject VirtualMachinesDiagnosticRunCommand) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.VirtualMachinesDiagnosticRunCommand
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual VirtualMachinesDiagnosticRunCommand
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_VirtualMachinesDiagnosticRunCommand_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of VirtualMachinesDiagnosticRunCommand can be assigned to storage and back losslessly
 func Test_VirtualMachinesDiagnosticRunCommand_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_VirtualMachinesDiagnosticRunCommand_WhenPropertiesConverted_RoundTrips
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from VirtualMachinesDiagnosticRunCommand to VirtualMachinesDiagnosticRunCommand via AssignProperties_To_VirtualMachinesDiagnosticRunCommand & AssignProperties_From_VirtualMachinesDiagnosticRunCommand returns original",
-		prop.ForAll(RunPropertyAssignmentTestForVirtualMachinesDiagnosticRunCommand, VirtualMachinesDiagnosticRunCommandGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := VirtualMachinesDiagnosticRunCommandGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForVirtualMachinesDiagnosticRunCommand tests if a specific instance of VirtualMachinesDiagnosticRunCommand can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForVirtualMachinesDiagnosticRunCommand(subject VirtualMachinesDiagnosticRunCommand) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.VirtualMachinesDiagnosticRunCommand
+		err := copied.AssignProperties_To_VirtualMachinesDiagnosticRunCommand(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.VirtualMachinesDiagnosticRunCommand
-	err := copied.AssignProperties_To_VirtualMachinesDiagnosticRunCommand(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual VirtualMachinesDiagnosticRunCommand
+		err = actual.AssignProperties_From_VirtualMachinesDiagnosticRunCommand(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual VirtualMachinesDiagnosticRunCommand
-	err = actual.AssignProperties_From_VirtualMachinesDiagnosticRunCommand(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_VirtualMachinesDiagnosticRunCommand_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_VirtualMachinesDiagnosticRunCommand_WhenSerializedToJson_DeserializesA
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of VirtualMachinesDiagnosticRunCommand via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForVirtualMachinesDiagnosticRunCommand, VirtualMachinesDiagnosticRunCommandGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForVirtualMachinesDiagnosticRunCommand)
 }
 
 // RunJSONSerializationTestForVirtualMachinesDiagnosticRunCommand runs a test to see if a specific instance of VirtualMachinesDiagnosticRunCommand round trips to JSON and back losslessly
-func RunJSONSerializationTestForVirtualMachinesDiagnosticRunCommand(subject VirtualMachinesDiagnosticRunCommand) string {
+func RunJSONSerializationTestForVirtualMachinesDiagnosticRunCommand(t *rapid.T) {
+	subject := VirtualMachinesDiagnosticRunCommandGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual VirtualMachinesDiagnosticRunCommand
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,35 +122,34 @@ func RunJSONSerializationTestForVirtualMachinesDiagnosticRunCommand(subject Virt
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of VirtualMachinesDiagnosticRunCommand instances for property testing - lazily instantiated by
 // VirtualMachinesDiagnosticRunCommandGenerator()
-var virtualMachinesDiagnosticRunCommandGenerator gopter.Gen
+var virtualMachinesDiagnosticRunCommandGenerator *rapid.Generator[VirtualMachinesDiagnosticRunCommand]
 
 // VirtualMachinesDiagnosticRunCommandGenerator returns a generator of VirtualMachinesDiagnosticRunCommand instances for property testing.
-func VirtualMachinesDiagnosticRunCommandGenerator() gopter.Gen {
+func VirtualMachinesDiagnosticRunCommandGenerator() *rapid.Generator[VirtualMachinesDiagnosticRunCommand] {
 	if virtualMachinesDiagnosticRunCommandGenerator != nil {
 		return virtualMachinesDiagnosticRunCommandGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForVirtualMachinesDiagnosticRunCommand(generators)
-	virtualMachinesDiagnosticRunCommandGenerator = gen.Struct(reflect.TypeOf(VirtualMachinesDiagnosticRunCommand{}), generators)
+	spec := VirtualMachinesDiagnosticRunCommand_SpecGenerator()
+	status := VirtualMachinesDiagnosticRunCommand_STATUSGenerator()
+
+	virtualMachinesDiagnosticRunCommandGenerator = rapid.Custom(func(t *rapid.T) VirtualMachinesDiagnosticRunCommand {
+		var result VirtualMachinesDiagnosticRunCommand
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return virtualMachinesDiagnosticRunCommandGenerator
 }
 
-// AddRelatedPropertyGeneratorsForVirtualMachinesDiagnosticRunCommand is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForVirtualMachinesDiagnosticRunCommand(gens map[string]gopter.Gen) {
-	gens["Spec"] = VirtualMachinesDiagnosticRunCommand_SpecGenerator()
-	gens["Status"] = VirtualMachinesDiagnosticRunCommand_STATUSGenerator()
-}
-
+// Test_VirtualMachinesDiagnosticRunCommandOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of VirtualMachinesDiagnosticRunCommandOperatorSpec can be assigned to storage and back losslessly
 func Test_VirtualMachinesDiagnosticRunCommandOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -187,44 +157,34 @@ func Test_VirtualMachinesDiagnosticRunCommandOperatorSpec_WhenPropertiesConverte
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from VirtualMachinesDiagnosticRunCommandOperatorSpec to VirtualMachinesDiagnosticRunCommandOperatorSpec via AssignProperties_To_VirtualMachinesDiagnosticRunCommandOperatorSpec & AssignProperties_From_VirtualMachinesDiagnosticRunCommandOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForVirtualMachinesDiagnosticRunCommandOperatorSpec, VirtualMachinesDiagnosticRunCommandOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := VirtualMachinesDiagnosticRunCommandOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForVirtualMachinesDiagnosticRunCommandOperatorSpec tests if a specific instance of VirtualMachinesDiagnosticRunCommandOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForVirtualMachinesDiagnosticRunCommandOperatorSpec(subject VirtualMachinesDiagnosticRunCommandOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.VirtualMachinesDiagnosticRunCommandOperatorSpec
+		err := copied.AssignProperties_To_VirtualMachinesDiagnosticRunCommandOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.VirtualMachinesDiagnosticRunCommandOperatorSpec
-	err := copied.AssignProperties_To_VirtualMachinesDiagnosticRunCommandOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual VirtualMachinesDiagnosticRunCommandOperatorSpec
+		err = actual.AssignProperties_From_VirtualMachinesDiagnosticRunCommandOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual VirtualMachinesDiagnosticRunCommandOperatorSpec
-	err = actual.AssignProperties_From_VirtualMachinesDiagnosticRunCommandOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_VirtualMachinesDiagnosticRunCommandOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -234,29 +194,23 @@ func Test_VirtualMachinesDiagnosticRunCommandOperatorSpec_WhenSerializedToJson_D
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of VirtualMachinesDiagnosticRunCommandOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForVirtualMachinesDiagnosticRunCommandOperatorSpec, VirtualMachinesDiagnosticRunCommandOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForVirtualMachinesDiagnosticRunCommandOperatorSpec)
 }
 
 // RunJSONSerializationTestForVirtualMachinesDiagnosticRunCommandOperatorSpec runs a test to see if a specific instance of VirtualMachinesDiagnosticRunCommandOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForVirtualMachinesDiagnosticRunCommandOperatorSpec(subject VirtualMachinesDiagnosticRunCommandOperatorSpec) string {
+func RunJSONSerializationTestForVirtualMachinesDiagnosticRunCommandOperatorSpec(t *rapid.T) {
+	subject := VirtualMachinesDiagnosticRunCommandOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual VirtualMachinesDiagnosticRunCommandOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -265,28 +219,26 @@ func RunJSONSerializationTestForVirtualMachinesDiagnosticRunCommandOperatorSpec(
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of VirtualMachinesDiagnosticRunCommandOperatorSpec instances for property testing - lazily instantiated by
 // VirtualMachinesDiagnosticRunCommandOperatorSpecGenerator()
-var virtualMachinesDiagnosticRunCommandOperatorSpecGenerator gopter.Gen
+var virtualMachinesDiagnosticRunCommandOperatorSpecGenerator *rapid.Generator[VirtualMachinesDiagnosticRunCommandOperatorSpec]
 
 // VirtualMachinesDiagnosticRunCommandOperatorSpecGenerator returns a generator of VirtualMachinesDiagnosticRunCommandOperatorSpec instances for property testing.
-func VirtualMachinesDiagnosticRunCommandOperatorSpecGenerator() gopter.Gen {
+func VirtualMachinesDiagnosticRunCommandOperatorSpecGenerator() *rapid.Generator[VirtualMachinesDiagnosticRunCommandOperatorSpec] {
 	if virtualMachinesDiagnosticRunCommandOperatorSpecGenerator != nil {
 		return virtualMachinesDiagnosticRunCommandOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	virtualMachinesDiagnosticRunCommandOperatorSpecGenerator = gen.Struct(reflect.TypeOf(VirtualMachinesDiagnosticRunCommandOperatorSpec{}), generators)
+	virtualMachinesDiagnosticRunCommandOperatorSpecGenerator = rapid.Just(VirtualMachinesDiagnosticRunCommandOperatorSpec{})
 
 	return virtualMachinesDiagnosticRunCommandOperatorSpecGenerator
 }
 
+// Test_VirtualMachinesDiagnosticRunCommand_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of VirtualMachinesDiagnosticRunCommand_STATUS can be assigned to storage and back losslessly
 func Test_VirtualMachinesDiagnosticRunCommand_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -294,44 +246,34 @@ func Test_VirtualMachinesDiagnosticRunCommand_STATUS_WhenPropertiesConverted_Rou
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from VirtualMachinesDiagnosticRunCommand_STATUS to VirtualMachinesDiagnosticRunCommand_STATUS via AssignProperties_To_VirtualMachinesDiagnosticRunCommand_STATUS & AssignProperties_From_VirtualMachinesDiagnosticRunCommand_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForVirtualMachinesDiagnosticRunCommand_STATUS, VirtualMachinesDiagnosticRunCommand_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := VirtualMachinesDiagnosticRunCommand_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForVirtualMachinesDiagnosticRunCommand_STATUS tests if a specific instance of VirtualMachinesDiagnosticRunCommand_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForVirtualMachinesDiagnosticRunCommand_STATUS(subject VirtualMachinesDiagnosticRunCommand_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.VirtualMachinesDiagnosticRunCommand_STATUS
+		err := copied.AssignProperties_To_VirtualMachinesDiagnosticRunCommand_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.VirtualMachinesDiagnosticRunCommand_STATUS
-	err := copied.AssignProperties_To_VirtualMachinesDiagnosticRunCommand_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual VirtualMachinesDiagnosticRunCommand_STATUS
+		err = actual.AssignProperties_From_VirtualMachinesDiagnosticRunCommand_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual VirtualMachinesDiagnosticRunCommand_STATUS
-	err = actual.AssignProperties_From_VirtualMachinesDiagnosticRunCommand_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_VirtualMachinesDiagnosticRunCommand_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -341,29 +283,23 @@ func Test_VirtualMachinesDiagnosticRunCommand_STATUS_WhenSerializedToJson_Deseri
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of VirtualMachinesDiagnosticRunCommand_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForVirtualMachinesDiagnosticRunCommand_STATUS, VirtualMachinesDiagnosticRunCommand_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForVirtualMachinesDiagnosticRunCommand_STATUS)
 }
 
 // RunJSONSerializationTestForVirtualMachinesDiagnosticRunCommand_STATUS runs a test to see if a specific instance of VirtualMachinesDiagnosticRunCommand_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForVirtualMachinesDiagnosticRunCommand_STATUS(subject VirtualMachinesDiagnosticRunCommand_STATUS) string {
+func RunJSONSerializationTestForVirtualMachinesDiagnosticRunCommand_STATUS(t *rapid.T) {
+	subject := VirtualMachinesDiagnosticRunCommand_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual VirtualMachinesDiagnosticRunCommand_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -372,55 +308,43 @@ func RunJSONSerializationTestForVirtualMachinesDiagnosticRunCommand_STATUS(subje
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of VirtualMachinesDiagnosticRunCommand_STATUS instances for property testing - lazily instantiated by
 // VirtualMachinesDiagnosticRunCommand_STATUSGenerator()
-var virtualMachinesDiagnosticRunCommand_STATUSGenerator gopter.Gen
+var virtualMachinesDiagnosticRunCommand_STATUSGenerator *rapid.Generator[VirtualMachinesDiagnosticRunCommand_STATUS]
 
 // VirtualMachinesDiagnosticRunCommand_STATUSGenerator returns a generator of VirtualMachinesDiagnosticRunCommand_STATUS instances for property testing.
-// We first initialize virtualMachinesDiagnosticRunCommand_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func VirtualMachinesDiagnosticRunCommand_STATUSGenerator() gopter.Gen {
+func VirtualMachinesDiagnosticRunCommand_STATUSGenerator() *rapid.Generator[VirtualMachinesDiagnosticRunCommand_STATUS] {
 	if virtualMachinesDiagnosticRunCommand_STATUSGenerator != nil {
 		return virtualMachinesDiagnosticRunCommand_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForVirtualMachinesDiagnosticRunCommand_STATUS(generators)
-	virtualMachinesDiagnosticRunCommand_STATUSGenerator = gen.Struct(reflect.TypeOf(VirtualMachinesDiagnosticRunCommand_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(VirtualMachineRunCommandProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForVirtualMachinesDiagnosticRunCommand_STATUS(generators)
-	AddRelatedPropertyGeneratorsForVirtualMachinesDiagnosticRunCommand_STATUS(generators)
-	virtualMachinesDiagnosticRunCommand_STATUSGenerator = gen.Struct(reflect.TypeOf(VirtualMachinesDiagnosticRunCommand_STATUS{}), generators)
+	virtualMachinesDiagnosticRunCommand_STATUSGenerator = rapid.Custom(func(t *rapid.T) VirtualMachinesDiagnosticRunCommand_STATUS {
+		var result VirtualMachinesDiagnosticRunCommand_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Location = ptrString.Draw(t, "Location")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Tags = tags.Draw(t, "Tags")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return virtualMachinesDiagnosticRunCommand_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForVirtualMachinesDiagnosticRunCommand_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForVirtualMachinesDiagnosticRunCommand_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForVirtualMachinesDiagnosticRunCommand_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForVirtualMachinesDiagnosticRunCommand_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(VirtualMachineRunCommandProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
-}
-
+// Test_VirtualMachinesDiagnosticRunCommand_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of VirtualMachinesDiagnosticRunCommand_Spec can be assigned to storage and back losslessly
 func Test_VirtualMachinesDiagnosticRunCommand_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -428,44 +352,34 @@ func Test_VirtualMachinesDiagnosticRunCommand_Spec_WhenPropertiesConverted_Round
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from VirtualMachinesDiagnosticRunCommand_Spec to VirtualMachinesDiagnosticRunCommand_Spec via AssignProperties_To_VirtualMachinesDiagnosticRunCommand_Spec & AssignProperties_From_VirtualMachinesDiagnosticRunCommand_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForVirtualMachinesDiagnosticRunCommand_Spec, VirtualMachinesDiagnosticRunCommand_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := VirtualMachinesDiagnosticRunCommand_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForVirtualMachinesDiagnosticRunCommand_Spec tests if a specific instance of VirtualMachinesDiagnosticRunCommand_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForVirtualMachinesDiagnosticRunCommand_Spec(subject VirtualMachinesDiagnosticRunCommand_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.VirtualMachinesDiagnosticRunCommand_Spec
+		err := copied.AssignProperties_To_VirtualMachinesDiagnosticRunCommand_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.VirtualMachinesDiagnosticRunCommand_Spec
-	err := copied.AssignProperties_To_VirtualMachinesDiagnosticRunCommand_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual VirtualMachinesDiagnosticRunCommand_Spec
+		err = actual.AssignProperties_From_VirtualMachinesDiagnosticRunCommand_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual VirtualMachinesDiagnosticRunCommand_Spec
-	err = actual.AssignProperties_From_VirtualMachinesDiagnosticRunCommand_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_VirtualMachinesDiagnosticRunCommand_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -475,29 +389,23 @@ func Test_VirtualMachinesDiagnosticRunCommand_Spec_WhenSerializedToJson_Deserial
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of VirtualMachinesDiagnosticRunCommand_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForVirtualMachinesDiagnosticRunCommand_Spec, VirtualMachinesDiagnosticRunCommand_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForVirtualMachinesDiagnosticRunCommand_Spec)
 }
 
 // RunJSONSerializationTestForVirtualMachinesDiagnosticRunCommand_Spec runs a test to see if a specific instance of VirtualMachinesDiagnosticRunCommand_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForVirtualMachinesDiagnosticRunCommand_Spec(subject VirtualMachinesDiagnosticRunCommand_Spec) string {
+func RunJSONSerializationTestForVirtualMachinesDiagnosticRunCommand_Spec(t *rapid.T) {
+	subject := VirtualMachinesDiagnosticRunCommand_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual VirtualMachinesDiagnosticRunCommand_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -506,49 +414,37 @@ func RunJSONSerializationTestForVirtualMachinesDiagnosticRunCommand_Spec(subject
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of VirtualMachinesDiagnosticRunCommand_Spec instances for property testing - lazily instantiated by
 // VirtualMachinesDiagnosticRunCommand_SpecGenerator()
-var virtualMachinesDiagnosticRunCommand_SpecGenerator gopter.Gen
+var virtualMachinesDiagnosticRunCommand_SpecGenerator *rapid.Generator[VirtualMachinesDiagnosticRunCommand_Spec]
 
 // VirtualMachinesDiagnosticRunCommand_SpecGenerator returns a generator of VirtualMachinesDiagnosticRunCommand_Spec instances for property testing.
-// We first initialize virtualMachinesDiagnosticRunCommand_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func VirtualMachinesDiagnosticRunCommand_SpecGenerator() gopter.Gen {
+func VirtualMachinesDiagnosticRunCommand_SpecGenerator() *rapid.Generator[VirtualMachinesDiagnosticRunCommand_Spec] {
 	if virtualMachinesDiagnosticRunCommand_SpecGenerator != nil {
 		return virtualMachinesDiagnosticRunCommand_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForVirtualMachinesDiagnosticRunCommand_Spec(generators)
-	virtualMachinesDiagnosticRunCommand_SpecGenerator = gen.Struct(reflect.TypeOf(VirtualMachinesDiagnosticRunCommand_Spec{}), generators)
+	azureName := rapid.String()
+	location := rapid.Ptr(rapid.String(), true)
+	operatorSpec := rapid.Ptr(VirtualMachinesDiagnosticRunCommandOperatorSpecGenerator(), true)
+	properties := rapid.Ptr(VirtualMachineRunCommandPropertiesGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForVirtualMachinesDiagnosticRunCommand_Spec(generators)
-	AddRelatedPropertyGeneratorsForVirtualMachinesDiagnosticRunCommand_Spec(generators)
-	virtualMachinesDiagnosticRunCommand_SpecGenerator = gen.Struct(reflect.TypeOf(VirtualMachinesDiagnosticRunCommand_Spec{}), generators)
+	virtualMachinesDiagnosticRunCommand_SpecGenerator = rapid.Custom(func(t *rapid.T) VirtualMachinesDiagnosticRunCommand_Spec {
+		var result VirtualMachinesDiagnosticRunCommand_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.Location = location.Draw(t, "Location")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Tags = tags.Draw(t, "Tags")
+		return result
+	})
 
 	return virtualMachinesDiagnosticRunCommand_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForVirtualMachinesDiagnosticRunCommand_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForVirtualMachinesDiagnosticRunCommand_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForVirtualMachinesDiagnosticRunCommand_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForVirtualMachinesDiagnosticRunCommand_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(VirtualMachinesDiagnosticRunCommandOperatorSpecGenerator())
-	gens["Properties"] = gen.PtrOf(VirtualMachineRunCommandPropertiesGenerator())
 }

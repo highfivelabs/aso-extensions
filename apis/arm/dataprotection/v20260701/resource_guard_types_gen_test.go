@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/dataprotection/v20260701/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_ResourceGuard_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of ResourceGuard round trips to the hub storage version and back losslessly
 func Test_ResourceGuard_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_ResourceGuard_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ResourceGuard to hub returns original",
-		prop.ForAll(RunResourceConversionTestForResourceGuard, ResourceGuardGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ResourceGuardGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.ResourceGuard
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual ResourceGuard
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForResourceGuard tests if a specific instance of ResourceGuard round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForResourceGuard(subject ResourceGuard) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.ResourceGuard
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual ResourceGuard
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_ResourceGuard_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ResourceGuard can be assigned to storage and back losslessly
 func Test_ResourceGuard_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_ResourceGuard_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ResourceGuard to ResourceGuard via AssignProperties_To_ResourceGuard & AssignProperties_From_ResourceGuard returns original",
-		prop.ForAll(RunPropertyAssignmentTestForResourceGuard, ResourceGuardGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ResourceGuardGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForResourceGuard tests if a specific instance of ResourceGuard can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForResourceGuard(subject ResourceGuard) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ResourceGuard
+		err := copied.AssignProperties_To_ResourceGuard(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ResourceGuard
-	err := copied.AssignProperties_To_ResourceGuard(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ResourceGuard
+		err = actual.AssignProperties_From_ResourceGuard(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ResourceGuard
-	err = actual.AssignProperties_From_ResourceGuard(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ResourceGuard_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_ResourceGuard_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ResourceGuard via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForResourceGuard, ResourceGuardGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForResourceGuard)
 }
 
 // RunJSONSerializationTestForResourceGuard runs a test to see if a specific instance of ResourceGuard round trips to JSON and back losslessly
-func RunJSONSerializationTestForResourceGuard(subject ResourceGuard) string {
+func RunJSONSerializationTestForResourceGuard(t *rapid.T) {
+	subject := ResourceGuardGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ResourceGuard
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,34 +122,33 @@ func RunJSONSerializationTestForResourceGuard(subject ResourceGuard) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ResourceGuard instances for property testing - lazily instantiated by ResourceGuardGenerator()
-var resourceGuardGenerator gopter.Gen
+var resourceGuardGenerator *rapid.Generator[ResourceGuard]
 
 // ResourceGuardGenerator returns a generator of ResourceGuard instances for property testing.
-func ResourceGuardGenerator() gopter.Gen {
+func ResourceGuardGenerator() *rapid.Generator[ResourceGuard] {
 	if resourceGuardGenerator != nil {
 		return resourceGuardGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForResourceGuard(generators)
-	resourceGuardGenerator = gen.Struct(reflect.TypeOf(ResourceGuard{}), generators)
+	spec := ResourceGuard_SpecGenerator()
+	status := ResourceGuardResource_STATUSGenerator()
+
+	resourceGuardGenerator = rapid.Custom(func(t *rapid.T) ResourceGuard {
+		var result ResourceGuard
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return resourceGuardGenerator
 }
 
-// AddRelatedPropertyGeneratorsForResourceGuard is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForResourceGuard(gens map[string]gopter.Gen) {
-	gens["Spec"] = ResourceGuard_SpecGenerator()
-	gens["Status"] = ResourceGuardResource_STATUSGenerator()
-}
-
+// Test_ResourceGuardOperation_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ResourceGuardOperation_STATUS can be assigned to storage and back losslessly
 func Test_ResourceGuardOperation_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -186,44 +156,34 @@ func Test_ResourceGuardOperation_STATUS_WhenPropertiesConverted_RoundTripsWithou
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ResourceGuardOperation_STATUS to ResourceGuardOperation_STATUS via AssignProperties_To_ResourceGuardOperation_STATUS & AssignProperties_From_ResourceGuardOperation_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForResourceGuardOperation_STATUS, ResourceGuardOperation_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ResourceGuardOperation_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForResourceGuardOperation_STATUS tests if a specific instance of ResourceGuardOperation_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForResourceGuardOperation_STATUS(subject ResourceGuardOperation_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ResourceGuardOperation_STATUS
+		err := copied.AssignProperties_To_ResourceGuardOperation_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ResourceGuardOperation_STATUS
-	err := copied.AssignProperties_To_ResourceGuardOperation_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ResourceGuardOperation_STATUS
+		err = actual.AssignProperties_From_ResourceGuardOperation_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ResourceGuardOperation_STATUS
-	err = actual.AssignProperties_From_ResourceGuardOperation_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ResourceGuardOperation_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -233,29 +193,23 @@ func Test_ResourceGuardOperation_STATUS_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ResourceGuardOperation_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForResourceGuardOperation_STATUS, ResourceGuardOperation_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForResourceGuardOperation_STATUS)
 }
 
 // RunJSONSerializationTestForResourceGuardOperation_STATUS runs a test to see if a specific instance of ResourceGuardOperation_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForResourceGuardOperation_STATUS(subject ResourceGuardOperation_STATUS) string {
+func RunJSONSerializationTestForResourceGuardOperation_STATUS(t *rapid.T) {
+	subject := ResourceGuardOperation_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ResourceGuardOperation_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -264,35 +218,33 @@ func RunJSONSerializationTestForResourceGuardOperation_STATUS(subject ResourceGu
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ResourceGuardOperation_STATUS instances for property testing - lazily instantiated by
 // ResourceGuardOperation_STATUSGenerator()
-var resourceGuardOperation_STATUSGenerator gopter.Gen
+var resourceGuardOperation_STATUSGenerator *rapid.Generator[ResourceGuardOperation_STATUS]
 
 // ResourceGuardOperation_STATUSGenerator returns a generator of ResourceGuardOperation_STATUS instances for property testing.
-func ResourceGuardOperation_STATUSGenerator() gopter.Gen {
+func ResourceGuardOperation_STATUSGenerator() *rapid.Generator[ResourceGuardOperation_STATUS] {
 	if resourceGuardOperation_STATUSGenerator != nil {
 		return resourceGuardOperation_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForResourceGuardOperation_STATUS(generators)
-	resourceGuardOperation_STATUSGenerator = gen.Struct(reflect.TypeOf(ResourceGuardOperation_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	resourceGuardOperation_STATUSGenerator = rapid.Custom(func(t *rapid.T) ResourceGuardOperation_STATUS {
+		var result ResourceGuardOperation_STATUS
+		result.RequestResourceType = ptrString.Draw(t, "RequestResourceType")
+		result.VaultCriticalOperation = ptrString.Draw(t, "VaultCriticalOperation")
+		return result
+	})
 
 	return resourceGuardOperation_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForResourceGuardOperation_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForResourceGuardOperation_STATUS(gens map[string]gopter.Gen) {
-	gens["RequestResourceType"] = gen.PtrOf(gen.AlphaString())
-	gens["VaultCriticalOperation"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_ResourceGuardOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ResourceGuardOperatorSpec can be assigned to storage and back losslessly
 func Test_ResourceGuardOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -300,44 +252,34 @@ func Test_ResourceGuardOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLos
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ResourceGuardOperatorSpec to ResourceGuardOperatorSpec via AssignProperties_To_ResourceGuardOperatorSpec & AssignProperties_From_ResourceGuardOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForResourceGuardOperatorSpec, ResourceGuardOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ResourceGuardOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForResourceGuardOperatorSpec tests if a specific instance of ResourceGuardOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForResourceGuardOperatorSpec(subject ResourceGuardOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ResourceGuardOperatorSpec
+		err := copied.AssignProperties_To_ResourceGuardOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ResourceGuardOperatorSpec
-	err := copied.AssignProperties_To_ResourceGuardOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ResourceGuardOperatorSpec
+		err = actual.AssignProperties_From_ResourceGuardOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ResourceGuardOperatorSpec
-	err = actual.AssignProperties_From_ResourceGuardOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ResourceGuardOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -347,29 +289,23 @@ func Test_ResourceGuardOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ResourceGuardOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForResourceGuardOperatorSpec, ResourceGuardOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForResourceGuardOperatorSpec)
 }
 
 // RunJSONSerializationTestForResourceGuardOperatorSpec runs a test to see if a specific instance of ResourceGuardOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForResourceGuardOperatorSpec(subject ResourceGuardOperatorSpec) string {
+func RunJSONSerializationTestForResourceGuardOperatorSpec(t *rapid.T) {
+	subject := ResourceGuardOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ResourceGuardOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -378,28 +314,26 @@ func RunJSONSerializationTestForResourceGuardOperatorSpec(subject ResourceGuardO
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ResourceGuardOperatorSpec instances for property testing - lazily instantiated by
 // ResourceGuardOperatorSpecGenerator()
-var resourceGuardOperatorSpecGenerator gopter.Gen
+var resourceGuardOperatorSpecGenerator *rapid.Generator[ResourceGuardOperatorSpec]
 
 // ResourceGuardOperatorSpecGenerator returns a generator of ResourceGuardOperatorSpec instances for property testing.
-func ResourceGuardOperatorSpecGenerator() gopter.Gen {
+func ResourceGuardOperatorSpecGenerator() *rapid.Generator[ResourceGuardOperatorSpec] {
 	if resourceGuardOperatorSpecGenerator != nil {
 		return resourceGuardOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	resourceGuardOperatorSpecGenerator = gen.Struct(reflect.TypeOf(ResourceGuardOperatorSpec{}), generators)
+	resourceGuardOperatorSpecGenerator = rapid.Just(ResourceGuardOperatorSpec{})
 
 	return resourceGuardOperatorSpecGenerator
 }
 
+// Test_ResourceGuardResource_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ResourceGuardResource_STATUS can be assigned to storage and back losslessly
 func Test_ResourceGuardResource_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -407,44 +341,34 @@ func Test_ResourceGuardResource_STATUS_WhenPropertiesConverted_RoundTripsWithout
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ResourceGuardResource_STATUS to ResourceGuardResource_STATUS via AssignProperties_To_ResourceGuardResource_STATUS & AssignProperties_From_ResourceGuardResource_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForResourceGuardResource_STATUS, ResourceGuardResource_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ResourceGuardResource_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForResourceGuardResource_STATUS tests if a specific instance of ResourceGuardResource_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForResourceGuardResource_STATUS(subject ResourceGuardResource_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ResourceGuardResource_STATUS
+		err := copied.AssignProperties_To_ResourceGuardResource_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ResourceGuardResource_STATUS
-	err := copied.AssignProperties_To_ResourceGuardResource_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ResourceGuardResource_STATUS
+		err = actual.AssignProperties_From_ResourceGuardResource_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ResourceGuardResource_STATUS
-	err = actual.AssignProperties_From_ResourceGuardResource_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ResourceGuardResource_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -454,29 +378,23 @@ func Test_ResourceGuardResource_STATUS_WhenSerializedToJson_DeserializesAsEqual(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ResourceGuardResource_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForResourceGuardResource_STATUS, ResourceGuardResource_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForResourceGuardResource_STATUS)
 }
 
 // RunJSONSerializationTestForResourceGuardResource_STATUS runs a test to see if a specific instance of ResourceGuardResource_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForResourceGuardResource_STATUS(subject ResourceGuardResource_STATUS) string {
+func RunJSONSerializationTestForResourceGuardResource_STATUS(t *rapid.T) {
+	subject := ResourceGuardResource_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ResourceGuardResource_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -485,56 +403,44 @@ func RunJSONSerializationTestForResourceGuardResource_STATUS(subject ResourceGua
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ResourceGuardResource_STATUS instances for property testing - lazily instantiated by
 // ResourceGuardResource_STATUSGenerator()
-var resourceGuardResource_STATUSGenerator gopter.Gen
+var resourceGuardResource_STATUSGenerator *rapid.Generator[ResourceGuardResource_STATUS]
 
 // ResourceGuardResource_STATUSGenerator returns a generator of ResourceGuardResource_STATUS instances for property testing.
-// We first initialize resourceGuardResource_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ResourceGuardResource_STATUSGenerator() gopter.Gen {
+func ResourceGuardResource_STATUSGenerator() *rapid.Generator[ResourceGuardResource_STATUS] {
 	if resourceGuardResource_STATUSGenerator != nil {
 		return resourceGuardResource_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForResourceGuardResource_STATUS(generators)
-	resourceGuardResource_STATUSGenerator = gen.Struct(reflect.TypeOf(ResourceGuardResource_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(ResourceGuard_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForResourceGuardResource_STATUS(generators)
-	AddRelatedPropertyGeneratorsForResourceGuardResource_STATUS(generators)
-	resourceGuardResource_STATUSGenerator = gen.Struct(reflect.TypeOf(ResourceGuardResource_STATUS{}), generators)
+	resourceGuardResource_STATUSGenerator = rapid.Custom(func(t *rapid.T) ResourceGuardResource_STATUS {
+		var result ResourceGuardResource_STATUS
+		result.ETag = ptrString.Draw(t, "ETag")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Location = ptrString.Draw(t, "Location")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Tags = tags.Draw(t, "Tags")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return resourceGuardResource_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForResourceGuardResource_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForResourceGuardResource_STATUS(gens map[string]gopter.Gen) {
-	gens["ETag"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForResourceGuardResource_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForResourceGuardResource_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(ResourceGuard_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
-}
-
+// Test_ResourceGuardSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ResourceGuardSpec can be assigned to storage and back losslessly
 func Test_ResourceGuardSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -542,44 +448,34 @@ func Test_ResourceGuardSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ResourceGuardSpec to ResourceGuardSpec via AssignProperties_To_ResourceGuardSpec & AssignProperties_From_ResourceGuardSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForResourceGuardSpec, ResourceGuardSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ResourceGuardSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForResourceGuardSpec tests if a specific instance of ResourceGuardSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForResourceGuardSpec(subject ResourceGuardSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ResourceGuardSpec
+		err := copied.AssignProperties_To_ResourceGuardSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ResourceGuardSpec
-	err := copied.AssignProperties_To_ResourceGuardSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ResourceGuardSpec
+		err = actual.AssignProperties_From_ResourceGuardSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ResourceGuardSpec
-	err = actual.AssignProperties_From_ResourceGuardSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ResourceGuardSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -589,29 +485,23 @@ func Test_ResourceGuardSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ResourceGuardSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForResourceGuardSpec, ResourceGuardSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForResourceGuardSpec)
 }
 
 // RunJSONSerializationTestForResourceGuardSpec runs a test to see if a specific instance of ResourceGuardSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForResourceGuardSpec(subject ResourceGuardSpec) string {
+func RunJSONSerializationTestForResourceGuardSpec(t *rapid.T) {
+	subject := ResourceGuardSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ResourceGuardSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -620,33 +510,31 @@ func RunJSONSerializationTestForResourceGuardSpec(subject ResourceGuardSpec) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ResourceGuardSpec instances for property testing - lazily instantiated by ResourceGuardSpecGenerator()
-var resourceGuardSpecGenerator gopter.Gen
+var resourceGuardSpecGenerator *rapid.Generator[ResourceGuardSpec]
 
 // ResourceGuardSpecGenerator returns a generator of ResourceGuardSpec instances for property testing.
-func ResourceGuardSpecGenerator() gopter.Gen {
+func ResourceGuardSpecGenerator() *rapid.Generator[ResourceGuardSpec] {
 	if resourceGuardSpecGenerator != nil {
 		return resourceGuardSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForResourceGuardSpec(generators)
-	resourceGuardSpecGenerator = gen.Struct(reflect.TypeOf(ResourceGuardSpec{}), generators)
+	vaultCriticalOperationExclusionList := rapid.SliceOf(rapid.String())
+
+	resourceGuardSpecGenerator = rapid.Custom(func(t *rapid.T) ResourceGuardSpec {
+		var result ResourceGuardSpec
+		result.VaultCriticalOperationExclusionList = vaultCriticalOperationExclusionList.Draw(t, "VaultCriticalOperationExclusionList")
+		return result
+	})
 
 	return resourceGuardSpecGenerator
 }
 
-// AddIndependentPropertyGeneratorsForResourceGuardSpec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForResourceGuardSpec(gens map[string]gopter.Gen) {
-	gens["VaultCriticalOperationExclusionList"] = gen.SliceOf(gen.AlphaString())
-}
-
+// Test_ResourceGuard_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ResourceGuard_STATUS can be assigned to storage and back losslessly
 func Test_ResourceGuard_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -654,44 +542,34 @@ func Test_ResourceGuard_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ResourceGuard_STATUS to ResourceGuard_STATUS via AssignProperties_To_ResourceGuard_STATUS & AssignProperties_From_ResourceGuard_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForResourceGuard_STATUS, ResourceGuard_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ResourceGuard_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForResourceGuard_STATUS tests if a specific instance of ResourceGuard_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForResourceGuard_STATUS(subject ResourceGuard_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ResourceGuard_STATUS
+		err := copied.AssignProperties_To_ResourceGuard_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ResourceGuard_STATUS
-	err := copied.AssignProperties_To_ResourceGuard_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ResourceGuard_STATUS
+		err = actual.AssignProperties_From_ResourceGuard_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ResourceGuard_STATUS
-	err = actual.AssignProperties_From_ResourceGuard_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ResourceGuard_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -701,29 +579,23 @@ func Test_ResourceGuard_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ResourceGuard_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForResourceGuard_STATUS, ResourceGuard_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForResourceGuard_STATUS)
 }
 
 // RunJSONSerializationTestForResourceGuard_STATUS runs a test to see if a specific instance of ResourceGuard_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForResourceGuard_STATUS(subject ResourceGuard_STATUS) string {
+func RunJSONSerializationTestForResourceGuard_STATUS(t *rapid.T) {
+	subject := ResourceGuard_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ResourceGuard_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -732,56 +604,40 @@ func RunJSONSerializationTestForResourceGuard_STATUS(subject ResourceGuard_STATU
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ResourceGuard_STATUS instances for property testing - lazily instantiated by
 // ResourceGuard_STATUSGenerator()
-var resourceGuard_STATUSGenerator gopter.Gen
+var resourceGuard_STATUSGenerator *rapid.Generator[ResourceGuard_STATUS]
 
 // ResourceGuard_STATUSGenerator returns a generator of ResourceGuard_STATUS instances for property testing.
-// We first initialize resourceGuard_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ResourceGuard_STATUSGenerator() gopter.Gen {
+func ResourceGuard_STATUSGenerator() *rapid.Generator[ResourceGuard_STATUS] {
 	if resourceGuard_STATUSGenerator != nil {
 		return resourceGuard_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForResourceGuard_STATUS(generators)
-	resourceGuard_STATUSGenerator = gen.Struct(reflect.TypeOf(ResourceGuard_STATUS{}), generators)
+	allowAutoApprovals := rapid.Ptr(rapid.Bool(), true)
+	description := rapid.Ptr(rapid.String(), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_Provisioning, ProvisioningState_STATUS_Succeeded, ProvisioningState_STATUS_Unknown, ProvisioningState_STATUS_Updating}), true)
+	resourceGuardOperations := rapid.SliceOf(ResourceGuardOperation_STATUSGenerator())
+	vaultCriticalOperationExclusionList := rapid.SliceOf(rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForResourceGuard_STATUS(generators)
-	AddRelatedPropertyGeneratorsForResourceGuard_STATUS(generators)
-	resourceGuard_STATUSGenerator = gen.Struct(reflect.TypeOf(ResourceGuard_STATUS{}), generators)
+	resourceGuard_STATUSGenerator = rapid.Custom(func(t *rapid.T) ResourceGuard_STATUS {
+		var result ResourceGuard_STATUS
+		result.AllowAutoApprovals = allowAutoApprovals.Draw(t, "AllowAutoApprovals")
+		result.Description = description.Draw(t, "Description")
+		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
+		result.ResourceGuardOperations = resourceGuardOperations.Draw(t, "ResourceGuardOperations")
+		result.VaultCriticalOperationExclusionList = vaultCriticalOperationExclusionList.Draw(t, "VaultCriticalOperationExclusionList")
+		return result
+	})
 
 	return resourceGuard_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForResourceGuard_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForResourceGuard_STATUS(gens map[string]gopter.Gen) {
-	gens["AllowAutoApprovals"] = gen.PtrOf(gen.Bool())
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		ProvisioningState_STATUS_Failed,
-		ProvisioningState_STATUS_Provisioning,
-		ProvisioningState_STATUS_Succeeded,
-		ProvisioningState_STATUS_Unknown,
-		ProvisioningState_STATUS_Updating))
-	gens["VaultCriticalOperationExclusionList"] = gen.SliceOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForResourceGuard_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForResourceGuard_STATUS(gens map[string]gopter.Gen) {
-	gens["ResourceGuardOperations"] = gen.SliceOf(ResourceGuardOperation_STATUSGenerator())
-}
-
+// Test_ResourceGuard_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ResourceGuard_Spec can be assigned to storage and back losslessly
 func Test_ResourceGuard_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -789,44 +645,34 @@ func Test_ResourceGuard_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ResourceGuard_Spec to ResourceGuard_Spec via AssignProperties_To_ResourceGuard_Spec & AssignProperties_From_ResourceGuard_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForResourceGuard_Spec, ResourceGuard_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ResourceGuard_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForResourceGuard_Spec tests if a specific instance of ResourceGuard_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForResourceGuard_Spec(subject ResourceGuard_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ResourceGuard_Spec
+		err := copied.AssignProperties_To_ResourceGuard_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ResourceGuard_Spec
-	err := copied.AssignProperties_To_ResourceGuard_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ResourceGuard_Spec
+		err = actual.AssignProperties_From_ResourceGuard_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ResourceGuard_Spec
-	err = actual.AssignProperties_From_ResourceGuard_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ResourceGuard_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -836,29 +682,23 @@ func Test_ResourceGuard_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ResourceGuard_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForResourceGuard_Spec, ResourceGuard_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForResourceGuard_Spec)
 }
 
 // RunJSONSerializationTestForResourceGuard_Spec runs a test to see if a specific instance of ResourceGuard_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForResourceGuard_Spec(subject ResourceGuard_Spec) string {
+func RunJSONSerializationTestForResourceGuard_Spec(t *rapid.T) {
+	subject := ResourceGuard_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ResourceGuard_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -867,49 +707,37 @@ func RunJSONSerializationTestForResourceGuard_Spec(subject ResourceGuard_Spec) s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ResourceGuard_Spec instances for property testing - lazily instantiated by ResourceGuard_SpecGenerator()
-var resourceGuard_SpecGenerator gopter.Gen
+var resourceGuard_SpecGenerator *rapid.Generator[ResourceGuard_Spec]
 
 // ResourceGuard_SpecGenerator returns a generator of ResourceGuard_Spec instances for property testing.
-// We first initialize resourceGuard_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ResourceGuard_SpecGenerator() gopter.Gen {
+func ResourceGuard_SpecGenerator() *rapid.Generator[ResourceGuard_Spec] {
 	if resourceGuard_SpecGenerator != nil {
 		return resourceGuard_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForResourceGuard_Spec(generators)
-	resourceGuard_SpecGenerator = gen.Struct(reflect.TypeOf(ResourceGuard_Spec{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	azureName := rapid.String()
+	operatorSpec := rapid.Ptr(ResourceGuardOperatorSpecGenerator(), true)
+	properties := rapid.Ptr(ResourceGuardSpecGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForResourceGuard_Spec(generators)
-	AddRelatedPropertyGeneratorsForResourceGuard_Spec(generators)
-	resourceGuard_SpecGenerator = gen.Struct(reflect.TypeOf(ResourceGuard_Spec{}), generators)
+	resourceGuard_SpecGenerator = rapid.Custom(func(t *rapid.T) ResourceGuard_Spec {
+		var result ResourceGuard_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.ETag = ptrString.Draw(t, "ETag")
+		result.Location = ptrString.Draw(t, "Location")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Tags = tags.Draw(t, "Tags")
+		return result
+	})
 
 	return resourceGuard_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForResourceGuard_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForResourceGuard_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["ETag"] = gen.PtrOf(gen.AlphaString())
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForResourceGuard_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForResourceGuard_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(ResourceGuardOperatorSpecGenerator())
-	gens["Properties"] = gen.PtrOf(ResourceGuardSpecGenerator())
 }

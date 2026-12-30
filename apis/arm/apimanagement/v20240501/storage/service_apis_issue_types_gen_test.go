@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ServiceApisIssue_WhenSerializedToJson_DeserializesAsEqual(t *testing.T
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceApisIssue via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceApisIssue, ServiceApisIssueGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceApisIssue)
 }
 
 // RunJSONSerializationTestForServiceApisIssue runs a test to see if a specific instance of ServiceApisIssue round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceApisIssue(subject ServiceApisIssue) string {
+func RunJSONSerializationTestForServiceApisIssue(t *rapid.T) {
+	subject := ServiceApisIssueGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceApisIssue
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,32 +45,30 @@ func RunJSONSerializationTestForServiceApisIssue(subject ServiceApisIssue) strin
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceApisIssue instances for property testing - lazily instantiated by ServiceApisIssueGenerator()
-var serviceApisIssueGenerator gopter.Gen
+var serviceApisIssueGenerator *rapid.Generator[ServiceApisIssue]
 
 // ServiceApisIssueGenerator returns a generator of ServiceApisIssue instances for property testing.
-func ServiceApisIssueGenerator() gopter.Gen {
+func ServiceApisIssueGenerator() *rapid.Generator[ServiceApisIssue] {
 	if serviceApisIssueGenerator != nil {
 		return serviceApisIssueGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForServiceApisIssue(generators)
-	serviceApisIssueGenerator = gen.Struct(reflect.TypeOf(ServiceApisIssue{}), generators)
+	spec := ServiceApisIssue_SpecGenerator()
+	status := ServiceApisIssue_STATUSGenerator()
+
+	serviceApisIssueGenerator = rapid.Custom(func(t *rapid.T) ServiceApisIssue {
+		var result ServiceApisIssue
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return serviceApisIssueGenerator
-}
-
-// AddRelatedPropertyGeneratorsForServiceApisIssue is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServiceApisIssue(gens map[string]gopter.Gen) {
-	gens["Spec"] = ServiceApisIssue_SpecGenerator()
-	gens["Status"] = ServiceApisIssue_STATUSGenerator()
 }
 
 func Test_ServiceApisIssueOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -90,29 +78,23 @@ func Test_ServiceApisIssueOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceApisIssueOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceApisIssueOperatorSpec, ServiceApisIssueOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceApisIssueOperatorSpec)
 }
 
 // RunJSONSerializationTestForServiceApisIssueOperatorSpec runs a test to see if a specific instance of ServiceApisIssueOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceApisIssueOperatorSpec(subject ServiceApisIssueOperatorSpec) string {
+func RunJSONSerializationTestForServiceApisIssueOperatorSpec(t *rapid.T) {
+	subject := ServiceApisIssueOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceApisIssueOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -121,24 +103,21 @@ func RunJSONSerializationTestForServiceApisIssueOperatorSpec(subject ServiceApis
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceApisIssueOperatorSpec instances for property testing - lazily instantiated by
 // ServiceApisIssueOperatorSpecGenerator()
-var serviceApisIssueOperatorSpecGenerator gopter.Gen
+var serviceApisIssueOperatorSpecGenerator *rapid.Generator[ServiceApisIssueOperatorSpec]
 
 // ServiceApisIssueOperatorSpecGenerator returns a generator of ServiceApisIssueOperatorSpec instances for property testing.
-func ServiceApisIssueOperatorSpecGenerator() gopter.Gen {
+func ServiceApisIssueOperatorSpecGenerator() *rapid.Generator[ServiceApisIssueOperatorSpec] {
 	if serviceApisIssueOperatorSpecGenerator != nil {
 		return serviceApisIssueOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	serviceApisIssueOperatorSpecGenerator = gen.Struct(reflect.TypeOf(ServiceApisIssueOperatorSpec{}), generators)
+	serviceApisIssueOperatorSpecGenerator = rapid.Just(ServiceApisIssueOperatorSpec{})
 
 	return serviceApisIssueOperatorSpecGenerator
 }
@@ -150,29 +129,23 @@ func Test_ServiceApisIssue_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceApisIssue_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceApisIssue_STATUS, ServiceApisIssue_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceApisIssue_STATUS)
 }
 
 // RunJSONSerializationTestForServiceApisIssue_STATUS runs a test to see if a specific instance of ServiceApisIssue_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceApisIssue_STATUS(subject ServiceApisIssue_STATUS) string {
+func RunJSONSerializationTestForServiceApisIssue_STATUS(t *rapid.T) {
+	subject := ServiceApisIssue_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceApisIssue_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -181,40 +154,37 @@ func RunJSONSerializationTestForServiceApisIssue_STATUS(subject ServiceApisIssue
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceApisIssue_STATUS instances for property testing - lazily instantiated by
 // ServiceApisIssue_STATUSGenerator()
-var serviceApisIssue_STATUSGenerator gopter.Gen
+var serviceApisIssue_STATUSGenerator *rapid.Generator[ServiceApisIssue_STATUS]
 
 // ServiceApisIssue_STATUSGenerator returns a generator of ServiceApisIssue_STATUS instances for property testing.
-func ServiceApisIssue_STATUSGenerator() gopter.Gen {
+func ServiceApisIssue_STATUSGenerator() *rapid.Generator[ServiceApisIssue_STATUS] {
 	if serviceApisIssue_STATUSGenerator != nil {
 		return serviceApisIssue_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceApisIssue_STATUS(generators)
-	serviceApisIssue_STATUSGenerator = gen.Struct(reflect.TypeOf(ServiceApisIssue_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	serviceApisIssue_STATUSGenerator = rapid.Custom(func(t *rapid.T) ServiceApisIssue_STATUS {
+		var result ServiceApisIssue_STATUS
+		result.ApiId = ptrString.Draw(t, "ApiId")
+		result.CreatedDate = ptrString.Draw(t, "CreatedDate")
+		result.Description = ptrString.Draw(t, "Description")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.State = ptrString.Draw(t, "State")
+		result.Title = ptrString.Draw(t, "Title")
+		result.Type = ptrString.Draw(t, "Type")
+		result.UserId = ptrString.Draw(t, "UserId")
+		return result
+	})
 
 	return serviceApisIssue_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServiceApisIssue_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServiceApisIssue_STATUS(gens map[string]gopter.Gen) {
-	gens["ApiId"] = gen.PtrOf(gen.AlphaString())
-	gens["CreatedDate"] = gen.PtrOf(gen.AlphaString())
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["State"] = gen.PtrOf(gen.AlphaString())
-	gens["Title"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-	gens["UserId"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_ServiceApisIssue_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -224,29 +194,23 @@ func Test_ServiceApisIssue_Spec_WhenSerializedToJson_DeserializesAsEqual(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceApisIssue_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceApisIssue_Spec, ServiceApisIssue_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceApisIssue_Spec)
 }
 
 // RunJSONSerializationTestForServiceApisIssue_Spec runs a test to see if a specific instance of ServiceApisIssue_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceApisIssue_Spec(subject ServiceApisIssue_Spec) string {
+func RunJSONSerializationTestForServiceApisIssue_Spec(t *rapid.T) {
+	subject := ServiceApisIssue_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceApisIssue_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -255,49 +219,35 @@ func RunJSONSerializationTestForServiceApisIssue_Spec(subject ServiceApisIssue_S
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceApisIssue_Spec instances for property testing - lazily instantiated by
 // ServiceApisIssue_SpecGenerator()
-var serviceApisIssue_SpecGenerator gopter.Gen
+var serviceApisIssue_SpecGenerator *rapid.Generator[ServiceApisIssue_Spec]
 
 // ServiceApisIssue_SpecGenerator returns a generator of ServiceApisIssue_Spec instances for property testing.
-// We first initialize serviceApisIssue_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServiceApisIssue_SpecGenerator() gopter.Gen {
+func ServiceApisIssue_SpecGenerator() *rapid.Generator[ServiceApisIssue_Spec] {
 	if serviceApisIssue_SpecGenerator != nil {
 		return serviceApisIssue_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceApisIssue_Spec(generators)
-	serviceApisIssue_SpecGenerator = gen.Struct(reflect.TypeOf(ServiceApisIssue_Spec{}), generators)
+	genString := rapid.String()
+	ptrString := rapid.Ptr(rapid.String(), true)
+	operatorSpec := rapid.Ptr(ServiceApisIssueOperatorSpecGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceApisIssue_Spec(generators)
-	AddRelatedPropertyGeneratorsForServiceApisIssue_Spec(generators)
-	serviceApisIssue_SpecGenerator = gen.Struct(reflect.TypeOf(ServiceApisIssue_Spec{}), generators)
+	serviceApisIssue_SpecGenerator = rapid.Custom(func(t *rapid.T) ServiceApisIssue_Spec {
+		var result ServiceApisIssue_Spec
+		result.AzureName = genString.Draw(t, "AzureName")
+		result.CreatedDate = ptrString.Draw(t, "CreatedDate")
+		result.Description = ptrString.Draw(t, "Description")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
+		result.State = ptrString.Draw(t, "State")
+		result.Title = ptrString.Draw(t, "Title")
+		return result
+	})
 
 	return serviceApisIssue_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServiceApisIssue_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServiceApisIssue_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["CreatedDate"] = gen.PtrOf(gen.AlphaString())
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["OriginalVersion"] = gen.AlphaString()
-	gens["State"] = gen.PtrOf(gen.AlphaString())
-	gens["Title"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForServiceApisIssue_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServiceApisIssue_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(ServiceApisIssueOperatorSpecGenerator())
 }

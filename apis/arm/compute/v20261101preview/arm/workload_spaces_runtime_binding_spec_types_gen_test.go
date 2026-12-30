@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ExecutionIdentity_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ExecutionIdentity via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForExecutionIdentity, ExecutionIdentityGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForExecutionIdentity)
 }
 
 // RunJSONSerializationTestForExecutionIdentity runs a test to see if a specific instance of ExecutionIdentity round trips to JSON and back losslessly
-func RunJSONSerializationTestForExecutionIdentity(subject ExecutionIdentity) string {
+func RunJSONSerializationTestForExecutionIdentity(t *rapid.T) {
+	subject := ExecutionIdentityGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ExecutionIdentity
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,43 +45,40 @@ func RunJSONSerializationTestForExecutionIdentity(subject ExecutionIdentity) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ExecutionIdentity instances for property testing - lazily instantiated by ExecutionIdentityGenerator()
-var executionIdentityGenerator gopter.Gen
+var executionIdentityGenerator *rapid.Generator[ExecutionIdentity]
 
 // ExecutionIdentityGenerator returns a generator of ExecutionIdentity instances for property testing.
-func ExecutionIdentityGenerator() gopter.Gen {
+func ExecutionIdentityGenerator() *rapid.Generator[ExecutionIdentity] {
 	if executionIdentityGenerator != nil {
 		return executionIdentityGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForExecutionIdentity(generators)
-
 	// handle OneOf by choosing only one field to instantiate
-	var gens []gopter.Gen
-	for propName, propGen := range generators {
-		props := map[string]gopter.Gen{propName: propGen}
-		gens = append(gens, gen.Struct(reflect.TypeOf(ExecutionIdentity{}), props))
-	}
-	executionIdentityGenerator = gen.OneGenOf(gens...)
+	var gens []*rapid.Generator[ExecutionIdentity]
+	gens = append(gens, rapid.Custom(func(t *rapid.T) ExecutionIdentity {
+		var result ExecutionIdentity
+		result.Referenced = rapid.Map(ReferencedExecutionIdentityGenerator(), func(it ReferencedExecutionIdentity) *ReferencedExecutionIdentity {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "Referenced")
+		return result
+	}))
+	gens = append(gens, rapid.Custom(func(t *rapid.T) ExecutionIdentity {
+		var result ExecutionIdentity
+		result.ServiceManaged = rapid.Map(ServiceManagedExecutionIdentityGenerator(), func(it ServiceManagedExecutionIdentity) *ServiceManagedExecutionIdentity {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "ServiceManaged")
+		return result
+	}))
+	executionIdentityGenerator = rapid.OneOf(gens...)
 
 	return executionIdentityGenerator
-}
-
-// AddRelatedPropertyGeneratorsForExecutionIdentity is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForExecutionIdentity(gens map[string]gopter.Gen) {
-	gens["Referenced"] = ReferencedExecutionIdentityGenerator().Map(func(it ReferencedExecutionIdentity) *ReferencedExecutionIdentity {
-		return &it
-	}) // generate one case for OneOf type
-	gens["ServiceManaged"] = ServiceManagedExecutionIdentityGenerator().Map(func(it ServiceManagedExecutionIdentity) *ServiceManagedExecutionIdentity {
-		return &it
-	}) // generate one case for OneOf type
 }
 
 func Test_ManagedRuntimeBindingProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -101,29 +88,23 @@ func Test_ManagedRuntimeBindingProperties_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedRuntimeBindingProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedRuntimeBindingProperties, ManagedRuntimeBindingPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedRuntimeBindingProperties)
 }
 
 // RunJSONSerializationTestForManagedRuntimeBindingProperties runs a test to see if a specific instance of ManagedRuntimeBindingProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedRuntimeBindingProperties(subject ManagedRuntimeBindingProperties) string {
+func RunJSONSerializationTestForManagedRuntimeBindingProperties(t *rapid.T) {
+	subject := ManagedRuntimeBindingPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedRuntimeBindingProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -132,48 +113,35 @@ func RunJSONSerializationTestForManagedRuntimeBindingProperties(subject ManagedR
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedRuntimeBindingProperties instances for property testing - lazily instantiated by
 // ManagedRuntimeBindingPropertiesGenerator()
-var managedRuntimeBindingPropertiesGenerator gopter.Gen
+var managedRuntimeBindingPropertiesGenerator *rapid.Generator[ManagedRuntimeBindingProperties]
 
 // ManagedRuntimeBindingPropertiesGenerator returns a generator of ManagedRuntimeBindingProperties instances for property testing.
-// We first initialize managedRuntimeBindingPropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ManagedRuntimeBindingPropertiesGenerator() gopter.Gen {
+func ManagedRuntimeBindingPropertiesGenerator() *rapid.Generator[ManagedRuntimeBindingProperties] {
 	if managedRuntimeBindingPropertiesGenerator != nil {
 		return managedRuntimeBindingPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedRuntimeBindingProperties(generators)
-	managedRuntimeBindingPropertiesGenerator = gen.Struct(reflect.TypeOf(ManagedRuntimeBindingProperties{}), generators)
+	identityProfile := rapid.Ptr(RuntimeIdentityProfileGenerator(), true)
+	managedProfile := rapid.Ptr(ManagedRuntimeProfileGenerator(), true)
+	networkProfile := rapid.Ptr(RuntimeNetworkProfileGenerator(), true)
+	provisioningMode := rapid.SampledFrom([]ManagedRuntimeBindingProperties_ProvisioningMode{ManagedRuntimeBindingProperties_ProvisioningMode_Managed})
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedRuntimeBindingProperties(generators)
-	AddRelatedPropertyGeneratorsForManagedRuntimeBindingProperties(generators)
-	managedRuntimeBindingPropertiesGenerator = gen.Struct(reflect.TypeOf(ManagedRuntimeBindingProperties{}), generators)
+	managedRuntimeBindingPropertiesGenerator = rapid.Custom(func(t *rapid.T) ManagedRuntimeBindingProperties {
+		var result ManagedRuntimeBindingProperties
+		result.IdentityProfile = identityProfile.Draw(t, "IdentityProfile")
+		result.ManagedProfile = managedProfile.Draw(t, "ManagedProfile")
+		result.NetworkProfile = networkProfile.Draw(t, "NetworkProfile")
+		result.ProvisioningMode = provisioningMode.Draw(t, "ProvisioningMode")
+		return result
+	})
 
 	return managedRuntimeBindingPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForManagedRuntimeBindingProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedRuntimeBindingProperties(gens map[string]gopter.Gen) {
-	gens["ProvisioningMode"] = gen.OneConstOf(ManagedRuntimeBindingProperties_ProvisioningMode_Managed)
-}
-
-// AddRelatedPropertyGeneratorsForManagedRuntimeBindingProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedRuntimeBindingProperties(gens map[string]gopter.Gen) {
-	gens["IdentityProfile"] = gen.PtrOf(RuntimeIdentityProfileGenerator())
-	gens["ManagedProfile"] = gen.PtrOf(ManagedRuntimeProfileGenerator())
-	gens["NetworkProfile"] = gen.PtrOf(RuntimeNetworkProfileGenerator())
 }
 
 func Test_ManagedRuntimeProfile_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -183,29 +151,23 @@ func Test_ManagedRuntimeProfile_WhenSerializedToJson_DeserializesAsEqual(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedRuntimeProfile via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedRuntimeProfile, ManagedRuntimeProfileGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedRuntimeProfile)
 }
 
 // RunJSONSerializationTestForManagedRuntimeProfile runs a test to see if a specific instance of ManagedRuntimeProfile round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedRuntimeProfile(subject ManagedRuntimeProfile) string {
+func RunJSONSerializationTestForManagedRuntimeProfile(t *rapid.T) {
+	subject := ManagedRuntimeProfileGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedRuntimeProfile
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -214,33 +176,30 @@ func RunJSONSerializationTestForManagedRuntimeProfile(subject ManagedRuntimeProf
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedRuntimeProfile instances for property testing - lazily instantiated by
 // ManagedRuntimeProfileGenerator()
-var managedRuntimeProfileGenerator gopter.Gen
+var managedRuntimeProfileGenerator *rapid.Generator[ManagedRuntimeProfile]
 
 // ManagedRuntimeProfileGenerator returns a generator of ManagedRuntimeProfile instances for property testing.
-func ManagedRuntimeProfileGenerator() gopter.Gen {
+func ManagedRuntimeProfileGenerator() *rapid.Generator[ManagedRuntimeProfile] {
 	if managedRuntimeProfileGenerator != nil {
 		return managedRuntimeProfileGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedRuntimeProfile(generators)
-	managedRuntimeProfileGenerator = gen.Struct(reflect.TypeOf(ManagedRuntimeProfile{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	managedRuntimeProfileGenerator = rapid.Custom(func(t *rapid.T) ManagedRuntimeProfile {
+		var result ManagedRuntimeProfile
+		result.Offering = ptrString.Draw(t, "Offering")
+		result.Provider = ptrString.Draw(t, "Provider")
+		return result
+	})
 
 	return managedRuntimeProfileGenerator
-}
-
-// AddIndependentPropertyGeneratorsForManagedRuntimeProfile is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedRuntimeProfile(gens map[string]gopter.Gen) {
-	gens["Offering"] = gen.PtrOf(gen.AlphaString())
-	gens["Provider"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_ReferencedExecutionIdentity_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -250,29 +209,23 @@ func Test_ReferencedExecutionIdentity_WhenSerializedToJson_DeserializesAsEqual(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ReferencedExecutionIdentity via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForReferencedExecutionIdentity, ReferencedExecutionIdentityGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForReferencedExecutionIdentity)
 }
 
 // RunJSONSerializationTestForReferencedExecutionIdentity runs a test to see if a specific instance of ReferencedExecutionIdentity round trips to JSON and back losslessly
-func RunJSONSerializationTestForReferencedExecutionIdentity(subject ReferencedExecutionIdentity) string {
+func RunJSONSerializationTestForReferencedExecutionIdentity(t *rapid.T) {
+	subject := ReferencedExecutionIdentityGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ReferencedExecutionIdentity
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -281,34 +234,33 @@ func RunJSONSerializationTestForReferencedExecutionIdentity(subject ReferencedEx
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ReferencedExecutionIdentity instances for property testing - lazily instantiated by
 // ReferencedExecutionIdentityGenerator()
-var referencedExecutionIdentityGenerator gopter.Gen
+var referencedExecutionIdentityGenerator *rapid.Generator[ReferencedExecutionIdentity]
 
 // ReferencedExecutionIdentityGenerator returns a generator of ReferencedExecutionIdentity instances for property testing.
-func ReferencedExecutionIdentityGenerator() gopter.Gen {
+func ReferencedExecutionIdentityGenerator() *rapid.Generator[ReferencedExecutionIdentity] {
 	if referencedExecutionIdentityGenerator != nil {
 		return referencedExecutionIdentityGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForReferencedExecutionIdentity(generators)
-	referencedExecutionIdentityGenerator = gen.Struct(reflect.TypeOf(ReferencedExecutionIdentity{}), generators)
+	provisioningMode := rapid.SampledFrom([]ReferencedExecutionIdentity_ProvisioningMode{ReferencedExecutionIdentity_ProvisioningMode_Referenced})
+	scope := rapid.Ptr(rapid.SampledFrom([]ExecutionIdentityScope{ExecutionIdentityScope_SandboxGroup}), true)
+	userAssignedIdentityResourceId := rapid.Ptr(rapid.String(), true)
+
+	referencedExecutionIdentityGenerator = rapid.Custom(func(t *rapid.T) ReferencedExecutionIdentity {
+		var result ReferencedExecutionIdentity
+		result.ProvisioningMode = provisioningMode.Draw(t, "ProvisioningMode")
+		result.Scope = scope.Draw(t, "Scope")
+		result.UserAssignedIdentityResourceId = userAssignedIdentityResourceId.Draw(t, "UserAssignedIdentityResourceId")
+		return result
+	})
 
 	return referencedExecutionIdentityGenerator
-}
-
-// AddIndependentPropertyGeneratorsForReferencedExecutionIdentity is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForReferencedExecutionIdentity(gens map[string]gopter.Gen) {
-	gens["ProvisioningMode"] = gen.OneConstOf(ReferencedExecutionIdentity_ProvisioningMode_Referenced)
-	gens["Scope"] = gen.PtrOf(gen.OneConstOf(ExecutionIdentityScope_SandboxGroup))
-	gens["UserAssignedIdentityResourceId"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_ReferencedRuntimeBindingProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -318,29 +270,23 @@ func Test_ReferencedRuntimeBindingProperties_WhenSerializedToJson_DeserializesAs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ReferencedRuntimeBindingProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForReferencedRuntimeBindingProperties, ReferencedRuntimeBindingPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForReferencedRuntimeBindingProperties)
 }
 
 // RunJSONSerializationTestForReferencedRuntimeBindingProperties runs a test to see if a specific instance of ReferencedRuntimeBindingProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForReferencedRuntimeBindingProperties(subject ReferencedRuntimeBindingProperties) string {
+func RunJSONSerializationTestForReferencedRuntimeBindingProperties(t *rapid.T) {
+	subject := ReferencedRuntimeBindingPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ReferencedRuntimeBindingProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -349,48 +295,35 @@ func RunJSONSerializationTestForReferencedRuntimeBindingProperties(subject Refer
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ReferencedRuntimeBindingProperties instances for property testing - lazily instantiated by
 // ReferencedRuntimeBindingPropertiesGenerator()
-var referencedRuntimeBindingPropertiesGenerator gopter.Gen
+var referencedRuntimeBindingPropertiesGenerator *rapid.Generator[ReferencedRuntimeBindingProperties]
 
 // ReferencedRuntimeBindingPropertiesGenerator returns a generator of ReferencedRuntimeBindingProperties instances for property testing.
-// We first initialize referencedRuntimeBindingPropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ReferencedRuntimeBindingPropertiesGenerator() gopter.Gen {
+func ReferencedRuntimeBindingPropertiesGenerator() *rapid.Generator[ReferencedRuntimeBindingProperties] {
 	if referencedRuntimeBindingPropertiesGenerator != nil {
 		return referencedRuntimeBindingPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForReferencedRuntimeBindingProperties(generators)
-	referencedRuntimeBindingPropertiesGenerator = gen.Struct(reflect.TypeOf(ReferencedRuntimeBindingProperties{}), generators)
+	identityProfile := rapid.Ptr(RuntimeIdentityProfileGenerator(), true)
+	networkProfile := rapid.Ptr(RuntimeNetworkProfileGenerator(), true)
+	provisioningMode := rapid.SampledFrom([]ReferencedRuntimeBindingProperties_ProvisioningMode{ReferencedRuntimeBindingProperties_ProvisioningMode_Referenced})
+	resourceId := rapid.Ptr(rapid.String(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForReferencedRuntimeBindingProperties(generators)
-	AddRelatedPropertyGeneratorsForReferencedRuntimeBindingProperties(generators)
-	referencedRuntimeBindingPropertiesGenerator = gen.Struct(reflect.TypeOf(ReferencedRuntimeBindingProperties{}), generators)
+	referencedRuntimeBindingPropertiesGenerator = rapid.Custom(func(t *rapid.T) ReferencedRuntimeBindingProperties {
+		var result ReferencedRuntimeBindingProperties
+		result.IdentityProfile = identityProfile.Draw(t, "IdentityProfile")
+		result.NetworkProfile = networkProfile.Draw(t, "NetworkProfile")
+		result.ProvisioningMode = provisioningMode.Draw(t, "ProvisioningMode")
+		result.ResourceId = resourceId.Draw(t, "ResourceId")
+		return result
+	})
 
 	return referencedRuntimeBindingPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForReferencedRuntimeBindingProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForReferencedRuntimeBindingProperties(gens map[string]gopter.Gen) {
-	gens["ProvisioningMode"] = gen.OneConstOf(ReferencedRuntimeBindingProperties_ProvisioningMode_Referenced)
-	gens["ResourceId"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForReferencedRuntimeBindingProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForReferencedRuntimeBindingProperties(gens map[string]gopter.Gen) {
-	gens["IdentityProfile"] = gen.PtrOf(RuntimeIdentityProfileGenerator())
-	gens["NetworkProfile"] = gen.PtrOf(RuntimeNetworkProfileGenerator())
 }
 
 func Test_RuntimeBindingProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -400,29 +333,23 @@ func Test_RuntimeBindingProperties_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RuntimeBindingProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRuntimeBindingProperties, RuntimeBindingPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRuntimeBindingProperties)
 }
 
 // RunJSONSerializationTestForRuntimeBindingProperties runs a test to see if a specific instance of RuntimeBindingProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForRuntimeBindingProperties(subject RuntimeBindingProperties) string {
+func RunJSONSerializationTestForRuntimeBindingProperties(t *rapid.T) {
+	subject := RuntimeBindingPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RuntimeBindingProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -431,44 +358,41 @@ func RunJSONSerializationTestForRuntimeBindingProperties(subject RuntimeBindingP
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RuntimeBindingProperties instances for property testing - lazily instantiated by
 // RuntimeBindingPropertiesGenerator()
-var runtimeBindingPropertiesGenerator gopter.Gen
+var runtimeBindingPropertiesGenerator *rapid.Generator[RuntimeBindingProperties]
 
 // RuntimeBindingPropertiesGenerator returns a generator of RuntimeBindingProperties instances for property testing.
-func RuntimeBindingPropertiesGenerator() gopter.Gen {
+func RuntimeBindingPropertiesGenerator() *rapid.Generator[RuntimeBindingProperties] {
 	if runtimeBindingPropertiesGenerator != nil {
 		return runtimeBindingPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForRuntimeBindingProperties(generators)
-
 	// handle OneOf by choosing only one field to instantiate
-	var gens []gopter.Gen
-	for propName, propGen := range generators {
-		props := map[string]gopter.Gen{propName: propGen}
-		gens = append(gens, gen.Struct(reflect.TypeOf(RuntimeBindingProperties{}), props))
-	}
-	runtimeBindingPropertiesGenerator = gen.OneGenOf(gens...)
+	var gens []*rapid.Generator[RuntimeBindingProperties]
+	gens = append(gens, rapid.Custom(func(t *rapid.T) RuntimeBindingProperties {
+		var result RuntimeBindingProperties
+		result.Managed = rapid.Map(ManagedRuntimeBindingPropertiesGenerator(), func(it ManagedRuntimeBindingProperties) *ManagedRuntimeBindingProperties {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "Managed")
+		return result
+	}))
+	gens = append(gens, rapid.Custom(func(t *rapid.T) RuntimeBindingProperties {
+		var result RuntimeBindingProperties
+		result.Referenced = rapid.Map(ReferencedRuntimeBindingPropertiesGenerator(), func(it ReferencedRuntimeBindingProperties) *ReferencedRuntimeBindingProperties {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "Referenced")
+		return result
+	}))
+	runtimeBindingPropertiesGenerator = rapid.OneOf(gens...)
 
 	return runtimeBindingPropertiesGenerator
-}
-
-// AddRelatedPropertyGeneratorsForRuntimeBindingProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForRuntimeBindingProperties(gens map[string]gopter.Gen) {
-	gens["Managed"] = ManagedRuntimeBindingPropertiesGenerator().Map(func(it ManagedRuntimeBindingProperties) *ManagedRuntimeBindingProperties {
-		return &it
-	}) // generate one case for OneOf type
-	gens["Referenced"] = ReferencedRuntimeBindingPropertiesGenerator().Map(func(it ReferencedRuntimeBindingProperties) *ReferencedRuntimeBindingProperties {
-		return &it
-	}) // generate one case for OneOf type
 }
 
 func Test_RuntimeIdentityProfile_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -478,29 +402,23 @@ func Test_RuntimeIdentityProfile_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RuntimeIdentityProfile via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRuntimeIdentityProfile, RuntimeIdentityProfileGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRuntimeIdentityProfile)
 }
 
 // RunJSONSerializationTestForRuntimeIdentityProfile runs a test to see if a specific instance of RuntimeIdentityProfile round trips to JSON and back losslessly
-func RunJSONSerializationTestForRuntimeIdentityProfile(subject RuntimeIdentityProfile) string {
+func RunJSONSerializationTestForRuntimeIdentityProfile(t *rapid.T) {
+	subject := RuntimeIdentityProfileGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RuntimeIdentityProfile
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -509,32 +427,29 @@ func RunJSONSerializationTestForRuntimeIdentityProfile(subject RuntimeIdentityPr
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RuntimeIdentityProfile instances for property testing - lazily instantiated by
 // RuntimeIdentityProfileGenerator()
-var runtimeIdentityProfileGenerator gopter.Gen
+var runtimeIdentityProfileGenerator *rapid.Generator[RuntimeIdentityProfile]
 
 // RuntimeIdentityProfileGenerator returns a generator of RuntimeIdentityProfile instances for property testing.
-func RuntimeIdentityProfileGenerator() gopter.Gen {
+func RuntimeIdentityProfileGenerator() *rapid.Generator[RuntimeIdentityProfile] {
 	if runtimeIdentityProfileGenerator != nil {
 		return runtimeIdentityProfileGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForRuntimeIdentityProfile(generators)
-	runtimeIdentityProfileGenerator = gen.Struct(reflect.TypeOf(RuntimeIdentityProfile{}), generators)
+	executionIdentity := rapid.Ptr(ExecutionIdentityGenerator(), true)
+
+	runtimeIdentityProfileGenerator = rapid.Custom(func(t *rapid.T) RuntimeIdentityProfile {
+		var result RuntimeIdentityProfile
+		result.ExecutionIdentity = executionIdentity.Draw(t, "ExecutionIdentity")
+		return result
+	})
 
 	return runtimeIdentityProfileGenerator
-}
-
-// AddRelatedPropertyGeneratorsForRuntimeIdentityProfile is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForRuntimeIdentityProfile(gens map[string]gopter.Gen) {
-	gens["ExecutionIdentity"] = gen.PtrOf(ExecutionIdentityGenerator())
 }
 
 func Test_RuntimeNetworkProfile_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -544,29 +459,23 @@ func Test_RuntimeNetworkProfile_WhenSerializedToJson_DeserializesAsEqual(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RuntimeNetworkProfile via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRuntimeNetworkProfile, RuntimeNetworkProfileGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRuntimeNetworkProfile)
 }
 
 // RunJSONSerializationTestForRuntimeNetworkProfile runs a test to see if a specific instance of RuntimeNetworkProfile round trips to JSON and back losslessly
-func RunJSONSerializationTestForRuntimeNetworkProfile(subject RuntimeNetworkProfile) string {
+func RunJSONSerializationTestForRuntimeNetworkProfile(t *rapid.T) {
+	subject := RuntimeNetworkProfileGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RuntimeNetworkProfile
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -575,33 +484,31 @@ func RunJSONSerializationTestForRuntimeNetworkProfile(subject RuntimeNetworkProf
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RuntimeNetworkProfile instances for property testing - lazily instantiated by
 // RuntimeNetworkProfileGenerator()
-var runtimeNetworkProfileGenerator gopter.Gen
+var runtimeNetworkProfileGenerator *rapid.Generator[RuntimeNetworkProfile]
 
 // RuntimeNetworkProfileGenerator returns a generator of RuntimeNetworkProfile instances for property testing.
-func RuntimeNetworkProfileGenerator() gopter.Gen {
+func RuntimeNetworkProfileGenerator() *rapid.Generator[RuntimeNetworkProfile] {
 	if runtimeNetworkProfileGenerator != nil {
 		return runtimeNetworkProfileGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRuntimeNetworkProfile(generators)
-	runtimeNetworkProfileGenerator = gen.Struct(reflect.TypeOf(RuntimeNetworkProfile{}), generators)
+	egressMode := rapid.Ptr(rapid.SampledFrom([]EgressMode{EgressMode_CustomerManaged, EgressMode_ServiceManaged}), true)
+	subnetResourceId := rapid.Ptr(rapid.String(), true)
+
+	runtimeNetworkProfileGenerator = rapid.Custom(func(t *rapid.T) RuntimeNetworkProfile {
+		var result RuntimeNetworkProfile
+		result.EgressMode = egressMode.Draw(t, "EgressMode")
+		result.SubnetResourceId = subnetResourceId.Draw(t, "SubnetResourceId")
+		return result
+	})
 
 	return runtimeNetworkProfileGenerator
-}
-
-// AddIndependentPropertyGeneratorsForRuntimeNetworkProfile is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRuntimeNetworkProfile(gens map[string]gopter.Gen) {
-	gens["EgressMode"] = gen.PtrOf(gen.OneConstOf(EgressMode_CustomerManaged))
-	gens["SubnetResourceId"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_ServiceManagedExecutionIdentity_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -611,29 +518,23 @@ func Test_ServiceManagedExecutionIdentity_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceManagedExecutionIdentity via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceManagedExecutionIdentity, ServiceManagedExecutionIdentityGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceManagedExecutionIdentity)
 }
 
 // RunJSONSerializationTestForServiceManagedExecutionIdentity runs a test to see if a specific instance of ServiceManagedExecutionIdentity round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceManagedExecutionIdentity(subject ServiceManagedExecutionIdentity) string {
+func RunJSONSerializationTestForServiceManagedExecutionIdentity(t *rapid.T) {
+	subject := ServiceManagedExecutionIdentityGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceManagedExecutionIdentity
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -642,33 +543,31 @@ func RunJSONSerializationTestForServiceManagedExecutionIdentity(subject ServiceM
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceManagedExecutionIdentity instances for property testing - lazily instantiated by
 // ServiceManagedExecutionIdentityGenerator()
-var serviceManagedExecutionIdentityGenerator gopter.Gen
+var serviceManagedExecutionIdentityGenerator *rapid.Generator[ServiceManagedExecutionIdentity]
 
 // ServiceManagedExecutionIdentityGenerator returns a generator of ServiceManagedExecutionIdentity instances for property testing.
-func ServiceManagedExecutionIdentityGenerator() gopter.Gen {
+func ServiceManagedExecutionIdentityGenerator() *rapid.Generator[ServiceManagedExecutionIdentity] {
 	if serviceManagedExecutionIdentityGenerator != nil {
 		return serviceManagedExecutionIdentityGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceManagedExecutionIdentity(generators)
-	serviceManagedExecutionIdentityGenerator = gen.Struct(reflect.TypeOf(ServiceManagedExecutionIdentity{}), generators)
+	provisioningMode := rapid.SampledFrom([]ServiceManagedExecutionIdentity_ProvisioningMode{ServiceManagedExecutionIdentity_ProvisioningMode_ServiceManaged})
+	scope := rapid.Ptr(rapid.SampledFrom([]ExecutionIdentityScope{ExecutionIdentityScope_SandboxGroup}), true)
+
+	serviceManagedExecutionIdentityGenerator = rapid.Custom(func(t *rapid.T) ServiceManagedExecutionIdentity {
+		var result ServiceManagedExecutionIdentity
+		result.ProvisioningMode = provisioningMode.Draw(t, "ProvisioningMode")
+		result.Scope = scope.Draw(t, "Scope")
+		return result
+	})
 
 	return serviceManagedExecutionIdentityGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServiceManagedExecutionIdentity is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServiceManagedExecutionIdentity(gens map[string]gopter.Gen) {
-	gens["ProvisioningMode"] = gen.OneConstOf(ServiceManagedExecutionIdentity_ProvisioningMode_ServiceManaged)
-	gens["Scope"] = gen.PtrOf(gen.OneConstOf(ExecutionIdentityScope_SandboxGroup))
 }
 
 func Test_WorkloadSpacesRuntimeBinding_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -678,29 +577,23 @@ func Test_WorkloadSpacesRuntimeBinding_Spec_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkloadSpacesRuntimeBinding_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkloadSpacesRuntimeBinding_Spec, WorkloadSpacesRuntimeBinding_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkloadSpacesRuntimeBinding_Spec)
 }
 
 // RunJSONSerializationTestForWorkloadSpacesRuntimeBinding_Spec runs a test to see if a specific instance of WorkloadSpacesRuntimeBinding_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkloadSpacesRuntimeBinding_Spec(subject WorkloadSpacesRuntimeBinding_Spec) string {
+func RunJSONSerializationTestForWorkloadSpacesRuntimeBinding_Spec(t *rapid.T) {
+	subject := WorkloadSpacesRuntimeBinding_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkloadSpacesRuntimeBinding_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -709,49 +602,31 @@ func RunJSONSerializationTestForWorkloadSpacesRuntimeBinding_Spec(subject Worklo
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkloadSpacesRuntimeBinding_Spec instances for property testing - lazily instantiated by
 // WorkloadSpacesRuntimeBinding_SpecGenerator()
-var workloadSpacesRuntimeBinding_SpecGenerator gopter.Gen
+var workloadSpacesRuntimeBinding_SpecGenerator *rapid.Generator[WorkloadSpacesRuntimeBinding_Spec]
 
 // WorkloadSpacesRuntimeBinding_SpecGenerator returns a generator of WorkloadSpacesRuntimeBinding_Spec instances for property testing.
-// We first initialize workloadSpacesRuntimeBinding_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkloadSpacesRuntimeBinding_SpecGenerator() gopter.Gen {
+func WorkloadSpacesRuntimeBinding_SpecGenerator() *rapid.Generator[WorkloadSpacesRuntimeBinding_Spec] {
 	if workloadSpacesRuntimeBinding_SpecGenerator != nil {
 		return workloadSpacesRuntimeBinding_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkloadSpacesRuntimeBinding_Spec(generators)
-	workloadSpacesRuntimeBinding_SpecGenerator = gen.Struct(reflect.TypeOf(WorkloadSpacesRuntimeBinding_Spec{}), generators)
+	kind := rapid.Ptr(rapid.SampledFrom([]RuntimeBindingKind{RuntimeBindingKind_Kubernetes, RuntimeBindingKind_ServerlessContainers}), true)
+	name := rapid.String()
+	properties := rapid.Ptr(RuntimeBindingPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkloadSpacesRuntimeBinding_Spec(generators)
-	AddRelatedPropertyGeneratorsForWorkloadSpacesRuntimeBinding_Spec(generators)
-	workloadSpacesRuntimeBinding_SpecGenerator = gen.Struct(reflect.TypeOf(WorkloadSpacesRuntimeBinding_Spec{}), generators)
+	workloadSpacesRuntimeBinding_SpecGenerator = rapid.Custom(func(t *rapid.T) WorkloadSpacesRuntimeBinding_Spec {
+		var result WorkloadSpacesRuntimeBinding_Spec
+		result.Kind = kind.Draw(t, "Kind")
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return workloadSpacesRuntimeBinding_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkloadSpacesRuntimeBinding_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkloadSpacesRuntimeBinding_Spec(gens map[string]gopter.Gen) {
-	gens["Kind"] = gen.PtrOf(gen.OneConstOf(RuntimeBindingKind_Kubernetes, RuntimeBindingKind_ServerlessContainers))
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.AlphaString()
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForWorkloadSpacesRuntimeBinding_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkloadSpacesRuntimeBinding_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(RuntimeBindingPropertiesGenerator())
 }

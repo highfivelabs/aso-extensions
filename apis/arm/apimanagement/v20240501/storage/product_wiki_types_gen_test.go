@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ProductWiki_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ProductWiki via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForProductWiki, ProductWikiGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForProductWiki)
 }
 
 // RunJSONSerializationTestForProductWiki runs a test to see if a specific instance of ProductWiki round trips to JSON and back losslessly
-func RunJSONSerializationTestForProductWiki(subject ProductWiki) string {
+func RunJSONSerializationTestForProductWiki(t *rapid.T) {
+	subject := ProductWikiGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ProductWiki
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,32 +45,30 @@ func RunJSONSerializationTestForProductWiki(subject ProductWiki) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ProductWiki instances for property testing - lazily instantiated by ProductWikiGenerator()
-var productWikiGenerator gopter.Gen
+var productWikiGenerator *rapid.Generator[ProductWiki]
 
 // ProductWikiGenerator returns a generator of ProductWiki instances for property testing.
-func ProductWikiGenerator() gopter.Gen {
+func ProductWikiGenerator() *rapid.Generator[ProductWiki] {
 	if productWikiGenerator != nil {
 		return productWikiGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForProductWiki(generators)
-	productWikiGenerator = gen.Struct(reflect.TypeOf(ProductWiki{}), generators)
+	spec := ProductWiki_SpecGenerator()
+	status := ProductWiki_STATUSGenerator()
+
+	productWikiGenerator = rapid.Custom(func(t *rapid.T) ProductWiki {
+		var result ProductWiki
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return productWikiGenerator
-}
-
-// AddRelatedPropertyGeneratorsForProductWiki is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForProductWiki(gens map[string]gopter.Gen) {
-	gens["Spec"] = ProductWiki_SpecGenerator()
-	gens["Status"] = ProductWiki_STATUSGenerator()
 }
 
 func Test_ProductWikiOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -90,29 +78,23 @@ func Test_ProductWikiOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ProductWikiOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForProductWikiOperatorSpec, ProductWikiOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForProductWikiOperatorSpec)
 }
 
 // RunJSONSerializationTestForProductWikiOperatorSpec runs a test to see if a specific instance of ProductWikiOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForProductWikiOperatorSpec(subject ProductWikiOperatorSpec) string {
+func RunJSONSerializationTestForProductWikiOperatorSpec(t *rapid.T) {
+	subject := ProductWikiOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ProductWikiOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -121,24 +103,21 @@ func RunJSONSerializationTestForProductWikiOperatorSpec(subject ProductWikiOpera
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ProductWikiOperatorSpec instances for property testing - lazily instantiated by
 // ProductWikiOperatorSpecGenerator()
-var productWikiOperatorSpecGenerator gopter.Gen
+var productWikiOperatorSpecGenerator *rapid.Generator[ProductWikiOperatorSpec]
 
 // ProductWikiOperatorSpecGenerator returns a generator of ProductWikiOperatorSpec instances for property testing.
-func ProductWikiOperatorSpecGenerator() gopter.Gen {
+func ProductWikiOperatorSpecGenerator() *rapid.Generator[ProductWikiOperatorSpec] {
 	if productWikiOperatorSpecGenerator != nil {
 		return productWikiOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	productWikiOperatorSpecGenerator = gen.Struct(reflect.TypeOf(ProductWikiOperatorSpec{}), generators)
+	productWikiOperatorSpecGenerator = rapid.Just(ProductWikiOperatorSpec{})
 
 	return productWikiOperatorSpecGenerator
 }
@@ -150,29 +129,23 @@ func Test_ProductWiki_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ProductWiki_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForProductWiki_STATUS, ProductWiki_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForProductWiki_STATUS)
 }
 
 // RunJSONSerializationTestForProductWiki_STATUS runs a test to see if a specific instance of ProductWiki_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForProductWiki_STATUS(subject ProductWiki_STATUS) string {
+func RunJSONSerializationTestForProductWiki_STATUS(t *rapid.T) {
+	subject := ProductWiki_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ProductWiki_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -181,47 +154,32 @@ func RunJSONSerializationTestForProductWiki_STATUS(subject ProductWiki_STATUS) s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ProductWiki_STATUS instances for property testing - lazily instantiated by ProductWiki_STATUSGenerator()
-var productWiki_STATUSGenerator gopter.Gen
+var productWiki_STATUSGenerator *rapid.Generator[ProductWiki_STATUS]
 
 // ProductWiki_STATUSGenerator returns a generator of ProductWiki_STATUS instances for property testing.
-// We first initialize productWiki_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ProductWiki_STATUSGenerator() gopter.Gen {
+func ProductWiki_STATUSGenerator() *rapid.Generator[ProductWiki_STATUS] {
 	if productWiki_STATUSGenerator != nil {
 		return productWiki_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForProductWiki_STATUS(generators)
-	productWiki_STATUSGenerator = gen.Struct(reflect.TypeOf(ProductWiki_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	documents := rapid.SliceOf(WikiDocumentationContract_STATUSGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForProductWiki_STATUS(generators)
-	AddRelatedPropertyGeneratorsForProductWiki_STATUS(generators)
-	productWiki_STATUSGenerator = gen.Struct(reflect.TypeOf(ProductWiki_STATUS{}), generators)
+	productWiki_STATUSGenerator = rapid.Custom(func(t *rapid.T) ProductWiki_STATUS {
+		var result ProductWiki_STATUS
+		result.Documents = documents.Draw(t, "Documents")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return productWiki_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForProductWiki_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForProductWiki_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForProductWiki_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForProductWiki_STATUS(gens map[string]gopter.Gen) {
-	gens["Documents"] = gen.SliceOf(WikiDocumentationContract_STATUSGenerator())
 }
 
 func Test_ProductWiki_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -231,29 +189,23 @@ func Test_ProductWiki_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ProductWiki_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForProductWiki_Spec, ProductWiki_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForProductWiki_Spec)
 }
 
 // RunJSONSerializationTestForProductWiki_Spec runs a test to see if a specific instance of ProductWiki_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForProductWiki_Spec(subject ProductWiki_Spec) string {
+func RunJSONSerializationTestForProductWiki_Spec(t *rapid.T) {
+	subject := ProductWiki_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ProductWiki_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -262,44 +214,30 @@ func RunJSONSerializationTestForProductWiki_Spec(subject ProductWiki_Spec) strin
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ProductWiki_Spec instances for property testing - lazily instantiated by ProductWiki_SpecGenerator()
-var productWiki_SpecGenerator gopter.Gen
+var productWiki_SpecGenerator *rapid.Generator[ProductWiki_Spec]
 
 // ProductWiki_SpecGenerator returns a generator of ProductWiki_Spec instances for property testing.
-// We first initialize productWiki_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ProductWiki_SpecGenerator() gopter.Gen {
+func ProductWiki_SpecGenerator() *rapid.Generator[ProductWiki_Spec] {
 	if productWiki_SpecGenerator != nil {
 		return productWiki_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForProductWiki_Spec(generators)
-	productWiki_SpecGenerator = gen.Struct(reflect.TypeOf(ProductWiki_Spec{}), generators)
+	documents := rapid.SliceOf(WikiDocumentationContractGenerator())
+	operatorSpec := rapid.Ptr(ProductWikiOperatorSpecGenerator(), true)
+	originalVersion := rapid.String()
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForProductWiki_Spec(generators)
-	AddRelatedPropertyGeneratorsForProductWiki_Spec(generators)
-	productWiki_SpecGenerator = gen.Struct(reflect.TypeOf(ProductWiki_Spec{}), generators)
+	productWiki_SpecGenerator = rapid.Custom(func(t *rapid.T) ProductWiki_Spec {
+		var result ProductWiki_Spec
+		result.Documents = documents.Draw(t, "Documents")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.OriginalVersion = originalVersion.Draw(t, "OriginalVersion")
+		return result
+	})
 
 	return productWiki_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForProductWiki_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForProductWiki_Spec(gens map[string]gopter.Gen) {
-	gens["OriginalVersion"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForProductWiki_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForProductWiki_Spec(gens map[string]gopter.Gen) {
-	gens["Documents"] = gen.SliceOf(WikiDocumentationContractGenerator())
-	gens["OperatorSpec"] = gen.PtrOf(ProductWikiOperatorSpecGenerator())
 }

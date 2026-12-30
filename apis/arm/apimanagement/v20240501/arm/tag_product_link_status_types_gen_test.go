@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_TagProductLinkContractProperties_STATUS_WhenSerializedToJson_Deseriali
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TagProductLinkContractProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTagProductLinkContractProperties_STATUS, TagProductLinkContractProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTagProductLinkContractProperties_STATUS)
 }
 
 // RunJSONSerializationTestForTagProductLinkContractProperties_STATUS runs a test to see if a specific instance of TagProductLinkContractProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForTagProductLinkContractProperties_STATUS(subject TagProductLinkContractProperties_STATUS) string {
+func RunJSONSerializationTestForTagProductLinkContractProperties_STATUS(t *rapid.T) {
+	subject := TagProductLinkContractProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TagProductLinkContractProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,32 +45,29 @@ func RunJSONSerializationTestForTagProductLinkContractProperties_STATUS(subject 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TagProductLinkContractProperties_STATUS instances for property testing - lazily instantiated by
 // TagProductLinkContractProperties_STATUSGenerator()
-var tagProductLinkContractProperties_STATUSGenerator gopter.Gen
+var tagProductLinkContractProperties_STATUSGenerator *rapid.Generator[TagProductLinkContractProperties_STATUS]
 
 // TagProductLinkContractProperties_STATUSGenerator returns a generator of TagProductLinkContractProperties_STATUS instances for property testing.
-func TagProductLinkContractProperties_STATUSGenerator() gopter.Gen {
+func TagProductLinkContractProperties_STATUSGenerator() *rapid.Generator[TagProductLinkContractProperties_STATUS] {
 	if tagProductLinkContractProperties_STATUSGenerator != nil {
 		return tagProductLinkContractProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTagProductLinkContractProperties_STATUS(generators)
-	tagProductLinkContractProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(TagProductLinkContractProperties_STATUS{}), generators)
+	productId := rapid.Ptr(rapid.String(), true)
+
+	tagProductLinkContractProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) TagProductLinkContractProperties_STATUS {
+		var result TagProductLinkContractProperties_STATUS
+		result.ProductId = productId.Draw(t, "ProductId")
+		return result
+	})
 
 	return tagProductLinkContractProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForTagProductLinkContractProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForTagProductLinkContractProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["ProductId"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_TagProductLink_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -90,29 +77,23 @@ func Test_TagProductLink_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TagProductLink_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTagProductLink_STATUS, TagProductLink_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTagProductLink_STATUS)
 }
 
 // RunJSONSerializationTestForTagProductLink_STATUS runs a test to see if a specific instance of TagProductLink_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForTagProductLink_STATUS(subject TagProductLink_STATUS) string {
+func RunJSONSerializationTestForTagProductLink_STATUS(t *rapid.T) {
+	subject := TagProductLink_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TagProductLink_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -121,46 +102,31 @@ func RunJSONSerializationTestForTagProductLink_STATUS(subject TagProductLink_STA
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TagProductLink_STATUS instances for property testing - lazily instantiated by
 // TagProductLink_STATUSGenerator()
-var tagProductLink_STATUSGenerator gopter.Gen
+var tagProductLink_STATUSGenerator *rapid.Generator[TagProductLink_STATUS]
 
 // TagProductLink_STATUSGenerator returns a generator of TagProductLink_STATUS instances for property testing.
-// We first initialize tagProductLink_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func TagProductLink_STATUSGenerator() gopter.Gen {
+func TagProductLink_STATUSGenerator() *rapid.Generator[TagProductLink_STATUS] {
 	if tagProductLink_STATUSGenerator != nil {
 		return tagProductLink_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTagProductLink_STATUS(generators)
-	tagProductLink_STATUSGenerator = gen.Struct(reflect.TypeOf(TagProductLink_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(TagProductLinkContractProperties_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTagProductLink_STATUS(generators)
-	AddRelatedPropertyGeneratorsForTagProductLink_STATUS(generators)
-	tagProductLink_STATUSGenerator = gen.Struct(reflect.TypeOf(TagProductLink_STATUS{}), generators)
+	tagProductLink_STATUSGenerator = rapid.Custom(func(t *rapid.T) TagProductLink_STATUS {
+		var result TagProductLink_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return tagProductLink_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForTagProductLink_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForTagProductLink_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForTagProductLink_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForTagProductLink_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(TagProductLinkContractProperties_STATUSGenerator())
 }

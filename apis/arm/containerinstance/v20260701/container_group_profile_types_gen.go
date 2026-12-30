@@ -7264,9 +7264,8 @@ type AzureFileVolume struct {
 	// StorageAccountName: The name of the storage account that contains the Azure File share.
 	StorageAccountName *string `json:"storageAccountName,omitempty"`
 
-	// UserAssignedIdentityClientId: The client id of the user-assigned managed identity that has access to the Azure File
-	// share.
-	UserAssignedIdentityClientId *string `json:"userAssignedIdentityClientId,omitempty"`
+	// UserManagedIdentityClientId: The client id of the user-assigned managed identity that has access to the Azure File share.
+	UserManagedIdentityClientId *string `json:"userManagedIdentityClientId,omitempty"`
 }
 
 var _ genruntime.ARMTransformer = &AzureFileVolume{}
@@ -7312,10 +7311,10 @@ func (volume *AzureFileVolume) ConvertToARM(resolved genruntime.ConvertToARMReso
 		result.StorageAccountName = &storageAccountName
 	}
 
-	// Set property "UserAssignedIdentityClientId":
-	if volume.UserAssignedIdentityClientId != nil {
-		userAssignedIdentityClientId := *volume.UserAssignedIdentityClientId
-		result.UserAssignedIdentityClientId = &userAssignedIdentityClientId
+	// Set property "UserManagedIdentityClientId":
+	if volume.UserManagedIdentityClientId != nil {
+		userManagedIdentityClientId := *volume.UserManagedIdentityClientId
+		result.UserManagedIdentityClientId = &userManagedIdentityClientId
 	}
 	return result, nil
 }
@@ -7358,10 +7357,10 @@ func (volume *AzureFileVolume) PopulateFromARM(owner genruntime.ArbitraryOwnerRe
 		volume.StorageAccountName = &storageAccountName
 	}
 
-	// Set property "UserAssignedIdentityClientId":
-	if typedInput.UserAssignedIdentityClientId != nil {
-		userAssignedIdentityClientId := *typedInput.UserAssignedIdentityClientId
-		volume.UserAssignedIdentityClientId = &userAssignedIdentityClientId
+	// Set property "UserManagedIdentityClientId":
+	if typedInput.UserManagedIdentityClientId != nil {
+		userManagedIdentityClientId := *typedInput.UserManagedIdentityClientId
+		volume.UserManagedIdentityClientId = &userManagedIdentityClientId
 	}
 
 	// No error
@@ -7396,8 +7395,8 @@ func (volume *AzureFileVolume) AssignProperties_From_AzureFileVolume(source *sto
 	// StorageAccountName
 	volume.StorageAccountName = genruntime.ClonePointerToString(source.StorageAccountName)
 
-	// UserAssignedIdentityClientId
-	volume.UserAssignedIdentityClientId = genruntime.ClonePointerToString(source.UserAssignedIdentityClientId)
+	// UserManagedIdentityClientId
+	volume.UserManagedIdentityClientId = genruntime.ClonePointerToString(source.UserManagedIdentityClientId)
 
 	// No error
 	return nil
@@ -7433,8 +7432,8 @@ func (volume *AzureFileVolume) AssignProperties_To_AzureFileVolume(destination *
 	// StorageAccountName
 	destination.StorageAccountName = genruntime.ClonePointerToString(volume.StorageAccountName)
 
-	// UserAssignedIdentityClientId
-	destination.UserAssignedIdentityClientId = genruntime.ClonePointerToString(volume.UserAssignedIdentityClientId)
+	// UserManagedIdentityClientId
+	destination.UserManagedIdentityClientId = genruntime.ClonePointerToString(volume.UserManagedIdentityClientId)
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
@@ -7467,8 +7466,8 @@ func (volume *AzureFileVolume) Initialize_From_AzureFileVolume_STATUS(source *Az
 	// StorageAccountName
 	volume.StorageAccountName = genruntime.ClonePointerToString(source.StorageAccountName)
 
-	// UserAssignedIdentityClientId
-	volume.UserAssignedIdentityClientId = genruntime.ClonePointerToString(source.UserAssignedIdentityClientId)
+	// UserManagedIdentityClientId
+	volume.UserManagedIdentityClientId = genruntime.ClonePointerToString(source.UserManagedIdentityClientId)
 
 	// No error
 	return nil
@@ -7488,9 +7487,8 @@ type AzureFileVolume_STATUS struct {
 	// StorageAccountName: The name of the storage account that contains the Azure File share.
 	StorageAccountName *string `json:"storageAccountName,omitempty"`
 
-	// UserAssignedIdentityClientId: The client id of the user-assigned managed identity that has access to the Azure File
-	// share.
-	UserAssignedIdentityClientId *string `json:"userAssignedIdentityClientId,omitempty"`
+	// UserManagedIdentityClientId: The client id of the user-assigned managed identity that has access to the Azure File share.
+	UserManagedIdentityClientId *string `json:"userManagedIdentityClientId,omitempty"`
 }
 
 var _ genruntime.FromARMConverter = &AzureFileVolume_STATUS{}
@@ -7531,10 +7529,10 @@ func (volume *AzureFileVolume_STATUS) PopulateFromARM(owner genruntime.Arbitrary
 		volume.StorageAccountName = &storageAccountName
 	}
 
-	// Set property "UserAssignedIdentityClientId":
-	if typedInput.UserAssignedIdentityClientId != nil {
-		userAssignedIdentityClientId := *typedInput.UserAssignedIdentityClientId
-		volume.UserAssignedIdentityClientId = &userAssignedIdentityClientId
+	// Set property "UserManagedIdentityClientId":
+	if typedInput.UserManagedIdentityClientId != nil {
+		userManagedIdentityClientId := *typedInput.UserManagedIdentityClientId
+		volume.UserManagedIdentityClientId = &userManagedIdentityClientId
 	}
 
 	// No error
@@ -7561,8 +7559,8 @@ func (volume *AzureFileVolume_STATUS) AssignProperties_From_AzureFileVolume_STAT
 	// StorageAccountName
 	volume.StorageAccountName = genruntime.ClonePointerToString(source.StorageAccountName)
 
-	// UserAssignedIdentityClientId
-	volume.UserAssignedIdentityClientId = genruntime.ClonePointerToString(source.UserAssignedIdentityClientId)
+	// UserManagedIdentityClientId
+	volume.UserManagedIdentityClientId = genruntime.ClonePointerToString(source.UserManagedIdentityClientId)
 
 	// No error
 	return nil
@@ -7590,8 +7588,8 @@ func (volume *AzureFileVolume_STATUS) AssignProperties_To_AzureFileVolume_STATUS
 	// StorageAccountName
 	destination.StorageAccountName = genruntime.ClonePointerToString(volume.StorageAccountName)
 
-	// UserAssignedIdentityClientId
-	destination.UserAssignedIdentityClientId = genruntime.ClonePointerToString(volume.UserAssignedIdentityClientId)
+	// UserManagedIdentityClientId
+	destination.UserManagedIdentityClientId = genruntime.ClonePointerToString(volume.UserManagedIdentityClientId)
 
 	// Update the property bag
 	if len(propertyBag) > 0 {

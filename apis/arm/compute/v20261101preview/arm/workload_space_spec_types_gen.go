@@ -6,6 +6,9 @@ package arm
 import "github.com/Azure/azure-service-operator/v2/pkg/genruntime"
 
 type WorkloadSpace_Spec struct {
+	// Identity: The managed service identities assigned to this resource.
+	Identity *SystemAssignedServiceIdentity `json:"identity,omitempty"`
+
 	// Location: The geo-location where the resource lives
 	Location *string `json:"location,omitempty"`
 	Name     string  `json:"name,omitempty"`
@@ -29,4 +32,25 @@ func (space *WorkloadSpace_Spec) GetName() string {
 // GetType returns the ARM Type of the resource. This is always "Microsoft.Compute/workloadSpaces"
 func (space *WorkloadSpace_Spec) GetType() string {
 	return "Microsoft.Compute/workloadSpaces"
+}
+
+// Managed service identity (either system assigned, or none)
+type SystemAssignedServiceIdentity struct {
+	// Type: Type of managed service identity (either system assigned, or none).
+	Type *SystemAssignedServiceIdentityType `json:"type,omitempty"`
+}
+
+// Type of managed service identity (either system assigned, or none).
+// +kubebuilder:validation:Enum={"None","SystemAssigned"}
+type SystemAssignedServiceIdentityType string
+
+const (
+	SystemAssignedServiceIdentityType_None           = SystemAssignedServiceIdentityType("None")
+	SystemAssignedServiceIdentityType_SystemAssigned = SystemAssignedServiceIdentityType("SystemAssigned")
+)
+
+// Mapping from string to SystemAssignedServiceIdentityType
+var systemAssignedServiceIdentityType_Values = map[string]SystemAssignedServiceIdentityType{
+	"none":           SystemAssignedServiceIdentityType_None,
+	"systemassigned": SystemAssignedServiceIdentityType_SystemAssigned,
 }

@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ClusterProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ClusterProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForClusterProperties, ClusterPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForClusterProperties)
 }
 
 // RunJSONSerializationTestForClusterProperties runs a test to see if a specific instance of ClusterProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForClusterProperties(subject ClusterProperties) string {
+func RunJSONSerializationTestForClusterProperties(t *rapid.T) {
+	subject := ClusterPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ClusterProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,62 +45,49 @@ func RunJSONSerializationTestForClusterProperties(subject ClusterProperties) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ClusterProperties instances for property testing - lazily instantiated by ClusterPropertiesGenerator()
-var clusterPropertiesGenerator gopter.Gen
+var clusterPropertiesGenerator *rapid.Generator[ClusterProperties]
 
 // ClusterPropertiesGenerator returns a generator of ClusterProperties instances for property testing.
-// We first initialize clusterPropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ClusterPropertiesGenerator() gopter.Gen {
+func ClusterPropertiesGenerator() *rapid.Generator[ClusterProperties] {
 	if clusterPropertiesGenerator != nil {
 		return clusterPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForClusterProperties(generators)
-	clusterPropertiesGenerator = gen.Struct(reflect.TypeOf(ClusterProperties{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	ptrBool := rapid.Ptr(rapid.Bool(), true)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+	maintenanceWindow := rapid.Ptr(MaintenanceWindowGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForClusterProperties(generators)
-	AddRelatedPropertyGeneratorsForClusterProperties(generators)
-	clusterPropertiesGenerator = gen.Struct(reflect.TypeOf(ClusterProperties{}), generators)
+	clusterPropertiesGenerator = rapid.Custom(func(t *rapid.T) ClusterProperties {
+		var result ClusterProperties
+		result.AdministratorLoginPassword = ptrString.Draw(t, "AdministratorLoginPassword")
+		result.CitusVersion = ptrString.Draw(t, "CitusVersion")
+		result.CoordinatorEnablePublicIpAccess = ptrBool.Draw(t, "CoordinatorEnablePublicIpAccess")
+		result.CoordinatorServerEdition = ptrString.Draw(t, "CoordinatorServerEdition")
+		result.CoordinatorStorageQuotaInMb = ptrInt.Draw(t, "CoordinatorStorageQuotaInMb")
+		result.CoordinatorVCores = ptrInt.Draw(t, "CoordinatorVCores")
+		result.EnableHa = ptrBool.Draw(t, "EnableHa")
+		result.EnableShardsOnCoordinator = ptrBool.Draw(t, "EnableShardsOnCoordinator")
+		result.MaintenanceWindow = maintenanceWindow.Draw(t, "MaintenanceWindow")
+		result.NodeCount = ptrInt.Draw(t, "NodeCount")
+		result.NodeEnablePublicIpAccess = ptrBool.Draw(t, "NodeEnablePublicIpAccess")
+		result.NodeServerEdition = ptrString.Draw(t, "NodeServerEdition")
+		result.NodeStorageQuotaInMb = ptrInt.Draw(t, "NodeStorageQuotaInMb")
+		result.NodeVCores = ptrInt.Draw(t, "NodeVCores")
+		result.PointInTimeUTC = ptrString.Draw(t, "PointInTimeUTC")
+		result.PostgresqlVersion = ptrString.Draw(t, "PostgresqlVersion")
+		result.PreferredPrimaryZone = ptrString.Draw(t, "PreferredPrimaryZone")
+		result.SourceLocation = ptrString.Draw(t, "SourceLocation")
+		result.SourceResourceId = ptrString.Draw(t, "SourceResourceId")
+		return result
+	})
 
 	return clusterPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForClusterProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForClusterProperties(gens map[string]gopter.Gen) {
-	gens["AdministratorLoginPassword"] = gen.PtrOf(gen.AlphaString())
-	gens["CitusVersion"] = gen.PtrOf(gen.AlphaString())
-	gens["CoordinatorEnablePublicIpAccess"] = gen.PtrOf(gen.Bool())
-	gens["CoordinatorServerEdition"] = gen.PtrOf(gen.AlphaString())
-	gens["CoordinatorStorageQuotaInMb"] = gen.PtrOf(gen.Int())
-	gens["CoordinatorVCores"] = gen.PtrOf(gen.Int())
-	gens["EnableHa"] = gen.PtrOf(gen.Bool())
-	gens["EnableShardsOnCoordinator"] = gen.PtrOf(gen.Bool())
-	gens["NodeCount"] = gen.PtrOf(gen.Int())
-	gens["NodeEnablePublicIpAccess"] = gen.PtrOf(gen.Bool())
-	gens["NodeServerEdition"] = gen.PtrOf(gen.AlphaString())
-	gens["NodeStorageQuotaInMb"] = gen.PtrOf(gen.Int())
-	gens["NodeVCores"] = gen.PtrOf(gen.Int())
-	gens["PointInTimeUTC"] = gen.PtrOf(gen.AlphaString())
-	gens["PostgresqlVersion"] = gen.PtrOf(gen.AlphaString())
-	gens["PreferredPrimaryZone"] = gen.PtrOf(gen.AlphaString())
-	gens["SourceLocation"] = gen.PtrOf(gen.AlphaString())
-	gens["SourceResourceId"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForClusterProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForClusterProperties(gens map[string]gopter.Gen) {
-	gens["MaintenanceWindow"] = gen.PtrOf(MaintenanceWindowGenerator())
 }
 
 func Test_MaintenanceWindow_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_MaintenanceWindow_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of MaintenanceWindow via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForMaintenanceWindow, MaintenanceWindowGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForMaintenanceWindow)
 }
 
 // RunJSONSerializationTestForMaintenanceWindow runs a test to see if a specific instance of MaintenanceWindow round trips to JSON and back losslessly
-func RunJSONSerializationTestForMaintenanceWindow(subject MaintenanceWindow) string {
+func RunJSONSerializationTestForMaintenanceWindow(t *rapid.T) {
+	subject := MaintenanceWindowGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual MaintenanceWindow
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,34 +122,32 @@ func RunJSONSerializationTestForMaintenanceWindow(subject MaintenanceWindow) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of MaintenanceWindow instances for property testing - lazily instantiated by MaintenanceWindowGenerator()
-var maintenanceWindowGenerator gopter.Gen
+var maintenanceWindowGenerator *rapid.Generator[MaintenanceWindow]
 
 // MaintenanceWindowGenerator returns a generator of MaintenanceWindow instances for property testing.
-func MaintenanceWindowGenerator() gopter.Gen {
+func MaintenanceWindowGenerator() *rapid.Generator[MaintenanceWindow] {
 	if maintenanceWindowGenerator != nil {
 		return maintenanceWindowGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForMaintenanceWindow(generators)
-	maintenanceWindowGenerator = gen.Struct(reflect.TypeOf(MaintenanceWindow{}), generators)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+	customWindow := rapid.Ptr(rapid.String(), true)
+
+	maintenanceWindowGenerator = rapid.Custom(func(t *rapid.T) MaintenanceWindow {
+		var result MaintenanceWindow
+		result.CustomWindow = customWindow.Draw(t, "CustomWindow")
+		result.DayOfWeek = ptrInt.Draw(t, "DayOfWeek")
+		result.StartHour = ptrInt.Draw(t, "StartHour")
+		result.StartMinute = ptrInt.Draw(t, "StartMinute")
+		return result
+	})
 
 	return maintenanceWindowGenerator
-}
-
-// AddIndependentPropertyGeneratorsForMaintenanceWindow is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForMaintenanceWindow(gens map[string]gopter.Gen) {
-	gens["CustomWindow"] = gen.PtrOf(gen.AlphaString())
-	gens["DayOfWeek"] = gen.PtrOf(gen.Int())
-	gens["StartHour"] = gen.PtrOf(gen.Int())
-	gens["StartMinute"] = gen.PtrOf(gen.Int())
 }
 
 func Test_ServerGroupsv2_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -188,29 +157,23 @@ func Test_ServerGroupsv2_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServerGroupsv2_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServerGroupsv2_Spec, ServerGroupsv2_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServerGroupsv2_Spec)
 }
 
 // RunJSONSerializationTestForServerGroupsv2_Spec runs a test to see if a specific instance of ServerGroupsv2_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServerGroupsv2_Spec(subject ServerGroupsv2_Spec) string {
+func RunJSONSerializationTestForServerGroupsv2_Spec(t *rapid.T) {
+	subject := ServerGroupsv2_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServerGroupsv2_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -219,48 +182,35 @@ func RunJSONSerializationTestForServerGroupsv2_Spec(subject ServerGroupsv2_Spec)
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServerGroupsv2_Spec instances for property testing - lazily instantiated by
 // ServerGroupsv2_SpecGenerator()
-var serverGroupsv2_SpecGenerator gopter.Gen
+var serverGroupsv2_SpecGenerator *rapid.Generator[ServerGroupsv2_Spec]
 
 // ServerGroupsv2_SpecGenerator returns a generator of ServerGroupsv2_Spec instances for property testing.
-// We first initialize serverGroupsv2_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServerGroupsv2_SpecGenerator() gopter.Gen {
+func ServerGroupsv2_SpecGenerator() *rapid.Generator[ServerGroupsv2_Spec] {
 	if serverGroupsv2_SpecGenerator != nil {
 		return serverGroupsv2_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerGroupsv2_Spec(generators)
-	serverGroupsv2_SpecGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2_Spec{}), generators)
+	location := rapid.Ptr(rapid.String(), true)
+	name := rapid.String()
+	properties := rapid.Ptr(ClusterPropertiesGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerGroupsv2_Spec(generators)
-	AddRelatedPropertyGeneratorsForServerGroupsv2_Spec(generators)
-	serverGroupsv2_SpecGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2_Spec{}), generators)
+	serverGroupsv2_SpecGenerator = rapid.Custom(func(t *rapid.T) ServerGroupsv2_Spec {
+		var result ServerGroupsv2_Spec
+		result.Location = location.Draw(t, "Location")
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Tags = tags.Draw(t, "Tags")
+		return result
+	})
 
 	return serverGroupsv2_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServerGroupsv2_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServerGroupsv2_Spec(gens map[string]gopter.Gen) {
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.AlphaString()
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForServerGroupsv2_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServerGroupsv2_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(ClusterPropertiesGenerator())
 }

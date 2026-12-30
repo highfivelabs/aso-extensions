@@ -8,9 +8,6 @@ type WorkloadSpacesRuntimeLink_STATUS struct {
 	// "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
 	Id *string `json:"id,omitempty"`
 
-	// Location: The geo-location where the resource lives
-	Location *string `json:"location,omitempty"`
-
 	// Name: The name of the resource
 	Name *string `json:"name,omitempty"`
 
@@ -20,16 +17,13 @@ type WorkloadSpacesRuntimeLink_STATUS struct {
 	// SystemData: Azure Resource Manager metadata containing createdBy and modifiedBy information.
 	SystemData *SystemData_STATUS `json:"systemData,omitempty"`
 
-	// Tags: Resource tags.
-	Tags map[string]string `json:"tags,omitempty"`
-
 	// Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 	Type *string `json:"type,omitempty"`
 }
 
 // Properties of a relationship between runtime bindings.
 type RuntimeLinkProperties_STATUS struct {
-	// CapacityProfile: The mutable capacity policy for the runtime composition.
+	// CapacityProfile: Accepted capacity intent only.
 	CapacityProfile *CapacityProfile_STATUS `json:"capacityProfile,omitempty"`
 
 	// ExecutionBindingResourceId: The optional sibling runtime binding that provides execution.
@@ -37,6 +31,9 @@ type RuntimeLinkProperties_STATUS struct {
 
 	// IntegrationProfile: The provider integration identity configuration.
 	IntegrationProfile *RuntimeLinkIntegrationProfile_STATUS `json:"integrationProfile,omitempty"`
+
+	// Message: Actionable detail when the link is not ready.
+	Message *string `json:"message,omitempty"`
 
 	// OrchestratorBindingResourceId: The sibling runtime binding that provides orchestration.
 	OrchestratorBindingResourceId *string `json:"orchestratorBindingResourceId,omitempty"`
@@ -46,6 +43,13 @@ type RuntimeLinkProperties_STATUS struct {
 
 	// ProvisioningState: The provisioning state of the runtime link.
 	ProvisioningState *ProvisioningState_STATUS `json:"provisioningState,omitempty"`
+
+	// State: Runtime-link readiness, independent of provisioning success.
+	State *RuntimeState_STATUS `json:"state,omitempty"`
+
+	// SubnetResourceId: The dedicated managed virtual node pool subnet in the bindings' shared virtual network. Required for
+	// customer networks; otherwise uses the space-owned subnet. Immutable after creation.
+	SubnetResourceId *string `json:"subnetResourceId,omitempty"`
 }
 
 // Capacity policy for the runtime composition.
@@ -61,4 +65,22 @@ type CapacityProfile_STATUS struct {
 type RuntimeLinkIntegrationProfile_STATUS struct {
 	// ManagedIdentityResourceId: The user-assigned identity used by the provider integration.
 	ManagedIdentityResourceId *string `json:"managedIdentityResourceId,omitempty"`
+}
+
+// The readiness of a runtime binding or link, separate from provisioning state.
+type RuntimeState_STATUS string
+
+const (
+	RuntimeState_STATUS_Failed       = RuntimeState_STATUS("Failed")
+	RuntimeState_STATUS_Pending      = RuntimeState_STATUS("Pending")
+	RuntimeState_STATUS_Provisioning = RuntimeState_STATUS("Provisioning")
+	RuntimeState_STATUS_Ready        = RuntimeState_STATUS("Ready")
+)
+
+// Mapping from string to RuntimeState_STATUS
+var runtimeState_STATUS_Values = map[string]RuntimeState_STATUS{
+	"failed":       RuntimeState_STATUS_Failed,
+	"pending":      RuntimeState_STATUS_Pending,
+	"provisioning": RuntimeState_STATUS_Provisioning,
+	"ready":        RuntimeState_STATUS_Ready,
 }

@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_CapabilityProperties_WhenSerializedToJson_DeserializesAsEqual(t *testi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of CapabilityProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForCapabilityProperties, CapabilityPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForCapabilityProperties)
 }
 
 // RunJSONSerializationTestForCapabilityProperties runs a test to see if a specific instance of CapabilityProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForCapabilityProperties(subject CapabilityProperties) string {
+func RunJSONSerializationTestForCapabilityProperties(t *rapid.T) {
+	subject := CapabilityPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual CapabilityProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,32 +45,88 @@ func RunJSONSerializationTestForCapabilityProperties(subject CapabilityPropertie
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of CapabilityProperties instances for property testing - lazily instantiated by
 // CapabilityPropertiesGenerator()
-var capabilityPropertiesGenerator gopter.Gen
+var capabilityPropertiesGenerator *rapid.Generator[CapabilityProperties]
 
 // CapabilityPropertiesGenerator returns a generator of CapabilityProperties instances for property testing.
-func CapabilityPropertiesGenerator() gopter.Gen {
+func CapabilityPropertiesGenerator() *rapid.Generator[CapabilityProperties] {
 	if capabilityPropertiesGenerator != nil {
 		return capabilityPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForCapabilityProperties(generators)
-	capabilityPropertiesGenerator = gen.Struct(reflect.TypeOf(CapabilityProperties{}), generators)
+	settings := rapid.SliceOf(CapabilitySettingGenerator())
+	versionPolicy := rapid.Ptr(rapid.SampledFrom([]CapabilityProperties_VersionPolicy{CapabilityProperties_VersionPolicy_ServiceManaged}), true)
+
+	capabilityPropertiesGenerator = rapid.Custom(func(t *rapid.T) CapabilityProperties {
+		var result CapabilityProperties
+		result.Settings = settings.Draw(t, "Settings")
+		result.VersionPolicy = versionPolicy.Draw(t, "VersionPolicy")
+		return result
+	})
 
 	return capabilityPropertiesGenerator
 }
 
-// AddIndependentPropertyGeneratorsForCapabilityProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForCapabilityProperties(gens map[string]gopter.Gen) {
-	gens["VersionPolicy"] = gen.PtrOf(gen.OneConstOf(VersionPolicy_ServiceManaged))
+func Test_CapabilitySetting_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForCapabilitySetting)
+}
+
+// RunJSONSerializationTestForCapabilitySetting runs a test to see if a specific instance of CapabilitySetting round trips to JSON and back losslessly
+func RunJSONSerializationTestForCapabilitySetting(t *rapid.T) {
+	subject := CapabilitySettingGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual CapabilitySetting
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of CapabilitySetting instances for property testing - lazily instantiated by CapabilitySettingGenerator()
+var capabilitySettingGenerator *rapid.Generator[CapabilitySetting]
+
+// CapabilitySettingGenerator returns a generator of CapabilitySetting instances for property testing.
+func CapabilitySettingGenerator() *rapid.Generator[CapabilitySetting] {
+	if capabilitySettingGenerator != nil {
+		return capabilitySettingGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	capabilitySettingGenerator = rapid.Custom(func(t *rapid.T) CapabilitySetting {
+		var result CapabilitySetting
+		result.Name = ptrString.Draw(t, "Name")
+		result.Value = ptrString.Draw(t, "Value")
+		return result
+	})
+
+	return capabilitySettingGenerator
 }
 
 func Test_WorkloadSpacesCapability_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -90,29 +136,23 @@ func Test_WorkloadSpacesCapability_Spec_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkloadSpacesCapability_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkloadSpacesCapability_Spec, WorkloadSpacesCapability_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkloadSpacesCapability_Spec)
 }
 
 // RunJSONSerializationTestForWorkloadSpacesCapability_Spec runs a test to see if a specific instance of WorkloadSpacesCapability_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkloadSpacesCapability_Spec(subject WorkloadSpacesCapability_Spec) string {
+func RunJSONSerializationTestForWorkloadSpacesCapability_Spec(t *rapid.T) {
+	subject := WorkloadSpacesCapability_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkloadSpacesCapability_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -121,49 +161,31 @@ func RunJSONSerializationTestForWorkloadSpacesCapability_Spec(subject WorkloadSp
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkloadSpacesCapability_Spec instances for property testing - lazily instantiated by
 // WorkloadSpacesCapability_SpecGenerator()
-var workloadSpacesCapability_SpecGenerator gopter.Gen
+var workloadSpacesCapability_SpecGenerator *rapid.Generator[WorkloadSpacesCapability_Spec]
 
 // WorkloadSpacesCapability_SpecGenerator returns a generator of WorkloadSpacesCapability_Spec instances for property testing.
-// We first initialize workloadSpacesCapability_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkloadSpacesCapability_SpecGenerator() gopter.Gen {
+func WorkloadSpacesCapability_SpecGenerator() *rapid.Generator[WorkloadSpacesCapability_Spec] {
 	if workloadSpacesCapability_SpecGenerator != nil {
 		return workloadSpacesCapability_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkloadSpacesCapability_Spec(generators)
-	workloadSpacesCapability_SpecGenerator = gen.Struct(reflect.TypeOf(WorkloadSpacesCapability_Spec{}), generators)
+	kind := rapid.Ptr(rapid.SampledFrom([]CapabilityKind{CapabilityKind_AgentSandbox, CapabilityKind_PodSnapshotRestore}), true)
+	name := rapid.String()
+	properties := rapid.Ptr(CapabilityPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkloadSpacesCapability_Spec(generators)
-	AddRelatedPropertyGeneratorsForWorkloadSpacesCapability_Spec(generators)
-	workloadSpacesCapability_SpecGenerator = gen.Struct(reflect.TypeOf(WorkloadSpacesCapability_Spec{}), generators)
+	workloadSpacesCapability_SpecGenerator = rapid.Custom(func(t *rapid.T) WorkloadSpacesCapability_Spec {
+		var result WorkloadSpacesCapability_Spec
+		result.Kind = kind.Draw(t, "Kind")
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return workloadSpacesCapability_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkloadSpacesCapability_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkloadSpacesCapability_Spec(gens map[string]gopter.Gen) {
-	gens["Kind"] = gen.PtrOf(gen.OneConstOf(CapabilityKind_AgentSandbox))
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.AlphaString()
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForWorkloadSpacesCapability_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkloadSpacesCapability_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(CapabilityPropertiesGenerator())
 }

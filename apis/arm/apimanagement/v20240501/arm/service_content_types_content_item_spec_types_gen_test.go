@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ServiceContentTypesContentItem_Spec_WhenSerializedToJson_DeserializesA
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceContentTypesContentItem_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceContentTypesContentItem_Spec, ServiceContentTypesContentItem_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceContentTypesContentItem_Spec)
 }
 
 // RunJSONSerializationTestForServiceContentTypesContentItem_Spec runs a test to see if a specific instance of ServiceContentTypesContentItem_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceContentTypesContentItem_Spec(subject ServiceContentTypesContentItem_Spec) string {
+func RunJSONSerializationTestForServiceContentTypesContentItem_Spec(t *rapid.T) {
+	subject := ServiceContentTypesContentItem_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceContentTypesContentItem_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,30 +45,27 @@ func RunJSONSerializationTestForServiceContentTypesContentItem_Spec(subject Serv
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceContentTypesContentItem_Spec instances for property testing - lazily instantiated by
 // ServiceContentTypesContentItem_SpecGenerator()
-var serviceContentTypesContentItem_SpecGenerator gopter.Gen
+var serviceContentTypesContentItem_SpecGenerator *rapid.Generator[ServiceContentTypesContentItem_Spec]
 
 // ServiceContentTypesContentItem_SpecGenerator returns a generator of ServiceContentTypesContentItem_Spec instances for property testing.
-func ServiceContentTypesContentItem_SpecGenerator() gopter.Gen {
+func ServiceContentTypesContentItem_SpecGenerator() *rapid.Generator[ServiceContentTypesContentItem_Spec] {
 	if serviceContentTypesContentItem_SpecGenerator != nil {
 		return serviceContentTypesContentItem_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceContentTypesContentItem_Spec(generators)
-	serviceContentTypesContentItem_SpecGenerator = gen.Struct(reflect.TypeOf(ServiceContentTypesContentItem_Spec{}), generators)
+	name := rapid.String()
+
+	serviceContentTypesContentItem_SpecGenerator = rapid.Custom(func(t *rapid.T) ServiceContentTypesContentItem_Spec {
+		var result ServiceContentTypesContentItem_Spec
+		result.Name = name.Draw(t, "Name")
+		return result
+	})
 
 	return serviceContentTypesContentItem_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServiceContentTypesContentItem_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServiceContentTypesContentItem_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
 }

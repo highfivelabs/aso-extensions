@@ -15,15 +15,15 @@ pins:
   - name: azure-service-operator
     repo: Azure/azure-service-operator
     branch: main
-    commit: b9dcbe48feaf1173f48ab28dd5edc48b514d3f4d
-    commit_date: "2026-11-06T03:46:05Z"
-    nearest_release: v2.22.0
-    pinned_on: "2026-11-07"
+    commit: 918f8b15d610f1aaf3836280fe0989c5656cae37
+    commit_date: "2026-12-09T22:53:52Z"
+    nearest_release: v2.23.0
+    pinned_on: "2026-12-30"
     patches: patches/azure-service-operator
     use: go.mod replace of third_party/azure-service-operator (hack/upstream.sh)
   - name: azure-rest-api-specs
     repo: Azure/azure-rest-api-specs
-    commit: a2de2d1a53d195c987a30184b2ddd378417ff44e
+    commit: 744fed9bad952c7cd30a0632d3ea15667fe62554
     via: the v2/specs/azure-rest-api-specs submodule of azure-service-operator at its pin
     use: the ARM specs the generator reads (hack/specs.sh)
 
@@ -160,3 +160,5 @@ copied:
     from: {pin: azure-service-operator, paths: [v2/azure-arm/sql.yaml]}
   - here: [pkg/util/azuresql/azuresql.go, pkg/util/azuresql/role.go]
     from: {pin: azure-service-operator, paths: [v2/internal/util/azuresql/]}
+  - here: [pkg/util/postgresql/aad_principal.go, pkg/util/postgresql/aad_principal_test.go]
+    from: {pin: azure-service-operator, paths: [v2/internal/util/postgresql/aad.go, v2/internal/util/postgresql/aad_test.go]}

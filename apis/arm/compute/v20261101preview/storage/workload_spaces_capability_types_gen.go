@@ -177,7 +177,6 @@ type WorkloadSpacesCapability_Spec struct {
 	// doesn't have to be.
 	AzureName       string                                `json:"azureName,omitempty"`
 	Kind            *string                               `json:"kind,omitempty"`
-	Location        *string                               `json:"location,omitempty"`
 	OperatorSpec    *WorkloadSpacesCapabilityOperatorSpec `json:"operatorSpec,omitempty"`
 	OriginalVersion string                                `json:"originalVersion,omitempty"`
 
@@ -188,7 +187,6 @@ type WorkloadSpacesCapability_Spec struct {
 	Owner       *genruntime.KnownResourceReference `group:"compute.azure.hfl.dev" json:"owner,omitempty" kind:"WorkloadSpace"`
 	Properties  *CapabilityProperties              `json:"properties,omitempty"`
 	PropertyBag genruntime.PropertyBag             `json:"$propertyBag,omitempty"`
-	Tags        map[string]string                  `json:"tags,omitempty"`
 }
 
 var _ genruntime.ConvertibleSpec = &WorkloadSpacesCapability_Spec{}
@@ -216,12 +214,10 @@ type WorkloadSpacesCapability_STATUS struct {
 	Conditions  []conditions.Condition       `json:"conditions,omitempty"`
 	Id          *string                      `json:"id,omitempty"`
 	Kind        *string                      `json:"kind,omitempty"`
-	Location    *string                      `json:"location,omitempty"`
 	Name        *string                      `json:"name,omitempty"`
 	Properties  *CapabilityProperties_STATUS `json:"properties,omitempty"`
 	PropertyBag genruntime.PropertyBag       `json:"$propertyBag,omitempty"`
 	SystemData  *SystemData_STATUS           `json:"systemData,omitempty"`
-	Tags        map[string]string            `json:"tags,omitempty"`
 	Type        *string                      `json:"type,omitempty"`
 }
 
@@ -249,16 +245,19 @@ func (capability *WorkloadSpacesCapability_STATUS) ConvertStatusTo(destination g
 // Properties of a capability enabled for a workload space.
 type CapabilityProperties struct {
 	PropertyBag   genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	Settings      []CapabilitySetting    `json:"settings,omitempty"`
 	VersionPolicy *string                `json:"versionPolicy,omitempty"`
 }
 
 // Storage version of v20261101preview.CapabilityProperties_STATUS
 // Properties of a capability enabled for a workload space.
 type CapabilityProperties_STATUS struct {
-	EffectiveVersion  *string                `json:"effectiveVersion,omitempty"`
-	PropertyBag       genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	ProvisioningState *string                `json:"provisioningState,omitempty"`
-	VersionPolicy     *string                `json:"versionPolicy,omitempty"`
+	Message           *string                    `json:"message,omitempty"`
+	PropertyBag       genruntime.PropertyBag     `json:"$propertyBag,omitempty"`
+	ProvisioningState *string                    `json:"provisioningState,omitempty"`
+	Settings          []CapabilitySetting_STATUS `json:"settings,omitempty"`
+	State             *string                    `json:"state,omitempty"`
+	VersionPolicy     *string                    `json:"versionPolicy,omitempty"`
 }
 
 // Storage version of v20261101preview.WorkloadSpacesCapabilityOperatorSpec
@@ -267,6 +266,22 @@ type WorkloadSpacesCapabilityOperatorSpec struct {
 	ConfigMapExpressions []*core.DestinationExpression `json:"configMapExpressions,omitempty"`
 	PropertyBag          genruntime.PropertyBag        `json:"$propertyBag,omitempty"`
 	SecretExpressions    []*core.DestinationExpression `json:"secretExpressions,omitempty"`
+}
+
+// Storage version of v20261101preview.CapabilitySetting
+// A named capability-specific configuration value.
+type CapabilitySetting struct {
+	Name        *string                `json:"name,omitempty"`
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	Value       *string                `json:"value,omitempty"`
+}
+
+// Storage version of v20261101preview.CapabilitySetting_STATUS
+// A named capability-specific configuration value.
+type CapabilitySetting_STATUS struct {
+	Name        *string                `json:"name,omitempty"`
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	Value       *string                `json:"value,omitempty"`
 }
 
 func init() {

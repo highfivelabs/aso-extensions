@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_WorkspaceApiVersionSet_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of WorkspaceApiVersionSet round trips to the hub storage version and back losslessly
 func Test_WorkspaceApiVersionSet_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_WorkspaceApiVersionSet_WhenConvertedToHub_RoundTripsWithoutLoss(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceApiVersionSet to hub returns original",
-		prop.ForAll(RunResourceConversionTestForWorkspaceApiVersionSet, WorkspaceApiVersionSetGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceApiVersionSetGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.WorkspaceApiVersionSet
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual WorkspaceApiVersionSet
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForWorkspaceApiVersionSet tests if a specific instance of WorkspaceApiVersionSet round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForWorkspaceApiVersionSet(subject WorkspaceApiVersionSet) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.WorkspaceApiVersionSet
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual WorkspaceApiVersionSet
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_WorkspaceApiVersionSet_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceApiVersionSet can be assigned to storage and back losslessly
 func Test_WorkspaceApiVersionSet_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_WorkspaceApiVersionSet_WhenPropertiesConverted_RoundTripsWithoutLoss(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceApiVersionSet to WorkspaceApiVersionSet via AssignProperties_To_WorkspaceApiVersionSet & AssignProperties_From_WorkspaceApiVersionSet returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceApiVersionSet, WorkspaceApiVersionSetGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceApiVersionSetGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceApiVersionSet tests if a specific instance of WorkspaceApiVersionSet can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceApiVersionSet(subject WorkspaceApiVersionSet) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceApiVersionSet
+		err := copied.AssignProperties_To_WorkspaceApiVersionSet(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceApiVersionSet
-	err := copied.AssignProperties_To_WorkspaceApiVersionSet(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceApiVersionSet
+		err = actual.AssignProperties_From_WorkspaceApiVersionSet(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceApiVersionSet
-	err = actual.AssignProperties_From_WorkspaceApiVersionSet(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceApiVersionSet_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_WorkspaceApiVersionSet_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceApiVersionSet via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceApiVersionSet, WorkspaceApiVersionSetGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceApiVersionSet)
 }
 
 // RunJSONSerializationTestForWorkspaceApiVersionSet runs a test to see if a specific instance of WorkspaceApiVersionSet round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceApiVersionSet(subject WorkspaceApiVersionSet) string {
+func RunJSONSerializationTestForWorkspaceApiVersionSet(t *rapid.T) {
+	subject := WorkspaceApiVersionSetGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceApiVersionSet
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,35 +122,34 @@ func RunJSONSerializationTestForWorkspaceApiVersionSet(subject WorkspaceApiVersi
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceApiVersionSet instances for property testing - lazily instantiated by
 // WorkspaceApiVersionSetGenerator()
-var workspaceApiVersionSetGenerator gopter.Gen
+var workspaceApiVersionSetGenerator *rapid.Generator[WorkspaceApiVersionSet]
 
 // WorkspaceApiVersionSetGenerator returns a generator of WorkspaceApiVersionSet instances for property testing.
-func WorkspaceApiVersionSetGenerator() gopter.Gen {
+func WorkspaceApiVersionSetGenerator() *rapid.Generator[WorkspaceApiVersionSet] {
 	if workspaceApiVersionSetGenerator != nil {
 		return workspaceApiVersionSetGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForWorkspaceApiVersionSet(generators)
-	workspaceApiVersionSetGenerator = gen.Struct(reflect.TypeOf(WorkspaceApiVersionSet{}), generators)
+	spec := WorkspaceApiVersionSet_SpecGenerator()
+	status := WorkspaceApiVersionSet_STATUSGenerator()
+
+	workspaceApiVersionSetGenerator = rapid.Custom(func(t *rapid.T) WorkspaceApiVersionSet {
+		var result WorkspaceApiVersionSet
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return workspaceApiVersionSetGenerator
 }
 
-// AddRelatedPropertyGeneratorsForWorkspaceApiVersionSet is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceApiVersionSet(gens map[string]gopter.Gen) {
-	gens["Spec"] = WorkspaceApiVersionSet_SpecGenerator()
-	gens["Status"] = WorkspaceApiVersionSet_STATUSGenerator()
-}
-
+// Test_WorkspaceApiVersionSetOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceApiVersionSetOperatorSpec can be assigned to storage and back losslessly
 func Test_WorkspaceApiVersionSetOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -187,44 +157,34 @@ func Test_WorkspaceApiVersionSetOperatorSpec_WhenPropertiesConverted_RoundTripsW
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceApiVersionSetOperatorSpec to WorkspaceApiVersionSetOperatorSpec via AssignProperties_To_WorkspaceApiVersionSetOperatorSpec & AssignProperties_From_WorkspaceApiVersionSetOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceApiVersionSetOperatorSpec, WorkspaceApiVersionSetOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceApiVersionSetOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceApiVersionSetOperatorSpec tests if a specific instance of WorkspaceApiVersionSetOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceApiVersionSetOperatorSpec(subject WorkspaceApiVersionSetOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceApiVersionSetOperatorSpec
+		err := copied.AssignProperties_To_WorkspaceApiVersionSetOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceApiVersionSetOperatorSpec
-	err := copied.AssignProperties_To_WorkspaceApiVersionSetOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceApiVersionSetOperatorSpec
+		err = actual.AssignProperties_From_WorkspaceApiVersionSetOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceApiVersionSetOperatorSpec
-	err = actual.AssignProperties_From_WorkspaceApiVersionSetOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceApiVersionSetOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -234,29 +194,23 @@ func Test_WorkspaceApiVersionSetOperatorSpec_WhenSerializedToJson_DeserializesAs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceApiVersionSetOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceApiVersionSetOperatorSpec, WorkspaceApiVersionSetOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceApiVersionSetOperatorSpec)
 }
 
 // RunJSONSerializationTestForWorkspaceApiVersionSetOperatorSpec runs a test to see if a specific instance of WorkspaceApiVersionSetOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceApiVersionSetOperatorSpec(subject WorkspaceApiVersionSetOperatorSpec) string {
+func RunJSONSerializationTestForWorkspaceApiVersionSetOperatorSpec(t *rapid.T) {
+	subject := WorkspaceApiVersionSetOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceApiVersionSetOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -265,28 +219,26 @@ func RunJSONSerializationTestForWorkspaceApiVersionSetOperatorSpec(subject Works
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceApiVersionSetOperatorSpec instances for property testing - lazily instantiated by
 // WorkspaceApiVersionSetOperatorSpecGenerator()
-var workspaceApiVersionSetOperatorSpecGenerator gopter.Gen
+var workspaceApiVersionSetOperatorSpecGenerator *rapid.Generator[WorkspaceApiVersionSetOperatorSpec]
 
 // WorkspaceApiVersionSetOperatorSpecGenerator returns a generator of WorkspaceApiVersionSetOperatorSpec instances for property testing.
-func WorkspaceApiVersionSetOperatorSpecGenerator() gopter.Gen {
+func WorkspaceApiVersionSetOperatorSpecGenerator() *rapid.Generator[WorkspaceApiVersionSetOperatorSpec] {
 	if workspaceApiVersionSetOperatorSpecGenerator != nil {
 		return workspaceApiVersionSetOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	workspaceApiVersionSetOperatorSpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceApiVersionSetOperatorSpec{}), generators)
+	workspaceApiVersionSetOperatorSpecGenerator = rapid.Just(WorkspaceApiVersionSetOperatorSpec{})
 
 	return workspaceApiVersionSetOperatorSpecGenerator
 }
 
+// Test_WorkspaceApiVersionSet_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceApiVersionSet_STATUS can be assigned to storage and back losslessly
 func Test_WorkspaceApiVersionSet_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -294,44 +246,34 @@ func Test_WorkspaceApiVersionSet_STATUS_WhenPropertiesConverted_RoundTripsWithou
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceApiVersionSet_STATUS to WorkspaceApiVersionSet_STATUS via AssignProperties_To_WorkspaceApiVersionSet_STATUS & AssignProperties_From_WorkspaceApiVersionSet_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceApiVersionSet_STATUS, WorkspaceApiVersionSet_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceApiVersionSet_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceApiVersionSet_STATUS tests if a specific instance of WorkspaceApiVersionSet_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceApiVersionSet_STATUS(subject WorkspaceApiVersionSet_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceApiVersionSet_STATUS
+		err := copied.AssignProperties_To_WorkspaceApiVersionSet_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceApiVersionSet_STATUS
-	err := copied.AssignProperties_To_WorkspaceApiVersionSet_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceApiVersionSet_STATUS
+		err = actual.AssignProperties_From_WorkspaceApiVersionSet_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceApiVersionSet_STATUS
-	err = actual.AssignProperties_From_WorkspaceApiVersionSet_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceApiVersionSet_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -341,29 +283,23 @@ func Test_WorkspaceApiVersionSet_STATUS_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceApiVersionSet_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceApiVersionSet_STATUS, WorkspaceApiVersionSet_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceApiVersionSet_STATUS)
 }
 
 // RunJSONSerializationTestForWorkspaceApiVersionSet_STATUS runs a test to see if a specific instance of WorkspaceApiVersionSet_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceApiVersionSet_STATUS(subject WorkspaceApiVersionSet_STATUS) string {
+func RunJSONSerializationTestForWorkspaceApiVersionSet_STATUS(t *rapid.T) {
+	subject := WorkspaceApiVersionSet_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceApiVersionSet_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -372,41 +308,40 @@ func RunJSONSerializationTestForWorkspaceApiVersionSet_STATUS(subject WorkspaceA
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceApiVersionSet_STATUS instances for property testing - lazily instantiated by
 // WorkspaceApiVersionSet_STATUSGenerator()
-var workspaceApiVersionSet_STATUSGenerator gopter.Gen
+var workspaceApiVersionSet_STATUSGenerator *rapid.Generator[WorkspaceApiVersionSet_STATUS]
 
 // WorkspaceApiVersionSet_STATUSGenerator returns a generator of WorkspaceApiVersionSet_STATUS instances for property testing.
-func WorkspaceApiVersionSet_STATUSGenerator() gopter.Gen {
+func WorkspaceApiVersionSet_STATUSGenerator() *rapid.Generator[WorkspaceApiVersionSet_STATUS] {
 	if workspaceApiVersionSet_STATUSGenerator != nil {
 		return workspaceApiVersionSet_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceApiVersionSet_STATUS(generators)
-	workspaceApiVersionSet_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkspaceApiVersionSet_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	versioningScheme := rapid.Ptr(rapid.SampledFrom([]ApiVersionSetContractProperties_VersioningScheme_STATUS{ApiVersionSetContractProperties_VersioningScheme_STATUS_Header, ApiVersionSetContractProperties_VersioningScheme_STATUS_Query, ApiVersionSetContractProperties_VersioningScheme_STATUS_Segment}), true)
+
+	workspaceApiVersionSet_STATUSGenerator = rapid.Custom(func(t *rapid.T) WorkspaceApiVersionSet_STATUS {
+		var result WorkspaceApiVersionSet_STATUS
+		result.Description = ptrString.Draw(t, "Description")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Type = ptrString.Draw(t, "Type")
+		result.VersionHeaderName = ptrString.Draw(t, "VersionHeaderName")
+		result.VersionQueryName = ptrString.Draw(t, "VersionQueryName")
+		result.VersioningScheme = versioningScheme.Draw(t, "VersioningScheme")
+		return result
+	})
 
 	return workspaceApiVersionSet_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForWorkspaceApiVersionSet_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceApiVersionSet_STATUS(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["DisplayName"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-	gens["VersionHeaderName"] = gen.PtrOf(gen.AlphaString())
-	gens["VersionQueryName"] = gen.PtrOf(gen.AlphaString())
-	gens["VersioningScheme"] = gen.PtrOf(gen.OneConstOf(ApiVersionSetContractProperties_VersioningScheme_STATUS_Header, ApiVersionSetContractProperties_VersioningScheme_STATUS_Query, ApiVersionSetContractProperties_VersioningScheme_STATUS_Segment))
-}
-
+// Test_WorkspaceApiVersionSet_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceApiVersionSet_Spec can be assigned to storage and back losslessly
 func Test_WorkspaceApiVersionSet_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -414,44 +349,34 @@ func Test_WorkspaceApiVersionSet_Spec_WhenPropertiesConverted_RoundTripsWithoutL
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceApiVersionSet_Spec to WorkspaceApiVersionSet_Spec via AssignProperties_To_WorkspaceApiVersionSet_Spec & AssignProperties_From_WorkspaceApiVersionSet_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceApiVersionSet_Spec, WorkspaceApiVersionSet_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceApiVersionSet_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceApiVersionSet_Spec tests if a specific instance of WorkspaceApiVersionSet_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceApiVersionSet_Spec(subject WorkspaceApiVersionSet_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceApiVersionSet_Spec
+		err := copied.AssignProperties_To_WorkspaceApiVersionSet_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceApiVersionSet_Spec
-	err := copied.AssignProperties_To_WorkspaceApiVersionSet_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceApiVersionSet_Spec
+		err = actual.AssignProperties_From_WorkspaceApiVersionSet_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceApiVersionSet_Spec
-	err = actual.AssignProperties_From_WorkspaceApiVersionSet_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceApiVersionSet_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -461,29 +386,23 @@ func Test_WorkspaceApiVersionSet_Spec_WhenSerializedToJson_DeserializesAsEqual(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceApiVersionSet_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceApiVersionSet_Spec, WorkspaceApiVersionSet_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceApiVersionSet_Spec)
 }
 
 // RunJSONSerializationTestForWorkspaceApiVersionSet_Spec runs a test to see if a specific instance of WorkspaceApiVersionSet_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceApiVersionSet_Spec(subject WorkspaceApiVersionSet_Spec) string {
+func RunJSONSerializationTestForWorkspaceApiVersionSet_Spec(t *rapid.T) {
+	subject := WorkspaceApiVersionSet_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceApiVersionSet_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -492,49 +411,37 @@ func RunJSONSerializationTestForWorkspaceApiVersionSet_Spec(subject WorkspaceApi
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceApiVersionSet_Spec instances for property testing - lazily instantiated by
 // WorkspaceApiVersionSet_SpecGenerator()
-var workspaceApiVersionSet_SpecGenerator gopter.Gen
+var workspaceApiVersionSet_SpecGenerator *rapid.Generator[WorkspaceApiVersionSet_Spec]
 
 // WorkspaceApiVersionSet_SpecGenerator returns a generator of WorkspaceApiVersionSet_Spec instances for property testing.
-// We first initialize workspaceApiVersionSet_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkspaceApiVersionSet_SpecGenerator() gopter.Gen {
+func WorkspaceApiVersionSet_SpecGenerator() *rapid.Generator[WorkspaceApiVersionSet_Spec] {
 	if workspaceApiVersionSet_SpecGenerator != nil {
 		return workspaceApiVersionSet_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceApiVersionSet_Spec(generators)
-	workspaceApiVersionSet_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceApiVersionSet_Spec{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	azureName := rapid.String()
+	description := rapid.Ptr(rapid.String(), true)
+	operatorSpec := rapid.Ptr(WorkspaceApiVersionSetOperatorSpecGenerator(), true)
+	versioningScheme := rapid.Ptr(rapid.SampledFrom([]ApiVersionSetContractProperties_VersioningScheme{ApiVersionSetContractProperties_VersioningScheme_Header, ApiVersionSetContractProperties_VersioningScheme_Query, ApiVersionSetContractProperties_VersioningScheme_Segment}), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceApiVersionSet_Spec(generators)
-	AddRelatedPropertyGeneratorsForWorkspaceApiVersionSet_Spec(generators)
-	workspaceApiVersionSet_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceApiVersionSet_Spec{}), generators)
+	workspaceApiVersionSet_SpecGenerator = rapid.Custom(func(t *rapid.T) WorkspaceApiVersionSet_Spec {
+		var result WorkspaceApiVersionSet_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.Description = description.Draw(t, "Description")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.VersionHeaderName = ptrString.Draw(t, "VersionHeaderName")
+		result.VersionQueryName = ptrString.Draw(t, "VersionQueryName")
+		result.VersioningScheme = versioningScheme.Draw(t, "VersioningScheme")
+		return result
+	})
 
 	return workspaceApiVersionSet_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkspaceApiVersionSet_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceApiVersionSet_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["DisplayName"] = gen.PtrOf(gen.AlphaString())
-	gens["VersionHeaderName"] = gen.PtrOf(gen.AlphaString())
-	gens["VersionQueryName"] = gen.PtrOf(gen.AlphaString())
-	gens["VersioningScheme"] = gen.PtrOf(gen.OneConstOf(ApiVersionSetContractProperties_VersioningScheme_Header, ApiVersionSetContractProperties_VersioningScheme_Query, ApiVersionSetContractProperties_VersioningScheme_Segment))
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceApiVersionSet_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceApiVersionSet_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(WorkspaceApiVersionSetOperatorSpecGenerator())
 }

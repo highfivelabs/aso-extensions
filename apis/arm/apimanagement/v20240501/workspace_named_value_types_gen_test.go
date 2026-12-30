@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_WorkspaceNamedValue_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of WorkspaceNamedValue round trips to the hub storage version and back losslessly
 func Test_WorkspaceNamedValue_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_WorkspaceNamedValue_WhenConvertedToHub_RoundTripsWithoutLoss(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceNamedValue to hub returns original",
-		prop.ForAll(RunResourceConversionTestForWorkspaceNamedValue, WorkspaceNamedValueGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceNamedValueGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.WorkspaceNamedValue
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual WorkspaceNamedValue
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForWorkspaceNamedValue tests if a specific instance of WorkspaceNamedValue round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForWorkspaceNamedValue(subject WorkspaceNamedValue) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.WorkspaceNamedValue
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual WorkspaceNamedValue
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_WorkspaceNamedValue_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceNamedValue can be assigned to storage and back losslessly
 func Test_WorkspaceNamedValue_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_WorkspaceNamedValue_WhenPropertiesConverted_RoundTripsWithoutLoss(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceNamedValue to WorkspaceNamedValue via AssignProperties_To_WorkspaceNamedValue & AssignProperties_From_WorkspaceNamedValue returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceNamedValue, WorkspaceNamedValueGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceNamedValueGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceNamedValue tests if a specific instance of WorkspaceNamedValue can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceNamedValue(subject WorkspaceNamedValue) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceNamedValue
+		err := copied.AssignProperties_To_WorkspaceNamedValue(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceNamedValue
-	err := copied.AssignProperties_To_WorkspaceNamedValue(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceNamedValue
+		err = actual.AssignProperties_From_WorkspaceNamedValue(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceNamedValue
-	err = actual.AssignProperties_From_WorkspaceNamedValue(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceNamedValue_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_WorkspaceNamedValue_WhenSerializedToJson_DeserializesAsEqual(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceNamedValue via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceNamedValue, WorkspaceNamedValueGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceNamedValue)
 }
 
 // RunJSONSerializationTestForWorkspaceNamedValue runs a test to see if a specific instance of WorkspaceNamedValue round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceNamedValue(subject WorkspaceNamedValue) string {
+func RunJSONSerializationTestForWorkspaceNamedValue(t *rapid.T) {
+	subject := WorkspaceNamedValueGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceNamedValue
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,35 +122,34 @@ func RunJSONSerializationTestForWorkspaceNamedValue(subject WorkspaceNamedValue)
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceNamedValue instances for property testing - lazily instantiated by
 // WorkspaceNamedValueGenerator()
-var workspaceNamedValueGenerator gopter.Gen
+var workspaceNamedValueGenerator *rapid.Generator[WorkspaceNamedValue]
 
 // WorkspaceNamedValueGenerator returns a generator of WorkspaceNamedValue instances for property testing.
-func WorkspaceNamedValueGenerator() gopter.Gen {
+func WorkspaceNamedValueGenerator() *rapid.Generator[WorkspaceNamedValue] {
 	if workspaceNamedValueGenerator != nil {
 		return workspaceNamedValueGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForWorkspaceNamedValue(generators)
-	workspaceNamedValueGenerator = gen.Struct(reflect.TypeOf(WorkspaceNamedValue{}), generators)
+	spec := WorkspaceNamedValue_SpecGenerator()
+	status := WorkspaceNamedValue_STATUSGenerator()
+
+	workspaceNamedValueGenerator = rapid.Custom(func(t *rapid.T) WorkspaceNamedValue {
+		var result WorkspaceNamedValue
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return workspaceNamedValueGenerator
 }
 
-// AddRelatedPropertyGeneratorsForWorkspaceNamedValue is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceNamedValue(gens map[string]gopter.Gen) {
-	gens["Spec"] = WorkspaceNamedValue_SpecGenerator()
-	gens["Status"] = WorkspaceNamedValue_STATUSGenerator()
-}
-
+// Test_WorkspaceNamedValueOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceNamedValueOperatorSpec can be assigned to storage and back losslessly
 func Test_WorkspaceNamedValueOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -187,44 +157,34 @@ func Test_WorkspaceNamedValueOperatorSpec_WhenPropertiesConverted_RoundTripsWith
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceNamedValueOperatorSpec to WorkspaceNamedValueOperatorSpec via AssignProperties_To_WorkspaceNamedValueOperatorSpec & AssignProperties_From_WorkspaceNamedValueOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceNamedValueOperatorSpec, WorkspaceNamedValueOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceNamedValueOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceNamedValueOperatorSpec tests if a specific instance of WorkspaceNamedValueOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceNamedValueOperatorSpec(subject WorkspaceNamedValueOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceNamedValueOperatorSpec
+		err := copied.AssignProperties_To_WorkspaceNamedValueOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceNamedValueOperatorSpec
-	err := copied.AssignProperties_To_WorkspaceNamedValueOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceNamedValueOperatorSpec
+		err = actual.AssignProperties_From_WorkspaceNamedValueOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceNamedValueOperatorSpec
-	err = actual.AssignProperties_From_WorkspaceNamedValueOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceNamedValueOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -234,29 +194,23 @@ func Test_WorkspaceNamedValueOperatorSpec_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceNamedValueOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceNamedValueOperatorSpec, WorkspaceNamedValueOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceNamedValueOperatorSpec)
 }
 
 // RunJSONSerializationTestForWorkspaceNamedValueOperatorSpec runs a test to see if a specific instance of WorkspaceNamedValueOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceNamedValueOperatorSpec(subject WorkspaceNamedValueOperatorSpec) string {
+func RunJSONSerializationTestForWorkspaceNamedValueOperatorSpec(t *rapid.T) {
+	subject := WorkspaceNamedValueOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceNamedValueOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -265,28 +219,26 @@ func RunJSONSerializationTestForWorkspaceNamedValueOperatorSpec(subject Workspac
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceNamedValueOperatorSpec instances for property testing - lazily instantiated by
 // WorkspaceNamedValueOperatorSpecGenerator()
-var workspaceNamedValueOperatorSpecGenerator gopter.Gen
+var workspaceNamedValueOperatorSpecGenerator *rapid.Generator[WorkspaceNamedValueOperatorSpec]
 
 // WorkspaceNamedValueOperatorSpecGenerator returns a generator of WorkspaceNamedValueOperatorSpec instances for property testing.
-func WorkspaceNamedValueOperatorSpecGenerator() gopter.Gen {
+func WorkspaceNamedValueOperatorSpecGenerator() *rapid.Generator[WorkspaceNamedValueOperatorSpec] {
 	if workspaceNamedValueOperatorSpecGenerator != nil {
 		return workspaceNamedValueOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	workspaceNamedValueOperatorSpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceNamedValueOperatorSpec{}), generators)
+	workspaceNamedValueOperatorSpecGenerator = rapid.Just(WorkspaceNamedValueOperatorSpec{})
 
 	return workspaceNamedValueOperatorSpecGenerator
 }
 
+// Test_WorkspaceNamedValue_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceNamedValue_STATUS can be assigned to storage and back losslessly
 func Test_WorkspaceNamedValue_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -294,44 +246,34 @@ func Test_WorkspaceNamedValue_STATUS_WhenPropertiesConverted_RoundTripsWithoutLo
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceNamedValue_STATUS to WorkspaceNamedValue_STATUS via AssignProperties_To_WorkspaceNamedValue_STATUS & AssignProperties_From_WorkspaceNamedValue_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceNamedValue_STATUS, WorkspaceNamedValue_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceNamedValue_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceNamedValue_STATUS tests if a specific instance of WorkspaceNamedValue_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceNamedValue_STATUS(subject WorkspaceNamedValue_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceNamedValue_STATUS
+		err := copied.AssignProperties_To_WorkspaceNamedValue_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceNamedValue_STATUS
-	err := copied.AssignProperties_To_WorkspaceNamedValue_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceNamedValue_STATUS
+		err = actual.AssignProperties_From_WorkspaceNamedValue_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceNamedValue_STATUS
-	err = actual.AssignProperties_From_WorkspaceNamedValue_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceNamedValue_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -341,29 +283,23 @@ func Test_WorkspaceNamedValue_STATUS_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceNamedValue_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceNamedValue_STATUS, WorkspaceNamedValue_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceNamedValue_STATUS)
 }
 
 // RunJSONSerializationTestForWorkspaceNamedValue_STATUS runs a test to see if a specific instance of WorkspaceNamedValue_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceNamedValue_STATUS(subject WorkspaceNamedValue_STATUS) string {
+func RunJSONSerializationTestForWorkspaceNamedValue_STATUS(t *rapid.T) {
+	subject := WorkspaceNamedValue_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceNamedValue_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -372,55 +308,43 @@ func RunJSONSerializationTestForWorkspaceNamedValue_STATUS(subject WorkspaceName
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceNamedValue_STATUS instances for property testing - lazily instantiated by
 // WorkspaceNamedValue_STATUSGenerator()
-var workspaceNamedValue_STATUSGenerator gopter.Gen
+var workspaceNamedValue_STATUSGenerator *rapid.Generator[WorkspaceNamedValue_STATUS]
 
 // WorkspaceNamedValue_STATUSGenerator returns a generator of WorkspaceNamedValue_STATUS instances for property testing.
-// We first initialize workspaceNamedValue_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkspaceNamedValue_STATUSGenerator() gopter.Gen {
+func WorkspaceNamedValue_STATUSGenerator() *rapid.Generator[WorkspaceNamedValue_STATUS] {
 	if workspaceNamedValue_STATUSGenerator != nil {
 		return workspaceNamedValue_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceNamedValue_STATUS(generators)
-	workspaceNamedValue_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkspaceNamedValue_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	keyVault := rapid.Ptr(KeyVaultContractProperties_STATUSGenerator(), true)
+	secret := rapid.Ptr(rapid.Bool(), true)
+	tags := rapid.SliceOf(rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceNamedValue_STATUS(generators)
-	AddRelatedPropertyGeneratorsForWorkspaceNamedValue_STATUS(generators)
-	workspaceNamedValue_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkspaceNamedValue_STATUS{}), generators)
+	workspaceNamedValue_STATUSGenerator = rapid.Custom(func(t *rapid.T) WorkspaceNamedValue_STATUS {
+		var result WorkspaceNamedValue_STATUS
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.Id = ptrString.Draw(t, "Id")
+		result.KeyVault = keyVault.Draw(t, "KeyVault")
+		result.Name = ptrString.Draw(t, "Name")
+		result.ProvisioningState = ptrString.Draw(t, "ProvisioningState")
+		result.Secret = secret.Draw(t, "Secret")
+		result.Tags = tags.Draw(t, "Tags")
+		result.Type = ptrString.Draw(t, "Type")
+		result.Value = ptrString.Draw(t, "Value")
+		return result
+	})
 
 	return workspaceNamedValue_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForWorkspaceNamedValue_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceNamedValue_STATUS(gens map[string]gopter.Gen) {
-	gens["DisplayName"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.AlphaString())
-	gens["Secret"] = gen.PtrOf(gen.Bool())
-	gens["Tags"] = gen.SliceOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-	gens["Value"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceNamedValue_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceNamedValue_STATUS(gens map[string]gopter.Gen) {
-	gens["KeyVault"] = gen.PtrOf(KeyVaultContractProperties_STATUSGenerator())
-}
-
+// Test_WorkspaceNamedValue_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceNamedValue_Spec can be assigned to storage and back losslessly
 func Test_WorkspaceNamedValue_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -428,44 +352,34 @@ func Test_WorkspaceNamedValue_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceNamedValue_Spec to WorkspaceNamedValue_Spec via AssignProperties_To_WorkspaceNamedValue_Spec & AssignProperties_From_WorkspaceNamedValue_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceNamedValue_Spec, WorkspaceNamedValue_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceNamedValue_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceNamedValue_Spec tests if a specific instance of WorkspaceNamedValue_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceNamedValue_Spec(subject WorkspaceNamedValue_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceNamedValue_Spec
+		err := copied.AssignProperties_To_WorkspaceNamedValue_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceNamedValue_Spec
-	err := copied.AssignProperties_To_WorkspaceNamedValue_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceNamedValue_Spec
+		err = actual.AssignProperties_From_WorkspaceNamedValue_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceNamedValue_Spec
-	err = actual.AssignProperties_From_WorkspaceNamedValue_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceNamedValue_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -475,29 +389,23 @@ func Test_WorkspaceNamedValue_Spec_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceNamedValue_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceNamedValue_Spec, WorkspaceNamedValue_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceNamedValue_Spec)
 }
 
 // RunJSONSerializationTestForWorkspaceNamedValue_Spec runs a test to see if a specific instance of WorkspaceNamedValue_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceNamedValue_Spec(subject WorkspaceNamedValue_Spec) string {
+func RunJSONSerializationTestForWorkspaceNamedValue_Spec(t *rapid.T) {
+	subject := WorkspaceNamedValue_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceNamedValue_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -506,49 +414,38 @@ func RunJSONSerializationTestForWorkspaceNamedValue_Spec(subject WorkspaceNamedV
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceNamedValue_Spec instances for property testing - lazily instantiated by
 // WorkspaceNamedValue_SpecGenerator()
-var workspaceNamedValue_SpecGenerator gopter.Gen
+var workspaceNamedValue_SpecGenerator *rapid.Generator[WorkspaceNamedValue_Spec]
 
 // WorkspaceNamedValue_SpecGenerator returns a generator of WorkspaceNamedValue_Spec instances for property testing.
-// We first initialize workspaceNamedValue_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkspaceNamedValue_SpecGenerator() gopter.Gen {
+func WorkspaceNamedValue_SpecGenerator() *rapid.Generator[WorkspaceNamedValue_Spec] {
 	if workspaceNamedValue_SpecGenerator != nil {
 		return workspaceNamedValue_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceNamedValue_Spec(generators)
-	workspaceNamedValue_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceNamedValue_Spec{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	azureName := rapid.String()
+	keyVault := rapid.Ptr(KeyVaultContractCreatePropertiesGenerator(), true)
+	operatorSpec := rapid.Ptr(WorkspaceNamedValueOperatorSpecGenerator(), true)
+	secret := rapid.Ptr(rapid.Bool(), true)
+	tags := rapid.SliceOf(rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceNamedValue_Spec(generators)
-	AddRelatedPropertyGeneratorsForWorkspaceNamedValue_Spec(generators)
-	workspaceNamedValue_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceNamedValue_Spec{}), generators)
+	workspaceNamedValue_SpecGenerator = rapid.Custom(func(t *rapid.T) WorkspaceNamedValue_Spec {
+		var result WorkspaceNamedValue_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.KeyVault = keyVault.Draw(t, "KeyVault")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.Secret = secret.Draw(t, "Secret")
+		result.Tags = tags.Draw(t, "Tags")
+		result.Value = ptrString.Draw(t, "Value")
+		return result
+	})
 
 	return workspaceNamedValue_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkspaceNamedValue_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceNamedValue_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["DisplayName"] = gen.PtrOf(gen.AlphaString())
-	gens["Secret"] = gen.PtrOf(gen.Bool())
-	gens["Tags"] = gen.SliceOf(gen.AlphaString())
-	gens["Value"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceNamedValue_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceNamedValue_Spec(gens map[string]gopter.Gen) {
-	gens["KeyVault"] = gen.PtrOf(KeyVaultContractCreatePropertiesGenerator())
-	gens["OperatorSpec"] = gen.PtrOf(WorkspaceNamedValueOperatorSpecGenerator())
 }

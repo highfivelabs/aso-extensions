@@ -36,12 +36,12 @@ func (workspace *PlaywrightWorkspace_Spec) GetType() string {
 
 // Playwright workspace resource properties.
 type PlaywrightWorkspaceProperties struct {
-	// LocalAuth: Enables the workspace to use local authentication through service access tokens for operations.
+	// LocalAuth: Specifies whether service access tokens can be used to authenticate workspace operations.
 	LocalAuth *PlaywrightWorkspaceProperties_LocalAuth `json:"localAuth,omitempty"`
 
-	// RegionalAffinity: Controls the connection region for client workers to cloud-hosted browsers. When enabled, workers
-	// connect to browsers in the closest Azure region for lower latency. When disabled, workers connect to browsers in the
-	// Azure region where the workspace was created.
+	// RegionalAffinity: Specifies where client workers connect to cloud-hosted browsers. When Enabled, workers connect to
+	// browsers in the nearest Azure region to reduce latency. When Disabled, workers connect to browsers in the workspace's
+	// Azure region.
 	RegionalAffinity *PlaywrightWorkspaceProperties_RegionalAffinity `json:"regionalAffinity,omitempty"`
 }
 

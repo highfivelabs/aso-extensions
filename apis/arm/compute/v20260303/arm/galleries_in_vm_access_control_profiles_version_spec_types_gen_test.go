@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_AccessControlRules_WhenSerializedToJson_DeserializesAsEqual(t *testing
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AccessControlRules via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAccessControlRules, AccessControlRulesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAccessControlRules)
 }
 
 // RunJSONSerializationTestForAccessControlRules runs a test to see if a specific instance of AccessControlRules round trips to JSON and back losslessly
-func RunJSONSerializationTestForAccessControlRules(subject AccessControlRules) string {
+func RunJSONSerializationTestForAccessControlRules(t *rapid.T) {
+	subject := AccessControlRulesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AccessControlRules
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,34 +45,34 @@ func RunJSONSerializationTestForAccessControlRules(subject AccessControlRules) s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AccessControlRules instances for property testing - lazily instantiated by AccessControlRulesGenerator()
-var accessControlRulesGenerator gopter.Gen
+var accessControlRulesGenerator *rapid.Generator[AccessControlRules]
 
 // AccessControlRulesGenerator returns a generator of AccessControlRules instances for property testing.
-func AccessControlRulesGenerator() gopter.Gen {
+func AccessControlRulesGenerator() *rapid.Generator[AccessControlRules] {
 	if accessControlRulesGenerator != nil {
 		return accessControlRulesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForAccessControlRules(generators)
-	accessControlRulesGenerator = gen.Struct(reflect.TypeOf(AccessControlRules{}), generators)
+	identities := rapid.SliceOf(AccessControlRulesIdentityGenerator())
+	privileges := rapid.SliceOf(AccessControlRulesPrivilegeGenerator())
+	roleAssignments := rapid.SliceOf(AccessControlRulesRoleAssignmentGenerator())
+	roles := rapid.SliceOf(AccessControlRulesRoleGenerator())
+
+	accessControlRulesGenerator = rapid.Custom(func(t *rapid.T) AccessControlRules {
+		var result AccessControlRules
+		result.Identities = identities.Draw(t, "Identities")
+		result.Privileges = privileges.Draw(t, "Privileges")
+		result.RoleAssignments = roleAssignments.Draw(t, "RoleAssignments")
+		result.Roles = roles.Draw(t, "Roles")
+		return result
+	})
 
 	return accessControlRulesGenerator
-}
-
-// AddRelatedPropertyGeneratorsForAccessControlRules is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAccessControlRules(gens map[string]gopter.Gen) {
-	gens["Identities"] = gen.SliceOf(AccessControlRulesIdentityGenerator())
-	gens["Privileges"] = gen.SliceOf(AccessControlRulesPrivilegeGenerator())
-	gens["RoleAssignments"] = gen.SliceOf(AccessControlRulesRoleAssignmentGenerator())
-	gens["Roles"] = gen.SliceOf(AccessControlRulesRoleGenerator())
 }
 
 func Test_AccessControlRulesIdentity_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -92,29 +82,23 @@ func Test_AccessControlRulesIdentity_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AccessControlRulesIdentity via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAccessControlRulesIdentity, AccessControlRulesIdentityGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAccessControlRulesIdentity)
 }
 
 // RunJSONSerializationTestForAccessControlRulesIdentity runs a test to see if a specific instance of AccessControlRulesIdentity round trips to JSON and back losslessly
-func RunJSONSerializationTestForAccessControlRulesIdentity(subject AccessControlRulesIdentity) string {
+func RunJSONSerializationTestForAccessControlRulesIdentity(t *rapid.T) {
+	subject := AccessControlRulesIdentityGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AccessControlRulesIdentity
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -123,36 +107,33 @@ func RunJSONSerializationTestForAccessControlRulesIdentity(subject AccessControl
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AccessControlRulesIdentity instances for property testing - lazily instantiated by
 // AccessControlRulesIdentityGenerator()
-var accessControlRulesIdentityGenerator gopter.Gen
+var accessControlRulesIdentityGenerator *rapid.Generator[AccessControlRulesIdentity]
 
 // AccessControlRulesIdentityGenerator returns a generator of AccessControlRulesIdentity instances for property testing.
-func AccessControlRulesIdentityGenerator() gopter.Gen {
+func AccessControlRulesIdentityGenerator() *rapid.Generator[AccessControlRulesIdentity] {
 	if accessControlRulesIdentityGenerator != nil {
 		return accessControlRulesIdentityGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAccessControlRulesIdentity(generators)
-	accessControlRulesIdentityGenerator = gen.Struct(reflect.TypeOf(AccessControlRulesIdentity{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	accessControlRulesIdentityGenerator = rapid.Custom(func(t *rapid.T) AccessControlRulesIdentity {
+		var result AccessControlRulesIdentity
+		result.ExePath = ptrString.Draw(t, "ExePath")
+		result.GroupName = ptrString.Draw(t, "GroupName")
+		result.Name = ptrString.Draw(t, "Name")
+		result.ProcessName = ptrString.Draw(t, "ProcessName")
+		result.UserName = ptrString.Draw(t, "UserName")
+		return result
+	})
 
 	return accessControlRulesIdentityGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAccessControlRulesIdentity is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAccessControlRulesIdentity(gens map[string]gopter.Gen) {
-	gens["ExePath"] = gen.PtrOf(gen.AlphaString())
-	gens["GroupName"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["ProcessName"] = gen.PtrOf(gen.AlphaString())
-	gens["UserName"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_AccessControlRulesPrivilege_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -162,29 +143,23 @@ func Test_AccessControlRulesPrivilege_WhenSerializedToJson_DeserializesAsEqual(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AccessControlRulesPrivilege via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAccessControlRulesPrivilege, AccessControlRulesPrivilegeGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAccessControlRulesPrivilege)
 }
 
 // RunJSONSerializationTestForAccessControlRulesPrivilege runs a test to see if a specific instance of AccessControlRulesPrivilege round trips to JSON and back losslessly
-func RunJSONSerializationTestForAccessControlRulesPrivilege(subject AccessControlRulesPrivilege) string {
+func RunJSONSerializationTestForAccessControlRulesPrivilege(t *rapid.T) {
+	subject := AccessControlRulesPrivilegeGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AccessControlRulesPrivilege
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -193,36 +168,34 @@ func RunJSONSerializationTestForAccessControlRulesPrivilege(subject AccessContro
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AccessControlRulesPrivilege instances for property testing - lazily instantiated by
 // AccessControlRulesPrivilegeGenerator()
-var accessControlRulesPrivilegeGenerator gopter.Gen
+var accessControlRulesPrivilegeGenerator *rapid.Generator[AccessControlRulesPrivilege]
 
 // AccessControlRulesPrivilegeGenerator returns a generator of AccessControlRulesPrivilege instances for property testing.
-func AccessControlRulesPrivilegeGenerator() gopter.Gen {
+func AccessControlRulesPrivilegeGenerator() *rapid.Generator[AccessControlRulesPrivilege] {
 	if accessControlRulesPrivilegeGenerator != nil {
 		return accessControlRulesPrivilegeGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAccessControlRulesPrivilege(generators)
-	accessControlRulesPrivilegeGenerator = gen.Struct(reflect.TypeOf(AccessControlRulesPrivilege{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	queryParameters := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
+
+	accessControlRulesPrivilegeGenerator = rapid.Custom(func(t *rapid.T) AccessControlRulesPrivilege {
+		var result AccessControlRulesPrivilege
+		result.Name = ptrString.Draw(t, "Name")
+		result.Path = ptrString.Draw(t, "Path")
+		result.QueryParameters = queryParameters.Draw(t, "QueryParameters")
+		return result
+	})
 
 	return accessControlRulesPrivilegeGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAccessControlRulesPrivilege is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAccessControlRulesPrivilege(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Path"] = gen.PtrOf(gen.AlphaString())
-	gens["QueryParameters"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
 }
 
 func Test_AccessControlRulesRole_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -232,29 +205,23 @@ func Test_AccessControlRulesRole_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AccessControlRulesRole via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAccessControlRulesRole, AccessControlRulesRoleGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAccessControlRulesRole)
 }
 
 // RunJSONSerializationTestForAccessControlRulesRole runs a test to see if a specific instance of AccessControlRulesRole round trips to JSON and back losslessly
-func RunJSONSerializationTestForAccessControlRulesRole(subject AccessControlRulesRole) string {
+func RunJSONSerializationTestForAccessControlRulesRole(t *rapid.T) {
+	subject := AccessControlRulesRoleGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AccessControlRulesRole
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -263,33 +230,31 @@ func RunJSONSerializationTestForAccessControlRulesRole(subject AccessControlRule
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AccessControlRulesRole instances for property testing - lazily instantiated by
 // AccessControlRulesRoleGenerator()
-var accessControlRulesRoleGenerator gopter.Gen
+var accessControlRulesRoleGenerator *rapid.Generator[AccessControlRulesRole]
 
 // AccessControlRulesRoleGenerator returns a generator of AccessControlRulesRole instances for property testing.
-func AccessControlRulesRoleGenerator() gopter.Gen {
+func AccessControlRulesRoleGenerator() *rapid.Generator[AccessControlRulesRole] {
 	if accessControlRulesRoleGenerator != nil {
 		return accessControlRulesRoleGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAccessControlRulesRole(generators)
-	accessControlRulesRoleGenerator = gen.Struct(reflect.TypeOf(AccessControlRulesRole{}), generators)
+	name := rapid.Ptr(rapid.String(), true)
+	privileges := rapid.SliceOf(rapid.String())
+
+	accessControlRulesRoleGenerator = rapid.Custom(func(t *rapid.T) AccessControlRulesRole {
+		var result AccessControlRulesRole
+		result.Name = name.Draw(t, "Name")
+		result.Privileges = privileges.Draw(t, "Privileges")
+		return result
+	})
 
 	return accessControlRulesRoleGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAccessControlRulesRole is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAccessControlRulesRole(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Privileges"] = gen.SliceOf(gen.AlphaString())
 }
 
 func Test_AccessControlRulesRoleAssignment_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -299,29 +264,23 @@ func Test_AccessControlRulesRoleAssignment_WhenSerializedToJson_DeserializesAsEq
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AccessControlRulesRoleAssignment via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAccessControlRulesRoleAssignment, AccessControlRulesRoleAssignmentGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAccessControlRulesRoleAssignment)
 }
 
 // RunJSONSerializationTestForAccessControlRulesRoleAssignment runs a test to see if a specific instance of AccessControlRulesRoleAssignment round trips to JSON and back losslessly
-func RunJSONSerializationTestForAccessControlRulesRoleAssignment(subject AccessControlRulesRoleAssignment) string {
+func RunJSONSerializationTestForAccessControlRulesRoleAssignment(t *rapid.T) {
+	subject := AccessControlRulesRoleAssignmentGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AccessControlRulesRoleAssignment
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -330,33 +289,31 @@ func RunJSONSerializationTestForAccessControlRulesRoleAssignment(subject AccessC
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AccessControlRulesRoleAssignment instances for property testing - lazily instantiated by
 // AccessControlRulesRoleAssignmentGenerator()
-var accessControlRulesRoleAssignmentGenerator gopter.Gen
+var accessControlRulesRoleAssignmentGenerator *rapid.Generator[AccessControlRulesRoleAssignment]
 
 // AccessControlRulesRoleAssignmentGenerator returns a generator of AccessControlRulesRoleAssignment instances for property testing.
-func AccessControlRulesRoleAssignmentGenerator() gopter.Gen {
+func AccessControlRulesRoleAssignmentGenerator() *rapid.Generator[AccessControlRulesRoleAssignment] {
 	if accessControlRulesRoleAssignmentGenerator != nil {
 		return accessControlRulesRoleAssignmentGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAccessControlRulesRoleAssignment(generators)
-	accessControlRulesRoleAssignmentGenerator = gen.Struct(reflect.TypeOf(AccessControlRulesRoleAssignment{}), generators)
+	identities := rapid.SliceOf(rapid.String())
+	role := rapid.Ptr(rapid.String(), true)
+
+	accessControlRulesRoleAssignmentGenerator = rapid.Custom(func(t *rapid.T) AccessControlRulesRoleAssignment {
+		var result AccessControlRulesRoleAssignment
+		result.Identities = identities.Draw(t, "Identities")
+		result.Role = role.Draw(t, "Role")
+		return result
+	})
 
 	return accessControlRulesRoleAssignmentGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAccessControlRulesRoleAssignment is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAccessControlRulesRoleAssignment(gens map[string]gopter.Gen) {
-	gens["Identities"] = gen.SliceOf(gen.AlphaString())
-	gens["Role"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_AdditionalReplicaSet_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -366,29 +323,23 @@ func Test_AdditionalReplicaSet_WhenSerializedToJson_DeserializesAsEqual(t *testi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AdditionalReplicaSet via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAdditionalReplicaSet, AdditionalReplicaSetGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAdditionalReplicaSet)
 }
 
 // RunJSONSerializationTestForAdditionalReplicaSet runs a test to see if a specific instance of AdditionalReplicaSet round trips to JSON and back losslessly
-func RunJSONSerializationTestForAdditionalReplicaSet(subject AdditionalReplicaSet) string {
+func RunJSONSerializationTestForAdditionalReplicaSet(t *rapid.T) {
+	subject := AdditionalReplicaSetGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AdditionalReplicaSet
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -397,37 +348,31 @@ func RunJSONSerializationTestForAdditionalReplicaSet(subject AdditionalReplicaSe
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AdditionalReplicaSet instances for property testing - lazily instantiated by
 // AdditionalReplicaSetGenerator()
-var additionalReplicaSetGenerator gopter.Gen
+var additionalReplicaSetGenerator *rapid.Generator[AdditionalReplicaSet]
 
 // AdditionalReplicaSetGenerator returns a generator of AdditionalReplicaSet instances for property testing.
-func AdditionalReplicaSetGenerator() gopter.Gen {
+func AdditionalReplicaSetGenerator() *rapid.Generator[AdditionalReplicaSet] {
 	if additionalReplicaSetGenerator != nil {
 		return additionalReplicaSetGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAdditionalReplicaSet(generators)
-	additionalReplicaSetGenerator = gen.Struct(reflect.TypeOf(AdditionalReplicaSet{}), generators)
+	regionalReplicaCount := rapid.Ptr(rapid.Int(), true)
+	storageAccountType := rapid.Ptr(rapid.SampledFrom([]StorageAccountType{StorageAccountType_PremiumV2_LRS, StorageAccountType_Premium_LRS, StorageAccountType_Standard_LRS, StorageAccountType_Standard_ZRS}), true)
+
+	additionalReplicaSetGenerator = rapid.Custom(func(t *rapid.T) AdditionalReplicaSet {
+		var result AdditionalReplicaSet
+		result.RegionalReplicaCount = regionalReplicaCount.Draw(t, "RegionalReplicaCount")
+		result.StorageAccountType = storageAccountType.Draw(t, "StorageAccountType")
+		return result
+	})
 
 	return additionalReplicaSetGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAdditionalReplicaSet is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAdditionalReplicaSet(gens map[string]gopter.Gen) {
-	gens["RegionalReplicaCount"] = gen.PtrOf(gen.Int())
-	gens["StorageAccountType"] = gen.PtrOf(gen.OneConstOf(
-		StorageAccountType_PremiumV2_LRS,
-		StorageAccountType_Premium_LRS,
-		StorageAccountType_Standard_LRS,
-		StorageAccountType_Standard_ZRS))
 }
 
 func Test_DataDiskImageEncryption_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -437,29 +382,23 @@ func Test_DataDiskImageEncryption_WhenSerializedToJson_DeserializesAsEqual(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DataDiskImageEncryption via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDataDiskImageEncryption, DataDiskImageEncryptionGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDataDiskImageEncryption)
 }
 
 // RunJSONSerializationTestForDataDiskImageEncryption runs a test to see if a specific instance of DataDiskImageEncryption round trips to JSON and back losslessly
-func RunJSONSerializationTestForDataDiskImageEncryption(subject DataDiskImageEncryption) string {
+func RunJSONSerializationTestForDataDiskImageEncryption(t *rapid.T) {
+	subject := DataDiskImageEncryptionGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DataDiskImageEncryption
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -468,47 +407,33 @@ func RunJSONSerializationTestForDataDiskImageEncryption(subject DataDiskImageEnc
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DataDiskImageEncryption instances for property testing - lazily instantiated by
 // DataDiskImageEncryptionGenerator()
-var dataDiskImageEncryptionGenerator gopter.Gen
+var dataDiskImageEncryptionGenerator *rapid.Generator[DataDiskImageEncryption]
 
 // DataDiskImageEncryptionGenerator returns a generator of DataDiskImageEncryption instances for property testing.
-// We first initialize dataDiskImageEncryptionGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func DataDiskImageEncryptionGenerator() gopter.Gen {
+func DataDiskImageEncryptionGenerator() *rapid.Generator[DataDiskImageEncryption] {
 	if dataDiskImageEncryptionGenerator != nil {
 		return dataDiskImageEncryptionGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDataDiskImageEncryption(generators)
-	dataDiskImageEncryptionGenerator = gen.Struct(reflect.TypeOf(DataDiskImageEncryption{}), generators)
+	diskEncryptionSetId := rapid.Ptr(rapid.String(), true)
+	lun := rapid.Ptr(rapid.Int(), true)
+	securityProfile := rapid.Ptr(DataDiskImageSecurityProfileGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDataDiskImageEncryption(generators)
-	AddRelatedPropertyGeneratorsForDataDiskImageEncryption(generators)
-	dataDiskImageEncryptionGenerator = gen.Struct(reflect.TypeOf(DataDiskImageEncryption{}), generators)
+	dataDiskImageEncryptionGenerator = rapid.Custom(func(t *rapid.T) DataDiskImageEncryption {
+		var result DataDiskImageEncryption
+		result.DiskEncryptionSetId = diskEncryptionSetId.Draw(t, "DiskEncryptionSetId")
+		result.Lun = lun.Draw(t, "Lun")
+		result.SecurityProfile = securityProfile.Draw(t, "SecurityProfile")
+		return result
+	})
 
 	return dataDiskImageEncryptionGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDataDiskImageEncryption is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDataDiskImageEncryption(gens map[string]gopter.Gen) {
-	gens["DiskEncryptionSetId"] = gen.PtrOf(gen.AlphaString())
-	gens["Lun"] = gen.PtrOf(gen.Int())
-}
-
-// AddRelatedPropertyGeneratorsForDataDiskImageEncryption is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForDataDiskImageEncryption(gens map[string]gopter.Gen) {
-	gens["SecurityProfile"] = gen.PtrOf(DataDiskImageSecurityProfileGenerator())
 }
 
 func Test_DataDiskImageSecurityProfile_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -518,29 +443,23 @@ func Test_DataDiskImageSecurityProfile_WhenSerializedToJson_DeserializesAsEqual(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DataDiskImageSecurityProfile via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDataDiskImageSecurityProfile, DataDiskImageSecurityProfileGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDataDiskImageSecurityProfile)
 }
 
 // RunJSONSerializationTestForDataDiskImageSecurityProfile runs a test to see if a specific instance of DataDiskImageSecurityProfile round trips to JSON and back losslessly
-func RunJSONSerializationTestForDataDiskImageSecurityProfile(subject DataDiskImageSecurityProfile) string {
+func RunJSONSerializationTestForDataDiskImageSecurityProfile(t *rapid.T) {
+	subject := DataDiskImageSecurityProfileGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DataDiskImageSecurityProfile
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -549,38 +468,31 @@ func RunJSONSerializationTestForDataDiskImageSecurityProfile(subject DataDiskIma
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DataDiskImageSecurityProfile instances for property testing - lazily instantiated by
 // DataDiskImageSecurityProfileGenerator()
-var dataDiskImageSecurityProfileGenerator gopter.Gen
+var dataDiskImageSecurityProfileGenerator *rapid.Generator[DataDiskImageSecurityProfile]
 
 // DataDiskImageSecurityProfileGenerator returns a generator of DataDiskImageSecurityProfile instances for property testing.
-func DataDiskImageSecurityProfileGenerator() gopter.Gen {
+func DataDiskImageSecurityProfileGenerator() *rapid.Generator[DataDiskImageSecurityProfile] {
 	if dataDiskImageSecurityProfileGenerator != nil {
 		return dataDiskImageSecurityProfileGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDataDiskImageSecurityProfile(generators)
-	dataDiskImageSecurityProfileGenerator = gen.Struct(reflect.TypeOf(DataDiskImageSecurityProfile{}), generators)
+	confidentialVMEncryptionType := rapid.Ptr(rapid.SampledFrom([]ConfidentialVMEncryptionType{ConfidentialVMEncryptionType_DataDiskEncryptedWithCmk, ConfidentialVMEncryptionType_EncryptedVMGuestStateOnlyWithPmk, ConfidentialVMEncryptionType_EncryptedWithCmk, ConfidentialVMEncryptionType_EncryptedWithPmk, ConfidentialVMEncryptionType_NonPersistedTPM}), true)
+	secureVMDiskEncryptionSetId := rapid.Ptr(rapid.String(), true)
+
+	dataDiskImageSecurityProfileGenerator = rapid.Custom(func(t *rapid.T) DataDiskImageSecurityProfile {
+		var result DataDiskImageSecurityProfile
+		result.ConfidentialVMEncryptionType = confidentialVMEncryptionType.Draw(t, "ConfidentialVMEncryptionType")
+		result.SecureVMDiskEncryptionSetId = secureVMDiskEncryptionSetId.Draw(t, "SecureVMDiskEncryptionSetId")
+		return result
+	})
 
 	return dataDiskImageSecurityProfileGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDataDiskImageSecurityProfile is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDataDiskImageSecurityProfile(gens map[string]gopter.Gen) {
-	gens["ConfidentialVMEncryptionType"] = gen.PtrOf(gen.OneConstOf(
-		ConfidentialVMEncryptionType_DataDiskEncryptedWithCmk,
-		ConfidentialVMEncryptionType_EncryptedVMGuestStateOnlyWithPmk,
-		ConfidentialVMEncryptionType_EncryptedWithCmk,
-		ConfidentialVMEncryptionType_EncryptedWithPmk,
-		ConfidentialVMEncryptionType_NonPersistedTPM))
-	gens["SecureVMDiskEncryptionSetId"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_EncryptionImages_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -590,29 +502,23 @@ func Test_EncryptionImages_WhenSerializedToJson_DeserializesAsEqual(t *testing.T
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of EncryptionImages via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForEncryptionImages, EncryptionImagesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForEncryptionImages)
 }
 
 // RunJSONSerializationTestForEncryptionImages runs a test to see if a specific instance of EncryptionImages round trips to JSON and back losslessly
-func RunJSONSerializationTestForEncryptionImages(subject EncryptionImages) string {
+func RunJSONSerializationTestForEncryptionImages(t *rapid.T) {
+	subject := EncryptionImagesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual EncryptionImages
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -621,32 +527,30 @@ func RunJSONSerializationTestForEncryptionImages(subject EncryptionImages) strin
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of EncryptionImages instances for property testing - lazily instantiated by EncryptionImagesGenerator()
-var encryptionImagesGenerator gopter.Gen
+var encryptionImagesGenerator *rapid.Generator[EncryptionImages]
 
 // EncryptionImagesGenerator returns a generator of EncryptionImages instances for property testing.
-func EncryptionImagesGenerator() gopter.Gen {
+func EncryptionImagesGenerator() *rapid.Generator[EncryptionImages] {
 	if encryptionImagesGenerator != nil {
 		return encryptionImagesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForEncryptionImages(generators)
-	encryptionImagesGenerator = gen.Struct(reflect.TypeOf(EncryptionImages{}), generators)
+	dataDiskImages := rapid.SliceOf(DataDiskImageEncryptionGenerator())
+	osDiskImage := rapid.Ptr(OSDiskImageEncryptionGenerator(), true)
+
+	encryptionImagesGenerator = rapid.Custom(func(t *rapid.T) EncryptionImages {
+		var result EncryptionImages
+		result.DataDiskImages = dataDiskImages.Draw(t, "DataDiskImages")
+		result.OsDiskImage = osDiskImage.Draw(t, "OsDiskImage")
+		return result
+	})
 
 	return encryptionImagesGenerator
-}
-
-// AddRelatedPropertyGeneratorsForEncryptionImages is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForEncryptionImages(gens map[string]gopter.Gen) {
-	gens["DataDiskImages"] = gen.SliceOf(DataDiskImageEncryptionGenerator())
-	gens["OsDiskImage"] = gen.PtrOf(OSDiskImageEncryptionGenerator())
 }
 
 func Test_GalleriesInVMAccessControlProfilesVersion_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -656,29 +560,23 @@ func Test_GalleriesInVMAccessControlProfilesVersion_Spec_WhenSerializedToJson_De
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleriesInVMAccessControlProfilesVersion_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleriesInVMAccessControlProfilesVersion_Spec, GalleriesInVMAccessControlProfilesVersion_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleriesInVMAccessControlProfilesVersion_Spec)
 }
 
 // RunJSONSerializationTestForGalleriesInVMAccessControlProfilesVersion_Spec runs a test to see if a specific instance of GalleriesInVMAccessControlProfilesVersion_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleriesInVMAccessControlProfilesVersion_Spec(subject GalleriesInVMAccessControlProfilesVersion_Spec) string {
+func RunJSONSerializationTestForGalleriesInVMAccessControlProfilesVersion_Spec(t *rapid.T) {
+	subject := GalleriesInVMAccessControlProfilesVersion_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleriesInVMAccessControlProfilesVersion_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -687,50 +585,37 @@ func RunJSONSerializationTestForGalleriesInVMAccessControlProfilesVersion_Spec(s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleriesInVMAccessControlProfilesVersion_Spec instances for property testing - lazily instantiated by
 // GalleriesInVMAccessControlProfilesVersion_SpecGenerator()
-var galleriesInVMAccessControlProfilesVersion_SpecGenerator gopter.Gen
+var galleriesInVMAccessControlProfilesVersion_SpecGenerator *rapid.Generator[GalleriesInVMAccessControlProfilesVersion_Spec]
 
 // GalleriesInVMAccessControlProfilesVersion_SpecGenerator returns a generator of GalleriesInVMAccessControlProfilesVersion_Spec instances for property testing.
-// We first initialize galleriesInVMAccessControlProfilesVersion_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func GalleriesInVMAccessControlProfilesVersion_SpecGenerator() gopter.Gen {
+func GalleriesInVMAccessControlProfilesVersion_SpecGenerator() *rapid.Generator[GalleriesInVMAccessControlProfilesVersion_Spec] {
 	if galleriesInVMAccessControlProfilesVersion_SpecGenerator != nil {
 		return galleriesInVMAccessControlProfilesVersion_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleriesInVMAccessControlProfilesVersion_Spec(generators)
-	galleriesInVMAccessControlProfilesVersion_SpecGenerator = gen.Struct(reflect.TypeOf(GalleriesInVMAccessControlProfilesVersion_Spec{}), generators)
+	location := rapid.Ptr(rapid.String(), true)
+	name := rapid.String()
+	properties := rapid.Ptr(GalleryInVMAccessControlProfileVersionPropertiesGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleriesInVMAccessControlProfilesVersion_Spec(generators)
-	AddRelatedPropertyGeneratorsForGalleriesInVMAccessControlProfilesVersion_Spec(generators)
-	galleriesInVMAccessControlProfilesVersion_SpecGenerator = gen.Struct(reflect.TypeOf(GalleriesInVMAccessControlProfilesVersion_Spec{}), generators)
+	galleriesInVMAccessControlProfilesVersion_SpecGenerator = rapid.Custom(func(t *rapid.T) GalleriesInVMAccessControlProfilesVersion_Spec {
+		var result GalleriesInVMAccessControlProfilesVersion_Spec
+		result.Location = location.Draw(t, "Location")
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Tags = tags.Draw(t, "Tags")
+		return result
+	})
 
 	return galleriesInVMAccessControlProfilesVersion_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGalleriesInVMAccessControlProfilesVersion_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGalleriesInVMAccessControlProfilesVersion_Spec(gens map[string]gopter.Gen) {
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.AlphaString()
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForGalleriesInVMAccessControlProfilesVersion_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGalleriesInVMAccessControlProfilesVersion_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(GalleryInVMAccessControlProfileVersionPropertiesGenerator())
 }
 
 func Test_GalleryInVMAccessControlProfileVersionProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -740,29 +625,23 @@ func Test_GalleryInVMAccessControlProfileVersionProperties_WhenSerializedToJson_
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleryInVMAccessControlProfileVersionProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleryInVMAccessControlProfileVersionProperties, GalleryInVMAccessControlProfileVersionPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleryInVMAccessControlProfileVersionProperties)
 }
 
 // RunJSONSerializationTestForGalleryInVMAccessControlProfileVersionProperties runs a test to see if a specific instance of GalleryInVMAccessControlProfileVersionProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleryInVMAccessControlProfileVersionProperties(subject GalleryInVMAccessControlProfileVersionProperties) string {
+func RunJSONSerializationTestForGalleryInVMAccessControlProfileVersionProperties(t *rapid.T) {
+	subject := GalleryInVMAccessControlProfileVersionPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleryInVMAccessControlProfileVersionProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -771,49 +650,37 @@ func RunJSONSerializationTestForGalleryInVMAccessControlProfileVersionProperties
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleryInVMAccessControlProfileVersionProperties instances for property testing - lazily instantiated by
 // GalleryInVMAccessControlProfileVersionPropertiesGenerator()
-var galleryInVMAccessControlProfileVersionPropertiesGenerator gopter.Gen
+var galleryInVMAccessControlProfileVersionPropertiesGenerator *rapid.Generator[GalleryInVMAccessControlProfileVersionProperties]
 
 // GalleryInVMAccessControlProfileVersionPropertiesGenerator returns a generator of GalleryInVMAccessControlProfileVersionProperties instances for property testing.
-// We first initialize galleryInVMAccessControlProfileVersionPropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func GalleryInVMAccessControlProfileVersionPropertiesGenerator() gopter.Gen {
+func GalleryInVMAccessControlProfileVersionPropertiesGenerator() *rapid.Generator[GalleryInVMAccessControlProfileVersionProperties] {
 	if galleryInVMAccessControlProfileVersionPropertiesGenerator != nil {
 		return galleryInVMAccessControlProfileVersionPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryInVMAccessControlProfileVersionProperties(generators)
-	galleryInVMAccessControlProfileVersionPropertiesGenerator = gen.Struct(reflect.TypeOf(GalleryInVMAccessControlProfileVersionProperties{}), generators)
+	defaultAccess := rapid.Ptr(rapid.SampledFrom([]EndpointAccess{EndpointAccess_Allow, EndpointAccess_Deny}), true)
+	excludeFromLatest := rapid.Ptr(rapid.Bool(), true)
+	mode := rapid.Ptr(rapid.SampledFrom([]AccessControlRulesMode{AccessControlRulesMode_Audit, AccessControlRulesMode_Disabled, AccessControlRulesMode_Enforce}), true)
+	rules := rapid.Ptr(AccessControlRulesGenerator(), true)
+	targetLocations := rapid.SliceOf(TargetRegionGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryInVMAccessControlProfileVersionProperties(generators)
-	AddRelatedPropertyGeneratorsForGalleryInVMAccessControlProfileVersionProperties(generators)
-	galleryInVMAccessControlProfileVersionPropertiesGenerator = gen.Struct(reflect.TypeOf(GalleryInVMAccessControlProfileVersionProperties{}), generators)
+	galleryInVMAccessControlProfileVersionPropertiesGenerator = rapid.Custom(func(t *rapid.T) GalleryInVMAccessControlProfileVersionProperties {
+		var result GalleryInVMAccessControlProfileVersionProperties
+		result.DefaultAccess = defaultAccess.Draw(t, "DefaultAccess")
+		result.ExcludeFromLatest = excludeFromLatest.Draw(t, "ExcludeFromLatest")
+		result.Mode = mode.Draw(t, "Mode")
+		result.Rules = rules.Draw(t, "Rules")
+		result.TargetLocations = targetLocations.Draw(t, "TargetLocations")
+		return result
+	})
 
 	return galleryInVMAccessControlProfileVersionPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGalleryInVMAccessControlProfileVersionProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGalleryInVMAccessControlProfileVersionProperties(gens map[string]gopter.Gen) {
-	gens["DefaultAccess"] = gen.PtrOf(gen.OneConstOf(EndpointAccess_Allow, EndpointAccess_Deny))
-	gens["ExcludeFromLatest"] = gen.PtrOf(gen.Bool())
-	gens["Mode"] = gen.PtrOf(gen.OneConstOf(AccessControlRulesMode_Audit, AccessControlRulesMode_Disabled, AccessControlRulesMode_Enforce))
-}
-
-// AddRelatedPropertyGeneratorsForGalleryInVMAccessControlProfileVersionProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGalleryInVMAccessControlProfileVersionProperties(gens map[string]gopter.Gen) {
-	gens["Rules"] = gen.PtrOf(AccessControlRulesGenerator())
-	gens["TargetLocations"] = gen.SliceOf(TargetRegionGenerator())
 }
 
 func Test_OSDiskImageEncryption_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -823,29 +690,23 @@ func Test_OSDiskImageEncryption_WhenSerializedToJson_DeserializesAsEqual(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of OSDiskImageEncryption via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForOSDiskImageEncryption, OSDiskImageEncryptionGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForOSDiskImageEncryption)
 }
 
 // RunJSONSerializationTestForOSDiskImageEncryption runs a test to see if a specific instance of OSDiskImageEncryption round trips to JSON and back losslessly
-func RunJSONSerializationTestForOSDiskImageEncryption(subject OSDiskImageEncryption) string {
+func RunJSONSerializationTestForOSDiskImageEncryption(t *rapid.T) {
+	subject := OSDiskImageEncryptionGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual OSDiskImageEncryption
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -854,46 +715,31 @@ func RunJSONSerializationTestForOSDiskImageEncryption(subject OSDiskImageEncrypt
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of OSDiskImageEncryption instances for property testing - lazily instantiated by
 // OSDiskImageEncryptionGenerator()
-var osDiskImageEncryptionGenerator gopter.Gen
+var osDiskImageEncryptionGenerator *rapid.Generator[OSDiskImageEncryption]
 
 // OSDiskImageEncryptionGenerator returns a generator of OSDiskImageEncryption instances for property testing.
-// We first initialize osDiskImageEncryptionGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func OSDiskImageEncryptionGenerator() gopter.Gen {
+func OSDiskImageEncryptionGenerator() *rapid.Generator[OSDiskImageEncryption] {
 	if osDiskImageEncryptionGenerator != nil {
 		return osDiskImageEncryptionGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForOSDiskImageEncryption(generators)
-	osDiskImageEncryptionGenerator = gen.Struct(reflect.TypeOf(OSDiskImageEncryption{}), generators)
+	diskEncryptionSetId := rapid.Ptr(rapid.String(), true)
+	securityProfile := rapid.Ptr(OSDiskImageSecurityProfileGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForOSDiskImageEncryption(generators)
-	AddRelatedPropertyGeneratorsForOSDiskImageEncryption(generators)
-	osDiskImageEncryptionGenerator = gen.Struct(reflect.TypeOf(OSDiskImageEncryption{}), generators)
+	osDiskImageEncryptionGenerator = rapid.Custom(func(t *rapid.T) OSDiskImageEncryption {
+		var result OSDiskImageEncryption
+		result.DiskEncryptionSetId = diskEncryptionSetId.Draw(t, "DiskEncryptionSetId")
+		result.SecurityProfile = securityProfile.Draw(t, "SecurityProfile")
+		return result
+	})
 
 	return osDiskImageEncryptionGenerator
-}
-
-// AddIndependentPropertyGeneratorsForOSDiskImageEncryption is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForOSDiskImageEncryption(gens map[string]gopter.Gen) {
-	gens["DiskEncryptionSetId"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForOSDiskImageEncryption is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForOSDiskImageEncryption(gens map[string]gopter.Gen) {
-	gens["SecurityProfile"] = gen.PtrOf(OSDiskImageSecurityProfileGenerator())
 }
 
 func Test_OSDiskImageSecurityProfile_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -903,29 +749,23 @@ func Test_OSDiskImageSecurityProfile_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of OSDiskImageSecurityProfile via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForOSDiskImageSecurityProfile, OSDiskImageSecurityProfileGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForOSDiskImageSecurityProfile)
 }
 
 // RunJSONSerializationTestForOSDiskImageSecurityProfile runs a test to see if a specific instance of OSDiskImageSecurityProfile round trips to JSON and back losslessly
-func RunJSONSerializationTestForOSDiskImageSecurityProfile(subject OSDiskImageSecurityProfile) string {
+func RunJSONSerializationTestForOSDiskImageSecurityProfile(t *rapid.T) {
+	subject := OSDiskImageSecurityProfileGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual OSDiskImageSecurityProfile
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -934,38 +774,31 @@ func RunJSONSerializationTestForOSDiskImageSecurityProfile(subject OSDiskImageSe
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of OSDiskImageSecurityProfile instances for property testing - lazily instantiated by
 // OSDiskImageSecurityProfileGenerator()
-var osDiskImageSecurityProfileGenerator gopter.Gen
+var osDiskImageSecurityProfileGenerator *rapid.Generator[OSDiskImageSecurityProfile]
 
 // OSDiskImageSecurityProfileGenerator returns a generator of OSDiskImageSecurityProfile instances for property testing.
-func OSDiskImageSecurityProfileGenerator() gopter.Gen {
+func OSDiskImageSecurityProfileGenerator() *rapid.Generator[OSDiskImageSecurityProfile] {
 	if osDiskImageSecurityProfileGenerator != nil {
 		return osDiskImageSecurityProfileGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForOSDiskImageSecurityProfile(generators)
-	osDiskImageSecurityProfileGenerator = gen.Struct(reflect.TypeOf(OSDiskImageSecurityProfile{}), generators)
+	confidentialVMEncryptionType := rapid.Ptr(rapid.SampledFrom([]ConfidentialVMEncryptionType{ConfidentialVMEncryptionType_DataDiskEncryptedWithCmk, ConfidentialVMEncryptionType_EncryptedVMGuestStateOnlyWithPmk, ConfidentialVMEncryptionType_EncryptedWithCmk, ConfidentialVMEncryptionType_EncryptedWithPmk, ConfidentialVMEncryptionType_NonPersistedTPM}), true)
+	secureVMDiskEncryptionSetId := rapid.Ptr(rapid.String(), true)
+
+	osDiskImageSecurityProfileGenerator = rapid.Custom(func(t *rapid.T) OSDiskImageSecurityProfile {
+		var result OSDiskImageSecurityProfile
+		result.ConfidentialVMEncryptionType = confidentialVMEncryptionType.Draw(t, "ConfidentialVMEncryptionType")
+		result.SecureVMDiskEncryptionSetId = secureVMDiskEncryptionSetId.Draw(t, "SecureVMDiskEncryptionSetId")
+		return result
+	})
 
 	return osDiskImageSecurityProfileGenerator
-}
-
-// AddIndependentPropertyGeneratorsForOSDiskImageSecurityProfile is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForOSDiskImageSecurityProfile(gens map[string]gopter.Gen) {
-	gens["ConfidentialVMEncryptionType"] = gen.PtrOf(gen.OneConstOf(
-		ConfidentialVMEncryptionType_DataDiskEncryptedWithCmk,
-		ConfidentialVMEncryptionType_EncryptedVMGuestStateOnlyWithPmk,
-		ConfidentialVMEncryptionType_EncryptedWithCmk,
-		ConfidentialVMEncryptionType_EncryptedWithPmk,
-		ConfidentialVMEncryptionType_NonPersistedTPM))
-	gens["SecureVMDiskEncryptionSetId"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_TargetRegion_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -975,29 +808,23 @@ func Test_TargetRegion_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TargetRegion via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTargetRegion, TargetRegionGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTargetRegion)
 }
 
 // RunJSONSerializationTestForTargetRegion runs a test to see if a specific instance of TargetRegion round trips to JSON and back losslessly
-func RunJSONSerializationTestForTargetRegion(subject TargetRegion) string {
+func RunJSONSerializationTestForTargetRegion(t *rapid.T) {
+	subject := TargetRegionGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TargetRegion
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1006,51 +833,36 @@ func RunJSONSerializationTestForTargetRegion(subject TargetRegion) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TargetRegion instances for property testing - lazily instantiated by TargetRegionGenerator()
-var targetRegionGenerator gopter.Gen
+var targetRegionGenerator *rapid.Generator[TargetRegion]
 
 // TargetRegionGenerator returns a generator of TargetRegion instances for property testing.
-// We first initialize targetRegionGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func TargetRegionGenerator() gopter.Gen {
+func TargetRegionGenerator() *rapid.Generator[TargetRegion] {
 	if targetRegionGenerator != nil {
 		return targetRegionGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTargetRegion(generators)
-	targetRegionGenerator = gen.Struct(reflect.TypeOf(TargetRegion{}), generators)
+	additionalReplicaSets := rapid.SliceOf(AdditionalReplicaSetGenerator())
+	encryption := rapid.Ptr(EncryptionImagesGenerator(), true)
+	excludeFromLatest := rapid.Ptr(rapid.Bool(), true)
+	name := rapid.Ptr(rapid.String(), true)
+	regionalReplicaCount := rapid.Ptr(rapid.Int(), true)
+	storageAccountType := rapid.Ptr(rapid.SampledFrom([]StorageAccountType{StorageAccountType_PremiumV2_LRS, StorageAccountType_Premium_LRS, StorageAccountType_Standard_LRS, StorageAccountType_Standard_ZRS}), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTargetRegion(generators)
-	AddRelatedPropertyGeneratorsForTargetRegion(generators)
-	targetRegionGenerator = gen.Struct(reflect.TypeOf(TargetRegion{}), generators)
+	targetRegionGenerator = rapid.Custom(func(t *rapid.T) TargetRegion {
+		var result TargetRegion
+		result.AdditionalReplicaSets = additionalReplicaSets.Draw(t, "AdditionalReplicaSets")
+		result.Encryption = encryption.Draw(t, "Encryption")
+		result.ExcludeFromLatest = excludeFromLatest.Draw(t, "ExcludeFromLatest")
+		result.Name = name.Draw(t, "Name")
+		result.RegionalReplicaCount = regionalReplicaCount.Draw(t, "RegionalReplicaCount")
+		result.StorageAccountType = storageAccountType.Draw(t, "StorageAccountType")
+		return result
+	})
 
 	return targetRegionGenerator
-}
-
-// AddIndependentPropertyGeneratorsForTargetRegion is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForTargetRegion(gens map[string]gopter.Gen) {
-	gens["ExcludeFromLatest"] = gen.PtrOf(gen.Bool())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["RegionalReplicaCount"] = gen.PtrOf(gen.Int())
-	gens["StorageAccountType"] = gen.PtrOf(gen.OneConstOf(
-		StorageAccountType_PremiumV2_LRS,
-		StorageAccountType_Premium_LRS,
-		StorageAccountType_Standard_LRS,
-		StorageAccountType_Standard_ZRS))
-}
-
-// AddRelatedPropertyGeneratorsForTargetRegion is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForTargetRegion(gens map[string]gopter.Gen) {
-	gens["AdditionalReplicaSets"] = gen.SliceOf(AdditionalReplicaSetGenerator())
-	gens["Encryption"] = gen.PtrOf(EncryptionImagesGenerator())
 }

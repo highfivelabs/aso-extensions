@@ -9,44 +9,34 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
-func Test_WorkloadSpace_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+func Test_SystemAssignedServiceIdentity_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 	t.Parallel()
 
 	if testing.Short() {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkloadSpace_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkloadSpace_Spec, WorkloadSpace_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSystemAssignedServiceIdentity)
 }
 
-// RunJSONSerializationTestForWorkloadSpace_Spec runs a test to see if a specific instance of WorkloadSpace_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkloadSpace_Spec(subject WorkloadSpace_Spec) string {
+// RunJSONSerializationTestForSystemAssignedServiceIdentity runs a test to see if a specific instance of SystemAssignedServiceIdentity round trips to JSON and back losslessly
+func RunJSONSerializationTestForSystemAssignedServiceIdentity(t *rapid.T) {
+	subject := SystemAssignedServiceIdentityGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
-	var actual WorkloadSpace_Spec
+	var actual SystemAssignedServiceIdentity
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,33 +45,91 @@ func RunJSONSerializationTestForWorkloadSpace_Spec(subject WorkloadSpace_Spec) s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
+	}
+}
+
+// Generator of SystemAssignedServiceIdentity instances for property testing - lazily instantiated by
+// SystemAssignedServiceIdentityGenerator()
+var systemAssignedServiceIdentityGenerator *rapid.Generator[SystemAssignedServiceIdentity]
+
+// SystemAssignedServiceIdentityGenerator returns a generator of SystemAssignedServiceIdentity instances for property testing.
+func SystemAssignedServiceIdentityGenerator() *rapid.Generator[SystemAssignedServiceIdentity] {
+	if systemAssignedServiceIdentityGenerator != nil {
+		return systemAssignedServiceIdentityGenerator
 	}
 
-	return ""
+	typeVar := rapid.Ptr(rapid.SampledFrom([]SystemAssignedServiceIdentityType{SystemAssignedServiceIdentityType_None, SystemAssignedServiceIdentityType_SystemAssigned}), true)
+
+	systemAssignedServiceIdentityGenerator = rapid.Custom(func(t *rapid.T) SystemAssignedServiceIdentity {
+		var result SystemAssignedServiceIdentity
+		result.Type = typeVar.Draw(t, "Type")
+		return result
+	})
+
+	return systemAssignedServiceIdentityGenerator
+}
+
+func Test_WorkloadSpace_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForWorkloadSpace_Spec)
+}
+
+// RunJSONSerializationTestForWorkloadSpace_Spec runs a test to see if a specific instance of WorkloadSpace_Spec round trips to JSON and back losslessly
+func RunJSONSerializationTestForWorkloadSpace_Spec(t *rapid.T) {
+	subject := WorkloadSpace_SpecGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual WorkloadSpace_Spec
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
 }
 
 // Generator of WorkloadSpace_Spec instances for property testing - lazily instantiated by WorkloadSpace_SpecGenerator()
-var workloadSpace_SpecGenerator gopter.Gen
+var workloadSpace_SpecGenerator *rapid.Generator[WorkloadSpace_Spec]
 
 // WorkloadSpace_SpecGenerator returns a generator of WorkloadSpace_Spec instances for property testing.
-func WorkloadSpace_SpecGenerator() gopter.Gen {
+func WorkloadSpace_SpecGenerator() *rapid.Generator[WorkloadSpace_Spec] {
 	if workloadSpace_SpecGenerator != nil {
 		return workloadSpace_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkloadSpace_Spec(generators)
-	workloadSpace_SpecGenerator = gen.Struct(reflect.TypeOf(WorkloadSpace_Spec{}), generators)
+	identity := rapid.Ptr(SystemAssignedServiceIdentityGenerator(), true)
+	location := rapid.Ptr(rapid.String(), true)
+	name := rapid.String()
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
+
+	workloadSpace_SpecGenerator = rapid.Custom(func(t *rapid.T) WorkloadSpace_Spec {
+		var result WorkloadSpace_Spec
+		result.Identity = identity.Draw(t, "Identity")
+		result.Location = location.Draw(t, "Location")
+		result.Name = name.Draw(t, "Name")
+		result.Tags = tags.Draw(t, "Tags")
+		return result
+	})
 
 	return workloadSpace_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkloadSpace_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkloadSpace_Spec(gens map[string]gopter.Gen) {
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.AlphaString()
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
 }

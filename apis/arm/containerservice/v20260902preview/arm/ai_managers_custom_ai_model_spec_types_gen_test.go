@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_AiManagersCustomAIModel_Spec_WhenSerializedToJson_DeserializesAsEqual(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiManagersCustomAIModel_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiManagersCustomAIModel_Spec, AiManagersCustomAIModel_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiManagersCustomAIModel_Spec)
 }
 
 // RunJSONSerializationTestForAiManagersCustomAIModel_Spec runs a test to see if a specific instance of AiManagersCustomAIModel_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiManagersCustomAIModel_Spec(subject AiManagersCustomAIModel_Spec) string {
+func RunJSONSerializationTestForAiManagersCustomAIModel_Spec(t *rapid.T) {
+	subject := AiManagersCustomAIModel_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiManagersCustomAIModel_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,46 +45,31 @@ func RunJSONSerializationTestForAiManagersCustomAIModel_Spec(subject AiManagersC
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiManagersCustomAIModel_Spec instances for property testing - lazily instantiated by
 // AiManagersCustomAIModel_SpecGenerator()
-var aiManagersCustomAIModel_SpecGenerator gopter.Gen
+var aiManagersCustomAIModel_SpecGenerator *rapid.Generator[AiManagersCustomAIModel_Spec]
 
 // AiManagersCustomAIModel_SpecGenerator returns a generator of AiManagersCustomAIModel_Spec instances for property testing.
-// We first initialize aiManagersCustomAIModel_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func AiManagersCustomAIModel_SpecGenerator() gopter.Gen {
+func AiManagersCustomAIModel_SpecGenerator() *rapid.Generator[AiManagersCustomAIModel_Spec] {
 	if aiManagersCustomAIModel_SpecGenerator != nil {
 		return aiManagersCustomAIModel_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiManagersCustomAIModel_Spec(generators)
-	aiManagersCustomAIModel_SpecGenerator = gen.Struct(reflect.TypeOf(AiManagersCustomAIModel_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(CustomAIModelPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiManagersCustomAIModel_Spec(generators)
-	AddRelatedPropertyGeneratorsForAiManagersCustomAIModel_Spec(generators)
-	aiManagersCustomAIModel_SpecGenerator = gen.Struct(reflect.TypeOf(AiManagersCustomAIModel_Spec{}), generators)
+	aiManagersCustomAIModel_SpecGenerator = rapid.Custom(func(t *rapid.T) AiManagersCustomAIModel_Spec {
+		var result AiManagersCustomAIModel_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return aiManagersCustomAIModel_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAiManagersCustomAIModel_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiManagersCustomAIModel_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForAiManagersCustomAIModel_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAiManagersCustomAIModel_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(CustomAIModelPropertiesGenerator())
 }
 
 func Test_BaseModelReference_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -104,29 +79,23 @@ func Test_BaseModelReference_WhenSerializedToJson_DeserializesAsEqual(t *testing
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of BaseModelReference via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForBaseModelReference, BaseModelReferenceGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForBaseModelReference)
 }
 
 // RunJSONSerializationTestForBaseModelReference runs a test to see if a specific instance of BaseModelReference round trips to JSON and back losslessly
-func RunJSONSerializationTestForBaseModelReference(subject BaseModelReference) string {
+func RunJSONSerializationTestForBaseModelReference(t *rapid.T) {
+	subject := BaseModelReferenceGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual BaseModelReference
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -135,32 +104,30 @@ func RunJSONSerializationTestForBaseModelReference(subject BaseModelReference) s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of BaseModelReference instances for property testing - lazily instantiated by BaseModelReferenceGenerator()
-var baseModelReferenceGenerator gopter.Gen
+var baseModelReferenceGenerator *rapid.Generator[BaseModelReference]
 
 // BaseModelReferenceGenerator returns a generator of BaseModelReference instances for property testing.
-func BaseModelReferenceGenerator() gopter.Gen {
+func BaseModelReferenceGenerator() *rapid.Generator[BaseModelReference] {
 	if baseModelReferenceGenerator != nil {
 		return baseModelReferenceGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForBaseModelReference(generators)
-	baseModelReferenceGenerator = gen.Struct(reflect.TypeOf(BaseModelReference{}), generators)
+	id := rapid.Ptr(rapid.String(), true)
+	totalWeightSizeBytes := rapid.Ptr(rapid.Int(), true)
+
+	baseModelReferenceGenerator = rapid.Custom(func(t *rapid.T) BaseModelReference {
+		var result BaseModelReference
+		result.Id = id.Draw(t, "Id")
+		result.TotalWeightSizeBytes = totalWeightSizeBytes.Draw(t, "TotalWeightSizeBytes")
+		return result
+	})
 
 	return baseModelReferenceGenerator
-}
-
-// AddIndependentPropertyGeneratorsForBaseModelReference is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForBaseModelReference(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["TotalWeightSizeBytes"] = gen.PtrOf(gen.Int())
 }
 
 func Test_CustomAIModelProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -170,29 +137,23 @@ func Test_CustomAIModelProperties_WhenSerializedToJson_DeserializesAsEqual(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of CustomAIModelProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForCustomAIModelProperties, CustomAIModelPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForCustomAIModelProperties)
 }
 
 // RunJSONSerializationTestForCustomAIModelProperties runs a test to see if a specific instance of CustomAIModelProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForCustomAIModelProperties(subject CustomAIModelProperties) string {
+func RunJSONSerializationTestForCustomAIModelProperties(t *rapid.T) {
+	subject := CustomAIModelPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual CustomAIModelProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -201,46 +162,31 @@ func RunJSONSerializationTestForCustomAIModelProperties(subject CustomAIModelPro
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of CustomAIModelProperties instances for property testing - lazily instantiated by
 // CustomAIModelPropertiesGenerator()
-var customAIModelPropertiesGenerator gopter.Gen
+var customAIModelPropertiesGenerator *rapid.Generator[CustomAIModelProperties]
 
 // CustomAIModelPropertiesGenerator returns a generator of CustomAIModelProperties instances for property testing.
-// We first initialize customAIModelPropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func CustomAIModelPropertiesGenerator() gopter.Gen {
+func CustomAIModelPropertiesGenerator() *rapid.Generator[CustomAIModelProperties] {
 	if customAIModelPropertiesGenerator != nil {
 		return customAIModelPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForCustomAIModelProperties(generators)
-	customAIModelPropertiesGenerator = gen.Struct(reflect.TypeOf(CustomAIModelProperties{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	baseModel := rapid.Ptr(BaseModelReferenceGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForCustomAIModelProperties(generators)
-	AddRelatedPropertyGeneratorsForCustomAIModelProperties(generators)
-	customAIModelPropertiesGenerator = gen.Struct(reflect.TypeOf(CustomAIModelProperties{}), generators)
+	customAIModelPropertiesGenerator = rapid.Custom(func(t *rapid.T) CustomAIModelProperties {
+		var result CustomAIModelProperties
+		result.BaseModel = baseModel.Draw(t, "BaseModel")
+		result.Description = ptrString.Draw(t, "Description")
+		result.ModelId = ptrString.Draw(t, "ModelId")
+		result.ModelSourceResourceId = ptrString.Draw(t, "ModelSourceResourceId")
+		return result
+	})
 
 	return customAIModelPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForCustomAIModelProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForCustomAIModelProperties(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["ModelId"] = gen.PtrOf(gen.AlphaString())
-	gens["ModelSourceResourceId"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForCustomAIModelProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForCustomAIModelProperties(gens map[string]gopter.Gen) {
-	gens["BaseModel"] = gen.PtrOf(BaseModelReferenceGenerator())
 }

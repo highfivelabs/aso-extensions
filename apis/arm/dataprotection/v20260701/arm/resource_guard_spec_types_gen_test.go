@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ResourceGuardSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ResourceGuardSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForResourceGuardSpec, ResourceGuardSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForResourceGuardSpec)
 }
 
 // RunJSONSerializationTestForResourceGuardSpec runs a test to see if a specific instance of ResourceGuardSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForResourceGuardSpec(subject ResourceGuardSpec) string {
+func RunJSONSerializationTestForResourceGuardSpec(t *rapid.T) {
+	subject := ResourceGuardSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ResourceGuardSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,31 +45,28 @@ func RunJSONSerializationTestForResourceGuardSpec(subject ResourceGuardSpec) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ResourceGuardSpec instances for property testing - lazily instantiated by ResourceGuardSpecGenerator()
-var resourceGuardSpecGenerator gopter.Gen
+var resourceGuardSpecGenerator *rapid.Generator[ResourceGuardSpec]
 
 // ResourceGuardSpecGenerator returns a generator of ResourceGuardSpec instances for property testing.
-func ResourceGuardSpecGenerator() gopter.Gen {
+func ResourceGuardSpecGenerator() *rapid.Generator[ResourceGuardSpec] {
 	if resourceGuardSpecGenerator != nil {
 		return resourceGuardSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForResourceGuardSpec(generators)
-	resourceGuardSpecGenerator = gen.Struct(reflect.TypeOf(ResourceGuardSpec{}), generators)
+	vaultCriticalOperationExclusionList := rapid.SliceOf(rapid.String())
+
+	resourceGuardSpecGenerator = rapid.Custom(func(t *rapid.T) ResourceGuardSpec {
+		var result ResourceGuardSpec
+		result.VaultCriticalOperationExclusionList = vaultCriticalOperationExclusionList.Draw(t, "VaultCriticalOperationExclusionList")
+		return result
+	})
 
 	return resourceGuardSpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForResourceGuardSpec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForResourceGuardSpec(gens map[string]gopter.Gen) {
-	gens["VaultCriticalOperationExclusionList"] = gen.SliceOf(gen.AlphaString())
 }
 
 func Test_ResourceGuard_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -89,29 +76,23 @@ func Test_ResourceGuard_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ResourceGuard_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForResourceGuard_Spec, ResourceGuard_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForResourceGuard_Spec)
 }
 
 // RunJSONSerializationTestForResourceGuard_Spec runs a test to see if a specific instance of ResourceGuard_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForResourceGuard_Spec(subject ResourceGuard_Spec) string {
+func RunJSONSerializationTestForResourceGuard_Spec(t *rapid.T) {
+	subject := ResourceGuard_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ResourceGuard_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -120,48 +101,35 @@ func RunJSONSerializationTestForResourceGuard_Spec(subject ResourceGuard_Spec) s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ResourceGuard_Spec instances for property testing - lazily instantiated by ResourceGuard_SpecGenerator()
-var resourceGuard_SpecGenerator gopter.Gen
+var resourceGuard_SpecGenerator *rapid.Generator[ResourceGuard_Spec]
 
 // ResourceGuard_SpecGenerator returns a generator of ResourceGuard_Spec instances for property testing.
-// We first initialize resourceGuard_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ResourceGuard_SpecGenerator() gopter.Gen {
+func ResourceGuard_SpecGenerator() *rapid.Generator[ResourceGuard_Spec] {
 	if resourceGuard_SpecGenerator != nil {
 		return resourceGuard_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForResourceGuard_Spec(generators)
-	resourceGuard_SpecGenerator = gen.Struct(reflect.TypeOf(ResourceGuard_Spec{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	name := rapid.String()
+	properties := rapid.Ptr(ResourceGuardSpecGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForResourceGuard_Spec(generators)
-	AddRelatedPropertyGeneratorsForResourceGuard_Spec(generators)
-	resourceGuard_SpecGenerator = gen.Struct(reflect.TypeOf(ResourceGuard_Spec{}), generators)
+	resourceGuard_SpecGenerator = rapid.Custom(func(t *rapid.T) ResourceGuard_Spec {
+		var result ResourceGuard_Spec
+		result.ETag = ptrString.Draw(t, "ETag")
+		result.Location = ptrString.Draw(t, "Location")
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Tags = tags.Draw(t, "Tags")
+		return result
+	})
 
 	return resourceGuard_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForResourceGuard_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForResourceGuard_Spec(gens map[string]gopter.Gen) {
-	gens["ETag"] = gen.PtrOf(gen.AlphaString())
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.AlphaString()
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForResourceGuard_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForResourceGuard_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(ResourceGuardSpecGenerator())
 }

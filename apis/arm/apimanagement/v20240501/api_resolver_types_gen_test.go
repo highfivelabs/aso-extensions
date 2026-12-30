@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_ApiResolver_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of ApiResolver round trips to the hub storage version and back losslessly
 func Test_ApiResolver_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_ApiResolver_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ApiResolver to hub returns original",
-		prop.ForAll(RunResourceConversionTestForApiResolver, ApiResolverGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ApiResolverGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.ApiResolver
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual ApiResolver
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForApiResolver tests if a specific instance of ApiResolver round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForApiResolver(subject ApiResolver) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.ApiResolver
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual ApiResolver
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_ApiResolver_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ApiResolver can be assigned to storage and back losslessly
 func Test_ApiResolver_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_ApiResolver_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ApiResolver to ApiResolver via AssignProperties_To_ApiResolver & AssignProperties_From_ApiResolver returns original",
-		prop.ForAll(RunPropertyAssignmentTestForApiResolver, ApiResolverGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ApiResolverGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForApiResolver tests if a specific instance of ApiResolver can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForApiResolver(subject ApiResolver) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ApiResolver
+		err := copied.AssignProperties_To_ApiResolver(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ApiResolver
-	err := copied.AssignProperties_To_ApiResolver(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ApiResolver
+		err = actual.AssignProperties_From_ApiResolver(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ApiResolver
-	err = actual.AssignProperties_From_ApiResolver(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ApiResolver_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_ApiResolver_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiResolver via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiResolver, ApiResolverGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiResolver)
 }
 
 // RunJSONSerializationTestForApiResolver runs a test to see if a specific instance of ApiResolver round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiResolver(subject ApiResolver) string {
+func RunJSONSerializationTestForApiResolver(t *rapid.T) {
+	subject := ApiResolverGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiResolver
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,34 +122,33 @@ func RunJSONSerializationTestForApiResolver(subject ApiResolver) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiResolver instances for property testing - lazily instantiated by ApiResolverGenerator()
-var apiResolverGenerator gopter.Gen
+var apiResolverGenerator *rapid.Generator[ApiResolver]
 
 // ApiResolverGenerator returns a generator of ApiResolver instances for property testing.
-func ApiResolverGenerator() gopter.Gen {
+func ApiResolverGenerator() *rapid.Generator[ApiResolver] {
 	if apiResolverGenerator != nil {
 		return apiResolverGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForApiResolver(generators)
-	apiResolverGenerator = gen.Struct(reflect.TypeOf(ApiResolver{}), generators)
+	spec := ApiResolver_SpecGenerator()
+	status := ApiResolver_STATUSGenerator()
+
+	apiResolverGenerator = rapid.Custom(func(t *rapid.T) ApiResolver {
+		var result ApiResolver
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return apiResolverGenerator
 }
 
-// AddRelatedPropertyGeneratorsForApiResolver is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForApiResolver(gens map[string]gopter.Gen) {
-	gens["Spec"] = ApiResolver_SpecGenerator()
-	gens["Status"] = ApiResolver_STATUSGenerator()
-}
-
+// Test_ApiResolverOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ApiResolverOperatorSpec can be assigned to storage and back losslessly
 func Test_ApiResolverOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -186,44 +156,34 @@ func Test_ApiResolverOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ApiResolverOperatorSpec to ApiResolverOperatorSpec via AssignProperties_To_ApiResolverOperatorSpec & AssignProperties_From_ApiResolverOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForApiResolverOperatorSpec, ApiResolverOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ApiResolverOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForApiResolverOperatorSpec tests if a specific instance of ApiResolverOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForApiResolverOperatorSpec(subject ApiResolverOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ApiResolverOperatorSpec
+		err := copied.AssignProperties_To_ApiResolverOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ApiResolverOperatorSpec
-	err := copied.AssignProperties_To_ApiResolverOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ApiResolverOperatorSpec
+		err = actual.AssignProperties_From_ApiResolverOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ApiResolverOperatorSpec
-	err = actual.AssignProperties_From_ApiResolverOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ApiResolverOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -233,29 +193,23 @@ func Test_ApiResolverOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiResolverOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiResolverOperatorSpec, ApiResolverOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiResolverOperatorSpec)
 }
 
 // RunJSONSerializationTestForApiResolverOperatorSpec runs a test to see if a specific instance of ApiResolverOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiResolverOperatorSpec(subject ApiResolverOperatorSpec) string {
+func RunJSONSerializationTestForApiResolverOperatorSpec(t *rapid.T) {
+	subject := ApiResolverOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiResolverOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -264,28 +218,26 @@ func RunJSONSerializationTestForApiResolverOperatorSpec(subject ApiResolverOpera
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiResolverOperatorSpec instances for property testing - lazily instantiated by
 // ApiResolverOperatorSpecGenerator()
-var apiResolverOperatorSpecGenerator gopter.Gen
+var apiResolverOperatorSpecGenerator *rapid.Generator[ApiResolverOperatorSpec]
 
 // ApiResolverOperatorSpecGenerator returns a generator of ApiResolverOperatorSpec instances for property testing.
-func ApiResolverOperatorSpecGenerator() gopter.Gen {
+func ApiResolverOperatorSpecGenerator() *rapid.Generator[ApiResolverOperatorSpec] {
 	if apiResolverOperatorSpecGenerator != nil {
 		return apiResolverOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	apiResolverOperatorSpecGenerator = gen.Struct(reflect.TypeOf(ApiResolverOperatorSpec{}), generators)
+	apiResolverOperatorSpecGenerator = rapid.Just(ApiResolverOperatorSpec{})
 
 	return apiResolverOperatorSpecGenerator
 }
 
+// Test_ApiResolver_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ApiResolver_STATUS can be assigned to storage and back losslessly
 func Test_ApiResolver_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -293,44 +245,34 @@ func Test_ApiResolver_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ApiResolver_STATUS to ApiResolver_STATUS via AssignProperties_To_ApiResolver_STATUS & AssignProperties_From_ApiResolver_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForApiResolver_STATUS, ApiResolver_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ApiResolver_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForApiResolver_STATUS tests if a specific instance of ApiResolver_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForApiResolver_STATUS(subject ApiResolver_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ApiResolver_STATUS
+		err := copied.AssignProperties_To_ApiResolver_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ApiResolver_STATUS
-	err := copied.AssignProperties_To_ApiResolver_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ApiResolver_STATUS
+		err = actual.AssignProperties_From_ApiResolver_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ApiResolver_STATUS
-	err = actual.AssignProperties_From_ApiResolver_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ApiResolver_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -340,29 +282,23 @@ func Test_ApiResolver_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiResolver_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiResolver_STATUS, ApiResolver_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiResolver_STATUS)
 }
 
 // RunJSONSerializationTestForApiResolver_STATUS runs a test to see if a specific instance of ApiResolver_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiResolver_STATUS(subject ApiResolver_STATUS) string {
+func RunJSONSerializationTestForApiResolver_STATUS(t *rapid.T) {
+	subject := ApiResolver_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiResolver_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -371,38 +307,36 @@ func RunJSONSerializationTestForApiResolver_STATUS(subject ApiResolver_STATUS) s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiResolver_STATUS instances for property testing - lazily instantiated by ApiResolver_STATUSGenerator()
-var apiResolver_STATUSGenerator gopter.Gen
+var apiResolver_STATUSGenerator *rapid.Generator[ApiResolver_STATUS]
 
 // ApiResolver_STATUSGenerator returns a generator of ApiResolver_STATUS instances for property testing.
-func ApiResolver_STATUSGenerator() gopter.Gen {
+func ApiResolver_STATUSGenerator() *rapid.Generator[ApiResolver_STATUS] {
 	if apiResolver_STATUSGenerator != nil {
 		return apiResolver_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiResolver_STATUS(generators)
-	apiResolver_STATUSGenerator = gen.Struct(reflect.TypeOf(ApiResolver_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	apiResolver_STATUSGenerator = rapid.Custom(func(t *rapid.T) ApiResolver_STATUS {
+		var result ApiResolver_STATUS
+		result.Description = ptrString.Draw(t, "Description")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Path = ptrString.Draw(t, "Path")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return apiResolver_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForApiResolver_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForApiResolver_STATUS(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["DisplayName"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Path"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_ApiResolver_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ApiResolver_Spec can be assigned to storage and back losslessly
 func Test_ApiResolver_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -410,44 +344,34 @@ func Test_ApiResolver_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ApiResolver_Spec to ApiResolver_Spec via AssignProperties_To_ApiResolver_Spec & AssignProperties_From_ApiResolver_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForApiResolver_Spec, ApiResolver_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ApiResolver_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForApiResolver_Spec tests if a specific instance of ApiResolver_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForApiResolver_Spec(subject ApiResolver_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ApiResolver_Spec
+		err := copied.AssignProperties_To_ApiResolver_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ApiResolver_Spec
-	err := copied.AssignProperties_To_ApiResolver_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ApiResolver_Spec
+		err = actual.AssignProperties_From_ApiResolver_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ApiResolver_Spec
-	err = actual.AssignProperties_From_ApiResolver_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ApiResolver_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -457,29 +381,23 @@ func Test_ApiResolver_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiResolver_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiResolver_Spec, ApiResolver_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiResolver_Spec)
 }
 
 // RunJSONSerializationTestForApiResolver_Spec runs a test to see if a specific instance of ApiResolver_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiResolver_Spec(subject ApiResolver_Spec) string {
+func RunJSONSerializationTestForApiResolver_Spec(t *rapid.T) {
+	subject := ApiResolver_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiResolver_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -488,46 +406,32 @@ func RunJSONSerializationTestForApiResolver_Spec(subject ApiResolver_Spec) strin
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiResolver_Spec instances for property testing - lazily instantiated by ApiResolver_SpecGenerator()
-var apiResolver_SpecGenerator gopter.Gen
+var apiResolver_SpecGenerator *rapid.Generator[ApiResolver_Spec]
 
 // ApiResolver_SpecGenerator returns a generator of ApiResolver_Spec instances for property testing.
-// We first initialize apiResolver_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ApiResolver_SpecGenerator() gopter.Gen {
+func ApiResolver_SpecGenerator() *rapid.Generator[ApiResolver_Spec] {
 	if apiResolver_SpecGenerator != nil {
 		return apiResolver_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiResolver_Spec(generators)
-	apiResolver_SpecGenerator = gen.Struct(reflect.TypeOf(ApiResolver_Spec{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	azureName := rapid.String()
+	operatorSpec := rapid.Ptr(ApiResolverOperatorSpecGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiResolver_Spec(generators)
-	AddRelatedPropertyGeneratorsForApiResolver_Spec(generators)
-	apiResolver_SpecGenerator = gen.Struct(reflect.TypeOf(ApiResolver_Spec{}), generators)
+	apiResolver_SpecGenerator = rapid.Custom(func(t *rapid.T) ApiResolver_Spec {
+		var result ApiResolver_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.Description = ptrString.Draw(t, "Description")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.Path = ptrString.Draw(t, "Path")
+		return result
+	})
 
 	return apiResolver_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForApiResolver_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForApiResolver_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["DisplayName"] = gen.PtrOf(gen.AlphaString())
-	gens["Path"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForApiResolver_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForApiResolver_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(ApiResolverOperatorSpecGenerator())
 }

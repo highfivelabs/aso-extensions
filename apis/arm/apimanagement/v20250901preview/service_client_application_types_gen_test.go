@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20250901preview/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_ServiceClientApplication_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of ServiceClientApplication round trips to the hub storage version and back losslessly
 func Test_ServiceClientApplication_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_ServiceClientApplication_WhenConvertedToHub_RoundTripsWithoutLoss(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServiceClientApplication to hub returns original",
-		prop.ForAll(RunResourceConversionTestForServiceClientApplication, ServiceClientApplicationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServiceClientApplicationGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.ServiceClientApplication
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual ServiceClientApplication
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForServiceClientApplication tests if a specific instance of ServiceClientApplication round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForServiceClientApplication(subject ServiceClientApplication) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.ServiceClientApplication
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual ServiceClientApplication
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_ServiceClientApplication_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServiceClientApplication can be assigned to storage and back losslessly
 func Test_ServiceClientApplication_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_ServiceClientApplication_WhenPropertiesConverted_RoundTripsWithoutLoss
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServiceClientApplication to ServiceClientApplication via AssignProperties_To_ServiceClientApplication & AssignProperties_From_ServiceClientApplication returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServiceClientApplication, ServiceClientApplicationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServiceClientApplicationGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServiceClientApplication tests if a specific instance of ServiceClientApplication can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServiceClientApplication(subject ServiceClientApplication) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServiceClientApplication
+		err := copied.AssignProperties_To_ServiceClientApplication(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServiceClientApplication
-	err := copied.AssignProperties_To_ServiceClientApplication(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServiceClientApplication
+		err = actual.AssignProperties_From_ServiceClientApplication(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServiceClientApplication
-	err = actual.AssignProperties_From_ServiceClientApplication(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServiceClientApplication_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_ServiceClientApplication_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceClientApplication via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceClientApplication, ServiceClientApplicationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceClientApplication)
 }
 
 // RunJSONSerializationTestForServiceClientApplication runs a test to see if a specific instance of ServiceClientApplication round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceClientApplication(subject ServiceClientApplication) string {
+func RunJSONSerializationTestForServiceClientApplication(t *rapid.T) {
+	subject := ServiceClientApplicationGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceClientApplication
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,35 +122,34 @@ func RunJSONSerializationTestForServiceClientApplication(subject ServiceClientAp
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceClientApplication instances for property testing - lazily instantiated by
 // ServiceClientApplicationGenerator()
-var serviceClientApplicationGenerator gopter.Gen
+var serviceClientApplicationGenerator *rapid.Generator[ServiceClientApplication]
 
 // ServiceClientApplicationGenerator returns a generator of ServiceClientApplication instances for property testing.
-func ServiceClientApplicationGenerator() gopter.Gen {
+func ServiceClientApplicationGenerator() *rapid.Generator[ServiceClientApplication] {
 	if serviceClientApplicationGenerator != nil {
 		return serviceClientApplicationGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForServiceClientApplication(generators)
-	serviceClientApplicationGenerator = gen.Struct(reflect.TypeOf(ServiceClientApplication{}), generators)
+	spec := ServiceClientApplication_SpecGenerator()
+	status := ServiceClientApplication_STATUSGenerator()
+
+	serviceClientApplicationGenerator = rapid.Custom(func(t *rapid.T) ServiceClientApplication {
+		var result ServiceClientApplication
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return serviceClientApplicationGenerator
 }
 
-// AddRelatedPropertyGeneratorsForServiceClientApplication is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServiceClientApplication(gens map[string]gopter.Gen) {
-	gens["Spec"] = ServiceClientApplication_SpecGenerator()
-	gens["Status"] = ServiceClientApplication_STATUSGenerator()
-}
-
+// Test_ServiceClientApplicationOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServiceClientApplicationOperatorSpec can be assigned to storage and back losslessly
 func Test_ServiceClientApplicationOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -187,44 +157,34 @@ func Test_ServiceClientApplicationOperatorSpec_WhenPropertiesConverted_RoundTrip
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServiceClientApplicationOperatorSpec to ServiceClientApplicationOperatorSpec via AssignProperties_To_ServiceClientApplicationOperatorSpec & AssignProperties_From_ServiceClientApplicationOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServiceClientApplicationOperatorSpec, ServiceClientApplicationOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServiceClientApplicationOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServiceClientApplicationOperatorSpec tests if a specific instance of ServiceClientApplicationOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServiceClientApplicationOperatorSpec(subject ServiceClientApplicationOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServiceClientApplicationOperatorSpec
+		err := copied.AssignProperties_To_ServiceClientApplicationOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServiceClientApplicationOperatorSpec
-	err := copied.AssignProperties_To_ServiceClientApplicationOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServiceClientApplicationOperatorSpec
+		err = actual.AssignProperties_From_ServiceClientApplicationOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServiceClientApplicationOperatorSpec
-	err = actual.AssignProperties_From_ServiceClientApplicationOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServiceClientApplicationOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -234,29 +194,23 @@ func Test_ServiceClientApplicationOperatorSpec_WhenSerializedToJson_Deserializes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceClientApplicationOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceClientApplicationOperatorSpec, ServiceClientApplicationOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceClientApplicationOperatorSpec)
 }
 
 // RunJSONSerializationTestForServiceClientApplicationOperatorSpec runs a test to see if a specific instance of ServiceClientApplicationOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceClientApplicationOperatorSpec(subject ServiceClientApplicationOperatorSpec) string {
+func RunJSONSerializationTestForServiceClientApplicationOperatorSpec(t *rapid.T) {
+	subject := ServiceClientApplicationOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceClientApplicationOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -265,28 +219,26 @@ func RunJSONSerializationTestForServiceClientApplicationOperatorSpec(subject Ser
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceClientApplicationOperatorSpec instances for property testing - lazily instantiated by
 // ServiceClientApplicationOperatorSpecGenerator()
-var serviceClientApplicationOperatorSpecGenerator gopter.Gen
+var serviceClientApplicationOperatorSpecGenerator *rapid.Generator[ServiceClientApplicationOperatorSpec]
 
 // ServiceClientApplicationOperatorSpecGenerator returns a generator of ServiceClientApplicationOperatorSpec instances for property testing.
-func ServiceClientApplicationOperatorSpecGenerator() gopter.Gen {
+func ServiceClientApplicationOperatorSpecGenerator() *rapid.Generator[ServiceClientApplicationOperatorSpec] {
 	if serviceClientApplicationOperatorSpecGenerator != nil {
 		return serviceClientApplicationOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	serviceClientApplicationOperatorSpecGenerator = gen.Struct(reflect.TypeOf(ServiceClientApplicationOperatorSpec{}), generators)
+	serviceClientApplicationOperatorSpecGenerator = rapid.Just(ServiceClientApplicationOperatorSpec{})
 
 	return serviceClientApplicationOperatorSpecGenerator
 }
 
+// Test_ServiceClientApplication_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServiceClientApplication_STATUS can be assigned to storage and back losslessly
 func Test_ServiceClientApplication_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -294,44 +246,34 @@ func Test_ServiceClientApplication_STATUS_WhenPropertiesConverted_RoundTripsWith
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServiceClientApplication_STATUS to ServiceClientApplication_STATUS via AssignProperties_To_ServiceClientApplication_STATUS & AssignProperties_From_ServiceClientApplication_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServiceClientApplication_STATUS, ServiceClientApplication_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServiceClientApplication_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServiceClientApplication_STATUS tests if a specific instance of ServiceClientApplication_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServiceClientApplication_STATUS(subject ServiceClientApplication_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServiceClientApplication_STATUS
+		err := copied.AssignProperties_To_ServiceClientApplication_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServiceClientApplication_STATUS
-	err := copied.AssignProperties_To_ServiceClientApplication_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServiceClientApplication_STATUS
+		err = actual.AssignProperties_From_ServiceClientApplication_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServiceClientApplication_STATUS
-	err = actual.AssignProperties_From_ServiceClientApplication_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServiceClientApplication_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -341,29 +283,23 @@ func Test_ServiceClientApplication_STATUS_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceClientApplication_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceClientApplication_STATUS, ServiceClientApplication_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceClientApplication_STATUS)
 }
 
 // RunJSONSerializationTestForServiceClientApplication_STATUS runs a test to see if a specific instance of ServiceClientApplication_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceClientApplication_STATUS(subject ServiceClientApplication_STATUS) string {
+func RunJSONSerializationTestForServiceClientApplication_STATUS(t *rapid.T) {
+	subject := ServiceClientApplication_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceClientApplication_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -372,60 +308,43 @@ func RunJSONSerializationTestForServiceClientApplication_STATUS(subject ServiceC
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceClientApplication_STATUS instances for property testing - lazily instantiated by
 // ServiceClientApplication_STATUSGenerator()
-var serviceClientApplication_STATUSGenerator gopter.Gen
+var serviceClientApplication_STATUSGenerator *rapid.Generator[ServiceClientApplication_STATUS]
 
 // ServiceClientApplication_STATUSGenerator returns a generator of ServiceClientApplication_STATUS instances for property testing.
-// We first initialize serviceClientApplication_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServiceClientApplication_STATUSGenerator() gopter.Gen {
+func ServiceClientApplication_STATUSGenerator() *rapid.Generator[ServiceClientApplication_STATUS] {
 	if serviceClientApplication_STATUSGenerator != nil {
 		return serviceClientApplication_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceClientApplication_STATUS(generators)
-	serviceClientApplication_STATUSGenerator = gen.Struct(reflect.TypeOf(ServiceClientApplication_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	state := rapid.Ptr(rapid.SampledFrom([]ClientApplicationState_STATUS{ClientApplicationState_STATUS_Active, ClientApplicationState_STATUS_Approved, ClientApplicationState_STATUS_Pending, ClientApplicationState_STATUS_Rejected}), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceClientApplication_STATUS(generators)
-	AddRelatedPropertyGeneratorsForServiceClientApplication_STATUS(generators)
-	serviceClientApplication_STATUSGenerator = gen.Struct(reflect.TypeOf(ServiceClientApplication_STATUS{}), generators)
+	serviceClientApplication_STATUSGenerator = rapid.Custom(func(t *rapid.T) ServiceClientApplication_STATUS {
+		var result ServiceClientApplication_STATUS
+		result.Description = ptrString.Draw(t, "Description")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.EntraApplicationId = ptrString.Draw(t, "EntraApplicationId")
+		result.EntraTenantId = ptrString.Draw(t, "EntraTenantId")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.OwnerId = ptrString.Draw(t, "OwnerId")
+		result.State = state.Draw(t, "State")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return serviceClientApplication_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForServiceClientApplication_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServiceClientApplication_STATUS(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["DisplayName"] = gen.PtrOf(gen.AlphaString())
-	gens["EntraApplicationId"] = gen.PtrOf(gen.AlphaString())
-	gens["EntraTenantId"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["OwnerId"] = gen.PtrOf(gen.AlphaString())
-	gens["State"] = gen.PtrOf(gen.OneConstOf(
-		ClientApplicationState_STATUS_Active,
-		ClientApplicationState_STATUS_Approved,
-		ClientApplicationState_STATUS_Pending,
-		ClientApplicationState_STATUS_Rejected))
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForServiceClientApplication_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServiceClientApplication_STATUS(gens map[string]gopter.Gen) {
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
-}
-
+// Test_ServiceClientApplication_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServiceClientApplication_Spec can be assigned to storage and back losslessly
 func Test_ServiceClientApplication_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -433,44 +352,34 @@ func Test_ServiceClientApplication_Spec_WhenPropertiesConverted_RoundTripsWithou
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServiceClientApplication_Spec to ServiceClientApplication_Spec via AssignProperties_To_ServiceClientApplication_Spec & AssignProperties_From_ServiceClientApplication_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServiceClientApplication_Spec, ServiceClientApplication_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServiceClientApplication_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServiceClientApplication_Spec tests if a specific instance of ServiceClientApplication_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServiceClientApplication_Spec(subject ServiceClientApplication_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServiceClientApplication_Spec
+		err := copied.AssignProperties_To_ServiceClientApplication_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServiceClientApplication_Spec
-	err := copied.AssignProperties_To_ServiceClientApplication_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServiceClientApplication_Spec
+		err = actual.AssignProperties_From_ServiceClientApplication_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServiceClientApplication_Spec
-	err = actual.AssignProperties_From_ServiceClientApplication_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServiceClientApplication_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -480,29 +389,23 @@ func Test_ServiceClientApplication_Spec_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceClientApplication_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceClientApplication_Spec, ServiceClientApplication_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceClientApplication_Spec)
 }
 
 // RunJSONSerializationTestForServiceClientApplication_Spec runs a test to see if a specific instance of ServiceClientApplication_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceClientApplication_Spec(subject ServiceClientApplication_Spec) string {
+func RunJSONSerializationTestForServiceClientApplication_Spec(t *rapid.T) {
+	subject := ServiceClientApplication_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceClientApplication_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -511,46 +414,32 @@ func RunJSONSerializationTestForServiceClientApplication_Spec(subject ServiceCli
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceClientApplication_Spec instances for property testing - lazily instantiated by
 // ServiceClientApplication_SpecGenerator()
-var serviceClientApplication_SpecGenerator gopter.Gen
+var serviceClientApplication_SpecGenerator *rapid.Generator[ServiceClientApplication_Spec]
 
 // ServiceClientApplication_SpecGenerator returns a generator of ServiceClientApplication_Spec instances for property testing.
-// We first initialize serviceClientApplication_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServiceClientApplication_SpecGenerator() gopter.Gen {
+func ServiceClientApplication_SpecGenerator() *rapid.Generator[ServiceClientApplication_Spec] {
 	if serviceClientApplication_SpecGenerator != nil {
 		return serviceClientApplication_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceClientApplication_Spec(generators)
-	serviceClientApplication_SpecGenerator = gen.Struct(reflect.TypeOf(ServiceClientApplication_Spec{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	azureName := rapid.String()
+	operatorSpec := rapid.Ptr(ServiceClientApplicationOperatorSpecGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceClientApplication_Spec(generators)
-	AddRelatedPropertyGeneratorsForServiceClientApplication_Spec(generators)
-	serviceClientApplication_SpecGenerator = gen.Struct(reflect.TypeOf(ServiceClientApplication_Spec{}), generators)
+	serviceClientApplication_SpecGenerator = rapid.Custom(func(t *rapid.T) ServiceClientApplication_Spec {
+		var result ServiceClientApplication_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.Description = ptrString.Draw(t, "Description")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		return result
+	})
 
 	return serviceClientApplication_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServiceClientApplication_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServiceClientApplication_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["DisplayName"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForServiceClientApplication_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServiceClientApplication_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(ServiceClientApplicationOperatorSpecGenerator())
 }

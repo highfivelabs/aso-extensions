@@ -62,9 +62,6 @@ spec:
                   AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
                   doesn't have to be.
                 type: string
-              location:
-                description: 'Location: The geo-location where the resource lives'
-                type: string
               operatorSpec:
                 description: |-
                   OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
@@ -178,8 +175,7 @@ spec:
                   resource.'
                 properties:
                   capacityProfile:
-                    description: 'CapacityProfile: The mutable capacity policy for
-                      the runtime composition.'
+                    description: 'CapacityProfile: Accepted capacity intent only.'
                     properties:
                       maximumNodes:
                         description: 'MaximumNodes: The maximum number of execution
@@ -263,17 +259,34 @@ spec:
                         description: Name is the Kubernetes name of the resource.
                         type: string
                     type: object
+                  subnetResourceReference:
+                    description: |-
+                      SubnetResourceReference: The dedicated managed virtual node pool subnet in the bindings' shared virtual network.
+                      Required for customer networks; otherwise uses the space-owned subnet. Immutable after creation.
+                    properties:
+                      armId:
+                        description: |-
+                          ARMID is a string of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}.
+                          The /resourcegroups/{resourceGroupName} bit is optional as some resources are scoped at the subscription level
+                          ARMID is mutually exclusive with Group, Kind, Namespace and Name.
+                        pattern: (?i)(^(/subscriptions/([^/]+)(/resourcegroups/([^/]+))?)?/providers/([^/]+)/([^/]+/[^/]+)(/([^/]+/[^/]+))*$|^/subscriptions/([^/]+)(/resourcegroups/([^/]+))?$)
+                        type: string
+                      group:
+                        description: Group is the Kubernetes group of the resource.
+                        type: string
+                      kind:
+                        description: Kind is the Kubernetes kind of the resource.
+                        type: string
+                      name:
+                        description: Name is the Kubernetes name of the resource.
+                        type: string
+                    type: object
                 required:
                 - orchestratorBindingResourceReference
                 type: object
-              tags:
-                additionalProperties:
-                  type: string
-                description: 'Tags: Resource tags.'
-                type: object
             required:
-            - location
             - owner
+            - properties
             type: object
           status:
             properties:
@@ -330,9 +343,6 @@ spec:
                   Id: Fully qualified resource ID for the resource. E.g.
                   "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
                 type: string
-              location:
-                description: 'Location: The geo-location where the resource lives'
-                type: string
               name:
                 description: 'Name: The name of the resource'
                 type: string
@@ -341,8 +351,7 @@ spec:
                   resource.'
                 properties:
                   capacityProfile:
-                    description: 'CapacityProfile: The mutable capacity policy for
-                      the runtime composition.'
+                    description: 'CapacityProfile: Accepted capacity intent only.'
                     properties:
                       maximumNodes:
                         description: 'MaximumNodes: The maximum number of execution
@@ -366,6 +375,10 @@ spec:
                           identity used by the provider integration.'
                         type: string
                     type: object
+                  message:
+                    description: 'Message: Actionable detail when the link is not
+                      ready.'
+                    type: string
                   orchestratorBindingResourceId:
                     description: 'OrchestratorBindingResourceId: The sibling runtime
                       binding that provides orchestration.'
@@ -377,6 +390,15 @@ spec:
                   provisioningState:
                     description: 'ProvisioningState: The provisioning state of the
                       runtime link.'
+                    type: string
+                  state:
+                    description: 'State: Runtime-link readiness, independent of provisioning
+                      success.'
+                    type: string
+                  subnetResourceId:
+                    description: |-
+                      SubnetResourceId: The dedicated managed virtual node pool subnet in the bindings' shared virtual network. Required for
+                      customer networks; otherwise uses the space-owned subnet. Immutable after creation.
                     type: string
                 type: object
               systemData:
@@ -405,11 +427,6 @@ spec:
                     description: 'LastModifiedByType: The type of identity that last
                       modified the resource.'
                     type: string
-                type: object
-              tags:
-                additionalProperties:
-                  type: string
-                description: 'Tags: Resource tags.'
                 type: object
               type:
                 description: 'Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines"

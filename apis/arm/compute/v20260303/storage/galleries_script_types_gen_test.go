@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_GalleriesScript_WhenSerializedToJson_DeserializesAsEqual(t *testing.T)
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleriesScript via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleriesScript, GalleriesScriptGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleriesScript)
 }
 
 // RunJSONSerializationTestForGalleriesScript runs a test to see if a specific instance of GalleriesScript round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleriesScript(subject GalleriesScript) string {
+func RunJSONSerializationTestForGalleriesScript(t *rapid.T) {
+	subject := GalleriesScriptGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleriesScript
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,32 +45,30 @@ func RunJSONSerializationTestForGalleriesScript(subject GalleriesScript) string 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleriesScript instances for property testing - lazily instantiated by GalleriesScriptGenerator()
-var galleriesScriptGenerator gopter.Gen
+var galleriesScriptGenerator *rapid.Generator[GalleriesScript]
 
 // GalleriesScriptGenerator returns a generator of GalleriesScript instances for property testing.
-func GalleriesScriptGenerator() gopter.Gen {
+func GalleriesScriptGenerator() *rapid.Generator[GalleriesScript] {
 	if galleriesScriptGenerator != nil {
 		return galleriesScriptGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForGalleriesScript(generators)
-	galleriesScriptGenerator = gen.Struct(reflect.TypeOf(GalleriesScript{}), generators)
+	spec := GalleriesScript_SpecGenerator()
+	status := GalleriesScript_STATUSGenerator()
+
+	galleriesScriptGenerator = rapid.Custom(func(t *rapid.T) GalleriesScript {
+		var result GalleriesScript
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return galleriesScriptGenerator
-}
-
-// AddRelatedPropertyGeneratorsForGalleriesScript is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGalleriesScript(gens map[string]gopter.Gen) {
-	gens["Spec"] = GalleriesScript_SpecGenerator()
-	gens["Status"] = GalleriesScript_STATUSGenerator()
 }
 
 func Test_GalleriesScriptOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -90,29 +78,23 @@ func Test_GalleriesScriptOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleriesScriptOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleriesScriptOperatorSpec, GalleriesScriptOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleriesScriptOperatorSpec)
 }
 
 // RunJSONSerializationTestForGalleriesScriptOperatorSpec runs a test to see if a specific instance of GalleriesScriptOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleriesScriptOperatorSpec(subject GalleriesScriptOperatorSpec) string {
+func RunJSONSerializationTestForGalleriesScriptOperatorSpec(t *rapid.T) {
+	subject := GalleriesScriptOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleriesScriptOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -121,24 +103,21 @@ func RunJSONSerializationTestForGalleriesScriptOperatorSpec(subject GalleriesScr
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleriesScriptOperatorSpec instances for property testing - lazily instantiated by
 // GalleriesScriptOperatorSpecGenerator()
-var galleriesScriptOperatorSpecGenerator gopter.Gen
+var galleriesScriptOperatorSpecGenerator *rapid.Generator[GalleriesScriptOperatorSpec]
 
 // GalleriesScriptOperatorSpecGenerator returns a generator of GalleriesScriptOperatorSpec instances for property testing.
-func GalleriesScriptOperatorSpecGenerator() gopter.Gen {
+func GalleriesScriptOperatorSpecGenerator() *rapid.Generator[GalleriesScriptOperatorSpec] {
 	if galleriesScriptOperatorSpecGenerator != nil {
 		return galleriesScriptOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	galleriesScriptOperatorSpecGenerator = gen.Struct(reflect.TypeOf(GalleriesScriptOperatorSpec{}), generators)
+	galleriesScriptOperatorSpecGenerator = rapid.Just(GalleriesScriptOperatorSpec{})
 
 	return galleriesScriptOperatorSpecGenerator
 }
@@ -150,29 +129,23 @@ func Test_GalleriesScript_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleriesScript_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleriesScript_STATUS, GalleriesScript_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleriesScript_STATUS)
 }
 
 // RunJSONSerializationTestForGalleriesScript_STATUS runs a test to see if a specific instance of GalleriesScript_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleriesScript_STATUS(subject GalleriesScript_STATUS) string {
+func RunJSONSerializationTestForGalleriesScript_STATUS(t *rapid.T) {
+	subject := GalleriesScript_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleriesScript_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -181,53 +154,40 @@ func RunJSONSerializationTestForGalleriesScript_STATUS(subject GalleriesScript_S
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleriesScript_STATUS instances for property testing - lazily instantiated by
 // GalleriesScript_STATUSGenerator()
-var galleriesScript_STATUSGenerator gopter.Gen
+var galleriesScript_STATUSGenerator *rapid.Generator[GalleriesScript_STATUS]
 
 // GalleriesScript_STATUSGenerator returns a generator of GalleriesScript_STATUS instances for property testing.
-// We first initialize galleriesScript_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func GalleriesScript_STATUSGenerator() gopter.Gen {
+func GalleriesScript_STATUSGenerator() *rapid.Generator[GalleriesScript_STATUS] {
 	if galleriesScript_STATUSGenerator != nil {
 		return galleriesScript_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleriesScript_STATUS(generators)
-	galleriesScript_STATUSGenerator = gen.Struct(reflect.TypeOf(GalleriesScript_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(GalleryScriptProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleriesScript_STATUS(generators)
-	AddRelatedPropertyGeneratorsForGalleriesScript_STATUS(generators)
-	galleriesScript_STATUSGenerator = gen.Struct(reflect.TypeOf(GalleriesScript_STATUS{}), generators)
+	galleriesScript_STATUSGenerator = rapid.Custom(func(t *rapid.T) GalleriesScript_STATUS {
+		var result GalleriesScript_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Location = ptrString.Draw(t, "Location")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Tags = tags.Draw(t, "Tags")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return galleriesScript_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGalleriesScript_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGalleriesScript_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForGalleriesScript_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGalleriesScript_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(GalleryScriptProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }
 
 func Test_GalleriesScript_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -237,29 +197,23 @@ func Test_GalleriesScript_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleriesScript_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleriesScript_Spec, GalleriesScript_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleriesScript_Spec)
 }
 
 // RunJSONSerializationTestForGalleriesScript_Spec runs a test to see if a specific instance of GalleriesScript_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleriesScript_Spec(subject GalleriesScript_Spec) string {
+func RunJSONSerializationTestForGalleriesScript_Spec(t *rapid.T) {
+	subject := GalleriesScript_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleriesScript_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -268,52 +222,40 @@ func RunJSONSerializationTestForGalleriesScript_Spec(subject GalleriesScript_Spe
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleriesScript_Spec instances for property testing - lazily instantiated by
 // GalleriesScript_SpecGenerator()
-var galleriesScript_SpecGenerator gopter.Gen
+var galleriesScript_SpecGenerator *rapid.Generator[GalleriesScript_Spec]
 
 // GalleriesScript_SpecGenerator returns a generator of GalleriesScript_Spec instances for property testing.
-// We first initialize galleriesScript_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func GalleriesScript_SpecGenerator() gopter.Gen {
+func GalleriesScript_SpecGenerator() *rapid.Generator[GalleriesScript_Spec] {
 	if galleriesScript_SpecGenerator != nil {
 		return galleriesScript_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleriesScript_Spec(generators)
-	galleriesScript_SpecGenerator = gen.Struct(reflect.TypeOf(GalleriesScript_Spec{}), generators)
+	genString := rapid.String()
+	location := rapid.Ptr(rapid.String(), true)
+	operatorSpec := rapid.Ptr(GalleriesScriptOperatorSpecGenerator(), true)
+	properties := rapid.Ptr(GalleryScriptPropertiesGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleriesScript_Spec(generators)
-	AddRelatedPropertyGeneratorsForGalleriesScript_Spec(generators)
-	galleriesScript_SpecGenerator = gen.Struct(reflect.TypeOf(GalleriesScript_Spec{}), generators)
+	galleriesScript_SpecGenerator = rapid.Custom(func(t *rapid.T) GalleriesScript_Spec {
+		var result GalleriesScript_Spec
+		result.AzureName = genString.Draw(t, "AzureName")
+		result.Location = location.Draw(t, "Location")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Tags = tags.Draw(t, "Tags")
+		return result
+	})
 
 	return galleriesScript_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGalleriesScript_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGalleriesScript_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["OriginalVersion"] = gen.AlphaString()
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForGalleriesScript_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGalleriesScript_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(GalleriesScriptOperatorSpecGenerator())
-	gens["Properties"] = gen.PtrOf(GalleryScriptPropertiesGenerator())
 }
 
 func Test_GalleryScriptProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -323,29 +265,23 @@ func Test_GalleryScriptProperties_WhenSerializedToJson_DeserializesAsEqual(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleryScriptProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleryScriptProperties, GalleryScriptPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleryScriptProperties)
 }
 
 // RunJSONSerializationTestForGalleryScriptProperties runs a test to see if a specific instance of GalleryScriptProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleryScriptProperties(subject GalleryScriptProperties) string {
+func RunJSONSerializationTestForGalleryScriptProperties(t *rapid.T) {
+	subject := GalleryScriptPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleryScriptProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -354,37 +290,34 @@ func RunJSONSerializationTestForGalleryScriptProperties(subject GalleryScriptPro
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleryScriptProperties instances for property testing - lazily instantiated by
 // GalleryScriptPropertiesGenerator()
-var galleryScriptPropertiesGenerator gopter.Gen
+var galleryScriptPropertiesGenerator *rapid.Generator[GalleryScriptProperties]
 
 // GalleryScriptPropertiesGenerator returns a generator of GalleryScriptProperties instances for property testing.
-func GalleryScriptPropertiesGenerator() gopter.Gen {
+func GalleryScriptPropertiesGenerator() *rapid.Generator[GalleryScriptProperties] {
 	if galleryScriptPropertiesGenerator != nil {
 		return galleryScriptPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryScriptProperties(generators)
-	galleryScriptPropertiesGenerator = gen.Struct(reflect.TypeOf(GalleryScriptProperties{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	galleryScriptPropertiesGenerator = rapid.Custom(func(t *rapid.T) GalleryScriptProperties {
+		var result GalleryScriptProperties
+		result.Description = ptrString.Draw(t, "Description")
+		result.EndOfLifeDate = ptrString.Draw(t, "EndOfLifeDate")
+		result.Eula = ptrString.Draw(t, "Eula")
+		result.PrivacyStatementUri = ptrString.Draw(t, "PrivacyStatementUri")
+		result.ReleaseNoteUri = ptrString.Draw(t, "ReleaseNoteUri")
+		result.SupportedOSType = ptrString.Draw(t, "SupportedOSType")
+		return result
+	})
 
 	return galleryScriptPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGalleryScriptProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGalleryScriptProperties(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["EndOfLifeDate"] = gen.PtrOf(gen.AlphaString())
-	gens["Eula"] = gen.PtrOf(gen.AlphaString())
-	gens["PrivacyStatementUri"] = gen.PtrOf(gen.AlphaString())
-	gens["ReleaseNoteUri"] = gen.PtrOf(gen.AlphaString())
-	gens["SupportedOSType"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_GalleryScriptProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -394,29 +327,23 @@ func Test_GalleryScriptProperties_STATUS_WhenSerializedToJson_DeserializesAsEqua
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleryScriptProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleryScriptProperties_STATUS, GalleryScriptProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleryScriptProperties_STATUS)
 }
 
 // RunJSONSerializationTestForGalleryScriptProperties_STATUS runs a test to see if a specific instance of GalleryScriptProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleryScriptProperties_STATUS(subject GalleryScriptProperties_STATUS) string {
+func RunJSONSerializationTestForGalleryScriptProperties_STATUS(t *rapid.T) {
+	subject := GalleryScriptProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleryScriptProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -425,36 +352,33 @@ func RunJSONSerializationTestForGalleryScriptProperties_STATUS(subject GallerySc
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleryScriptProperties_STATUS instances for property testing - lazily instantiated by
 // GalleryScriptProperties_STATUSGenerator()
-var galleryScriptProperties_STATUSGenerator gopter.Gen
+var galleryScriptProperties_STATUSGenerator *rapid.Generator[GalleryScriptProperties_STATUS]
 
 // GalleryScriptProperties_STATUSGenerator returns a generator of GalleryScriptProperties_STATUS instances for property testing.
-func GalleryScriptProperties_STATUSGenerator() gopter.Gen {
+func GalleryScriptProperties_STATUSGenerator() *rapid.Generator[GalleryScriptProperties_STATUS] {
 	if galleryScriptProperties_STATUSGenerator != nil {
 		return galleryScriptProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryScriptProperties_STATUS(generators)
-	galleryScriptProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(GalleryScriptProperties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	galleryScriptProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) GalleryScriptProperties_STATUS {
+		var result GalleryScriptProperties_STATUS
+		result.Description = ptrString.Draw(t, "Description")
+		result.EndOfLifeDate = ptrString.Draw(t, "EndOfLifeDate")
+		result.Eula = ptrString.Draw(t, "Eula")
+		result.PrivacyStatementUri = ptrString.Draw(t, "PrivacyStatementUri")
+		result.ProvisioningState = ptrString.Draw(t, "ProvisioningState")
+		result.ReleaseNoteUri = ptrString.Draw(t, "ReleaseNoteUri")
+		result.SupportedOSType = ptrString.Draw(t, "SupportedOSType")
+		return result
+	})
 
 	return galleryScriptProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGalleryScriptProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGalleryScriptProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["EndOfLifeDate"] = gen.PtrOf(gen.AlphaString())
-	gens["Eula"] = gen.PtrOf(gen.AlphaString())
-	gens["PrivacyStatementUri"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.AlphaString())
-	gens["ReleaseNoteUri"] = gen.PtrOf(gen.AlphaString())
-	gens["SupportedOSType"] = gen.PtrOf(gen.AlphaString())
 }

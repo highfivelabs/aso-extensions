@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_WorkspaceApiSchema_Spec_WhenSerializedToJson_DeserializesAsEqual(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceApiSchema_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceApiSchema_Spec, WorkspaceApiSchema_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceApiSchema_Spec)
 }
 
 // RunJSONSerializationTestForWorkspaceApiSchema_Spec runs a test to see if a specific instance of WorkspaceApiSchema_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceApiSchema_Spec(subject WorkspaceApiSchema_Spec) string {
+func RunJSONSerializationTestForWorkspaceApiSchema_Spec(t *rapid.T) {
+	subject := WorkspaceApiSchema_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceApiSchema_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,44 +45,29 @@ func RunJSONSerializationTestForWorkspaceApiSchema_Spec(subject WorkspaceApiSche
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceApiSchema_Spec instances for property testing - lazily instantiated by
 // WorkspaceApiSchema_SpecGenerator()
-var workspaceApiSchema_SpecGenerator gopter.Gen
+var workspaceApiSchema_SpecGenerator *rapid.Generator[WorkspaceApiSchema_Spec]
 
 // WorkspaceApiSchema_SpecGenerator returns a generator of WorkspaceApiSchema_Spec instances for property testing.
-// We first initialize workspaceApiSchema_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkspaceApiSchema_SpecGenerator() gopter.Gen {
+func WorkspaceApiSchema_SpecGenerator() *rapid.Generator[WorkspaceApiSchema_Spec] {
 	if workspaceApiSchema_SpecGenerator != nil {
 		return workspaceApiSchema_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceApiSchema_Spec(generators)
-	workspaceApiSchema_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceApiSchema_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(SchemaContractPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceApiSchema_Spec(generators)
-	AddRelatedPropertyGeneratorsForWorkspaceApiSchema_Spec(generators)
-	workspaceApiSchema_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceApiSchema_Spec{}), generators)
+	workspaceApiSchema_SpecGenerator = rapid.Custom(func(t *rapid.T) WorkspaceApiSchema_Spec {
+		var result WorkspaceApiSchema_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return workspaceApiSchema_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkspaceApiSchema_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceApiSchema_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceApiSchema_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceApiSchema_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(SchemaContractPropertiesGenerator())
 }

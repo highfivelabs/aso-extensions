@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_InstanceViewStatus_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of InstanceViewStatus_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForInstanceViewStatus_STATUS, InstanceViewStatus_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForInstanceViewStatus_STATUS)
 }
 
 // RunJSONSerializationTestForInstanceViewStatus_STATUS runs a test to see if a specific instance of InstanceViewStatus_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForInstanceViewStatus_STATUS(subject InstanceViewStatus_STATUS) string {
+func RunJSONSerializationTestForInstanceViewStatus_STATUS(t *rapid.T) {
+	subject := InstanceViewStatus_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual InstanceViewStatus_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,36 +45,34 @@ func RunJSONSerializationTestForInstanceViewStatus_STATUS(subject InstanceViewSt
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of InstanceViewStatus_STATUS instances for property testing - lazily instantiated by
 // InstanceViewStatus_STATUSGenerator()
-var instanceViewStatus_STATUSGenerator gopter.Gen
+var instanceViewStatus_STATUSGenerator *rapid.Generator[InstanceViewStatus_STATUS]
 
 // InstanceViewStatus_STATUSGenerator returns a generator of InstanceViewStatus_STATUS instances for property testing.
-func InstanceViewStatus_STATUSGenerator() gopter.Gen {
+func InstanceViewStatus_STATUSGenerator() *rapid.Generator[InstanceViewStatus_STATUS] {
 	if instanceViewStatus_STATUSGenerator != nil {
 		return instanceViewStatus_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForInstanceViewStatus_STATUS(generators)
-	instanceViewStatus_STATUSGenerator = gen.Struct(reflect.TypeOf(InstanceViewStatus_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	level := rapid.Ptr(rapid.SampledFrom([]StatusLevelTypes_STATUS{StatusLevelTypes_STATUS_Error, StatusLevelTypes_STATUS_Info, StatusLevelTypes_STATUS_Warning}), true)
+
+	instanceViewStatus_STATUSGenerator = rapid.Custom(func(t *rapid.T) InstanceViewStatus_STATUS {
+		var result InstanceViewStatus_STATUS
+		result.Code = ptrString.Draw(t, "Code")
+		result.DisplayStatus = ptrString.Draw(t, "DisplayStatus")
+		result.Level = level.Draw(t, "Level")
+		result.Message = ptrString.Draw(t, "Message")
+		result.Time = ptrString.Draw(t, "Time")
+		return result
+	})
 
 	return instanceViewStatus_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForInstanceViewStatus_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForInstanceViewStatus_STATUS(gens map[string]gopter.Gen) {
-	gens["Code"] = gen.PtrOf(gen.AlphaString())
-	gens["DisplayStatus"] = gen.PtrOf(gen.AlphaString())
-	gens["Level"] = gen.PtrOf(gen.OneConstOf(StatusLevelTypes_STATUS_Error, StatusLevelTypes_STATUS_Info, StatusLevelTypes_STATUS_Warning))
-	gens["Message"] = gen.PtrOf(gen.AlphaString())
-	gens["Time"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_ProximityPlacementGroupPropertiesIntent_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -94,29 +82,23 @@ func Test_ProximityPlacementGroupPropertiesIntent_STATUS_WhenSerializedToJson_De
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ProximityPlacementGroupPropertiesIntent_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForProximityPlacementGroupPropertiesIntent_STATUS, ProximityPlacementGroupPropertiesIntent_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForProximityPlacementGroupPropertiesIntent_STATUS)
 }
 
 // RunJSONSerializationTestForProximityPlacementGroupPropertiesIntent_STATUS runs a test to see if a specific instance of ProximityPlacementGroupPropertiesIntent_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForProximityPlacementGroupPropertiesIntent_STATUS(subject ProximityPlacementGroupPropertiesIntent_STATUS) string {
+func RunJSONSerializationTestForProximityPlacementGroupPropertiesIntent_STATUS(t *rapid.T) {
+	subject := ProximityPlacementGroupPropertiesIntent_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ProximityPlacementGroupPropertiesIntent_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -125,32 +107,29 @@ func RunJSONSerializationTestForProximityPlacementGroupPropertiesIntent_STATUS(s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ProximityPlacementGroupPropertiesIntent_STATUS instances for property testing - lazily instantiated by
 // ProximityPlacementGroupPropertiesIntent_STATUSGenerator()
-var proximityPlacementGroupPropertiesIntent_STATUSGenerator gopter.Gen
+var proximityPlacementGroupPropertiesIntent_STATUSGenerator *rapid.Generator[ProximityPlacementGroupPropertiesIntent_STATUS]
 
 // ProximityPlacementGroupPropertiesIntent_STATUSGenerator returns a generator of ProximityPlacementGroupPropertiesIntent_STATUS instances for property testing.
-func ProximityPlacementGroupPropertiesIntent_STATUSGenerator() gopter.Gen {
+func ProximityPlacementGroupPropertiesIntent_STATUSGenerator() *rapid.Generator[ProximityPlacementGroupPropertiesIntent_STATUS] {
 	if proximityPlacementGroupPropertiesIntent_STATUSGenerator != nil {
 		return proximityPlacementGroupPropertiesIntent_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForProximityPlacementGroupPropertiesIntent_STATUS(generators)
-	proximityPlacementGroupPropertiesIntent_STATUSGenerator = gen.Struct(reflect.TypeOf(ProximityPlacementGroupPropertiesIntent_STATUS{}), generators)
+	vmSizes := rapid.SliceOf(rapid.String())
+
+	proximityPlacementGroupPropertiesIntent_STATUSGenerator = rapid.Custom(func(t *rapid.T) ProximityPlacementGroupPropertiesIntent_STATUS {
+		var result ProximityPlacementGroupPropertiesIntent_STATUS
+		result.VmSizes = vmSizes.Draw(t, "VmSizes")
+		return result
+	})
 
 	return proximityPlacementGroupPropertiesIntent_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForProximityPlacementGroupPropertiesIntent_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForProximityPlacementGroupPropertiesIntent_STATUS(gens map[string]gopter.Gen) {
-	gens["VmSizes"] = gen.SliceOf(gen.AlphaString())
 }
 
 func Test_ProximityPlacementGroupProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -160,29 +139,23 @@ func Test_ProximityPlacementGroupProperties_STATUS_WhenSerializedToJson_Deserial
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ProximityPlacementGroupProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForProximityPlacementGroupProperties_STATUS, ProximityPlacementGroupProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForProximityPlacementGroupProperties_STATUS)
 }
 
 // RunJSONSerializationTestForProximityPlacementGroupProperties_STATUS runs a test to see if a specific instance of ProximityPlacementGroupProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForProximityPlacementGroupProperties_STATUS(subject ProximityPlacementGroupProperties_STATUS) string {
+func RunJSONSerializationTestForProximityPlacementGroupProperties_STATUS(t *rapid.T) {
+	subject := ProximityPlacementGroupProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ProximityPlacementGroupProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -191,50 +164,37 @@ func RunJSONSerializationTestForProximityPlacementGroupProperties_STATUS(subject
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ProximityPlacementGroupProperties_STATUS instances for property testing - lazily instantiated by
 // ProximityPlacementGroupProperties_STATUSGenerator()
-var proximityPlacementGroupProperties_STATUSGenerator gopter.Gen
+var proximityPlacementGroupProperties_STATUSGenerator *rapid.Generator[ProximityPlacementGroupProperties_STATUS]
 
 // ProximityPlacementGroupProperties_STATUSGenerator returns a generator of ProximityPlacementGroupProperties_STATUS instances for property testing.
-// We first initialize proximityPlacementGroupProperties_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ProximityPlacementGroupProperties_STATUSGenerator() gopter.Gen {
+func ProximityPlacementGroupProperties_STATUSGenerator() *rapid.Generator[ProximityPlacementGroupProperties_STATUS] {
 	if proximityPlacementGroupProperties_STATUSGenerator != nil {
 		return proximityPlacementGroupProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForProximityPlacementGroupProperties_STATUS(generators)
-	proximityPlacementGroupProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(ProximityPlacementGroupProperties_STATUS{}), generators)
+	sliceOfSubResourceWithColocationStatusSTATUS := rapid.SliceOf(SubResourceWithColocationStatus_STATUSGenerator())
+	colocationStatus := rapid.Ptr(InstanceViewStatus_STATUSGenerator(), true)
+	intent := rapid.Ptr(ProximityPlacementGroupPropertiesIntent_STATUSGenerator(), true)
+	proximityPlacementGroupType := rapid.Ptr(rapid.SampledFrom([]ProximityPlacementGroupType_STATUS{ProximityPlacementGroupType_STATUS_Standard, ProximityPlacementGroupType_STATUS_Ultra}), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForProximityPlacementGroupProperties_STATUS(generators)
-	AddRelatedPropertyGeneratorsForProximityPlacementGroupProperties_STATUS(generators)
-	proximityPlacementGroupProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(ProximityPlacementGroupProperties_STATUS{}), generators)
+	proximityPlacementGroupProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) ProximityPlacementGroupProperties_STATUS {
+		var result ProximityPlacementGroupProperties_STATUS
+		result.AvailabilitySets = sliceOfSubResourceWithColocationStatusSTATUS.Draw(t, "AvailabilitySets")
+		result.ColocationStatus = colocationStatus.Draw(t, "ColocationStatus")
+		result.Intent = intent.Draw(t, "Intent")
+		result.ProximityPlacementGroupType = proximityPlacementGroupType.Draw(t, "ProximityPlacementGroupType")
+		result.VirtualMachineScaleSets = sliceOfSubResourceWithColocationStatusSTATUS.Draw(t, "VirtualMachineScaleSets")
+		result.VirtualMachines = sliceOfSubResourceWithColocationStatusSTATUS.Draw(t, "VirtualMachines")
+		return result
+	})
 
 	return proximityPlacementGroupProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForProximityPlacementGroupProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForProximityPlacementGroupProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["ProximityPlacementGroupType"] = gen.PtrOf(gen.OneConstOf(ProximityPlacementGroupType_STATUS_Standard, ProximityPlacementGroupType_STATUS_Ultra))
-}
-
-// AddRelatedPropertyGeneratorsForProximityPlacementGroupProperties_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForProximityPlacementGroupProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["AvailabilitySets"] = gen.SliceOf(SubResourceWithColocationStatus_STATUSGenerator())
-	gens["ColocationStatus"] = gen.PtrOf(InstanceViewStatus_STATUSGenerator())
-	gens["Intent"] = gen.PtrOf(ProximityPlacementGroupPropertiesIntent_STATUSGenerator())
-	gens["VirtualMachineScaleSets"] = gen.SliceOf(SubResourceWithColocationStatus_STATUSGenerator())
-	gens["VirtualMachines"] = gen.SliceOf(SubResourceWithColocationStatus_STATUSGenerator())
 }
 
 func Test_ProximityPlacementGroup_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -244,29 +204,23 @@ func Test_ProximityPlacementGroup_STATUS_WhenSerializedToJson_DeserializesAsEqua
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ProximityPlacementGroup_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForProximityPlacementGroup_STATUS, ProximityPlacementGroup_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForProximityPlacementGroup_STATUS)
 }
 
 // RunJSONSerializationTestForProximityPlacementGroup_STATUS runs a test to see if a specific instance of ProximityPlacementGroup_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForProximityPlacementGroup_STATUS(subject ProximityPlacementGroup_STATUS) string {
+func RunJSONSerializationTestForProximityPlacementGroup_STATUS(t *rapid.T) {
+	subject := ProximityPlacementGroup_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ProximityPlacementGroup_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -275,54 +229,42 @@ func RunJSONSerializationTestForProximityPlacementGroup_STATUS(subject Proximity
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ProximityPlacementGroup_STATUS instances for property testing - lazily instantiated by
 // ProximityPlacementGroup_STATUSGenerator()
-var proximityPlacementGroup_STATUSGenerator gopter.Gen
+var proximityPlacementGroup_STATUSGenerator *rapid.Generator[ProximityPlacementGroup_STATUS]
 
 // ProximityPlacementGroup_STATUSGenerator returns a generator of ProximityPlacementGroup_STATUS instances for property testing.
-// We first initialize proximityPlacementGroup_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ProximityPlacementGroup_STATUSGenerator() gopter.Gen {
+func ProximityPlacementGroup_STATUSGenerator() *rapid.Generator[ProximityPlacementGroup_STATUS] {
 	if proximityPlacementGroup_STATUSGenerator != nil {
 		return proximityPlacementGroup_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForProximityPlacementGroup_STATUS(generators)
-	proximityPlacementGroup_STATUSGenerator = gen.Struct(reflect.TypeOf(ProximityPlacementGroup_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(ProximityPlacementGroupProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
+	zones := rapid.SliceOf(rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForProximityPlacementGroup_STATUS(generators)
-	AddRelatedPropertyGeneratorsForProximityPlacementGroup_STATUS(generators)
-	proximityPlacementGroup_STATUSGenerator = gen.Struct(reflect.TypeOf(ProximityPlacementGroup_STATUS{}), generators)
+	proximityPlacementGroup_STATUSGenerator = rapid.Custom(func(t *rapid.T) ProximityPlacementGroup_STATUS {
+		var result ProximityPlacementGroup_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Location = ptrString.Draw(t, "Location")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Tags = tags.Draw(t, "Tags")
+		result.Type = ptrString.Draw(t, "Type")
+		result.Zones = zones.Draw(t, "Zones")
+		return result
+	})
 
 	return proximityPlacementGroup_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForProximityPlacementGroup_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForProximityPlacementGroup_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-	gens["Zones"] = gen.SliceOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForProximityPlacementGroup_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForProximityPlacementGroup_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(ProximityPlacementGroupProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }
 
 func Test_SubResourceWithColocationStatus_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -332,29 +274,23 @@ func Test_SubResourceWithColocationStatus_STATUS_WhenSerializedToJson_Deserializ
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SubResourceWithColocationStatus_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSubResourceWithColocationStatus_STATUS, SubResourceWithColocationStatus_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSubResourceWithColocationStatus_STATUS)
 }
 
 // RunJSONSerializationTestForSubResourceWithColocationStatus_STATUS runs a test to see if a specific instance of SubResourceWithColocationStatus_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForSubResourceWithColocationStatus_STATUS(subject SubResourceWithColocationStatus_STATUS) string {
+func RunJSONSerializationTestForSubResourceWithColocationStatus_STATUS(t *rapid.T) {
+	subject := SubResourceWithColocationStatus_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SubResourceWithColocationStatus_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -363,44 +299,29 @@ func RunJSONSerializationTestForSubResourceWithColocationStatus_STATUS(subject S
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SubResourceWithColocationStatus_STATUS instances for property testing - lazily instantiated by
 // SubResourceWithColocationStatus_STATUSGenerator()
-var subResourceWithColocationStatus_STATUSGenerator gopter.Gen
+var subResourceWithColocationStatus_STATUSGenerator *rapid.Generator[SubResourceWithColocationStatus_STATUS]
 
 // SubResourceWithColocationStatus_STATUSGenerator returns a generator of SubResourceWithColocationStatus_STATUS instances for property testing.
-// We first initialize subResourceWithColocationStatus_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func SubResourceWithColocationStatus_STATUSGenerator() gopter.Gen {
+func SubResourceWithColocationStatus_STATUSGenerator() *rapid.Generator[SubResourceWithColocationStatus_STATUS] {
 	if subResourceWithColocationStatus_STATUSGenerator != nil {
 		return subResourceWithColocationStatus_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSubResourceWithColocationStatus_STATUS(generators)
-	subResourceWithColocationStatus_STATUSGenerator = gen.Struct(reflect.TypeOf(SubResourceWithColocationStatus_STATUS{}), generators)
+	colocationStatus := rapid.Ptr(InstanceViewStatus_STATUSGenerator(), true)
+	id := rapid.Ptr(rapid.String(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSubResourceWithColocationStatus_STATUS(generators)
-	AddRelatedPropertyGeneratorsForSubResourceWithColocationStatus_STATUS(generators)
-	subResourceWithColocationStatus_STATUSGenerator = gen.Struct(reflect.TypeOf(SubResourceWithColocationStatus_STATUS{}), generators)
+	subResourceWithColocationStatus_STATUSGenerator = rapid.Custom(func(t *rapid.T) SubResourceWithColocationStatus_STATUS {
+		var result SubResourceWithColocationStatus_STATUS
+		result.ColocationStatus = colocationStatus.Draw(t, "ColocationStatus")
+		result.Id = id.Draw(t, "Id")
+		return result
+	})
 
 	return subResourceWithColocationStatus_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSubResourceWithColocationStatus_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSubResourceWithColocationStatus_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForSubResourceWithColocationStatus_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForSubResourceWithColocationStatus_STATUS(gens map[string]gopter.Gen) {
-	gens["ColocationStatus"] = gen.PtrOf(InstanceViewStatus_STATUSGenerator())
 }

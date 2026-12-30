@@ -10,11 +10,7 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -25,29 +21,23 @@ func Test_GatewayHostnameBindingCertificate_STATUS_WhenSerializedToJson_Deserial
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GatewayHostnameBindingCertificate_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGatewayHostnameBindingCertificate_STATUS, GatewayHostnameBindingCertificate_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGatewayHostnameBindingCertificate_STATUS)
 }
 
 // RunJSONSerializationTestForGatewayHostnameBindingCertificate_STATUS runs a test to see if a specific instance of GatewayHostnameBindingCertificate_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForGatewayHostnameBindingCertificate_STATUS(subject GatewayHostnameBindingCertificate_STATUS) string {
+func RunJSONSerializationTestForGatewayHostnameBindingCertificate_STATUS(t *rapid.T) {
+	subject := GatewayHostnameBindingCertificate_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GatewayHostnameBindingCertificate_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -56,34 +46,31 @@ func RunJSONSerializationTestForGatewayHostnameBindingCertificate_STATUS(subject
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GatewayHostnameBindingCertificate_STATUS instances for property testing - lazily instantiated by
 // GatewayHostnameBindingCertificate_STATUSGenerator()
-var gatewayHostnameBindingCertificate_STATUSGenerator gopter.Gen
+var gatewayHostnameBindingCertificate_STATUSGenerator *rapid.Generator[GatewayHostnameBindingCertificate_STATUS]
 
 // GatewayHostnameBindingCertificate_STATUSGenerator returns a generator of GatewayHostnameBindingCertificate_STATUS instances for property testing.
-func GatewayHostnameBindingCertificate_STATUSGenerator() gopter.Gen {
+func GatewayHostnameBindingCertificate_STATUSGenerator() *rapid.Generator[GatewayHostnameBindingCertificate_STATUS] {
 	if gatewayHostnameBindingCertificate_STATUSGenerator != nil {
 		return gatewayHostnameBindingCertificate_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGatewayHostnameBindingCertificate_STATUS(generators)
-	gatewayHostnameBindingCertificate_STATUSGenerator = gen.Struct(reflect.TypeOf(GatewayHostnameBindingCertificate_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	gatewayHostnameBindingCertificate_STATUSGenerator = rapid.Custom(func(t *rapid.T) GatewayHostnameBindingCertificate_STATUS {
+		var result GatewayHostnameBindingCertificate_STATUS
+		result.Expiry = ptrString.Draw(t, "Expiry")
+		result.Subject = ptrString.Draw(t, "Subject")
+		result.Thumbprint = ptrString.Draw(t, "Thumbprint")
+		return result
+	})
 
 	return gatewayHostnameBindingCertificate_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGatewayHostnameBindingCertificate_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGatewayHostnameBindingCertificate_STATUS(gens map[string]gopter.Gen) {
-	gens["Expiry"] = gen.PtrOf(gen.AlphaString())
-	gens["Subject"] = gen.PtrOf(gen.AlphaString())
-	gens["Thumbprint"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_GatewayHostnameBindingKeyVault_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -93,29 +80,23 @@ func Test_GatewayHostnameBindingKeyVault_WhenSerializedToJson_DeserializesAsEqua
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GatewayHostnameBindingKeyVault via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGatewayHostnameBindingKeyVault, GatewayHostnameBindingKeyVaultGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGatewayHostnameBindingKeyVault)
 }
 
 // RunJSONSerializationTestForGatewayHostnameBindingKeyVault runs a test to see if a specific instance of GatewayHostnameBindingKeyVault round trips to JSON and back losslessly
-func RunJSONSerializationTestForGatewayHostnameBindingKeyVault(subject GatewayHostnameBindingKeyVault) string {
+func RunJSONSerializationTestForGatewayHostnameBindingKeyVault(t *rapid.T) {
+	subject := GatewayHostnameBindingKeyVaultGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GatewayHostnameBindingKeyVault
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -124,33 +105,30 @@ func RunJSONSerializationTestForGatewayHostnameBindingKeyVault(subject GatewayHo
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GatewayHostnameBindingKeyVault instances for property testing - lazily instantiated by
 // GatewayHostnameBindingKeyVaultGenerator()
-var gatewayHostnameBindingKeyVaultGenerator gopter.Gen
+var gatewayHostnameBindingKeyVaultGenerator *rapid.Generator[GatewayHostnameBindingKeyVault]
 
 // GatewayHostnameBindingKeyVaultGenerator returns a generator of GatewayHostnameBindingKeyVault instances for property testing.
-func GatewayHostnameBindingKeyVaultGenerator() gopter.Gen {
+func GatewayHostnameBindingKeyVaultGenerator() *rapid.Generator[GatewayHostnameBindingKeyVault] {
 	if gatewayHostnameBindingKeyVaultGenerator != nil {
 		return gatewayHostnameBindingKeyVaultGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGatewayHostnameBindingKeyVault(generators)
-	gatewayHostnameBindingKeyVaultGenerator = gen.Struct(reflect.TypeOf(GatewayHostnameBindingKeyVault{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	gatewayHostnameBindingKeyVaultGenerator = rapid.Custom(func(t *rapid.T) GatewayHostnameBindingKeyVault {
+		var result GatewayHostnameBindingKeyVault
+		result.IdentityClientId = ptrString.Draw(t, "IdentityClientId")
+		result.SecretId = ptrString.Draw(t, "SecretId")
+		return result
+	})
 
 	return gatewayHostnameBindingKeyVaultGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGatewayHostnameBindingKeyVault is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGatewayHostnameBindingKeyVault(gens map[string]gopter.Gen) {
-	gens["IdentityClientId"] = gen.PtrOf(gen.AlphaString())
-	gens["SecretId"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_GatewayHostnameBindingKeyVaultLastStatus_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -160,29 +138,23 @@ func Test_GatewayHostnameBindingKeyVaultLastStatus_STATUS_WhenSerializedToJson_D
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GatewayHostnameBindingKeyVaultLastStatus_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGatewayHostnameBindingKeyVaultLastStatus_STATUS, GatewayHostnameBindingKeyVaultLastStatus_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGatewayHostnameBindingKeyVaultLastStatus_STATUS)
 }
 
 // RunJSONSerializationTestForGatewayHostnameBindingKeyVaultLastStatus_STATUS runs a test to see if a specific instance of GatewayHostnameBindingKeyVaultLastStatus_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForGatewayHostnameBindingKeyVaultLastStatus_STATUS(subject GatewayHostnameBindingKeyVaultLastStatus_STATUS) string {
+func RunJSONSerializationTestForGatewayHostnameBindingKeyVaultLastStatus_STATUS(t *rapid.T) {
+	subject := GatewayHostnameBindingKeyVaultLastStatus_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GatewayHostnameBindingKeyVaultLastStatus_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -191,34 +163,31 @@ func RunJSONSerializationTestForGatewayHostnameBindingKeyVaultLastStatus_STATUS(
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GatewayHostnameBindingKeyVaultLastStatus_STATUS instances for property testing - lazily instantiated by
 // GatewayHostnameBindingKeyVaultLastStatus_STATUSGenerator()
-var gatewayHostnameBindingKeyVaultLastStatus_STATUSGenerator gopter.Gen
+var gatewayHostnameBindingKeyVaultLastStatus_STATUSGenerator *rapid.Generator[GatewayHostnameBindingKeyVaultLastStatus_STATUS]
 
 // GatewayHostnameBindingKeyVaultLastStatus_STATUSGenerator returns a generator of GatewayHostnameBindingKeyVaultLastStatus_STATUS instances for property testing.
-func GatewayHostnameBindingKeyVaultLastStatus_STATUSGenerator() gopter.Gen {
+func GatewayHostnameBindingKeyVaultLastStatus_STATUSGenerator() *rapid.Generator[GatewayHostnameBindingKeyVaultLastStatus_STATUS] {
 	if gatewayHostnameBindingKeyVaultLastStatus_STATUSGenerator != nil {
 		return gatewayHostnameBindingKeyVaultLastStatus_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGatewayHostnameBindingKeyVaultLastStatus_STATUS(generators)
-	gatewayHostnameBindingKeyVaultLastStatus_STATUSGenerator = gen.Struct(reflect.TypeOf(GatewayHostnameBindingKeyVaultLastStatus_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	gatewayHostnameBindingKeyVaultLastStatus_STATUSGenerator = rapid.Custom(func(t *rapid.T) GatewayHostnameBindingKeyVaultLastStatus_STATUS {
+		var result GatewayHostnameBindingKeyVaultLastStatus_STATUS
+		result.Code = ptrString.Draw(t, "Code")
+		result.LastSuccessTimeStampUtc = ptrString.Draw(t, "LastSuccessTimeStampUtc")
+		result.TimeStampUtc = ptrString.Draw(t, "TimeStampUtc")
+		return result
+	})
 
 	return gatewayHostnameBindingKeyVaultLastStatus_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGatewayHostnameBindingKeyVaultLastStatus_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGatewayHostnameBindingKeyVaultLastStatus_STATUS(gens map[string]gopter.Gen) {
-	gens["Code"] = gen.PtrOf(gen.AlphaString())
-	gens["LastSuccessTimeStampUtc"] = gen.PtrOf(gen.AlphaString())
-	gens["TimeStampUtc"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_GatewayHostnameBindingKeyVault_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -228,29 +197,23 @@ func Test_GatewayHostnameBindingKeyVault_STATUS_WhenSerializedToJson_Deserialize
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GatewayHostnameBindingKeyVault_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGatewayHostnameBindingKeyVault_STATUS, GatewayHostnameBindingKeyVault_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGatewayHostnameBindingKeyVault_STATUS)
 }
 
 // RunJSONSerializationTestForGatewayHostnameBindingKeyVault_STATUS runs a test to see if a specific instance of GatewayHostnameBindingKeyVault_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForGatewayHostnameBindingKeyVault_STATUS(subject GatewayHostnameBindingKeyVault_STATUS) string {
+func RunJSONSerializationTestForGatewayHostnameBindingKeyVault_STATUS(t *rapid.T) {
+	subject := GatewayHostnameBindingKeyVault_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GatewayHostnameBindingKeyVault_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -259,47 +222,32 @@ func RunJSONSerializationTestForGatewayHostnameBindingKeyVault_STATUS(subject Ga
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GatewayHostnameBindingKeyVault_STATUS instances for property testing - lazily instantiated by
 // GatewayHostnameBindingKeyVault_STATUSGenerator()
-var gatewayHostnameBindingKeyVault_STATUSGenerator gopter.Gen
+var gatewayHostnameBindingKeyVault_STATUSGenerator *rapid.Generator[GatewayHostnameBindingKeyVault_STATUS]
 
 // GatewayHostnameBindingKeyVault_STATUSGenerator returns a generator of GatewayHostnameBindingKeyVault_STATUS instances for property testing.
-// We first initialize gatewayHostnameBindingKeyVault_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func GatewayHostnameBindingKeyVault_STATUSGenerator() gopter.Gen {
+func GatewayHostnameBindingKeyVault_STATUSGenerator() *rapid.Generator[GatewayHostnameBindingKeyVault_STATUS] {
 	if gatewayHostnameBindingKeyVault_STATUSGenerator != nil {
 		return gatewayHostnameBindingKeyVault_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGatewayHostnameBindingKeyVault_STATUS(generators)
-	gatewayHostnameBindingKeyVault_STATUSGenerator = gen.Struct(reflect.TypeOf(GatewayHostnameBindingKeyVault_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	lastStatus := rapid.Ptr(GatewayHostnameBindingKeyVaultLastStatus_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGatewayHostnameBindingKeyVault_STATUS(generators)
-	AddRelatedPropertyGeneratorsForGatewayHostnameBindingKeyVault_STATUS(generators)
-	gatewayHostnameBindingKeyVault_STATUSGenerator = gen.Struct(reflect.TypeOf(GatewayHostnameBindingKeyVault_STATUS{}), generators)
+	gatewayHostnameBindingKeyVault_STATUSGenerator = rapid.Custom(func(t *rapid.T) GatewayHostnameBindingKeyVault_STATUS {
+		var result GatewayHostnameBindingKeyVault_STATUS
+		result.IdentityClientId = ptrString.Draw(t, "IdentityClientId")
+		result.LastStatus = lastStatus.Draw(t, "LastStatus")
+		result.SecretId = ptrString.Draw(t, "SecretId")
+		return result
+	})
 
 	return gatewayHostnameBindingKeyVault_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGatewayHostnameBindingKeyVault_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGatewayHostnameBindingKeyVault_STATUS(gens map[string]gopter.Gen) {
-	gens["IdentityClientId"] = gen.PtrOf(gen.AlphaString())
-	gens["SecretId"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForGatewayHostnameBindingKeyVault_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGatewayHostnameBindingKeyVault_STATUS(gens map[string]gopter.Gen) {
-	gens["LastStatus"] = gen.PtrOf(GatewayHostnameBindingKeyVaultLastStatus_STATUSGenerator())
 }
 
 func Test_GatewaysHostnameBinding_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -309,29 +257,23 @@ func Test_GatewaysHostnameBinding_WhenSerializedToJson_DeserializesAsEqual(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GatewaysHostnameBinding via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGatewaysHostnameBinding, GatewaysHostnameBindingGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGatewaysHostnameBinding)
 }
 
 // RunJSONSerializationTestForGatewaysHostnameBinding runs a test to see if a specific instance of GatewaysHostnameBinding round trips to JSON and back losslessly
-func RunJSONSerializationTestForGatewaysHostnameBinding(subject GatewaysHostnameBinding) string {
+func RunJSONSerializationTestForGatewaysHostnameBinding(t *rapid.T) {
+	subject := GatewaysHostnameBindingGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GatewaysHostnameBinding
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -340,33 +282,31 @@ func RunJSONSerializationTestForGatewaysHostnameBinding(subject GatewaysHostname
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GatewaysHostnameBinding instances for property testing - lazily instantiated by
 // GatewaysHostnameBindingGenerator()
-var gatewaysHostnameBindingGenerator gopter.Gen
+var gatewaysHostnameBindingGenerator *rapid.Generator[GatewaysHostnameBinding]
 
 // GatewaysHostnameBindingGenerator returns a generator of GatewaysHostnameBinding instances for property testing.
-func GatewaysHostnameBindingGenerator() gopter.Gen {
+func GatewaysHostnameBindingGenerator() *rapid.Generator[GatewaysHostnameBinding] {
 	if gatewaysHostnameBindingGenerator != nil {
 		return gatewaysHostnameBindingGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForGatewaysHostnameBinding(generators)
-	gatewaysHostnameBindingGenerator = gen.Struct(reflect.TypeOf(GatewaysHostnameBinding{}), generators)
+	spec := GatewaysHostnameBinding_SpecGenerator()
+	status := GatewaysHostnameBinding_STATUSGenerator()
+
+	gatewaysHostnameBindingGenerator = rapid.Custom(func(t *rapid.T) GatewaysHostnameBinding {
+		var result GatewaysHostnameBinding
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return gatewaysHostnameBindingGenerator
-}
-
-// AddRelatedPropertyGeneratorsForGatewaysHostnameBinding is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGatewaysHostnameBinding(gens map[string]gopter.Gen) {
-	gens["Spec"] = GatewaysHostnameBinding_SpecGenerator()
-	gens["Status"] = GatewaysHostnameBinding_STATUSGenerator()
 }
 
 func Test_GatewaysHostnameBindingOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -376,29 +316,23 @@ func Test_GatewaysHostnameBindingOperatorSpec_WhenSerializedToJson_DeserializesA
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GatewaysHostnameBindingOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGatewaysHostnameBindingOperatorSpec, GatewaysHostnameBindingOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGatewaysHostnameBindingOperatorSpec)
 }
 
 // RunJSONSerializationTestForGatewaysHostnameBindingOperatorSpec runs a test to see if a specific instance of GatewaysHostnameBindingOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForGatewaysHostnameBindingOperatorSpec(subject GatewaysHostnameBindingOperatorSpec) string {
+func RunJSONSerializationTestForGatewaysHostnameBindingOperatorSpec(t *rapid.T) {
+	subject := GatewaysHostnameBindingOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GatewaysHostnameBindingOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -407,24 +341,21 @@ func RunJSONSerializationTestForGatewaysHostnameBindingOperatorSpec(subject Gate
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GatewaysHostnameBindingOperatorSpec instances for property testing - lazily instantiated by
 // GatewaysHostnameBindingOperatorSpecGenerator()
-var gatewaysHostnameBindingOperatorSpecGenerator gopter.Gen
+var gatewaysHostnameBindingOperatorSpecGenerator *rapid.Generator[GatewaysHostnameBindingOperatorSpec]
 
 // GatewaysHostnameBindingOperatorSpecGenerator returns a generator of GatewaysHostnameBindingOperatorSpec instances for property testing.
-func GatewaysHostnameBindingOperatorSpecGenerator() gopter.Gen {
+func GatewaysHostnameBindingOperatorSpecGenerator() *rapid.Generator[GatewaysHostnameBindingOperatorSpec] {
 	if gatewaysHostnameBindingOperatorSpecGenerator != nil {
 		return gatewaysHostnameBindingOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	gatewaysHostnameBindingOperatorSpecGenerator = gen.Struct(reflect.TypeOf(GatewaysHostnameBindingOperatorSpec{}), generators)
+	gatewaysHostnameBindingOperatorSpecGenerator = rapid.Just(GatewaysHostnameBindingOperatorSpec{})
 
 	return gatewaysHostnameBindingOperatorSpecGenerator
 }
@@ -436,29 +367,23 @@ func Test_GatewaysHostnameBinding_STATUS_WhenSerializedToJson_DeserializesAsEqua
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GatewaysHostnameBinding_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGatewaysHostnameBinding_STATUS, GatewaysHostnameBinding_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGatewaysHostnameBinding_STATUS)
 }
 
 // RunJSONSerializationTestForGatewaysHostnameBinding_STATUS runs a test to see if a specific instance of GatewaysHostnameBinding_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForGatewaysHostnameBinding_STATUS(subject GatewaysHostnameBinding_STATUS) string {
+func RunJSONSerializationTestForGatewaysHostnameBinding_STATUS(t *rapid.T) {
+	subject := GatewaysHostnameBinding_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GatewaysHostnameBinding_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -467,53 +392,40 @@ func RunJSONSerializationTestForGatewaysHostnameBinding_STATUS(subject GatewaysH
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GatewaysHostnameBinding_STATUS instances for property testing - lazily instantiated by
 // GatewaysHostnameBinding_STATUSGenerator()
-var gatewaysHostnameBinding_STATUSGenerator gopter.Gen
+var gatewaysHostnameBinding_STATUSGenerator *rapid.Generator[GatewaysHostnameBinding_STATUS]
 
 // GatewaysHostnameBinding_STATUSGenerator returns a generator of GatewaysHostnameBinding_STATUS instances for property testing.
-// We first initialize gatewaysHostnameBinding_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func GatewaysHostnameBinding_STATUSGenerator() gopter.Gen {
+func GatewaysHostnameBinding_STATUSGenerator() *rapid.Generator[GatewaysHostnameBinding_STATUS] {
 	if gatewaysHostnameBinding_STATUSGenerator != nil {
 		return gatewaysHostnameBinding_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGatewaysHostnameBinding_STATUS(generators)
-	gatewaysHostnameBinding_STATUSGenerator = gen.Struct(reflect.TypeOf(GatewaysHostnameBinding_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	certificate := rapid.Ptr(GatewayHostnameBindingCertificate_STATUSGenerator(), true)
+	keyVault := rapid.Ptr(GatewayHostnameBindingKeyVault_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGatewaysHostnameBinding_STATUS(generators)
-	AddRelatedPropertyGeneratorsForGatewaysHostnameBinding_STATUS(generators)
-	gatewaysHostnameBinding_STATUSGenerator = gen.Struct(reflect.TypeOf(GatewaysHostnameBinding_STATUS{}), generators)
+	gatewaysHostnameBinding_STATUSGenerator = rapid.Custom(func(t *rapid.T) GatewaysHostnameBinding_STATUS {
+		var result GatewaysHostnameBinding_STATUS
+		result.Certificate = certificate.Draw(t, "Certificate")
+		result.Etag = ptrString.Draw(t, "Etag")
+		result.Hostname = ptrString.Draw(t, "Hostname")
+		result.Id = ptrString.Draw(t, "Id")
+		result.KeyVault = keyVault.Draw(t, "KeyVault")
+		result.Name = ptrString.Draw(t, "Name")
+		result.ProvisioningState = ptrString.Draw(t, "ProvisioningState")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return gatewaysHostnameBinding_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGatewaysHostnameBinding_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGatewaysHostnameBinding_STATUS(gens map[string]gopter.Gen) {
-	gens["Etag"] = gen.PtrOf(gen.AlphaString())
-	gens["Hostname"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForGatewaysHostnameBinding_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGatewaysHostnameBinding_STATUS(gens map[string]gopter.Gen) {
-	gens["Certificate"] = gen.PtrOf(GatewayHostnameBindingCertificate_STATUSGenerator())
-	gens["KeyVault"] = gen.PtrOf(GatewayHostnameBindingKeyVault_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }
 
 func Test_GatewaysHostnameBinding_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -523,29 +435,23 @@ func Test_GatewaysHostnameBinding_Spec_WhenSerializedToJson_DeserializesAsEqual(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GatewaysHostnameBinding_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGatewaysHostnameBinding_Spec, GatewaysHostnameBinding_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGatewaysHostnameBinding_Spec)
 }
 
 // RunJSONSerializationTestForGatewaysHostnameBinding_Spec runs a test to see if a specific instance of GatewaysHostnameBinding_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForGatewaysHostnameBinding_Spec(subject GatewaysHostnameBinding_Spec) string {
+func RunJSONSerializationTestForGatewaysHostnameBinding_Spec(t *rapid.T) {
+	subject := GatewaysHostnameBinding_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GatewaysHostnameBinding_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -554,51 +460,39 @@ func RunJSONSerializationTestForGatewaysHostnameBinding_Spec(subject GatewaysHos
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GatewaysHostnameBinding_Spec instances for property testing - lazily instantiated by
 // GatewaysHostnameBinding_SpecGenerator()
-var gatewaysHostnameBinding_SpecGenerator gopter.Gen
+var gatewaysHostnameBinding_SpecGenerator *rapid.Generator[GatewaysHostnameBinding_Spec]
 
 // GatewaysHostnameBinding_SpecGenerator returns a generator of GatewaysHostnameBinding_Spec instances for property testing.
-// We first initialize gatewaysHostnameBinding_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func GatewaysHostnameBinding_SpecGenerator() gopter.Gen {
+func GatewaysHostnameBinding_SpecGenerator() *rapid.Generator[GatewaysHostnameBinding_Spec] {
 	if gatewaysHostnameBinding_SpecGenerator != nil {
 		return gatewaysHostnameBinding_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGatewaysHostnameBinding_Spec(generators)
-	gatewaysHostnameBinding_SpecGenerator = gen.Struct(reflect.TypeOf(GatewaysHostnameBinding_Spec{}), generators)
+	genString := rapid.String()
+	hostname := rapid.Ptr(rapid.String(), true)
+	keyVault := rapid.Ptr(GatewayHostnameBindingKeyVaultGenerator(), true)
+	operatorSpec := rapid.Ptr(GatewaysHostnameBindingOperatorSpecGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGatewaysHostnameBinding_Spec(generators)
-	AddRelatedPropertyGeneratorsForGatewaysHostnameBinding_Spec(generators)
-	gatewaysHostnameBinding_SpecGenerator = gen.Struct(reflect.TypeOf(GatewaysHostnameBinding_Spec{}), generators)
+	gatewaysHostnameBinding_SpecGenerator = rapid.Custom(func(t *rapid.T) GatewaysHostnameBinding_Spec {
+		var result GatewaysHostnameBinding_Spec
+		result.AzureName = genString.Draw(t, "AzureName")
+		result.Hostname = hostname.Draw(t, "Hostname")
+		result.KeyVault = keyVault.Draw(t, "KeyVault")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
+		return result
+	})
 
 	return gatewaysHostnameBinding_SpecGenerator
 }
 
-// AddIndependentPropertyGeneratorsForGatewaysHostnameBinding_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGatewaysHostnameBinding_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["Hostname"] = gen.PtrOf(gen.AlphaString())
-	gens["OriginalVersion"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForGatewaysHostnameBinding_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGatewaysHostnameBinding_Spec(gens map[string]gopter.Gen) {
-	gens["KeyVault"] = gen.PtrOf(GatewayHostnameBindingKeyVaultGenerator())
-	gens["OperatorSpec"] = gen.PtrOf(GatewaysHostnameBindingOperatorSpecGenerator())
-}
-
+// Test_SystemData_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of SystemData_STATUS can be assigned to storage and back losslessly
 func Test_SystemData_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -606,44 +500,34 @@ func Test_SystemData_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from SystemData_STATUS to SystemData_STATUS via AssignProperties_To_SystemData_STATUS & AssignProperties_From_SystemData_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForSystemData_STATUS, SystemData_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := SystemData_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForSystemData_STATUS tests if a specific instance of SystemData_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForSystemData_STATUS(subject SystemData_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.SystemData_STATUS
+		err := copied.AssignProperties_To_SystemData_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.SystemData_STATUS
-	err := copied.AssignProperties_To_SystemData_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual SystemData_STATUS
+		err = actual.AssignProperties_From_SystemData_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual SystemData_STATUS
-	err = actual.AssignProperties_From_SystemData_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_SystemData_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -653,29 +537,23 @@ func Test_SystemData_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SystemData_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSystemData_STATUS, SystemData_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSystemData_STATUS)
 }
 
 // RunJSONSerializationTestForSystemData_STATUS runs a test to see if a specific instance of SystemData_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForSystemData_STATUS(subject SystemData_STATUS) string {
+func RunJSONSerializationTestForSystemData_STATUS(t *rapid.T) {
+	subject := SystemData_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SystemData_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -684,34 +562,31 @@ func RunJSONSerializationTestForSystemData_STATUS(subject SystemData_STATUS) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SystemData_STATUS instances for property testing - lazily instantiated by SystemData_STATUSGenerator()
-var systemData_STATUSGenerator gopter.Gen
+var systemData_STATUSGenerator *rapid.Generator[SystemData_STATUS]
 
 // SystemData_STATUSGenerator returns a generator of SystemData_STATUS instances for property testing.
-func SystemData_STATUSGenerator() gopter.Gen {
+func SystemData_STATUSGenerator() *rapid.Generator[SystemData_STATUS] {
 	if systemData_STATUSGenerator != nil {
 		return systemData_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSystemData_STATUS(generators)
-	systemData_STATUSGenerator = gen.Struct(reflect.TypeOf(SystemData_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	systemData_STATUSGenerator = rapid.Custom(func(t *rapid.T) SystemData_STATUS {
+		var result SystemData_STATUS
+		result.CreatedAt = ptrString.Draw(t, "CreatedAt")
+		result.CreatedBy = ptrString.Draw(t, "CreatedBy")
+		result.CreatedByType = ptrString.Draw(t, "CreatedByType")
+		result.LastModifiedAt = ptrString.Draw(t, "LastModifiedAt")
+		result.LastModifiedBy = ptrString.Draw(t, "LastModifiedBy")
+		result.LastModifiedByType = ptrString.Draw(t, "LastModifiedByType")
+		return result
+	})
 
 	return systemData_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSystemData_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSystemData_STATUS(gens map[string]gopter.Gen) {
-	gens["CreatedAt"] = gen.PtrOf(gen.AlphaString())
-	gens["CreatedBy"] = gen.PtrOf(gen.AlphaString())
-	gens["CreatedByType"] = gen.PtrOf(gen.AlphaString())
-	gens["LastModifiedAt"] = gen.PtrOf(gen.AlphaString())
-	gens["LastModifiedBy"] = gen.PtrOf(gen.AlphaString())
-	gens["LastModifiedByType"] = gen.PtrOf(gen.AlphaString())
 }

@@ -29,7 +29,7 @@ import (
 // +kubebuilder:printcolumn:name="Message",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].message"
 // Storage version of v20210601.WorkspacesSqlPoolsDataMaskingPolicyRule
 // Generator information:
-// - Generated from: /synapse/resource-manager/Microsoft.Synapse/stable/2021-06-01/sqlPool.json
+// - Generated from: /synapse/resource-manager/Microsoft.Synapse/Synapse/stable/2021-06-01/sqlPool.json
 // - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Synapse/workspaces/{workspaceName}/sqlPools/{sqlPoolName}/dataMaskingPolicies/Default/rules/{dataMaskingRuleName}
 type WorkspacesSqlPoolsDataMaskingPolicyRule struct {
 	metav1.TypeMeta   `json:",inline"`
@@ -162,7 +162,7 @@ func (rule *WorkspacesSqlPoolsDataMaskingPolicyRule) OriginalGVK() *schema.Group
 // +kubebuilder:object:root=true
 // Storage version of v20210601.WorkspacesSqlPoolsDataMaskingPolicyRule
 // Generator information:
-// - Generated from: /synapse/resource-manager/Microsoft.Synapse/stable/2021-06-01/sqlPool.json
+// - Generated from: /synapse/resource-manager/Microsoft.Synapse/Synapse/stable/2021-06-01/sqlPool.json
 // - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Synapse/workspaces/{workspaceName}/sqlPools/{sqlPoolName}/dataMaskingPolicies/Default/rules/{dataMaskingRuleName}
 type WorkspacesSqlPoolsDataMaskingPolicyRuleList struct {
 	metav1.TypeMeta `json:",inline"`

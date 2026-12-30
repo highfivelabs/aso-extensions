@@ -13,9 +13,6 @@ type ClustersPool_Spec struct {
 
 	// Properties: The resource-specific properties for this resource.
 	Properties *PoolProperties `json:"properties,omitempty"`
-
-	// Tags: Resource tags.
-	Tags map[string]string `json:"tags,omitempty"`
 }
 
 var _ genruntime.ARMResourceSpec = &ClustersPool_Spec{}
@@ -48,11 +45,12 @@ type PoolProperties struct {
 	// deallocate runtime compute without changing the configured node count, stop the pool.
 	NodeCount *int `json:"nodeCount,omitempty"`
 
-	// ParameterGroup: The required parameter group associated with the pool. When creating a new pool in this API version, the
-	// caller must supply the corresponding default parameter group; customer-created parameter groups are not accepted during
-	// creation. For an existing pool, PUT or PATCH can associate either the corresponding default parameter group or a
-	// customer-created parameter group. The create-visible shape intentionally supports both resource ID forms so a future API
-	// version can allow customer-created parameter groups during creation without a breaking schema change.
+	// ParameterGroup: The parameter group associated with the pool. When omitted during creation, the service applies the
+	// default parameter group compatible with the parent cluster's PostgreSQL version. When supplied during creation in this
+	// API version, it must reference the corresponding default parameter group; customer-created parameter groups are not
+	// accepted during creation. For an existing pool, PUT or PATCH can associate either the corresponding default parameter
+	// group or a customer-created parameter group. The create-visible shape intentionally supports both resource ID forms so a
+	// future API version can allow customer-created parameter groups during creation without a breaking schema change.
 	ParameterGroup *PoolParameterGroupReference `json:"parameterGroup,omitempty"`
 
 	// ScheduledMaintenance: The scheduled maintenance configuration for the pool. The properties available depend on the
@@ -91,9 +89,10 @@ type PoolParameterGroupReference struct {
 	// scheduled maintenance do not apply pending parameter changes.
 	ApplyMethod *ParameterApplyMethod `json:"applyMethod,omitempty"`
 
-	// ParameterGroupResourceId: The Azure resource ID of the associated parameter group. Initial pool creation in this API
-	// version requires the corresponding Microsoft.HorizonDb/locations/parameterGroups resource. For an existing pool, PUT can
-	// specify either the corresponding default group or a customer-created Microsoft.HorizonDb/parameterGroups resource.
+	// ParameterGroupResourceId: The Azure resource ID of the associated parameter group. When the parameter group is supplied
+	// during initial pool creation in this API version, the ID must identify the corresponding
+	// Microsoft.HorizonDb/locations/parameterGroups resource. For an existing pool, PUT can specify either the corresponding
+	// default group or a customer-created Microsoft.HorizonDb/parameterGroups resource.
 	ParameterGroupResourceId *string `json:"parameterGroupResourceId,omitempty"`
 }
 

@@ -184,7 +184,7 @@ type ProvisioningServicesCertificate_Spec struct {
 	// controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a
 	// reference to a devices.azure.hfl.dev/ProvisioningService resource
 	Owner       *genruntime.KnownResourceReference `group:"devices.azure.hfl.dev" json:"owner,omitempty" kind:"ProvisioningService"`
-	Properties  *CertificateProperties             `json:"properties,omitempty"`
+	Properties  *IotdpsCertificateProperties       `json:"properties,omitempty"`
 	PropertyBag genruntime.PropertyBag             `json:"$propertyBag,omitempty"`
 }
 
@@ -210,14 +210,14 @@ func (certificate *ProvisioningServicesCertificate_Spec) ConvertSpecTo(destinati
 
 // Storage version of v20261101.ProvisioningServicesCertificate_STATUS
 type ProvisioningServicesCertificate_STATUS struct {
-	Conditions  []conditions.Condition        `json:"conditions,omitempty"`
-	Etag        *string                       `json:"etag,omitempty"`
-	Id          *string                       `json:"id,omitempty"`
-	Name        *string                       `json:"name,omitempty"`
-	Properties  *CertificateProperties_STATUS `json:"properties,omitempty"`
-	PropertyBag genruntime.PropertyBag        `json:"$propertyBag,omitempty"`
-	SystemData  *SystemData_STATUS            `json:"systemData,omitempty"`
-	Type        *string                       `json:"type,omitempty"`
+	Conditions  []conditions.Condition              `json:"conditions,omitempty"`
+	Etag        *string                             `json:"etag,omitempty"`
+	Id          *string                             `json:"id,omitempty"`
+	Name        *string                             `json:"name,omitempty"`
+	Properties  *IotdpsCertificateProperties_STATUS `json:"properties,omitempty"`
+	PropertyBag genruntime.PropertyBag              `json:"$propertyBag,omitempty"`
+	SystemData  *SystemData_STATUS                  `json:"systemData,omitempty"`
+	Type        *string                             `json:"type,omitempty"`
 }
 
 var _ genruntime.ConvertibleStatus = &ProvisioningServicesCertificate_STATUS{}
@@ -240,17 +240,17 @@ func (certificate *ProvisioningServicesCertificate_STATUS) ConvertStatusTo(desti
 	return destination.ConvertStatusFrom(certificate)
 }
 
-// Storage version of v20261101.CertificateProperties
+// Storage version of v20261101.IotdpsCertificateProperties
 // The description of an X509 CA Certificate.
-type CertificateProperties struct {
+type IotdpsCertificateProperties struct {
 	Certificate *string                `json:"certificate,omitempty"`
 	IsVerified  *bool                  `json:"isVerified,omitempty"`
 	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 }
 
-// Storage version of v20261101.CertificateProperties_STATUS
+// Storage version of v20261101.IotdpsCertificateProperties_STATUS
 // The description of an X509 CA Certificate.
-type CertificateProperties_STATUS struct {
+type IotdpsCertificateProperties_STATUS struct {
 	Certificate *string                `json:"certificate,omitempty"`
 	Created     *string                `json:"created,omitempty"`
 	Expiry      *string                `json:"expiry,omitempty"`

@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ApiEntityReference_WhenSerializedToJson_DeserializesAsEqual(t *testing
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiEntityReference via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiEntityReference, ApiEntityReferenceGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiEntityReference)
 }
 
 // RunJSONSerializationTestForApiEntityReference runs a test to see if a specific instance of ApiEntityReference round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiEntityReference(subject ApiEntityReference) string {
+func RunJSONSerializationTestForApiEntityReference(t *rapid.T) {
+	subject := ApiEntityReferenceGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiEntityReference
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,31 +45,28 @@ func RunJSONSerializationTestForApiEntityReference(subject ApiEntityReference) s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiEntityReference instances for property testing - lazily instantiated by ApiEntityReferenceGenerator()
-var apiEntityReferenceGenerator gopter.Gen
+var apiEntityReferenceGenerator *rapid.Generator[ApiEntityReference]
 
 // ApiEntityReferenceGenerator returns a generator of ApiEntityReference instances for property testing.
-func ApiEntityReferenceGenerator() gopter.Gen {
+func ApiEntityReferenceGenerator() *rapid.Generator[ApiEntityReference] {
 	if apiEntityReferenceGenerator != nil {
 		return apiEntityReferenceGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiEntityReference(generators)
-	apiEntityReferenceGenerator = gen.Struct(reflect.TypeOf(ApiEntityReference{}), generators)
+	id := rapid.Ptr(rapid.String(), true)
+
+	apiEntityReferenceGenerator = rapid.Custom(func(t *rapid.T) ApiEntityReference {
+		var result ApiEntityReference
+		result.Id = id.Draw(t, "Id")
+		return result
+	})
 
 	return apiEntityReferenceGenerator
-}
-
-// AddIndependentPropertyGeneratorsForApiEntityReference is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForApiEntityReference(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_InterconnectBlockProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -89,29 +76,23 @@ func Test_InterconnectBlockProperties_WhenSerializedToJson_DeserializesAsEqual(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of InterconnectBlockProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForInterconnectBlockProperties, InterconnectBlockPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForInterconnectBlockProperties)
 }
 
 // RunJSONSerializationTestForInterconnectBlockProperties runs a test to see if a specific instance of InterconnectBlockProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForInterconnectBlockProperties(subject InterconnectBlockProperties) string {
+func RunJSONSerializationTestForInterconnectBlockProperties(t *rapid.T) {
+	subject := InterconnectBlockPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual InterconnectBlockProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -120,32 +101,29 @@ func RunJSONSerializationTestForInterconnectBlockProperties(subject Interconnect
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of InterconnectBlockProperties instances for property testing - lazily instantiated by
 // InterconnectBlockPropertiesGenerator()
-var interconnectBlockPropertiesGenerator gopter.Gen
+var interconnectBlockPropertiesGenerator *rapid.Generator[InterconnectBlockProperties]
 
 // InterconnectBlockPropertiesGenerator returns a generator of InterconnectBlockProperties instances for property testing.
-func InterconnectBlockPropertiesGenerator() gopter.Gen {
+func InterconnectBlockPropertiesGenerator() *rapid.Generator[InterconnectBlockProperties] {
 	if interconnectBlockPropertiesGenerator != nil {
 		return interconnectBlockPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForInterconnectBlockProperties(generators)
-	interconnectBlockPropertiesGenerator = gen.Struct(reflect.TypeOf(InterconnectBlockProperties{}), generators)
+	interconnectGroup := rapid.Ptr(ApiEntityReferenceGenerator(), true)
+
+	interconnectBlockPropertiesGenerator = rapid.Custom(func(t *rapid.T) InterconnectBlockProperties {
+		var result InterconnectBlockProperties
+		result.InterconnectGroup = interconnectGroup.Draw(t, "InterconnectGroup")
+		return result
+	})
 
 	return interconnectBlockPropertiesGenerator
-}
-
-// AddRelatedPropertyGeneratorsForInterconnectBlockProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForInterconnectBlockProperties(gens map[string]gopter.Gen) {
-	gens["InterconnectGroup"] = gen.PtrOf(ApiEntityReferenceGenerator())
 }
 
 func Test_InterconnectBlock_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -155,29 +133,23 @@ func Test_InterconnectBlock_Spec_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of InterconnectBlock_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForInterconnectBlock_Spec, InterconnectBlock_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForInterconnectBlock_Spec)
 }
 
 // RunJSONSerializationTestForInterconnectBlock_Spec runs a test to see if a specific instance of InterconnectBlock_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForInterconnectBlock_Spec(subject InterconnectBlock_Spec) string {
+func RunJSONSerializationTestForInterconnectBlock_Spec(t *rapid.T) {
+	subject := InterconnectBlock_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual InterconnectBlock_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -186,53 +158,43 @@ func RunJSONSerializationTestForInterconnectBlock_Spec(subject InterconnectBlock
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of InterconnectBlock_Spec instances for property testing - lazily instantiated by
 // InterconnectBlock_SpecGenerator()
-var interconnectBlock_SpecGenerator gopter.Gen
+var interconnectBlock_SpecGenerator *rapid.Generator[InterconnectBlock_Spec]
 
 // InterconnectBlock_SpecGenerator returns a generator of InterconnectBlock_Spec instances for property testing.
-// We first initialize interconnectBlock_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func InterconnectBlock_SpecGenerator() gopter.Gen {
+func InterconnectBlock_SpecGenerator() *rapid.Generator[InterconnectBlock_Spec] {
 	if interconnectBlock_SpecGenerator != nil {
 		return interconnectBlock_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForInterconnectBlock_Spec(generators)
-	interconnectBlock_SpecGenerator = gen.Struct(reflect.TypeOf(InterconnectBlock_Spec{}), generators)
+	location := rapid.Ptr(rapid.String(), true)
+	name := rapid.String()
+	placement := rapid.Ptr(PlacementGenerator(), true)
+	properties := rapid.Ptr(InterconnectBlockPropertiesGenerator(), true)
+	sku := rapid.Ptr(SkuGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
+	zones := rapid.SliceOf(rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForInterconnectBlock_Spec(generators)
-	AddRelatedPropertyGeneratorsForInterconnectBlock_Spec(generators)
-	interconnectBlock_SpecGenerator = gen.Struct(reflect.TypeOf(InterconnectBlock_Spec{}), generators)
+	interconnectBlock_SpecGenerator = rapid.Custom(func(t *rapid.T) InterconnectBlock_Spec {
+		var result InterconnectBlock_Spec
+		result.Location = location.Draw(t, "Location")
+		result.Name = name.Draw(t, "Name")
+		result.Placement = placement.Draw(t, "Placement")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Sku = sku.Draw(t, "Sku")
+		result.Tags = tags.Draw(t, "Tags")
+		result.Zones = zones.Draw(t, "Zones")
+		return result
+	})
 
 	return interconnectBlock_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForInterconnectBlock_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForInterconnectBlock_Spec(gens map[string]gopter.Gen) {
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.AlphaString()
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["Zones"] = gen.SliceOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForInterconnectBlock_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForInterconnectBlock_Spec(gens map[string]gopter.Gen) {
-	gens["Placement"] = gen.PtrOf(PlacementGenerator())
-	gens["Properties"] = gen.PtrOf(InterconnectBlockPropertiesGenerator())
-	gens["Sku"] = gen.PtrOf(SkuGenerator())
 }
 
 func Test_Placement_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -242,29 +204,23 @@ func Test_Placement_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of Placement via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPlacement, PlacementGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPlacement)
 }
 
 // RunJSONSerializationTestForPlacement runs a test to see if a specific instance of Placement round trips to JSON and back losslessly
-func RunJSONSerializationTestForPlacement(subject Placement) string {
+func RunJSONSerializationTestForPlacement(t *rapid.T) {
+	subject := PlacementGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual Placement
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -273,33 +229,31 @@ func RunJSONSerializationTestForPlacement(subject Placement) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of Placement instances for property testing - lazily instantiated by PlacementGenerator()
-var placementGenerator gopter.Gen
+var placementGenerator *rapid.Generator[Placement]
 
 // PlacementGenerator returns a generator of Placement instances for property testing.
-func PlacementGenerator() gopter.Gen {
+func PlacementGenerator() *rapid.Generator[Placement] {
 	if placementGenerator != nil {
 		return placementGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPlacement(generators)
-	placementGenerator = gen.Struct(reflect.TypeOf(Placement{}), generators)
+	sliceOfString := rapid.SliceOf(rapid.String())
+	zonePlacementPolicy := rapid.Ptr(rapid.SampledFrom([]ZonePlacementPolicyType{ZonePlacementPolicyType_Any, ZonePlacementPolicyType_Auto}), true)
+
+	placementGenerator = rapid.Custom(func(t *rapid.T) Placement {
+		var result Placement
+		result.ExcludeZones = sliceOfString.Draw(t, "ExcludeZones")
+		result.IncludeZones = sliceOfString.Draw(t, "IncludeZones")
+		result.ZonePlacementPolicy = zonePlacementPolicy.Draw(t, "ZonePlacementPolicy")
+		return result
+	})
 
 	return placementGenerator
-}
-
-// AddIndependentPropertyGeneratorsForPlacement is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForPlacement(gens map[string]gopter.Gen) {
-	gens["ExcludeZones"] = gen.SliceOf(gen.AlphaString())
-	gens["IncludeZones"] = gen.SliceOf(gen.AlphaString())
-	gens["ZonePlacementPolicy"] = gen.PtrOf(gen.OneConstOf(ZonePlacementPolicyType_Any, ZonePlacementPolicyType_Auto))
 }
 
 func Test_Sku_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -309,29 +263,23 @@ func Test_Sku_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of Sku via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSku, SkuGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSku)
 }
 
 // RunJSONSerializationTestForSku runs a test to see if a specific instance of Sku round trips to JSON and back losslessly
-func RunJSONSerializationTestForSku(subject Sku) string {
+func RunJSONSerializationTestForSku(t *rapid.T) {
+	subject := SkuGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual Sku
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -340,31 +288,29 @@ func RunJSONSerializationTestForSku(subject Sku) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of Sku instances for property testing - lazily instantiated by SkuGenerator()
-var skuGenerator gopter.Gen
+var skuGenerator *rapid.Generator[Sku]
 
 // SkuGenerator returns a generator of Sku instances for property testing.
-func SkuGenerator() gopter.Gen {
+func SkuGenerator() *rapid.Generator[Sku] {
 	if skuGenerator != nil {
 		return skuGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSku(generators)
-	skuGenerator = gen.Struct(reflect.TypeOf(Sku{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	capacity := rapid.Ptr(rapid.Int(), true)
+
+	skuGenerator = rapid.Custom(func(t *rapid.T) Sku {
+		var result Sku
+		result.Capacity = capacity.Draw(t, "Capacity")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Tier = ptrString.Draw(t, "Tier")
+		return result
+	})
 
 	return skuGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSku is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSku(gens map[string]gopter.Gen) {
-	gens["Capacity"] = gen.PtrOf(gen.Int())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Tier"] = gen.PtrOf(gen.AlphaString())
 }

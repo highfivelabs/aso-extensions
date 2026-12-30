@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ProductGroupLinkContractProperties_STATUS_WhenSerializedToJson_Deseria
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ProductGroupLinkContractProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForProductGroupLinkContractProperties_STATUS, ProductGroupLinkContractProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForProductGroupLinkContractProperties_STATUS)
 }
 
 // RunJSONSerializationTestForProductGroupLinkContractProperties_STATUS runs a test to see if a specific instance of ProductGroupLinkContractProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForProductGroupLinkContractProperties_STATUS(subject ProductGroupLinkContractProperties_STATUS) string {
+func RunJSONSerializationTestForProductGroupLinkContractProperties_STATUS(t *rapid.T) {
+	subject := ProductGroupLinkContractProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ProductGroupLinkContractProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,32 +45,29 @@ func RunJSONSerializationTestForProductGroupLinkContractProperties_STATUS(subjec
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ProductGroupLinkContractProperties_STATUS instances for property testing - lazily instantiated by
 // ProductGroupLinkContractProperties_STATUSGenerator()
-var productGroupLinkContractProperties_STATUSGenerator gopter.Gen
+var productGroupLinkContractProperties_STATUSGenerator *rapid.Generator[ProductGroupLinkContractProperties_STATUS]
 
 // ProductGroupLinkContractProperties_STATUSGenerator returns a generator of ProductGroupLinkContractProperties_STATUS instances for property testing.
-func ProductGroupLinkContractProperties_STATUSGenerator() gopter.Gen {
+func ProductGroupLinkContractProperties_STATUSGenerator() *rapid.Generator[ProductGroupLinkContractProperties_STATUS] {
 	if productGroupLinkContractProperties_STATUSGenerator != nil {
 		return productGroupLinkContractProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForProductGroupLinkContractProperties_STATUS(generators)
-	productGroupLinkContractProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(ProductGroupLinkContractProperties_STATUS{}), generators)
+	groupId := rapid.Ptr(rapid.String(), true)
+
+	productGroupLinkContractProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) ProductGroupLinkContractProperties_STATUS {
+		var result ProductGroupLinkContractProperties_STATUS
+		result.GroupId = groupId.Draw(t, "GroupId")
+		return result
+	})
 
 	return productGroupLinkContractProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForProductGroupLinkContractProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForProductGroupLinkContractProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["GroupId"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_ProductGroupLink_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -90,29 +77,23 @@ func Test_ProductGroupLink_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ProductGroupLink_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForProductGroupLink_STATUS, ProductGroupLink_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForProductGroupLink_STATUS)
 }
 
 // RunJSONSerializationTestForProductGroupLink_STATUS runs a test to see if a specific instance of ProductGroupLink_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForProductGroupLink_STATUS(subject ProductGroupLink_STATUS) string {
+func RunJSONSerializationTestForProductGroupLink_STATUS(t *rapid.T) {
+	subject := ProductGroupLink_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ProductGroupLink_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -121,46 +102,31 @@ func RunJSONSerializationTestForProductGroupLink_STATUS(subject ProductGroupLink
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ProductGroupLink_STATUS instances for property testing - lazily instantiated by
 // ProductGroupLink_STATUSGenerator()
-var productGroupLink_STATUSGenerator gopter.Gen
+var productGroupLink_STATUSGenerator *rapid.Generator[ProductGroupLink_STATUS]
 
 // ProductGroupLink_STATUSGenerator returns a generator of ProductGroupLink_STATUS instances for property testing.
-// We first initialize productGroupLink_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ProductGroupLink_STATUSGenerator() gopter.Gen {
+func ProductGroupLink_STATUSGenerator() *rapid.Generator[ProductGroupLink_STATUS] {
 	if productGroupLink_STATUSGenerator != nil {
 		return productGroupLink_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForProductGroupLink_STATUS(generators)
-	productGroupLink_STATUSGenerator = gen.Struct(reflect.TypeOf(ProductGroupLink_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(ProductGroupLinkContractProperties_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForProductGroupLink_STATUS(generators)
-	AddRelatedPropertyGeneratorsForProductGroupLink_STATUS(generators)
-	productGroupLink_STATUSGenerator = gen.Struct(reflect.TypeOf(ProductGroupLink_STATUS{}), generators)
+	productGroupLink_STATUSGenerator = rapid.Custom(func(t *rapid.T) ProductGroupLink_STATUS {
+		var result ProductGroupLink_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return productGroupLink_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForProductGroupLink_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForProductGroupLink_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForProductGroupLink_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForProductGroupLink_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(ProductGroupLinkContractProperties_STATUSGenerator())
 }

@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_TagOperationLinkContractProperties_WhenSerializedToJson_DeserializesAs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TagOperationLinkContractProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTagOperationLinkContractProperties, TagOperationLinkContractPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTagOperationLinkContractProperties)
 }
 
 // RunJSONSerializationTestForTagOperationLinkContractProperties runs a test to see if a specific instance of TagOperationLinkContractProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForTagOperationLinkContractProperties(subject TagOperationLinkContractProperties) string {
+func RunJSONSerializationTestForTagOperationLinkContractProperties(t *rapid.T) {
+	subject := TagOperationLinkContractPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TagOperationLinkContractProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,32 +45,29 @@ func RunJSONSerializationTestForTagOperationLinkContractProperties(subject TagOp
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TagOperationLinkContractProperties instances for property testing - lazily instantiated by
 // TagOperationLinkContractPropertiesGenerator()
-var tagOperationLinkContractPropertiesGenerator gopter.Gen
+var tagOperationLinkContractPropertiesGenerator *rapid.Generator[TagOperationLinkContractProperties]
 
 // TagOperationLinkContractPropertiesGenerator returns a generator of TagOperationLinkContractProperties instances for property testing.
-func TagOperationLinkContractPropertiesGenerator() gopter.Gen {
+func TagOperationLinkContractPropertiesGenerator() *rapid.Generator[TagOperationLinkContractProperties] {
 	if tagOperationLinkContractPropertiesGenerator != nil {
 		return tagOperationLinkContractPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTagOperationLinkContractProperties(generators)
-	tagOperationLinkContractPropertiesGenerator = gen.Struct(reflect.TypeOf(TagOperationLinkContractProperties{}), generators)
+	operationId := rapid.Ptr(rapid.String(), true)
+
+	tagOperationLinkContractPropertiesGenerator = rapid.Custom(func(t *rapid.T) TagOperationLinkContractProperties {
+		var result TagOperationLinkContractProperties
+		result.OperationId = operationId.Draw(t, "OperationId")
+		return result
+	})
 
 	return tagOperationLinkContractPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForTagOperationLinkContractProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForTagOperationLinkContractProperties(gens map[string]gopter.Gen) {
-	gens["OperationId"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_TagOperationLink_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -90,29 +77,23 @@ func Test_TagOperationLink_Spec_WhenSerializedToJson_DeserializesAsEqual(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TagOperationLink_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTagOperationLink_Spec, TagOperationLink_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTagOperationLink_Spec)
 }
 
 // RunJSONSerializationTestForTagOperationLink_Spec runs a test to see if a specific instance of TagOperationLink_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForTagOperationLink_Spec(subject TagOperationLink_Spec) string {
+func RunJSONSerializationTestForTagOperationLink_Spec(t *rapid.T) {
+	subject := TagOperationLink_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TagOperationLink_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -121,44 +102,29 @@ func RunJSONSerializationTestForTagOperationLink_Spec(subject TagOperationLink_S
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TagOperationLink_Spec instances for property testing - lazily instantiated by
 // TagOperationLink_SpecGenerator()
-var tagOperationLink_SpecGenerator gopter.Gen
+var tagOperationLink_SpecGenerator *rapid.Generator[TagOperationLink_Spec]
 
 // TagOperationLink_SpecGenerator returns a generator of TagOperationLink_Spec instances for property testing.
-// We first initialize tagOperationLink_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func TagOperationLink_SpecGenerator() gopter.Gen {
+func TagOperationLink_SpecGenerator() *rapid.Generator[TagOperationLink_Spec] {
 	if tagOperationLink_SpecGenerator != nil {
 		return tagOperationLink_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTagOperationLink_Spec(generators)
-	tagOperationLink_SpecGenerator = gen.Struct(reflect.TypeOf(TagOperationLink_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(TagOperationLinkContractPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTagOperationLink_Spec(generators)
-	AddRelatedPropertyGeneratorsForTagOperationLink_Spec(generators)
-	tagOperationLink_SpecGenerator = gen.Struct(reflect.TypeOf(TagOperationLink_Spec{}), generators)
+	tagOperationLink_SpecGenerator = rapid.Custom(func(t *rapid.T) TagOperationLink_Spec {
+		var result TagOperationLink_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return tagOperationLink_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForTagOperationLink_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForTagOperationLink_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForTagOperationLink_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForTagOperationLink_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(TagOperationLinkContractPropertiesGenerator())
 }

@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ApiOperation_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiOperation_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiOperation_Spec, ApiOperation_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiOperation_Spec)
 }
 
 // RunJSONSerializationTestForApiOperation_Spec runs a test to see if a specific instance of ApiOperation_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiOperation_Spec(subject ApiOperation_Spec) string {
+func RunJSONSerializationTestForApiOperation_Spec(t *rapid.T) {
+	subject := ApiOperation_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiOperation_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,45 +45,30 @@ func RunJSONSerializationTestForApiOperation_Spec(subject ApiOperation_Spec) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiOperation_Spec instances for property testing - lazily instantiated by ApiOperation_SpecGenerator()
-var apiOperation_SpecGenerator gopter.Gen
+var apiOperation_SpecGenerator *rapid.Generator[ApiOperation_Spec]
 
 // ApiOperation_SpecGenerator returns a generator of ApiOperation_Spec instances for property testing.
-// We first initialize apiOperation_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ApiOperation_SpecGenerator() gopter.Gen {
+func ApiOperation_SpecGenerator() *rapid.Generator[ApiOperation_Spec] {
 	if apiOperation_SpecGenerator != nil {
 		return apiOperation_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiOperation_Spec(generators)
-	apiOperation_SpecGenerator = gen.Struct(reflect.TypeOf(ApiOperation_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(OperationContractPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiOperation_Spec(generators)
-	AddRelatedPropertyGeneratorsForApiOperation_Spec(generators)
-	apiOperation_SpecGenerator = gen.Struct(reflect.TypeOf(ApiOperation_Spec{}), generators)
+	apiOperation_SpecGenerator = rapid.Custom(func(t *rapid.T) ApiOperation_Spec {
+		var result ApiOperation_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return apiOperation_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForApiOperation_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForApiOperation_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForApiOperation_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForApiOperation_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(OperationContractPropertiesGenerator())
 }
 
 func Test_OperationContractProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -103,29 +78,23 @@ func Test_OperationContractProperties_WhenSerializedToJson_DeserializesAsEqual(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of OperationContractProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForOperationContractProperties, OperationContractPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForOperationContractProperties)
 }
 
 // RunJSONSerializationTestForOperationContractProperties runs a test to see if a specific instance of OperationContractProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForOperationContractProperties(subject OperationContractProperties) string {
+func RunJSONSerializationTestForOperationContractProperties(t *rapid.T) {
+	subject := OperationContractPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual OperationContractProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -134,52 +103,39 @@ func RunJSONSerializationTestForOperationContractProperties(subject OperationCon
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of OperationContractProperties instances for property testing - lazily instantiated by
 // OperationContractPropertiesGenerator()
-var operationContractPropertiesGenerator gopter.Gen
+var operationContractPropertiesGenerator *rapid.Generator[OperationContractProperties]
 
 // OperationContractPropertiesGenerator returns a generator of OperationContractProperties instances for property testing.
-// We first initialize operationContractPropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func OperationContractPropertiesGenerator() gopter.Gen {
+func OperationContractPropertiesGenerator() *rapid.Generator[OperationContractProperties] {
 	if operationContractPropertiesGenerator != nil {
 		return operationContractPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForOperationContractProperties(generators)
-	operationContractPropertiesGenerator = gen.Struct(reflect.TypeOf(OperationContractProperties{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	request := rapid.Ptr(RequestContractGenerator(), true)
+	responses := rapid.SliceOf(ResponseContractGenerator())
+	templateParameters := rapid.SliceOf(ParameterContractGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForOperationContractProperties(generators)
-	AddRelatedPropertyGeneratorsForOperationContractProperties(generators)
-	operationContractPropertiesGenerator = gen.Struct(reflect.TypeOf(OperationContractProperties{}), generators)
+	operationContractPropertiesGenerator = rapid.Custom(func(t *rapid.T) OperationContractProperties {
+		var result OperationContractProperties
+		result.Description = ptrString.Draw(t, "Description")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.Method = ptrString.Draw(t, "Method")
+		result.Policies = ptrString.Draw(t, "Policies")
+		result.Request = request.Draw(t, "Request")
+		result.Responses = responses.Draw(t, "Responses")
+		result.TemplateParameters = templateParameters.Draw(t, "TemplateParameters")
+		result.UrlTemplate = ptrString.Draw(t, "UrlTemplate")
+		return result
+	})
 
 	return operationContractPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForOperationContractProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForOperationContractProperties(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["DisplayName"] = gen.PtrOf(gen.AlphaString())
-	gens["Method"] = gen.PtrOf(gen.AlphaString())
-	gens["Policies"] = gen.PtrOf(gen.AlphaString())
-	gens["UrlTemplate"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForOperationContractProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForOperationContractProperties(gens map[string]gopter.Gen) {
-	gens["Request"] = gen.PtrOf(RequestContractGenerator())
-	gens["Responses"] = gen.SliceOf(ResponseContractGenerator())
-	gens["TemplateParameters"] = gen.SliceOf(ParameterContractGenerator())
 }
 
 func Test_ParameterContract_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -189,29 +145,23 @@ func Test_ParameterContract_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ParameterContract via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForParameterContract, ParameterContractGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForParameterContract)
 }
 
 // RunJSONSerializationTestForParameterContract runs a test to see if a specific instance of ParameterContract round trips to JSON and back losslessly
-func RunJSONSerializationTestForParameterContract(subject ParameterContract) string {
+func RunJSONSerializationTestForParameterContract(t *rapid.T) {
+	subject := ParameterContractGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ParameterContract
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -220,54 +170,41 @@ func RunJSONSerializationTestForParameterContract(subject ParameterContract) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ParameterContract instances for property testing - lazily instantiated by ParameterContractGenerator()
-var parameterContractGenerator gopter.Gen
+var parameterContractGenerator *rapid.Generator[ParameterContract]
 
 // ParameterContractGenerator returns a generator of ParameterContract instances for property testing.
-// We first initialize parameterContractGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ParameterContractGenerator() gopter.Gen {
+func ParameterContractGenerator() *rapid.Generator[ParameterContract] {
 	if parameterContractGenerator != nil {
 		return parameterContractGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForParameterContract(generators)
-	parameterContractGenerator = gen.Struct(reflect.TypeOf(ParameterContract{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	examples := rapid.MapOf(
+		rapid.String(),
+		ParameterExampleContractGenerator())
+	required := rapid.Ptr(rapid.Bool(), true)
+	values := rapid.SliceOf(rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForParameterContract(generators)
-	AddRelatedPropertyGeneratorsForParameterContract(generators)
-	parameterContractGenerator = gen.Struct(reflect.TypeOf(ParameterContract{}), generators)
+	parameterContractGenerator = rapid.Custom(func(t *rapid.T) ParameterContract {
+		var result ParameterContract
+		result.DefaultValue = ptrString.Draw(t, "DefaultValue")
+		result.Description = ptrString.Draw(t, "Description")
+		result.Examples = examples.Draw(t, "Examples")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Required = required.Draw(t, "Required")
+		result.SchemaId = ptrString.Draw(t, "SchemaId")
+		result.Type = ptrString.Draw(t, "Type")
+		result.TypeName = ptrString.Draw(t, "TypeName")
+		result.Values = values.Draw(t, "Values")
+		return result
+	})
 
 	return parameterContractGenerator
-}
-
-// AddIndependentPropertyGeneratorsForParameterContract is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForParameterContract(gens map[string]gopter.Gen) {
-	gens["DefaultValue"] = gen.PtrOf(gen.AlphaString())
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Required"] = gen.PtrOf(gen.Bool())
-	gens["SchemaId"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-	gens["TypeName"] = gen.PtrOf(gen.AlphaString())
-	gens["Values"] = gen.SliceOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForParameterContract is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForParameterContract(gens map[string]gopter.Gen) {
-	gens["Examples"] = gen.MapOf(
-		gen.AlphaString(),
-		ParameterExampleContractGenerator())
 }
 
 func Test_ParameterExampleContract_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -277,29 +214,23 @@ func Test_ParameterExampleContract_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ParameterExampleContract via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForParameterExampleContract, ParameterExampleContractGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForParameterExampleContract)
 }
 
 // RunJSONSerializationTestForParameterExampleContract runs a test to see if a specific instance of ParameterExampleContract round trips to JSON and back losslessly
-func RunJSONSerializationTestForParameterExampleContract(subject ParameterExampleContract) string {
+func RunJSONSerializationTestForParameterExampleContract(t *rapid.T) {
+	subject := ParameterExampleContractGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ParameterExampleContract
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -308,34 +239,31 @@ func RunJSONSerializationTestForParameterExampleContract(subject ParameterExampl
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ParameterExampleContract instances for property testing - lazily instantiated by
 // ParameterExampleContractGenerator()
-var parameterExampleContractGenerator gopter.Gen
+var parameterExampleContractGenerator *rapid.Generator[ParameterExampleContract]
 
 // ParameterExampleContractGenerator returns a generator of ParameterExampleContract instances for property testing.
-func ParameterExampleContractGenerator() gopter.Gen {
+func ParameterExampleContractGenerator() *rapid.Generator[ParameterExampleContract] {
 	if parameterExampleContractGenerator != nil {
 		return parameterExampleContractGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForParameterExampleContract(generators)
-	parameterExampleContractGenerator = gen.Struct(reflect.TypeOf(ParameterExampleContract{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	parameterExampleContractGenerator = rapid.Custom(func(t *rapid.T) ParameterExampleContract {
+		var result ParameterExampleContract
+		result.Description = ptrString.Draw(t, "Description")
+		result.ExternalValue = ptrString.Draw(t, "ExternalValue")
+		result.Summary = ptrString.Draw(t, "Summary")
+		return result
+	})
 
 	return parameterExampleContractGenerator
-}
-
-// AddIndependentPropertyGeneratorsForParameterExampleContract is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForParameterExampleContract(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["ExternalValue"] = gen.PtrOf(gen.AlphaString())
-	gens["Summary"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_RepresentationContract_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -345,29 +273,23 @@ func Test_RepresentationContract_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RepresentationContract via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRepresentationContract, RepresentationContractGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRepresentationContract)
 }
 
 // RunJSONSerializationTestForRepresentationContract runs a test to see if a specific instance of RepresentationContract round trips to JSON and back losslessly
-func RunJSONSerializationTestForRepresentationContract(subject RepresentationContract) string {
+func RunJSONSerializationTestForRepresentationContract(t *rapid.T) {
+	subject := RepresentationContractGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RepresentationContract
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -376,51 +298,37 @@ func RunJSONSerializationTestForRepresentationContract(subject RepresentationCon
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RepresentationContract instances for property testing - lazily instantiated by
 // RepresentationContractGenerator()
-var representationContractGenerator gopter.Gen
+var representationContractGenerator *rapid.Generator[RepresentationContract]
 
 // RepresentationContractGenerator returns a generator of RepresentationContract instances for property testing.
-// We first initialize representationContractGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func RepresentationContractGenerator() gopter.Gen {
+func RepresentationContractGenerator() *rapid.Generator[RepresentationContract] {
 	if representationContractGenerator != nil {
 		return representationContractGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRepresentationContract(generators)
-	representationContractGenerator = gen.Struct(reflect.TypeOf(RepresentationContract{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	examples := rapid.MapOf(
+		rapid.String(),
+		ParameterExampleContractGenerator())
+	formParameters := rapid.SliceOf(ParameterContractGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRepresentationContract(generators)
-	AddRelatedPropertyGeneratorsForRepresentationContract(generators)
-	representationContractGenerator = gen.Struct(reflect.TypeOf(RepresentationContract{}), generators)
+	representationContractGenerator = rapid.Custom(func(t *rapid.T) RepresentationContract {
+		var result RepresentationContract
+		result.ContentType = ptrString.Draw(t, "ContentType")
+		result.Examples = examples.Draw(t, "Examples")
+		result.FormParameters = formParameters.Draw(t, "FormParameters")
+		result.SchemaId = ptrString.Draw(t, "SchemaId")
+		result.TypeName = ptrString.Draw(t, "TypeName")
+		return result
+	})
 
 	return representationContractGenerator
-}
-
-// AddIndependentPropertyGeneratorsForRepresentationContract is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRepresentationContract(gens map[string]gopter.Gen) {
-	gens["ContentType"] = gen.PtrOf(gen.AlphaString())
-	gens["SchemaId"] = gen.PtrOf(gen.AlphaString())
-	gens["TypeName"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForRepresentationContract is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForRepresentationContract(gens map[string]gopter.Gen) {
-	gens["Examples"] = gen.MapOf(
-		gen.AlphaString(),
-		ParameterExampleContractGenerator())
-	gens["FormParameters"] = gen.SliceOf(ParameterContractGenerator())
 }
 
 func Test_RequestContract_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -430,29 +338,23 @@ func Test_RequestContract_WhenSerializedToJson_DeserializesAsEqual(t *testing.T)
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RequestContract via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRequestContract, RequestContractGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRequestContract)
 }
 
 // RunJSONSerializationTestForRequestContract runs a test to see if a specific instance of RequestContract round trips to JSON and back losslessly
-func RunJSONSerializationTestForRequestContract(subject RequestContract) string {
+func RunJSONSerializationTestForRequestContract(t *rapid.T) {
+	subject := RequestContractGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RequestContract
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -461,47 +363,33 @@ func RunJSONSerializationTestForRequestContract(subject RequestContract) string 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RequestContract instances for property testing - lazily instantiated by RequestContractGenerator()
-var requestContractGenerator gopter.Gen
+var requestContractGenerator *rapid.Generator[RequestContract]
 
 // RequestContractGenerator returns a generator of RequestContract instances for property testing.
-// We first initialize requestContractGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func RequestContractGenerator() gopter.Gen {
+func RequestContractGenerator() *rapid.Generator[RequestContract] {
 	if requestContractGenerator != nil {
 		return requestContractGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRequestContract(generators)
-	requestContractGenerator = gen.Struct(reflect.TypeOf(RequestContract{}), generators)
+	sliceOfParameterContract := rapid.SliceOf(ParameterContractGenerator())
+	description := rapid.Ptr(rapid.String(), true)
+	representations := rapid.SliceOf(RepresentationContractGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRequestContract(generators)
-	AddRelatedPropertyGeneratorsForRequestContract(generators)
-	requestContractGenerator = gen.Struct(reflect.TypeOf(RequestContract{}), generators)
+	requestContractGenerator = rapid.Custom(func(t *rapid.T) RequestContract {
+		var result RequestContract
+		result.Description = description.Draw(t, "Description")
+		result.Headers = sliceOfParameterContract.Draw(t, "Headers")
+		result.QueryParameters = sliceOfParameterContract.Draw(t, "QueryParameters")
+		result.Representations = representations.Draw(t, "Representations")
+		return result
+	})
 
 	return requestContractGenerator
-}
-
-// AddIndependentPropertyGeneratorsForRequestContract is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRequestContract(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForRequestContract is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForRequestContract(gens map[string]gopter.Gen) {
-	gens["Headers"] = gen.SliceOf(ParameterContractGenerator())
-	gens["QueryParameters"] = gen.SliceOf(ParameterContractGenerator())
-	gens["Representations"] = gen.SliceOf(RepresentationContractGenerator())
 }
 
 func Test_ResponseContract_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -511,29 +399,23 @@ func Test_ResponseContract_WhenSerializedToJson_DeserializesAsEqual(t *testing.T
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ResponseContract via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForResponseContract, ResponseContractGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForResponseContract)
 }
 
 // RunJSONSerializationTestForResponseContract runs a test to see if a specific instance of ResponseContract round trips to JSON and back losslessly
-func RunJSONSerializationTestForResponseContract(subject ResponseContract) string {
+func RunJSONSerializationTestForResponseContract(t *rapid.T) {
+	subject := ResponseContractGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ResponseContract
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -542,45 +424,32 @@ func RunJSONSerializationTestForResponseContract(subject ResponseContract) strin
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ResponseContract instances for property testing - lazily instantiated by ResponseContractGenerator()
-var responseContractGenerator gopter.Gen
+var responseContractGenerator *rapid.Generator[ResponseContract]
 
 // ResponseContractGenerator returns a generator of ResponseContract instances for property testing.
-// We first initialize responseContractGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ResponseContractGenerator() gopter.Gen {
+func ResponseContractGenerator() *rapid.Generator[ResponseContract] {
 	if responseContractGenerator != nil {
 		return responseContractGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForResponseContract(generators)
-	responseContractGenerator = gen.Struct(reflect.TypeOf(ResponseContract{}), generators)
+	description := rapid.Ptr(rapid.String(), true)
+	headers := rapid.SliceOf(ParameterContractGenerator())
+	representations := rapid.SliceOf(RepresentationContractGenerator())
+	statusCode := rapid.Ptr(rapid.Int(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForResponseContract(generators)
-	AddRelatedPropertyGeneratorsForResponseContract(generators)
-	responseContractGenerator = gen.Struct(reflect.TypeOf(ResponseContract{}), generators)
+	responseContractGenerator = rapid.Custom(func(t *rapid.T) ResponseContract {
+		var result ResponseContract
+		result.Description = description.Draw(t, "Description")
+		result.Headers = headers.Draw(t, "Headers")
+		result.Representations = representations.Draw(t, "Representations")
+		result.StatusCode = statusCode.Draw(t, "StatusCode")
+		return result
+	})
 
 	return responseContractGenerator
-}
-
-// AddIndependentPropertyGeneratorsForResponseContract is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForResponseContract(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["StatusCode"] = gen.PtrOf(gen.Int())
-}
-
-// AddRelatedPropertyGeneratorsForResponseContract is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForResponseContract(gens map[string]gopter.Gen) {
-	gens["Headers"] = gen.SliceOf(ParameterContractGenerator())
-	gens["Representations"] = gen.SliceOf(RepresentationContractGenerator())
 }

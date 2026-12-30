@@ -50,9 +50,11 @@ type ClusterProperties struct {
 	// CreationMode: The mode used to create the cluster. When this property is omitted while creating a new cluster, the
 	// service records Create. PointInTimeRestore creates a new cluster from an available backup; pointInTimeUtc and
 	// creationSourceClusterResourceId are then required, postgreSqlVersion must be omitted because it is obtained from the
-	// backup metadata, and creationSourceClusterLocation is required when the source and target cluster locations differ. This
-	// property is immutable and is returned as creation provenance. On replacement, omission preserves the recorded value,
-	// resubmitting the same value is accepted, and changing it is rejected.
+	// backup metadata, and creationSourceClusterLocation is required when the source and target cluster locations differ.
+	// During PointInTimeRestore creation, the service ignores the requested backup.geoRedundancy value and configures the new
+	// cluster with the same geo-redundancy setting as the source cluster. This property is immutable and is returned as
+	// creation provenance. On replacement, omission preserves the recorded value, resubmitting the same value is accepted, and
+	// changing it is rejected.
 	CreationMode *ClusterCreateMode `json:"creationMode,omitempty"`
 
 	// CreationSourceClusterLocation: The Azure location of the source HorizonDB cluster used for point-in-time restore. This
@@ -121,7 +123,10 @@ var aiModelManagementStatus_Values = map[string]AiModelManagementStatus{
 
 // Backup configuration properties for a HorizonDB cluster.
 type BackupProperties struct {
-	// GeoRedundancy: The geo-redundancy state. Geo-redundant backup is not supported when dataEncryption.type is AzureKeyVault.
+	// GeoRedundancy: The geo-redundancy state. When creationMode is PointInTimeRestore, the service ignores the requested
+	// value during cluster creation and configures the new cluster with the same geo-redundancy setting as the source cluster,
+	// for both same-location and cross-location restores. The response reports the inherited setting. Geo-redundant backup is
+	// not supported when dataEncryption.type is AzureKeyVault.
 	GeoRedundancy *GeoRedundancyState `json:"geoRedundancy,omitempty"`
 
 	// RetentionDays: The number of days that automatic backups are retained. The service defaults to 7 days when this property

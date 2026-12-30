@@ -176,7 +176,6 @@ type WorkloadSpacesRuntimeLink_Spec struct {
 	// AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
 	// doesn't have to be.
 	AzureName       string                                 `json:"azureName,omitempty"`
-	Location        *string                                `json:"location,omitempty"`
 	OperatorSpec    *WorkloadSpacesRuntimeLinkOperatorSpec `json:"operatorSpec,omitempty"`
 	OriginalVersion string                                 `json:"originalVersion,omitempty"`
 
@@ -187,7 +186,6 @@ type WorkloadSpacesRuntimeLink_Spec struct {
 	Owner       *genruntime.KnownResourceReference `group:"compute.azure.hfl.dev" json:"owner,omitempty" kind:"WorkloadSpace"`
 	Properties  *RuntimeLinkProperties             `json:"properties,omitempty"`
 	PropertyBag genruntime.PropertyBag             `json:"$propertyBag,omitempty"`
-	Tags        map[string]string                  `json:"tags,omitempty"`
 }
 
 var _ genruntime.ConvertibleSpec = &WorkloadSpacesRuntimeLink_Spec{}
@@ -214,12 +212,10 @@ func (link *WorkloadSpacesRuntimeLink_Spec) ConvertSpecTo(destination genruntime
 type WorkloadSpacesRuntimeLink_STATUS struct {
 	Conditions  []conditions.Condition        `json:"conditions,omitempty"`
 	Id          *string                       `json:"id,omitempty"`
-	Location    *string                       `json:"location,omitempty"`
 	Name        *string                       `json:"name,omitempty"`
 	Properties  *RuntimeLinkProperties_STATUS `json:"properties,omitempty"`
 	PropertyBag genruntime.PropertyBag        `json:"$propertyBag,omitempty"`
 	SystemData  *SystemData_STATUS            `json:"systemData,omitempty"`
-	Tags        map[string]string             `json:"tags,omitempty"`
 	Type        *string                       `json:"type,omitempty"`
 }
 
@@ -256,6 +252,10 @@ type RuntimeLinkProperties struct {
 	// OrchestratorBindingResourceReference: The sibling runtime binding that provides orchestration.
 	OrchestratorBindingResourceReference *genruntime.ResourceReference `armReference:"OrchestratorBindingResourceId" json:"orchestratorBindingResourceReference,omitempty"`
 	PropertyBag                          genruntime.PropertyBag        `json:"$propertyBag,omitempty"`
+
+	// SubnetResourceReference: The dedicated managed virtual node pool subnet in the bindings' shared virtual network.
+	// Required for customer networks; otherwise uses the space-owned subnet. Immutable after creation.
+	SubnetResourceReference *genruntime.ResourceReference `armReference:"SubnetResourceId" json:"subnetResourceReference,omitempty"`
 }
 
 // Storage version of v20261101preview.RuntimeLinkProperties_STATUS
@@ -264,10 +264,13 @@ type RuntimeLinkProperties_STATUS struct {
 	CapacityProfile               *CapacityProfile_STATUS               `json:"capacityProfile,omitempty"`
 	ExecutionBindingResourceId    *string                               `json:"executionBindingResourceId,omitempty"`
 	IntegrationProfile            *RuntimeLinkIntegrationProfile_STATUS `json:"integrationProfile,omitempty"`
+	Message                       *string                               `json:"message,omitempty"`
 	OrchestratorBindingResourceId *string                               `json:"orchestratorBindingResourceId,omitempty"`
 	PropertyBag                   genruntime.PropertyBag                `json:"$propertyBag,omitempty"`
 	ProviderResourceId            *string                               `json:"providerResourceId,omitempty"`
 	ProvisioningState             *string                               `json:"provisioningState,omitempty"`
+	State                         *string                               `json:"state,omitempty"`
+	SubnetResourceId              *string                               `json:"subnetResourceId,omitempty"`
 }
 
 // Storage version of v20261101preview.WorkloadSpacesRuntimeLinkOperatorSpec

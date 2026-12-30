@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_AccessInformationContractProperties_STATUS_WhenSerializedToJson_Deseri
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AccessInformationContractProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAccessInformationContractProperties_STATUS, AccessInformationContractProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAccessInformationContractProperties_STATUS)
 }
 
 // RunJSONSerializationTestForAccessInformationContractProperties_STATUS runs a test to see if a specific instance of AccessInformationContractProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForAccessInformationContractProperties_STATUS(subject AccessInformationContractProperties_STATUS) string {
+func RunJSONSerializationTestForAccessInformationContractProperties_STATUS(t *rapid.T) {
+	subject := AccessInformationContractProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AccessInformationContractProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,34 +45,32 @@ func RunJSONSerializationTestForAccessInformationContractProperties_STATUS(subje
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AccessInformationContractProperties_STATUS instances for property testing - lazily instantiated by
 // AccessInformationContractProperties_STATUSGenerator()
-var accessInformationContractProperties_STATUSGenerator gopter.Gen
+var accessInformationContractProperties_STATUSGenerator *rapid.Generator[AccessInformationContractProperties_STATUS]
 
 // AccessInformationContractProperties_STATUSGenerator returns a generator of AccessInformationContractProperties_STATUS instances for property testing.
-func AccessInformationContractProperties_STATUSGenerator() gopter.Gen {
+func AccessInformationContractProperties_STATUSGenerator() *rapid.Generator[AccessInformationContractProperties_STATUS] {
 	if accessInformationContractProperties_STATUSGenerator != nil {
 		return accessInformationContractProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAccessInformationContractProperties_STATUS(generators)
-	accessInformationContractProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(AccessInformationContractProperties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	enabled := rapid.Ptr(rapid.Bool(), true)
+
+	accessInformationContractProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) AccessInformationContractProperties_STATUS {
+		var result AccessInformationContractProperties_STATUS
+		result.Enabled = enabled.Draw(t, "Enabled")
+		result.Id = ptrString.Draw(t, "Id")
+		result.PrincipalId = ptrString.Draw(t, "PrincipalId")
+		return result
+	})
 
 	return accessInformationContractProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAccessInformationContractProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAccessInformationContractProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["Enabled"] = gen.PtrOf(gen.Bool())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["PrincipalId"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_ServiceTenant_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -92,29 +80,23 @@ func Test_ServiceTenant_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceTenant_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceTenant_STATUS, ServiceTenant_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceTenant_STATUS)
 }
 
 // RunJSONSerializationTestForServiceTenant_STATUS runs a test to see if a specific instance of ServiceTenant_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceTenant_STATUS(subject ServiceTenant_STATUS) string {
+func RunJSONSerializationTestForServiceTenant_STATUS(t *rapid.T) {
+	subject := ServiceTenant_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceTenant_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -123,46 +105,31 @@ func RunJSONSerializationTestForServiceTenant_STATUS(subject ServiceTenant_STATU
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceTenant_STATUS instances for property testing - lazily instantiated by
 // ServiceTenant_STATUSGenerator()
-var serviceTenant_STATUSGenerator gopter.Gen
+var serviceTenant_STATUSGenerator *rapid.Generator[ServiceTenant_STATUS]
 
 // ServiceTenant_STATUSGenerator returns a generator of ServiceTenant_STATUS instances for property testing.
-// We first initialize serviceTenant_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServiceTenant_STATUSGenerator() gopter.Gen {
+func ServiceTenant_STATUSGenerator() *rapid.Generator[ServiceTenant_STATUS] {
 	if serviceTenant_STATUSGenerator != nil {
 		return serviceTenant_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceTenant_STATUS(generators)
-	serviceTenant_STATUSGenerator = gen.Struct(reflect.TypeOf(ServiceTenant_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(AccessInformationContractProperties_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceTenant_STATUS(generators)
-	AddRelatedPropertyGeneratorsForServiceTenant_STATUS(generators)
-	serviceTenant_STATUSGenerator = gen.Struct(reflect.TypeOf(ServiceTenant_STATUS{}), generators)
+	serviceTenant_STATUSGenerator = rapid.Custom(func(t *rapid.T) ServiceTenant_STATUS {
+		var result ServiceTenant_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return serviceTenant_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServiceTenant_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServiceTenant_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForServiceTenant_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServiceTenant_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(AccessInformationContractProperties_STATUSGenerator())
 }

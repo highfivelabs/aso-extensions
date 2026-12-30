@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/app/v20250101/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_ManagedEnvironmentsManagedCertificate_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of ManagedEnvironmentsManagedCertificate round trips to the hub storage version and back losslessly
 func Test_ManagedEnvironmentsManagedCertificate_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_ManagedEnvironmentsManagedCertificate_WhenConvertedToHub_RoundTripsWit
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ManagedEnvironmentsManagedCertificate to hub returns original",
-		prop.ForAll(RunResourceConversionTestForManagedEnvironmentsManagedCertificate, ManagedEnvironmentsManagedCertificateGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ManagedEnvironmentsManagedCertificateGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.ManagedEnvironmentsManagedCertificate
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual ManagedEnvironmentsManagedCertificate
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForManagedEnvironmentsManagedCertificate tests if a specific instance of ManagedEnvironmentsManagedCertificate round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForManagedEnvironmentsManagedCertificate(subject ManagedEnvironmentsManagedCertificate) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.ManagedEnvironmentsManagedCertificate
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual ManagedEnvironmentsManagedCertificate
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_ManagedEnvironmentsManagedCertificate_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ManagedEnvironmentsManagedCertificate can be assigned to storage and back losslessly
 func Test_ManagedEnvironmentsManagedCertificate_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_ManagedEnvironmentsManagedCertificate_WhenPropertiesConverted_RoundTri
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ManagedEnvironmentsManagedCertificate to ManagedEnvironmentsManagedCertificate via AssignProperties_To_ManagedEnvironmentsManagedCertificate & AssignProperties_From_ManagedEnvironmentsManagedCertificate returns original",
-		prop.ForAll(RunPropertyAssignmentTestForManagedEnvironmentsManagedCertificate, ManagedEnvironmentsManagedCertificateGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ManagedEnvironmentsManagedCertificateGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForManagedEnvironmentsManagedCertificate tests if a specific instance of ManagedEnvironmentsManagedCertificate can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForManagedEnvironmentsManagedCertificate(subject ManagedEnvironmentsManagedCertificate) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ManagedEnvironmentsManagedCertificate
+		err := copied.AssignProperties_To_ManagedEnvironmentsManagedCertificate(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ManagedEnvironmentsManagedCertificate
-	err := copied.AssignProperties_To_ManagedEnvironmentsManagedCertificate(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ManagedEnvironmentsManagedCertificate
+		err = actual.AssignProperties_From_ManagedEnvironmentsManagedCertificate(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ManagedEnvironmentsManagedCertificate
-	err = actual.AssignProperties_From_ManagedEnvironmentsManagedCertificate(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ManagedEnvironmentsManagedCertificate_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_ManagedEnvironmentsManagedCertificate_WhenSerializedToJson_Deserialize
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironmentsManagedCertificate via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironmentsManagedCertificate, ManagedEnvironmentsManagedCertificateGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironmentsManagedCertificate)
 }
 
 // RunJSONSerializationTestForManagedEnvironmentsManagedCertificate runs a test to see if a specific instance of ManagedEnvironmentsManagedCertificate round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironmentsManagedCertificate(subject ManagedEnvironmentsManagedCertificate) string {
+func RunJSONSerializationTestForManagedEnvironmentsManagedCertificate(t *rapid.T) {
+	subject := ManagedEnvironmentsManagedCertificateGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironmentsManagedCertificate
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,35 +122,34 @@ func RunJSONSerializationTestForManagedEnvironmentsManagedCertificate(subject Ma
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironmentsManagedCertificate instances for property testing - lazily instantiated by
 // ManagedEnvironmentsManagedCertificateGenerator()
-var managedEnvironmentsManagedCertificateGenerator gopter.Gen
+var managedEnvironmentsManagedCertificateGenerator *rapid.Generator[ManagedEnvironmentsManagedCertificate]
 
 // ManagedEnvironmentsManagedCertificateGenerator returns a generator of ManagedEnvironmentsManagedCertificate instances for property testing.
-func ManagedEnvironmentsManagedCertificateGenerator() gopter.Gen {
+func ManagedEnvironmentsManagedCertificateGenerator() *rapid.Generator[ManagedEnvironmentsManagedCertificate] {
 	if managedEnvironmentsManagedCertificateGenerator != nil {
 		return managedEnvironmentsManagedCertificateGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForManagedEnvironmentsManagedCertificate(generators)
-	managedEnvironmentsManagedCertificateGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsManagedCertificate{}), generators)
+	spec := ManagedEnvironmentsManagedCertificate_SpecGenerator()
+	status := ManagedEnvironmentsManagedCertificate_STATUSGenerator()
+
+	managedEnvironmentsManagedCertificateGenerator = rapid.Custom(func(t *rapid.T) ManagedEnvironmentsManagedCertificate {
+		var result ManagedEnvironmentsManagedCertificate
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return managedEnvironmentsManagedCertificateGenerator
 }
 
-// AddRelatedPropertyGeneratorsForManagedEnvironmentsManagedCertificate is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedEnvironmentsManagedCertificate(gens map[string]gopter.Gen) {
-	gens["Spec"] = ManagedEnvironmentsManagedCertificate_SpecGenerator()
-	gens["Status"] = ManagedEnvironmentsManagedCertificate_STATUSGenerator()
-}
-
+// Test_ManagedEnvironmentsManagedCertificateOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ManagedEnvironmentsManagedCertificateOperatorSpec can be assigned to storage and back losslessly
 func Test_ManagedEnvironmentsManagedCertificateOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -187,44 +157,34 @@ func Test_ManagedEnvironmentsManagedCertificateOperatorSpec_WhenPropertiesConver
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ManagedEnvironmentsManagedCertificateOperatorSpec to ManagedEnvironmentsManagedCertificateOperatorSpec via AssignProperties_To_ManagedEnvironmentsManagedCertificateOperatorSpec & AssignProperties_From_ManagedEnvironmentsManagedCertificateOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForManagedEnvironmentsManagedCertificateOperatorSpec, ManagedEnvironmentsManagedCertificateOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ManagedEnvironmentsManagedCertificateOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForManagedEnvironmentsManagedCertificateOperatorSpec tests if a specific instance of ManagedEnvironmentsManagedCertificateOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForManagedEnvironmentsManagedCertificateOperatorSpec(subject ManagedEnvironmentsManagedCertificateOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ManagedEnvironmentsManagedCertificateOperatorSpec
+		err := copied.AssignProperties_To_ManagedEnvironmentsManagedCertificateOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ManagedEnvironmentsManagedCertificateOperatorSpec
-	err := copied.AssignProperties_To_ManagedEnvironmentsManagedCertificateOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ManagedEnvironmentsManagedCertificateOperatorSpec
+		err = actual.AssignProperties_From_ManagedEnvironmentsManagedCertificateOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ManagedEnvironmentsManagedCertificateOperatorSpec
-	err = actual.AssignProperties_From_ManagedEnvironmentsManagedCertificateOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ManagedEnvironmentsManagedCertificateOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -234,29 +194,23 @@ func Test_ManagedEnvironmentsManagedCertificateOperatorSpec_WhenSerializedToJson
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironmentsManagedCertificateOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironmentsManagedCertificateOperatorSpec, ManagedEnvironmentsManagedCertificateOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironmentsManagedCertificateOperatorSpec)
 }
 
 // RunJSONSerializationTestForManagedEnvironmentsManagedCertificateOperatorSpec runs a test to see if a specific instance of ManagedEnvironmentsManagedCertificateOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironmentsManagedCertificateOperatorSpec(subject ManagedEnvironmentsManagedCertificateOperatorSpec) string {
+func RunJSONSerializationTestForManagedEnvironmentsManagedCertificateOperatorSpec(t *rapid.T) {
+	subject := ManagedEnvironmentsManagedCertificateOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironmentsManagedCertificateOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -265,28 +219,26 @@ func RunJSONSerializationTestForManagedEnvironmentsManagedCertificateOperatorSpe
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironmentsManagedCertificateOperatorSpec instances for property testing - lazily instantiated
 // by ManagedEnvironmentsManagedCertificateOperatorSpecGenerator()
-var managedEnvironmentsManagedCertificateOperatorSpecGenerator gopter.Gen
+var managedEnvironmentsManagedCertificateOperatorSpecGenerator *rapid.Generator[ManagedEnvironmentsManagedCertificateOperatorSpec]
 
 // ManagedEnvironmentsManagedCertificateOperatorSpecGenerator returns a generator of ManagedEnvironmentsManagedCertificateOperatorSpec instances for property testing.
-func ManagedEnvironmentsManagedCertificateOperatorSpecGenerator() gopter.Gen {
+func ManagedEnvironmentsManagedCertificateOperatorSpecGenerator() *rapid.Generator[ManagedEnvironmentsManagedCertificateOperatorSpec] {
 	if managedEnvironmentsManagedCertificateOperatorSpecGenerator != nil {
 		return managedEnvironmentsManagedCertificateOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	managedEnvironmentsManagedCertificateOperatorSpecGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsManagedCertificateOperatorSpec{}), generators)
+	managedEnvironmentsManagedCertificateOperatorSpecGenerator = rapid.Just(ManagedEnvironmentsManagedCertificateOperatorSpec{})
 
 	return managedEnvironmentsManagedCertificateOperatorSpecGenerator
 }
 
+// Test_ManagedEnvironmentsManagedCertificate_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ManagedEnvironmentsManagedCertificate_STATUS can be assigned to storage and back losslessly
 func Test_ManagedEnvironmentsManagedCertificate_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -294,44 +246,34 @@ func Test_ManagedEnvironmentsManagedCertificate_STATUS_WhenPropertiesConverted_R
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ManagedEnvironmentsManagedCertificate_STATUS to ManagedEnvironmentsManagedCertificate_STATUS via AssignProperties_To_ManagedEnvironmentsManagedCertificate_STATUS & AssignProperties_From_ManagedEnvironmentsManagedCertificate_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForManagedEnvironmentsManagedCertificate_STATUS, ManagedEnvironmentsManagedCertificate_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ManagedEnvironmentsManagedCertificate_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForManagedEnvironmentsManagedCertificate_STATUS tests if a specific instance of ManagedEnvironmentsManagedCertificate_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForManagedEnvironmentsManagedCertificate_STATUS(subject ManagedEnvironmentsManagedCertificate_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ManagedEnvironmentsManagedCertificate_STATUS
+		err := copied.AssignProperties_To_ManagedEnvironmentsManagedCertificate_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ManagedEnvironmentsManagedCertificate_STATUS
-	err := copied.AssignProperties_To_ManagedEnvironmentsManagedCertificate_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ManagedEnvironmentsManagedCertificate_STATUS
+		err = actual.AssignProperties_From_ManagedEnvironmentsManagedCertificate_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ManagedEnvironmentsManagedCertificate_STATUS
-	err = actual.AssignProperties_From_ManagedEnvironmentsManagedCertificate_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ManagedEnvironmentsManagedCertificate_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -341,29 +283,23 @@ func Test_ManagedEnvironmentsManagedCertificate_STATUS_WhenSerializedToJson_Dese
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironmentsManagedCertificate_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironmentsManagedCertificate_STATUS, ManagedEnvironmentsManagedCertificate_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironmentsManagedCertificate_STATUS)
 }
 
 // RunJSONSerializationTestForManagedEnvironmentsManagedCertificate_STATUS runs a test to see if a specific instance of ManagedEnvironmentsManagedCertificate_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironmentsManagedCertificate_STATUS(subject ManagedEnvironmentsManagedCertificate_STATUS) string {
+func RunJSONSerializationTestForManagedEnvironmentsManagedCertificate_STATUS(t *rapid.T) {
+	subject := ManagedEnvironmentsManagedCertificate_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironmentsManagedCertificate_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -372,55 +308,43 @@ func RunJSONSerializationTestForManagedEnvironmentsManagedCertificate_STATUS(sub
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironmentsManagedCertificate_STATUS instances for property testing - lazily instantiated by
 // ManagedEnvironmentsManagedCertificate_STATUSGenerator()
-var managedEnvironmentsManagedCertificate_STATUSGenerator gopter.Gen
+var managedEnvironmentsManagedCertificate_STATUSGenerator *rapid.Generator[ManagedEnvironmentsManagedCertificate_STATUS]
 
 // ManagedEnvironmentsManagedCertificate_STATUSGenerator returns a generator of ManagedEnvironmentsManagedCertificate_STATUS instances for property testing.
-// We first initialize managedEnvironmentsManagedCertificate_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ManagedEnvironmentsManagedCertificate_STATUSGenerator() gopter.Gen {
+func ManagedEnvironmentsManagedCertificate_STATUSGenerator() *rapid.Generator[ManagedEnvironmentsManagedCertificate_STATUS] {
 	if managedEnvironmentsManagedCertificate_STATUSGenerator != nil {
 		return managedEnvironmentsManagedCertificate_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsManagedCertificate_STATUS(generators)
-	managedEnvironmentsManagedCertificate_STATUSGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsManagedCertificate_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(ManagedEnvironments_ManagedCertificate_Properties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsManagedCertificate_STATUS(generators)
-	AddRelatedPropertyGeneratorsForManagedEnvironmentsManagedCertificate_STATUS(generators)
-	managedEnvironmentsManagedCertificate_STATUSGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsManagedCertificate_STATUS{}), generators)
+	managedEnvironmentsManagedCertificate_STATUSGenerator = rapid.Custom(func(t *rapid.T) ManagedEnvironmentsManagedCertificate_STATUS {
+		var result ManagedEnvironmentsManagedCertificate_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Location = ptrString.Draw(t, "Location")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Tags = tags.Draw(t, "Tags")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return managedEnvironmentsManagedCertificate_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForManagedEnvironmentsManagedCertificate_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedEnvironmentsManagedCertificate_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForManagedEnvironmentsManagedCertificate_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedEnvironmentsManagedCertificate_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(ManagedEnvironments_ManagedCertificate_Properties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
-}
-
+// Test_ManagedEnvironmentsManagedCertificate_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ManagedEnvironmentsManagedCertificate_Spec can be assigned to storage and back losslessly
 func Test_ManagedEnvironmentsManagedCertificate_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -428,44 +352,34 @@ func Test_ManagedEnvironmentsManagedCertificate_Spec_WhenPropertiesConverted_Rou
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ManagedEnvironmentsManagedCertificate_Spec to ManagedEnvironmentsManagedCertificate_Spec via AssignProperties_To_ManagedEnvironmentsManagedCertificate_Spec & AssignProperties_From_ManagedEnvironmentsManagedCertificate_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForManagedEnvironmentsManagedCertificate_Spec, ManagedEnvironmentsManagedCertificate_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ManagedEnvironmentsManagedCertificate_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForManagedEnvironmentsManagedCertificate_Spec tests if a specific instance of ManagedEnvironmentsManagedCertificate_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForManagedEnvironmentsManagedCertificate_Spec(subject ManagedEnvironmentsManagedCertificate_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ManagedEnvironmentsManagedCertificate_Spec
+		err := copied.AssignProperties_To_ManagedEnvironmentsManagedCertificate_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ManagedEnvironmentsManagedCertificate_Spec
-	err := copied.AssignProperties_To_ManagedEnvironmentsManagedCertificate_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ManagedEnvironmentsManagedCertificate_Spec
+		err = actual.AssignProperties_From_ManagedEnvironmentsManagedCertificate_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ManagedEnvironmentsManagedCertificate_Spec
-	err = actual.AssignProperties_From_ManagedEnvironmentsManagedCertificate_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ManagedEnvironmentsManagedCertificate_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -475,29 +389,23 @@ func Test_ManagedEnvironmentsManagedCertificate_Spec_WhenSerializedToJson_Deseri
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironmentsManagedCertificate_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironmentsManagedCertificate_Spec, ManagedEnvironmentsManagedCertificate_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironmentsManagedCertificate_Spec)
 }
 
 // RunJSONSerializationTestForManagedEnvironmentsManagedCertificate_Spec runs a test to see if a specific instance of ManagedEnvironmentsManagedCertificate_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironmentsManagedCertificate_Spec(subject ManagedEnvironmentsManagedCertificate_Spec) string {
+func RunJSONSerializationTestForManagedEnvironmentsManagedCertificate_Spec(t *rapid.T) {
+	subject := ManagedEnvironmentsManagedCertificate_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironmentsManagedCertificate_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -506,53 +414,42 @@ func RunJSONSerializationTestForManagedEnvironmentsManagedCertificate_Spec(subje
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironmentsManagedCertificate_Spec instances for property testing - lazily instantiated by
 // ManagedEnvironmentsManagedCertificate_SpecGenerator()
-var managedEnvironmentsManagedCertificate_SpecGenerator gopter.Gen
+var managedEnvironmentsManagedCertificate_SpecGenerator *rapid.Generator[ManagedEnvironmentsManagedCertificate_Spec]
 
 // ManagedEnvironmentsManagedCertificate_SpecGenerator returns a generator of ManagedEnvironmentsManagedCertificate_Spec instances for property testing.
-// We first initialize managedEnvironmentsManagedCertificate_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ManagedEnvironmentsManagedCertificate_SpecGenerator() gopter.Gen {
+func ManagedEnvironmentsManagedCertificate_SpecGenerator() *rapid.Generator[ManagedEnvironmentsManagedCertificate_Spec] {
 	if managedEnvironmentsManagedCertificate_SpecGenerator != nil {
 		return managedEnvironmentsManagedCertificate_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsManagedCertificate_Spec(generators)
-	managedEnvironmentsManagedCertificate_SpecGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsManagedCertificate_Spec{}), generators)
+	azureName := rapid.String()
+	location := rapid.Ptr(rapid.String(), true)
+	operatorSpec := rapid.Ptr(ManagedEnvironmentsManagedCertificateOperatorSpecGenerator(), true)
+	properties := rapid.Ptr(ManagedEnvironments_ManagedCertificate_Properties_SpecGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsManagedCertificate_Spec(generators)
-	AddRelatedPropertyGeneratorsForManagedEnvironmentsManagedCertificate_Spec(generators)
-	managedEnvironmentsManagedCertificate_SpecGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsManagedCertificate_Spec{}), generators)
+	managedEnvironmentsManagedCertificate_SpecGenerator = rapid.Custom(func(t *rapid.T) ManagedEnvironmentsManagedCertificate_Spec {
+		var result ManagedEnvironmentsManagedCertificate_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.Location = location.Draw(t, "Location")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Tags = tags.Draw(t, "Tags")
+		return result
+	})
 
 	return managedEnvironmentsManagedCertificate_SpecGenerator
 }
 
-// AddIndependentPropertyGeneratorsForManagedEnvironmentsManagedCertificate_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedEnvironmentsManagedCertificate_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForManagedEnvironmentsManagedCertificate_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedEnvironmentsManagedCertificate_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(ManagedEnvironmentsManagedCertificateOperatorSpecGenerator())
-	gens["Properties"] = gen.PtrOf(ManagedEnvironments_ManagedCertificate_Properties_SpecGenerator())
-}
-
+// Test_ManagedEnvironments_ManagedCertificate_Properties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ManagedEnvironments_ManagedCertificate_Properties_STATUS can be assigned to storage and back losslessly
 func Test_ManagedEnvironments_ManagedCertificate_Properties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -560,44 +457,34 @@ func Test_ManagedEnvironments_ManagedCertificate_Properties_STATUS_WhenPropertie
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ManagedEnvironments_ManagedCertificate_Properties_STATUS to ManagedEnvironments_ManagedCertificate_Properties_STATUS via AssignProperties_To_ManagedEnvironments_ManagedCertificate_Properties_STATUS & AssignProperties_From_ManagedEnvironments_ManagedCertificate_Properties_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForManagedEnvironments_ManagedCertificate_Properties_STATUS, ManagedEnvironments_ManagedCertificate_Properties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ManagedEnvironments_ManagedCertificate_Properties_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForManagedEnvironments_ManagedCertificate_Properties_STATUS tests if a specific instance of ManagedEnvironments_ManagedCertificate_Properties_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForManagedEnvironments_ManagedCertificate_Properties_STATUS(subject ManagedEnvironments_ManagedCertificate_Properties_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ManagedEnvironments_ManagedCertificate_Properties_STATUS
+		err := copied.AssignProperties_To_ManagedEnvironments_ManagedCertificate_Properties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ManagedEnvironments_ManagedCertificate_Properties_STATUS
-	err := copied.AssignProperties_To_ManagedEnvironments_ManagedCertificate_Properties_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ManagedEnvironments_ManagedCertificate_Properties_STATUS
+		err = actual.AssignProperties_From_ManagedEnvironments_ManagedCertificate_Properties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ManagedEnvironments_ManagedCertificate_Properties_STATUS
-	err = actual.AssignProperties_From_ManagedEnvironments_ManagedCertificate_Properties_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ManagedEnvironments_ManagedCertificate_Properties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -607,29 +494,23 @@ func Test_ManagedEnvironments_ManagedCertificate_Properties_STATUS_WhenSerialize
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironments_ManagedCertificate_Properties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironments_ManagedCertificate_Properties_STATUS, ManagedEnvironments_ManagedCertificate_Properties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironments_ManagedCertificate_Properties_STATUS)
 }
 
 // RunJSONSerializationTestForManagedEnvironments_ManagedCertificate_Properties_STATUS runs a test to see if a specific instance of ManagedEnvironments_ManagedCertificate_Properties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironments_ManagedCertificate_Properties_STATUS(subject ManagedEnvironments_ManagedCertificate_Properties_STATUS) string {
+func RunJSONSerializationTestForManagedEnvironments_ManagedCertificate_Properties_STATUS(t *rapid.T) {
+	subject := ManagedEnvironments_ManagedCertificate_Properties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironments_ManagedCertificate_Properties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -638,43 +519,38 @@ func RunJSONSerializationTestForManagedEnvironments_ManagedCertificate_Propertie
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironments_ManagedCertificate_Properties_STATUS instances for property testing - lazily
 // instantiated by ManagedEnvironments_ManagedCertificate_Properties_STATUSGenerator()
-var managedEnvironments_ManagedCertificate_Properties_STATUSGenerator gopter.Gen
+var managedEnvironments_ManagedCertificate_Properties_STATUSGenerator *rapid.Generator[ManagedEnvironments_ManagedCertificate_Properties_STATUS]
 
 // ManagedEnvironments_ManagedCertificate_Properties_STATUSGenerator returns a generator of ManagedEnvironments_ManagedCertificate_Properties_STATUS instances for property testing.
-func ManagedEnvironments_ManagedCertificate_Properties_STATUSGenerator() gopter.Gen {
+func ManagedEnvironments_ManagedCertificate_Properties_STATUSGenerator() *rapid.Generator[ManagedEnvironments_ManagedCertificate_Properties_STATUS] {
 	if managedEnvironments_ManagedCertificate_Properties_STATUSGenerator != nil {
 		return managedEnvironments_ManagedCertificate_Properties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironments_ManagedCertificate_Properties_STATUS(generators)
-	managedEnvironments_ManagedCertificate_Properties_STATUSGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironments_ManagedCertificate_Properties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	domainControlValidation := rapid.Ptr(rapid.SampledFrom([]ManagedEnvironments_ManagedCertificate_Properties_DomainControlValidation_STATUS{ManagedEnvironments_ManagedCertificate_Properties_DomainControlValidation_STATUS_CNAME, ManagedEnvironments_ManagedCertificate_Properties_DomainControlValidation_STATUS_HTTP, ManagedEnvironments_ManagedCertificate_Properties_DomainControlValidation_STATUS_TXT}), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]ManagedEnvironments_ManagedCertificate_Properties_ProvisioningState_STATUS{ManagedEnvironments_ManagedCertificate_Properties_ProvisioningState_STATUS_Canceled, ManagedEnvironments_ManagedCertificate_Properties_ProvisioningState_STATUS_DeleteFailed, ManagedEnvironments_ManagedCertificate_Properties_ProvisioningState_STATUS_Failed, ManagedEnvironments_ManagedCertificate_Properties_ProvisioningState_STATUS_Pending, ManagedEnvironments_ManagedCertificate_Properties_ProvisioningState_STATUS_Succeeded}), true)
+
+	managedEnvironments_ManagedCertificate_Properties_STATUSGenerator = rapid.Custom(func(t *rapid.T) ManagedEnvironments_ManagedCertificate_Properties_STATUS {
+		var result ManagedEnvironments_ManagedCertificate_Properties_STATUS
+		result.DomainControlValidation = domainControlValidation.Draw(t, "DomainControlValidation")
+		result.Error = ptrString.Draw(t, "Error")
+		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
+		result.SubjectName = ptrString.Draw(t, "SubjectName")
+		result.ValidationToken = ptrString.Draw(t, "ValidationToken")
+		return result
+	})
 
 	return managedEnvironments_ManagedCertificate_Properties_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForManagedEnvironments_ManagedCertificate_Properties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedEnvironments_ManagedCertificate_Properties_STATUS(gens map[string]gopter.Gen) {
-	gens["DomainControlValidation"] = gen.PtrOf(gen.OneConstOf(ManagedEnvironments_ManagedCertificate_Properties_DomainControlValidation_STATUS_CNAME, ManagedEnvironments_ManagedCertificate_Properties_DomainControlValidation_STATUS_HTTP, ManagedEnvironments_ManagedCertificate_Properties_DomainControlValidation_STATUS_TXT))
-	gens["Error"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		ManagedEnvironments_ManagedCertificate_Properties_ProvisioningState_STATUS_Canceled,
-		ManagedEnvironments_ManagedCertificate_Properties_ProvisioningState_STATUS_DeleteFailed,
-		ManagedEnvironments_ManagedCertificate_Properties_ProvisioningState_STATUS_Failed,
-		ManagedEnvironments_ManagedCertificate_Properties_ProvisioningState_STATUS_Pending,
-		ManagedEnvironments_ManagedCertificate_Properties_ProvisioningState_STATUS_Succeeded))
-	gens["SubjectName"] = gen.PtrOf(gen.AlphaString())
-	gens["ValidationToken"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_ManagedEnvironments_ManagedCertificate_Properties_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ManagedEnvironments_ManagedCertificate_Properties_Spec can be assigned to storage and back losslessly
 func Test_ManagedEnvironments_ManagedCertificate_Properties_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -682,44 +558,34 @@ func Test_ManagedEnvironments_ManagedCertificate_Properties_Spec_WhenPropertiesC
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ManagedEnvironments_ManagedCertificate_Properties_Spec to ManagedEnvironments_ManagedCertificate_Properties_Spec via AssignProperties_To_ManagedEnvironments_ManagedCertificate_Properties_Spec & AssignProperties_From_ManagedEnvironments_ManagedCertificate_Properties_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForManagedEnvironments_ManagedCertificate_Properties_Spec, ManagedEnvironments_ManagedCertificate_Properties_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ManagedEnvironments_ManagedCertificate_Properties_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForManagedEnvironments_ManagedCertificate_Properties_Spec tests if a specific instance of ManagedEnvironments_ManagedCertificate_Properties_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForManagedEnvironments_ManagedCertificate_Properties_Spec(subject ManagedEnvironments_ManagedCertificate_Properties_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ManagedEnvironments_ManagedCertificate_Properties_Spec
+		err := copied.AssignProperties_To_ManagedEnvironments_ManagedCertificate_Properties_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ManagedEnvironments_ManagedCertificate_Properties_Spec
-	err := copied.AssignProperties_To_ManagedEnvironments_ManagedCertificate_Properties_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ManagedEnvironments_ManagedCertificate_Properties_Spec
+		err = actual.AssignProperties_From_ManagedEnvironments_ManagedCertificate_Properties_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ManagedEnvironments_ManagedCertificate_Properties_Spec
-	err = actual.AssignProperties_From_ManagedEnvironments_ManagedCertificate_Properties_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ManagedEnvironments_ManagedCertificate_Properties_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -729,29 +595,23 @@ func Test_ManagedEnvironments_ManagedCertificate_Properties_Spec_WhenSerializedT
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironments_ManagedCertificate_Properties_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironments_ManagedCertificate_Properties_Spec, ManagedEnvironments_ManagedCertificate_Properties_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironments_ManagedCertificate_Properties_Spec)
 }
 
 // RunJSONSerializationTestForManagedEnvironments_ManagedCertificate_Properties_Spec runs a test to see if a specific instance of ManagedEnvironments_ManagedCertificate_Properties_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironments_ManagedCertificate_Properties_Spec(subject ManagedEnvironments_ManagedCertificate_Properties_Spec) string {
+func RunJSONSerializationTestForManagedEnvironments_ManagedCertificate_Properties_Spec(t *rapid.T) {
+	subject := ManagedEnvironments_ManagedCertificate_Properties_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironments_ManagedCertificate_Properties_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -760,31 +620,29 @@ func RunJSONSerializationTestForManagedEnvironments_ManagedCertificate_Propertie
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironments_ManagedCertificate_Properties_Spec instances for property testing - lazily
 // instantiated by ManagedEnvironments_ManagedCertificate_Properties_SpecGenerator()
-var managedEnvironments_ManagedCertificate_Properties_SpecGenerator gopter.Gen
+var managedEnvironments_ManagedCertificate_Properties_SpecGenerator *rapid.Generator[ManagedEnvironments_ManagedCertificate_Properties_Spec]
 
 // ManagedEnvironments_ManagedCertificate_Properties_SpecGenerator returns a generator of ManagedEnvironments_ManagedCertificate_Properties_Spec instances for property testing.
-func ManagedEnvironments_ManagedCertificate_Properties_SpecGenerator() gopter.Gen {
+func ManagedEnvironments_ManagedCertificate_Properties_SpecGenerator() *rapid.Generator[ManagedEnvironments_ManagedCertificate_Properties_Spec] {
 	if managedEnvironments_ManagedCertificate_Properties_SpecGenerator != nil {
 		return managedEnvironments_ManagedCertificate_Properties_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironments_ManagedCertificate_Properties_Spec(generators)
-	managedEnvironments_ManagedCertificate_Properties_SpecGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironments_ManagedCertificate_Properties_Spec{}), generators)
+	domainControlValidation := rapid.Ptr(rapid.SampledFrom([]ManagedEnvironments_ManagedCertificate_Properties_DomainControlValidation_Spec{ManagedEnvironments_ManagedCertificate_Properties_DomainControlValidation_Spec_CNAME, ManagedEnvironments_ManagedCertificate_Properties_DomainControlValidation_Spec_HTTP, ManagedEnvironments_ManagedCertificate_Properties_DomainControlValidation_Spec_TXT}), true)
+	subjectName := rapid.Ptr(rapid.String(), true)
+
+	managedEnvironments_ManagedCertificate_Properties_SpecGenerator = rapid.Custom(func(t *rapid.T) ManagedEnvironments_ManagedCertificate_Properties_Spec {
+		var result ManagedEnvironments_ManagedCertificate_Properties_Spec
+		result.DomainControlValidation = domainControlValidation.Draw(t, "DomainControlValidation")
+		result.SubjectName = subjectName.Draw(t, "SubjectName")
+		return result
+	})
 
 	return managedEnvironments_ManagedCertificate_Properties_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForManagedEnvironments_ManagedCertificate_Properties_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedEnvironments_ManagedCertificate_Properties_Spec(gens map[string]gopter.Gen) {
-	gens["DomainControlValidation"] = gen.PtrOf(gen.OneConstOf(ManagedEnvironments_ManagedCertificate_Properties_DomainControlValidation_Spec_CNAME, ManagedEnvironments_ManagedCertificate_Properties_DomainControlValidation_Spec_HTTP, ManagedEnvironments_ManagedCertificate_Properties_DomainControlValidation_Spec_TXT))
-	gens["SubjectName"] = gen.PtrOf(gen.AlphaString())
 }

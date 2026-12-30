@@ -435,7 +435,7 @@ ClustersPasswordAuthentication: Resource
 
 ClustersPool: Resource
 ├── Owner: horizondb/v20261001preview.Cluster
-├── Spec: Object (7 properties)
+├── Spec: Object (6 properties)
 │   ├── AzureName: string
 │   ├── OperatorSpec: *Object (3 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
@@ -464,9 +464,8 @@ ClustersPool: Resource
 │   │       └── System: *Object (2 properties)
 │   │           ├── MaintenanceManagementType: *string
 │   │           └── PropertyBag: genruntime.PropertyBag
-│   ├── PropertyBag: genruntime.PropertyBag
-│   └── Tags: map[string]string
-└── Status: Object (8 properties)
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (7 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string
     ├── Name: *string
@@ -503,7 +502,6 @@ ClustersPool: Resource
     │   ├── LastModifiedBy: *string
     │   ├── LastModifiedByType: *string
     │   └── PropertyBag: genruntime.PropertyBag
-    ├── Tags: map[string]string
     └── Type: *string
 
 ClustersPoolsFirewallRule: Resource

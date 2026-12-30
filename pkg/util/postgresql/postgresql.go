@@ -48,10 +48,12 @@ func ConnectToDB(ctx context.Context, fullServerName string, database string, po
 	db := stdlib.OpenDB(*config)
 	err = db.PingContext(ctx)
 	if err != nil {
-		return db, err
+		// Close the pool when connection fails, as upstream does.
+		_ = db.Close()
+		return nil, err
 	}
 
-	return db, err
+	return db, nil
 }
 
 func newConfig(fullServerName string, database string, port int, user string, password string) (*pgx.ConnConfig, error) {

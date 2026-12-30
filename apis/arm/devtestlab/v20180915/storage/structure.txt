@@ -424,10 +424,11 @@ LabsFormula: Resource
 │   └── Vm: *Object (2 properties)
 │       ├── LabVmReference: *genruntime.ResourceReference
 │       └── PropertyBag: genruntime.PropertyBag
-└── Status: Object (16 properties)
+└── Status: Object (17 properties)
     ├── Author: *string
     ├── Conditions: conditions.Condition[]
     ├── CreationDate: *string
+    ├── CredentialState: *string
     ├── Description: *string
     ├── FormulaContent: *Object (26 properties)
     │   ├── AllowClaim: *bool

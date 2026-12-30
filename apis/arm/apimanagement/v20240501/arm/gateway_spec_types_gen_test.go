@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ApiManagementGatewayBaseProperties_WhenSerializedToJson_DeserializesAs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiManagementGatewayBaseProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiManagementGatewayBaseProperties, ApiManagementGatewayBasePropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiManagementGatewayBaseProperties)
 }
 
 // RunJSONSerializationTestForApiManagementGatewayBaseProperties runs a test to see if a specific instance of ApiManagementGatewayBaseProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiManagementGatewayBaseProperties(subject ApiManagementGatewayBaseProperties) string {
+func RunJSONSerializationTestForApiManagementGatewayBaseProperties(t *rapid.T) {
+	subject := ApiManagementGatewayBasePropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiManagementGatewayBaseProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,46 +45,31 @@ func RunJSONSerializationTestForApiManagementGatewayBaseProperties(subject ApiMa
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiManagementGatewayBaseProperties instances for property testing - lazily instantiated by
 // ApiManagementGatewayBasePropertiesGenerator()
-var apiManagementGatewayBasePropertiesGenerator gopter.Gen
+var apiManagementGatewayBasePropertiesGenerator *rapid.Generator[ApiManagementGatewayBaseProperties]
 
 // ApiManagementGatewayBasePropertiesGenerator returns a generator of ApiManagementGatewayBaseProperties instances for property testing.
-// We first initialize apiManagementGatewayBasePropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ApiManagementGatewayBasePropertiesGenerator() gopter.Gen {
+func ApiManagementGatewayBasePropertiesGenerator() *rapid.Generator[ApiManagementGatewayBaseProperties] {
 	if apiManagementGatewayBasePropertiesGenerator != nil {
 		return apiManagementGatewayBasePropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiManagementGatewayBaseProperties(generators)
-	apiManagementGatewayBasePropertiesGenerator = gen.Struct(reflect.TypeOf(ApiManagementGatewayBaseProperties{}), generators)
+	backend := rapid.Ptr(BackendConfigurationGenerator(), true)
+	virtualNetworkType := rapid.Ptr(rapid.SampledFrom([]ApiManagementGatewayBaseProperties_VirtualNetworkType{ApiManagementGatewayBaseProperties_VirtualNetworkType_External, ApiManagementGatewayBaseProperties_VirtualNetworkType_Internal, ApiManagementGatewayBaseProperties_VirtualNetworkType_None}), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiManagementGatewayBaseProperties(generators)
-	AddRelatedPropertyGeneratorsForApiManagementGatewayBaseProperties(generators)
-	apiManagementGatewayBasePropertiesGenerator = gen.Struct(reflect.TypeOf(ApiManagementGatewayBaseProperties{}), generators)
+	apiManagementGatewayBasePropertiesGenerator = rapid.Custom(func(t *rapid.T) ApiManagementGatewayBaseProperties {
+		var result ApiManagementGatewayBaseProperties
+		result.Backend = backend.Draw(t, "Backend")
+		result.VirtualNetworkType = virtualNetworkType.Draw(t, "VirtualNetworkType")
+		return result
+	})
 
 	return apiManagementGatewayBasePropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForApiManagementGatewayBaseProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForApiManagementGatewayBaseProperties(gens map[string]gopter.Gen) {
-	gens["VirtualNetworkType"] = gen.PtrOf(gen.OneConstOf(ApiManagementGatewayBaseProperties_VirtualNetworkType_External, ApiManagementGatewayBaseProperties_VirtualNetworkType_Internal, ApiManagementGatewayBaseProperties_VirtualNetworkType_None))
-}
-
-// AddRelatedPropertyGeneratorsForApiManagementGatewayBaseProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForApiManagementGatewayBaseProperties(gens map[string]gopter.Gen) {
-	gens["Backend"] = gen.PtrOf(BackendConfigurationGenerator())
 }
 
 func Test_ApiManagementGatewaySkuProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -104,29 +79,23 @@ func Test_ApiManagementGatewaySkuProperties_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiManagementGatewaySkuProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiManagementGatewaySkuProperties, ApiManagementGatewaySkuPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiManagementGatewaySkuProperties)
 }
 
 // RunJSONSerializationTestForApiManagementGatewaySkuProperties runs a test to see if a specific instance of ApiManagementGatewaySkuProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiManagementGatewaySkuProperties(subject ApiManagementGatewaySkuProperties) string {
+func RunJSONSerializationTestForApiManagementGatewaySkuProperties(t *rapid.T) {
+	subject := ApiManagementGatewaySkuPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiManagementGatewaySkuProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -135,33 +104,31 @@ func RunJSONSerializationTestForApiManagementGatewaySkuProperties(subject ApiMan
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiManagementGatewaySkuProperties instances for property testing - lazily instantiated by
 // ApiManagementGatewaySkuPropertiesGenerator()
-var apiManagementGatewaySkuPropertiesGenerator gopter.Gen
+var apiManagementGatewaySkuPropertiesGenerator *rapid.Generator[ApiManagementGatewaySkuProperties]
 
 // ApiManagementGatewaySkuPropertiesGenerator returns a generator of ApiManagementGatewaySkuProperties instances for property testing.
-func ApiManagementGatewaySkuPropertiesGenerator() gopter.Gen {
+func ApiManagementGatewaySkuPropertiesGenerator() *rapid.Generator[ApiManagementGatewaySkuProperties] {
 	if apiManagementGatewaySkuPropertiesGenerator != nil {
 		return apiManagementGatewaySkuPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiManagementGatewaySkuProperties(generators)
-	apiManagementGatewaySkuPropertiesGenerator = gen.Struct(reflect.TypeOf(ApiManagementGatewaySkuProperties{}), generators)
+	capacity := rapid.Ptr(rapid.Int(), true)
+	name := rapid.Ptr(rapid.SampledFrom([]ApiManagementGatewaySkuProperties_Name{ApiManagementGatewaySkuProperties_Name_Standard, ApiManagementGatewaySkuProperties_Name_WorkspaceGatewayPremium, ApiManagementGatewaySkuProperties_Name_WorkspaceGatewayStandard}), true)
+
+	apiManagementGatewaySkuPropertiesGenerator = rapid.Custom(func(t *rapid.T) ApiManagementGatewaySkuProperties {
+		var result ApiManagementGatewaySkuProperties
+		result.Capacity = capacity.Draw(t, "Capacity")
+		result.Name = name.Draw(t, "Name")
+		return result
+	})
 
 	return apiManagementGatewaySkuPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForApiManagementGatewaySkuProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForApiManagementGatewaySkuProperties(gens map[string]gopter.Gen) {
-	gens["Capacity"] = gen.PtrOf(gen.Int())
-	gens["Name"] = gen.PtrOf(gen.OneConstOf(ApiManagementGatewaySkuProperties_Name_Standard, ApiManagementGatewaySkuProperties_Name_WorkspaceGatewayPremium, ApiManagementGatewaySkuProperties_Name_WorkspaceGatewayStandard))
 }
 
 func Test_BackendConfiguration_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -171,29 +138,23 @@ func Test_BackendConfiguration_WhenSerializedToJson_DeserializesAsEqual(t *testi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of BackendConfiguration via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForBackendConfiguration, BackendConfigurationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForBackendConfiguration)
 }
 
 // RunJSONSerializationTestForBackendConfiguration runs a test to see if a specific instance of BackendConfiguration round trips to JSON and back losslessly
-func RunJSONSerializationTestForBackendConfiguration(subject BackendConfiguration) string {
+func RunJSONSerializationTestForBackendConfiguration(t *rapid.T) {
+	subject := BackendConfigurationGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual BackendConfiguration
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -202,32 +163,29 @@ func RunJSONSerializationTestForBackendConfiguration(subject BackendConfiguratio
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of BackendConfiguration instances for property testing - lazily instantiated by
 // BackendConfigurationGenerator()
-var backendConfigurationGenerator gopter.Gen
+var backendConfigurationGenerator *rapid.Generator[BackendConfiguration]
 
 // BackendConfigurationGenerator returns a generator of BackendConfiguration instances for property testing.
-func BackendConfigurationGenerator() gopter.Gen {
+func BackendConfigurationGenerator() *rapid.Generator[BackendConfiguration] {
 	if backendConfigurationGenerator != nil {
 		return backendConfigurationGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForBackendConfiguration(generators)
-	backendConfigurationGenerator = gen.Struct(reflect.TypeOf(BackendConfiguration{}), generators)
+	subnet := rapid.Ptr(BackendSubnetConfigurationGenerator(), true)
+
+	backendConfigurationGenerator = rapid.Custom(func(t *rapid.T) BackendConfiguration {
+		var result BackendConfiguration
+		result.Subnet = subnet.Draw(t, "Subnet")
+		return result
+	})
 
 	return backendConfigurationGenerator
-}
-
-// AddRelatedPropertyGeneratorsForBackendConfiguration is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForBackendConfiguration(gens map[string]gopter.Gen) {
-	gens["Subnet"] = gen.PtrOf(BackendSubnetConfigurationGenerator())
 }
 
 func Test_BackendSubnetConfiguration_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -237,29 +195,23 @@ func Test_BackendSubnetConfiguration_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of BackendSubnetConfiguration via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForBackendSubnetConfiguration, BackendSubnetConfigurationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForBackendSubnetConfiguration)
 }
 
 // RunJSONSerializationTestForBackendSubnetConfiguration runs a test to see if a specific instance of BackendSubnetConfiguration round trips to JSON and back losslessly
-func RunJSONSerializationTestForBackendSubnetConfiguration(subject BackendSubnetConfiguration) string {
+func RunJSONSerializationTestForBackendSubnetConfiguration(t *rapid.T) {
+	subject := BackendSubnetConfigurationGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual BackendSubnetConfiguration
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -268,32 +220,29 @@ func RunJSONSerializationTestForBackendSubnetConfiguration(subject BackendSubnet
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of BackendSubnetConfiguration instances for property testing - lazily instantiated by
 // BackendSubnetConfigurationGenerator()
-var backendSubnetConfigurationGenerator gopter.Gen
+var backendSubnetConfigurationGenerator *rapid.Generator[BackendSubnetConfiguration]
 
 // BackendSubnetConfigurationGenerator returns a generator of BackendSubnetConfiguration instances for property testing.
-func BackendSubnetConfigurationGenerator() gopter.Gen {
+func BackendSubnetConfigurationGenerator() *rapid.Generator[BackendSubnetConfiguration] {
 	if backendSubnetConfigurationGenerator != nil {
 		return backendSubnetConfigurationGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForBackendSubnetConfiguration(generators)
-	backendSubnetConfigurationGenerator = gen.Struct(reflect.TypeOf(BackendSubnetConfiguration{}), generators)
+	id := rapid.Ptr(rapid.String(), true)
+
+	backendSubnetConfigurationGenerator = rapid.Custom(func(t *rapid.T) BackendSubnetConfiguration {
+		var result BackendSubnetConfiguration
+		result.Id = id.Draw(t, "Id")
+		return result
+	})
 
 	return backendSubnetConfigurationGenerator
-}
-
-// AddIndependentPropertyGeneratorsForBackendSubnetConfiguration is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForBackendSubnetConfiguration(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_Gateway_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -303,29 +252,23 @@ func Test_Gateway_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of Gateway_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGateway_Spec, Gateway_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGateway_Spec)
 }
 
 // RunJSONSerializationTestForGateway_Spec runs a test to see if a specific instance of Gateway_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForGateway_Spec(subject Gateway_Spec) string {
+func RunJSONSerializationTestForGateway_Spec(t *rapid.T) {
+	subject := Gateway_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual Gateway_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -334,48 +277,36 @@ func RunJSONSerializationTestForGateway_Spec(subject Gateway_Spec) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of Gateway_Spec instances for property testing - lazily instantiated by Gateway_SpecGenerator()
-var gateway_SpecGenerator gopter.Gen
+var gateway_SpecGenerator *rapid.Generator[Gateway_Spec]
 
 // Gateway_SpecGenerator returns a generator of Gateway_Spec instances for property testing.
-// We first initialize gateway_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func Gateway_SpecGenerator() gopter.Gen {
+func Gateway_SpecGenerator() *rapid.Generator[Gateway_Spec] {
 	if gateway_SpecGenerator != nil {
 		return gateway_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGateway_Spec(generators)
-	gateway_SpecGenerator = gen.Struct(reflect.TypeOf(Gateway_Spec{}), generators)
+	location := rapid.Ptr(rapid.String(), true)
+	name := rapid.String()
+	properties := rapid.Ptr(ApiManagementGatewayBasePropertiesGenerator(), true)
+	sku := rapid.Ptr(ApiManagementGatewaySkuPropertiesGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGateway_Spec(generators)
-	AddRelatedPropertyGeneratorsForGateway_Spec(generators)
-	gateway_SpecGenerator = gen.Struct(reflect.TypeOf(Gateway_Spec{}), generators)
+	gateway_SpecGenerator = rapid.Custom(func(t *rapid.T) Gateway_Spec {
+		var result Gateway_Spec
+		result.Location = location.Draw(t, "Location")
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Sku = sku.Draw(t, "Sku")
+		result.Tags = tags.Draw(t, "Tags")
+		return result
+	})
 
 	return gateway_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGateway_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGateway_Spec(gens map[string]gopter.Gen) {
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.AlphaString()
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForGateway_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGateway_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(ApiManagementGatewayBasePropertiesGenerator())
-	gens["Sku"] = gen.PtrOf(ApiManagementGatewaySkuPropertiesGenerator())
 }

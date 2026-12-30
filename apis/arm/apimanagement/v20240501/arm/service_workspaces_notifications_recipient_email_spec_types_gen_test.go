@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ServiceWorkspacesNotificationsRecipientEmail_Spec_WhenSerializedToJson
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceWorkspacesNotificationsRecipientEmail_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceWorkspacesNotificationsRecipientEmail_Spec, ServiceWorkspacesNotificationsRecipientEmail_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceWorkspacesNotificationsRecipientEmail_Spec)
 }
 
 // RunJSONSerializationTestForServiceWorkspacesNotificationsRecipientEmail_Spec runs a test to see if a specific instance of ServiceWorkspacesNotificationsRecipientEmail_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceWorkspacesNotificationsRecipientEmail_Spec(subject ServiceWorkspacesNotificationsRecipientEmail_Spec) string {
+func RunJSONSerializationTestForServiceWorkspacesNotificationsRecipientEmail_Spec(t *rapid.T) {
+	subject := ServiceWorkspacesNotificationsRecipientEmail_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceWorkspacesNotificationsRecipientEmail_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,30 +45,27 @@ func RunJSONSerializationTestForServiceWorkspacesNotificationsRecipientEmail_Spe
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceWorkspacesNotificationsRecipientEmail_Spec instances for property testing - lazily instantiated
 // by ServiceWorkspacesNotificationsRecipientEmail_SpecGenerator()
-var serviceWorkspacesNotificationsRecipientEmail_SpecGenerator gopter.Gen
+var serviceWorkspacesNotificationsRecipientEmail_SpecGenerator *rapid.Generator[ServiceWorkspacesNotificationsRecipientEmail_Spec]
 
 // ServiceWorkspacesNotificationsRecipientEmail_SpecGenerator returns a generator of ServiceWorkspacesNotificationsRecipientEmail_Spec instances for property testing.
-func ServiceWorkspacesNotificationsRecipientEmail_SpecGenerator() gopter.Gen {
+func ServiceWorkspacesNotificationsRecipientEmail_SpecGenerator() *rapid.Generator[ServiceWorkspacesNotificationsRecipientEmail_Spec] {
 	if serviceWorkspacesNotificationsRecipientEmail_SpecGenerator != nil {
 		return serviceWorkspacesNotificationsRecipientEmail_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceWorkspacesNotificationsRecipientEmail_Spec(generators)
-	serviceWorkspacesNotificationsRecipientEmail_SpecGenerator = gen.Struct(reflect.TypeOf(ServiceWorkspacesNotificationsRecipientEmail_Spec{}), generators)
+	name := rapid.String()
+
+	serviceWorkspacesNotificationsRecipientEmail_SpecGenerator = rapid.Custom(func(t *rapid.T) ServiceWorkspacesNotificationsRecipientEmail_Spec {
+		var result ServiceWorkspacesNotificationsRecipientEmail_Spec
+		result.Name = name.Draw(t, "Name")
+		return result
+	})
 
 	return serviceWorkspacesNotificationsRecipientEmail_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServiceWorkspacesNotificationsRecipientEmail_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServiceWorkspacesNotificationsRecipientEmail_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
 }

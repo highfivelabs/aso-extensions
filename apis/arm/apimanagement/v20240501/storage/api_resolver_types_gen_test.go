@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ApiResolver_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiResolver via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiResolver, ApiResolverGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiResolver)
 }
 
 // RunJSONSerializationTestForApiResolver runs a test to see if a specific instance of ApiResolver round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiResolver(subject ApiResolver) string {
+func RunJSONSerializationTestForApiResolver(t *rapid.T) {
+	subject := ApiResolverGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiResolver
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,32 +45,30 @@ func RunJSONSerializationTestForApiResolver(subject ApiResolver) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiResolver instances for property testing - lazily instantiated by ApiResolverGenerator()
-var apiResolverGenerator gopter.Gen
+var apiResolverGenerator *rapid.Generator[ApiResolver]
 
 // ApiResolverGenerator returns a generator of ApiResolver instances for property testing.
-func ApiResolverGenerator() gopter.Gen {
+func ApiResolverGenerator() *rapid.Generator[ApiResolver] {
 	if apiResolverGenerator != nil {
 		return apiResolverGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForApiResolver(generators)
-	apiResolverGenerator = gen.Struct(reflect.TypeOf(ApiResolver{}), generators)
+	spec := ApiResolver_SpecGenerator()
+	status := ApiResolver_STATUSGenerator()
+
+	apiResolverGenerator = rapid.Custom(func(t *rapid.T) ApiResolver {
+		var result ApiResolver
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return apiResolverGenerator
-}
-
-// AddRelatedPropertyGeneratorsForApiResolver is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForApiResolver(gens map[string]gopter.Gen) {
-	gens["Spec"] = ApiResolver_SpecGenerator()
-	gens["Status"] = ApiResolver_STATUSGenerator()
 }
 
 func Test_ApiResolverOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -90,29 +78,23 @@ func Test_ApiResolverOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiResolverOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiResolverOperatorSpec, ApiResolverOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiResolverOperatorSpec)
 }
 
 // RunJSONSerializationTestForApiResolverOperatorSpec runs a test to see if a specific instance of ApiResolverOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiResolverOperatorSpec(subject ApiResolverOperatorSpec) string {
+func RunJSONSerializationTestForApiResolverOperatorSpec(t *rapid.T) {
+	subject := ApiResolverOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiResolverOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -121,24 +103,21 @@ func RunJSONSerializationTestForApiResolverOperatorSpec(subject ApiResolverOpera
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiResolverOperatorSpec instances for property testing - lazily instantiated by
 // ApiResolverOperatorSpecGenerator()
-var apiResolverOperatorSpecGenerator gopter.Gen
+var apiResolverOperatorSpecGenerator *rapid.Generator[ApiResolverOperatorSpec]
 
 // ApiResolverOperatorSpecGenerator returns a generator of ApiResolverOperatorSpec instances for property testing.
-func ApiResolverOperatorSpecGenerator() gopter.Gen {
+func ApiResolverOperatorSpecGenerator() *rapid.Generator[ApiResolverOperatorSpec] {
 	if apiResolverOperatorSpecGenerator != nil {
 		return apiResolverOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	apiResolverOperatorSpecGenerator = gen.Struct(reflect.TypeOf(ApiResolverOperatorSpec{}), generators)
+	apiResolverOperatorSpecGenerator = rapid.Just(ApiResolverOperatorSpec{})
 
 	return apiResolverOperatorSpecGenerator
 }
@@ -150,29 +129,23 @@ func Test_ApiResolver_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiResolver_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiResolver_STATUS, ApiResolver_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiResolver_STATUS)
 }
 
 // RunJSONSerializationTestForApiResolver_STATUS runs a test to see if a specific instance of ApiResolver_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiResolver_STATUS(subject ApiResolver_STATUS) string {
+func RunJSONSerializationTestForApiResolver_STATUS(t *rapid.T) {
+	subject := ApiResolver_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiResolver_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -181,36 +154,33 @@ func RunJSONSerializationTestForApiResolver_STATUS(subject ApiResolver_STATUS) s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiResolver_STATUS instances for property testing - lazily instantiated by ApiResolver_STATUSGenerator()
-var apiResolver_STATUSGenerator gopter.Gen
+var apiResolver_STATUSGenerator *rapid.Generator[ApiResolver_STATUS]
 
 // ApiResolver_STATUSGenerator returns a generator of ApiResolver_STATUS instances for property testing.
-func ApiResolver_STATUSGenerator() gopter.Gen {
+func ApiResolver_STATUSGenerator() *rapid.Generator[ApiResolver_STATUS] {
 	if apiResolver_STATUSGenerator != nil {
 		return apiResolver_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiResolver_STATUS(generators)
-	apiResolver_STATUSGenerator = gen.Struct(reflect.TypeOf(ApiResolver_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	apiResolver_STATUSGenerator = rapid.Custom(func(t *rapid.T) ApiResolver_STATUS {
+		var result ApiResolver_STATUS
+		result.Description = ptrString.Draw(t, "Description")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Path = ptrString.Draw(t, "Path")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return apiResolver_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForApiResolver_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForApiResolver_STATUS(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["DisplayName"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Path"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_ApiResolver_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -220,29 +190,23 @@ func Test_ApiResolver_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiResolver_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiResolver_Spec, ApiResolver_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiResolver_Spec)
 }
 
 // RunJSONSerializationTestForApiResolver_Spec runs a test to see if a specific instance of ApiResolver_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiResolver_Spec(subject ApiResolver_Spec) string {
+func RunJSONSerializationTestForApiResolver_Spec(t *rapid.T) {
+	subject := ApiResolver_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiResolver_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -251,47 +215,33 @@ func RunJSONSerializationTestForApiResolver_Spec(subject ApiResolver_Spec) strin
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiResolver_Spec instances for property testing - lazily instantiated by ApiResolver_SpecGenerator()
-var apiResolver_SpecGenerator gopter.Gen
+var apiResolver_SpecGenerator *rapid.Generator[ApiResolver_Spec]
 
 // ApiResolver_SpecGenerator returns a generator of ApiResolver_Spec instances for property testing.
-// We first initialize apiResolver_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ApiResolver_SpecGenerator() gopter.Gen {
+func ApiResolver_SpecGenerator() *rapid.Generator[ApiResolver_Spec] {
 	if apiResolver_SpecGenerator != nil {
 		return apiResolver_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiResolver_Spec(generators)
-	apiResolver_SpecGenerator = gen.Struct(reflect.TypeOf(ApiResolver_Spec{}), generators)
+	genString := rapid.String()
+	ptrString := rapid.Ptr(rapid.String(), true)
+	operatorSpec := rapid.Ptr(ApiResolverOperatorSpecGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiResolver_Spec(generators)
-	AddRelatedPropertyGeneratorsForApiResolver_Spec(generators)
-	apiResolver_SpecGenerator = gen.Struct(reflect.TypeOf(ApiResolver_Spec{}), generators)
+	apiResolver_SpecGenerator = rapid.Custom(func(t *rapid.T) ApiResolver_Spec {
+		var result ApiResolver_Spec
+		result.AzureName = genString.Draw(t, "AzureName")
+		result.Description = ptrString.Draw(t, "Description")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
+		result.Path = ptrString.Draw(t, "Path")
+		return result
+	})
 
 	return apiResolver_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForApiResolver_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForApiResolver_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["DisplayName"] = gen.PtrOf(gen.AlphaString())
-	gens["OriginalVersion"] = gen.AlphaString()
-	gens["Path"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForApiResolver_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForApiResolver_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(ApiResolverOperatorSpecGenerator())
 }

@@ -1,0 +1,12 @@
+# Specs that Azure removed from azure-rest-api-specs after we generated kinds
+# from them. hack/specs.sh takes each path from the commit that still had it,
+# over the pinned specs commit, so a pin move never drops a served kind.
+# Delete a line when its kinds are retired or move to a newer API version.
+#
+# <commit> <path>
+
+# Private Traffic Manager: both public preview versions were withdrawn
+# (Azure/azure-rest-api-specs#47972). No version replaces them.
+a2de2d1a53d195c987a30184b2ddd378417ff44e specification/privatetrafficmanager
+# Sovereign landing zones: 2026-10-31-preview replaces this version.
+a2de2d1a53d195c987a30184b2ddd378417ff44e specification/sovereign/resource-manager/Microsoft.Sovereign/Sovereign/preview/2025-02-27-preview

@@ -62,6 +62,20 @@ spec:
                   AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
                   doesn't have to be.
                 type: string
+              identity:
+                description: 'Identity: The managed service identities assigned to
+                  this resource.'
+                properties:
+                  type:
+                    description: 'Type: Type of managed service identity (either system
+                      assigned, or none).'
+                    enum:
+                    - None
+                    - SystemAssigned
+                    type: string
+                required:
+                - type
+                type: object
               location:
                 description: 'Location: The geo-location where the resource lives'
                 type: string
@@ -239,6 +253,25 @@ spec:
                   Id: Fully qualified resource ID for the resource. E.g.
                   "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
                 type: string
+              identity:
+                description: 'Identity: The managed service identities assigned to
+                  this resource.'
+                properties:
+                  principalId:
+                    description: |-
+                      PrincipalId: The service principal ID of the system assigned identity. This property will only be provided for a system
+                      assigned identity.
+                    type: string
+                  tenantId:
+                    description: |-
+                      TenantId: The tenant ID of the system assigned identity. This property will only be provided for a system assigned
+                      identity.
+                    type: string
+                  type:
+                    description: 'Type: Type of managed service identity (either system
+                      assigned, or none).'
+                    type: string
+                type: object
               location:
                 description: 'Location: The geo-location where the resource lives'
                 type: string
@@ -249,9 +282,84 @@ spec:
                 description: 'Properties: The resource-specific properties for this
                   resource.'
                 properties:
+                  operationStatus:
+                    description: 'OperationStatus: Aggregate status across children
+                      and dependencies.'
+                    properties:
+                      capabilities:
+                        description: 'Capabilities: Dependency status for each capability,
+                          identified by its resource name.'
+                        items:
+                          description: The status of an individual capability within
+                            a workload space.
+                          properties:
+                            message:
+                              description: 'Message: Actionable detail when the dependency
+                                is not ready.'
+                              type: string
+                            name:
+                              description: 'Name: The capability resource name.'
+                              type: string
+                            state:
+                              description: 'State: The current dependency state.'
+                              type: string
+                          type: object
+                        type: array
+                      kubernetesBinding:
+                        description: 'KubernetesBinding: The summarized status of
+                          Kubernetes runtime bindings.'
+                        properties:
+                          message:
+                            description: 'Message: Actionable detail when the dependency
+                              is not ready.'
+                            type: string
+                          providerResourceId:
+                            description: 'ProviderResourceId: The provider resource
+                              realizing the dependency.'
+                            type: string
+                          state:
+                            description: 'State: The current dependency state.'
+                            type: string
+                        type: object
+                      runtimeLink:
+                        description: 'RuntimeLink: The summarized status of runtime
+                          links.'
+                        properties:
+                          message:
+                            description: 'Message: Actionable detail when the dependency
+                              is not ready.'
+                            type: string
+                          providerResourceId:
+                            description: 'ProviderResourceId: The provider resource
+                              realizing the dependency.'
+                            type: string
+                          state:
+                            description: 'State: The current dependency state.'
+                            type: string
+                        type: object
+                      serverlessBinding:
+                        description: 'ServerlessBinding: The summarized status of
+                          serverless container runtime bindings.'
+                        properties:
+                          message:
+                            description: 'Message: Actionable detail when the dependency
+                              is not ready.'
+                            type: string
+                          providerResourceId:
+                            description: 'ProviderResourceId: The provider resource
+                              realizing the dependency.'
+                            type: string
+                          state:
+                            description: 'State: The current dependency state.'
+                            type: string
+                        type: object
+                    type: object
                   provisioningState:
                     description: 'ProvisioningState: The provisioning state of the
                       workload space.'
+                    type: string
+                  state:
+                    description: 'State: The readiness of the composed runtime environment.'
                     type: string
                 type: object
               systemData:

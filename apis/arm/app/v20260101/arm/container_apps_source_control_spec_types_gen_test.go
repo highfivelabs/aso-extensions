@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_AzureCredentials_WhenSerializedToJson_DeserializesAsEqual(t *testing.T
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AzureCredentials via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAzureCredentials, AzureCredentialsGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAzureCredentials)
 }
 
 // RunJSONSerializationTestForAzureCredentials runs a test to see if a specific instance of AzureCredentials round trips to JSON and back losslessly
-func RunJSONSerializationTestForAzureCredentials(subject AzureCredentials) string {
+func RunJSONSerializationTestForAzureCredentials(t *rapid.T) {
+	subject := AzureCredentialsGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AzureCredentials
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,35 +45,32 @@ func RunJSONSerializationTestForAzureCredentials(subject AzureCredentials) strin
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AzureCredentials instances for property testing - lazily instantiated by AzureCredentialsGenerator()
-var azureCredentialsGenerator gopter.Gen
+var azureCredentialsGenerator *rapid.Generator[AzureCredentials]
 
 // AzureCredentialsGenerator returns a generator of AzureCredentials instances for property testing.
-func AzureCredentialsGenerator() gopter.Gen {
+func AzureCredentialsGenerator() *rapid.Generator[AzureCredentials] {
 	if azureCredentialsGenerator != nil {
 		return azureCredentialsGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAzureCredentials(generators)
-	azureCredentialsGenerator = gen.Struct(reflect.TypeOf(AzureCredentials{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	azureCredentialsGenerator = rapid.Custom(func(t *rapid.T) AzureCredentials {
+		var result AzureCredentials
+		result.ClientId = ptrString.Draw(t, "ClientId")
+		result.ClientSecret = ptrString.Draw(t, "ClientSecret")
+		result.Kind = ptrString.Draw(t, "Kind")
+		result.SubscriptionId = ptrString.Draw(t, "SubscriptionId")
+		result.TenantId = ptrString.Draw(t, "TenantId")
+		return result
+	})
 
 	return azureCredentialsGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAzureCredentials is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAzureCredentials(gens map[string]gopter.Gen) {
-	gens["ClientId"] = gen.PtrOf(gen.AlphaString())
-	gens["ClientSecret"] = gen.PtrOf(gen.AlphaString())
-	gens["Kind"] = gen.PtrOf(gen.AlphaString())
-	gens["SubscriptionId"] = gen.PtrOf(gen.AlphaString())
-	gens["TenantId"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_ContainerAppsSourceControl_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -93,29 +80,23 @@ func Test_ContainerAppsSourceControl_Spec_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ContainerAppsSourceControl_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForContainerAppsSourceControl_Spec, ContainerAppsSourceControl_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForContainerAppsSourceControl_Spec)
 }
 
 // RunJSONSerializationTestForContainerAppsSourceControl_Spec runs a test to see if a specific instance of ContainerAppsSourceControl_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForContainerAppsSourceControl_Spec(subject ContainerAppsSourceControl_Spec) string {
+func RunJSONSerializationTestForContainerAppsSourceControl_Spec(t *rapid.T) {
+	subject := ContainerAppsSourceControl_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ContainerAppsSourceControl_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -124,46 +105,31 @@ func RunJSONSerializationTestForContainerAppsSourceControl_Spec(subject Containe
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ContainerAppsSourceControl_Spec instances for property testing - lazily instantiated by
 // ContainerAppsSourceControl_SpecGenerator()
-var containerAppsSourceControl_SpecGenerator gopter.Gen
+var containerAppsSourceControl_SpecGenerator *rapid.Generator[ContainerAppsSourceControl_Spec]
 
 // ContainerAppsSourceControl_SpecGenerator returns a generator of ContainerAppsSourceControl_Spec instances for property testing.
-// We first initialize containerAppsSourceControl_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ContainerAppsSourceControl_SpecGenerator() gopter.Gen {
+func ContainerAppsSourceControl_SpecGenerator() *rapid.Generator[ContainerAppsSourceControl_Spec] {
 	if containerAppsSourceControl_SpecGenerator != nil {
 		return containerAppsSourceControl_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForContainerAppsSourceControl_Spec(generators)
-	containerAppsSourceControl_SpecGenerator = gen.Struct(reflect.TypeOf(ContainerAppsSourceControl_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(SourceControlPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForContainerAppsSourceControl_Spec(generators)
-	AddRelatedPropertyGeneratorsForContainerAppsSourceControl_Spec(generators)
-	containerAppsSourceControl_SpecGenerator = gen.Struct(reflect.TypeOf(ContainerAppsSourceControl_Spec{}), generators)
+	containerAppsSourceControl_SpecGenerator = rapid.Custom(func(t *rapid.T) ContainerAppsSourceControl_Spec {
+		var result ContainerAppsSourceControl_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return containerAppsSourceControl_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForContainerAppsSourceControl_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForContainerAppsSourceControl_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForContainerAppsSourceControl_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForContainerAppsSourceControl_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(SourceControlPropertiesGenerator())
 }
 
 func Test_GithubActionConfiguration_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -173,29 +139,23 @@ func Test_GithubActionConfiguration_WhenSerializedToJson_DeserializesAsEqual(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GithubActionConfiguration via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGithubActionConfiguration, GithubActionConfigurationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGithubActionConfiguration)
 }
 
 // RunJSONSerializationTestForGithubActionConfiguration runs a test to see if a specific instance of GithubActionConfiguration round trips to JSON and back losslessly
-func RunJSONSerializationTestForGithubActionConfiguration(subject GithubActionConfiguration) string {
+func RunJSONSerializationTestForGithubActionConfiguration(t *rapid.T) {
+	subject := GithubActionConfigurationGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GithubActionConfiguration
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -204,53 +164,39 @@ func RunJSONSerializationTestForGithubActionConfiguration(subject GithubActionCo
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GithubActionConfiguration instances for property testing - lazily instantiated by
 // GithubActionConfigurationGenerator()
-var githubActionConfigurationGenerator gopter.Gen
+var githubActionConfigurationGenerator *rapid.Generator[GithubActionConfiguration]
 
 // GithubActionConfigurationGenerator returns a generator of GithubActionConfiguration instances for property testing.
-// We first initialize githubActionConfigurationGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func GithubActionConfigurationGenerator() gopter.Gen {
+func GithubActionConfigurationGenerator() *rapid.Generator[GithubActionConfiguration] {
 	if githubActionConfigurationGenerator != nil {
 		return githubActionConfigurationGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGithubActionConfiguration(generators)
-	githubActionConfigurationGenerator = gen.Struct(reflect.TypeOf(GithubActionConfiguration{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	azureCredentials := rapid.Ptr(AzureCredentialsGenerator(), true)
+	registryInfo := rapid.Ptr(RegistryInfoGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGithubActionConfiguration(generators)
-	AddRelatedPropertyGeneratorsForGithubActionConfiguration(generators)
-	githubActionConfigurationGenerator = gen.Struct(reflect.TypeOf(GithubActionConfiguration{}), generators)
+	githubActionConfigurationGenerator = rapid.Custom(func(t *rapid.T) GithubActionConfiguration {
+		var result GithubActionConfiguration
+		result.AzureCredentials = azureCredentials.Draw(t, "AzureCredentials")
+		result.ContextPath = ptrString.Draw(t, "ContextPath")
+		result.GithubPersonalAccessToken = ptrString.Draw(t, "GithubPersonalAccessToken")
+		result.Image = ptrString.Draw(t, "Image")
+		result.Os = ptrString.Draw(t, "Os")
+		result.PublishType = ptrString.Draw(t, "PublishType")
+		result.RegistryInfo = registryInfo.Draw(t, "RegistryInfo")
+		result.RuntimeStack = ptrString.Draw(t, "RuntimeStack")
+		result.RuntimeVersion = ptrString.Draw(t, "RuntimeVersion")
+		return result
+	})
 
 	return githubActionConfigurationGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGithubActionConfiguration is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGithubActionConfiguration(gens map[string]gopter.Gen) {
-	gens["ContextPath"] = gen.PtrOf(gen.AlphaString())
-	gens["GithubPersonalAccessToken"] = gen.PtrOf(gen.AlphaString())
-	gens["Image"] = gen.PtrOf(gen.AlphaString())
-	gens["Os"] = gen.PtrOf(gen.AlphaString())
-	gens["PublishType"] = gen.PtrOf(gen.AlphaString())
-	gens["RuntimeStack"] = gen.PtrOf(gen.AlphaString())
-	gens["RuntimeVersion"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForGithubActionConfiguration is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGithubActionConfiguration(gens map[string]gopter.Gen) {
-	gens["AzureCredentials"] = gen.PtrOf(AzureCredentialsGenerator())
-	gens["RegistryInfo"] = gen.PtrOf(RegistryInfoGenerator())
 }
 
 func Test_RegistryInfo_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -260,29 +206,23 @@ func Test_RegistryInfo_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RegistryInfo via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRegistryInfo, RegistryInfoGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRegistryInfo)
 }
 
 // RunJSONSerializationTestForRegistryInfo runs a test to see if a specific instance of RegistryInfo round trips to JSON and back losslessly
-func RunJSONSerializationTestForRegistryInfo(subject RegistryInfo) string {
+func RunJSONSerializationTestForRegistryInfo(t *rapid.T) {
+	subject := RegistryInfoGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RegistryInfo
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -291,33 +231,30 @@ func RunJSONSerializationTestForRegistryInfo(subject RegistryInfo) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RegistryInfo instances for property testing - lazily instantiated by RegistryInfoGenerator()
-var registryInfoGenerator gopter.Gen
+var registryInfoGenerator *rapid.Generator[RegistryInfo]
 
 // RegistryInfoGenerator returns a generator of RegistryInfo instances for property testing.
-func RegistryInfoGenerator() gopter.Gen {
+func RegistryInfoGenerator() *rapid.Generator[RegistryInfo] {
 	if registryInfoGenerator != nil {
 		return registryInfoGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRegistryInfo(generators)
-	registryInfoGenerator = gen.Struct(reflect.TypeOf(RegistryInfo{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	registryInfoGenerator = rapid.Custom(func(t *rapid.T) RegistryInfo {
+		var result RegistryInfo
+		result.RegistryPassword = ptrString.Draw(t, "RegistryPassword")
+		result.RegistryUrl = ptrString.Draw(t, "RegistryUrl")
+		result.RegistryUserName = ptrString.Draw(t, "RegistryUserName")
+		return result
+	})
 
 	return registryInfoGenerator
-}
-
-// AddIndependentPropertyGeneratorsForRegistryInfo is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRegistryInfo(gens map[string]gopter.Gen) {
-	gens["RegistryPassword"] = gen.PtrOf(gen.AlphaString())
-	gens["RegistryUrl"] = gen.PtrOf(gen.AlphaString())
-	gens["RegistryUserName"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_SourceControlProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -327,29 +264,23 @@ func Test_SourceControlProperties_WhenSerializedToJson_DeserializesAsEqual(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SourceControlProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSourceControlProperties, SourceControlPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSourceControlProperties)
 }
 
 // RunJSONSerializationTestForSourceControlProperties runs a test to see if a specific instance of SourceControlProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForSourceControlProperties(subject SourceControlProperties) string {
+func RunJSONSerializationTestForSourceControlProperties(t *rapid.T) {
+	subject := SourceControlPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SourceControlProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -358,45 +289,30 @@ func RunJSONSerializationTestForSourceControlProperties(subject SourceControlPro
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SourceControlProperties instances for property testing - lazily instantiated by
 // SourceControlPropertiesGenerator()
-var sourceControlPropertiesGenerator gopter.Gen
+var sourceControlPropertiesGenerator *rapid.Generator[SourceControlProperties]
 
 // SourceControlPropertiesGenerator returns a generator of SourceControlProperties instances for property testing.
-// We first initialize sourceControlPropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func SourceControlPropertiesGenerator() gopter.Gen {
+func SourceControlPropertiesGenerator() *rapid.Generator[SourceControlProperties] {
 	if sourceControlPropertiesGenerator != nil {
 		return sourceControlPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSourceControlProperties(generators)
-	sourceControlPropertiesGenerator = gen.Struct(reflect.TypeOf(SourceControlProperties{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	githubActionConfiguration := rapid.Ptr(GithubActionConfigurationGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSourceControlProperties(generators)
-	AddRelatedPropertyGeneratorsForSourceControlProperties(generators)
-	sourceControlPropertiesGenerator = gen.Struct(reflect.TypeOf(SourceControlProperties{}), generators)
+	sourceControlPropertiesGenerator = rapid.Custom(func(t *rapid.T) SourceControlProperties {
+		var result SourceControlProperties
+		result.Branch = ptrString.Draw(t, "Branch")
+		result.GithubActionConfiguration = githubActionConfiguration.Draw(t, "GithubActionConfiguration")
+		result.RepoUrl = ptrString.Draw(t, "RepoUrl")
+		return result
+	})
 
 	return sourceControlPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSourceControlProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSourceControlProperties(gens map[string]gopter.Gen) {
-	gens["Branch"] = gen.PtrOf(gen.AlphaString())
-	gens["RepoUrl"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForSourceControlProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForSourceControlProperties(gens map[string]gopter.Gen) {
-	gens["GithubActionConfiguration"] = gen.PtrOf(GithubActionConfigurationGenerator())
 }

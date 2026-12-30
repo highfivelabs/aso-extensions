@@ -19,9 +19,6 @@ type ClustersPool_STATUS struct {
 	// SystemData: Azure Resource Manager metadata containing createdBy and modifiedBy information.
 	SystemData *SystemData_STATUS `json:"systemData,omitempty"`
 
-	// Tags: Resource tags.
-	Tags map[string]string `json:"tags,omitempty"`
-
 	// Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 	Type *string `json:"type,omitempty"`
 }
@@ -39,11 +36,12 @@ type PoolProperties_STATUS struct {
 	// deallocate runtime compute without changing the configured node count, stop the pool.
 	NodeCount *int `json:"nodeCount,omitempty"`
 
-	// ParameterGroup: The required parameter group associated with the pool. When creating a new pool in this API version, the
-	// caller must supply the corresponding default parameter group; customer-created parameter groups are not accepted during
-	// creation. For an existing pool, PUT or PATCH can associate either the corresponding default parameter group or a
-	// customer-created parameter group. The create-visible shape intentionally supports both resource ID forms so a future API
-	// version can allow customer-created parameter groups during creation without a breaking schema change.
+	// ParameterGroup: The parameter group associated with the pool. When omitted during creation, the service applies the
+	// default parameter group compatible with the parent cluster's PostgreSQL version. When supplied during creation in this
+	// API version, it must reference the corresponding default parameter group; customer-created parameter groups are not
+	// accepted during creation. For an existing pool, PUT or PATCH can associate either the corresponding default parameter
+	// group or a customer-created parameter group. The create-visible shape intentionally supports both resource ID forms so a
+	// future API version can allow customer-created parameter groups during creation without a breaking schema change.
 	ParameterGroup *PoolParameterGroupReference_STATUS `json:"parameterGroup,omitempty"`
 
 	// ProvisioningState: The provisioning state of the pool.
@@ -88,9 +86,10 @@ type PoolParameterGroupReference_STATUS struct {
 	// scheduled maintenance do not apply pending parameter changes.
 	ApplyMethod *ParameterApplyMethod_STATUS `json:"applyMethod,omitempty"`
 
-	// ParameterGroupResourceId: The Azure resource ID of the associated parameter group. Initial pool creation in this API
-	// version requires the corresponding Microsoft.HorizonDb/locations/parameterGroups resource. For an existing pool, PUT can
-	// specify either the corresponding default group or a customer-created Microsoft.HorizonDb/parameterGroups resource.
+	// ParameterGroupResourceId: The Azure resource ID of the associated parameter group. When the parameter group is supplied
+	// during initial pool creation in this API version, the ID must identify the corresponding
+	// Microsoft.HorizonDb/locations/parameterGroups resource. For an existing pool, PUT can specify either the corresponding
+	// default group or a customer-created Microsoft.HorizonDb/parameterGroups resource.
 	ParameterGroupResourceId *string `json:"parameterGroupResourceId,omitempty"`
 
 	// SyncStatus: The synchronization status between the pool and its parameter group. PendingReboot changes remain pending

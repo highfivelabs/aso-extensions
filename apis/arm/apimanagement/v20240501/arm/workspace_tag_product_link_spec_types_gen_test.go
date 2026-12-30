@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_WorkspaceTagProductLink_Spec_WhenSerializedToJson_DeserializesAsEqual(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceTagProductLink_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceTagProductLink_Spec, WorkspaceTagProductLink_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceTagProductLink_Spec)
 }
 
 // RunJSONSerializationTestForWorkspaceTagProductLink_Spec runs a test to see if a specific instance of WorkspaceTagProductLink_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceTagProductLink_Spec(subject WorkspaceTagProductLink_Spec) string {
+func RunJSONSerializationTestForWorkspaceTagProductLink_Spec(t *rapid.T) {
+	subject := WorkspaceTagProductLink_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceTagProductLink_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,44 +45,29 @@ func RunJSONSerializationTestForWorkspaceTagProductLink_Spec(subject WorkspaceTa
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceTagProductLink_Spec instances for property testing - lazily instantiated by
 // WorkspaceTagProductLink_SpecGenerator()
-var workspaceTagProductLink_SpecGenerator gopter.Gen
+var workspaceTagProductLink_SpecGenerator *rapid.Generator[WorkspaceTagProductLink_Spec]
 
 // WorkspaceTagProductLink_SpecGenerator returns a generator of WorkspaceTagProductLink_Spec instances for property testing.
-// We first initialize workspaceTagProductLink_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkspaceTagProductLink_SpecGenerator() gopter.Gen {
+func WorkspaceTagProductLink_SpecGenerator() *rapid.Generator[WorkspaceTagProductLink_Spec] {
 	if workspaceTagProductLink_SpecGenerator != nil {
 		return workspaceTagProductLink_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceTagProductLink_Spec(generators)
-	workspaceTagProductLink_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceTagProductLink_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(TagProductLinkContractPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceTagProductLink_Spec(generators)
-	AddRelatedPropertyGeneratorsForWorkspaceTagProductLink_Spec(generators)
-	workspaceTagProductLink_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceTagProductLink_Spec{}), generators)
+	workspaceTagProductLink_SpecGenerator = rapid.Custom(func(t *rapid.T) WorkspaceTagProductLink_Spec {
+		var result WorkspaceTagProductLink_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return workspaceTagProductLink_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkspaceTagProductLink_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceTagProductLink_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceTagProductLink_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceTagProductLink_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(TagProductLinkContractPropertiesGenerator())
 }

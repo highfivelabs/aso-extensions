@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20260401/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_ApiEntityReference_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ApiEntityReference can be assigned to storage and back losslessly
 func Test_ApiEntityReference_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,44 +22,34 @@ func Test_ApiEntityReference_WhenPropertiesConverted_RoundTripsWithoutLoss(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ApiEntityReference to ApiEntityReference via AssignProperties_To_ApiEntityReference & AssignProperties_From_ApiEntityReference returns original",
-		prop.ForAll(RunPropertyAssignmentTestForApiEntityReference, ApiEntityReferenceGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ApiEntityReferenceGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForApiEntityReference tests if a specific instance of ApiEntityReference can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForApiEntityReference(subject ApiEntityReference) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ApiEntityReference
+		err := copied.AssignProperties_To_ApiEntityReference(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ApiEntityReference
-	err := copied.AssignProperties_To_ApiEntityReference(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ApiEntityReference
+		err = actual.AssignProperties_From_ApiEntityReference(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ApiEntityReference
-	err = actual.AssignProperties_From_ApiEntityReference(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ApiEntityReference_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -72,29 +59,23 @@ func Test_ApiEntityReference_WhenSerializedToJson_DeserializesAsEqual(t *testing
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiEntityReference via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiEntityReference, ApiEntityReferenceGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiEntityReference)
 }
 
 // RunJSONSerializationTestForApiEntityReference runs a test to see if a specific instance of ApiEntityReference round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiEntityReference(subject ApiEntityReference) string {
+func RunJSONSerializationTestForApiEntityReference(t *rapid.T) {
+	subject := ApiEntityReferenceGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiEntityReference
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -103,27 +84,25 @@ func RunJSONSerializationTestForApiEntityReference(subject ApiEntityReference) s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiEntityReference instances for property testing - lazily instantiated by ApiEntityReferenceGenerator()
-var apiEntityReferenceGenerator gopter.Gen
+var apiEntityReferenceGenerator *rapid.Generator[ApiEntityReference]
 
 // ApiEntityReferenceGenerator returns a generator of ApiEntityReference instances for property testing.
-func ApiEntityReferenceGenerator() gopter.Gen {
+func ApiEntityReferenceGenerator() *rapid.Generator[ApiEntityReference] {
 	if apiEntityReferenceGenerator != nil {
 		return apiEntityReferenceGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	apiEntityReferenceGenerator = gen.Struct(reflect.TypeOf(ApiEntityReference{}), generators)
+	apiEntityReferenceGenerator = rapid.Just(ApiEntityReference{})
 
 	return apiEntityReferenceGenerator
 }
 
+// Test_ApiEntityReference_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ApiEntityReference_STATUS can be assigned to storage and back losslessly
 func Test_ApiEntityReference_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -131,44 +110,34 @@ func Test_ApiEntityReference_STATUS_WhenPropertiesConverted_RoundTripsWithoutLos
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ApiEntityReference_STATUS to ApiEntityReference_STATUS via AssignProperties_To_ApiEntityReference_STATUS & AssignProperties_From_ApiEntityReference_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForApiEntityReference_STATUS, ApiEntityReference_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ApiEntityReference_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForApiEntityReference_STATUS tests if a specific instance of ApiEntityReference_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForApiEntityReference_STATUS(subject ApiEntityReference_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ApiEntityReference_STATUS
+		err := copied.AssignProperties_To_ApiEntityReference_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ApiEntityReference_STATUS
-	err := copied.AssignProperties_To_ApiEntityReference_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ApiEntityReference_STATUS
+		err = actual.AssignProperties_From_ApiEntityReference_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ApiEntityReference_STATUS
-	err = actual.AssignProperties_From_ApiEntityReference_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ApiEntityReference_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -178,29 +147,23 @@ func Test_ApiEntityReference_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiEntityReference_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiEntityReference_STATUS, ApiEntityReference_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiEntityReference_STATUS)
 }
 
 // RunJSONSerializationTestForApiEntityReference_STATUS runs a test to see if a specific instance of ApiEntityReference_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiEntityReference_STATUS(subject ApiEntityReference_STATUS) string {
+func RunJSONSerializationTestForApiEntityReference_STATUS(t *rapid.T) {
+	subject := ApiEntityReference_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiEntityReference_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -209,34 +172,32 @@ func RunJSONSerializationTestForApiEntityReference_STATUS(subject ApiEntityRefer
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiEntityReference_STATUS instances for property testing - lazily instantiated by
 // ApiEntityReference_STATUSGenerator()
-var apiEntityReference_STATUSGenerator gopter.Gen
+var apiEntityReference_STATUSGenerator *rapid.Generator[ApiEntityReference_STATUS]
 
 // ApiEntityReference_STATUSGenerator returns a generator of ApiEntityReference_STATUS instances for property testing.
-func ApiEntityReference_STATUSGenerator() gopter.Gen {
+func ApiEntityReference_STATUSGenerator() *rapid.Generator[ApiEntityReference_STATUS] {
 	if apiEntityReference_STATUSGenerator != nil {
 		return apiEntityReference_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiEntityReference_STATUS(generators)
-	apiEntityReference_STATUSGenerator = gen.Struct(reflect.TypeOf(ApiEntityReference_STATUS{}), generators)
+	id := rapid.Ptr(rapid.String(), true)
+
+	apiEntityReference_STATUSGenerator = rapid.Custom(func(t *rapid.T) ApiEntityReference_STATUS {
+		var result ApiEntityReference_STATUS
+		result.Id = id.Draw(t, "Id")
+		return result
+	})
 
 	return apiEntityReference_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForApiEntityReference_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForApiEntityReference_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_InterconnectBlock_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of InterconnectBlock round trips to the hub storage version and back losslessly
 func Test_InterconnectBlock_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -244,47 +205,37 @@ func Test_InterconnectBlock_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from InterconnectBlock to hub returns original",
-		prop.ForAll(RunResourceConversionTestForInterconnectBlock, InterconnectBlockGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := InterconnectBlockGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.InterconnectBlock
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual InterconnectBlock
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForInterconnectBlock tests if a specific instance of InterconnectBlock round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForInterconnectBlock(subject InterconnectBlock) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.InterconnectBlock
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual InterconnectBlock
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_InterconnectBlock_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of InterconnectBlock can be assigned to storage and back losslessly
 func Test_InterconnectBlock_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -292,44 +243,34 @@ func Test_InterconnectBlock_WhenPropertiesConverted_RoundTripsWithoutLoss(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from InterconnectBlock to InterconnectBlock via AssignProperties_To_InterconnectBlock & AssignProperties_From_InterconnectBlock returns original",
-		prop.ForAll(RunPropertyAssignmentTestForInterconnectBlock, InterconnectBlockGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := InterconnectBlockGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForInterconnectBlock tests if a specific instance of InterconnectBlock can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForInterconnectBlock(subject InterconnectBlock) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.InterconnectBlock
+		err := copied.AssignProperties_To_InterconnectBlock(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.InterconnectBlock
-	err := copied.AssignProperties_To_InterconnectBlock(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual InterconnectBlock
+		err = actual.AssignProperties_From_InterconnectBlock(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual InterconnectBlock
-	err = actual.AssignProperties_From_InterconnectBlock(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_InterconnectBlock_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -339,29 +280,23 @@ func Test_InterconnectBlock_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of InterconnectBlock via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForInterconnectBlock, InterconnectBlockGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForInterconnectBlock)
 }
 
 // RunJSONSerializationTestForInterconnectBlock runs a test to see if a specific instance of InterconnectBlock round trips to JSON and back losslessly
-func RunJSONSerializationTestForInterconnectBlock(subject InterconnectBlock) string {
+func RunJSONSerializationTestForInterconnectBlock(t *rapid.T) {
+	subject := InterconnectBlockGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual InterconnectBlock
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -370,34 +305,33 @@ func RunJSONSerializationTestForInterconnectBlock(subject InterconnectBlock) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of InterconnectBlock instances for property testing - lazily instantiated by InterconnectBlockGenerator()
-var interconnectBlockGenerator gopter.Gen
+var interconnectBlockGenerator *rapid.Generator[InterconnectBlock]
 
 // InterconnectBlockGenerator returns a generator of InterconnectBlock instances for property testing.
-func InterconnectBlockGenerator() gopter.Gen {
+func InterconnectBlockGenerator() *rapid.Generator[InterconnectBlock] {
 	if interconnectBlockGenerator != nil {
 		return interconnectBlockGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForInterconnectBlock(generators)
-	interconnectBlockGenerator = gen.Struct(reflect.TypeOf(InterconnectBlock{}), generators)
+	spec := InterconnectBlock_SpecGenerator()
+	status := InterconnectBlock_STATUSGenerator()
+
+	interconnectBlockGenerator = rapid.Custom(func(t *rapid.T) InterconnectBlock {
+		var result InterconnectBlock
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return interconnectBlockGenerator
 }
 
-// AddRelatedPropertyGeneratorsForInterconnectBlock is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForInterconnectBlock(gens map[string]gopter.Gen) {
-	gens["Spec"] = InterconnectBlock_SpecGenerator()
-	gens["Status"] = InterconnectBlock_STATUSGenerator()
-}
-
+// Test_InterconnectBlockInstanceView_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of InterconnectBlockInstanceView_STATUS can be assigned to storage and back losslessly
 func Test_InterconnectBlockInstanceView_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -405,44 +339,34 @@ func Test_InterconnectBlockInstanceView_STATUS_WhenPropertiesConverted_RoundTrip
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from InterconnectBlockInstanceView_STATUS to InterconnectBlockInstanceView_STATUS via AssignProperties_To_InterconnectBlockInstanceView_STATUS & AssignProperties_From_InterconnectBlockInstanceView_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForInterconnectBlockInstanceView_STATUS, InterconnectBlockInstanceView_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := InterconnectBlockInstanceView_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForInterconnectBlockInstanceView_STATUS tests if a specific instance of InterconnectBlockInstanceView_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForInterconnectBlockInstanceView_STATUS(subject InterconnectBlockInstanceView_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.InterconnectBlockInstanceView_STATUS
+		err := copied.AssignProperties_To_InterconnectBlockInstanceView_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.InterconnectBlockInstanceView_STATUS
-	err := copied.AssignProperties_To_InterconnectBlockInstanceView_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual InterconnectBlockInstanceView_STATUS
+		err = actual.AssignProperties_From_InterconnectBlockInstanceView_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual InterconnectBlockInstanceView_STATUS
-	err = actual.AssignProperties_From_InterconnectBlockInstanceView_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_InterconnectBlockInstanceView_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -452,29 +376,23 @@ func Test_InterconnectBlockInstanceView_STATUS_WhenSerializedToJson_Deserializes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of InterconnectBlockInstanceView_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForInterconnectBlockInstanceView_STATUS, InterconnectBlockInstanceView_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForInterconnectBlockInstanceView_STATUS)
 }
 
 // RunJSONSerializationTestForInterconnectBlockInstanceView_STATUS runs a test to see if a specific instance of InterconnectBlockInstanceView_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForInterconnectBlockInstanceView_STATUS(subject InterconnectBlockInstanceView_STATUS) string {
+func RunJSONSerializationTestForInterconnectBlockInstanceView_STATUS(t *rapid.T) {
+	subject := InterconnectBlockInstanceView_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual InterconnectBlockInstanceView_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -483,48 +401,34 @@ func RunJSONSerializationTestForInterconnectBlockInstanceView_STATUS(subject Int
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of InterconnectBlockInstanceView_STATUS instances for property testing - lazily instantiated by
 // InterconnectBlockInstanceView_STATUSGenerator()
-var interconnectBlockInstanceView_STATUSGenerator gopter.Gen
+var interconnectBlockInstanceView_STATUSGenerator *rapid.Generator[InterconnectBlockInstanceView_STATUS]
 
 // InterconnectBlockInstanceView_STATUSGenerator returns a generator of InterconnectBlockInstanceView_STATUS instances for property testing.
-// We first initialize interconnectBlockInstanceView_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func InterconnectBlockInstanceView_STATUSGenerator() gopter.Gen {
+func InterconnectBlockInstanceView_STATUSGenerator() *rapid.Generator[InterconnectBlockInstanceView_STATUS] {
 	if interconnectBlockInstanceView_STATUSGenerator != nil {
 		return interconnectBlockInstanceView_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForInterconnectBlockInstanceView_STATUS(generators)
-	interconnectBlockInstanceView_STATUSGenerator = gen.Struct(reflect.TypeOf(InterconnectBlockInstanceView_STATUS{}), generators)
+	currentCapacity := rapid.Ptr(rapid.Int(), true)
+	statuses := rapid.SliceOf(InstanceViewStatus_STATUSGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForInterconnectBlockInstanceView_STATUS(generators)
-	AddRelatedPropertyGeneratorsForInterconnectBlockInstanceView_STATUS(generators)
-	interconnectBlockInstanceView_STATUSGenerator = gen.Struct(reflect.TypeOf(InterconnectBlockInstanceView_STATUS{}), generators)
+	interconnectBlockInstanceView_STATUSGenerator = rapid.Custom(func(t *rapid.T) InterconnectBlockInstanceView_STATUS {
+		var result InterconnectBlockInstanceView_STATUS
+		result.CurrentCapacity = currentCapacity.Draw(t, "CurrentCapacity")
+		result.Statuses = statuses.Draw(t, "Statuses")
+		return result
+	})
 
 	return interconnectBlockInstanceView_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForInterconnectBlockInstanceView_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForInterconnectBlockInstanceView_STATUS(gens map[string]gopter.Gen) {
-	gens["CurrentCapacity"] = gen.PtrOf(gen.Int())
-}
-
-// AddRelatedPropertyGeneratorsForInterconnectBlockInstanceView_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForInterconnectBlockInstanceView_STATUS(gens map[string]gopter.Gen) {
-	gens["Statuses"] = gen.SliceOf(InstanceViewStatus_STATUSGenerator())
-}
-
+// Test_InterconnectBlockOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of InterconnectBlockOperatorSpec can be assigned to storage and back losslessly
 func Test_InterconnectBlockOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -532,44 +436,34 @@ func Test_InterconnectBlockOperatorSpec_WhenPropertiesConverted_RoundTripsWithou
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from InterconnectBlockOperatorSpec to InterconnectBlockOperatorSpec via AssignProperties_To_InterconnectBlockOperatorSpec & AssignProperties_From_InterconnectBlockOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForInterconnectBlockOperatorSpec, InterconnectBlockOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := InterconnectBlockOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForInterconnectBlockOperatorSpec tests if a specific instance of InterconnectBlockOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForInterconnectBlockOperatorSpec(subject InterconnectBlockOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.InterconnectBlockOperatorSpec
+		err := copied.AssignProperties_To_InterconnectBlockOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.InterconnectBlockOperatorSpec
-	err := copied.AssignProperties_To_InterconnectBlockOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual InterconnectBlockOperatorSpec
+		err = actual.AssignProperties_From_InterconnectBlockOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual InterconnectBlockOperatorSpec
-	err = actual.AssignProperties_From_InterconnectBlockOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_InterconnectBlockOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -579,29 +473,23 @@ func Test_InterconnectBlockOperatorSpec_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of InterconnectBlockOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForInterconnectBlockOperatorSpec, InterconnectBlockOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForInterconnectBlockOperatorSpec)
 }
 
 // RunJSONSerializationTestForInterconnectBlockOperatorSpec runs a test to see if a specific instance of InterconnectBlockOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForInterconnectBlockOperatorSpec(subject InterconnectBlockOperatorSpec) string {
+func RunJSONSerializationTestForInterconnectBlockOperatorSpec(t *rapid.T) {
+	subject := InterconnectBlockOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual InterconnectBlockOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -610,28 +498,26 @@ func RunJSONSerializationTestForInterconnectBlockOperatorSpec(subject Interconne
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of InterconnectBlockOperatorSpec instances for property testing - lazily instantiated by
 // InterconnectBlockOperatorSpecGenerator()
-var interconnectBlockOperatorSpecGenerator gopter.Gen
+var interconnectBlockOperatorSpecGenerator *rapid.Generator[InterconnectBlockOperatorSpec]
 
 // InterconnectBlockOperatorSpecGenerator returns a generator of InterconnectBlockOperatorSpec instances for property testing.
-func InterconnectBlockOperatorSpecGenerator() gopter.Gen {
+func InterconnectBlockOperatorSpecGenerator() *rapid.Generator[InterconnectBlockOperatorSpec] {
 	if interconnectBlockOperatorSpecGenerator != nil {
 		return interconnectBlockOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	interconnectBlockOperatorSpecGenerator = gen.Struct(reflect.TypeOf(InterconnectBlockOperatorSpec{}), generators)
+	interconnectBlockOperatorSpecGenerator = rapid.Just(InterconnectBlockOperatorSpec{})
 
 	return interconnectBlockOperatorSpecGenerator
 }
 
+// Test_InterconnectBlockProperties_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of InterconnectBlockProperties can be assigned to storage and back losslessly
 func Test_InterconnectBlockProperties_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -639,44 +525,34 @@ func Test_InterconnectBlockProperties_WhenPropertiesConverted_RoundTripsWithoutL
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from InterconnectBlockProperties to InterconnectBlockProperties via AssignProperties_To_InterconnectBlockProperties & AssignProperties_From_InterconnectBlockProperties returns original",
-		prop.ForAll(RunPropertyAssignmentTestForInterconnectBlockProperties, InterconnectBlockPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := InterconnectBlockPropertiesGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForInterconnectBlockProperties tests if a specific instance of InterconnectBlockProperties can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForInterconnectBlockProperties(subject InterconnectBlockProperties) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.InterconnectBlockProperties
+		err := copied.AssignProperties_To_InterconnectBlockProperties(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.InterconnectBlockProperties
-	err := copied.AssignProperties_To_InterconnectBlockProperties(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual InterconnectBlockProperties
+		err = actual.AssignProperties_From_InterconnectBlockProperties(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual InterconnectBlockProperties
-	err = actual.AssignProperties_From_InterconnectBlockProperties(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_InterconnectBlockProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -686,29 +562,23 @@ func Test_InterconnectBlockProperties_WhenSerializedToJson_DeserializesAsEqual(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of InterconnectBlockProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForInterconnectBlockProperties, InterconnectBlockPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForInterconnectBlockProperties)
 }
 
 // RunJSONSerializationTestForInterconnectBlockProperties runs a test to see if a specific instance of InterconnectBlockProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForInterconnectBlockProperties(subject InterconnectBlockProperties) string {
+func RunJSONSerializationTestForInterconnectBlockProperties(t *rapid.T) {
+	subject := InterconnectBlockPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual InterconnectBlockProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -717,34 +587,32 @@ func RunJSONSerializationTestForInterconnectBlockProperties(subject Interconnect
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of InterconnectBlockProperties instances for property testing - lazily instantiated by
 // InterconnectBlockPropertiesGenerator()
-var interconnectBlockPropertiesGenerator gopter.Gen
+var interconnectBlockPropertiesGenerator *rapid.Generator[InterconnectBlockProperties]
 
 // InterconnectBlockPropertiesGenerator returns a generator of InterconnectBlockProperties instances for property testing.
-func InterconnectBlockPropertiesGenerator() gopter.Gen {
+func InterconnectBlockPropertiesGenerator() *rapid.Generator[InterconnectBlockProperties] {
 	if interconnectBlockPropertiesGenerator != nil {
 		return interconnectBlockPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForInterconnectBlockProperties(generators)
-	interconnectBlockPropertiesGenerator = gen.Struct(reflect.TypeOf(InterconnectBlockProperties{}), generators)
+	interconnectGroup := rapid.Ptr(ApiEntityReferenceGenerator(), true)
+
+	interconnectBlockPropertiesGenerator = rapid.Custom(func(t *rapid.T) InterconnectBlockProperties {
+		var result InterconnectBlockProperties
+		result.InterconnectGroup = interconnectGroup.Draw(t, "InterconnectGroup")
+		return result
+	})
 
 	return interconnectBlockPropertiesGenerator
 }
 
-// AddRelatedPropertyGeneratorsForInterconnectBlockProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForInterconnectBlockProperties(gens map[string]gopter.Gen) {
-	gens["InterconnectGroup"] = gen.PtrOf(ApiEntityReferenceGenerator())
-}
-
+// Test_InterconnectBlockProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of InterconnectBlockProperties_STATUS can be assigned to storage and back losslessly
 func Test_InterconnectBlockProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -752,44 +620,34 @@ func Test_InterconnectBlockProperties_STATUS_WhenPropertiesConverted_RoundTripsW
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from InterconnectBlockProperties_STATUS to InterconnectBlockProperties_STATUS via AssignProperties_To_InterconnectBlockProperties_STATUS & AssignProperties_From_InterconnectBlockProperties_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForInterconnectBlockProperties_STATUS, InterconnectBlockProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := InterconnectBlockProperties_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForInterconnectBlockProperties_STATUS tests if a specific instance of InterconnectBlockProperties_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForInterconnectBlockProperties_STATUS(subject InterconnectBlockProperties_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.InterconnectBlockProperties_STATUS
+		err := copied.AssignProperties_To_InterconnectBlockProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.InterconnectBlockProperties_STATUS
-	err := copied.AssignProperties_To_InterconnectBlockProperties_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual InterconnectBlockProperties_STATUS
+		err = actual.AssignProperties_From_InterconnectBlockProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual InterconnectBlockProperties_STATUS
-	err = actual.AssignProperties_From_InterconnectBlockProperties_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_InterconnectBlockProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -799,29 +657,23 @@ func Test_InterconnectBlockProperties_STATUS_WhenSerializedToJson_DeserializesAs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of InterconnectBlockProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForInterconnectBlockProperties_STATUS, InterconnectBlockProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForInterconnectBlockProperties_STATUS)
 }
 
 // RunJSONSerializationTestForInterconnectBlockProperties_STATUS runs a test to see if a specific instance of InterconnectBlockProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForInterconnectBlockProperties_STATUS(subject InterconnectBlockProperties_STATUS) string {
+func RunJSONSerializationTestForInterconnectBlockProperties_STATUS(t *rapid.T) {
+	subject := InterconnectBlockProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual InterconnectBlockProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -830,53 +682,41 @@ func RunJSONSerializationTestForInterconnectBlockProperties_STATUS(subject Inter
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of InterconnectBlockProperties_STATUS instances for property testing - lazily instantiated by
 // InterconnectBlockProperties_STATUSGenerator()
-var interconnectBlockProperties_STATUSGenerator gopter.Gen
+var interconnectBlockProperties_STATUSGenerator *rapid.Generator[InterconnectBlockProperties_STATUS]
 
 // InterconnectBlockProperties_STATUSGenerator returns a generator of InterconnectBlockProperties_STATUS instances for property testing.
-// We first initialize interconnectBlockProperties_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func InterconnectBlockProperties_STATUSGenerator() gopter.Gen {
+func InterconnectBlockProperties_STATUSGenerator() *rapid.Generator[InterconnectBlockProperties_STATUS] {
 	if interconnectBlockProperties_STATUSGenerator != nil {
 		return interconnectBlockProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForInterconnectBlockProperties_STATUS(generators)
-	interconnectBlockProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(InterconnectBlockProperties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	instanceView := rapid.Ptr(InterconnectBlockInstanceView_STATUSGenerator(), true)
+	interconnectGroup := rapid.Ptr(ApiEntityReference_STATUSGenerator(), true)
+	virtualMachinesAssociated := rapid.SliceOf(SubResourceReadOnly_STATUSGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForInterconnectBlockProperties_STATUS(generators)
-	AddRelatedPropertyGeneratorsForInterconnectBlockProperties_STATUS(generators)
-	interconnectBlockProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(InterconnectBlockProperties_STATUS{}), generators)
+	interconnectBlockProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) InterconnectBlockProperties_STATUS {
+		var result InterconnectBlockProperties_STATUS
+		result.InstanceView = instanceView.Draw(t, "InstanceView")
+		result.InterconnectBlockId = ptrString.Draw(t, "InterconnectBlockId")
+		result.InterconnectGroup = interconnectGroup.Draw(t, "InterconnectGroup")
+		result.ProvisioningState = ptrString.Draw(t, "ProvisioningState")
+		result.ProvisioningTime = ptrString.Draw(t, "ProvisioningTime")
+		result.TimeCreated = ptrString.Draw(t, "TimeCreated")
+		result.VirtualMachinesAssociated = virtualMachinesAssociated.Draw(t, "VirtualMachinesAssociated")
+		return result
+	})
 
 	return interconnectBlockProperties_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForInterconnectBlockProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForInterconnectBlockProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["InterconnectBlockId"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningTime"] = gen.PtrOf(gen.AlphaString())
-	gens["TimeCreated"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForInterconnectBlockProperties_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForInterconnectBlockProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["InstanceView"] = gen.PtrOf(InterconnectBlockInstanceView_STATUSGenerator())
-	gens["InterconnectGroup"] = gen.PtrOf(ApiEntityReference_STATUSGenerator())
-	gens["VirtualMachinesAssociated"] = gen.SliceOf(SubResourceReadOnly_STATUSGenerator())
-}
-
+// Test_InterconnectBlock_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of InterconnectBlock_STATUS can be assigned to storage and back losslessly
 func Test_InterconnectBlock_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -884,44 +724,34 @@ func Test_InterconnectBlock_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from InterconnectBlock_STATUS to InterconnectBlock_STATUS via AssignProperties_To_InterconnectBlock_STATUS & AssignProperties_From_InterconnectBlock_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForInterconnectBlock_STATUS, InterconnectBlock_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := InterconnectBlock_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForInterconnectBlock_STATUS tests if a specific instance of InterconnectBlock_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForInterconnectBlock_STATUS(subject InterconnectBlock_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.InterconnectBlock_STATUS
+		err := copied.AssignProperties_To_InterconnectBlock_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.InterconnectBlock_STATUS
-	err := copied.AssignProperties_To_InterconnectBlock_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual InterconnectBlock_STATUS
+		err = actual.AssignProperties_From_InterconnectBlock_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual InterconnectBlock_STATUS
-	err = actual.AssignProperties_From_InterconnectBlock_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_InterconnectBlock_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -931,29 +761,23 @@ func Test_InterconnectBlock_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of InterconnectBlock_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForInterconnectBlock_STATUS, InterconnectBlock_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForInterconnectBlock_STATUS)
 }
 
 // RunJSONSerializationTestForInterconnectBlock_STATUS runs a test to see if a specific instance of InterconnectBlock_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForInterconnectBlock_STATUS(subject InterconnectBlock_STATUS) string {
+func RunJSONSerializationTestForInterconnectBlock_STATUS(t *rapid.T) {
+	subject := InterconnectBlock_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual InterconnectBlock_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -962,58 +786,49 @@ func RunJSONSerializationTestForInterconnectBlock_STATUS(subject InterconnectBlo
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of InterconnectBlock_STATUS instances for property testing - lazily instantiated by
 // InterconnectBlock_STATUSGenerator()
-var interconnectBlock_STATUSGenerator gopter.Gen
+var interconnectBlock_STATUSGenerator *rapid.Generator[InterconnectBlock_STATUS]
 
 // InterconnectBlock_STATUSGenerator returns a generator of InterconnectBlock_STATUS instances for property testing.
-// We first initialize interconnectBlock_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func InterconnectBlock_STATUSGenerator() gopter.Gen {
+func InterconnectBlock_STATUSGenerator() *rapid.Generator[InterconnectBlock_STATUS] {
 	if interconnectBlock_STATUSGenerator != nil {
 		return interconnectBlock_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForInterconnectBlock_STATUS(generators)
-	interconnectBlock_STATUSGenerator = gen.Struct(reflect.TypeOf(InterconnectBlock_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	placement := rapid.Ptr(Placement_STATUSGenerator(), true)
+	properties := rapid.Ptr(InterconnectBlockProperties_STATUSGenerator(), true)
+	sku := rapid.Ptr(Sku_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
+	zones := rapid.SliceOf(rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForInterconnectBlock_STATUS(generators)
-	AddRelatedPropertyGeneratorsForInterconnectBlock_STATUS(generators)
-	interconnectBlock_STATUSGenerator = gen.Struct(reflect.TypeOf(InterconnectBlock_STATUS{}), generators)
+	interconnectBlock_STATUSGenerator = rapid.Custom(func(t *rapid.T) InterconnectBlock_STATUS {
+		var result InterconnectBlock_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Location = ptrString.Draw(t, "Location")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Placement = placement.Draw(t, "Placement")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Sku = sku.Draw(t, "Sku")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Tags = tags.Draw(t, "Tags")
+		result.Type = ptrString.Draw(t, "Type")
+		result.Zones = zones.Draw(t, "Zones")
+		return result
+	})
 
 	return interconnectBlock_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForInterconnectBlock_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForInterconnectBlock_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-	gens["Zones"] = gen.SliceOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForInterconnectBlock_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForInterconnectBlock_STATUS(gens map[string]gopter.Gen) {
-	gens["Placement"] = gen.PtrOf(Placement_STATUSGenerator())
-	gens["Properties"] = gen.PtrOf(InterconnectBlockProperties_STATUSGenerator())
-	gens["Sku"] = gen.PtrOf(Sku_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
-}
-
+// Test_InterconnectBlock_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of InterconnectBlock_Spec can be assigned to storage and back losslessly
 func Test_InterconnectBlock_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1021,44 +836,34 @@ func Test_InterconnectBlock_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from InterconnectBlock_Spec to InterconnectBlock_Spec via AssignProperties_To_InterconnectBlock_Spec & AssignProperties_From_InterconnectBlock_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForInterconnectBlock_Spec, InterconnectBlock_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := InterconnectBlock_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForInterconnectBlock_Spec tests if a specific instance of InterconnectBlock_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForInterconnectBlock_Spec(subject InterconnectBlock_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.InterconnectBlock_Spec
+		err := copied.AssignProperties_To_InterconnectBlock_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.InterconnectBlock_Spec
-	err := copied.AssignProperties_To_InterconnectBlock_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual InterconnectBlock_Spec
+		err = actual.AssignProperties_From_InterconnectBlock_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual InterconnectBlock_Spec
-	err = actual.AssignProperties_From_InterconnectBlock_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_InterconnectBlock_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1068,29 +873,23 @@ func Test_InterconnectBlock_Spec_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of InterconnectBlock_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForInterconnectBlock_Spec, InterconnectBlock_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForInterconnectBlock_Spec)
 }
 
 // RunJSONSerializationTestForInterconnectBlock_Spec runs a test to see if a specific instance of InterconnectBlock_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForInterconnectBlock_Spec(subject InterconnectBlock_Spec) string {
+func RunJSONSerializationTestForInterconnectBlock_Spec(t *rapid.T) {
+	subject := InterconnectBlock_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual InterconnectBlock_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1099,56 +898,48 @@ func RunJSONSerializationTestForInterconnectBlock_Spec(subject InterconnectBlock
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of InterconnectBlock_Spec instances for property testing - lazily instantiated by
 // InterconnectBlock_SpecGenerator()
-var interconnectBlock_SpecGenerator gopter.Gen
+var interconnectBlock_SpecGenerator *rapid.Generator[InterconnectBlock_Spec]
 
 // InterconnectBlock_SpecGenerator returns a generator of InterconnectBlock_Spec instances for property testing.
-// We first initialize interconnectBlock_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func InterconnectBlock_SpecGenerator() gopter.Gen {
+func InterconnectBlock_SpecGenerator() *rapid.Generator[InterconnectBlock_Spec] {
 	if interconnectBlock_SpecGenerator != nil {
 		return interconnectBlock_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForInterconnectBlock_Spec(generators)
-	interconnectBlock_SpecGenerator = gen.Struct(reflect.TypeOf(InterconnectBlock_Spec{}), generators)
+	azureName := rapid.String()
+	location := rapid.Ptr(rapid.String(), true)
+	operatorSpec := rapid.Ptr(InterconnectBlockOperatorSpecGenerator(), true)
+	placement := rapid.Ptr(PlacementGenerator(), true)
+	properties := rapid.Ptr(InterconnectBlockPropertiesGenerator(), true)
+	sku := rapid.Ptr(SkuGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
+	zones := rapid.SliceOf(rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForInterconnectBlock_Spec(generators)
-	AddRelatedPropertyGeneratorsForInterconnectBlock_Spec(generators)
-	interconnectBlock_SpecGenerator = gen.Struct(reflect.TypeOf(InterconnectBlock_Spec{}), generators)
+	interconnectBlock_SpecGenerator = rapid.Custom(func(t *rapid.T) InterconnectBlock_Spec {
+		var result InterconnectBlock_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.Location = location.Draw(t, "Location")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.Placement = placement.Draw(t, "Placement")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Sku = sku.Draw(t, "Sku")
+		result.Tags = tags.Draw(t, "Tags")
+		result.Zones = zones.Draw(t, "Zones")
+		return result
+	})
 
 	return interconnectBlock_SpecGenerator
 }
 
-// AddIndependentPropertyGeneratorsForInterconnectBlock_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForInterconnectBlock_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["Zones"] = gen.SliceOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForInterconnectBlock_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForInterconnectBlock_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(InterconnectBlockOperatorSpecGenerator())
-	gens["Placement"] = gen.PtrOf(PlacementGenerator())
-	gens["Properties"] = gen.PtrOf(InterconnectBlockPropertiesGenerator())
-	gens["Sku"] = gen.PtrOf(SkuGenerator())
-}
-
+// Test_Placement_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of Placement can be assigned to storage and back losslessly
 func Test_Placement_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1156,44 +947,34 @@ func Test_Placement_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from Placement to Placement via AssignProperties_To_Placement & AssignProperties_From_Placement returns original",
-		prop.ForAll(RunPropertyAssignmentTestForPlacement, PlacementGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := PlacementGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForPlacement tests if a specific instance of Placement can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForPlacement(subject Placement) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.Placement
+		err := copied.AssignProperties_To_Placement(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.Placement
-	err := copied.AssignProperties_To_Placement(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual Placement
+		err = actual.AssignProperties_From_Placement(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual Placement
-	err = actual.AssignProperties_From_Placement(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_Placement_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1203,29 +984,23 @@ func Test_Placement_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of Placement via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPlacement, PlacementGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPlacement)
 }
 
 // RunJSONSerializationTestForPlacement runs a test to see if a specific instance of Placement round trips to JSON and back losslessly
-func RunJSONSerializationTestForPlacement(subject Placement) string {
+func RunJSONSerializationTestForPlacement(t *rapid.T) {
+	subject := PlacementGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual Placement
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1234,35 +1009,34 @@ func RunJSONSerializationTestForPlacement(subject Placement) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of Placement instances for property testing - lazily instantiated by PlacementGenerator()
-var placementGenerator gopter.Gen
+var placementGenerator *rapid.Generator[Placement]
 
 // PlacementGenerator returns a generator of Placement instances for property testing.
-func PlacementGenerator() gopter.Gen {
+func PlacementGenerator() *rapid.Generator[Placement] {
 	if placementGenerator != nil {
 		return placementGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPlacement(generators)
-	placementGenerator = gen.Struct(reflect.TypeOf(Placement{}), generators)
+	sliceOfString := rapid.SliceOf(rapid.String())
+	zonePlacementPolicy := rapid.Ptr(rapid.SampledFrom([]ZonePlacementPolicyType{ZonePlacementPolicyType_Any, ZonePlacementPolicyType_Auto}), true)
+
+	placementGenerator = rapid.Custom(func(t *rapid.T) Placement {
+		var result Placement
+		result.ExcludeZones = sliceOfString.Draw(t, "ExcludeZones")
+		result.IncludeZones = sliceOfString.Draw(t, "IncludeZones")
+		result.ZonePlacementPolicy = zonePlacementPolicy.Draw(t, "ZonePlacementPolicy")
+		return result
+	})
 
 	return placementGenerator
 }
 
-// AddIndependentPropertyGeneratorsForPlacement is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForPlacement(gens map[string]gopter.Gen) {
-	gens["ExcludeZones"] = gen.SliceOf(gen.AlphaString())
-	gens["IncludeZones"] = gen.SliceOf(gen.AlphaString())
-	gens["ZonePlacementPolicy"] = gen.PtrOf(gen.OneConstOf(ZonePlacementPolicyType_Any, ZonePlacementPolicyType_Auto))
-}
-
+// Test_Placement_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of Placement_STATUS can be assigned to storage and back losslessly
 func Test_Placement_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1270,44 +1044,34 @@ func Test_Placement_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from Placement_STATUS to Placement_STATUS via AssignProperties_To_Placement_STATUS & AssignProperties_From_Placement_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForPlacement_STATUS, Placement_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := Placement_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForPlacement_STATUS tests if a specific instance of Placement_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForPlacement_STATUS(subject Placement_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.Placement_STATUS
+		err := copied.AssignProperties_To_Placement_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.Placement_STATUS
-	err := copied.AssignProperties_To_Placement_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual Placement_STATUS
+		err = actual.AssignProperties_From_Placement_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual Placement_STATUS
-	err = actual.AssignProperties_From_Placement_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_Placement_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1317,29 +1081,23 @@ func Test_Placement_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of Placement_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPlacement_STATUS, Placement_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPlacement_STATUS)
 }
 
 // RunJSONSerializationTestForPlacement_STATUS runs a test to see if a specific instance of Placement_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForPlacement_STATUS(subject Placement_STATUS) string {
+func RunJSONSerializationTestForPlacement_STATUS(t *rapid.T) {
+	subject := Placement_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual Placement_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1348,35 +1106,34 @@ func RunJSONSerializationTestForPlacement_STATUS(subject Placement_STATUS) strin
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of Placement_STATUS instances for property testing - lazily instantiated by Placement_STATUSGenerator()
-var placement_STATUSGenerator gopter.Gen
+var placement_STATUSGenerator *rapid.Generator[Placement_STATUS]
 
 // Placement_STATUSGenerator returns a generator of Placement_STATUS instances for property testing.
-func Placement_STATUSGenerator() gopter.Gen {
+func Placement_STATUSGenerator() *rapid.Generator[Placement_STATUS] {
 	if placement_STATUSGenerator != nil {
 		return placement_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPlacement_STATUS(generators)
-	placement_STATUSGenerator = gen.Struct(reflect.TypeOf(Placement_STATUS{}), generators)
+	sliceOfString := rapid.SliceOf(rapid.String())
+	zonePlacementPolicy := rapid.Ptr(rapid.SampledFrom([]ZonePlacementPolicyType_STATUS{ZonePlacementPolicyType_STATUS_Any, ZonePlacementPolicyType_STATUS_Auto}), true)
+
+	placement_STATUSGenerator = rapid.Custom(func(t *rapid.T) Placement_STATUS {
+		var result Placement_STATUS
+		result.ExcludeZones = sliceOfString.Draw(t, "ExcludeZones")
+		result.IncludeZones = sliceOfString.Draw(t, "IncludeZones")
+		result.ZonePlacementPolicy = zonePlacementPolicy.Draw(t, "ZonePlacementPolicy")
+		return result
+	})
 
 	return placement_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForPlacement_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForPlacement_STATUS(gens map[string]gopter.Gen) {
-	gens["ExcludeZones"] = gen.SliceOf(gen.AlphaString())
-	gens["IncludeZones"] = gen.SliceOf(gen.AlphaString())
-	gens["ZonePlacementPolicy"] = gen.PtrOf(gen.OneConstOf(ZonePlacementPolicyType_STATUS_Any, ZonePlacementPolicyType_STATUS_Auto))
-}
-
+// Test_Sku_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of Sku can be assigned to storage and back losslessly
 func Test_Sku_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1384,44 +1141,34 @@ func Test_Sku_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from Sku to Sku via AssignProperties_To_Sku & AssignProperties_From_Sku returns original",
-		prop.ForAll(RunPropertyAssignmentTestForSku, SkuGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := SkuGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForSku tests if a specific instance of Sku can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForSku(subject Sku) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.Sku
+		err := copied.AssignProperties_To_Sku(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.Sku
-	err := copied.AssignProperties_To_Sku(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual Sku
+		err = actual.AssignProperties_From_Sku(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual Sku
-	err = actual.AssignProperties_From_Sku(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_Sku_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1431,29 +1178,23 @@ func Test_Sku_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of Sku via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSku, SkuGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSku)
 }
 
 // RunJSONSerializationTestForSku runs a test to see if a specific instance of Sku round trips to JSON and back losslessly
-func RunJSONSerializationTestForSku(subject Sku) string {
+func RunJSONSerializationTestForSku(t *rapid.T) {
+	subject := SkuGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual Sku
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1462,35 +1203,34 @@ func RunJSONSerializationTestForSku(subject Sku) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of Sku instances for property testing - lazily instantiated by SkuGenerator()
-var skuGenerator gopter.Gen
+var skuGenerator *rapid.Generator[Sku]
 
 // SkuGenerator returns a generator of Sku instances for property testing.
-func SkuGenerator() gopter.Gen {
+func SkuGenerator() *rapid.Generator[Sku] {
 	if skuGenerator != nil {
 		return skuGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSku(generators)
-	skuGenerator = gen.Struct(reflect.TypeOf(Sku{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	capacity := rapid.Ptr(rapid.Int(), true)
+
+	skuGenerator = rapid.Custom(func(t *rapid.T) Sku {
+		var result Sku
+		result.Capacity = capacity.Draw(t, "Capacity")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Tier = ptrString.Draw(t, "Tier")
+		return result
+	})
 
 	return skuGenerator
 }
 
-// AddIndependentPropertyGeneratorsForSku is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSku(gens map[string]gopter.Gen) {
-	gens["Capacity"] = gen.PtrOf(gen.Int())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Tier"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_Sku_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of Sku_STATUS can be assigned to storage and back losslessly
 func Test_Sku_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1498,44 +1238,34 @@ func Test_Sku_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T)
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from Sku_STATUS to Sku_STATUS via AssignProperties_To_Sku_STATUS & AssignProperties_From_Sku_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForSku_STATUS, Sku_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := Sku_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForSku_STATUS tests if a specific instance of Sku_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForSku_STATUS(subject Sku_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.Sku_STATUS
+		err := copied.AssignProperties_To_Sku_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.Sku_STATUS
-	err := copied.AssignProperties_To_Sku_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual Sku_STATUS
+		err = actual.AssignProperties_From_Sku_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual Sku_STATUS
-	err = actual.AssignProperties_From_Sku_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_Sku_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1545,29 +1275,23 @@ func Test_Sku_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of Sku_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSku_STATUS, Sku_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSku_STATUS)
 }
 
 // RunJSONSerializationTestForSku_STATUS runs a test to see if a specific instance of Sku_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForSku_STATUS(subject Sku_STATUS) string {
+func RunJSONSerializationTestForSku_STATUS(t *rapid.T) {
+	subject := Sku_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual Sku_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1576,35 +1300,34 @@ func RunJSONSerializationTestForSku_STATUS(subject Sku_STATUS) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of Sku_STATUS instances for property testing - lazily instantiated by Sku_STATUSGenerator()
-var sku_STATUSGenerator gopter.Gen
+var sku_STATUSGenerator *rapid.Generator[Sku_STATUS]
 
 // Sku_STATUSGenerator returns a generator of Sku_STATUS instances for property testing.
-func Sku_STATUSGenerator() gopter.Gen {
+func Sku_STATUSGenerator() *rapid.Generator[Sku_STATUS] {
 	if sku_STATUSGenerator != nil {
 		return sku_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSku_STATUS(generators)
-	sku_STATUSGenerator = gen.Struct(reflect.TypeOf(Sku_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	capacity := rapid.Ptr(rapid.Int(), true)
+
+	sku_STATUSGenerator = rapid.Custom(func(t *rapid.T) Sku_STATUS {
+		var result Sku_STATUS
+		result.Capacity = capacity.Draw(t, "Capacity")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Tier = ptrString.Draw(t, "Tier")
+		return result
+	})
 
 	return sku_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForSku_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSku_STATUS(gens map[string]gopter.Gen) {
-	gens["Capacity"] = gen.PtrOf(gen.Int())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Tier"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_SubResourceReadOnly_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of SubResourceReadOnly_STATUS can be assigned to storage and back losslessly
 func Test_SubResourceReadOnly_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1612,44 +1335,34 @@ func Test_SubResourceReadOnly_STATUS_WhenPropertiesConverted_RoundTripsWithoutLo
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from SubResourceReadOnly_STATUS to SubResourceReadOnly_STATUS via AssignProperties_To_SubResourceReadOnly_STATUS & AssignProperties_From_SubResourceReadOnly_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForSubResourceReadOnly_STATUS, SubResourceReadOnly_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := SubResourceReadOnly_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForSubResourceReadOnly_STATUS tests if a specific instance of SubResourceReadOnly_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForSubResourceReadOnly_STATUS(subject SubResourceReadOnly_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.SubResourceReadOnly_STATUS
+		err := copied.AssignProperties_To_SubResourceReadOnly_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.SubResourceReadOnly_STATUS
-	err := copied.AssignProperties_To_SubResourceReadOnly_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual SubResourceReadOnly_STATUS
+		err = actual.AssignProperties_From_SubResourceReadOnly_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual SubResourceReadOnly_STATUS
-	err = actual.AssignProperties_From_SubResourceReadOnly_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_SubResourceReadOnly_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1659,29 +1372,23 @@ func Test_SubResourceReadOnly_STATUS_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SubResourceReadOnly_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSubResourceReadOnly_STATUS, SubResourceReadOnly_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSubResourceReadOnly_STATUS)
 }
 
 // RunJSONSerializationTestForSubResourceReadOnly_STATUS runs a test to see if a specific instance of SubResourceReadOnly_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForSubResourceReadOnly_STATUS(subject SubResourceReadOnly_STATUS) string {
+func RunJSONSerializationTestForSubResourceReadOnly_STATUS(t *rapid.T) {
+	subject := SubResourceReadOnly_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SubResourceReadOnly_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1690,34 +1397,32 @@ func RunJSONSerializationTestForSubResourceReadOnly_STATUS(subject SubResourceRe
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SubResourceReadOnly_STATUS instances for property testing - lazily instantiated by
 // SubResourceReadOnly_STATUSGenerator()
-var subResourceReadOnly_STATUSGenerator gopter.Gen
+var subResourceReadOnly_STATUSGenerator *rapid.Generator[SubResourceReadOnly_STATUS]
 
 // SubResourceReadOnly_STATUSGenerator returns a generator of SubResourceReadOnly_STATUS instances for property testing.
-func SubResourceReadOnly_STATUSGenerator() gopter.Gen {
+func SubResourceReadOnly_STATUSGenerator() *rapid.Generator[SubResourceReadOnly_STATUS] {
 	if subResourceReadOnly_STATUSGenerator != nil {
 		return subResourceReadOnly_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSubResourceReadOnly_STATUS(generators)
-	subResourceReadOnly_STATUSGenerator = gen.Struct(reflect.TypeOf(SubResourceReadOnly_STATUS{}), generators)
+	id := rapid.Ptr(rapid.String(), true)
+
+	subResourceReadOnly_STATUSGenerator = rapid.Custom(func(t *rapid.T) SubResourceReadOnly_STATUS {
+		var result SubResourceReadOnly_STATUS
+		result.Id = id.Draw(t, "Id")
+		return result
+	})
 
 	return subResourceReadOnly_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForSubResourceReadOnly_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSubResourceReadOnly_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_SystemData_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of SystemData_STATUS can be assigned to storage and back losslessly
 func Test_SystemData_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1725,44 +1430,34 @@ func Test_SystemData_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from SystemData_STATUS to SystemData_STATUS via AssignProperties_To_SystemData_STATUS & AssignProperties_From_SystemData_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForSystemData_STATUS, SystemData_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := SystemData_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForSystemData_STATUS tests if a specific instance of SystemData_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForSystemData_STATUS(subject SystemData_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.SystemData_STATUS
+		err := copied.AssignProperties_To_SystemData_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.SystemData_STATUS
-	err := copied.AssignProperties_To_SystemData_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual SystemData_STATUS
+		err = actual.AssignProperties_From_SystemData_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual SystemData_STATUS
-	err = actual.AssignProperties_From_SystemData_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_SystemData_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1772,29 +1467,23 @@ func Test_SystemData_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SystemData_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSystemData_STATUS, SystemData_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSystemData_STATUS)
 }
 
 // RunJSONSerializationTestForSystemData_STATUS runs a test to see if a specific instance of SystemData_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForSystemData_STATUS(subject SystemData_STATUS) string {
+func RunJSONSerializationTestForSystemData_STATUS(t *rapid.T) {
+	subject := SystemData_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SystemData_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1803,42 +1492,33 @@ func RunJSONSerializationTestForSystemData_STATUS(subject SystemData_STATUS) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SystemData_STATUS instances for property testing - lazily instantiated by SystemData_STATUSGenerator()
-var systemData_STATUSGenerator gopter.Gen
+var systemData_STATUSGenerator *rapid.Generator[SystemData_STATUS]
 
 // SystemData_STATUSGenerator returns a generator of SystemData_STATUS instances for property testing.
-func SystemData_STATUSGenerator() gopter.Gen {
+func SystemData_STATUSGenerator() *rapid.Generator[SystemData_STATUS] {
 	if systemData_STATUSGenerator != nil {
 		return systemData_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSystemData_STATUS(generators)
-	systemData_STATUSGenerator = gen.Struct(reflect.TypeOf(SystemData_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	createdByType := rapid.Ptr(rapid.SampledFrom([]SystemData_CreatedByType_STATUS{SystemData_CreatedByType_STATUS_Application, SystemData_CreatedByType_STATUS_Key, SystemData_CreatedByType_STATUS_ManagedIdentity, SystemData_CreatedByType_STATUS_User}), true)
+	lastModifiedByType := rapid.Ptr(rapid.SampledFrom([]SystemData_LastModifiedByType_STATUS{SystemData_LastModifiedByType_STATUS_Application, SystemData_LastModifiedByType_STATUS_Key, SystemData_LastModifiedByType_STATUS_ManagedIdentity, SystemData_LastModifiedByType_STATUS_User}), true)
+
+	systemData_STATUSGenerator = rapid.Custom(func(t *rapid.T) SystemData_STATUS {
+		var result SystemData_STATUS
+		result.CreatedAt = ptrString.Draw(t, "CreatedAt")
+		result.CreatedBy = ptrString.Draw(t, "CreatedBy")
+		result.CreatedByType = createdByType.Draw(t, "CreatedByType")
+		result.LastModifiedAt = ptrString.Draw(t, "LastModifiedAt")
+		result.LastModifiedBy = ptrString.Draw(t, "LastModifiedBy")
+		result.LastModifiedByType = lastModifiedByType.Draw(t, "LastModifiedByType")
+		return result
+	})
 
 	return systemData_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSystemData_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSystemData_STATUS(gens map[string]gopter.Gen) {
-	gens["CreatedAt"] = gen.PtrOf(gen.AlphaString())
-	gens["CreatedBy"] = gen.PtrOf(gen.AlphaString())
-	gens["CreatedByType"] = gen.PtrOf(gen.OneConstOf(
-		SystemData_CreatedByType_STATUS_Application,
-		SystemData_CreatedByType_STATUS_Key,
-		SystemData_CreatedByType_STATUS_ManagedIdentity,
-		SystemData_CreatedByType_STATUS_User))
-	gens["LastModifiedAt"] = gen.PtrOf(gen.AlphaString())
-	gens["LastModifiedBy"] = gen.PtrOf(gen.AlphaString())
-	gens["LastModifiedByType"] = gen.PtrOf(gen.OneConstOf(
-		SystemData_LastModifiedByType_STATUS_Application,
-		SystemData_LastModifiedByType_STATUS_Key,
-		SystemData_LastModifiedByType_STATUS_ManagedIdentity,
-		SystemData_LastModifiedByType_STATUS_User))
 }

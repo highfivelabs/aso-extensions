@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ClientApplicationProductLinkContractProperties_WhenSerializedToJson_De
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ClientApplicationProductLinkContractProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForClientApplicationProductLinkContractProperties, ClientApplicationProductLinkContractPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForClientApplicationProductLinkContractProperties)
 }
 
 // RunJSONSerializationTestForClientApplicationProductLinkContractProperties runs a test to see if a specific instance of ClientApplicationProductLinkContractProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForClientApplicationProductLinkContractProperties(subject ClientApplicationProductLinkContractProperties) string {
+func RunJSONSerializationTestForClientApplicationProductLinkContractProperties(t *rapid.T) {
+	subject := ClientApplicationProductLinkContractPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ClientApplicationProductLinkContractProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,32 +45,29 @@ func RunJSONSerializationTestForClientApplicationProductLinkContractProperties(s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ClientApplicationProductLinkContractProperties instances for property testing - lazily instantiated by
 // ClientApplicationProductLinkContractPropertiesGenerator()
-var clientApplicationProductLinkContractPropertiesGenerator gopter.Gen
+var clientApplicationProductLinkContractPropertiesGenerator *rapid.Generator[ClientApplicationProductLinkContractProperties]
 
 // ClientApplicationProductLinkContractPropertiesGenerator returns a generator of ClientApplicationProductLinkContractProperties instances for property testing.
-func ClientApplicationProductLinkContractPropertiesGenerator() gopter.Gen {
+func ClientApplicationProductLinkContractPropertiesGenerator() *rapid.Generator[ClientApplicationProductLinkContractProperties] {
 	if clientApplicationProductLinkContractPropertiesGenerator != nil {
 		return clientApplicationProductLinkContractPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForClientApplicationProductLinkContractProperties(generators)
-	clientApplicationProductLinkContractPropertiesGenerator = gen.Struct(reflect.TypeOf(ClientApplicationProductLinkContractProperties{}), generators)
+	productId := rapid.Ptr(rapid.String(), true)
+
+	clientApplicationProductLinkContractPropertiesGenerator = rapid.Custom(func(t *rapid.T) ClientApplicationProductLinkContractProperties {
+		var result ClientApplicationProductLinkContractProperties
+		result.ProductId = productId.Draw(t, "ProductId")
+		return result
+	})
 
 	return clientApplicationProductLinkContractPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForClientApplicationProductLinkContractProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForClientApplicationProductLinkContractProperties(gens map[string]gopter.Gen) {
-	gens["ProductId"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_ServiceClientApplicationsProductLink_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -90,29 +77,23 @@ func Test_ServiceClientApplicationsProductLink_Spec_WhenSerializedToJson_Deseria
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceClientApplicationsProductLink_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceClientApplicationsProductLink_Spec, ServiceClientApplicationsProductLink_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceClientApplicationsProductLink_Spec)
 }
 
 // RunJSONSerializationTestForServiceClientApplicationsProductLink_Spec runs a test to see if a specific instance of ServiceClientApplicationsProductLink_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceClientApplicationsProductLink_Spec(subject ServiceClientApplicationsProductLink_Spec) string {
+func RunJSONSerializationTestForServiceClientApplicationsProductLink_Spec(t *rapid.T) {
+	subject := ServiceClientApplicationsProductLink_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceClientApplicationsProductLink_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -121,44 +102,29 @@ func RunJSONSerializationTestForServiceClientApplicationsProductLink_Spec(subjec
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceClientApplicationsProductLink_Spec instances for property testing - lazily instantiated by
 // ServiceClientApplicationsProductLink_SpecGenerator()
-var serviceClientApplicationsProductLink_SpecGenerator gopter.Gen
+var serviceClientApplicationsProductLink_SpecGenerator *rapid.Generator[ServiceClientApplicationsProductLink_Spec]
 
 // ServiceClientApplicationsProductLink_SpecGenerator returns a generator of ServiceClientApplicationsProductLink_Spec instances for property testing.
-// We first initialize serviceClientApplicationsProductLink_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServiceClientApplicationsProductLink_SpecGenerator() gopter.Gen {
+func ServiceClientApplicationsProductLink_SpecGenerator() *rapid.Generator[ServiceClientApplicationsProductLink_Spec] {
 	if serviceClientApplicationsProductLink_SpecGenerator != nil {
 		return serviceClientApplicationsProductLink_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceClientApplicationsProductLink_Spec(generators)
-	serviceClientApplicationsProductLink_SpecGenerator = gen.Struct(reflect.TypeOf(ServiceClientApplicationsProductLink_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(ClientApplicationProductLinkContractPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceClientApplicationsProductLink_Spec(generators)
-	AddRelatedPropertyGeneratorsForServiceClientApplicationsProductLink_Spec(generators)
-	serviceClientApplicationsProductLink_SpecGenerator = gen.Struct(reflect.TypeOf(ServiceClientApplicationsProductLink_Spec{}), generators)
+	serviceClientApplicationsProductLink_SpecGenerator = rapid.Custom(func(t *rapid.T) ServiceClientApplicationsProductLink_Spec {
+		var result ServiceClientApplicationsProductLink_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return serviceClientApplicationsProductLink_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServiceClientApplicationsProductLink_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServiceClientApplicationsProductLink_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForServiceClientApplicationsProductLink_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServiceClientApplicationsProductLink_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(ClientApplicationProductLinkContractPropertiesGenerator())
 }

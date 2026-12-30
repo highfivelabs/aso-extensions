@@ -8,13 +8,8 @@ type WorkloadSpacesCapability_STATUS struct {
 	// "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
 	Id *string `json:"id,omitempty"`
 
-	// Kind: Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g.
-	// ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this
-	// value.
+	// Kind: The capability to enable, fixed when the capability is created.
 	Kind *CapabilityKind_STATUS `json:"kind,omitempty"`
-
-	// Location: The geo-location where the resource lives
-	Location *string `json:"location,omitempty"`
 
 	// Name: The name of the resource
 	Name *string `json:"name,omitempty"`
@@ -25,9 +20,6 @@ type WorkloadSpacesCapability_STATUS struct {
 	// SystemData: Azure Resource Manager metadata containing createdBy and modifiedBy information.
 	SystemData *SystemData_STATUS `json:"systemData,omitempty"`
 
-	// Tags: Resource tags.
-	Tags map[string]string `json:"tags,omitempty"`
-
 	// Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 	Type *string `json:"type,omitempty"`
 }
@@ -35,31 +27,66 @@ type WorkloadSpacesCapability_STATUS struct {
 // The capability enabled for a workload space.
 type CapabilityKind_STATUS string
 
-const CapabilityKind_STATUS_AgentSandbox = CapabilityKind_STATUS("AgentSandbox")
+const (
+	CapabilityKind_STATUS_AgentSandbox       = CapabilityKind_STATUS("AgentSandbox")
+	CapabilityKind_STATUS_PodSnapshotRestore = CapabilityKind_STATUS("PodSnapshotRestore")
+)
 
 // Mapping from string to CapabilityKind_STATUS
 var capabilityKind_STATUS_Values = map[string]CapabilityKind_STATUS{
-	"agentsandbox": CapabilityKind_STATUS_AgentSandbox,
+	"agentsandbox":       CapabilityKind_STATUS_AgentSandbox,
+	"podsnapshotrestore": CapabilityKind_STATUS_PodSnapshotRestore,
 }
 
 // Properties of a capability enabled for a workload space.
 type CapabilityProperties_STATUS struct {
-	// EffectiveVersion: The effective capability version selected by the service.
-	EffectiveVersion *string `json:"effectiveVersion,omitempty"`
+	// Message: Actionable detail when the capability is not ready.
+	Message *string `json:"message,omitempty"`
 
 	// ProvisioningState: The provisioning state of the capability.
 	ProvisioningState *ProvisioningState_STATUS `json:"provisioningState,omitempty"`
 
+	// Settings: Capability-specific configuration entries. AKS core capabilities require this collection to be empty or
+	// omitted.
+	Settings []CapabilitySetting_STATUS `json:"settings,omitempty"`
+
+	// State: Capability readiness, independent of the most recent write operation.
+	State *CapabilityState_STATUS `json:"state,omitempty"`
+
 	// VersionPolicy: The version selection policy for the capability.
-	VersionPolicy *VersionPolicy_STATUS `json:"versionPolicy,omitempty"`
+	VersionPolicy *CapabilityProperties_VersionPolicy_STATUS `json:"versionPolicy,omitempty"`
 }
 
-// The version selection policy for a capability.
-type VersionPolicy_STATUS string
+type CapabilityProperties_VersionPolicy_STATUS string
 
-const VersionPolicy_STATUS_ServiceManaged = VersionPolicy_STATUS("ServiceManaged")
+const CapabilityProperties_VersionPolicy_STATUS_ServiceManaged = CapabilityProperties_VersionPolicy_STATUS("ServiceManaged")
 
-// Mapping from string to VersionPolicy_STATUS
-var versionPolicy_STATUS_Values = map[string]VersionPolicy_STATUS{
-	"servicemanaged": VersionPolicy_STATUS_ServiceManaged,
+// Mapping from string to CapabilityProperties_VersionPolicy_STATUS
+var capabilityProperties_VersionPolicy_STATUS_Values = map[string]CapabilityProperties_VersionPolicy_STATUS{
+	"servicemanaged": CapabilityProperties_VersionPolicy_STATUS_ServiceManaged,
+}
+
+// A named capability-specific configuration value.
+type CapabilitySetting_STATUS struct {
+	// Name: The name of the capability-specific setting.
+	Name *string `json:"name,omitempty"`
+
+	// Value: The string value of the capability-specific setting.
+	Value *string `json:"value,omitempty"`
+}
+
+// The readiness of a capability.
+type CapabilityState_STATUS string
+
+const (
+	CapabilityState_STATUS_Failed  = CapabilityState_STATUS("Failed")
+	CapabilityState_STATUS_Pending = CapabilityState_STATUS("Pending")
+	CapabilityState_STATUS_Ready   = CapabilityState_STATUS("Ready")
+)
+
+// Mapping from string to CapabilityState_STATUS
+var capabilityState_STATUS_Values = map[string]CapabilityState_STATUS{
+	"failed":  CapabilityState_STATUS_Failed,
+	"pending": CapabilityState_STATUS_Pending,
+	"ready":   CapabilityState_STATUS_Ready,
 }

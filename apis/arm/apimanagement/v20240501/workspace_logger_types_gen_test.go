@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_WorkspaceLogger_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of WorkspaceLogger round trips to the hub storage version and back losslessly
 func Test_WorkspaceLogger_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_WorkspaceLogger_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T)
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceLogger to hub returns original",
-		prop.ForAll(RunResourceConversionTestForWorkspaceLogger, WorkspaceLoggerGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceLoggerGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.WorkspaceLogger
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual WorkspaceLogger
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForWorkspaceLogger tests if a specific instance of WorkspaceLogger round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForWorkspaceLogger(subject WorkspaceLogger) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.WorkspaceLogger
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual WorkspaceLogger
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_WorkspaceLogger_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceLogger can be assigned to storage and back losslessly
 func Test_WorkspaceLogger_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_WorkspaceLogger_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceLogger to WorkspaceLogger via AssignProperties_To_WorkspaceLogger & AssignProperties_From_WorkspaceLogger returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceLogger, WorkspaceLoggerGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceLoggerGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceLogger tests if a specific instance of WorkspaceLogger can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceLogger(subject WorkspaceLogger) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceLogger
+		err := copied.AssignProperties_To_WorkspaceLogger(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceLogger
-	err := copied.AssignProperties_To_WorkspaceLogger(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceLogger
+		err = actual.AssignProperties_From_WorkspaceLogger(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceLogger
-	err = actual.AssignProperties_From_WorkspaceLogger(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceLogger_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_WorkspaceLogger_WhenSerializedToJson_DeserializesAsEqual(t *testing.T)
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceLogger via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceLogger, WorkspaceLoggerGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceLogger)
 }
 
 // RunJSONSerializationTestForWorkspaceLogger runs a test to see if a specific instance of WorkspaceLogger round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceLogger(subject WorkspaceLogger) string {
+func RunJSONSerializationTestForWorkspaceLogger(t *rapid.T) {
+	subject := WorkspaceLoggerGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceLogger
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,34 +122,33 @@ func RunJSONSerializationTestForWorkspaceLogger(subject WorkspaceLogger) string 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceLogger instances for property testing - lazily instantiated by WorkspaceLoggerGenerator()
-var workspaceLoggerGenerator gopter.Gen
+var workspaceLoggerGenerator *rapid.Generator[WorkspaceLogger]
 
 // WorkspaceLoggerGenerator returns a generator of WorkspaceLogger instances for property testing.
-func WorkspaceLoggerGenerator() gopter.Gen {
+func WorkspaceLoggerGenerator() *rapid.Generator[WorkspaceLogger] {
 	if workspaceLoggerGenerator != nil {
 		return workspaceLoggerGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForWorkspaceLogger(generators)
-	workspaceLoggerGenerator = gen.Struct(reflect.TypeOf(WorkspaceLogger{}), generators)
+	spec := WorkspaceLogger_SpecGenerator()
+	status := WorkspaceLogger_STATUSGenerator()
+
+	workspaceLoggerGenerator = rapid.Custom(func(t *rapid.T) WorkspaceLogger {
+		var result WorkspaceLogger
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return workspaceLoggerGenerator
 }
 
-// AddRelatedPropertyGeneratorsForWorkspaceLogger is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceLogger(gens map[string]gopter.Gen) {
-	gens["Spec"] = WorkspaceLogger_SpecGenerator()
-	gens["Status"] = WorkspaceLogger_STATUSGenerator()
-}
-
+// Test_WorkspaceLoggerOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceLoggerOperatorSpec can be assigned to storage and back losslessly
 func Test_WorkspaceLoggerOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -186,44 +156,34 @@ func Test_WorkspaceLoggerOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutL
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceLoggerOperatorSpec to WorkspaceLoggerOperatorSpec via AssignProperties_To_WorkspaceLoggerOperatorSpec & AssignProperties_From_WorkspaceLoggerOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceLoggerOperatorSpec, WorkspaceLoggerOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceLoggerOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceLoggerOperatorSpec tests if a specific instance of WorkspaceLoggerOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceLoggerOperatorSpec(subject WorkspaceLoggerOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceLoggerOperatorSpec
+		err := copied.AssignProperties_To_WorkspaceLoggerOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceLoggerOperatorSpec
-	err := copied.AssignProperties_To_WorkspaceLoggerOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceLoggerOperatorSpec
+		err = actual.AssignProperties_From_WorkspaceLoggerOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceLoggerOperatorSpec
-	err = actual.AssignProperties_From_WorkspaceLoggerOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceLoggerOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -233,29 +193,23 @@ func Test_WorkspaceLoggerOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceLoggerOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceLoggerOperatorSpec, WorkspaceLoggerOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceLoggerOperatorSpec)
 }
 
 // RunJSONSerializationTestForWorkspaceLoggerOperatorSpec runs a test to see if a specific instance of WorkspaceLoggerOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceLoggerOperatorSpec(subject WorkspaceLoggerOperatorSpec) string {
+func RunJSONSerializationTestForWorkspaceLoggerOperatorSpec(t *rapid.T) {
+	subject := WorkspaceLoggerOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceLoggerOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -264,28 +218,26 @@ func RunJSONSerializationTestForWorkspaceLoggerOperatorSpec(subject WorkspaceLog
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceLoggerOperatorSpec instances for property testing - lazily instantiated by
 // WorkspaceLoggerOperatorSpecGenerator()
-var workspaceLoggerOperatorSpecGenerator gopter.Gen
+var workspaceLoggerOperatorSpecGenerator *rapid.Generator[WorkspaceLoggerOperatorSpec]
 
 // WorkspaceLoggerOperatorSpecGenerator returns a generator of WorkspaceLoggerOperatorSpec instances for property testing.
-func WorkspaceLoggerOperatorSpecGenerator() gopter.Gen {
+func WorkspaceLoggerOperatorSpecGenerator() *rapid.Generator[WorkspaceLoggerOperatorSpec] {
 	if workspaceLoggerOperatorSpecGenerator != nil {
 		return workspaceLoggerOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	workspaceLoggerOperatorSpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceLoggerOperatorSpec{}), generators)
+	workspaceLoggerOperatorSpecGenerator = rapid.Just(WorkspaceLoggerOperatorSpec{})
 
 	return workspaceLoggerOperatorSpecGenerator
 }
 
+// Test_WorkspaceLogger_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceLogger_STATUS can be assigned to storage and back losslessly
 func Test_WorkspaceLogger_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -293,44 +245,34 @@ func Test_WorkspaceLogger_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceLogger_STATUS to WorkspaceLogger_STATUS via AssignProperties_To_WorkspaceLogger_STATUS & AssignProperties_From_WorkspaceLogger_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceLogger_STATUS, WorkspaceLogger_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceLogger_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceLogger_STATUS tests if a specific instance of WorkspaceLogger_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceLogger_STATUS(subject WorkspaceLogger_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceLogger_STATUS
+		err := copied.AssignProperties_To_WorkspaceLogger_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceLogger_STATUS
-	err := copied.AssignProperties_To_WorkspaceLogger_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceLogger_STATUS
+		err = actual.AssignProperties_From_WorkspaceLogger_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceLogger_STATUS
-	err = actual.AssignProperties_From_WorkspaceLogger_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceLogger_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -340,29 +282,23 @@ func Test_WorkspaceLogger_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceLogger_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceLogger_STATUS, WorkspaceLogger_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceLogger_STATUS)
 }
 
 // RunJSONSerializationTestForWorkspaceLogger_STATUS runs a test to see if a specific instance of WorkspaceLogger_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceLogger_STATUS(subject WorkspaceLogger_STATUS) string {
+func RunJSONSerializationTestForWorkspaceLogger_STATUS(t *rapid.T) {
+	subject := WorkspaceLogger_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceLogger_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -371,40 +307,40 @@ func RunJSONSerializationTestForWorkspaceLogger_STATUS(subject WorkspaceLogger_S
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceLogger_STATUS instances for property testing - lazily instantiated by
 // WorkspaceLogger_STATUSGenerator()
-var workspaceLogger_STATUSGenerator gopter.Gen
+var workspaceLogger_STATUSGenerator *rapid.Generator[WorkspaceLogger_STATUS]
 
 // WorkspaceLogger_STATUSGenerator returns a generator of WorkspaceLogger_STATUS instances for property testing.
-func WorkspaceLogger_STATUSGenerator() gopter.Gen {
+func WorkspaceLogger_STATUSGenerator() *rapid.Generator[WorkspaceLogger_STATUS] {
 	if workspaceLogger_STATUSGenerator != nil {
 		return workspaceLogger_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceLogger_STATUS(generators)
-	workspaceLogger_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkspaceLogger_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	isBuffered := rapid.Ptr(rapid.Bool(), true)
+	loggerType := rapid.Ptr(rapid.SampledFrom([]LoggerContractProperties_LoggerType_STATUS{LoggerContractProperties_LoggerType_STATUS_ApplicationInsights, LoggerContractProperties_LoggerType_STATUS_AzureEventHub, LoggerContractProperties_LoggerType_STATUS_AzureMonitor}), true)
+
+	workspaceLogger_STATUSGenerator = rapid.Custom(func(t *rapid.T) WorkspaceLogger_STATUS {
+		var result WorkspaceLogger_STATUS
+		result.Description = ptrString.Draw(t, "Description")
+		result.Id = ptrString.Draw(t, "Id")
+		result.IsBuffered = isBuffered.Draw(t, "IsBuffered")
+		result.LoggerType = loggerType.Draw(t, "LoggerType")
+		result.Name = ptrString.Draw(t, "Name")
+		result.ResourceId = ptrString.Draw(t, "ResourceId")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return workspaceLogger_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForWorkspaceLogger_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceLogger_STATUS(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["IsBuffered"] = gen.PtrOf(gen.Bool())
-	gens["LoggerType"] = gen.PtrOf(gen.OneConstOf(LoggerContractProperties_LoggerType_STATUS_ApplicationInsights, LoggerContractProperties_LoggerType_STATUS_AzureEventHub, LoggerContractProperties_LoggerType_STATUS_AzureMonitor))
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["ResourceId"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_WorkspaceLogger_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceLogger_Spec can be assigned to storage and back losslessly
 func Test_WorkspaceLogger_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -412,44 +348,34 @@ func Test_WorkspaceLogger_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceLogger_Spec to WorkspaceLogger_Spec via AssignProperties_To_WorkspaceLogger_Spec & AssignProperties_From_WorkspaceLogger_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceLogger_Spec, WorkspaceLogger_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceLogger_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceLogger_Spec tests if a specific instance of WorkspaceLogger_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceLogger_Spec(subject WorkspaceLogger_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceLogger_Spec
+		err := copied.AssignProperties_To_WorkspaceLogger_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceLogger_Spec
-	err := copied.AssignProperties_To_WorkspaceLogger_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceLogger_Spec
+		err = actual.AssignProperties_From_WorkspaceLogger_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceLogger_Spec
-	err = actual.AssignProperties_From_WorkspaceLogger_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceLogger_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -459,29 +385,23 @@ func Test_WorkspaceLogger_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceLogger_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceLogger_Spec, WorkspaceLogger_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceLogger_Spec)
 }
 
 // RunJSONSerializationTestForWorkspaceLogger_Spec runs a test to see if a specific instance of WorkspaceLogger_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceLogger_Spec(subject WorkspaceLogger_Spec) string {
+func RunJSONSerializationTestForWorkspaceLogger_Spec(t *rapid.T) {
+	subject := WorkspaceLogger_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceLogger_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -490,47 +410,35 @@ func RunJSONSerializationTestForWorkspaceLogger_Spec(subject WorkspaceLogger_Spe
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceLogger_Spec instances for property testing - lazily instantiated by
 // WorkspaceLogger_SpecGenerator()
-var workspaceLogger_SpecGenerator gopter.Gen
+var workspaceLogger_SpecGenerator *rapid.Generator[WorkspaceLogger_Spec]
 
 // WorkspaceLogger_SpecGenerator returns a generator of WorkspaceLogger_Spec instances for property testing.
-// We first initialize workspaceLogger_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkspaceLogger_SpecGenerator() gopter.Gen {
+func WorkspaceLogger_SpecGenerator() *rapid.Generator[WorkspaceLogger_Spec] {
 	if workspaceLogger_SpecGenerator != nil {
 		return workspaceLogger_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceLogger_Spec(generators)
-	workspaceLogger_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceLogger_Spec{}), generators)
+	azureName := rapid.String()
+	description := rapid.Ptr(rapid.String(), true)
+	isBuffered := rapid.Ptr(rapid.Bool(), true)
+	loggerType := rapid.Ptr(rapid.SampledFrom([]LoggerContractProperties_LoggerType{LoggerContractProperties_LoggerType_ApplicationInsights, LoggerContractProperties_LoggerType_AzureEventHub, LoggerContractProperties_LoggerType_AzureMonitor}), true)
+	operatorSpec := rapid.Ptr(WorkspaceLoggerOperatorSpecGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceLogger_Spec(generators)
-	AddRelatedPropertyGeneratorsForWorkspaceLogger_Spec(generators)
-	workspaceLogger_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceLogger_Spec{}), generators)
+	workspaceLogger_SpecGenerator = rapid.Custom(func(t *rapid.T) WorkspaceLogger_Spec {
+		var result WorkspaceLogger_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.Description = description.Draw(t, "Description")
+		result.IsBuffered = isBuffered.Draw(t, "IsBuffered")
+		result.LoggerType = loggerType.Draw(t, "LoggerType")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		return result
+	})
 
 	return workspaceLogger_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkspaceLogger_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceLogger_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["IsBuffered"] = gen.PtrOf(gen.Bool())
-	gens["LoggerType"] = gen.PtrOf(gen.OneConstOf(LoggerContractProperties_LoggerType_ApplicationInsights, LoggerContractProperties_LoggerType_AzureEventHub, LoggerContractProperties_LoggerType_AzureMonitor))
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceLogger_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceLogger_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(WorkspaceLoggerOperatorSpecGenerator())
 }

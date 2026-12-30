@@ -10,13 +10,8 @@ type WorkloadSpacesRuntimeBinding_STATUS struct {
 	// "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
 	Id *string `json:"id,omitempty"`
 
-	// Kind: Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g.
-	// ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this
-	// value.
+	// Kind: The runtime technology, fixed when the binding is created.
 	Kind *RuntimeBindingKind_STATUS `json:"kind,omitempty"`
-
-	// Location: The geo-location where the resource lives
-	Location *string `json:"location,omitempty"`
 
 	// Name: The name of the resource
 	Name *string `json:"name,omitempty"`
@@ -26,9 +21,6 @@ type WorkloadSpacesRuntimeBinding_STATUS struct {
 
 	// SystemData: Azure Resource Manager metadata containing createdBy and modifiedBy information.
 	SystemData *SystemData_STATUS `json:"systemData,omitempty"`
-
-	// Tags: Resource tags.
-	Tags map[string]string `json:"tags,omitempty"`
 
 	// Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 	Type *string `json:"type,omitempty"`
@@ -97,8 +89,14 @@ type ManagedRuntimeBindingProperties_STATUS struct {
 	// ManagedProfile: The limited service-managed runtime configuration.
 	ManagedProfile *ManagedRuntimeProfile_STATUS `json:"managedProfile,omitempty"`
 
+	// Message: Actionable detail when the binding is not ready.
+	Message *string `json:"message,omitempty"`
+
 	// NetworkProfile: The runtime network configuration for a managed runtime.
 	NetworkProfile *RuntimeNetworkProfile_STATUS `json:"networkProfile,omitempty"`
+
+	// Ownership: The ownership of the provider resource.
+	Ownership *RuntimeOwnership_STATUS `json:"ownership,omitempty"`
 
 	// ProviderResourceId: The provider resource created or referenced by the binding.
 	ProviderResourceId *string `json:"providerResourceId,omitempty"`
@@ -108,14 +106,23 @@ type ManagedRuntimeBindingProperties_STATUS struct {
 
 	// ProvisioningState: The provisioning state of the runtime binding.
 	ProvisioningState *ProvisioningState_STATUS `json:"provisioningState,omitempty"`
+
+	// State: Runtime readiness, independent of the most recent write operation.
+	State *RuntimeState_STATUS `json:"state,omitempty"`
 }
 
 type ReferencedRuntimeBindingProperties_STATUS struct {
 	// IdentityProfile: The runtime identity configuration for a managed runtime.
 	IdentityProfile *RuntimeIdentityProfile_STATUS `json:"identityProfile,omitempty"`
 
+	// Message: Actionable detail when the binding is not ready.
+	Message *string `json:"message,omitempty"`
+
 	// NetworkProfile: The runtime network configuration for a managed runtime.
 	NetworkProfile *RuntimeNetworkProfile_STATUS `json:"networkProfile,omitempty"`
+
+	// Ownership: The ownership of the provider resource.
+	Ownership *RuntimeOwnership_STATUS `json:"ownership,omitempty"`
 
 	// ProviderResourceId: The provider resource created or referenced by the binding.
 	ProviderResourceId *string `json:"providerResourceId,omitempty"`
@@ -128,6 +135,9 @@ type ReferencedRuntimeBindingProperties_STATUS struct {
 
 	// ResourceId: The existing customer-owned runtime resource.
 	ResourceId *string `json:"resourceId,omitempty"`
+
+	// State: Runtime readiness, independent of the most recent write operation.
+	State *RuntimeState_STATUS `json:"state,omitempty"`
 }
 
 type ManagedRuntimeBindingProperties_ProvisioningMode_STATUS string
@@ -172,14 +182,32 @@ type RuntimeNetworkProfile_STATUS struct {
 	SubnetResourceId *string `json:"subnetResourceId,omitempty"`
 }
 
+// The ownership of the provider resource associated with a runtime binding.
+type RuntimeOwnership_STATUS string
+
+const (
+	RuntimeOwnership_STATUS_Created    = RuntimeOwnership_STATUS("Created")
+	RuntimeOwnership_STATUS_Referenced = RuntimeOwnership_STATUS("Referenced")
+)
+
+// Mapping from string to RuntimeOwnership_STATUS
+var runtimeOwnership_STATUS_Values = map[string]RuntimeOwnership_STATUS{
+	"created":    RuntimeOwnership_STATUS_Created,
+	"referenced": RuntimeOwnership_STATUS_Referenced,
+}
+
 // The egress ownership mode for a managed runtime.
 type EgressMode_STATUS string
 
-const EgressMode_STATUS_CustomerManaged = EgressMode_STATUS("CustomerManaged")
+const (
+	EgressMode_STATUS_CustomerManaged = EgressMode_STATUS("CustomerManaged")
+	EgressMode_STATUS_ServiceManaged  = EgressMode_STATUS("ServiceManaged")
+)
 
 // Mapping from string to EgressMode_STATUS
 var egressMode_STATUS_Values = map[string]EgressMode_STATUS{
 	"customermanaged": EgressMode_STATUS_CustomerManaged,
+	"servicemanaged":  EgressMode_STATUS_ServiceManaged,
 }
 
 type ExecutionIdentity_STATUS struct {

@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_GatewayConfigConnectionBaseProperties_STATUS_WhenSerializedToJson_Dese
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GatewayConfigConnectionBaseProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGatewayConfigConnectionBaseProperties_STATUS, GatewayConfigConnectionBaseProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGatewayConfigConnectionBaseProperties_STATUS)
 }
 
 // RunJSONSerializationTestForGatewayConfigConnectionBaseProperties_STATUS runs a test to see if a specific instance of GatewayConfigConnectionBaseProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForGatewayConfigConnectionBaseProperties_STATUS(subject GatewayConfigConnectionBaseProperties_STATUS) string {
+func RunJSONSerializationTestForGatewayConfigConnectionBaseProperties_STATUS(t *rapid.T) {
+	subject := GatewayConfigConnectionBaseProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GatewayConfigConnectionBaseProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,35 +45,33 @@ func RunJSONSerializationTestForGatewayConfigConnectionBaseProperties_STATUS(sub
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GatewayConfigConnectionBaseProperties_STATUS instances for property testing - lazily instantiated by
 // GatewayConfigConnectionBaseProperties_STATUSGenerator()
-var gatewayConfigConnectionBaseProperties_STATUSGenerator gopter.Gen
+var gatewayConfigConnectionBaseProperties_STATUSGenerator *rapid.Generator[GatewayConfigConnectionBaseProperties_STATUS]
 
 // GatewayConfigConnectionBaseProperties_STATUSGenerator returns a generator of GatewayConfigConnectionBaseProperties_STATUS instances for property testing.
-func GatewayConfigConnectionBaseProperties_STATUSGenerator() gopter.Gen {
+func GatewayConfigConnectionBaseProperties_STATUSGenerator() *rapid.Generator[GatewayConfigConnectionBaseProperties_STATUS] {
 	if gatewayConfigConnectionBaseProperties_STATUSGenerator != nil {
 		return gatewayConfigConnectionBaseProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGatewayConfigConnectionBaseProperties_STATUS(generators)
-	gatewayConfigConnectionBaseProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(GatewayConfigConnectionBaseProperties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	hostnames := rapid.SliceOf(rapid.String())
+
+	gatewayConfigConnectionBaseProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) GatewayConfigConnectionBaseProperties_STATUS {
+		var result GatewayConfigConnectionBaseProperties_STATUS
+		result.DefaultHostname = ptrString.Draw(t, "DefaultHostname")
+		result.Hostnames = hostnames.Draw(t, "Hostnames")
+		result.ProvisioningState = ptrString.Draw(t, "ProvisioningState")
+		result.SourceId = ptrString.Draw(t, "SourceId")
+		return result
+	})
 
 	return gatewayConfigConnectionBaseProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGatewayConfigConnectionBaseProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGatewayConfigConnectionBaseProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["DefaultHostname"] = gen.PtrOf(gen.AlphaString())
-	gens["Hostnames"] = gen.SliceOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.AlphaString())
-	gens["SourceId"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_GatewayConfigConnection_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -93,29 +81,23 @@ func Test_GatewayConfigConnection_STATUS_WhenSerializedToJson_DeserializesAsEqua
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GatewayConfigConnection_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGatewayConfigConnection_STATUS, GatewayConfigConnection_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGatewayConfigConnection_STATUS)
 }
 
 // RunJSONSerializationTestForGatewayConfigConnection_STATUS runs a test to see if a specific instance of GatewayConfigConnection_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForGatewayConfigConnection_STATUS(subject GatewayConfigConnection_STATUS) string {
+func RunJSONSerializationTestForGatewayConfigConnection_STATUS(t *rapid.T) {
+	subject := GatewayConfigConnection_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GatewayConfigConnection_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -124,47 +106,32 @@ func RunJSONSerializationTestForGatewayConfigConnection_STATUS(subject GatewayCo
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GatewayConfigConnection_STATUS instances for property testing - lazily instantiated by
 // GatewayConfigConnection_STATUSGenerator()
-var gatewayConfigConnection_STATUSGenerator gopter.Gen
+var gatewayConfigConnection_STATUSGenerator *rapid.Generator[GatewayConfigConnection_STATUS]
 
 // GatewayConfigConnection_STATUSGenerator returns a generator of GatewayConfigConnection_STATUS instances for property testing.
-// We first initialize gatewayConfigConnection_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func GatewayConfigConnection_STATUSGenerator() gopter.Gen {
+func GatewayConfigConnection_STATUSGenerator() *rapid.Generator[GatewayConfigConnection_STATUS] {
 	if gatewayConfigConnection_STATUSGenerator != nil {
 		return gatewayConfigConnection_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGatewayConfigConnection_STATUS(generators)
-	gatewayConfigConnection_STATUSGenerator = gen.Struct(reflect.TypeOf(GatewayConfigConnection_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(GatewayConfigConnectionBaseProperties_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGatewayConfigConnection_STATUS(generators)
-	AddRelatedPropertyGeneratorsForGatewayConfigConnection_STATUS(generators)
-	gatewayConfigConnection_STATUSGenerator = gen.Struct(reflect.TypeOf(GatewayConfigConnection_STATUS{}), generators)
+	gatewayConfigConnection_STATUSGenerator = rapid.Custom(func(t *rapid.T) GatewayConfigConnection_STATUS {
+		var result GatewayConfigConnection_STATUS
+		result.Etag = ptrString.Draw(t, "Etag")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return gatewayConfigConnection_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGatewayConfigConnection_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGatewayConfigConnection_STATUS(gens map[string]gopter.Gen) {
-	gens["Etag"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForGatewayConfigConnection_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGatewayConfigConnection_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(GatewayConfigConnectionBaseProperties_STATUSGenerator())
 }

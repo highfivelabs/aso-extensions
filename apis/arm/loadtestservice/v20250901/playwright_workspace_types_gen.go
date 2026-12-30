@@ -262,7 +262,7 @@ type PlaywrightWorkspace_Spec struct {
 	// doesn't have to be.
 	AzureName string `json:"azureName,omitempty"`
 
-	// LocalAuth: Enables the workspace to use local authentication through service access tokens for operations.
+	// LocalAuth: Specifies whether service access tokens can be used to authenticate workspace operations.
 	LocalAuth *PlaywrightWorkspaceProperties_LocalAuth `json:"localAuth,omitempty"`
 
 	// +kubebuilder:validation:Required
@@ -279,9 +279,9 @@ type PlaywrightWorkspace_Spec struct {
 	// reference to a resources.azure.com/ResourceGroup resource
 	Owner *genruntime.KnownResourceReference `group:"resources.azure.com" json:"owner,omitempty" kind:"ResourceGroup"`
 
-	// RegionalAffinity: Controls the connection region for client workers to cloud-hosted browsers. When enabled, workers
-	// connect to browsers in the closest Azure region for lower latency. When disabled, workers connect to browsers in the
-	// Azure region where the workspace was created.
+	// RegionalAffinity: Specifies where client workers connect to cloud-hosted browsers. When Enabled, workers connect to
+	// browsers in the nearest Azure region to reduce latency. When Disabled, workers connect to browsers in the workspace's
+	// Azure region.
 	RegionalAffinity *PlaywrightWorkspaceProperties_RegionalAffinity `json:"regionalAffinity,omitempty"`
 
 	// Tags: Resource tags.
@@ -608,14 +608,14 @@ type PlaywrightWorkspace_STATUS struct {
 	// Conditions: The observed state of the resource
 	Conditions []conditions.Condition `json:"conditions,omitempty"`
 
-	// DataplaneUri: The workspace data plane service API URI.
+	// DataplaneUri: The API endpoint for workspace data plane operations.
 	DataplaneUri *string `json:"dataplaneUri,omitempty"`
 
 	// Id: Fully qualified resource ID for the resource. E.g.
 	// "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
 	Id *string `json:"id,omitempty"`
 
-	// LocalAuth: Enables the workspace to use local authentication through service access tokens for operations.
+	// LocalAuth: Specifies whether service access tokens can be used to authenticate workspace operations.
 	LocalAuth *PlaywrightWorkspaceProperties_LocalAuth_STATUS `json:"localAuth,omitempty"`
 
 	// Location: The geo-location where the resource lives
@@ -627,9 +627,9 @@ type PlaywrightWorkspace_STATUS struct {
 	// ProvisioningState: The status of the last resource operation.
 	ProvisioningState *ProvisioningState_STATUS `json:"provisioningState,omitempty"`
 
-	// RegionalAffinity: Controls the connection region for client workers to cloud-hosted browsers. When enabled, workers
-	// connect to browsers in the closest Azure region for lower latency. When disabled, workers connect to browsers in the
-	// Azure region where the workspace was created.
+	// RegionalAffinity: Specifies where client workers connect to cloud-hosted browsers. When Enabled, workers connect to
+	// browsers in the nearest Azure region to reduce latency. When Disabled, workers connect to browsers in the workspace's
+	// Azure region.
 	RegionalAffinity *PlaywrightWorkspaceProperties_RegionalAffinity_STATUS `json:"regionalAffinity,omitempty"`
 
 	// SystemData: Azure Resource Manager metadata containing createdBy and modifiedBy information.

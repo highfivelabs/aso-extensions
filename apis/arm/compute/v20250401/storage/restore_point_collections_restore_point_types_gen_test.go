@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20260401/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_ApiEntityReference_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ApiEntityReference can be assigned to storage and back losslessly
 func Test_ApiEntityReference_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,44 +22,34 @@ func Test_ApiEntityReference_WhenPropertiesConverted_RoundTripsWithoutLoss(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ApiEntityReference to ApiEntityReference via AssignProperties_To_ApiEntityReference & AssignProperties_From_ApiEntityReference returns original",
-		prop.ForAll(RunPropertyAssignmentTestForApiEntityReference, ApiEntityReferenceGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ApiEntityReferenceGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForApiEntityReference tests if a specific instance of ApiEntityReference can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForApiEntityReference(subject ApiEntityReference) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ApiEntityReference
+		err := copied.AssignProperties_To_ApiEntityReference(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ApiEntityReference
-	err := copied.AssignProperties_To_ApiEntityReference(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ApiEntityReference
+		err = actual.AssignProperties_From_ApiEntityReference(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ApiEntityReference
-	err = actual.AssignProperties_From_ApiEntityReference(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ApiEntityReference_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -72,29 +59,23 @@ func Test_ApiEntityReference_WhenSerializedToJson_DeserializesAsEqual(t *testing
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiEntityReference via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiEntityReference, ApiEntityReferenceGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiEntityReference)
 }
 
 // RunJSONSerializationTestForApiEntityReference runs a test to see if a specific instance of ApiEntityReference round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiEntityReference(subject ApiEntityReference) string {
+func RunJSONSerializationTestForApiEntityReference(t *rapid.T) {
+	subject := ApiEntityReferenceGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiEntityReference
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -103,27 +84,25 @@ func RunJSONSerializationTestForApiEntityReference(subject ApiEntityReference) s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiEntityReference instances for property testing - lazily instantiated by ApiEntityReferenceGenerator()
-var apiEntityReferenceGenerator gopter.Gen
+var apiEntityReferenceGenerator *rapid.Generator[ApiEntityReference]
 
 // ApiEntityReferenceGenerator returns a generator of ApiEntityReference instances for property testing.
-func ApiEntityReferenceGenerator() gopter.Gen {
+func ApiEntityReferenceGenerator() *rapid.Generator[ApiEntityReference] {
 	if apiEntityReferenceGenerator != nil {
 		return apiEntityReferenceGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	apiEntityReferenceGenerator = gen.Struct(reflect.TypeOf(ApiEntityReference{}), generators)
+	apiEntityReferenceGenerator = rapid.Just(ApiEntityReference{})
 
 	return apiEntityReferenceGenerator
 }
 
+// Test_ApiEntityReference_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ApiEntityReference_STATUS can be assigned to storage and back losslessly
 func Test_ApiEntityReference_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -131,44 +110,34 @@ func Test_ApiEntityReference_STATUS_WhenPropertiesConverted_RoundTripsWithoutLos
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ApiEntityReference_STATUS to ApiEntityReference_STATUS via AssignProperties_To_ApiEntityReference_STATUS & AssignProperties_From_ApiEntityReference_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForApiEntityReference_STATUS, ApiEntityReference_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ApiEntityReference_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForApiEntityReference_STATUS tests if a specific instance of ApiEntityReference_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForApiEntityReference_STATUS(subject ApiEntityReference_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ApiEntityReference_STATUS
+		err := copied.AssignProperties_To_ApiEntityReference_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ApiEntityReference_STATUS
-	err := copied.AssignProperties_To_ApiEntityReference_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ApiEntityReference_STATUS
+		err = actual.AssignProperties_From_ApiEntityReference_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ApiEntityReference_STATUS
-	err = actual.AssignProperties_From_ApiEntityReference_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ApiEntityReference_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -178,29 +147,23 @@ func Test_ApiEntityReference_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiEntityReference_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiEntityReference_STATUS, ApiEntityReference_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiEntityReference_STATUS)
 }
 
 // RunJSONSerializationTestForApiEntityReference_STATUS runs a test to see if a specific instance of ApiEntityReference_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiEntityReference_STATUS(subject ApiEntityReference_STATUS) string {
+func RunJSONSerializationTestForApiEntityReference_STATUS(t *rapid.T) {
+	subject := ApiEntityReference_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiEntityReference_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -209,32 +172,29 @@ func RunJSONSerializationTestForApiEntityReference_STATUS(subject ApiEntityRefer
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiEntityReference_STATUS instances for property testing - lazily instantiated by
 // ApiEntityReference_STATUSGenerator()
-var apiEntityReference_STATUSGenerator gopter.Gen
+var apiEntityReference_STATUSGenerator *rapid.Generator[ApiEntityReference_STATUS]
 
 // ApiEntityReference_STATUSGenerator returns a generator of ApiEntityReference_STATUS instances for property testing.
-func ApiEntityReference_STATUSGenerator() gopter.Gen {
+func ApiEntityReference_STATUSGenerator() *rapid.Generator[ApiEntityReference_STATUS] {
 	if apiEntityReference_STATUSGenerator != nil {
 		return apiEntityReference_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiEntityReference_STATUS(generators)
-	apiEntityReference_STATUSGenerator = gen.Struct(reflect.TypeOf(ApiEntityReference_STATUS{}), generators)
+	id := rapid.Ptr(rapid.String(), true)
+
+	apiEntityReference_STATUSGenerator = rapid.Custom(func(t *rapid.T) ApiEntityReference_STATUS {
+		var result ApiEntityReference_STATUS
+		result.Id = id.Draw(t, "Id")
+		return result
+	})
 
 	return apiEntityReference_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForApiEntityReference_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForApiEntityReference_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_DiskRestorePointAttributes_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -244,29 +204,23 @@ func Test_DiskRestorePointAttributes_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DiskRestorePointAttributes via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDiskRestorePointAttributes, DiskRestorePointAttributesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDiskRestorePointAttributes)
 }
 
 // RunJSONSerializationTestForDiskRestorePointAttributes runs a test to see if a specific instance of DiskRestorePointAttributes round trips to JSON and back losslessly
-func RunJSONSerializationTestForDiskRestorePointAttributes(subject DiskRestorePointAttributes) string {
+func RunJSONSerializationTestForDiskRestorePointAttributes(t *rapid.T) {
+	subject := DiskRestorePointAttributesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DiskRestorePointAttributes
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -275,33 +229,31 @@ func RunJSONSerializationTestForDiskRestorePointAttributes(subject DiskRestorePo
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DiskRestorePointAttributes instances for property testing - lazily instantiated by
 // DiskRestorePointAttributesGenerator()
-var diskRestorePointAttributesGenerator gopter.Gen
+var diskRestorePointAttributesGenerator *rapid.Generator[DiskRestorePointAttributes]
 
 // DiskRestorePointAttributesGenerator returns a generator of DiskRestorePointAttributes instances for property testing.
-func DiskRestorePointAttributesGenerator() gopter.Gen {
+func DiskRestorePointAttributesGenerator() *rapid.Generator[DiskRestorePointAttributes] {
 	if diskRestorePointAttributesGenerator != nil {
 		return diskRestorePointAttributesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForDiskRestorePointAttributes(generators)
-	diskRestorePointAttributesGenerator = gen.Struct(reflect.TypeOf(DiskRestorePointAttributes{}), generators)
+	encryption := rapid.Ptr(RestorePointEncryptionGenerator(), true)
+	sourceDiskRestorePoint := rapid.Ptr(ApiEntityReferenceGenerator(), true)
+
+	diskRestorePointAttributesGenerator = rapid.Custom(func(t *rapid.T) DiskRestorePointAttributes {
+		var result DiskRestorePointAttributes
+		result.Encryption = encryption.Draw(t, "Encryption")
+		result.SourceDiskRestorePoint = sourceDiskRestorePoint.Draw(t, "SourceDiskRestorePoint")
+		return result
+	})
 
 	return diskRestorePointAttributesGenerator
-}
-
-// AddRelatedPropertyGeneratorsForDiskRestorePointAttributes is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForDiskRestorePointAttributes(gens map[string]gopter.Gen) {
-	gens["Encryption"] = gen.PtrOf(RestorePointEncryptionGenerator())
-	gens["SourceDiskRestorePoint"] = gen.PtrOf(ApiEntityReferenceGenerator())
 }
 
 func Test_DiskRestorePointAttributes_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -311,29 +263,23 @@ func Test_DiskRestorePointAttributes_STATUS_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DiskRestorePointAttributes_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDiskRestorePointAttributes_STATUS, DiskRestorePointAttributes_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDiskRestorePointAttributes_STATUS)
 }
 
 // RunJSONSerializationTestForDiskRestorePointAttributes_STATUS runs a test to see if a specific instance of DiskRestorePointAttributes_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDiskRestorePointAttributes_STATUS(subject DiskRestorePointAttributes_STATUS) string {
+func RunJSONSerializationTestForDiskRestorePointAttributes_STATUS(t *rapid.T) {
+	subject := DiskRestorePointAttributes_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DiskRestorePointAttributes_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -342,47 +288,33 @@ func RunJSONSerializationTestForDiskRestorePointAttributes_STATUS(subject DiskRe
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DiskRestorePointAttributes_STATUS instances for property testing - lazily instantiated by
 // DiskRestorePointAttributes_STATUSGenerator()
-var diskRestorePointAttributes_STATUSGenerator gopter.Gen
+var diskRestorePointAttributes_STATUSGenerator *rapid.Generator[DiskRestorePointAttributes_STATUS]
 
 // DiskRestorePointAttributes_STATUSGenerator returns a generator of DiskRestorePointAttributes_STATUS instances for property testing.
-// We first initialize diskRestorePointAttributes_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func DiskRestorePointAttributes_STATUSGenerator() gopter.Gen {
+func DiskRestorePointAttributes_STATUSGenerator() *rapid.Generator[DiskRestorePointAttributes_STATUS] {
 	if diskRestorePointAttributes_STATUSGenerator != nil {
 		return diskRestorePointAttributes_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDiskRestorePointAttributes_STATUS(generators)
-	diskRestorePointAttributes_STATUSGenerator = gen.Struct(reflect.TypeOf(DiskRestorePointAttributes_STATUS{}), generators)
+	encryption := rapid.Ptr(RestorePointEncryption_STATUSGenerator(), true)
+	id := rapid.Ptr(rapid.String(), true)
+	sourceDiskRestorePoint := rapid.Ptr(ApiEntityReference_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDiskRestorePointAttributes_STATUS(generators)
-	AddRelatedPropertyGeneratorsForDiskRestorePointAttributes_STATUS(generators)
-	diskRestorePointAttributes_STATUSGenerator = gen.Struct(reflect.TypeOf(DiskRestorePointAttributes_STATUS{}), generators)
+	diskRestorePointAttributes_STATUSGenerator = rapid.Custom(func(t *rapid.T) DiskRestorePointAttributes_STATUS {
+		var result DiskRestorePointAttributes_STATUS
+		result.Encryption = encryption.Draw(t, "Encryption")
+		result.Id = id.Draw(t, "Id")
+		result.SourceDiskRestorePoint = sourceDiskRestorePoint.Draw(t, "SourceDiskRestorePoint")
+		return result
+	})
 
 	return diskRestorePointAttributes_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDiskRestorePointAttributes_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDiskRestorePointAttributes_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForDiskRestorePointAttributes_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForDiskRestorePointAttributes_STATUS(gens map[string]gopter.Gen) {
-	gens["Encryption"] = gen.PtrOf(RestorePointEncryption_STATUSGenerator())
-	gens["SourceDiskRestorePoint"] = gen.PtrOf(ApiEntityReference_STATUSGenerator())
 }
 
 func Test_DiskRestorePointInstanceView_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -392,29 +324,23 @@ func Test_DiskRestorePointInstanceView_STATUS_WhenSerializedToJson_DeserializesA
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DiskRestorePointInstanceView_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDiskRestorePointInstanceView_STATUS, DiskRestorePointInstanceView_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDiskRestorePointInstanceView_STATUS)
 }
 
 // RunJSONSerializationTestForDiskRestorePointInstanceView_STATUS runs a test to see if a specific instance of DiskRestorePointInstanceView_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDiskRestorePointInstanceView_STATUS(subject DiskRestorePointInstanceView_STATUS) string {
+func RunJSONSerializationTestForDiskRestorePointInstanceView_STATUS(t *rapid.T) {
+	subject := DiskRestorePointInstanceView_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DiskRestorePointInstanceView_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -423,47 +349,32 @@ func RunJSONSerializationTestForDiskRestorePointInstanceView_STATUS(subject Disk
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DiskRestorePointInstanceView_STATUS instances for property testing - lazily instantiated by
 // DiskRestorePointInstanceView_STATUSGenerator()
-var diskRestorePointInstanceView_STATUSGenerator gopter.Gen
+var diskRestorePointInstanceView_STATUSGenerator *rapid.Generator[DiskRestorePointInstanceView_STATUS]
 
 // DiskRestorePointInstanceView_STATUSGenerator returns a generator of DiskRestorePointInstanceView_STATUS instances for property testing.
-// We first initialize diskRestorePointInstanceView_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func DiskRestorePointInstanceView_STATUSGenerator() gopter.Gen {
+func DiskRestorePointInstanceView_STATUSGenerator() *rapid.Generator[DiskRestorePointInstanceView_STATUS] {
 	if diskRestorePointInstanceView_STATUSGenerator != nil {
 		return diskRestorePointInstanceView_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDiskRestorePointInstanceView_STATUS(generators)
-	diskRestorePointInstanceView_STATUSGenerator = gen.Struct(reflect.TypeOf(DiskRestorePointInstanceView_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	replicationStatus := rapid.Ptr(DiskRestorePointReplicationStatus_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDiskRestorePointInstanceView_STATUS(generators)
-	AddRelatedPropertyGeneratorsForDiskRestorePointInstanceView_STATUS(generators)
-	diskRestorePointInstanceView_STATUSGenerator = gen.Struct(reflect.TypeOf(DiskRestorePointInstanceView_STATUS{}), generators)
+	diskRestorePointInstanceView_STATUSGenerator = rapid.Custom(func(t *rapid.T) DiskRestorePointInstanceView_STATUS {
+		var result DiskRestorePointInstanceView_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.ReplicationStatus = replicationStatus.Draw(t, "ReplicationStatus")
+		result.SnapshotAccessState = ptrString.Draw(t, "SnapshotAccessState")
+		return result
+	})
 
 	return diskRestorePointInstanceView_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDiskRestorePointInstanceView_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDiskRestorePointInstanceView_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["SnapshotAccessState"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForDiskRestorePointInstanceView_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForDiskRestorePointInstanceView_STATUS(gens map[string]gopter.Gen) {
-	gens["ReplicationStatus"] = gen.PtrOf(DiskRestorePointReplicationStatus_STATUSGenerator())
 }
 
 func Test_DiskRestorePointReplicationStatus_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -473,29 +384,23 @@ func Test_DiskRestorePointReplicationStatus_STATUS_WhenSerializedToJson_Deserial
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DiskRestorePointReplicationStatus_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDiskRestorePointReplicationStatus_STATUS, DiskRestorePointReplicationStatus_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDiskRestorePointReplicationStatus_STATUS)
 }
 
 // RunJSONSerializationTestForDiskRestorePointReplicationStatus_STATUS runs a test to see if a specific instance of DiskRestorePointReplicationStatus_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDiskRestorePointReplicationStatus_STATUS(subject DiskRestorePointReplicationStatus_STATUS) string {
+func RunJSONSerializationTestForDiskRestorePointReplicationStatus_STATUS(t *rapid.T) {
+	subject := DiskRestorePointReplicationStatus_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DiskRestorePointReplicationStatus_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -504,46 +409,31 @@ func RunJSONSerializationTestForDiskRestorePointReplicationStatus_STATUS(subject
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DiskRestorePointReplicationStatus_STATUS instances for property testing - lazily instantiated by
 // DiskRestorePointReplicationStatus_STATUSGenerator()
-var diskRestorePointReplicationStatus_STATUSGenerator gopter.Gen
+var diskRestorePointReplicationStatus_STATUSGenerator *rapid.Generator[DiskRestorePointReplicationStatus_STATUS]
 
 // DiskRestorePointReplicationStatus_STATUSGenerator returns a generator of DiskRestorePointReplicationStatus_STATUS instances for property testing.
-// We first initialize diskRestorePointReplicationStatus_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func DiskRestorePointReplicationStatus_STATUSGenerator() gopter.Gen {
+func DiskRestorePointReplicationStatus_STATUSGenerator() *rapid.Generator[DiskRestorePointReplicationStatus_STATUS] {
 	if diskRestorePointReplicationStatus_STATUSGenerator != nil {
 		return diskRestorePointReplicationStatus_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDiskRestorePointReplicationStatus_STATUS(generators)
-	diskRestorePointReplicationStatus_STATUSGenerator = gen.Struct(reflect.TypeOf(DiskRestorePointReplicationStatus_STATUS{}), generators)
+	completionPercent := rapid.Ptr(rapid.Int(), true)
+	status := rapid.Ptr(InstanceViewStatus_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDiskRestorePointReplicationStatus_STATUS(generators)
-	AddRelatedPropertyGeneratorsForDiskRestorePointReplicationStatus_STATUS(generators)
-	diskRestorePointReplicationStatus_STATUSGenerator = gen.Struct(reflect.TypeOf(DiskRestorePointReplicationStatus_STATUS{}), generators)
+	diskRestorePointReplicationStatus_STATUSGenerator = rapid.Custom(func(t *rapid.T) DiskRestorePointReplicationStatus_STATUS {
+		var result DiskRestorePointReplicationStatus_STATUS
+		result.CompletionPercent = completionPercent.Draw(t, "CompletionPercent")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return diskRestorePointReplicationStatus_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDiskRestorePointReplicationStatus_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDiskRestorePointReplicationStatus_STATUS(gens map[string]gopter.Gen) {
-	gens["CompletionPercent"] = gen.PtrOf(gen.Int())
-}
-
-// AddRelatedPropertyGeneratorsForDiskRestorePointReplicationStatus_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForDiskRestorePointReplicationStatus_STATUS(gens map[string]gopter.Gen) {
-	gens["Status"] = gen.PtrOf(InstanceViewStatus_STATUSGenerator())
 }
 
 func Test_RestorePointCollectionsRestorePoint_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -553,29 +443,23 @@ func Test_RestorePointCollectionsRestorePoint_WhenSerializedToJson_DeserializesA
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RestorePointCollectionsRestorePoint via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRestorePointCollectionsRestorePoint, RestorePointCollectionsRestorePointGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRestorePointCollectionsRestorePoint)
 }
 
 // RunJSONSerializationTestForRestorePointCollectionsRestorePoint runs a test to see if a specific instance of RestorePointCollectionsRestorePoint round trips to JSON and back losslessly
-func RunJSONSerializationTestForRestorePointCollectionsRestorePoint(subject RestorePointCollectionsRestorePoint) string {
+func RunJSONSerializationTestForRestorePointCollectionsRestorePoint(t *rapid.T) {
+	subject := RestorePointCollectionsRestorePointGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RestorePointCollectionsRestorePoint
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -584,33 +468,31 @@ func RunJSONSerializationTestForRestorePointCollectionsRestorePoint(subject Rest
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RestorePointCollectionsRestorePoint instances for property testing - lazily instantiated by
 // RestorePointCollectionsRestorePointGenerator()
-var restorePointCollectionsRestorePointGenerator gopter.Gen
+var restorePointCollectionsRestorePointGenerator *rapid.Generator[RestorePointCollectionsRestorePoint]
 
 // RestorePointCollectionsRestorePointGenerator returns a generator of RestorePointCollectionsRestorePoint instances for property testing.
-func RestorePointCollectionsRestorePointGenerator() gopter.Gen {
+func RestorePointCollectionsRestorePointGenerator() *rapid.Generator[RestorePointCollectionsRestorePoint] {
 	if restorePointCollectionsRestorePointGenerator != nil {
 		return restorePointCollectionsRestorePointGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForRestorePointCollectionsRestorePoint(generators)
-	restorePointCollectionsRestorePointGenerator = gen.Struct(reflect.TypeOf(RestorePointCollectionsRestorePoint{}), generators)
+	spec := RestorePointCollectionsRestorePoint_SpecGenerator()
+	status := RestorePointCollectionsRestorePoint_STATUSGenerator()
+
+	restorePointCollectionsRestorePointGenerator = rapid.Custom(func(t *rapid.T) RestorePointCollectionsRestorePoint {
+		var result RestorePointCollectionsRestorePoint
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return restorePointCollectionsRestorePointGenerator
-}
-
-// AddRelatedPropertyGeneratorsForRestorePointCollectionsRestorePoint is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForRestorePointCollectionsRestorePoint(gens map[string]gopter.Gen) {
-	gens["Spec"] = RestorePointCollectionsRestorePoint_SpecGenerator()
-	gens["Status"] = RestorePointCollectionsRestorePoint_STATUSGenerator()
 }
 
 func Test_RestorePointCollectionsRestorePointOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -620,29 +502,23 @@ func Test_RestorePointCollectionsRestorePointOperatorSpec_WhenSerializedToJson_D
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RestorePointCollectionsRestorePointOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRestorePointCollectionsRestorePointOperatorSpec, RestorePointCollectionsRestorePointOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRestorePointCollectionsRestorePointOperatorSpec)
 }
 
 // RunJSONSerializationTestForRestorePointCollectionsRestorePointOperatorSpec runs a test to see if a specific instance of RestorePointCollectionsRestorePointOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForRestorePointCollectionsRestorePointOperatorSpec(subject RestorePointCollectionsRestorePointOperatorSpec) string {
+func RunJSONSerializationTestForRestorePointCollectionsRestorePointOperatorSpec(t *rapid.T) {
+	subject := RestorePointCollectionsRestorePointOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RestorePointCollectionsRestorePointOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -651,24 +527,21 @@ func RunJSONSerializationTestForRestorePointCollectionsRestorePointOperatorSpec(
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RestorePointCollectionsRestorePointOperatorSpec instances for property testing - lazily instantiated by
 // RestorePointCollectionsRestorePointOperatorSpecGenerator()
-var restorePointCollectionsRestorePointOperatorSpecGenerator gopter.Gen
+var restorePointCollectionsRestorePointOperatorSpecGenerator *rapid.Generator[RestorePointCollectionsRestorePointOperatorSpec]
 
 // RestorePointCollectionsRestorePointOperatorSpecGenerator returns a generator of RestorePointCollectionsRestorePointOperatorSpec instances for property testing.
-func RestorePointCollectionsRestorePointOperatorSpecGenerator() gopter.Gen {
+func RestorePointCollectionsRestorePointOperatorSpecGenerator() *rapid.Generator[RestorePointCollectionsRestorePointOperatorSpec] {
 	if restorePointCollectionsRestorePointOperatorSpecGenerator != nil {
 		return restorePointCollectionsRestorePointOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	restorePointCollectionsRestorePointOperatorSpecGenerator = gen.Struct(reflect.TypeOf(RestorePointCollectionsRestorePointOperatorSpec{}), generators)
+	restorePointCollectionsRestorePointOperatorSpecGenerator = rapid.Just(RestorePointCollectionsRestorePointOperatorSpec{})
 
 	return restorePointCollectionsRestorePointOperatorSpecGenerator
 }
@@ -680,29 +553,23 @@ func Test_RestorePointCollectionsRestorePoint_STATUS_WhenSerializedToJson_Deseri
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RestorePointCollectionsRestorePoint_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRestorePointCollectionsRestorePoint_STATUS, RestorePointCollectionsRestorePoint_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRestorePointCollectionsRestorePoint_STATUS)
 }
 
 // RunJSONSerializationTestForRestorePointCollectionsRestorePoint_STATUS runs a test to see if a specific instance of RestorePointCollectionsRestorePoint_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForRestorePointCollectionsRestorePoint_STATUS(subject RestorePointCollectionsRestorePoint_STATUS) string {
+func RunJSONSerializationTestForRestorePointCollectionsRestorePoint_STATUS(t *rapid.T) {
+	subject := RestorePointCollectionsRestorePoint_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RestorePointCollectionsRestorePoint_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -711,56 +578,46 @@ func RunJSONSerializationTestForRestorePointCollectionsRestorePoint_STATUS(subje
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RestorePointCollectionsRestorePoint_STATUS instances for property testing - lazily instantiated by
 // RestorePointCollectionsRestorePoint_STATUSGenerator()
-var restorePointCollectionsRestorePoint_STATUSGenerator gopter.Gen
+var restorePointCollectionsRestorePoint_STATUSGenerator *rapid.Generator[RestorePointCollectionsRestorePoint_STATUS]
 
 // RestorePointCollectionsRestorePoint_STATUSGenerator returns a generator of RestorePointCollectionsRestorePoint_STATUS instances for property testing.
-// We first initialize restorePointCollectionsRestorePoint_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func RestorePointCollectionsRestorePoint_STATUSGenerator() gopter.Gen {
+func RestorePointCollectionsRestorePoint_STATUSGenerator() *rapid.Generator[RestorePointCollectionsRestorePoint_STATUS] {
 	if restorePointCollectionsRestorePoint_STATUSGenerator != nil {
 		return restorePointCollectionsRestorePoint_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRestorePointCollectionsRestorePoint_STATUS(generators)
-	restorePointCollectionsRestorePoint_STATUSGenerator = gen.Struct(reflect.TypeOf(RestorePointCollectionsRestorePoint_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	excludeDisks := rapid.SliceOf(ApiEntityReference_STATUSGenerator())
+	instanceView := rapid.Ptr(RestorePointInstanceView_STATUSGenerator(), true)
+	instantAccessDurationMinutes := rapid.Ptr(rapid.Int(), true)
+	sourceMetadata := rapid.Ptr(RestorePointSourceMetadata_STATUSGenerator(), true)
+	sourceRestorePoint := rapid.Ptr(ApiEntityReference_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRestorePointCollectionsRestorePoint_STATUS(generators)
-	AddRelatedPropertyGeneratorsForRestorePointCollectionsRestorePoint_STATUS(generators)
-	restorePointCollectionsRestorePoint_STATUSGenerator = gen.Struct(reflect.TypeOf(RestorePointCollectionsRestorePoint_STATUS{}), generators)
+	restorePointCollectionsRestorePoint_STATUSGenerator = rapid.Custom(func(t *rapid.T) RestorePointCollectionsRestorePoint_STATUS {
+		var result RestorePointCollectionsRestorePoint_STATUS
+		result.ConsistencyMode = ptrString.Draw(t, "ConsistencyMode")
+		result.ExcludeDisks = excludeDisks.Draw(t, "ExcludeDisks")
+		result.Id = ptrString.Draw(t, "Id")
+		result.InstanceView = instanceView.Draw(t, "InstanceView")
+		result.InstantAccessDurationMinutes = instantAccessDurationMinutes.Draw(t, "InstantAccessDurationMinutes")
+		result.Name = ptrString.Draw(t, "Name")
+		result.ProvisioningState = ptrString.Draw(t, "ProvisioningState")
+		result.SourceMetadata = sourceMetadata.Draw(t, "SourceMetadata")
+		result.SourceRestorePoint = sourceRestorePoint.Draw(t, "SourceRestorePoint")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.TimeCreated = ptrString.Draw(t, "TimeCreated")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return restorePointCollectionsRestorePoint_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForRestorePointCollectionsRestorePoint_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRestorePointCollectionsRestorePoint_STATUS(gens map[string]gopter.Gen) {
-	gens["ConsistencyMode"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["InstantAccessDurationMinutes"] = gen.PtrOf(gen.Int())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.AlphaString())
-	gens["TimeCreated"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForRestorePointCollectionsRestorePoint_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForRestorePointCollectionsRestorePoint_STATUS(gens map[string]gopter.Gen) {
-	gens["ExcludeDisks"] = gen.SliceOf(ApiEntityReference_STATUSGenerator())
-	gens["InstanceView"] = gen.PtrOf(RestorePointInstanceView_STATUSGenerator())
-	gens["SourceMetadata"] = gen.PtrOf(RestorePointSourceMetadata_STATUSGenerator())
-	gens["SourceRestorePoint"] = gen.PtrOf(ApiEntityReference_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }
 
 func Test_RestorePointCollectionsRestorePoint_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -770,29 +627,23 @@ func Test_RestorePointCollectionsRestorePoint_Spec_WhenSerializedToJson_Deserial
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RestorePointCollectionsRestorePoint_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRestorePointCollectionsRestorePoint_Spec, RestorePointCollectionsRestorePoint_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRestorePointCollectionsRestorePoint_Spec)
 }
 
 // RunJSONSerializationTestForRestorePointCollectionsRestorePoint_Spec runs a test to see if a specific instance of RestorePointCollectionsRestorePoint_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForRestorePointCollectionsRestorePoint_Spec(subject RestorePointCollectionsRestorePoint_Spec) string {
+func RunJSONSerializationTestForRestorePointCollectionsRestorePoint_Spec(t *rapid.T) {
+	subject := RestorePointCollectionsRestorePoint_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RestorePointCollectionsRestorePoint_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -801,53 +652,43 @@ func RunJSONSerializationTestForRestorePointCollectionsRestorePoint_Spec(subject
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RestorePointCollectionsRestorePoint_Spec instances for property testing - lazily instantiated by
 // RestorePointCollectionsRestorePoint_SpecGenerator()
-var restorePointCollectionsRestorePoint_SpecGenerator gopter.Gen
+var restorePointCollectionsRestorePoint_SpecGenerator *rapid.Generator[RestorePointCollectionsRestorePoint_Spec]
 
 // RestorePointCollectionsRestorePoint_SpecGenerator returns a generator of RestorePointCollectionsRestorePoint_Spec instances for property testing.
-// We first initialize restorePointCollectionsRestorePoint_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func RestorePointCollectionsRestorePoint_SpecGenerator() gopter.Gen {
+func RestorePointCollectionsRestorePoint_SpecGenerator() *rapid.Generator[RestorePointCollectionsRestorePoint_Spec] {
 	if restorePointCollectionsRestorePoint_SpecGenerator != nil {
 		return restorePointCollectionsRestorePoint_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRestorePointCollectionsRestorePoint_Spec(generators)
-	restorePointCollectionsRestorePoint_SpecGenerator = gen.Struct(reflect.TypeOf(RestorePointCollectionsRestorePoint_Spec{}), generators)
+	genString := rapid.String()
+	ptrString := rapid.Ptr(rapid.String(), true)
+	excludeDisks := rapid.SliceOf(ApiEntityReferenceGenerator())
+	instantAccessDurationMinutes := rapid.Ptr(rapid.Int(), true)
+	operatorSpec := rapid.Ptr(RestorePointCollectionsRestorePointOperatorSpecGenerator(), true)
+	sourceMetadata := rapid.Ptr(RestorePointSourceMetadataGenerator(), true)
+	sourceRestorePoint := rapid.Ptr(ApiEntityReferenceGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRestorePointCollectionsRestorePoint_Spec(generators)
-	AddRelatedPropertyGeneratorsForRestorePointCollectionsRestorePoint_Spec(generators)
-	restorePointCollectionsRestorePoint_SpecGenerator = gen.Struct(reflect.TypeOf(RestorePointCollectionsRestorePoint_Spec{}), generators)
+	restorePointCollectionsRestorePoint_SpecGenerator = rapid.Custom(func(t *rapid.T) RestorePointCollectionsRestorePoint_Spec {
+		var result RestorePointCollectionsRestorePoint_Spec
+		result.AzureName = genString.Draw(t, "AzureName")
+		result.ConsistencyMode = ptrString.Draw(t, "ConsistencyMode")
+		result.ExcludeDisks = excludeDisks.Draw(t, "ExcludeDisks")
+		result.InstantAccessDurationMinutes = instantAccessDurationMinutes.Draw(t, "InstantAccessDurationMinutes")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
+		result.SourceMetadata = sourceMetadata.Draw(t, "SourceMetadata")
+		result.SourceRestorePoint = sourceRestorePoint.Draw(t, "SourceRestorePoint")
+		result.TimeCreated = ptrString.Draw(t, "TimeCreated")
+		return result
+	})
 
 	return restorePointCollectionsRestorePoint_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForRestorePointCollectionsRestorePoint_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRestorePointCollectionsRestorePoint_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["ConsistencyMode"] = gen.PtrOf(gen.AlphaString())
-	gens["InstantAccessDurationMinutes"] = gen.PtrOf(gen.Int())
-	gens["OriginalVersion"] = gen.AlphaString()
-	gens["TimeCreated"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForRestorePointCollectionsRestorePoint_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForRestorePointCollectionsRestorePoint_Spec(gens map[string]gopter.Gen) {
-	gens["ExcludeDisks"] = gen.SliceOf(ApiEntityReferenceGenerator())
-	gens["OperatorSpec"] = gen.PtrOf(RestorePointCollectionsRestorePointOperatorSpecGenerator())
-	gens["SourceMetadata"] = gen.PtrOf(RestorePointSourceMetadataGenerator())
-	gens["SourceRestorePoint"] = gen.PtrOf(ApiEntityReferenceGenerator())
 }
 
 func Test_RestorePointEncryption_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -857,29 +698,23 @@ func Test_RestorePointEncryption_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RestorePointEncryption via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRestorePointEncryption, RestorePointEncryptionGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRestorePointEncryption)
 }
 
 // RunJSONSerializationTestForRestorePointEncryption runs a test to see if a specific instance of RestorePointEncryption round trips to JSON and back losslessly
-func RunJSONSerializationTestForRestorePointEncryption(subject RestorePointEncryption) string {
+func RunJSONSerializationTestForRestorePointEncryption(t *rapid.T) {
+	subject := RestorePointEncryptionGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RestorePointEncryption
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -888,46 +723,31 @@ func RunJSONSerializationTestForRestorePointEncryption(subject RestorePointEncry
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RestorePointEncryption instances for property testing - lazily instantiated by
 // RestorePointEncryptionGenerator()
-var restorePointEncryptionGenerator gopter.Gen
+var restorePointEncryptionGenerator *rapid.Generator[RestorePointEncryption]
 
 // RestorePointEncryptionGenerator returns a generator of RestorePointEncryption instances for property testing.
-// We first initialize restorePointEncryptionGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func RestorePointEncryptionGenerator() gopter.Gen {
+func RestorePointEncryptionGenerator() *rapid.Generator[RestorePointEncryption] {
 	if restorePointEncryptionGenerator != nil {
 		return restorePointEncryptionGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRestorePointEncryption(generators)
-	restorePointEncryptionGenerator = gen.Struct(reflect.TypeOf(RestorePointEncryption{}), generators)
+	diskEncryptionSet := rapid.Ptr(SubResourceGenerator(), true)
+	typeVar := rapid.Ptr(rapid.String(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRestorePointEncryption(generators)
-	AddRelatedPropertyGeneratorsForRestorePointEncryption(generators)
-	restorePointEncryptionGenerator = gen.Struct(reflect.TypeOf(RestorePointEncryption{}), generators)
+	restorePointEncryptionGenerator = rapid.Custom(func(t *rapid.T) RestorePointEncryption {
+		var result RestorePointEncryption
+		result.DiskEncryptionSet = diskEncryptionSet.Draw(t, "DiskEncryptionSet")
+		result.Type = typeVar.Draw(t, "Type")
+		return result
+	})
 
 	return restorePointEncryptionGenerator
-}
-
-// AddIndependentPropertyGeneratorsForRestorePointEncryption is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRestorePointEncryption(gens map[string]gopter.Gen) {
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForRestorePointEncryption is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForRestorePointEncryption(gens map[string]gopter.Gen) {
-	gens["DiskEncryptionSet"] = gen.PtrOf(SubResourceGenerator())
 }
 
 func Test_RestorePointEncryption_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -937,29 +757,23 @@ func Test_RestorePointEncryption_STATUS_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RestorePointEncryption_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRestorePointEncryption_STATUS, RestorePointEncryption_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRestorePointEncryption_STATUS)
 }
 
 // RunJSONSerializationTestForRestorePointEncryption_STATUS runs a test to see if a specific instance of RestorePointEncryption_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForRestorePointEncryption_STATUS(subject RestorePointEncryption_STATUS) string {
+func RunJSONSerializationTestForRestorePointEncryption_STATUS(t *rapid.T) {
+	subject := RestorePointEncryption_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RestorePointEncryption_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -968,46 +782,31 @@ func RunJSONSerializationTestForRestorePointEncryption_STATUS(subject RestorePoi
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RestorePointEncryption_STATUS instances for property testing - lazily instantiated by
 // RestorePointEncryption_STATUSGenerator()
-var restorePointEncryption_STATUSGenerator gopter.Gen
+var restorePointEncryption_STATUSGenerator *rapid.Generator[RestorePointEncryption_STATUS]
 
 // RestorePointEncryption_STATUSGenerator returns a generator of RestorePointEncryption_STATUS instances for property testing.
-// We first initialize restorePointEncryption_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func RestorePointEncryption_STATUSGenerator() gopter.Gen {
+func RestorePointEncryption_STATUSGenerator() *rapid.Generator[RestorePointEncryption_STATUS] {
 	if restorePointEncryption_STATUSGenerator != nil {
 		return restorePointEncryption_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRestorePointEncryption_STATUS(generators)
-	restorePointEncryption_STATUSGenerator = gen.Struct(reflect.TypeOf(RestorePointEncryption_STATUS{}), generators)
+	diskEncryptionSet := rapid.Ptr(SubResource_STATUSGenerator(), true)
+	typeVar := rapid.Ptr(rapid.String(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRestorePointEncryption_STATUS(generators)
-	AddRelatedPropertyGeneratorsForRestorePointEncryption_STATUS(generators)
-	restorePointEncryption_STATUSGenerator = gen.Struct(reflect.TypeOf(RestorePointEncryption_STATUS{}), generators)
+	restorePointEncryption_STATUSGenerator = rapid.Custom(func(t *rapid.T) RestorePointEncryption_STATUS {
+		var result RestorePointEncryption_STATUS
+		result.DiskEncryptionSet = diskEncryptionSet.Draw(t, "DiskEncryptionSet")
+		result.Type = typeVar.Draw(t, "Type")
+		return result
+	})
 
 	return restorePointEncryption_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForRestorePointEncryption_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRestorePointEncryption_STATUS(gens map[string]gopter.Gen) {
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForRestorePointEncryption_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForRestorePointEncryption_STATUS(gens map[string]gopter.Gen) {
-	gens["DiskEncryptionSet"] = gen.PtrOf(SubResource_STATUSGenerator())
 }
 
 func Test_RestorePointInstanceView_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1017,29 +816,23 @@ func Test_RestorePointInstanceView_STATUS_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RestorePointInstanceView_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRestorePointInstanceView_STATUS, RestorePointInstanceView_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRestorePointInstanceView_STATUS)
 }
 
 // RunJSONSerializationTestForRestorePointInstanceView_STATUS runs a test to see if a specific instance of RestorePointInstanceView_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForRestorePointInstanceView_STATUS(subject RestorePointInstanceView_STATUS) string {
+func RunJSONSerializationTestForRestorePointInstanceView_STATUS(t *rapid.T) {
+	subject := RestorePointInstanceView_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RestorePointInstanceView_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1048,33 +841,31 @@ func RunJSONSerializationTestForRestorePointInstanceView_STATUS(subject RestoreP
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RestorePointInstanceView_STATUS instances for property testing - lazily instantiated by
 // RestorePointInstanceView_STATUSGenerator()
-var restorePointInstanceView_STATUSGenerator gopter.Gen
+var restorePointInstanceView_STATUSGenerator *rapid.Generator[RestorePointInstanceView_STATUS]
 
 // RestorePointInstanceView_STATUSGenerator returns a generator of RestorePointInstanceView_STATUS instances for property testing.
-func RestorePointInstanceView_STATUSGenerator() gopter.Gen {
+func RestorePointInstanceView_STATUSGenerator() *rapid.Generator[RestorePointInstanceView_STATUS] {
 	if restorePointInstanceView_STATUSGenerator != nil {
 		return restorePointInstanceView_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForRestorePointInstanceView_STATUS(generators)
-	restorePointInstanceView_STATUSGenerator = gen.Struct(reflect.TypeOf(RestorePointInstanceView_STATUS{}), generators)
+	diskRestorePoints := rapid.SliceOf(DiskRestorePointInstanceView_STATUSGenerator())
+	statuses := rapid.SliceOf(InstanceViewStatus_STATUSGenerator())
+
+	restorePointInstanceView_STATUSGenerator = rapid.Custom(func(t *rapid.T) RestorePointInstanceView_STATUS {
+		var result RestorePointInstanceView_STATUS
+		result.DiskRestorePoints = diskRestorePoints.Draw(t, "DiskRestorePoints")
+		result.Statuses = statuses.Draw(t, "Statuses")
+		return result
+	})
 
 	return restorePointInstanceView_STATUSGenerator
-}
-
-// AddRelatedPropertyGeneratorsForRestorePointInstanceView_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForRestorePointInstanceView_STATUS(gens map[string]gopter.Gen) {
-	gens["DiskRestorePoints"] = gen.SliceOf(DiskRestorePointInstanceView_STATUSGenerator())
-	gens["Statuses"] = gen.SliceOf(InstanceViewStatus_STATUSGenerator())
 }
 
 func Test_RestorePointSourceMetadata_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1084,29 +875,23 @@ func Test_RestorePointSourceMetadata_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RestorePointSourceMetadata via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRestorePointSourceMetadata, RestorePointSourceMetadataGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRestorePointSourceMetadata)
 }
 
 // RunJSONSerializationTestForRestorePointSourceMetadata runs a test to see if a specific instance of RestorePointSourceMetadata round trips to JSON and back losslessly
-func RunJSONSerializationTestForRestorePointSourceMetadata(subject RestorePointSourceMetadata) string {
+func RunJSONSerializationTestForRestorePointSourceMetadata(t *rapid.T) {
+	subject := RestorePointSourceMetadataGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RestorePointSourceMetadata
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1115,32 +900,29 @@ func RunJSONSerializationTestForRestorePointSourceMetadata(subject RestorePointS
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RestorePointSourceMetadata instances for property testing - lazily instantiated by
 // RestorePointSourceMetadataGenerator()
-var restorePointSourceMetadataGenerator gopter.Gen
+var restorePointSourceMetadataGenerator *rapid.Generator[RestorePointSourceMetadata]
 
 // RestorePointSourceMetadataGenerator returns a generator of RestorePointSourceMetadata instances for property testing.
-func RestorePointSourceMetadataGenerator() gopter.Gen {
+func RestorePointSourceMetadataGenerator() *rapid.Generator[RestorePointSourceMetadata] {
 	if restorePointSourceMetadataGenerator != nil {
 		return restorePointSourceMetadataGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForRestorePointSourceMetadata(generators)
-	restorePointSourceMetadataGenerator = gen.Struct(reflect.TypeOf(RestorePointSourceMetadata{}), generators)
+	storageProfile := rapid.Ptr(RestorePointSourceVMStorageProfileGenerator(), true)
+
+	restorePointSourceMetadataGenerator = rapid.Custom(func(t *rapid.T) RestorePointSourceMetadata {
+		var result RestorePointSourceMetadata
+		result.StorageProfile = storageProfile.Draw(t, "StorageProfile")
+		return result
+	})
 
 	return restorePointSourceMetadataGenerator
-}
-
-// AddRelatedPropertyGeneratorsForRestorePointSourceMetadata is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForRestorePointSourceMetadata(gens map[string]gopter.Gen) {
-	gens["StorageProfile"] = gen.PtrOf(RestorePointSourceVMStorageProfileGenerator())
 }
 
 func Test_RestorePointSourceMetadata_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1150,29 +932,23 @@ func Test_RestorePointSourceMetadata_STATUS_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RestorePointSourceMetadata_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRestorePointSourceMetadata_STATUS, RestorePointSourceMetadata_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRestorePointSourceMetadata_STATUS)
 }
 
 // RunJSONSerializationTestForRestorePointSourceMetadata_STATUS runs a test to see if a specific instance of RestorePointSourceMetadata_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForRestorePointSourceMetadata_STATUS(subject RestorePointSourceMetadata_STATUS) string {
+func RunJSONSerializationTestForRestorePointSourceMetadata_STATUS(t *rapid.T) {
+	subject := RestorePointSourceMetadata_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RestorePointSourceMetadata_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1181,54 +957,43 @@ func RunJSONSerializationTestForRestorePointSourceMetadata_STATUS(subject Restor
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RestorePointSourceMetadata_STATUS instances for property testing - lazily instantiated by
 // RestorePointSourceMetadata_STATUSGenerator()
-var restorePointSourceMetadata_STATUSGenerator gopter.Gen
+var restorePointSourceMetadata_STATUSGenerator *rapid.Generator[RestorePointSourceMetadata_STATUS]
 
 // RestorePointSourceMetadata_STATUSGenerator returns a generator of RestorePointSourceMetadata_STATUS instances for property testing.
-// We first initialize restorePointSourceMetadata_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func RestorePointSourceMetadata_STATUSGenerator() gopter.Gen {
+func RestorePointSourceMetadata_STATUSGenerator() *rapid.Generator[RestorePointSourceMetadata_STATUS] {
 	if restorePointSourceMetadata_STATUSGenerator != nil {
 		return restorePointSourceMetadata_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRestorePointSourceMetadata_STATUS(generators)
-	restorePointSourceMetadata_STATUSGenerator = gen.Struct(reflect.TypeOf(RestorePointSourceMetadata_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	diagnosticsProfile := rapid.Ptr(DiagnosticsProfile_STATUSGenerator(), true)
+	hardwareProfile := rapid.Ptr(HardwareProfile_STATUSGenerator(), true)
+	osProfile := rapid.Ptr(OSProfile_STATUSGenerator(), true)
+	securityProfile := rapid.Ptr(SecurityProfile_STATUSGenerator(), true)
+	storageProfile := rapid.Ptr(RestorePointSourceVMStorageProfile_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRestorePointSourceMetadata_STATUS(generators)
-	AddRelatedPropertyGeneratorsForRestorePointSourceMetadata_STATUS(generators)
-	restorePointSourceMetadata_STATUSGenerator = gen.Struct(reflect.TypeOf(RestorePointSourceMetadata_STATUS{}), generators)
+	restorePointSourceMetadata_STATUSGenerator = rapid.Custom(func(t *rapid.T) RestorePointSourceMetadata_STATUS {
+		var result RestorePointSourceMetadata_STATUS
+		result.DiagnosticsProfile = diagnosticsProfile.Draw(t, "DiagnosticsProfile")
+		result.HardwareProfile = hardwareProfile.Draw(t, "HardwareProfile")
+		result.HyperVGeneration = ptrString.Draw(t, "HyperVGeneration")
+		result.LicenseType = ptrString.Draw(t, "LicenseType")
+		result.Location = ptrString.Draw(t, "Location")
+		result.OsProfile = osProfile.Draw(t, "OsProfile")
+		result.SecurityProfile = securityProfile.Draw(t, "SecurityProfile")
+		result.StorageProfile = storageProfile.Draw(t, "StorageProfile")
+		result.UserData = ptrString.Draw(t, "UserData")
+		result.VmId = ptrString.Draw(t, "VmId")
+		return result
+	})
 
 	return restorePointSourceMetadata_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForRestorePointSourceMetadata_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRestorePointSourceMetadata_STATUS(gens map[string]gopter.Gen) {
-	gens["HyperVGeneration"] = gen.PtrOf(gen.AlphaString())
-	gens["LicenseType"] = gen.PtrOf(gen.AlphaString())
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["UserData"] = gen.PtrOf(gen.AlphaString())
-	gens["VmId"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForRestorePointSourceMetadata_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForRestorePointSourceMetadata_STATUS(gens map[string]gopter.Gen) {
-	gens["DiagnosticsProfile"] = gen.PtrOf(DiagnosticsProfile_STATUSGenerator())
-	gens["HardwareProfile"] = gen.PtrOf(HardwareProfile_STATUSGenerator())
-	gens["OsProfile"] = gen.PtrOf(OSProfile_STATUSGenerator())
-	gens["SecurityProfile"] = gen.PtrOf(SecurityProfile_STATUSGenerator())
-	gens["StorageProfile"] = gen.PtrOf(RestorePointSourceVMStorageProfile_STATUSGenerator())
 }
 
 func Test_RestorePointSourceVMDataDisk_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1238,29 +1003,23 @@ func Test_RestorePointSourceVMDataDisk_WhenSerializedToJson_DeserializesAsEqual(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RestorePointSourceVMDataDisk via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRestorePointSourceVMDataDisk, RestorePointSourceVMDataDiskGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRestorePointSourceVMDataDisk)
 }
 
 // RunJSONSerializationTestForRestorePointSourceVMDataDisk runs a test to see if a specific instance of RestorePointSourceVMDataDisk round trips to JSON and back losslessly
-func RunJSONSerializationTestForRestorePointSourceVMDataDisk(subject RestorePointSourceVMDataDisk) string {
+func RunJSONSerializationTestForRestorePointSourceVMDataDisk(t *rapid.T) {
+	subject := RestorePointSourceVMDataDiskGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RestorePointSourceVMDataDisk
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1269,33 +1028,31 @@ func RunJSONSerializationTestForRestorePointSourceVMDataDisk(subject RestorePoin
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RestorePointSourceVMDataDisk instances for property testing - lazily instantiated by
 // RestorePointSourceVMDataDiskGenerator()
-var restorePointSourceVMDataDiskGenerator gopter.Gen
+var restorePointSourceVMDataDiskGenerator *rapid.Generator[RestorePointSourceVMDataDisk]
 
 // RestorePointSourceVMDataDiskGenerator returns a generator of RestorePointSourceVMDataDisk instances for property testing.
-func RestorePointSourceVMDataDiskGenerator() gopter.Gen {
+func RestorePointSourceVMDataDiskGenerator() *rapid.Generator[RestorePointSourceVMDataDisk] {
 	if restorePointSourceVMDataDiskGenerator != nil {
 		return restorePointSourceVMDataDiskGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForRestorePointSourceVMDataDisk(generators)
-	restorePointSourceVMDataDiskGenerator = gen.Struct(reflect.TypeOf(RestorePointSourceVMDataDisk{}), generators)
+	diskRestorePoint := rapid.Ptr(DiskRestorePointAttributesGenerator(), true)
+	managedDisk := rapid.Ptr(ManagedDiskParametersGenerator(), true)
+
+	restorePointSourceVMDataDiskGenerator = rapid.Custom(func(t *rapid.T) RestorePointSourceVMDataDisk {
+		var result RestorePointSourceVMDataDisk
+		result.DiskRestorePoint = diskRestorePoint.Draw(t, "DiskRestorePoint")
+		result.ManagedDisk = managedDisk.Draw(t, "ManagedDisk")
+		return result
+	})
 
 	return restorePointSourceVMDataDiskGenerator
-}
-
-// AddRelatedPropertyGeneratorsForRestorePointSourceVMDataDisk is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForRestorePointSourceVMDataDisk(gens map[string]gopter.Gen) {
-	gens["DiskRestorePoint"] = gen.PtrOf(DiskRestorePointAttributesGenerator())
-	gens["ManagedDisk"] = gen.PtrOf(ManagedDiskParametersGenerator())
 }
 
 func Test_RestorePointSourceVMDataDisk_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1305,29 +1062,23 @@ func Test_RestorePointSourceVMDataDisk_STATUS_WhenSerializedToJson_DeserializesA
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RestorePointSourceVMDataDisk_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRestorePointSourceVMDataDisk_STATUS, RestorePointSourceVMDataDisk_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRestorePointSourceVMDataDisk_STATUS)
 }
 
 // RunJSONSerializationTestForRestorePointSourceVMDataDisk_STATUS runs a test to see if a specific instance of RestorePointSourceVMDataDisk_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForRestorePointSourceVMDataDisk_STATUS(subject RestorePointSourceVMDataDisk_STATUS) string {
+func RunJSONSerializationTestForRestorePointSourceVMDataDisk_STATUS(t *rapid.T) {
+	subject := RestorePointSourceVMDataDisk_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RestorePointSourceVMDataDisk_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1336,51 +1087,39 @@ func RunJSONSerializationTestForRestorePointSourceVMDataDisk_STATUS(subject Rest
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RestorePointSourceVMDataDisk_STATUS instances for property testing - lazily instantiated by
 // RestorePointSourceVMDataDisk_STATUSGenerator()
-var restorePointSourceVMDataDisk_STATUSGenerator gopter.Gen
+var restorePointSourceVMDataDisk_STATUSGenerator *rapid.Generator[RestorePointSourceVMDataDisk_STATUS]
 
 // RestorePointSourceVMDataDisk_STATUSGenerator returns a generator of RestorePointSourceVMDataDisk_STATUS instances for property testing.
-// We first initialize restorePointSourceVMDataDisk_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func RestorePointSourceVMDataDisk_STATUSGenerator() gopter.Gen {
+func RestorePointSourceVMDataDisk_STATUSGenerator() *rapid.Generator[RestorePointSourceVMDataDisk_STATUS] {
 	if restorePointSourceVMDataDisk_STATUSGenerator != nil {
 		return restorePointSourceVMDataDisk_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRestorePointSourceVMDataDisk_STATUS(generators)
-	restorePointSourceVMDataDisk_STATUSGenerator = gen.Struct(reflect.TypeOf(RestorePointSourceVMDataDisk_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+	diskRestorePoint := rapid.Ptr(DiskRestorePointAttributes_STATUSGenerator(), true)
+	managedDisk := rapid.Ptr(ManagedDiskParameters_STATUSGenerator(), true)
+	writeAcceleratorEnabled := rapid.Ptr(rapid.Bool(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRestorePointSourceVMDataDisk_STATUS(generators)
-	AddRelatedPropertyGeneratorsForRestorePointSourceVMDataDisk_STATUS(generators)
-	restorePointSourceVMDataDisk_STATUSGenerator = gen.Struct(reflect.TypeOf(RestorePointSourceVMDataDisk_STATUS{}), generators)
+	restorePointSourceVMDataDisk_STATUSGenerator = rapid.Custom(func(t *rapid.T) RestorePointSourceVMDataDisk_STATUS {
+		var result RestorePointSourceVMDataDisk_STATUS
+		result.Caching = ptrString.Draw(t, "Caching")
+		result.DiskRestorePoint = diskRestorePoint.Draw(t, "DiskRestorePoint")
+		result.DiskSizeGB = ptrInt.Draw(t, "DiskSizeGB")
+		result.Lun = ptrInt.Draw(t, "Lun")
+		result.ManagedDisk = managedDisk.Draw(t, "ManagedDisk")
+		result.Name = ptrString.Draw(t, "Name")
+		result.WriteAcceleratorEnabled = writeAcceleratorEnabled.Draw(t, "WriteAcceleratorEnabled")
+		return result
+	})
 
 	return restorePointSourceVMDataDisk_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForRestorePointSourceVMDataDisk_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRestorePointSourceVMDataDisk_STATUS(gens map[string]gopter.Gen) {
-	gens["Caching"] = gen.PtrOf(gen.AlphaString())
-	gens["DiskSizeGB"] = gen.PtrOf(gen.Int())
-	gens["Lun"] = gen.PtrOf(gen.Int())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["WriteAcceleratorEnabled"] = gen.PtrOf(gen.Bool())
-}
-
-// AddRelatedPropertyGeneratorsForRestorePointSourceVMDataDisk_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForRestorePointSourceVMDataDisk_STATUS(gens map[string]gopter.Gen) {
-	gens["DiskRestorePoint"] = gen.PtrOf(DiskRestorePointAttributes_STATUSGenerator())
-	gens["ManagedDisk"] = gen.PtrOf(ManagedDiskParameters_STATUSGenerator())
 }
 
 func Test_RestorePointSourceVMOSDisk_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1390,29 +1129,23 @@ func Test_RestorePointSourceVMOSDisk_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RestorePointSourceVMOSDisk via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRestorePointSourceVMOSDisk, RestorePointSourceVMOSDiskGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRestorePointSourceVMOSDisk)
 }
 
 // RunJSONSerializationTestForRestorePointSourceVMOSDisk runs a test to see if a specific instance of RestorePointSourceVMOSDisk round trips to JSON and back losslessly
-func RunJSONSerializationTestForRestorePointSourceVMOSDisk(subject RestorePointSourceVMOSDisk) string {
+func RunJSONSerializationTestForRestorePointSourceVMOSDisk(t *rapid.T) {
+	subject := RestorePointSourceVMOSDiskGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RestorePointSourceVMOSDisk
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1421,33 +1154,31 @@ func RunJSONSerializationTestForRestorePointSourceVMOSDisk(subject RestorePointS
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RestorePointSourceVMOSDisk instances for property testing - lazily instantiated by
 // RestorePointSourceVMOSDiskGenerator()
-var restorePointSourceVMOSDiskGenerator gopter.Gen
+var restorePointSourceVMOSDiskGenerator *rapid.Generator[RestorePointSourceVMOSDisk]
 
 // RestorePointSourceVMOSDiskGenerator returns a generator of RestorePointSourceVMOSDisk instances for property testing.
-func RestorePointSourceVMOSDiskGenerator() gopter.Gen {
+func RestorePointSourceVMOSDiskGenerator() *rapid.Generator[RestorePointSourceVMOSDisk] {
 	if restorePointSourceVMOSDiskGenerator != nil {
 		return restorePointSourceVMOSDiskGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForRestorePointSourceVMOSDisk(generators)
-	restorePointSourceVMOSDiskGenerator = gen.Struct(reflect.TypeOf(RestorePointSourceVMOSDisk{}), generators)
+	diskRestorePoint := rapid.Ptr(DiskRestorePointAttributesGenerator(), true)
+	managedDisk := rapid.Ptr(ManagedDiskParametersGenerator(), true)
+
+	restorePointSourceVMOSDiskGenerator = rapid.Custom(func(t *rapid.T) RestorePointSourceVMOSDisk {
+		var result RestorePointSourceVMOSDisk
+		result.DiskRestorePoint = diskRestorePoint.Draw(t, "DiskRestorePoint")
+		result.ManagedDisk = managedDisk.Draw(t, "ManagedDisk")
+		return result
+	})
 
 	return restorePointSourceVMOSDiskGenerator
-}
-
-// AddRelatedPropertyGeneratorsForRestorePointSourceVMOSDisk is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForRestorePointSourceVMOSDisk(gens map[string]gopter.Gen) {
-	gens["DiskRestorePoint"] = gen.PtrOf(DiskRestorePointAttributesGenerator())
-	gens["ManagedDisk"] = gen.PtrOf(ManagedDiskParametersGenerator())
 }
 
 func Test_RestorePointSourceVMOSDisk_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1457,29 +1188,23 @@ func Test_RestorePointSourceVMOSDisk_STATUS_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RestorePointSourceVMOSDisk_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRestorePointSourceVMOSDisk_STATUS, RestorePointSourceVMOSDisk_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRestorePointSourceVMOSDisk_STATUS)
 }
 
 // RunJSONSerializationTestForRestorePointSourceVMOSDisk_STATUS runs a test to see if a specific instance of RestorePointSourceVMOSDisk_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForRestorePointSourceVMOSDisk_STATUS(subject RestorePointSourceVMOSDisk_STATUS) string {
+func RunJSONSerializationTestForRestorePointSourceVMOSDisk_STATUS(t *rapid.T) {
+	subject := RestorePointSourceVMOSDisk_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RestorePointSourceVMOSDisk_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1488,52 +1213,41 @@ func RunJSONSerializationTestForRestorePointSourceVMOSDisk_STATUS(subject Restor
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RestorePointSourceVMOSDisk_STATUS instances for property testing - lazily instantiated by
 // RestorePointSourceVMOSDisk_STATUSGenerator()
-var restorePointSourceVMOSDisk_STATUSGenerator gopter.Gen
+var restorePointSourceVMOSDisk_STATUSGenerator *rapid.Generator[RestorePointSourceVMOSDisk_STATUS]
 
 // RestorePointSourceVMOSDisk_STATUSGenerator returns a generator of RestorePointSourceVMOSDisk_STATUS instances for property testing.
-// We first initialize restorePointSourceVMOSDisk_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func RestorePointSourceVMOSDisk_STATUSGenerator() gopter.Gen {
+func RestorePointSourceVMOSDisk_STATUSGenerator() *rapid.Generator[RestorePointSourceVMOSDisk_STATUS] {
 	if restorePointSourceVMOSDisk_STATUSGenerator != nil {
 		return restorePointSourceVMOSDisk_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRestorePointSourceVMOSDisk_STATUS(generators)
-	restorePointSourceVMOSDisk_STATUSGenerator = gen.Struct(reflect.TypeOf(RestorePointSourceVMOSDisk_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	diskRestorePoint := rapid.Ptr(DiskRestorePointAttributes_STATUSGenerator(), true)
+	diskSizeGB := rapid.Ptr(rapid.Int(), true)
+	encryptionSettings := rapid.Ptr(DiskEncryptionSettings_STATUSGenerator(), true)
+	managedDisk := rapid.Ptr(ManagedDiskParameters_STATUSGenerator(), true)
+	writeAcceleratorEnabled := rapid.Ptr(rapid.Bool(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRestorePointSourceVMOSDisk_STATUS(generators)
-	AddRelatedPropertyGeneratorsForRestorePointSourceVMOSDisk_STATUS(generators)
-	restorePointSourceVMOSDisk_STATUSGenerator = gen.Struct(reflect.TypeOf(RestorePointSourceVMOSDisk_STATUS{}), generators)
+	restorePointSourceVMOSDisk_STATUSGenerator = rapid.Custom(func(t *rapid.T) RestorePointSourceVMOSDisk_STATUS {
+		var result RestorePointSourceVMOSDisk_STATUS
+		result.Caching = ptrString.Draw(t, "Caching")
+		result.DiskRestorePoint = diskRestorePoint.Draw(t, "DiskRestorePoint")
+		result.DiskSizeGB = diskSizeGB.Draw(t, "DiskSizeGB")
+		result.EncryptionSettings = encryptionSettings.Draw(t, "EncryptionSettings")
+		result.ManagedDisk = managedDisk.Draw(t, "ManagedDisk")
+		result.Name = ptrString.Draw(t, "Name")
+		result.OsType = ptrString.Draw(t, "OsType")
+		result.WriteAcceleratorEnabled = writeAcceleratorEnabled.Draw(t, "WriteAcceleratorEnabled")
+		return result
+	})
 
 	return restorePointSourceVMOSDisk_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForRestorePointSourceVMOSDisk_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRestorePointSourceVMOSDisk_STATUS(gens map[string]gopter.Gen) {
-	gens["Caching"] = gen.PtrOf(gen.AlphaString())
-	gens["DiskSizeGB"] = gen.PtrOf(gen.Int())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["OsType"] = gen.PtrOf(gen.AlphaString())
-	gens["WriteAcceleratorEnabled"] = gen.PtrOf(gen.Bool())
-}
-
-// AddRelatedPropertyGeneratorsForRestorePointSourceVMOSDisk_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForRestorePointSourceVMOSDisk_STATUS(gens map[string]gopter.Gen) {
-	gens["DiskRestorePoint"] = gen.PtrOf(DiskRestorePointAttributes_STATUSGenerator())
-	gens["EncryptionSettings"] = gen.PtrOf(DiskEncryptionSettings_STATUSGenerator())
-	gens["ManagedDisk"] = gen.PtrOf(ManagedDiskParameters_STATUSGenerator())
 }
 
 func Test_RestorePointSourceVMStorageProfile_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1543,29 +1257,23 @@ func Test_RestorePointSourceVMStorageProfile_WhenSerializedToJson_DeserializesAs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RestorePointSourceVMStorageProfile via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRestorePointSourceVMStorageProfile, RestorePointSourceVMStorageProfileGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRestorePointSourceVMStorageProfile)
 }
 
 // RunJSONSerializationTestForRestorePointSourceVMStorageProfile runs a test to see if a specific instance of RestorePointSourceVMStorageProfile round trips to JSON and back losslessly
-func RunJSONSerializationTestForRestorePointSourceVMStorageProfile(subject RestorePointSourceVMStorageProfile) string {
+func RunJSONSerializationTestForRestorePointSourceVMStorageProfile(t *rapid.T) {
+	subject := RestorePointSourceVMStorageProfileGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RestorePointSourceVMStorageProfile
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1574,33 +1282,31 @@ func RunJSONSerializationTestForRestorePointSourceVMStorageProfile(subject Resto
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RestorePointSourceVMStorageProfile instances for property testing - lazily instantiated by
 // RestorePointSourceVMStorageProfileGenerator()
-var restorePointSourceVMStorageProfileGenerator gopter.Gen
+var restorePointSourceVMStorageProfileGenerator *rapid.Generator[RestorePointSourceVMStorageProfile]
 
 // RestorePointSourceVMStorageProfileGenerator returns a generator of RestorePointSourceVMStorageProfile instances for property testing.
-func RestorePointSourceVMStorageProfileGenerator() gopter.Gen {
+func RestorePointSourceVMStorageProfileGenerator() *rapid.Generator[RestorePointSourceVMStorageProfile] {
 	if restorePointSourceVMStorageProfileGenerator != nil {
 		return restorePointSourceVMStorageProfileGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForRestorePointSourceVMStorageProfile(generators)
-	restorePointSourceVMStorageProfileGenerator = gen.Struct(reflect.TypeOf(RestorePointSourceVMStorageProfile{}), generators)
+	dataDisks := rapid.SliceOf(RestorePointSourceVMDataDiskGenerator())
+	osDisk := rapid.Ptr(RestorePointSourceVMOSDiskGenerator(), true)
+
+	restorePointSourceVMStorageProfileGenerator = rapid.Custom(func(t *rapid.T) RestorePointSourceVMStorageProfile {
+		var result RestorePointSourceVMStorageProfile
+		result.DataDisks = dataDisks.Draw(t, "DataDisks")
+		result.OsDisk = osDisk.Draw(t, "OsDisk")
+		return result
+	})
 
 	return restorePointSourceVMStorageProfileGenerator
-}
-
-// AddRelatedPropertyGeneratorsForRestorePointSourceVMStorageProfile is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForRestorePointSourceVMStorageProfile(gens map[string]gopter.Gen) {
-	gens["DataDisks"] = gen.SliceOf(RestorePointSourceVMDataDiskGenerator())
-	gens["OsDisk"] = gen.PtrOf(RestorePointSourceVMOSDiskGenerator())
 }
 
 func Test_RestorePointSourceVMStorageProfile_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1610,29 +1316,23 @@ func Test_RestorePointSourceVMStorageProfile_STATUS_WhenSerializedToJson_Deseria
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RestorePointSourceVMStorageProfile_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRestorePointSourceVMStorageProfile_STATUS, RestorePointSourceVMStorageProfile_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRestorePointSourceVMStorageProfile_STATUS)
 }
 
 // RunJSONSerializationTestForRestorePointSourceVMStorageProfile_STATUS runs a test to see if a specific instance of RestorePointSourceVMStorageProfile_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForRestorePointSourceVMStorageProfile_STATUS(subject RestorePointSourceVMStorageProfile_STATUS) string {
+func RunJSONSerializationTestForRestorePointSourceVMStorageProfile_STATUS(t *rapid.T) {
+	subject := RestorePointSourceVMStorageProfile_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RestorePointSourceVMStorageProfile_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1641,45 +1341,31 @@ func RunJSONSerializationTestForRestorePointSourceVMStorageProfile_STATUS(subjec
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RestorePointSourceVMStorageProfile_STATUS instances for property testing - lazily instantiated by
 // RestorePointSourceVMStorageProfile_STATUSGenerator()
-var restorePointSourceVMStorageProfile_STATUSGenerator gopter.Gen
+var restorePointSourceVMStorageProfile_STATUSGenerator *rapid.Generator[RestorePointSourceVMStorageProfile_STATUS]
 
 // RestorePointSourceVMStorageProfile_STATUSGenerator returns a generator of RestorePointSourceVMStorageProfile_STATUS instances for property testing.
-// We first initialize restorePointSourceVMStorageProfile_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func RestorePointSourceVMStorageProfile_STATUSGenerator() gopter.Gen {
+func RestorePointSourceVMStorageProfile_STATUSGenerator() *rapid.Generator[RestorePointSourceVMStorageProfile_STATUS] {
 	if restorePointSourceVMStorageProfile_STATUSGenerator != nil {
 		return restorePointSourceVMStorageProfile_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRestorePointSourceVMStorageProfile_STATUS(generators)
-	restorePointSourceVMStorageProfile_STATUSGenerator = gen.Struct(reflect.TypeOf(RestorePointSourceVMStorageProfile_STATUS{}), generators)
+	dataDisks := rapid.SliceOf(RestorePointSourceVMDataDisk_STATUSGenerator())
+	diskControllerType := rapid.Ptr(rapid.String(), true)
+	osDisk := rapid.Ptr(RestorePointSourceVMOSDisk_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRestorePointSourceVMStorageProfile_STATUS(generators)
-	AddRelatedPropertyGeneratorsForRestorePointSourceVMStorageProfile_STATUS(generators)
-	restorePointSourceVMStorageProfile_STATUSGenerator = gen.Struct(reflect.TypeOf(RestorePointSourceVMStorageProfile_STATUS{}), generators)
+	restorePointSourceVMStorageProfile_STATUSGenerator = rapid.Custom(func(t *rapid.T) RestorePointSourceVMStorageProfile_STATUS {
+		var result RestorePointSourceVMStorageProfile_STATUS
+		result.DataDisks = dataDisks.Draw(t, "DataDisks")
+		result.DiskControllerType = diskControllerType.Draw(t, "DiskControllerType")
+		result.OsDisk = osDisk.Draw(t, "OsDisk")
+		return result
+	})
 
 	return restorePointSourceVMStorageProfile_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForRestorePointSourceVMStorageProfile_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRestorePointSourceVMStorageProfile_STATUS(gens map[string]gopter.Gen) {
-	gens["DiskControllerType"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForRestorePointSourceVMStorageProfile_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForRestorePointSourceVMStorageProfile_STATUS(gens map[string]gopter.Gen) {
-	gens["DataDisks"] = gen.SliceOf(RestorePointSourceVMDataDisk_STATUSGenerator())
-	gens["OsDisk"] = gen.PtrOf(RestorePointSourceVMOSDisk_STATUSGenerator())
 }

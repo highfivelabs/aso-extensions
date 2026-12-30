@@ -9,44 +9,34 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
-func Test_SystemData_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+func Test_AggregateOperationStatus_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 	t.Parallel()
 
 	if testing.Short() {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SystemData_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSystemData_STATUS, SystemData_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAggregateOperationStatus_STATUS)
 }
 
-// RunJSONSerializationTestForSystemData_STATUS runs a test to see if a specific instance of SystemData_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForSystemData_STATUS(subject SystemData_STATUS) string {
+// RunJSONSerializationTestForAggregateOperationStatus_STATUS runs a test to see if a specific instance of AggregateOperationStatus_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForAggregateOperationStatus_STATUS(t *rapid.T) {
+	subject := AggregateOperationStatus_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
-	var actual SystemData_STATUS
+	var actual AggregateOperationStatus_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,44 +45,276 @@ func RunJSONSerializationTestForSystemData_STATUS(subject SystemData_STATUS) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
+	}
+}
+
+// Generator of AggregateOperationStatus_STATUS instances for property testing - lazily instantiated by
+// AggregateOperationStatus_STATUSGenerator()
+var aggregateOperationStatus_STATUSGenerator *rapid.Generator[AggregateOperationStatus_STATUS]
+
+// AggregateOperationStatus_STATUSGenerator returns a generator of AggregateOperationStatus_STATUS instances for property testing.
+func AggregateOperationStatus_STATUSGenerator() *rapid.Generator[AggregateOperationStatus_STATUS] {
+	if aggregateOperationStatus_STATUSGenerator != nil {
+		return aggregateOperationStatus_STATUSGenerator
 	}
 
-	return ""
+	ptrDependencyStatusSTATUS := rapid.Ptr(DependencyStatus_STATUSGenerator(), true)
+	capabilities := rapid.SliceOf(CapabilityDependencyStatus_STATUSGenerator())
+
+	aggregateOperationStatus_STATUSGenerator = rapid.Custom(func(t *rapid.T) AggregateOperationStatus_STATUS {
+		var result AggregateOperationStatus_STATUS
+		result.Capabilities = capabilities.Draw(t, "Capabilities")
+		result.KubernetesBinding = ptrDependencyStatusSTATUS.Draw(t, "KubernetesBinding")
+		result.RuntimeLink = ptrDependencyStatusSTATUS.Draw(t, "RuntimeLink")
+		result.ServerlessBinding = ptrDependencyStatusSTATUS.Draw(t, "ServerlessBinding")
+		return result
+	})
+
+	return aggregateOperationStatus_STATUSGenerator
+}
+
+func Test_CapabilityDependencyStatus_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForCapabilityDependencyStatus_STATUS)
+}
+
+// RunJSONSerializationTestForCapabilityDependencyStatus_STATUS runs a test to see if a specific instance of CapabilityDependencyStatus_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForCapabilityDependencyStatus_STATUS(t *rapid.T) {
+	subject := CapabilityDependencyStatus_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual CapabilityDependencyStatus_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of CapabilityDependencyStatus_STATUS instances for property testing - lazily instantiated by
+// CapabilityDependencyStatus_STATUSGenerator()
+var capabilityDependencyStatus_STATUSGenerator *rapid.Generator[CapabilityDependencyStatus_STATUS]
+
+// CapabilityDependencyStatus_STATUSGenerator returns a generator of CapabilityDependencyStatus_STATUS instances for property testing.
+func CapabilityDependencyStatus_STATUSGenerator() *rapid.Generator[CapabilityDependencyStatus_STATUS] {
+	if capabilityDependencyStatus_STATUSGenerator != nil {
+		return capabilityDependencyStatus_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	state := rapid.Ptr(rapid.SampledFrom([]DependencyState_STATUS{DependencyState_STATUS_Failed, DependencyState_STATUS_InProgress, DependencyState_STATUS_NotRequested, DependencyState_STATUS_Pending, DependencyState_STATUS_Succeeded}), true)
+
+	capabilityDependencyStatus_STATUSGenerator = rapid.Custom(func(t *rapid.T) CapabilityDependencyStatus_STATUS {
+		var result CapabilityDependencyStatus_STATUS
+		result.Message = ptrString.Draw(t, "Message")
+		result.Name = ptrString.Draw(t, "Name")
+		result.State = state.Draw(t, "State")
+		return result
+	})
+
+	return capabilityDependencyStatus_STATUSGenerator
+}
+
+func Test_DependencyStatus_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForDependencyStatus_STATUS)
+}
+
+// RunJSONSerializationTestForDependencyStatus_STATUS runs a test to see if a specific instance of DependencyStatus_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForDependencyStatus_STATUS(t *rapid.T) {
+	subject := DependencyStatus_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual DependencyStatus_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of DependencyStatus_STATUS instances for property testing - lazily instantiated by
+// DependencyStatus_STATUSGenerator()
+var dependencyStatus_STATUSGenerator *rapid.Generator[DependencyStatus_STATUS]
+
+// DependencyStatus_STATUSGenerator returns a generator of DependencyStatus_STATUS instances for property testing.
+func DependencyStatus_STATUSGenerator() *rapid.Generator[DependencyStatus_STATUS] {
+	if dependencyStatus_STATUSGenerator != nil {
+		return dependencyStatus_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	state := rapid.Ptr(rapid.SampledFrom([]DependencyState_STATUS{DependencyState_STATUS_Failed, DependencyState_STATUS_InProgress, DependencyState_STATUS_NotRequested, DependencyState_STATUS_Pending, DependencyState_STATUS_Succeeded}), true)
+
+	dependencyStatus_STATUSGenerator = rapid.Custom(func(t *rapid.T) DependencyStatus_STATUS {
+		var result DependencyStatus_STATUS
+		result.Message = ptrString.Draw(t, "Message")
+		result.ProviderResourceId = ptrString.Draw(t, "ProviderResourceId")
+		result.State = state.Draw(t, "State")
+		return result
+	})
+
+	return dependencyStatus_STATUSGenerator
+}
+
+func Test_SystemAssignedServiceIdentity_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForSystemAssignedServiceIdentity_STATUS)
+}
+
+// RunJSONSerializationTestForSystemAssignedServiceIdentity_STATUS runs a test to see if a specific instance of SystemAssignedServiceIdentity_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForSystemAssignedServiceIdentity_STATUS(t *rapid.T) {
+	subject := SystemAssignedServiceIdentity_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual SystemAssignedServiceIdentity_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of SystemAssignedServiceIdentity_STATUS instances for property testing - lazily instantiated by
+// SystemAssignedServiceIdentity_STATUSGenerator()
+var systemAssignedServiceIdentity_STATUSGenerator *rapid.Generator[SystemAssignedServiceIdentity_STATUS]
+
+// SystemAssignedServiceIdentity_STATUSGenerator returns a generator of SystemAssignedServiceIdentity_STATUS instances for property testing.
+func SystemAssignedServiceIdentity_STATUSGenerator() *rapid.Generator[SystemAssignedServiceIdentity_STATUS] {
+	if systemAssignedServiceIdentity_STATUSGenerator != nil {
+		return systemAssignedServiceIdentity_STATUSGenerator
+	}
+
+	ptrString := rapid.Ptr(rapid.String(), true)
+	typeVar := rapid.Ptr(rapid.SampledFrom([]SystemAssignedServiceIdentityType_STATUS{SystemAssignedServiceIdentityType_STATUS_None, SystemAssignedServiceIdentityType_STATUS_SystemAssigned}), true)
+
+	systemAssignedServiceIdentity_STATUSGenerator = rapid.Custom(func(t *rapid.T) SystemAssignedServiceIdentity_STATUS {
+		var result SystemAssignedServiceIdentity_STATUS
+		result.PrincipalId = ptrString.Draw(t, "PrincipalId")
+		result.TenantId = ptrString.Draw(t, "TenantId")
+		result.Type = typeVar.Draw(t, "Type")
+		return result
+	})
+
+	return systemAssignedServiceIdentity_STATUSGenerator
+}
+
+func Test_SystemData_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForSystemData_STATUS)
+}
+
+// RunJSONSerializationTestForSystemData_STATUS runs a test to see if a specific instance of SystemData_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForSystemData_STATUS(t *rapid.T) {
+	subject := SystemData_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual SystemData_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
 }
 
 // Generator of SystemData_STATUS instances for property testing - lazily instantiated by SystemData_STATUSGenerator()
-var systemData_STATUSGenerator gopter.Gen
+var systemData_STATUSGenerator *rapid.Generator[SystemData_STATUS]
 
 // SystemData_STATUSGenerator returns a generator of SystemData_STATUS instances for property testing.
-func SystemData_STATUSGenerator() gopter.Gen {
+func SystemData_STATUSGenerator() *rapid.Generator[SystemData_STATUS] {
 	if systemData_STATUSGenerator != nil {
 		return systemData_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSystemData_STATUS(generators)
-	systemData_STATUSGenerator = gen.Struct(reflect.TypeOf(SystemData_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	createdByType := rapid.Ptr(rapid.SampledFrom([]SystemData_CreatedByType_STATUS{SystemData_CreatedByType_STATUS_Application, SystemData_CreatedByType_STATUS_Key, SystemData_CreatedByType_STATUS_ManagedIdentity, SystemData_CreatedByType_STATUS_User}), true)
+	lastModifiedByType := rapid.Ptr(rapid.SampledFrom([]SystemData_LastModifiedByType_STATUS{SystemData_LastModifiedByType_STATUS_Application, SystemData_LastModifiedByType_STATUS_Key, SystemData_LastModifiedByType_STATUS_ManagedIdentity, SystemData_LastModifiedByType_STATUS_User}), true)
+
+	systemData_STATUSGenerator = rapid.Custom(func(t *rapid.T) SystemData_STATUS {
+		var result SystemData_STATUS
+		result.CreatedAt = ptrString.Draw(t, "CreatedAt")
+		result.CreatedBy = ptrString.Draw(t, "CreatedBy")
+		result.CreatedByType = createdByType.Draw(t, "CreatedByType")
+		result.LastModifiedAt = ptrString.Draw(t, "LastModifiedAt")
+		result.LastModifiedBy = ptrString.Draw(t, "LastModifiedBy")
+		result.LastModifiedByType = lastModifiedByType.Draw(t, "LastModifiedByType")
+		return result
+	})
 
 	return systemData_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSystemData_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSystemData_STATUS(gens map[string]gopter.Gen) {
-	gens["CreatedAt"] = gen.PtrOf(gen.AlphaString())
-	gens["CreatedBy"] = gen.PtrOf(gen.AlphaString())
-	gens["CreatedByType"] = gen.PtrOf(gen.OneConstOf(
-		SystemData_CreatedByType_STATUS_Application,
-		SystemData_CreatedByType_STATUS_Key,
-		SystemData_CreatedByType_STATUS_ManagedIdentity,
-		SystemData_CreatedByType_STATUS_User))
-	gens["LastModifiedAt"] = gen.PtrOf(gen.AlphaString())
-	gens["LastModifiedBy"] = gen.PtrOf(gen.AlphaString())
-	gens["LastModifiedByType"] = gen.PtrOf(gen.OneConstOf(
-		SystemData_LastModifiedByType_STATUS_Application,
-		SystemData_LastModifiedByType_STATUS_Key,
-		SystemData_LastModifiedByType_STATUS_ManagedIdentity,
-		SystemData_LastModifiedByType_STATUS_User))
 }
 
 func Test_WorkloadSpaceProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -102,29 +324,23 @@ func Test_WorkloadSpaceProperties_STATUS_WhenSerializedToJson_DeserializesAsEqua
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkloadSpaceProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkloadSpaceProperties_STATUS, WorkloadSpaceProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkloadSpaceProperties_STATUS)
 }
 
 // RunJSONSerializationTestForWorkloadSpaceProperties_STATUS runs a test to see if a specific instance of WorkloadSpaceProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkloadSpaceProperties_STATUS(subject WorkloadSpaceProperties_STATUS) string {
+func RunJSONSerializationTestForWorkloadSpaceProperties_STATUS(t *rapid.T) {
+	subject := WorkloadSpaceProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkloadSpaceProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -133,39 +349,33 @@ func RunJSONSerializationTestForWorkloadSpaceProperties_STATUS(subject WorkloadS
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkloadSpaceProperties_STATUS instances for property testing - lazily instantiated by
 // WorkloadSpaceProperties_STATUSGenerator()
-var workloadSpaceProperties_STATUSGenerator gopter.Gen
+var workloadSpaceProperties_STATUSGenerator *rapid.Generator[WorkloadSpaceProperties_STATUS]
 
 // WorkloadSpaceProperties_STATUSGenerator returns a generator of WorkloadSpaceProperties_STATUS instances for property testing.
-func WorkloadSpaceProperties_STATUSGenerator() gopter.Gen {
+func WorkloadSpaceProperties_STATUSGenerator() *rapid.Generator[WorkloadSpaceProperties_STATUS] {
 	if workloadSpaceProperties_STATUSGenerator != nil {
 		return workloadSpaceProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkloadSpaceProperties_STATUS(generators)
-	workloadSpaceProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkloadSpaceProperties_STATUS{}), generators)
+	operationStatus := rapid.Ptr(AggregateOperationStatus_STATUSGenerator(), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Accepted, ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Deleting, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_Provisioning, ProvisioningState_STATUS_Succeeded, ProvisioningState_STATUS_Updating}), true)
+	state := rapid.Ptr(rapid.SampledFrom([]WorkloadSpaceState_STATUS{WorkloadSpaceState_STATUS_Deleting, WorkloadSpaceState_STATUS_Failed, WorkloadSpaceState_STATUS_PendingConfiguration, WorkloadSpaceState_STATUS_Ready}), true)
+
+	workloadSpaceProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) WorkloadSpaceProperties_STATUS {
+		var result WorkloadSpaceProperties_STATUS
+		result.OperationStatus = operationStatus.Draw(t, "OperationStatus")
+		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
+		result.State = state.Draw(t, "State")
+		return result
+	})
 
 	return workloadSpaceProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkloadSpaceProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkloadSpaceProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		ProvisioningState_STATUS_Accepted,
-		ProvisioningState_STATUS_Canceled,
-		ProvisioningState_STATUS_Deleting,
-		ProvisioningState_STATUS_Failed,
-		ProvisioningState_STATUS_Provisioning,
-		ProvisioningState_STATUS_Succeeded,
-		ProvisioningState_STATUS_Updating))
 }
 
 func Test_WorkloadSpace_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -175,29 +385,23 @@ func Test_WorkloadSpace_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkloadSpace_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkloadSpace_STATUS, WorkloadSpace_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkloadSpace_STATUS)
 }
 
 // RunJSONSerializationTestForWorkloadSpace_STATUS runs a test to see if a specific instance of WorkloadSpace_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkloadSpace_STATUS(subject WorkloadSpace_STATUS) string {
+func RunJSONSerializationTestForWorkloadSpace_STATUS(t *rapid.T) {
+	subject := WorkloadSpace_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkloadSpace_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -206,51 +410,40 @@ func RunJSONSerializationTestForWorkloadSpace_STATUS(subject WorkloadSpace_STATU
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkloadSpace_STATUS instances for property testing - lazily instantiated by
 // WorkloadSpace_STATUSGenerator()
-var workloadSpace_STATUSGenerator gopter.Gen
+var workloadSpace_STATUSGenerator *rapid.Generator[WorkloadSpace_STATUS]
 
 // WorkloadSpace_STATUSGenerator returns a generator of WorkloadSpace_STATUS instances for property testing.
-// We first initialize workloadSpace_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkloadSpace_STATUSGenerator() gopter.Gen {
+func WorkloadSpace_STATUSGenerator() *rapid.Generator[WorkloadSpace_STATUS] {
 	if workloadSpace_STATUSGenerator != nil {
 		return workloadSpace_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkloadSpace_STATUS(generators)
-	workloadSpace_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkloadSpace_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	identity := rapid.Ptr(SystemAssignedServiceIdentity_STATUSGenerator(), true)
+	properties := rapid.Ptr(WorkloadSpaceProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkloadSpace_STATUS(generators)
-	AddRelatedPropertyGeneratorsForWorkloadSpace_STATUS(generators)
-	workloadSpace_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkloadSpace_STATUS{}), generators)
+	workloadSpace_STATUSGenerator = rapid.Custom(func(t *rapid.T) WorkloadSpace_STATUS {
+		var result WorkloadSpace_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Identity = identity.Draw(t, "Identity")
+		result.Location = ptrString.Draw(t, "Location")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Tags = tags.Draw(t, "Tags")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return workloadSpace_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkloadSpace_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkloadSpace_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForWorkloadSpace_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkloadSpace_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(WorkloadSpaceProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }

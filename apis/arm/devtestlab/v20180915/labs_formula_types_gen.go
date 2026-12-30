@@ -687,6 +687,10 @@ type LabsFormula_STATUS struct {
 	// CreationDate: The creation date of the formula.
 	CreationDate *string `json:"creationDate,omitempty"`
 
+	// CredentialState: The configured credential state of the formula. This property does not expose the credential value or
+	// storage mechanism.
+	CredentialState *FormulaCredentialState_STATUS `json:"credentialState,omitempty"`
+
 	// Description: The description of the formula.
 	Description *string `json:"description,omitempty"`
 
@@ -806,6 +810,17 @@ func (formula *LabsFormula_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwn
 		if typedInput.Properties.CreationDate != nil {
 			creationDate := *typedInput.Properties.CreationDate
 			formula.CreationDate = &creationDate
+		}
+	}
+
+	// Set property "CredentialState":
+	// copying flattened property:
+	if typedInput.Properties != nil {
+		if typedInput.Properties.CredentialState != nil {
+			var temp string
+			temp = string(*typedInput.Properties.CredentialState)
+			credentialState := FormulaCredentialState_STATUS(temp)
+			formula.CredentialState = &credentialState
 		}
 	}
 
@@ -932,6 +947,15 @@ func (formula *LabsFormula_STATUS) AssignProperties_From_LabsFormula_STATUS(sour
 	// CreationDate
 	formula.CreationDate = genruntime.ClonePointerToString(source.CreationDate)
 
+	// CredentialState
+	if source.CredentialState != nil {
+		credentialState := *source.CredentialState
+		credentialStateTemp := genruntime.ToEnum(credentialState, formulaCredentialState_STATUS_Values)
+		formula.CredentialState = &credentialStateTemp
+	} else {
+		formula.CredentialState = nil
+	}
+
 	// Description
 	formula.Description = genruntime.ClonePointerToString(source.Description)
 
@@ -1013,6 +1037,14 @@ func (formula *LabsFormula_STATUS) AssignProperties_To_LabsFormula_STATUS(destin
 	// CreationDate
 	destination.CreationDate = genruntime.ClonePointerToString(formula.CreationDate)
 
+	// CredentialState
+	if formula.CredentialState != nil {
+		credentialState := string(*formula.CredentialState)
+		destination.CredentialState = &credentialState
+	} else {
+		destination.CredentialState = nil
+	}
+
 	// Description
 	destination.Description = genruntime.ClonePointerToString(formula.Description)
 
@@ -1085,6 +1117,22 @@ func (formula *LabsFormula_STATUS) AssignProperties_To_LabsFormula_STATUS(destin
 
 	// No error
 	return nil
+}
+
+// The configured credential state of a formula.
+type FormulaCredentialState_STATUS string
+
+const (
+	FormulaCredentialState_STATUS_NotConfigured      = FormulaCredentialState_STATUS("NotConfigured")
+	FormulaCredentialState_STATUS_PasswordConfigured = FormulaCredentialState_STATUS("PasswordConfigured")
+	FormulaCredentialState_STATUS_SshKeyConfigured   = FormulaCredentialState_STATUS("SshKeyConfigured")
+)
+
+// Mapping from string to FormulaCredentialState_STATUS
+var formulaCredentialState_STATUS_Values = map[string]FormulaCredentialState_STATUS{
+	"notconfigured":      FormulaCredentialState_STATUS_NotConfigured,
+	"passwordconfigured": FormulaCredentialState_STATUS_PasswordConfigured,
+	"sshkeyconfigured":   FormulaCredentialState_STATUS_SshKeyConfigured,
 }
 
 // Information about a VM from which a formula is to be created.

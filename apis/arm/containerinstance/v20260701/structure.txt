@@ -201,7 +201,7 @@ ContainerGroupProfile: Resource
 │   │   │   ├── StorageAccountKey: *genruntime.SecretReference
 │   │   │   ├── StorageAccountKeyReference: *string
 │   │   │   ├── StorageAccountName: *string
-│   │   │   └── UserAssignedIdentityClientId: *string
+│   │   │   └── UserManagedIdentityClientId: *string
 │   │   ├── EmptyDir: *v1.JSON
 │   │   ├── GitRepo: *Object (3 properties)
 │   │   │   ├── Directory: *string
@@ -455,7 +455,7 @@ ContainerGroupProfile: Resource
     │   │   ├── ShareName: *string
     │   │   ├── StorageAccountKeyReference: *string
     │   │   ├── StorageAccountName: *string
-    │   │   └── UserAssignedIdentityClientId: *string
+    │   │   └── UserManagedIdentityClientId: *string
     │   ├── EmptyDir: *v1.JSON
     │   ├── GitRepo: *Object (3 properties)
     │   │   ├── Directory: *string
@@ -491,7 +491,7 @@ NGroup: Resource
 │   │   │       │   ├── StorageAccountKey: *genruntime.SecretReference
 │   │   │       │   ├── StorageAccountKeyReference: *string
 │   │   │       │   ├── StorageAccountName: *string
-│   │   │       │   └── UserAssignedIdentityClientId: *string
+│   │   │       │   └── UserManagedIdentityClientId: *string
 │   │   │       └── Name: *string
 │   │   ├── NetworkProfile: *Object (2 properties)
 │   │   │   ├── ApplicationGateway: *Object (2 properties)
@@ -570,7 +570,7 @@ NGroup: Resource
     │   │       │   ├── ShareName: *string
     │   │       │   ├── StorageAccountKeyReference: *string
     │   │       │   ├── StorageAccountName: *string
-    │   │       │   └── UserAssignedIdentityClientId: *string
+    │   │       │   └── UserManagedIdentityClientId: *string
     │   │       └── Name: *string
     │   ├── NetworkProfile: *Object (2 properties)
     │   │   ├── ApplicationGateway: *Object (2 properties)

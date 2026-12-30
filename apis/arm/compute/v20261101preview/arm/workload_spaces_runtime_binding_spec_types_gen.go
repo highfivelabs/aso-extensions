@@ -9,20 +9,12 @@ import (
 )
 
 type WorkloadSpacesRuntimeBinding_Spec struct {
-	// Kind: Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g.
-	// ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this
-	// value.
+	// Kind: The runtime technology, fixed when the binding is created.
 	Kind *RuntimeBindingKind `json:"kind,omitempty"`
-
-	// Location: The geo-location where the resource lives
-	Location *string `json:"location,omitempty"`
-	Name     string  `json:"name,omitempty"`
+	Name string              `json:"name,omitempty"`
 
 	// Properties: The resource-specific properties for this resource.
 	Properties *RuntimeBindingProperties `json:"properties,omitempty"`
-
-	// Tags: Resource tags.
-	Tags map[string]string `json:"tags,omitempty"`
 }
 
 var _ genruntime.ARMResourceSpec = &WorkloadSpacesRuntimeBinding_Spec{}
@@ -172,14 +164,18 @@ type RuntimeNetworkProfile struct {
 }
 
 // The egress ownership mode for a managed runtime.
-// +kubebuilder:validation:Enum={"CustomerManaged"}
+// +kubebuilder:validation:Enum={"CustomerManaged","ServiceManaged"}
 type EgressMode string
 
-const EgressMode_CustomerManaged = EgressMode("CustomerManaged")
+const (
+	EgressMode_CustomerManaged = EgressMode("CustomerManaged")
+	EgressMode_ServiceManaged  = EgressMode("ServiceManaged")
+)
 
 // Mapping from string to EgressMode
 var egressMode_Values = map[string]EgressMode{
 	"customermanaged": EgressMode_CustomerManaged,
+	"servicemanaged":  EgressMode_ServiceManaged,
 }
 
 type ExecutionIdentity struct {

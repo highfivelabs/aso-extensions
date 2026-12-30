@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/containerservice/v20250902preview/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_CommonUserAssignedIdentity_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of CommonUserAssignedIdentity_STATUS can be assigned to storage and back losslessly
 func Test_CommonUserAssignedIdentity_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,44 +22,34 @@ func Test_CommonUserAssignedIdentity_STATUS_WhenPropertiesConverted_RoundTripsWi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from CommonUserAssignedIdentity_STATUS to CommonUserAssignedIdentity_STATUS via AssignProperties_To_CommonUserAssignedIdentity_STATUS & AssignProperties_From_CommonUserAssignedIdentity_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForCommonUserAssignedIdentity_STATUS, CommonUserAssignedIdentity_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := CommonUserAssignedIdentity_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForCommonUserAssignedIdentity_STATUS tests if a specific instance of CommonUserAssignedIdentity_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForCommonUserAssignedIdentity_STATUS(subject CommonUserAssignedIdentity_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.CommonUserAssignedIdentity_STATUS
+		err := copied.AssignProperties_To_CommonUserAssignedIdentity_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.CommonUserAssignedIdentity_STATUS
-	err := copied.AssignProperties_To_CommonUserAssignedIdentity_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual CommonUserAssignedIdentity_STATUS
+		err = actual.AssignProperties_From_CommonUserAssignedIdentity_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual CommonUserAssignedIdentity_STATUS
-	err = actual.AssignProperties_From_CommonUserAssignedIdentity_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_CommonUserAssignedIdentity_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -72,29 +59,23 @@ func Test_CommonUserAssignedIdentity_STATUS_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of CommonUserAssignedIdentity_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForCommonUserAssignedIdentity_STATUS, CommonUserAssignedIdentity_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForCommonUserAssignedIdentity_STATUS)
 }
 
 // RunJSONSerializationTestForCommonUserAssignedIdentity_STATUS runs a test to see if a specific instance of CommonUserAssignedIdentity_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForCommonUserAssignedIdentity_STATUS(subject CommonUserAssignedIdentity_STATUS) string {
+func RunJSONSerializationTestForCommonUserAssignedIdentity_STATUS(t *rapid.T) {
+	subject := CommonUserAssignedIdentity_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual CommonUserAssignedIdentity_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -103,35 +84,33 @@ func RunJSONSerializationTestForCommonUserAssignedIdentity_STATUS(subject Common
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of CommonUserAssignedIdentity_STATUS instances for property testing - lazily instantiated by
 // CommonUserAssignedIdentity_STATUSGenerator()
-var commonUserAssignedIdentity_STATUSGenerator gopter.Gen
+var commonUserAssignedIdentity_STATUSGenerator *rapid.Generator[CommonUserAssignedIdentity_STATUS]
 
 // CommonUserAssignedIdentity_STATUSGenerator returns a generator of CommonUserAssignedIdentity_STATUS instances for property testing.
-func CommonUserAssignedIdentity_STATUSGenerator() gopter.Gen {
+func CommonUserAssignedIdentity_STATUSGenerator() *rapid.Generator[CommonUserAssignedIdentity_STATUS] {
 	if commonUserAssignedIdentity_STATUSGenerator != nil {
 		return commonUserAssignedIdentity_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForCommonUserAssignedIdentity_STATUS(generators)
-	commonUserAssignedIdentity_STATUSGenerator = gen.Struct(reflect.TypeOf(CommonUserAssignedIdentity_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	commonUserAssignedIdentity_STATUSGenerator = rapid.Custom(func(t *rapid.T) CommonUserAssignedIdentity_STATUS {
+		var result CommonUserAssignedIdentity_STATUS
+		result.ClientId = ptrString.Draw(t, "ClientId")
+		result.PrincipalId = ptrString.Draw(t, "PrincipalId")
+		return result
+	})
 
 	return commonUserAssignedIdentity_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForCommonUserAssignedIdentity_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForCommonUserAssignedIdentity_STATUS(gens map[string]gopter.Gen) {
-	gens["ClientId"] = gen.PtrOf(gen.AlphaString())
-	gens["PrincipalId"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_NodeCustomization_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of NodeCustomization round trips to the hub storage version and back losslessly
 func Test_NodeCustomization_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -139,47 +118,37 @@ func Test_NodeCustomization_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from NodeCustomization to hub returns original",
-		prop.ForAll(RunResourceConversionTestForNodeCustomization, NodeCustomizationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := NodeCustomizationGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.NodeCustomization
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual NodeCustomization
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForNodeCustomization tests if a specific instance of NodeCustomization round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForNodeCustomization(subject NodeCustomization) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.NodeCustomization
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual NodeCustomization
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_NodeCustomization_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of NodeCustomization can be assigned to storage and back losslessly
 func Test_NodeCustomization_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -187,44 +156,34 @@ func Test_NodeCustomization_WhenPropertiesConverted_RoundTripsWithoutLoss(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from NodeCustomization to NodeCustomization via AssignProperties_To_NodeCustomization & AssignProperties_From_NodeCustomization returns original",
-		prop.ForAll(RunPropertyAssignmentTestForNodeCustomization, NodeCustomizationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := NodeCustomizationGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForNodeCustomization tests if a specific instance of NodeCustomization can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForNodeCustomization(subject NodeCustomization) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.NodeCustomization
+		err := copied.AssignProperties_To_NodeCustomization(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.NodeCustomization
-	err := copied.AssignProperties_To_NodeCustomization(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual NodeCustomization
+		err = actual.AssignProperties_From_NodeCustomization(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual NodeCustomization
-	err = actual.AssignProperties_From_NodeCustomization(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_NodeCustomization_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -234,29 +193,23 @@ func Test_NodeCustomization_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of NodeCustomization via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForNodeCustomization, NodeCustomizationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForNodeCustomization)
 }
 
 // RunJSONSerializationTestForNodeCustomization runs a test to see if a specific instance of NodeCustomization round trips to JSON and back losslessly
-func RunJSONSerializationTestForNodeCustomization(subject NodeCustomization) string {
+func RunJSONSerializationTestForNodeCustomization(t *rapid.T) {
+	subject := NodeCustomizationGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual NodeCustomization
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -265,34 +218,33 @@ func RunJSONSerializationTestForNodeCustomization(subject NodeCustomization) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of NodeCustomization instances for property testing - lazily instantiated by NodeCustomizationGenerator()
-var nodeCustomizationGenerator gopter.Gen
+var nodeCustomizationGenerator *rapid.Generator[NodeCustomization]
 
 // NodeCustomizationGenerator returns a generator of NodeCustomization instances for property testing.
-func NodeCustomizationGenerator() gopter.Gen {
+func NodeCustomizationGenerator() *rapid.Generator[NodeCustomization] {
 	if nodeCustomizationGenerator != nil {
 		return nodeCustomizationGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForNodeCustomization(generators)
-	nodeCustomizationGenerator = gen.Struct(reflect.TypeOf(NodeCustomization{}), generators)
+	spec := NodeCustomization_SpecGenerator()
+	status := NodeCustomization_STATUSGenerator()
+
+	nodeCustomizationGenerator = rapid.Custom(func(t *rapid.T) NodeCustomization {
+		var result NodeCustomization
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return nodeCustomizationGenerator
 }
 
-// AddRelatedPropertyGeneratorsForNodeCustomization is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForNodeCustomization(gens map[string]gopter.Gen) {
-	gens["Spec"] = NodeCustomization_SpecGenerator()
-	gens["Status"] = NodeCustomization_STATUSGenerator()
-}
-
+// Test_NodeCustomizationOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of NodeCustomizationOperatorSpec can be assigned to storage and back losslessly
 func Test_NodeCustomizationOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -300,44 +252,34 @@ func Test_NodeCustomizationOperatorSpec_WhenPropertiesConverted_RoundTripsWithou
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from NodeCustomizationOperatorSpec to NodeCustomizationOperatorSpec via AssignProperties_To_NodeCustomizationOperatorSpec & AssignProperties_From_NodeCustomizationOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForNodeCustomizationOperatorSpec, NodeCustomizationOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := NodeCustomizationOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForNodeCustomizationOperatorSpec tests if a specific instance of NodeCustomizationOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForNodeCustomizationOperatorSpec(subject NodeCustomizationOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.NodeCustomizationOperatorSpec
+		err := copied.AssignProperties_To_NodeCustomizationOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.NodeCustomizationOperatorSpec
-	err := copied.AssignProperties_To_NodeCustomizationOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual NodeCustomizationOperatorSpec
+		err = actual.AssignProperties_From_NodeCustomizationOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual NodeCustomizationOperatorSpec
-	err = actual.AssignProperties_From_NodeCustomizationOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_NodeCustomizationOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -347,29 +289,23 @@ func Test_NodeCustomizationOperatorSpec_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of NodeCustomizationOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForNodeCustomizationOperatorSpec, NodeCustomizationOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForNodeCustomizationOperatorSpec)
 }
 
 // RunJSONSerializationTestForNodeCustomizationOperatorSpec runs a test to see if a specific instance of NodeCustomizationOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForNodeCustomizationOperatorSpec(subject NodeCustomizationOperatorSpec) string {
+func RunJSONSerializationTestForNodeCustomizationOperatorSpec(t *rapid.T) {
+	subject := NodeCustomizationOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual NodeCustomizationOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -378,28 +314,26 @@ func RunJSONSerializationTestForNodeCustomizationOperatorSpec(subject NodeCustom
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of NodeCustomizationOperatorSpec instances for property testing - lazily instantiated by
 // NodeCustomizationOperatorSpecGenerator()
-var nodeCustomizationOperatorSpecGenerator gopter.Gen
+var nodeCustomizationOperatorSpecGenerator *rapid.Generator[NodeCustomizationOperatorSpec]
 
 // NodeCustomizationOperatorSpecGenerator returns a generator of NodeCustomizationOperatorSpec instances for property testing.
-func NodeCustomizationOperatorSpecGenerator() gopter.Gen {
+func NodeCustomizationOperatorSpecGenerator() *rapid.Generator[NodeCustomizationOperatorSpec] {
 	if nodeCustomizationOperatorSpecGenerator != nil {
 		return nodeCustomizationOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	nodeCustomizationOperatorSpecGenerator = gen.Struct(reflect.TypeOf(NodeCustomizationOperatorSpec{}), generators)
+	nodeCustomizationOperatorSpecGenerator = rapid.Just(NodeCustomizationOperatorSpec{})
 
 	return nodeCustomizationOperatorSpecGenerator
 }
 
+// Test_NodeCustomizationProperties_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of NodeCustomizationProperties can be assigned to storage and back losslessly
 func Test_NodeCustomizationProperties_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -407,44 +341,34 @@ func Test_NodeCustomizationProperties_WhenPropertiesConverted_RoundTripsWithoutL
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from NodeCustomizationProperties to NodeCustomizationProperties via AssignProperties_To_NodeCustomizationProperties & AssignProperties_From_NodeCustomizationProperties returns original",
-		prop.ForAll(RunPropertyAssignmentTestForNodeCustomizationProperties, NodeCustomizationPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := NodeCustomizationPropertiesGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForNodeCustomizationProperties tests if a specific instance of NodeCustomizationProperties can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForNodeCustomizationProperties(subject NodeCustomizationProperties) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.NodeCustomizationProperties
+		err := copied.AssignProperties_To_NodeCustomizationProperties(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.NodeCustomizationProperties
-	err := copied.AssignProperties_To_NodeCustomizationProperties(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual NodeCustomizationProperties
+		err = actual.AssignProperties_From_NodeCustomizationProperties(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual NodeCustomizationProperties
-	err = actual.AssignProperties_From_NodeCustomizationProperties(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_NodeCustomizationProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -454,29 +378,23 @@ func Test_NodeCustomizationProperties_WhenSerializedToJson_DeserializesAsEqual(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of NodeCustomizationProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForNodeCustomizationProperties, NodeCustomizationPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForNodeCustomizationProperties)
 }
 
 // RunJSONSerializationTestForNodeCustomizationProperties runs a test to see if a specific instance of NodeCustomizationProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForNodeCustomizationProperties(subject NodeCustomizationProperties) string {
+func RunJSONSerializationTestForNodeCustomizationProperties(t *rapid.T) {
+	subject := NodeCustomizationPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual NodeCustomizationProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -485,49 +403,36 @@ func RunJSONSerializationTestForNodeCustomizationProperties(subject NodeCustomiz
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of NodeCustomizationProperties instances for property testing - lazily instantiated by
 // NodeCustomizationPropertiesGenerator()
-var nodeCustomizationPropertiesGenerator gopter.Gen
+var nodeCustomizationPropertiesGenerator *rapid.Generator[NodeCustomizationProperties]
 
 // NodeCustomizationPropertiesGenerator returns a generator of NodeCustomizationProperties instances for property testing.
-// We first initialize nodeCustomizationPropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func NodeCustomizationPropertiesGenerator() gopter.Gen {
+func NodeCustomizationPropertiesGenerator() *rapid.Generator[NodeCustomizationProperties] {
 	if nodeCustomizationPropertiesGenerator != nil {
 		return nodeCustomizationPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForNodeCustomizationProperties(generators)
-	nodeCustomizationPropertiesGenerator = gen.Struct(reflect.TypeOf(NodeCustomizationProperties{}), generators)
+	containerImages := rapid.SliceOf(rapid.String())
+	customizationScripts := rapid.SliceOf(NodeCustomizationScriptGenerator())
+	version := rapid.Ptr(rapid.String(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForNodeCustomizationProperties(generators)
-	AddRelatedPropertyGeneratorsForNodeCustomizationProperties(generators)
-	nodeCustomizationPropertiesGenerator = gen.Struct(reflect.TypeOf(NodeCustomizationProperties{}), generators)
+	nodeCustomizationPropertiesGenerator = rapid.Custom(func(t *rapid.T) NodeCustomizationProperties {
+		var result NodeCustomizationProperties
+		result.ContainerImages = containerImages.Draw(t, "ContainerImages")
+		result.CustomizationScripts = customizationScripts.Draw(t, "CustomizationScripts")
+		result.Version = version.Draw(t, "Version")
+		return result
+	})
 
 	return nodeCustomizationPropertiesGenerator
 }
 
-// AddIndependentPropertyGeneratorsForNodeCustomizationProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForNodeCustomizationProperties(gens map[string]gopter.Gen) {
-	gens["ContainerImages"] = gen.SliceOf(gen.AlphaString())
-	gens["Version"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForNodeCustomizationProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForNodeCustomizationProperties(gens map[string]gopter.Gen) {
-	gens["CustomizationScripts"] = gen.SliceOf(NodeCustomizationScriptGenerator())
-}
-
+// Test_NodeCustomizationProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of NodeCustomizationProperties_STATUS can be assigned to storage and back losslessly
 func Test_NodeCustomizationProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -535,44 +440,34 @@ func Test_NodeCustomizationProperties_STATUS_WhenPropertiesConverted_RoundTripsW
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from NodeCustomizationProperties_STATUS to NodeCustomizationProperties_STATUS via AssignProperties_To_NodeCustomizationProperties_STATUS & AssignProperties_From_NodeCustomizationProperties_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForNodeCustomizationProperties_STATUS, NodeCustomizationProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := NodeCustomizationProperties_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForNodeCustomizationProperties_STATUS tests if a specific instance of NodeCustomizationProperties_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForNodeCustomizationProperties_STATUS(subject NodeCustomizationProperties_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.NodeCustomizationProperties_STATUS
+		err := copied.AssignProperties_To_NodeCustomizationProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.NodeCustomizationProperties_STATUS
-	err := copied.AssignProperties_To_NodeCustomizationProperties_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual NodeCustomizationProperties_STATUS
+		err = actual.AssignProperties_From_NodeCustomizationProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual NodeCustomizationProperties_STATUS
-	err = actual.AssignProperties_From_NodeCustomizationProperties_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_NodeCustomizationProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -582,29 +477,23 @@ func Test_NodeCustomizationProperties_STATUS_WhenSerializedToJson_DeserializesAs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of NodeCustomizationProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForNodeCustomizationProperties_STATUS, NodeCustomizationProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForNodeCustomizationProperties_STATUS)
 }
 
 // RunJSONSerializationTestForNodeCustomizationProperties_STATUS runs a test to see if a specific instance of NodeCustomizationProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForNodeCustomizationProperties_STATUS(subject NodeCustomizationProperties_STATUS) string {
+func RunJSONSerializationTestForNodeCustomizationProperties_STATUS(t *rapid.T) {
+	subject := NodeCustomizationProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual NodeCustomizationProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -613,58 +502,40 @@ func RunJSONSerializationTestForNodeCustomizationProperties_STATUS(subject NodeC
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of NodeCustomizationProperties_STATUS instances for property testing - lazily instantiated by
 // NodeCustomizationProperties_STATUSGenerator()
-var nodeCustomizationProperties_STATUSGenerator gopter.Gen
+var nodeCustomizationProperties_STATUSGenerator *rapid.Generator[NodeCustomizationProperties_STATUS]
 
 // NodeCustomizationProperties_STATUSGenerator returns a generator of NodeCustomizationProperties_STATUS instances for property testing.
-// We first initialize nodeCustomizationProperties_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func NodeCustomizationProperties_STATUSGenerator() gopter.Gen {
+func NodeCustomizationProperties_STATUSGenerator() *rapid.Generator[NodeCustomizationProperties_STATUS] {
 	if nodeCustomizationProperties_STATUSGenerator != nil {
 		return nodeCustomizationProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForNodeCustomizationProperties_STATUS(generators)
-	nodeCustomizationProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(NodeCustomizationProperties_STATUS{}), generators)
+	containerImages := rapid.SliceOf(rapid.String())
+	customizationScripts := rapid.SliceOf(NodeCustomizationScript_STATUSGenerator())
+	identityProfile := rapid.Ptr(CommonUserAssignedIdentity_STATUSGenerator(), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Accepted, ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Deleting, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_Provisioning, ProvisioningState_STATUS_Succeeded, ProvisioningState_STATUS_Updating}), true)
+	version := rapid.Ptr(rapid.String(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForNodeCustomizationProperties_STATUS(generators)
-	AddRelatedPropertyGeneratorsForNodeCustomizationProperties_STATUS(generators)
-	nodeCustomizationProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(NodeCustomizationProperties_STATUS{}), generators)
+	nodeCustomizationProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) NodeCustomizationProperties_STATUS {
+		var result NodeCustomizationProperties_STATUS
+		result.ContainerImages = containerImages.Draw(t, "ContainerImages")
+		result.CustomizationScripts = customizationScripts.Draw(t, "CustomizationScripts")
+		result.IdentityProfile = identityProfile.Draw(t, "IdentityProfile")
+		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
+		result.Version = version.Draw(t, "Version")
+		return result
+	})
 
 	return nodeCustomizationProperties_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForNodeCustomizationProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForNodeCustomizationProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["ContainerImages"] = gen.SliceOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		ProvisioningState_STATUS_Accepted,
-		ProvisioningState_STATUS_Canceled,
-		ProvisioningState_STATUS_Deleting,
-		ProvisioningState_STATUS_Failed,
-		ProvisioningState_STATUS_Provisioning,
-		ProvisioningState_STATUS_Succeeded,
-		ProvisioningState_STATUS_Updating))
-	gens["Version"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForNodeCustomizationProperties_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForNodeCustomizationProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["CustomizationScripts"] = gen.SliceOf(NodeCustomizationScript_STATUSGenerator())
-	gens["IdentityProfile"] = gen.PtrOf(CommonUserAssignedIdentity_STATUSGenerator())
-}
-
+// Test_NodeCustomizationScript_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of NodeCustomizationScript can be assigned to storage and back losslessly
 func Test_NodeCustomizationScript_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -672,44 +543,34 @@ func Test_NodeCustomizationScript_WhenPropertiesConverted_RoundTripsWithoutLoss(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from NodeCustomizationScript to NodeCustomizationScript via AssignProperties_To_NodeCustomizationScript & AssignProperties_From_NodeCustomizationScript returns original",
-		prop.ForAll(RunPropertyAssignmentTestForNodeCustomizationScript, NodeCustomizationScriptGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := NodeCustomizationScriptGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForNodeCustomizationScript tests if a specific instance of NodeCustomizationScript can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForNodeCustomizationScript(subject NodeCustomizationScript) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.NodeCustomizationScript
+		err := copied.AssignProperties_To_NodeCustomizationScript(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.NodeCustomizationScript
-	err := copied.AssignProperties_To_NodeCustomizationScript(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual NodeCustomizationScript
+		err = actual.AssignProperties_From_NodeCustomizationScript(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual NodeCustomizationScript
-	err = actual.AssignProperties_From_NodeCustomizationScript(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_NodeCustomizationScript_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -719,29 +580,23 @@ func Test_NodeCustomizationScript_WhenSerializedToJson_DeserializesAsEqual(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of NodeCustomizationScript via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForNodeCustomizationScript, NodeCustomizationScriptGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForNodeCustomizationScript)
 }
 
 // RunJSONSerializationTestForNodeCustomizationScript runs a test to see if a specific instance of NodeCustomizationScript round trips to JSON and back losslessly
-func RunJSONSerializationTestForNodeCustomizationScript(subject NodeCustomizationScript) string {
+func RunJSONSerializationTestForNodeCustomizationScript(t *rapid.T) {
+	subject := NodeCustomizationScriptGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual NodeCustomizationScript
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -750,38 +605,40 @@ func RunJSONSerializationTestForNodeCustomizationScript(subject NodeCustomizatio
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of NodeCustomizationScript instances for property testing - lazily instantiated by
 // NodeCustomizationScriptGenerator()
-var nodeCustomizationScriptGenerator gopter.Gen
+var nodeCustomizationScriptGenerator *rapid.Generator[NodeCustomizationScript]
 
 // NodeCustomizationScriptGenerator returns a generator of NodeCustomizationScript instances for property testing.
-func NodeCustomizationScriptGenerator() gopter.Gen {
+func NodeCustomizationScriptGenerator() *rapid.Generator[NodeCustomizationScript] {
 	if nodeCustomizationScriptGenerator != nil {
 		return nodeCustomizationScriptGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForNodeCustomizationScript(generators)
-	nodeCustomizationScriptGenerator = gen.Struct(reflect.TypeOf(NodeCustomizationScript{}), generators)
+	executionPoint := rapid.Ptr(rapid.SampledFrom([]ExecutionPoint{ExecutionPoint_NodeImageBuildTime, ExecutionPoint_NodeProvisionTime}), true)
+	name := rapid.Ptr(rapid.String(), true)
+	rebootAfter := rapid.Ptr(rapid.Bool(), true)
+	script := rapid.Ptr(rapid.String(), true)
+	scriptType := rapid.Ptr(rapid.SampledFrom([]ScriptType{ScriptType_Bash, ScriptType_PowerShell}), true)
+
+	nodeCustomizationScriptGenerator = rapid.Custom(func(t *rapid.T) NodeCustomizationScript {
+		var result NodeCustomizationScript
+		result.ExecutionPoint = executionPoint.Draw(t, "ExecutionPoint")
+		result.Name = name.Draw(t, "Name")
+		result.RebootAfter = rebootAfter.Draw(t, "RebootAfter")
+		result.Script = script.Draw(t, "Script")
+		result.ScriptType = scriptType.Draw(t, "ScriptType")
+		return result
+	})
 
 	return nodeCustomizationScriptGenerator
 }
 
-// AddIndependentPropertyGeneratorsForNodeCustomizationScript is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForNodeCustomizationScript(gens map[string]gopter.Gen) {
-	gens["ExecutionPoint"] = gen.PtrOf(gen.OneConstOf(ExecutionPoint_NodeImageBuildTime, ExecutionPoint_NodeProvisionTime))
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["RebootAfter"] = gen.PtrOf(gen.Bool())
-	gens["Script"] = gen.PtrOf(gen.AlphaString())
-	gens["ScriptType"] = gen.PtrOf(gen.OneConstOf(ScriptType_Bash, ScriptType_PowerShell))
-}
-
+// Test_NodeCustomizationScript_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of NodeCustomizationScript_STATUS can be assigned to storage and back losslessly
 func Test_NodeCustomizationScript_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -789,44 +646,34 @@ func Test_NodeCustomizationScript_STATUS_WhenPropertiesConverted_RoundTripsWitho
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from NodeCustomizationScript_STATUS to NodeCustomizationScript_STATUS via AssignProperties_To_NodeCustomizationScript_STATUS & AssignProperties_From_NodeCustomizationScript_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForNodeCustomizationScript_STATUS, NodeCustomizationScript_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := NodeCustomizationScript_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForNodeCustomizationScript_STATUS tests if a specific instance of NodeCustomizationScript_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForNodeCustomizationScript_STATUS(subject NodeCustomizationScript_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.NodeCustomizationScript_STATUS
+		err := copied.AssignProperties_To_NodeCustomizationScript_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.NodeCustomizationScript_STATUS
-	err := copied.AssignProperties_To_NodeCustomizationScript_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual NodeCustomizationScript_STATUS
+		err = actual.AssignProperties_From_NodeCustomizationScript_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual NodeCustomizationScript_STATUS
-	err = actual.AssignProperties_From_NodeCustomizationScript_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_NodeCustomizationScript_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -836,29 +683,23 @@ func Test_NodeCustomizationScript_STATUS_WhenSerializedToJson_DeserializesAsEqua
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of NodeCustomizationScript_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForNodeCustomizationScript_STATUS, NodeCustomizationScript_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForNodeCustomizationScript_STATUS)
 }
 
 // RunJSONSerializationTestForNodeCustomizationScript_STATUS runs a test to see if a specific instance of NodeCustomizationScript_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForNodeCustomizationScript_STATUS(subject NodeCustomizationScript_STATUS) string {
+func RunJSONSerializationTestForNodeCustomizationScript_STATUS(t *rapid.T) {
+	subject := NodeCustomizationScript_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual NodeCustomizationScript_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -867,38 +708,39 @@ func RunJSONSerializationTestForNodeCustomizationScript_STATUS(subject NodeCusto
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of NodeCustomizationScript_STATUS instances for property testing - lazily instantiated by
 // NodeCustomizationScript_STATUSGenerator()
-var nodeCustomizationScript_STATUSGenerator gopter.Gen
+var nodeCustomizationScript_STATUSGenerator *rapid.Generator[NodeCustomizationScript_STATUS]
 
 // NodeCustomizationScript_STATUSGenerator returns a generator of NodeCustomizationScript_STATUS instances for property testing.
-func NodeCustomizationScript_STATUSGenerator() gopter.Gen {
+func NodeCustomizationScript_STATUSGenerator() *rapid.Generator[NodeCustomizationScript_STATUS] {
 	if nodeCustomizationScript_STATUSGenerator != nil {
 		return nodeCustomizationScript_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForNodeCustomizationScript_STATUS(generators)
-	nodeCustomizationScript_STATUSGenerator = gen.Struct(reflect.TypeOf(NodeCustomizationScript_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	executionPoint := rapid.Ptr(rapid.SampledFrom([]ExecutionPoint_STATUS{ExecutionPoint_STATUS_NodeImageBuildTime, ExecutionPoint_STATUS_NodeProvisionTime}), true)
+	rebootAfter := rapid.Ptr(rapid.Bool(), true)
+	scriptType := rapid.Ptr(rapid.SampledFrom([]ScriptType_STATUS{ScriptType_STATUS_Bash, ScriptType_STATUS_PowerShell}), true)
+
+	nodeCustomizationScript_STATUSGenerator = rapid.Custom(func(t *rapid.T) NodeCustomizationScript_STATUS {
+		var result NodeCustomizationScript_STATUS
+		result.ExecutionPoint = executionPoint.Draw(t, "ExecutionPoint")
+		result.Name = ptrString.Draw(t, "Name")
+		result.RebootAfter = rebootAfter.Draw(t, "RebootAfter")
+		result.Script = ptrString.Draw(t, "Script")
+		result.ScriptType = scriptType.Draw(t, "ScriptType")
+		return result
+	})
 
 	return nodeCustomizationScript_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForNodeCustomizationScript_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForNodeCustomizationScript_STATUS(gens map[string]gopter.Gen) {
-	gens["ExecutionPoint"] = gen.PtrOf(gen.OneConstOf(ExecutionPoint_STATUS_NodeImageBuildTime, ExecutionPoint_STATUS_NodeProvisionTime))
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["RebootAfter"] = gen.PtrOf(gen.Bool())
-	gens["Script"] = gen.PtrOf(gen.AlphaString())
-	gens["ScriptType"] = gen.PtrOf(gen.OneConstOf(ScriptType_STATUS_Bash, ScriptType_STATUS_PowerShell))
-}
-
+// Test_NodeCustomization_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of NodeCustomization_STATUS can be assigned to storage and back losslessly
 func Test_NodeCustomization_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -906,44 +748,34 @@ func Test_NodeCustomization_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from NodeCustomization_STATUS to NodeCustomization_STATUS via AssignProperties_To_NodeCustomization_STATUS & AssignProperties_From_NodeCustomization_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForNodeCustomization_STATUS, NodeCustomization_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := NodeCustomization_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForNodeCustomization_STATUS tests if a specific instance of NodeCustomization_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForNodeCustomization_STATUS(subject NodeCustomization_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.NodeCustomization_STATUS
+		err := copied.AssignProperties_To_NodeCustomization_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.NodeCustomization_STATUS
-	err := copied.AssignProperties_To_NodeCustomization_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual NodeCustomization_STATUS
+		err = actual.AssignProperties_From_NodeCustomization_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual NodeCustomization_STATUS
-	err = actual.AssignProperties_From_NodeCustomization_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_NodeCustomization_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -953,29 +785,23 @@ func Test_NodeCustomization_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of NodeCustomization_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForNodeCustomization_STATUS, NodeCustomization_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForNodeCustomization_STATUS)
 }
 
 // RunJSONSerializationTestForNodeCustomization_STATUS runs a test to see if a specific instance of NodeCustomization_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForNodeCustomization_STATUS(subject NodeCustomization_STATUS) string {
+func RunJSONSerializationTestForNodeCustomization_STATUS(t *rapid.T) {
+	subject := NodeCustomization_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual NodeCustomization_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -984,56 +810,44 @@ func RunJSONSerializationTestForNodeCustomization_STATUS(subject NodeCustomizati
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of NodeCustomization_STATUS instances for property testing - lazily instantiated by
 // NodeCustomization_STATUSGenerator()
-var nodeCustomization_STATUSGenerator gopter.Gen
+var nodeCustomization_STATUSGenerator *rapid.Generator[NodeCustomization_STATUS]
 
 // NodeCustomization_STATUSGenerator returns a generator of NodeCustomization_STATUS instances for property testing.
-// We first initialize nodeCustomization_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func NodeCustomization_STATUSGenerator() gopter.Gen {
+func NodeCustomization_STATUSGenerator() *rapid.Generator[NodeCustomization_STATUS] {
 	if nodeCustomization_STATUSGenerator != nil {
 		return nodeCustomization_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForNodeCustomization_STATUS(generators)
-	nodeCustomization_STATUSGenerator = gen.Struct(reflect.TypeOf(NodeCustomization_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(NodeCustomizationProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForNodeCustomization_STATUS(generators)
-	AddRelatedPropertyGeneratorsForNodeCustomization_STATUS(generators)
-	nodeCustomization_STATUSGenerator = gen.Struct(reflect.TypeOf(NodeCustomization_STATUS{}), generators)
+	nodeCustomization_STATUSGenerator = rapid.Custom(func(t *rapid.T) NodeCustomization_STATUS {
+		var result NodeCustomization_STATUS
+		result.ETag = ptrString.Draw(t, "ETag")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Location = ptrString.Draw(t, "Location")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Tags = tags.Draw(t, "Tags")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return nodeCustomization_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForNodeCustomization_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForNodeCustomization_STATUS(gens map[string]gopter.Gen) {
-	gens["ETag"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForNodeCustomization_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForNodeCustomization_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(NodeCustomizationProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
-}
-
+// Test_NodeCustomization_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of NodeCustomization_Spec can be assigned to storage and back losslessly
 func Test_NodeCustomization_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1041,44 +855,34 @@ func Test_NodeCustomization_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from NodeCustomization_Spec to NodeCustomization_Spec via AssignProperties_To_NodeCustomization_Spec & AssignProperties_From_NodeCustomization_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForNodeCustomization_Spec, NodeCustomization_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := NodeCustomization_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForNodeCustomization_Spec tests if a specific instance of NodeCustomization_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForNodeCustomization_Spec(subject NodeCustomization_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.NodeCustomization_Spec
+		err := copied.AssignProperties_To_NodeCustomization_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.NodeCustomization_Spec
-	err := copied.AssignProperties_To_NodeCustomization_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual NodeCustomization_Spec
+		err = actual.AssignProperties_From_NodeCustomization_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual NodeCustomization_Spec
-	err = actual.AssignProperties_From_NodeCustomization_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_NodeCustomization_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1088,29 +892,23 @@ func Test_NodeCustomization_Spec_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of NodeCustomization_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForNodeCustomization_Spec, NodeCustomization_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForNodeCustomization_Spec)
 }
 
 // RunJSONSerializationTestForNodeCustomization_Spec runs a test to see if a specific instance of NodeCustomization_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForNodeCustomization_Spec(subject NodeCustomization_Spec) string {
+func RunJSONSerializationTestForNodeCustomization_Spec(t *rapid.T) {
+	subject := NodeCustomization_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual NodeCustomization_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1119,53 +917,42 @@ func RunJSONSerializationTestForNodeCustomization_Spec(subject NodeCustomization
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of NodeCustomization_Spec instances for property testing - lazily instantiated by
 // NodeCustomization_SpecGenerator()
-var nodeCustomization_SpecGenerator gopter.Gen
+var nodeCustomization_SpecGenerator *rapid.Generator[NodeCustomization_Spec]
 
 // NodeCustomization_SpecGenerator returns a generator of NodeCustomization_Spec instances for property testing.
-// We first initialize nodeCustomization_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func NodeCustomization_SpecGenerator() gopter.Gen {
+func NodeCustomization_SpecGenerator() *rapid.Generator[NodeCustomization_Spec] {
 	if nodeCustomization_SpecGenerator != nil {
 		return nodeCustomization_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForNodeCustomization_Spec(generators)
-	nodeCustomization_SpecGenerator = gen.Struct(reflect.TypeOf(NodeCustomization_Spec{}), generators)
+	azureName := rapid.String()
+	location := rapid.Ptr(rapid.String(), true)
+	operatorSpec := rapid.Ptr(NodeCustomizationOperatorSpecGenerator(), true)
+	properties := rapid.Ptr(NodeCustomizationPropertiesGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForNodeCustomization_Spec(generators)
-	AddRelatedPropertyGeneratorsForNodeCustomization_Spec(generators)
-	nodeCustomization_SpecGenerator = gen.Struct(reflect.TypeOf(NodeCustomization_Spec{}), generators)
+	nodeCustomization_SpecGenerator = rapid.Custom(func(t *rapid.T) NodeCustomization_Spec {
+		var result NodeCustomization_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.Location = location.Draw(t, "Location")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Tags = tags.Draw(t, "Tags")
+		return result
+	})
 
 	return nodeCustomization_SpecGenerator
 }
 
-// AddIndependentPropertyGeneratorsForNodeCustomization_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForNodeCustomization_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForNodeCustomization_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForNodeCustomization_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(NodeCustomizationOperatorSpecGenerator())
-	gens["Properties"] = gen.PtrOf(NodeCustomizationPropertiesGenerator())
-}
-
+// Test_SystemData_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of SystemData_STATUS can be assigned to storage and back losslessly
 func Test_SystemData_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1173,44 +960,34 @@ func Test_SystemData_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from SystemData_STATUS to SystemData_STATUS via AssignProperties_To_SystemData_STATUS & AssignProperties_From_SystemData_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForSystemData_STATUS, SystemData_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := SystemData_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForSystemData_STATUS tests if a specific instance of SystemData_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForSystemData_STATUS(subject SystemData_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.SystemData_STATUS
+		err := copied.AssignProperties_To_SystemData_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.SystemData_STATUS
-	err := copied.AssignProperties_To_SystemData_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual SystemData_STATUS
+		err = actual.AssignProperties_From_SystemData_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual SystemData_STATUS
-	err = actual.AssignProperties_From_SystemData_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_SystemData_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1220,29 +997,23 @@ func Test_SystemData_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SystemData_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSystemData_STATUS, SystemData_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSystemData_STATUS)
 }
 
 // RunJSONSerializationTestForSystemData_STATUS runs a test to see if a specific instance of SystemData_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForSystemData_STATUS(subject SystemData_STATUS) string {
+func RunJSONSerializationTestForSystemData_STATUS(t *rapid.T) {
+	subject := SystemData_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SystemData_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1251,42 +1022,33 @@ func RunJSONSerializationTestForSystemData_STATUS(subject SystemData_STATUS) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SystemData_STATUS instances for property testing - lazily instantiated by SystemData_STATUSGenerator()
-var systemData_STATUSGenerator gopter.Gen
+var systemData_STATUSGenerator *rapid.Generator[SystemData_STATUS]
 
 // SystemData_STATUSGenerator returns a generator of SystemData_STATUS instances for property testing.
-func SystemData_STATUSGenerator() gopter.Gen {
+func SystemData_STATUSGenerator() *rapid.Generator[SystemData_STATUS] {
 	if systemData_STATUSGenerator != nil {
 		return systemData_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSystemData_STATUS(generators)
-	systemData_STATUSGenerator = gen.Struct(reflect.TypeOf(SystemData_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	createdByType := rapid.Ptr(rapid.SampledFrom([]SystemData_CreatedByType_STATUS{SystemData_CreatedByType_STATUS_Application, SystemData_CreatedByType_STATUS_Key, SystemData_CreatedByType_STATUS_ManagedIdentity, SystemData_CreatedByType_STATUS_User}), true)
+	lastModifiedByType := rapid.Ptr(rapid.SampledFrom([]SystemData_LastModifiedByType_STATUS{SystemData_LastModifiedByType_STATUS_Application, SystemData_LastModifiedByType_STATUS_Key, SystemData_LastModifiedByType_STATUS_ManagedIdentity, SystemData_LastModifiedByType_STATUS_User}), true)
+
+	systemData_STATUSGenerator = rapid.Custom(func(t *rapid.T) SystemData_STATUS {
+		var result SystemData_STATUS
+		result.CreatedAt = ptrString.Draw(t, "CreatedAt")
+		result.CreatedBy = ptrString.Draw(t, "CreatedBy")
+		result.CreatedByType = createdByType.Draw(t, "CreatedByType")
+		result.LastModifiedAt = ptrString.Draw(t, "LastModifiedAt")
+		result.LastModifiedBy = ptrString.Draw(t, "LastModifiedBy")
+		result.LastModifiedByType = lastModifiedByType.Draw(t, "LastModifiedByType")
+		return result
+	})
 
 	return systemData_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSystemData_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSystemData_STATUS(gens map[string]gopter.Gen) {
-	gens["CreatedAt"] = gen.PtrOf(gen.AlphaString())
-	gens["CreatedBy"] = gen.PtrOf(gen.AlphaString())
-	gens["CreatedByType"] = gen.PtrOf(gen.OneConstOf(
-		SystemData_CreatedByType_STATUS_Application,
-		SystemData_CreatedByType_STATUS_Key,
-		SystemData_CreatedByType_STATUS_ManagedIdentity,
-		SystemData_CreatedByType_STATUS_User))
-	gens["LastModifiedAt"] = gen.PtrOf(gen.AlphaString())
-	gens["LastModifiedBy"] = gen.PtrOf(gen.AlphaString())
-	gens["LastModifiedByType"] = gen.PtrOf(gen.OneConstOf(
-		SystemData_LastModifiedByType_STATUS_Application,
-		SystemData_LastModifiedByType_STATUS_Key,
-		SystemData_LastModifiedByType_STATUS_ManagedIdentity,
-		SystemData_LastModifiedByType_STATUS_User))
 }

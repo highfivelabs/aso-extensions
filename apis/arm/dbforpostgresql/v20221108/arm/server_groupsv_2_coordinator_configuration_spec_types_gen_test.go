@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ServerConfigurationProperties_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServerConfigurationProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServerConfigurationProperties, ServerConfigurationPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServerConfigurationProperties)
 }
 
 // RunJSONSerializationTestForServerConfigurationProperties runs a test to see if a specific instance of ServerConfigurationProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForServerConfigurationProperties(subject ServerConfigurationProperties) string {
+func RunJSONSerializationTestForServerConfigurationProperties(t *rapid.T) {
+	subject := ServerConfigurationPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServerConfigurationProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,32 +45,29 @@ func RunJSONSerializationTestForServerConfigurationProperties(subject ServerConf
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServerConfigurationProperties instances for property testing - lazily instantiated by
 // ServerConfigurationPropertiesGenerator()
-var serverConfigurationPropertiesGenerator gopter.Gen
+var serverConfigurationPropertiesGenerator *rapid.Generator[ServerConfigurationProperties]
 
 // ServerConfigurationPropertiesGenerator returns a generator of ServerConfigurationProperties instances for property testing.
-func ServerConfigurationPropertiesGenerator() gopter.Gen {
+func ServerConfigurationPropertiesGenerator() *rapid.Generator[ServerConfigurationProperties] {
 	if serverConfigurationPropertiesGenerator != nil {
 		return serverConfigurationPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerConfigurationProperties(generators)
-	serverConfigurationPropertiesGenerator = gen.Struct(reflect.TypeOf(ServerConfigurationProperties{}), generators)
+	value := rapid.Ptr(rapid.String(), true)
+
+	serverConfigurationPropertiesGenerator = rapid.Custom(func(t *rapid.T) ServerConfigurationProperties {
+		var result ServerConfigurationProperties
+		result.Value = value.Draw(t, "Value")
+		return result
+	})
 
 	return serverConfigurationPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServerConfigurationProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServerConfigurationProperties(gens map[string]gopter.Gen) {
-	gens["Value"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_ServerGroupsv2CoordinatorConfiguration_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -90,29 +77,23 @@ func Test_ServerGroupsv2CoordinatorConfiguration_Spec_WhenSerializedToJson_Deser
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServerGroupsv2CoordinatorConfiguration_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServerGroupsv2CoordinatorConfiguration_Spec, ServerGroupsv2CoordinatorConfiguration_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServerGroupsv2CoordinatorConfiguration_Spec)
 }
 
 // RunJSONSerializationTestForServerGroupsv2CoordinatorConfiguration_Spec runs a test to see if a specific instance of ServerGroupsv2CoordinatorConfiguration_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServerGroupsv2CoordinatorConfiguration_Spec(subject ServerGroupsv2CoordinatorConfiguration_Spec) string {
+func RunJSONSerializationTestForServerGroupsv2CoordinatorConfiguration_Spec(t *rapid.T) {
+	subject := ServerGroupsv2CoordinatorConfiguration_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServerGroupsv2CoordinatorConfiguration_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -121,44 +102,29 @@ func RunJSONSerializationTestForServerGroupsv2CoordinatorConfiguration_Spec(subj
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServerGroupsv2CoordinatorConfiguration_Spec instances for property testing - lazily instantiated by
 // ServerGroupsv2CoordinatorConfiguration_SpecGenerator()
-var serverGroupsv2CoordinatorConfiguration_SpecGenerator gopter.Gen
+var serverGroupsv2CoordinatorConfiguration_SpecGenerator *rapid.Generator[ServerGroupsv2CoordinatorConfiguration_Spec]
 
 // ServerGroupsv2CoordinatorConfiguration_SpecGenerator returns a generator of ServerGroupsv2CoordinatorConfiguration_Spec instances for property testing.
-// We first initialize serverGroupsv2CoordinatorConfiguration_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServerGroupsv2CoordinatorConfiguration_SpecGenerator() gopter.Gen {
+func ServerGroupsv2CoordinatorConfiguration_SpecGenerator() *rapid.Generator[ServerGroupsv2CoordinatorConfiguration_Spec] {
 	if serverGroupsv2CoordinatorConfiguration_SpecGenerator != nil {
 		return serverGroupsv2CoordinatorConfiguration_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerGroupsv2CoordinatorConfiguration_Spec(generators)
-	serverGroupsv2CoordinatorConfiguration_SpecGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2CoordinatorConfiguration_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(ServerConfigurationPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerGroupsv2CoordinatorConfiguration_Spec(generators)
-	AddRelatedPropertyGeneratorsForServerGroupsv2CoordinatorConfiguration_Spec(generators)
-	serverGroupsv2CoordinatorConfiguration_SpecGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2CoordinatorConfiguration_Spec{}), generators)
+	serverGroupsv2CoordinatorConfiguration_SpecGenerator = rapid.Custom(func(t *rapid.T) ServerGroupsv2CoordinatorConfiguration_Spec {
+		var result ServerGroupsv2CoordinatorConfiguration_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return serverGroupsv2CoordinatorConfiguration_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServerGroupsv2CoordinatorConfiguration_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServerGroupsv2CoordinatorConfiguration_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForServerGroupsv2CoordinatorConfiguration_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServerGroupsv2CoordinatorConfiguration_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(ServerConfigurationPropertiesGenerator())
 }
