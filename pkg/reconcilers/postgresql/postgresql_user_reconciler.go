@@ -138,6 +138,9 @@ func (r *PostgreSQLUserReconciler) CreateOrUpdate(
 				return ctrl.Result{}, eris.Wrap(err, "failed to create user")
 			}
 		}
+		if err := verifyAADRole(ctx, db, user); err != nil {
+			return ctrl.Result{}, conditions.NewReadyConditionImpactingError(err, conditions.ConditionSeverityError, conditions.ReasonFailed)
+		}
 	} else {
 		log.V(logStatus).Info("Creating PostgreSql user")
 		password, revision, err := dbuser.SecretValue(ctx, r.KubeClient, user.Namespace, user.Spec.LocalUser.Password)
@@ -276,6 +279,20 @@ func (r *PostgreSQLUserReconciler) Delete(ctx context.Context, log logr.Logger, 
 		return ctrl.Result{}, err
 	}
 	defer db.Close()
+
+	// Upstream refuses to delete a role bound to another principal.
+	if user.Spec.AADUser != nil {
+		exists, err := postgresqlutil.DoesUserExist(ctx, db, user.AzureName())
+		if err != nil {
+			return ctrl.Result{}, err
+		}
+		if !exists {
+			return ctrl.Result{}, nil
+		}
+		if err := verifyAADRole(ctx, db, user); err != nil {
+			return ctrl.Result{}, conditions.NewReadyConditionImpactingError(err, conditions.ConditionSeverityError, conditions.ReasonFailed)
+		}
+	}
 
 	// PostgreSQL refuses to drop a role that holds privileges in any
 	// database: revoke its schema and default privileges first, in the
@@ -484,4 +501,13 @@ func (r *PostgreSQLUserReconciler) connectToDBAAD(ctx context.Context, log logr.
 	}
 
 	return db, nil
+}
+
+// verifyAADRole applies the pinned upstream principal ownership check before mutation.
+func verifyAADRole(ctx context.Context, db *sql.DB, user *asopostgresql.User) error {
+	principal, err := postgresqlutil.GetAADPrincipal(ctx, db, user.AzureName())
+	if err != nil {
+		return err
+	}
+	return postgresqlutil.VerifyAADPrincipal(user.AzureName(), principal, user.Spec.AADUser.ObjectID, user.Spec.AADUser.PrincipalType)
 }

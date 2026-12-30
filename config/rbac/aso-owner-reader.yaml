@@ -13,6 +13,7 @@ rules:
   - appconfiguration.azure.com
   - authorization.azure.com
   - batch.azure.com
+  - botservice.azure.com
   - cache.azure.com
   - cdn.azure.com
   - cognitiveservices.azure.com
@@ -46,6 +47,7 @@ rules:
   - redhatopenshift.azure.com
   - resources.azure.com
   - search.azure.com
+  - security.azure.com
   - servicebus.azure.com
   - servicelinker.azure.com
   - signalrservice.azure.com

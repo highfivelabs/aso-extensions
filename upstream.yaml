@@ -160,3 +160,5 @@ copied:
     from: {pin: azure-service-operator, paths: [v2/azure-arm/sql.yaml]}
   - here: [pkg/util/azuresql/azuresql.go, pkg/util/azuresql/role.go]
     from: {pin: azure-service-operator, paths: [v2/internal/util/azuresql/]}
+  - here: [pkg/util/postgresql/aad_principal.go, pkg/util/postgresql/aad_principal_test.go]
+    from: {pin: azure-service-operator, paths: [v2/internal/util/postgresql/aad.go, v2/internal/util/postgresql/aad_test.go]}

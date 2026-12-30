@@ -1,6 +1,5 @@
 diff --git a/v2/tools/generator/internal/jsonast/arbitrary_scope_test.go b/v2/tools/generator/internal/jsonast/arbitrary_scope_test.go
 new file mode 100644
-index 0000000..bc5bc31
 --- /dev/null
 +++ b/v2/tools/generator/internal/jsonast/arbitrary_scope_test.go
 @@ -0,0 +1,46 @@
@@ -51,30 +50,30 @@ index 0000000..bc5bc31
 +	}
 +}
 diff --git a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
-index 57b9c90..b1a3087 100644
 --- a/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
 +++ b/v2/tools/generator/internal/jsonast/swagger_type_extractor.go
-@@ -1085,6 +1085,9 @@ var (
- 		"/{scope}/",
- 		"/{resourceUri}/",
+@@ -1096,6 +1096,9 @@
  	}
-+	// Modified by High Five Labs: a path that starts with one parameter and goes on with /providers/ is an extension
-+	// resource, whatever Azure calls the parameter (AKS on Azure Local's is {connectedClusterResourceUri}).
-+	arbitraryScopeRegex = regexp.MustCompile(`(?i)^/\{[^/{}]+\}/providers/`)
  )
  
++// Modified by High Five Labs: recognize arbitrary parameter names before /providers/.
++var arbitraryScopeRegex = regexp.MustCompile(`(?i)^/\{[^/{}]+\}/providers/`)
++
  func categorizeResourceScope(armURI string) astmodel.ResourceScope {
-@@ -1122,6 +1125,9 @@ func categorizeResourceScope(armURI string) astmodel.ResourceScope {
- 				return astmodel.ResourceScopeExtension
- 			}
+ 	// Modified by High Five Labs: with ASO_GENERATOR_EXTENSION_CHILDREN set, a
+ 	// child of an extension resource (a Sentinel watchlist's items,
+@@ -1132,6 +1135,10 @@
  		}
-+		if arbitraryScopeRegex.MatchString(armURI) {
-+			return astmodel.ResourceScopeExtension
-+		}
  	}
  
++	if os.Getenv("ASO_GENERATOR_MORE_EXTENSION_SCOPES") != "" && arbitraryScopeRegex.MatchString(armURI) {
++		return astmodel.ResourceScopeExtension
++	}
++
  	// Modified by High Five Labs: with ASO_GENERATOR_TENANT_CHILDREN set, a
-@@ -1200,7 +1206,7 @@ func isSubscriptionScope(armURI string) bool {
+ 	// resource nested under a tenant scope resource
+ 	// (/providers/Microsoft.Management/managementGroups/{groupId}/subscriptions/{subscriptionId})
+@@ -1208,7 +1215,7 @@
  // after the last /providers/{namespace}/ has more than one {type}/{name} pair.
  func isExtensionChild(armURI string) bool {
  	lower := strings.ToLower(armURI)

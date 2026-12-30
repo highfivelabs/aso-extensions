@@ -9,9 +9,14 @@ part of it.
 
 Not affiliated with or endorsed by Microsoft.
 
+Pin migration: `BotService` and `DefenderForStorageSetting` are deprecated
+in favor of the pinned upstream equivalents. PostgreSQL Entra users and
+database privileges also exist upstream; the extension retains its additional
+privilege and ownership features. See [the pin review](docs/pin-review-2026-12-30.md).
+
 | Kind | Gap it fills | Upstream |
 | --- | --- | --- |
-| `dbforpostgresql.azure.hfl.dev/v1` `User` | ASO's PostgreSQL `User` can neither be a Microsoft Entra principal (`aadUser`, which ASO's MySQL `User` has) nor hold privileges on a database (`databasePrivileges`, which ASO's MySQL `User` also has), on a schema (`schemaPrivileges`) or on objects another role creates later (`defaultPrivileges`), nor own a database (`ownedDatabases`; given to a `NOLOGIN` role, `hfl_owner`, rather than orphaned when the user goes) | ASO's PostgreSQL `User`, copied and extended; per-database privileges are ASO issue [#4694](https://github.com/Azure/azure-service-operator/issues/4694), still open; ASO has nothing for schema or default privileges or database ownership |
+| `dbforpostgresql.azure.hfl.dev/v1` `User` | Extends ASO's PostgreSQL `User` with schema privileges (`schemaPrivileges`), privileges on objects another role creates later (`defaultPrivileges`), and database ownership (`ownedDatabases`); `aadUser` and `databasePrivileges` now also ship upstream. Can own a database (`ownedDatabases`; given to a `NOLOGIN` role, `hfl_owner`, rather than orphaned when the user goes) | ASO's PostgreSQL `User`, copied and extended; ASO v2.23.0 includes Entra users and per-database privileges; schema/default privileges and database ownership remain extensions |
 | `entra.azure.hfl.dev/v1` `DirectoryRoleAssignment` | a Microsoft Entra directory role (a built-in role such as Global Reader, or a custom one) assigned to a user, group or service principal over the directory, an administrative unit or an application: Microsoft Graph's `roleManagement/directory/roleAssignments`, with ASO's Entra conventions (`operatorSpec.creationMode` to adopt or create, the principal by object ID or from a ConfigMap) | ours: ASO's `entra.azure.com` has no directory roles; built on the base reconciler of open pull request [#5821](https://github.com/Azure/azure-service-operator/pull/5821) |
 | `sql.azure.hfl.dev/v1` `User` | an Azure SQL database user that is a Microsoft Entra principal (`aadUser`: `CREATE USER ... FROM EXTERNAL PROVIDER`, signed in with the operator's own token), beside ASO's password users (`localUser`) | ASO's Azure SQL `User` with open pull request [#5104](https://github.com/Azure/azure-service-operator/pull/5104) copied and fixed up; moves to ASO's `sql.azure.com` when a release carries it |
 | `keyvault.azure.hfl.dev/v1` `VaultSecret` | a Key Vault secret whose value comes from a Kubernetes Secret; ASO has `Vault` and `VaultKey` but declined to manage secrets ([#1894](https://github.com/Azure/azure-service-operator/issues/1894)) | ours, with ASO's `VaultKey` create and delete modes |

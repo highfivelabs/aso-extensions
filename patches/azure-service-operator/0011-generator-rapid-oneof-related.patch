@@ -6,10 +6,10 @@ diff --git a/v2/tools/generator/internal/testcases/rapid_json_serialization_test
  	"fmt"
  	"go/token"
 +	"os"
+ 	"slices"
  	"sort"
  
- 	"github.com/dave/dst"
-@@ -129,7 +130,16 @@
+@@ -130,7 +131,16 @@
  
  	// Merge independent and related generators
  	allGens := make([]generatorAssignment, 0, len(independentGens)+len(relatedGens))
