@@ -1,9 +1,5 @@
 # ASO pin review, 2026-12-30 — HFL-1583
 
-The ARM specs pin also moves to 744fed9bad952c7cd30a0632d3ea15667fe62554,
-read directly from the new ASO commit’s submodule entry. Full ARM regeneration
-is still required on a suitable generation machine.
-
 The pin moves from b9dcbe48feaf1173f48ab28dd5edc48b514d3f4d to
 918f8b15d610f1aaf3836280fe0989c5656cae37.
 
@@ -43,13 +39,43 @@ maps; our API and reconciliation semantics must be compared before migration.
   security PR’s early pruning and resourceId handling are now in the pin;
   the duplicate patch hunks are removed.
 
-## Verification
+## ARM specs
 
-All 63 patch files apply and the content check passes. Shared Go module
-versions match after go mod tidy. Deepcopy/CRD regeneration succeeds.
-Root-module tests report 1,082 passing packages and 270 with no tests;
-two integration packages cannot start envtest under the local filesystem
-sandbox. The affected generator packages and coverage-tool tests pass.
-Full ARM regeneration against the new specs pin, full task check, and the
-kind-based operator test remain outstanding. This pin is not ready until
-those checks and the copied PostgreSQL follow-up above are resolved.
+The specs pin moves from a2de2d1a53d195c987a30184b2ddd378417ff44e to
+744fed9bad952c7cd30a0632d3ea15667fe62554, the new ASO commit's submodule.
+Azure removed two sets of specs between them that we generate kinds from, so
+`generator/kept-specs.txt` takes them from the old commit:
+
+- Private Traffic Manager: both public preview versions withdrawn
+  (Azure/azure-rest-api-specs#47972), with no replacement.
+- Sovereign 2025-02-27-preview: replaced by 2026-10-31-preview.
+
+Keeping the old specs leaves these kinds as they were. Whether to retire them
+or move to the newer version is open.
+
+## CRD changes from the newer specs
+
+No kind, version or enum value is lost. Azure changed these in place:
+
+- Removed fields: `spec.tags` and `status.tags` of a HorizonDB `ClustersPool`;
+  `userAssignedIdentityClientId` of an Azure Files volume in
+  `ContainerGroupProfile` and `NGroup`; `location` and `tags` of the three
+  `WorkloadSpaces*` kinds, and `status.properties.effectiveVersion` of
+  `WorkloadSpacesCapability`.
+- Newly required: `spec.kind` and `spec.properties` of
+  `WorkloadSpacesCapability` and `WorkloadSpacesRuntimeBinding`,
+  `spec.properties` of `WorkloadSpacesRuntimeLink`, and
+  `identityProfile.executionIdentity` in both variants of
+  `WorkloadSpacesRuntimeBinding`.
+- Narrower: `azureName` of a HorizonDB `ClustersPoolsFirewallRule` is at most
+  80 characters, not 128, with a new pattern.
+
+An object that sets a removed field loses it on its next write, and one that
+lacks a newly required field is refused on its next change.
+
+## Permissions
+
+`aso-owner-reader` gains `get` on `botservice.azure.com` and
+`security.azure.com`, the upstream groups new at this pin, so a
+`ManagementLock` can be owned by their resources. The manager role is
+unchanged.

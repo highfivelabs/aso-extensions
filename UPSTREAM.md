@@ -193,7 +193,9 @@ groups).
 Change the "Commit" row (and the "Specs commit" row, from the new pin's
 `v2/specs/azure-rest-api-specs` submodule), run `hack/upstream.sh`, then
 `task generate-arm` (on the Ubuntu machine: it regenerates `apis/arm/`) and
-`task check`. If the
+`task check`. A kind
+whose specs Azure removed keeps the old ones: list them in
+`generator/kept-specs.txt` (`hack/specs.sh`). If the
 patch no longer applies, or ASO renamed what it exports, fix the patch.
 `hack/check-go-mod.sh` fails when a module both `go.mod` files require is at
 another version than ASO's; `go mod tidy` after moving the pin brings ours
