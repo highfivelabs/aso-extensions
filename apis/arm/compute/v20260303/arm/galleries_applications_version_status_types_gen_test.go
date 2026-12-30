@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_GalleriesApplicationsVersion_STATUS_WhenSerializedToJson_DeserializesA
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleriesApplicationsVersion_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleriesApplicationsVersion_STATUS, GalleriesApplicationsVersion_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleriesApplicationsVersion_STATUS)
 }
 
 // RunJSONSerializationTestForGalleriesApplicationsVersion_STATUS runs a test to see if a specific instance of GalleriesApplicationsVersion_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleriesApplicationsVersion_STATUS(subject GalleriesApplicationsVersion_STATUS) string {
+func RunJSONSerializationTestForGalleriesApplicationsVersion_STATUS(t *rapid.T) {
+	subject := GalleriesApplicationsVersion_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleriesApplicationsVersion_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,53 +45,40 @@ func RunJSONSerializationTestForGalleriesApplicationsVersion_STATUS(subject Gall
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleriesApplicationsVersion_STATUS instances for property testing - lazily instantiated by
 // GalleriesApplicationsVersion_STATUSGenerator()
-var galleriesApplicationsVersion_STATUSGenerator gopter.Gen
+var galleriesApplicationsVersion_STATUSGenerator *rapid.Generator[GalleriesApplicationsVersion_STATUS]
 
 // GalleriesApplicationsVersion_STATUSGenerator returns a generator of GalleriesApplicationsVersion_STATUS instances for property testing.
-// We first initialize galleriesApplicationsVersion_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func GalleriesApplicationsVersion_STATUSGenerator() gopter.Gen {
+func GalleriesApplicationsVersion_STATUSGenerator() *rapid.Generator[GalleriesApplicationsVersion_STATUS] {
 	if galleriesApplicationsVersion_STATUSGenerator != nil {
 		return galleriesApplicationsVersion_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleriesApplicationsVersion_STATUS(generators)
-	galleriesApplicationsVersion_STATUSGenerator = gen.Struct(reflect.TypeOf(GalleriesApplicationsVersion_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(GalleryApplicationVersionProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleriesApplicationsVersion_STATUS(generators)
-	AddRelatedPropertyGeneratorsForGalleriesApplicationsVersion_STATUS(generators)
-	galleriesApplicationsVersion_STATUSGenerator = gen.Struct(reflect.TypeOf(GalleriesApplicationsVersion_STATUS{}), generators)
+	galleriesApplicationsVersion_STATUSGenerator = rapid.Custom(func(t *rapid.T) GalleriesApplicationsVersion_STATUS {
+		var result GalleriesApplicationsVersion_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Location = ptrString.Draw(t, "Location")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Tags = tags.Draw(t, "Tags")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return galleriesApplicationsVersion_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGalleriesApplicationsVersion_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGalleriesApplicationsVersion_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForGalleriesApplicationsVersion_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGalleriesApplicationsVersion_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(GalleryApplicationVersionProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }
 
 func Test_GalleryApplicationVersionProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -111,29 +88,23 @@ func Test_GalleryApplicationVersionProperties_STATUS_WhenSerializedToJson_Deseri
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleryApplicationVersionProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleryApplicationVersionProperties_STATUS, GalleryApplicationVersionProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleryApplicationVersionProperties_STATUS)
 }
 
 // RunJSONSerializationTestForGalleryApplicationVersionProperties_STATUS runs a test to see if a specific instance of GalleryApplicationVersionProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleryApplicationVersionProperties_STATUS(subject GalleryApplicationVersionProperties_STATUS) string {
+func RunJSONSerializationTestForGalleryApplicationVersionProperties_STATUS(t *rapid.T) {
+	subject := GalleryApplicationVersionProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleryApplicationVersionProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -142,54 +113,35 @@ func RunJSONSerializationTestForGalleryApplicationVersionProperties_STATUS(subje
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleryApplicationVersionProperties_STATUS instances for property testing - lazily instantiated by
 // GalleryApplicationVersionProperties_STATUSGenerator()
-var galleryApplicationVersionProperties_STATUSGenerator gopter.Gen
+var galleryApplicationVersionProperties_STATUSGenerator *rapid.Generator[GalleryApplicationVersionProperties_STATUS]
 
 // GalleryApplicationVersionProperties_STATUSGenerator returns a generator of GalleryApplicationVersionProperties_STATUS instances for property testing.
-// We first initialize galleryApplicationVersionProperties_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func GalleryApplicationVersionProperties_STATUSGenerator() gopter.Gen {
+func GalleryApplicationVersionProperties_STATUSGenerator() *rapid.Generator[GalleryApplicationVersionProperties_STATUS] {
 	if galleryApplicationVersionProperties_STATUSGenerator != nil {
 		return galleryApplicationVersionProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryApplicationVersionProperties_STATUS(generators)
-	galleryApplicationVersionProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(GalleryApplicationVersionProperties_STATUS{}), generators)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]GalleryProvisioningState_STATUS{GalleryProvisioningState_STATUS_Creating, GalleryProvisioningState_STATUS_Deleting, GalleryProvisioningState_STATUS_Failed, GalleryProvisioningState_STATUS_Migrating, GalleryProvisioningState_STATUS_Succeeded, GalleryProvisioningState_STATUS_Updating}), true)
+	publishingProfile := rapid.Ptr(GalleryApplicationVersionPublishingProfile_STATUSGenerator(), true)
+	replicationStatus := rapid.Ptr(ReplicationStatus_STATUSGenerator(), true)
+	safetyProfile := rapid.Ptr(GalleryArtifactSafetyProfileBase_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryApplicationVersionProperties_STATUS(generators)
-	AddRelatedPropertyGeneratorsForGalleryApplicationVersionProperties_STATUS(generators)
-	galleryApplicationVersionProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(GalleryApplicationVersionProperties_STATUS{}), generators)
+	galleryApplicationVersionProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) GalleryApplicationVersionProperties_STATUS {
+		var result GalleryApplicationVersionProperties_STATUS
+		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
+		result.PublishingProfile = publishingProfile.Draw(t, "PublishingProfile")
+		result.ReplicationStatus = replicationStatus.Draw(t, "ReplicationStatus")
+		result.SafetyProfile = safetyProfile.Draw(t, "SafetyProfile")
+		return result
+	})
 
 	return galleryApplicationVersionProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGalleryApplicationVersionProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGalleryApplicationVersionProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		GalleryProvisioningState_STATUS_Creating,
-		GalleryProvisioningState_STATUS_Deleting,
-		GalleryProvisioningState_STATUS_Failed,
-		GalleryProvisioningState_STATUS_Migrating,
-		GalleryProvisioningState_STATUS_Succeeded,
-		GalleryProvisioningState_STATUS_Updating))
-}
-
-// AddRelatedPropertyGeneratorsForGalleryApplicationVersionProperties_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGalleryApplicationVersionProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["PublishingProfile"] = gen.PtrOf(GalleryApplicationVersionPublishingProfile_STATUSGenerator())
-	gens["ReplicationStatus"] = gen.PtrOf(ReplicationStatus_STATUSGenerator())
-	gens["SafetyProfile"] = gen.PtrOf(GalleryArtifactSafetyProfileBase_STATUSGenerator())
 }
 
 func Test_GalleryApplicationVersionPublishingProfile_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -199,29 +151,23 @@ func Test_GalleryApplicationVersionPublishingProfile_STATUS_WhenSerializedToJson
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleryApplicationVersionPublishingProfile_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleryApplicationVersionPublishingProfile_STATUS, GalleryApplicationVersionPublishingProfile_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleryApplicationVersionPublishingProfile_STATUS)
 }
 
 // RunJSONSerializationTestForGalleryApplicationVersionPublishingProfile_STATUS runs a test to see if a specific instance of GalleryApplicationVersionPublishingProfile_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleryApplicationVersionPublishingProfile_STATUS(subject GalleryApplicationVersionPublishingProfile_STATUS) string {
+func RunJSONSerializationTestForGalleryApplicationVersionPublishingProfile_STATUS(t *rapid.T) {
+	subject := GalleryApplicationVersionPublishingProfile_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleryApplicationVersionPublishingProfile_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -230,65 +176,57 @@ func RunJSONSerializationTestForGalleryApplicationVersionPublishingProfile_STATU
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleryApplicationVersionPublishingProfile_STATUS instances for property testing - lazily instantiated
 // by GalleryApplicationVersionPublishingProfile_STATUSGenerator()
-var galleryApplicationVersionPublishingProfile_STATUSGenerator gopter.Gen
+var galleryApplicationVersionPublishingProfile_STATUSGenerator *rapid.Generator[GalleryApplicationVersionPublishingProfile_STATUS]
 
 // GalleryApplicationVersionPublishingProfile_STATUSGenerator returns a generator of GalleryApplicationVersionPublishingProfile_STATUS instances for property testing.
-// We first initialize galleryApplicationVersionPublishingProfile_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func GalleryApplicationVersionPublishingProfile_STATUSGenerator() gopter.Gen {
+func GalleryApplicationVersionPublishingProfile_STATUSGenerator() *rapid.Generator[GalleryApplicationVersionPublishingProfile_STATUS] {
 	if galleryApplicationVersionPublishingProfile_STATUSGenerator != nil {
 		return galleryApplicationVersionPublishingProfile_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryApplicationVersionPublishingProfile_STATUS(generators)
-	galleryApplicationVersionPublishingProfile_STATUSGenerator = gen.Struct(reflect.TypeOf(GalleryApplicationVersionPublishingProfile_STATUS{}), generators)
+	ptrBool := rapid.Ptr(rapid.Bool(), true)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	advancedSettings := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
+	customActions := rapid.SliceOf(GalleryApplicationCustomAction_STATUSGenerator())
+	manageActions := rapid.Ptr(UserArtifactManage_STATUSGenerator(), true)
+	replicaCount := rapid.Ptr(rapid.Int(), true)
+	replicationMode := rapid.Ptr(rapid.SampledFrom([]ReplicationMode_STATUS{ReplicationMode_STATUS_Full, ReplicationMode_STATUS_Shallow}), true)
+	settings := rapid.Ptr(UserArtifactSettings_STATUSGenerator(), true)
+	source := rapid.Ptr(UserArtifactSource_STATUSGenerator(), true)
+	storageAccountStrategy := rapid.Ptr(rapid.SampledFrom([]StorageAccountStrategy_STATUS{StorageAccountStrategy_STATUS_DefaultStandard_LRS, StorageAccountStrategy_STATUS_PreferStandard_ZRS}), true)
+	storageAccountType := rapid.Ptr(rapid.SampledFrom([]StorageAccountType_STATUS{StorageAccountType_STATUS_PremiumV2_LRS, StorageAccountType_STATUS_Premium_LRS, StorageAccountType_STATUS_Standard_LRS, StorageAccountType_STATUS_Standard_ZRS}), true)
+	targetExtendedLocations := rapid.SliceOf(GalleryTargetExtendedLocation_STATUSGenerator())
+	targetRegions := rapid.SliceOf(TargetRegion_STATUSGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryApplicationVersionPublishingProfile_STATUS(generators)
-	AddRelatedPropertyGeneratorsForGalleryApplicationVersionPublishingProfile_STATUS(generators)
-	galleryApplicationVersionPublishingProfile_STATUSGenerator = gen.Struct(reflect.TypeOf(GalleryApplicationVersionPublishingProfile_STATUS{}), generators)
+	galleryApplicationVersionPublishingProfile_STATUSGenerator = rapid.Custom(func(t *rapid.T) GalleryApplicationVersionPublishingProfile_STATUS {
+		var result GalleryApplicationVersionPublishingProfile_STATUS
+		result.AdvancedSettings = advancedSettings.Draw(t, "AdvancedSettings")
+		result.CustomActions = customActions.Draw(t, "CustomActions")
+		result.EnableHealthCheck = ptrBool.Draw(t, "EnableHealthCheck")
+		result.EndOfLifeDate = ptrString.Draw(t, "EndOfLifeDate")
+		result.ExcludeFromLatest = ptrBool.Draw(t, "ExcludeFromLatest")
+		result.ManageActions = manageActions.Draw(t, "ManageActions")
+		result.PublishedDate = ptrString.Draw(t, "PublishedDate")
+		result.ReplicaCount = replicaCount.Draw(t, "ReplicaCount")
+		result.ReplicationMode = replicationMode.Draw(t, "ReplicationMode")
+		result.Settings = settings.Draw(t, "Settings")
+		result.Source = source.Draw(t, "Source")
+		result.StorageAccountStrategy = storageAccountStrategy.Draw(t, "StorageAccountStrategy")
+		result.StorageAccountType = storageAccountType.Draw(t, "StorageAccountType")
+		result.TargetExtendedLocations = targetExtendedLocations.Draw(t, "TargetExtendedLocations")
+		result.TargetRegions = targetRegions.Draw(t, "TargetRegions")
+		return result
+	})
 
 	return galleryApplicationVersionPublishingProfile_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGalleryApplicationVersionPublishingProfile_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGalleryApplicationVersionPublishingProfile_STATUS(gens map[string]gopter.Gen) {
-	gens["AdvancedSettings"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["EnableHealthCheck"] = gen.PtrOf(gen.Bool())
-	gens["EndOfLifeDate"] = gen.PtrOf(gen.AlphaString())
-	gens["ExcludeFromLatest"] = gen.PtrOf(gen.Bool())
-	gens["PublishedDate"] = gen.PtrOf(gen.AlphaString())
-	gens["ReplicaCount"] = gen.PtrOf(gen.Int())
-	gens["ReplicationMode"] = gen.PtrOf(gen.OneConstOf(ReplicationMode_STATUS_Full, ReplicationMode_STATUS_Shallow))
-	gens["StorageAccountStrategy"] = gen.PtrOf(gen.OneConstOf(StorageAccountStrategy_STATUS_DefaultStandard_LRS, StorageAccountStrategy_STATUS_PreferStandard_ZRS))
-	gens["StorageAccountType"] = gen.PtrOf(gen.OneConstOf(
-		StorageAccountType_STATUS_PremiumV2_LRS,
-		StorageAccountType_STATUS_Premium_LRS,
-		StorageAccountType_STATUS_Standard_LRS,
-		StorageAccountType_STATUS_Standard_ZRS))
-}
-
-// AddRelatedPropertyGeneratorsForGalleryApplicationVersionPublishingProfile_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGalleryApplicationVersionPublishingProfile_STATUS(gens map[string]gopter.Gen) {
-	gens["CustomActions"] = gen.SliceOf(GalleryApplicationCustomAction_STATUSGenerator())
-	gens["ManageActions"] = gen.PtrOf(UserArtifactManage_STATUSGenerator())
-	gens["Settings"] = gen.PtrOf(UserArtifactSettings_STATUSGenerator())
-	gens["Source"] = gen.PtrOf(UserArtifactSource_STATUSGenerator())
-	gens["TargetExtendedLocations"] = gen.SliceOf(GalleryTargetExtendedLocation_STATUSGenerator())
-	gens["TargetRegions"] = gen.SliceOf(TargetRegion_STATUSGenerator())
 }
 
 func Test_GalleryArtifactSafetyProfileBase_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -298,29 +236,23 @@ func Test_GalleryArtifactSafetyProfileBase_STATUS_WhenSerializedToJson_Deseriali
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleryArtifactSafetyProfileBase_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleryArtifactSafetyProfileBase_STATUS, GalleryArtifactSafetyProfileBase_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleryArtifactSafetyProfileBase_STATUS)
 }
 
 // RunJSONSerializationTestForGalleryArtifactSafetyProfileBase_STATUS runs a test to see if a specific instance of GalleryArtifactSafetyProfileBase_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleryArtifactSafetyProfileBase_STATUS(subject GalleryArtifactSafetyProfileBase_STATUS) string {
+func RunJSONSerializationTestForGalleryArtifactSafetyProfileBase_STATUS(t *rapid.T) {
+	subject := GalleryArtifactSafetyProfileBase_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleryArtifactSafetyProfileBase_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -329,32 +261,29 @@ func RunJSONSerializationTestForGalleryArtifactSafetyProfileBase_STATUS(subject 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleryArtifactSafetyProfileBase_STATUS instances for property testing - lazily instantiated by
 // GalleryArtifactSafetyProfileBase_STATUSGenerator()
-var galleryArtifactSafetyProfileBase_STATUSGenerator gopter.Gen
+var galleryArtifactSafetyProfileBase_STATUSGenerator *rapid.Generator[GalleryArtifactSafetyProfileBase_STATUS]
 
 // GalleryArtifactSafetyProfileBase_STATUSGenerator returns a generator of GalleryArtifactSafetyProfileBase_STATUS instances for property testing.
-func GalleryArtifactSafetyProfileBase_STATUSGenerator() gopter.Gen {
+func GalleryArtifactSafetyProfileBase_STATUSGenerator() *rapid.Generator[GalleryArtifactSafetyProfileBase_STATUS] {
 	if galleryArtifactSafetyProfileBase_STATUSGenerator != nil {
 		return galleryArtifactSafetyProfileBase_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryArtifactSafetyProfileBase_STATUS(generators)
-	galleryArtifactSafetyProfileBase_STATUSGenerator = gen.Struct(reflect.TypeOf(GalleryArtifactSafetyProfileBase_STATUS{}), generators)
+	allowDeletionOfReplicatedLocations := rapid.Ptr(rapid.Bool(), true)
+
+	galleryArtifactSafetyProfileBase_STATUSGenerator = rapid.Custom(func(t *rapid.T) GalleryArtifactSafetyProfileBase_STATUS {
+		var result GalleryArtifactSafetyProfileBase_STATUS
+		result.AllowDeletionOfReplicatedLocations = allowDeletionOfReplicatedLocations.Draw(t, "AllowDeletionOfReplicatedLocations")
+		return result
+	})
 
 	return galleryArtifactSafetyProfileBase_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGalleryArtifactSafetyProfileBase_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGalleryArtifactSafetyProfileBase_STATUS(gens map[string]gopter.Gen) {
-	gens["AllowDeletionOfReplicatedLocations"] = gen.PtrOf(gen.Bool())
 }
 
 func Test_GalleryExtendedLocation_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -364,29 +293,23 @@ func Test_GalleryExtendedLocation_STATUS_WhenSerializedToJson_DeserializesAsEqua
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleryExtendedLocation_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleryExtendedLocation_STATUS, GalleryExtendedLocation_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleryExtendedLocation_STATUS)
 }
 
 // RunJSONSerializationTestForGalleryExtendedLocation_STATUS runs a test to see if a specific instance of GalleryExtendedLocation_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleryExtendedLocation_STATUS(subject GalleryExtendedLocation_STATUS) string {
+func RunJSONSerializationTestForGalleryExtendedLocation_STATUS(t *rapid.T) {
+	subject := GalleryExtendedLocation_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleryExtendedLocation_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -395,33 +318,31 @@ func RunJSONSerializationTestForGalleryExtendedLocation_STATUS(subject GalleryEx
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleryExtendedLocation_STATUS instances for property testing - lazily instantiated by
 // GalleryExtendedLocation_STATUSGenerator()
-var galleryExtendedLocation_STATUSGenerator gopter.Gen
+var galleryExtendedLocation_STATUSGenerator *rapid.Generator[GalleryExtendedLocation_STATUS]
 
 // GalleryExtendedLocation_STATUSGenerator returns a generator of GalleryExtendedLocation_STATUS instances for property testing.
-func GalleryExtendedLocation_STATUSGenerator() gopter.Gen {
+func GalleryExtendedLocation_STATUSGenerator() *rapid.Generator[GalleryExtendedLocation_STATUS] {
 	if galleryExtendedLocation_STATUSGenerator != nil {
 		return galleryExtendedLocation_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryExtendedLocation_STATUS(generators)
-	galleryExtendedLocation_STATUSGenerator = gen.Struct(reflect.TypeOf(GalleryExtendedLocation_STATUS{}), generators)
+	name := rapid.Ptr(rapid.String(), true)
+	typeVar := rapid.Ptr(rapid.SampledFrom([]GalleryExtendedLocationType_STATUS{GalleryExtendedLocationType_STATUS_EdgeZone, GalleryExtendedLocationType_STATUS_Unknown}), true)
+
+	galleryExtendedLocation_STATUSGenerator = rapid.Custom(func(t *rapid.T) GalleryExtendedLocation_STATUS {
+		var result GalleryExtendedLocation_STATUS
+		result.Name = name.Draw(t, "Name")
+		result.Type = typeVar.Draw(t, "Type")
+		return result
+	})
 
 	return galleryExtendedLocation_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGalleryExtendedLocation_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGalleryExtendedLocation_STATUS(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.OneConstOf(GalleryExtendedLocationType_STATUS_EdgeZone, GalleryExtendedLocationType_STATUS_Unknown))
 }
 
 func Test_GalleryTargetExtendedLocation_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -431,29 +352,23 @@ func Test_GalleryTargetExtendedLocation_STATUS_WhenSerializedToJson_Deserializes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleryTargetExtendedLocation_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleryTargetExtendedLocation_STATUS, GalleryTargetExtendedLocation_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleryTargetExtendedLocation_STATUS)
 }
 
 // RunJSONSerializationTestForGalleryTargetExtendedLocation_STATUS runs a test to see if a specific instance of GalleryTargetExtendedLocation_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleryTargetExtendedLocation_STATUS(subject GalleryTargetExtendedLocation_STATUS) string {
+func RunJSONSerializationTestForGalleryTargetExtendedLocation_STATUS(t *rapid.T) {
+	subject := GalleryTargetExtendedLocation_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleryTargetExtendedLocation_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -462,53 +377,37 @@ func RunJSONSerializationTestForGalleryTargetExtendedLocation_STATUS(subject Gal
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleryTargetExtendedLocation_STATUS instances for property testing - lazily instantiated by
 // GalleryTargetExtendedLocation_STATUSGenerator()
-var galleryTargetExtendedLocation_STATUSGenerator gopter.Gen
+var galleryTargetExtendedLocation_STATUSGenerator *rapid.Generator[GalleryTargetExtendedLocation_STATUS]
 
 // GalleryTargetExtendedLocation_STATUSGenerator returns a generator of GalleryTargetExtendedLocation_STATUS instances for property testing.
-// We first initialize galleryTargetExtendedLocation_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func GalleryTargetExtendedLocation_STATUSGenerator() gopter.Gen {
+func GalleryTargetExtendedLocation_STATUSGenerator() *rapid.Generator[GalleryTargetExtendedLocation_STATUS] {
 	if galleryTargetExtendedLocation_STATUSGenerator != nil {
 		return galleryTargetExtendedLocation_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryTargetExtendedLocation_STATUS(generators)
-	galleryTargetExtendedLocation_STATUSGenerator = gen.Struct(reflect.TypeOf(GalleryTargetExtendedLocation_STATUS{}), generators)
+	encryption := rapid.Ptr(EncryptionImages_STATUSGenerator(), true)
+	extendedLocation := rapid.Ptr(GalleryExtendedLocation_STATUSGenerator(), true)
+	extendedLocationReplicaCount := rapid.Ptr(rapid.Int(), true)
+	name := rapid.Ptr(rapid.String(), true)
+	storageAccountType := rapid.Ptr(rapid.SampledFrom([]EdgeZoneStorageAccountType_STATUS{EdgeZoneStorageAccountType_STATUS_Premium_LRS, EdgeZoneStorageAccountType_STATUS_StandardSSD_LRS, EdgeZoneStorageAccountType_STATUS_Standard_LRS, EdgeZoneStorageAccountType_STATUS_Standard_ZRS}), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryTargetExtendedLocation_STATUS(generators)
-	AddRelatedPropertyGeneratorsForGalleryTargetExtendedLocation_STATUS(generators)
-	galleryTargetExtendedLocation_STATUSGenerator = gen.Struct(reflect.TypeOf(GalleryTargetExtendedLocation_STATUS{}), generators)
+	galleryTargetExtendedLocation_STATUSGenerator = rapid.Custom(func(t *rapid.T) GalleryTargetExtendedLocation_STATUS {
+		var result GalleryTargetExtendedLocation_STATUS
+		result.Encryption = encryption.Draw(t, "Encryption")
+		result.ExtendedLocation = extendedLocation.Draw(t, "ExtendedLocation")
+		result.ExtendedLocationReplicaCount = extendedLocationReplicaCount.Draw(t, "ExtendedLocationReplicaCount")
+		result.Name = name.Draw(t, "Name")
+		result.StorageAccountType = storageAccountType.Draw(t, "StorageAccountType")
+		return result
+	})
 
 	return galleryTargetExtendedLocation_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGalleryTargetExtendedLocation_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGalleryTargetExtendedLocation_STATUS(gens map[string]gopter.Gen) {
-	gens["ExtendedLocationReplicaCount"] = gen.PtrOf(gen.Int())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["StorageAccountType"] = gen.PtrOf(gen.OneConstOf(
-		EdgeZoneStorageAccountType_STATUS_Premium_LRS,
-		EdgeZoneStorageAccountType_STATUS_StandardSSD_LRS,
-		EdgeZoneStorageAccountType_STATUS_Standard_LRS,
-		EdgeZoneStorageAccountType_STATUS_Standard_ZRS))
-}
-
-// AddRelatedPropertyGeneratorsForGalleryTargetExtendedLocation_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGalleryTargetExtendedLocation_STATUS(gens map[string]gopter.Gen) {
-	gens["Encryption"] = gen.PtrOf(EncryptionImages_STATUSGenerator())
-	gens["ExtendedLocation"] = gen.PtrOf(GalleryExtendedLocation_STATUSGenerator())
 }
 
 func Test_RegionalReplicationStatus_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -518,29 +417,23 @@ func Test_RegionalReplicationStatus_STATUS_WhenSerializedToJson_DeserializesAsEq
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RegionalReplicationStatus_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRegionalReplicationStatus_STATUS, RegionalReplicationStatus_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRegionalReplicationStatus_STATUS)
 }
 
 // RunJSONSerializationTestForRegionalReplicationStatus_STATUS runs a test to see if a specific instance of RegionalReplicationStatus_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForRegionalReplicationStatus_STATUS(subject RegionalReplicationStatus_STATUS) string {
+func RunJSONSerializationTestForRegionalReplicationStatus_STATUS(t *rapid.T) {
+	subject := RegionalReplicationStatus_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RegionalReplicationStatus_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -549,39 +442,34 @@ func RunJSONSerializationTestForRegionalReplicationStatus_STATUS(subject Regiona
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RegionalReplicationStatus_STATUS instances for property testing - lazily instantiated by
 // RegionalReplicationStatus_STATUSGenerator()
-var regionalReplicationStatus_STATUSGenerator gopter.Gen
+var regionalReplicationStatus_STATUSGenerator *rapid.Generator[RegionalReplicationStatus_STATUS]
 
 // RegionalReplicationStatus_STATUSGenerator returns a generator of RegionalReplicationStatus_STATUS instances for property testing.
-func RegionalReplicationStatus_STATUSGenerator() gopter.Gen {
+func RegionalReplicationStatus_STATUSGenerator() *rapid.Generator[RegionalReplicationStatus_STATUS] {
 	if regionalReplicationStatus_STATUSGenerator != nil {
 		return regionalReplicationStatus_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRegionalReplicationStatus_STATUS(generators)
-	regionalReplicationStatus_STATUSGenerator = gen.Struct(reflect.TypeOf(RegionalReplicationStatus_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	progress := rapid.Ptr(rapid.Int(), true)
+	state := rapid.Ptr(rapid.SampledFrom([]ReplicationState_STATUS{ReplicationState_STATUS_Completed, ReplicationState_STATUS_Failed, ReplicationState_STATUS_Replicating, ReplicationState_STATUS_Unknown}), true)
+
+	regionalReplicationStatus_STATUSGenerator = rapid.Custom(func(t *rapid.T) RegionalReplicationStatus_STATUS {
+		var result RegionalReplicationStatus_STATUS
+		result.Details = ptrString.Draw(t, "Details")
+		result.Progress = progress.Draw(t, "Progress")
+		result.Region = ptrString.Draw(t, "Region")
+		result.State = state.Draw(t, "State")
+		return result
+	})
 
 	return regionalReplicationStatus_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForRegionalReplicationStatus_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRegionalReplicationStatus_STATUS(gens map[string]gopter.Gen) {
-	gens["Details"] = gen.PtrOf(gen.AlphaString())
-	gens["Progress"] = gen.PtrOf(gen.Int())
-	gens["Region"] = gen.PtrOf(gen.AlphaString())
-	gens["State"] = gen.PtrOf(gen.OneConstOf(
-		ReplicationState_STATUS_Completed,
-		ReplicationState_STATUS_Failed,
-		ReplicationState_STATUS_Replicating,
-		ReplicationState_STATUS_Unknown))
 }
 
 func Test_ReplicationStatus_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -591,29 +479,23 @@ func Test_ReplicationStatus_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ReplicationStatus_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForReplicationStatus_STATUS, ReplicationStatus_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForReplicationStatus_STATUS)
 }
 
 // RunJSONSerializationTestForReplicationStatus_STATUS runs a test to see if a specific instance of ReplicationStatus_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForReplicationStatus_STATUS(subject ReplicationStatus_STATUS) string {
+func RunJSONSerializationTestForReplicationStatus_STATUS(t *rapid.T) {
+	subject := ReplicationStatus_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ReplicationStatus_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -622,50 +504,31 @@ func RunJSONSerializationTestForReplicationStatus_STATUS(subject ReplicationStat
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ReplicationStatus_STATUS instances for property testing - lazily instantiated by
 // ReplicationStatus_STATUSGenerator()
-var replicationStatus_STATUSGenerator gopter.Gen
+var replicationStatus_STATUSGenerator *rapid.Generator[ReplicationStatus_STATUS]
 
 // ReplicationStatus_STATUSGenerator returns a generator of ReplicationStatus_STATUS instances for property testing.
-// We first initialize replicationStatus_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ReplicationStatus_STATUSGenerator() gopter.Gen {
+func ReplicationStatus_STATUSGenerator() *rapid.Generator[ReplicationStatus_STATUS] {
 	if replicationStatus_STATUSGenerator != nil {
 		return replicationStatus_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForReplicationStatus_STATUS(generators)
-	replicationStatus_STATUSGenerator = gen.Struct(reflect.TypeOf(ReplicationStatus_STATUS{}), generators)
+	aggregatedState := rapid.Ptr(rapid.SampledFrom([]AggregatedReplicationState_STATUS{AggregatedReplicationState_STATUS_Completed, AggregatedReplicationState_STATUS_Failed, AggregatedReplicationState_STATUS_InProgress, AggregatedReplicationState_STATUS_Unknown}), true)
+	summary := rapid.SliceOf(RegionalReplicationStatus_STATUSGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForReplicationStatus_STATUS(generators)
-	AddRelatedPropertyGeneratorsForReplicationStatus_STATUS(generators)
-	replicationStatus_STATUSGenerator = gen.Struct(reflect.TypeOf(ReplicationStatus_STATUS{}), generators)
+	replicationStatus_STATUSGenerator = rapid.Custom(func(t *rapid.T) ReplicationStatus_STATUS {
+		var result ReplicationStatus_STATUS
+		result.AggregatedState = aggregatedState.Draw(t, "AggregatedState")
+		result.Summary = summary.Draw(t, "Summary")
+		return result
+	})
 
 	return replicationStatus_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForReplicationStatus_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForReplicationStatus_STATUS(gens map[string]gopter.Gen) {
-	gens["AggregatedState"] = gen.PtrOf(gen.OneConstOf(
-		AggregatedReplicationState_STATUS_Completed,
-		AggregatedReplicationState_STATUS_Failed,
-		AggregatedReplicationState_STATUS_InProgress,
-		AggregatedReplicationState_STATUS_Unknown))
-}
-
-// AddRelatedPropertyGeneratorsForReplicationStatus_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForReplicationStatus_STATUS(gens map[string]gopter.Gen) {
-	gens["Summary"] = gen.SliceOf(RegionalReplicationStatus_STATUSGenerator())
 }
 
 func Test_UserArtifactManage_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -675,29 +538,23 @@ func Test_UserArtifactManage_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of UserArtifactManage_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForUserArtifactManage_STATUS, UserArtifactManage_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForUserArtifactManage_STATUS)
 }
 
 // RunJSONSerializationTestForUserArtifactManage_STATUS runs a test to see if a specific instance of UserArtifactManage_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForUserArtifactManage_STATUS(subject UserArtifactManage_STATUS) string {
+func RunJSONSerializationTestForUserArtifactManage_STATUS(t *rapid.T) {
+	subject := UserArtifactManage_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual UserArtifactManage_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -706,34 +563,31 @@ func RunJSONSerializationTestForUserArtifactManage_STATUS(subject UserArtifactMa
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of UserArtifactManage_STATUS instances for property testing - lazily instantiated by
 // UserArtifactManage_STATUSGenerator()
-var userArtifactManage_STATUSGenerator gopter.Gen
+var userArtifactManage_STATUSGenerator *rapid.Generator[UserArtifactManage_STATUS]
 
 // UserArtifactManage_STATUSGenerator returns a generator of UserArtifactManage_STATUS instances for property testing.
-func UserArtifactManage_STATUSGenerator() gopter.Gen {
+func UserArtifactManage_STATUSGenerator() *rapid.Generator[UserArtifactManage_STATUS] {
 	if userArtifactManage_STATUSGenerator != nil {
 		return userArtifactManage_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForUserArtifactManage_STATUS(generators)
-	userArtifactManage_STATUSGenerator = gen.Struct(reflect.TypeOf(UserArtifactManage_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	userArtifactManage_STATUSGenerator = rapid.Custom(func(t *rapid.T) UserArtifactManage_STATUS {
+		var result UserArtifactManage_STATUS
+		result.Install = ptrString.Draw(t, "Install")
+		result.Remove = ptrString.Draw(t, "Remove")
+		result.Update = ptrString.Draw(t, "Update")
+		return result
+	})
 
 	return userArtifactManage_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForUserArtifactManage_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForUserArtifactManage_STATUS(gens map[string]gopter.Gen) {
-	gens["Install"] = gen.PtrOf(gen.AlphaString())
-	gens["Remove"] = gen.PtrOf(gen.AlphaString())
-	gens["Update"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_UserArtifactSettings_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -743,29 +597,23 @@ func Test_UserArtifactSettings_STATUS_WhenSerializedToJson_DeserializesAsEqual(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of UserArtifactSettings_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForUserArtifactSettings_STATUS, UserArtifactSettings_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForUserArtifactSettings_STATUS)
 }
 
 // RunJSONSerializationTestForUserArtifactSettings_STATUS runs a test to see if a specific instance of UserArtifactSettings_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForUserArtifactSettings_STATUS(subject UserArtifactSettings_STATUS) string {
+func RunJSONSerializationTestForUserArtifactSettings_STATUS(t *rapid.T) {
+	subject := UserArtifactSettings_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual UserArtifactSettings_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -774,34 +622,32 @@ func RunJSONSerializationTestForUserArtifactSettings_STATUS(subject UserArtifact
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of UserArtifactSettings_STATUS instances for property testing - lazily instantiated by
 // UserArtifactSettings_STATUSGenerator()
-var userArtifactSettings_STATUSGenerator gopter.Gen
+var userArtifactSettings_STATUSGenerator *rapid.Generator[UserArtifactSettings_STATUS]
 
 // UserArtifactSettings_STATUSGenerator returns a generator of UserArtifactSettings_STATUS instances for property testing.
-func UserArtifactSettings_STATUSGenerator() gopter.Gen {
+func UserArtifactSettings_STATUSGenerator() *rapid.Generator[UserArtifactSettings_STATUS] {
 	if userArtifactSettings_STATUSGenerator != nil {
 		return userArtifactSettings_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForUserArtifactSettings_STATUS(generators)
-	userArtifactSettings_STATUSGenerator = gen.Struct(reflect.TypeOf(UserArtifactSettings_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	scriptBehaviorAfterReboot := rapid.Ptr(rapid.SampledFrom([]GalleryApplicationScriptRebootBehavior_STATUS{GalleryApplicationScriptRebootBehavior_STATUS_None, GalleryApplicationScriptRebootBehavior_STATUS_Rerun}), true)
+
+	userArtifactSettings_STATUSGenerator = rapid.Custom(func(t *rapid.T) UserArtifactSettings_STATUS {
+		var result UserArtifactSettings_STATUS
+		result.ConfigFileName = ptrString.Draw(t, "ConfigFileName")
+		result.PackageFileName = ptrString.Draw(t, "PackageFileName")
+		result.ScriptBehaviorAfterReboot = scriptBehaviorAfterReboot.Draw(t, "ScriptBehaviorAfterReboot")
+		return result
+	})
 
 	return userArtifactSettings_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForUserArtifactSettings_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForUserArtifactSettings_STATUS(gens map[string]gopter.Gen) {
-	gens["ConfigFileName"] = gen.PtrOf(gen.AlphaString())
-	gens["PackageFileName"] = gen.PtrOf(gen.AlphaString())
-	gens["ScriptBehaviorAfterReboot"] = gen.PtrOf(gen.OneConstOf(GalleryApplicationScriptRebootBehavior_STATUS_None, GalleryApplicationScriptRebootBehavior_STATUS_Rerun))
 }
 
 func Test_UserArtifactSource_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -811,29 +657,23 @@ func Test_UserArtifactSource_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of UserArtifactSource_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForUserArtifactSource_STATUS, UserArtifactSource_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForUserArtifactSource_STATUS)
 }
 
 // RunJSONSerializationTestForUserArtifactSource_STATUS runs a test to see if a specific instance of UserArtifactSource_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForUserArtifactSource_STATUS(subject UserArtifactSource_STATUS) string {
+func RunJSONSerializationTestForUserArtifactSource_STATUS(t *rapid.T) {
+	subject := UserArtifactSource_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual UserArtifactSource_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -842,31 +682,28 @@ func RunJSONSerializationTestForUserArtifactSource_STATUS(subject UserArtifactSo
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of UserArtifactSource_STATUS instances for property testing - lazily instantiated by
 // UserArtifactSource_STATUSGenerator()
-var userArtifactSource_STATUSGenerator gopter.Gen
+var userArtifactSource_STATUSGenerator *rapid.Generator[UserArtifactSource_STATUS]
 
 // UserArtifactSource_STATUSGenerator returns a generator of UserArtifactSource_STATUS instances for property testing.
-func UserArtifactSource_STATUSGenerator() gopter.Gen {
+func UserArtifactSource_STATUSGenerator() *rapid.Generator[UserArtifactSource_STATUS] {
 	if userArtifactSource_STATUSGenerator != nil {
 		return userArtifactSource_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForUserArtifactSource_STATUS(generators)
-	userArtifactSource_STATUSGenerator = gen.Struct(reflect.TypeOf(UserArtifactSource_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	userArtifactSource_STATUSGenerator = rapid.Custom(func(t *rapid.T) UserArtifactSource_STATUS {
+		var result UserArtifactSource_STATUS
+		result.DefaultConfigurationLink = ptrString.Draw(t, "DefaultConfigurationLink")
+		result.MediaLink = ptrString.Draw(t, "MediaLink")
+		return result
+	})
 
 	return userArtifactSource_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForUserArtifactSource_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForUserArtifactSource_STATUS(gens map[string]gopter.Gen) {
-	gens["DefaultConfigurationLink"] = gen.PtrOf(gen.AlphaString())
-	gens["MediaLink"] = gen.PtrOf(gen.AlphaString())
 }

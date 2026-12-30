@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/app/v20260701/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_SandboxGroupsVnetConnection_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of SandboxGroupsVnetConnection round trips to the hub storage version and back losslessly
 func Test_SandboxGroupsVnetConnection_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_SandboxGroupsVnetConnection_WhenConvertedToHub_RoundTripsWithoutLoss(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from SandboxGroupsVnetConnection to hub returns original",
-		prop.ForAll(RunResourceConversionTestForSandboxGroupsVnetConnection, SandboxGroupsVnetConnectionGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := SandboxGroupsVnetConnectionGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.SandboxGroupsVnetConnection
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual SandboxGroupsVnetConnection
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForSandboxGroupsVnetConnection tests if a specific instance of SandboxGroupsVnetConnection round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForSandboxGroupsVnetConnection(subject SandboxGroupsVnetConnection) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.SandboxGroupsVnetConnection
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual SandboxGroupsVnetConnection
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_SandboxGroupsVnetConnection_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of SandboxGroupsVnetConnection can be assigned to storage and back losslessly
 func Test_SandboxGroupsVnetConnection_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_SandboxGroupsVnetConnection_WhenPropertiesConverted_RoundTripsWithoutL
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from SandboxGroupsVnetConnection to SandboxGroupsVnetConnection via AssignProperties_To_SandboxGroupsVnetConnection & AssignProperties_From_SandboxGroupsVnetConnection returns original",
-		prop.ForAll(RunPropertyAssignmentTestForSandboxGroupsVnetConnection, SandboxGroupsVnetConnectionGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := SandboxGroupsVnetConnectionGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForSandboxGroupsVnetConnection tests if a specific instance of SandboxGroupsVnetConnection can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForSandboxGroupsVnetConnection(subject SandboxGroupsVnetConnection) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.SandboxGroupsVnetConnection
+		err := copied.AssignProperties_To_SandboxGroupsVnetConnection(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.SandboxGroupsVnetConnection
-	err := copied.AssignProperties_To_SandboxGroupsVnetConnection(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual SandboxGroupsVnetConnection
+		err = actual.AssignProperties_From_SandboxGroupsVnetConnection(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual SandboxGroupsVnetConnection
-	err = actual.AssignProperties_From_SandboxGroupsVnetConnection(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_SandboxGroupsVnetConnection_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_SandboxGroupsVnetConnection_WhenSerializedToJson_DeserializesAsEqual(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SandboxGroupsVnetConnection via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSandboxGroupsVnetConnection, SandboxGroupsVnetConnectionGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSandboxGroupsVnetConnection)
 }
 
 // RunJSONSerializationTestForSandboxGroupsVnetConnection runs a test to see if a specific instance of SandboxGroupsVnetConnection round trips to JSON and back losslessly
-func RunJSONSerializationTestForSandboxGroupsVnetConnection(subject SandboxGroupsVnetConnection) string {
+func RunJSONSerializationTestForSandboxGroupsVnetConnection(t *rapid.T) {
+	subject := SandboxGroupsVnetConnectionGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SandboxGroupsVnetConnection
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,35 +122,34 @@ func RunJSONSerializationTestForSandboxGroupsVnetConnection(subject SandboxGroup
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SandboxGroupsVnetConnection instances for property testing - lazily instantiated by
 // SandboxGroupsVnetConnectionGenerator()
-var sandboxGroupsVnetConnectionGenerator gopter.Gen
+var sandboxGroupsVnetConnectionGenerator *rapid.Generator[SandboxGroupsVnetConnection]
 
 // SandboxGroupsVnetConnectionGenerator returns a generator of SandboxGroupsVnetConnection instances for property testing.
-func SandboxGroupsVnetConnectionGenerator() gopter.Gen {
+func SandboxGroupsVnetConnectionGenerator() *rapid.Generator[SandboxGroupsVnetConnection] {
 	if sandboxGroupsVnetConnectionGenerator != nil {
 		return sandboxGroupsVnetConnectionGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForSandboxGroupsVnetConnection(generators)
-	sandboxGroupsVnetConnectionGenerator = gen.Struct(reflect.TypeOf(SandboxGroupsVnetConnection{}), generators)
+	spec := SandboxGroupsVnetConnection_SpecGenerator()
+	status := SandboxGroupsVnetConnection_STATUSGenerator()
+
+	sandboxGroupsVnetConnectionGenerator = rapid.Custom(func(t *rapid.T) SandboxGroupsVnetConnection {
+		var result SandboxGroupsVnetConnection
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return sandboxGroupsVnetConnectionGenerator
 }
 
-// AddRelatedPropertyGeneratorsForSandboxGroupsVnetConnection is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForSandboxGroupsVnetConnection(gens map[string]gopter.Gen) {
-	gens["Spec"] = SandboxGroupsVnetConnection_SpecGenerator()
-	gens["Status"] = SandboxGroupsVnetConnection_STATUSGenerator()
-}
-
+// Test_SandboxGroupsVnetConnectionOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of SandboxGroupsVnetConnectionOperatorSpec can be assigned to storage and back losslessly
 func Test_SandboxGroupsVnetConnectionOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -187,44 +157,34 @@ func Test_SandboxGroupsVnetConnectionOperatorSpec_WhenPropertiesConverted_RoundT
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from SandboxGroupsVnetConnectionOperatorSpec to SandboxGroupsVnetConnectionOperatorSpec via AssignProperties_To_SandboxGroupsVnetConnectionOperatorSpec & AssignProperties_From_SandboxGroupsVnetConnectionOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForSandboxGroupsVnetConnectionOperatorSpec, SandboxGroupsVnetConnectionOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := SandboxGroupsVnetConnectionOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForSandboxGroupsVnetConnectionOperatorSpec tests if a specific instance of SandboxGroupsVnetConnectionOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForSandboxGroupsVnetConnectionOperatorSpec(subject SandboxGroupsVnetConnectionOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.SandboxGroupsVnetConnectionOperatorSpec
+		err := copied.AssignProperties_To_SandboxGroupsVnetConnectionOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.SandboxGroupsVnetConnectionOperatorSpec
-	err := copied.AssignProperties_To_SandboxGroupsVnetConnectionOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual SandboxGroupsVnetConnectionOperatorSpec
+		err = actual.AssignProperties_From_SandboxGroupsVnetConnectionOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual SandboxGroupsVnetConnectionOperatorSpec
-	err = actual.AssignProperties_From_SandboxGroupsVnetConnectionOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_SandboxGroupsVnetConnectionOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -234,29 +194,23 @@ func Test_SandboxGroupsVnetConnectionOperatorSpec_WhenSerializedToJson_Deseriali
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SandboxGroupsVnetConnectionOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSandboxGroupsVnetConnectionOperatorSpec, SandboxGroupsVnetConnectionOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSandboxGroupsVnetConnectionOperatorSpec)
 }
 
 // RunJSONSerializationTestForSandboxGroupsVnetConnectionOperatorSpec runs a test to see if a specific instance of SandboxGroupsVnetConnectionOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForSandboxGroupsVnetConnectionOperatorSpec(subject SandboxGroupsVnetConnectionOperatorSpec) string {
+func RunJSONSerializationTestForSandboxGroupsVnetConnectionOperatorSpec(t *rapid.T) {
+	subject := SandboxGroupsVnetConnectionOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SandboxGroupsVnetConnectionOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -265,28 +219,26 @@ func RunJSONSerializationTestForSandboxGroupsVnetConnectionOperatorSpec(subject 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SandboxGroupsVnetConnectionOperatorSpec instances for property testing - lazily instantiated by
 // SandboxGroupsVnetConnectionOperatorSpecGenerator()
-var sandboxGroupsVnetConnectionOperatorSpecGenerator gopter.Gen
+var sandboxGroupsVnetConnectionOperatorSpecGenerator *rapid.Generator[SandboxGroupsVnetConnectionOperatorSpec]
 
 // SandboxGroupsVnetConnectionOperatorSpecGenerator returns a generator of SandboxGroupsVnetConnectionOperatorSpec instances for property testing.
-func SandboxGroupsVnetConnectionOperatorSpecGenerator() gopter.Gen {
+func SandboxGroupsVnetConnectionOperatorSpecGenerator() *rapid.Generator[SandboxGroupsVnetConnectionOperatorSpec] {
 	if sandboxGroupsVnetConnectionOperatorSpecGenerator != nil {
 		return sandboxGroupsVnetConnectionOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	sandboxGroupsVnetConnectionOperatorSpecGenerator = gen.Struct(reflect.TypeOf(SandboxGroupsVnetConnectionOperatorSpec{}), generators)
+	sandboxGroupsVnetConnectionOperatorSpecGenerator = rapid.Just(SandboxGroupsVnetConnectionOperatorSpec{})
 
 	return sandboxGroupsVnetConnectionOperatorSpecGenerator
 }
 
+// Test_SandboxGroupsVnetConnection_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of SandboxGroupsVnetConnection_STATUS can be assigned to storage and back losslessly
 func Test_SandboxGroupsVnetConnection_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -294,44 +246,34 @@ func Test_SandboxGroupsVnetConnection_STATUS_WhenPropertiesConverted_RoundTripsW
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from SandboxGroupsVnetConnection_STATUS to SandboxGroupsVnetConnection_STATUS via AssignProperties_To_SandboxGroupsVnetConnection_STATUS & AssignProperties_From_SandboxGroupsVnetConnection_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForSandboxGroupsVnetConnection_STATUS, SandboxGroupsVnetConnection_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := SandboxGroupsVnetConnection_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForSandboxGroupsVnetConnection_STATUS tests if a specific instance of SandboxGroupsVnetConnection_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForSandboxGroupsVnetConnection_STATUS(subject SandboxGroupsVnetConnection_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.SandboxGroupsVnetConnection_STATUS
+		err := copied.AssignProperties_To_SandboxGroupsVnetConnection_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.SandboxGroupsVnetConnection_STATUS
-	err := copied.AssignProperties_To_SandboxGroupsVnetConnection_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual SandboxGroupsVnetConnection_STATUS
+		err = actual.AssignProperties_From_SandboxGroupsVnetConnection_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual SandboxGroupsVnetConnection_STATUS
-	err = actual.AssignProperties_From_SandboxGroupsVnetConnection_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_SandboxGroupsVnetConnection_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -341,29 +283,23 @@ func Test_SandboxGroupsVnetConnection_STATUS_WhenSerializedToJson_DeserializesAs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SandboxGroupsVnetConnection_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSandboxGroupsVnetConnection_STATUS, SandboxGroupsVnetConnection_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSandboxGroupsVnetConnection_STATUS)
 }
 
 // RunJSONSerializationTestForSandboxGroupsVnetConnection_STATUS runs a test to see if a specific instance of SandboxGroupsVnetConnection_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForSandboxGroupsVnetConnection_STATUS(subject SandboxGroupsVnetConnection_STATUS) string {
+func RunJSONSerializationTestForSandboxGroupsVnetConnection_STATUS(t *rapid.T) {
+	subject := SandboxGroupsVnetConnection_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SandboxGroupsVnetConnection_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -372,51 +308,38 @@ func RunJSONSerializationTestForSandboxGroupsVnetConnection_STATUS(subject Sandb
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SandboxGroupsVnetConnection_STATUS instances for property testing - lazily instantiated by
 // SandboxGroupsVnetConnection_STATUSGenerator()
-var sandboxGroupsVnetConnection_STATUSGenerator gopter.Gen
+var sandboxGroupsVnetConnection_STATUSGenerator *rapid.Generator[SandboxGroupsVnetConnection_STATUS]
 
 // SandboxGroupsVnetConnection_STATUSGenerator returns a generator of SandboxGroupsVnetConnection_STATUS instances for property testing.
-// We first initialize sandboxGroupsVnetConnection_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func SandboxGroupsVnetConnection_STATUSGenerator() gopter.Gen {
+func SandboxGroupsVnetConnection_STATUSGenerator() *rapid.Generator[SandboxGroupsVnetConnection_STATUS] {
 	if sandboxGroupsVnetConnection_STATUSGenerator != nil {
 		return sandboxGroupsVnetConnection_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSandboxGroupsVnetConnection_STATUS(generators)
-	sandboxGroupsVnetConnection_STATUSGenerator = gen.Struct(reflect.TypeOf(SandboxGroupsVnetConnection_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(VnetConnectionProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSandboxGroupsVnetConnection_STATUS(generators)
-	AddRelatedPropertyGeneratorsForSandboxGroupsVnetConnection_STATUS(generators)
-	sandboxGroupsVnetConnection_STATUSGenerator = gen.Struct(reflect.TypeOf(SandboxGroupsVnetConnection_STATUS{}), generators)
+	sandboxGroupsVnetConnection_STATUSGenerator = rapid.Custom(func(t *rapid.T) SandboxGroupsVnetConnection_STATUS {
+		var result SandboxGroupsVnetConnection_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return sandboxGroupsVnetConnection_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForSandboxGroupsVnetConnection_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSandboxGroupsVnetConnection_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForSandboxGroupsVnetConnection_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForSandboxGroupsVnetConnection_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(VnetConnectionProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
-}
-
+// Test_SandboxGroupsVnetConnection_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of SandboxGroupsVnetConnection_Spec can be assigned to storage and back losslessly
 func Test_SandboxGroupsVnetConnection_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -424,44 +347,34 @@ func Test_SandboxGroupsVnetConnection_Spec_WhenPropertiesConverted_RoundTripsWit
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from SandboxGroupsVnetConnection_Spec to SandboxGroupsVnetConnection_Spec via AssignProperties_To_SandboxGroupsVnetConnection_Spec & AssignProperties_From_SandboxGroupsVnetConnection_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForSandboxGroupsVnetConnection_Spec, SandboxGroupsVnetConnection_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := SandboxGroupsVnetConnection_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForSandboxGroupsVnetConnection_Spec tests if a specific instance of SandboxGroupsVnetConnection_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForSandboxGroupsVnetConnection_Spec(subject SandboxGroupsVnetConnection_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.SandboxGroupsVnetConnection_Spec
+		err := copied.AssignProperties_To_SandboxGroupsVnetConnection_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.SandboxGroupsVnetConnection_Spec
-	err := copied.AssignProperties_To_SandboxGroupsVnetConnection_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual SandboxGroupsVnetConnection_Spec
+		err = actual.AssignProperties_From_SandboxGroupsVnetConnection_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual SandboxGroupsVnetConnection_Spec
-	err = actual.AssignProperties_From_SandboxGroupsVnetConnection_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_SandboxGroupsVnetConnection_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -471,29 +384,23 @@ func Test_SandboxGroupsVnetConnection_Spec_WhenSerializedToJson_DeserializesAsEq
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SandboxGroupsVnetConnection_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSandboxGroupsVnetConnection_Spec, SandboxGroupsVnetConnection_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSandboxGroupsVnetConnection_Spec)
 }
 
 // RunJSONSerializationTestForSandboxGroupsVnetConnection_Spec runs a test to see if a specific instance of SandboxGroupsVnetConnection_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForSandboxGroupsVnetConnection_Spec(subject SandboxGroupsVnetConnection_Spec) string {
+func RunJSONSerializationTestForSandboxGroupsVnetConnection_Spec(t *rapid.T) {
+	subject := SandboxGroupsVnetConnection_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SandboxGroupsVnetConnection_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -502,49 +409,36 @@ func RunJSONSerializationTestForSandboxGroupsVnetConnection_Spec(subject Sandbox
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SandboxGroupsVnetConnection_Spec instances for property testing - lazily instantiated by
 // SandboxGroupsVnetConnection_SpecGenerator()
-var sandboxGroupsVnetConnection_SpecGenerator gopter.Gen
+var sandboxGroupsVnetConnection_SpecGenerator *rapid.Generator[SandboxGroupsVnetConnection_Spec]
 
 // SandboxGroupsVnetConnection_SpecGenerator returns a generator of SandboxGroupsVnetConnection_Spec instances for property testing.
-// We first initialize sandboxGroupsVnetConnection_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func SandboxGroupsVnetConnection_SpecGenerator() gopter.Gen {
+func SandboxGroupsVnetConnection_SpecGenerator() *rapid.Generator[SandboxGroupsVnetConnection_Spec] {
 	if sandboxGroupsVnetConnection_SpecGenerator != nil {
 		return sandboxGroupsVnetConnection_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSandboxGroupsVnetConnection_Spec(generators)
-	sandboxGroupsVnetConnection_SpecGenerator = gen.Struct(reflect.TypeOf(SandboxGroupsVnetConnection_Spec{}), generators)
+	azureName := rapid.String()
+	operatorSpec := rapid.Ptr(SandboxGroupsVnetConnectionOperatorSpecGenerator(), true)
+	properties := rapid.Ptr(VnetConnectionPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSandboxGroupsVnetConnection_Spec(generators)
-	AddRelatedPropertyGeneratorsForSandboxGroupsVnetConnection_Spec(generators)
-	sandboxGroupsVnetConnection_SpecGenerator = gen.Struct(reflect.TypeOf(SandboxGroupsVnetConnection_Spec{}), generators)
+	sandboxGroupsVnetConnection_SpecGenerator = rapid.Custom(func(t *rapid.T) SandboxGroupsVnetConnection_Spec {
+		var result SandboxGroupsVnetConnection_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return sandboxGroupsVnetConnection_SpecGenerator
 }
 
-// AddIndependentPropertyGeneratorsForSandboxGroupsVnetConnection_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSandboxGroupsVnetConnection_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForSandboxGroupsVnetConnection_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForSandboxGroupsVnetConnection_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(SandboxGroupsVnetConnectionOperatorSpecGenerator())
-	gens["Properties"] = gen.PtrOf(VnetConnectionPropertiesGenerator())
-}
-
+// Test_VnetConnectionProperties_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of VnetConnectionProperties can be assigned to storage and back losslessly
 func Test_VnetConnectionProperties_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -552,44 +446,34 @@ func Test_VnetConnectionProperties_WhenPropertiesConverted_RoundTripsWithoutLoss
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from VnetConnectionProperties to VnetConnectionProperties via AssignProperties_To_VnetConnectionProperties & AssignProperties_From_VnetConnectionProperties returns original",
-		prop.ForAll(RunPropertyAssignmentTestForVnetConnectionProperties, VnetConnectionPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := VnetConnectionPropertiesGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForVnetConnectionProperties tests if a specific instance of VnetConnectionProperties can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForVnetConnectionProperties(subject VnetConnectionProperties) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.VnetConnectionProperties
+		err := copied.AssignProperties_To_VnetConnectionProperties(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.VnetConnectionProperties
-	err := copied.AssignProperties_To_VnetConnectionProperties(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual VnetConnectionProperties
+		err = actual.AssignProperties_From_VnetConnectionProperties(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual VnetConnectionProperties
-	err = actual.AssignProperties_From_VnetConnectionProperties(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_VnetConnectionProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -599,29 +483,23 @@ func Test_VnetConnectionProperties_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of VnetConnectionProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForVnetConnectionProperties, VnetConnectionPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForVnetConnectionProperties)
 }
 
 // RunJSONSerializationTestForVnetConnectionProperties runs a test to see if a specific instance of VnetConnectionProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForVnetConnectionProperties(subject VnetConnectionProperties) string {
+func RunJSONSerializationTestForVnetConnectionProperties(t *rapid.T) {
+	subject := VnetConnectionPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual VnetConnectionProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -630,28 +508,26 @@ func RunJSONSerializationTestForVnetConnectionProperties(subject VnetConnectionP
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of VnetConnectionProperties instances for property testing - lazily instantiated by
 // VnetConnectionPropertiesGenerator()
-var vnetConnectionPropertiesGenerator gopter.Gen
+var vnetConnectionPropertiesGenerator *rapid.Generator[VnetConnectionProperties]
 
 // VnetConnectionPropertiesGenerator returns a generator of VnetConnectionProperties instances for property testing.
-func VnetConnectionPropertiesGenerator() gopter.Gen {
+func VnetConnectionPropertiesGenerator() *rapid.Generator[VnetConnectionProperties] {
 	if vnetConnectionPropertiesGenerator != nil {
 		return vnetConnectionPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	vnetConnectionPropertiesGenerator = gen.Struct(reflect.TypeOf(VnetConnectionProperties{}), generators)
+	vnetConnectionPropertiesGenerator = rapid.Just(VnetConnectionProperties{})
 
 	return vnetConnectionPropertiesGenerator
 }
 
+// Test_VnetConnectionProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of VnetConnectionProperties_STATUS can be assigned to storage and back losslessly
 func Test_VnetConnectionProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -659,44 +535,34 @@ func Test_VnetConnectionProperties_STATUS_WhenPropertiesConverted_RoundTripsWith
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from VnetConnectionProperties_STATUS to VnetConnectionProperties_STATUS via AssignProperties_To_VnetConnectionProperties_STATUS & AssignProperties_From_VnetConnectionProperties_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForVnetConnectionProperties_STATUS, VnetConnectionProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := VnetConnectionProperties_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForVnetConnectionProperties_STATUS tests if a specific instance of VnetConnectionProperties_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForVnetConnectionProperties_STATUS(subject VnetConnectionProperties_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.VnetConnectionProperties_STATUS
+		err := copied.AssignProperties_To_VnetConnectionProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.VnetConnectionProperties_STATUS
-	err := copied.AssignProperties_To_VnetConnectionProperties_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual VnetConnectionProperties_STATUS
+		err = actual.AssignProperties_From_VnetConnectionProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual VnetConnectionProperties_STATUS
-	err = actual.AssignProperties_From_VnetConnectionProperties_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_VnetConnectionProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -706,29 +572,23 @@ func Test_VnetConnectionProperties_STATUS_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of VnetConnectionProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForVnetConnectionProperties_STATUS, VnetConnectionProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForVnetConnectionProperties_STATUS)
 }
 
 // RunJSONSerializationTestForVnetConnectionProperties_STATUS runs a test to see if a specific instance of VnetConnectionProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForVnetConnectionProperties_STATUS(subject VnetConnectionProperties_STATUS) string {
+func RunJSONSerializationTestForVnetConnectionProperties_STATUS(t *rapid.T) {
+	subject := VnetConnectionProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual VnetConnectionProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -737,37 +597,29 @@ func RunJSONSerializationTestForVnetConnectionProperties_STATUS(subject VnetConn
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of VnetConnectionProperties_STATUS instances for property testing - lazily instantiated by
 // VnetConnectionProperties_STATUSGenerator()
-var vnetConnectionProperties_STATUSGenerator gopter.Gen
+var vnetConnectionProperties_STATUSGenerator *rapid.Generator[VnetConnectionProperties_STATUS]
 
 // VnetConnectionProperties_STATUSGenerator returns a generator of VnetConnectionProperties_STATUS instances for property testing.
-func VnetConnectionProperties_STATUSGenerator() gopter.Gen {
+func VnetConnectionProperties_STATUSGenerator() *rapid.Generator[VnetConnectionProperties_STATUS] {
 	if vnetConnectionProperties_STATUSGenerator != nil {
 		return vnetConnectionProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForVnetConnectionProperties_STATUS(generators)
-	vnetConnectionProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(VnetConnectionProperties_STATUS{}), generators)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]VnetConnectionProvisioningState_STATUS{VnetConnectionProvisioningState_STATUS_Canceled, VnetConnectionProvisioningState_STATUS_Deleting, VnetConnectionProvisioningState_STATUS_Failed, VnetConnectionProvisioningState_STATUS_InProgress, VnetConnectionProvisioningState_STATUS_Succeeded, VnetConnectionProvisioningState_STATUS_Updating}), true)
+	subnetId := rapid.Ptr(rapid.String(), true)
+
+	vnetConnectionProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) VnetConnectionProperties_STATUS {
+		var result VnetConnectionProperties_STATUS
+		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
+		result.SubnetId = subnetId.Draw(t, "SubnetId")
+		return result
+	})
 
 	return vnetConnectionProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForVnetConnectionProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForVnetConnectionProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		VnetConnectionProvisioningState_STATUS_Canceled,
-		VnetConnectionProvisioningState_STATUS_Deleting,
-		VnetConnectionProvisioningState_STATUS_Failed,
-		VnetConnectionProvisioningState_STATUS_InProgress,
-		VnetConnectionProvisioningState_STATUS_Succeeded,
-		VnetConnectionProvisioningState_STATUS_Updating))
-	gens["SubnetId"] = gen.PtrOf(gen.AlphaString())
 }

@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ServiceGroupsUser_Spec_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceGroupsUser_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceGroupsUser_Spec, ServiceGroupsUser_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceGroupsUser_Spec)
 }
 
 // RunJSONSerializationTestForServiceGroupsUser_Spec runs a test to see if a specific instance of ServiceGroupsUser_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceGroupsUser_Spec(subject ServiceGroupsUser_Spec) string {
+func RunJSONSerializationTestForServiceGroupsUser_Spec(t *rapid.T) {
+	subject := ServiceGroupsUser_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceGroupsUser_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,30 +45,27 @@ func RunJSONSerializationTestForServiceGroupsUser_Spec(subject ServiceGroupsUser
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceGroupsUser_Spec instances for property testing - lazily instantiated by
 // ServiceGroupsUser_SpecGenerator()
-var serviceGroupsUser_SpecGenerator gopter.Gen
+var serviceGroupsUser_SpecGenerator *rapid.Generator[ServiceGroupsUser_Spec]
 
 // ServiceGroupsUser_SpecGenerator returns a generator of ServiceGroupsUser_Spec instances for property testing.
-func ServiceGroupsUser_SpecGenerator() gopter.Gen {
+func ServiceGroupsUser_SpecGenerator() *rapid.Generator[ServiceGroupsUser_Spec] {
 	if serviceGroupsUser_SpecGenerator != nil {
 		return serviceGroupsUser_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceGroupsUser_Spec(generators)
-	serviceGroupsUser_SpecGenerator = gen.Struct(reflect.TypeOf(ServiceGroupsUser_Spec{}), generators)
+	name := rapid.String()
+
+	serviceGroupsUser_SpecGenerator = rapid.Custom(func(t *rapid.T) ServiceGroupsUser_Spec {
+		var result ServiceGroupsUser_Spec
+		result.Name = name.Draw(t, "Name")
+		return result
+	})
 
 	return serviceGroupsUser_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServiceGroupsUser_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServiceGroupsUser_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
 }

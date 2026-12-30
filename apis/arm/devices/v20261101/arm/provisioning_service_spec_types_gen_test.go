@@ -64,7 +64,7 @@ func IotDpsPropertiesDescriptionGenerator() *rapid.Generator[IotDpsPropertiesDes
 	allocationPolicy := rapid.Ptr(rapid.SampledFrom([]AllocationPolicy{AllocationPolicy_GeoLatency, AllocationPolicy_Hashed, AllocationPolicy_Static}), true)
 	authorizationPolicies := rapid.SliceOf(SharedAccessSignatureAuthorizationRuleAccessRightsDescriptionGenerator())
 	iotHubs := rapid.SliceOf(IotHubDefinitionDescriptionGenerator())
-	ipFilterRules := rapid.SliceOf(IpFilterRuleGenerator())
+	ipFilterRules := rapid.SliceOf(IotdpsIpFilterRuleGenerator())
 	publicNetworkAccess := rapid.Ptr(rapid.SampledFrom([]PublicNetworkAccess{PublicNetworkAccess_Disabled, PublicNetworkAccess_Enabled}), true)
 	state := rapid.Ptr(rapid.SampledFrom([]State{State_Activating, State_ActivationFailed, State_Active, State_Deleted, State_Deleting, State_DeletionFailed, State_FailingOver, State_FailoverFailed, State_Resuming, State_Suspended, State_Suspending, State_Transitioning}), true)
 
@@ -210,19 +210,19 @@ func IotHubDefinitionDescriptionGenerator() *rapid.Generator[IotHubDefinitionDes
 	return iotHubDefinitionDescriptionGenerator
 }
 
-func Test_IpFilterRule_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+func Test_IotdpsIpFilterRule_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 	t.Parallel()
 
 	if testing.Short() {
 		return
 	}
 
-	rapid.Check(t, RunJSONSerializationTestForIpFilterRule)
+	rapid.Check(t, RunJSONSerializationTestForIotdpsIpFilterRule)
 }
 
-// RunJSONSerializationTestForIpFilterRule runs a test to see if a specific instance of IpFilterRule round trips to JSON and back losslessly
-func RunJSONSerializationTestForIpFilterRule(t *rapid.T) {
-	subject := IpFilterRuleGenerator().Draw(t, "subject")
+// RunJSONSerializationTestForIotdpsIpFilterRule runs a test to see if a specific instance of IotdpsIpFilterRule round trips to JSON and back losslessly
+func RunJSONSerializationTestForIotdpsIpFilterRule(t *rapid.T) {
+	subject := IotdpsIpFilterRuleGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
@@ -230,7 +230,7 @@ func RunJSONSerializationTestForIpFilterRule(t *rapid.T) {
 	}
 
 	// Deserialize back into memory
-	var actual IpFilterRule
+	var actual IotdpsIpFilterRule
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
 		t.Fatal(err)
@@ -246,21 +246,21 @@ func RunJSONSerializationTestForIpFilterRule(t *rapid.T) {
 	}
 }
 
-// Generator of IpFilterRule instances for property testing - lazily instantiated by IpFilterRuleGenerator()
-var ipFilterRuleGenerator *rapid.Generator[IpFilterRule]
+// Generator of IotdpsIpFilterRule instances for property testing - lazily instantiated by IotdpsIpFilterRuleGenerator()
+var iotdpsIpFilterRuleGenerator *rapid.Generator[IotdpsIpFilterRule]
 
-// IpFilterRuleGenerator returns a generator of IpFilterRule instances for property testing.
-func IpFilterRuleGenerator() *rapid.Generator[IpFilterRule] {
-	if ipFilterRuleGenerator != nil {
-		return ipFilterRuleGenerator
+// IotdpsIpFilterRuleGenerator returns a generator of IotdpsIpFilterRule instances for property testing.
+func IotdpsIpFilterRuleGenerator() *rapid.Generator[IotdpsIpFilterRule] {
+	if iotdpsIpFilterRuleGenerator != nil {
+		return iotdpsIpFilterRuleGenerator
 	}
 
 	ptrString := rapid.Ptr(rapid.String(), true)
 	action := rapid.Ptr(rapid.SampledFrom([]IpFilterActionType{IpFilterActionType_Accept, IpFilterActionType_Reject}), true)
 	target := rapid.Ptr(rapid.SampledFrom([]IpFilterTargetType{IpFilterTargetType_All, IpFilterTargetType_DeviceApi, IpFilterTargetType_ServiceApi}), true)
 
-	ipFilterRuleGenerator = rapid.Custom(func(t *rapid.T) IpFilterRule {
-		var result IpFilterRule
+	iotdpsIpFilterRuleGenerator = rapid.Custom(func(t *rapid.T) IotdpsIpFilterRule {
+		var result IotdpsIpFilterRule
 		result.Action = action.Draw(t, "Action")
 		result.FilterName = ptrString.Draw(t, "FilterName")
 		result.IpMask = ptrString.Draw(t, "IpMask")
@@ -268,7 +268,7 @@ func IpFilterRuleGenerator() *rapid.Generator[IpFilterRule] {
 		return result
 	})
 
-	return ipFilterRuleGenerator
+	return iotdpsIpFilterRuleGenerator
 }
 
 func Test_ManagedServiceIdentity_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {

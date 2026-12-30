@@ -9,7 +9,6 @@ import (
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/configmaps"
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/core"
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/secrets"
-	storage "github.com/highfivelabs/aso-extensions/apis/arm/devices/v20261101/storage"
 	"github.com/rotisserie/eris"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
@@ -254,78 +253,6 @@ type CertificateProperties struct {
 	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 }
 
-// AssignProperties_From_CertificateProperties populates our CertificateProperties from the provided source CertificateProperties
-func (properties *CertificateProperties) AssignProperties_From_CertificateProperties(source *storage.CertificateProperties) error {
-	// Clone the existing property bag
-	propertyBag := genruntime.NewPropertyBag(source.PropertyBag)
-
-	// Certificate
-	properties.Certificate = genruntime.ClonePointerToString(source.Certificate)
-
-	// IsVerified
-	if source.IsVerified != nil {
-		isVerified := *source.IsVerified
-		properties.IsVerified = &isVerified
-	} else {
-		properties.IsVerified = nil
-	}
-
-	// Update the property bag
-	if len(propertyBag) > 0 {
-		properties.PropertyBag = propertyBag
-	} else {
-		properties.PropertyBag = nil
-	}
-
-	// Invoke the augmentConversionForCertificateProperties interface (if implemented) to customize the conversion
-	var propertiesAsAny any = properties
-	if augmentedProperties, ok := propertiesAsAny.(augmentConversionForCertificateProperties); ok {
-		err := augmentedProperties.AssignPropertiesFrom(source)
-		if err != nil {
-			return eris.Wrap(err, "calling augmented AssignPropertiesFrom() for conversion")
-		}
-	}
-
-	// No error
-	return nil
-}
-
-// AssignProperties_To_CertificateProperties populates the provided destination CertificateProperties from our CertificateProperties
-func (properties *CertificateProperties) AssignProperties_To_CertificateProperties(destination *storage.CertificateProperties) error {
-	// Clone the existing property bag
-	propertyBag := genruntime.NewPropertyBag(properties.PropertyBag)
-
-	// Certificate
-	destination.Certificate = genruntime.ClonePointerToString(properties.Certificate)
-
-	// IsVerified
-	if properties.IsVerified != nil {
-		isVerified := *properties.IsVerified
-		destination.IsVerified = &isVerified
-	} else {
-		destination.IsVerified = nil
-	}
-
-	// Update the property bag
-	if len(propertyBag) > 0 {
-		destination.PropertyBag = propertyBag
-	} else {
-		destination.PropertyBag = nil
-	}
-
-	// Invoke the augmentConversionForCertificateProperties interface (if implemented) to customize the conversion
-	var propertiesAsAny any = properties
-	if augmentedProperties, ok := propertiesAsAny.(augmentConversionForCertificateProperties); ok {
-		err := augmentedProperties.AssignPropertiesTo(destination)
-		if err != nil {
-			return eris.Wrap(err, "calling augmented AssignPropertiesTo() for conversion")
-		}
-	}
-
-	// No error
-	return nil
-}
-
 // Storage version of v20230630.CertificateProperties_STATUS
 // The description of an X509 CA Certificate.
 type CertificateProperties_STATUS struct {
@@ -339,124 +266,12 @@ type CertificateProperties_STATUS struct {
 	Updated     *string                `json:"updated,omitempty"`
 }
 
-// AssignProperties_From_CertificateProperties_STATUS populates our CertificateProperties_STATUS from the provided source CertificateProperties_STATUS
-func (properties *CertificateProperties_STATUS) AssignProperties_From_CertificateProperties_STATUS(source *storage.CertificateProperties_STATUS) error {
-	// Clone the existing property bag
-	propertyBag := genruntime.NewPropertyBag(source.PropertyBag)
-
-	// Certificate
-	properties.Certificate = genruntime.ClonePointerToString(source.Certificate)
-
-	// Created
-	properties.Created = genruntime.ClonePointerToString(source.Created)
-
-	// Expiry
-	properties.Expiry = genruntime.ClonePointerToString(source.Expiry)
-
-	// IsVerified
-	if source.IsVerified != nil {
-		isVerified := *source.IsVerified
-		properties.IsVerified = &isVerified
-	} else {
-		properties.IsVerified = nil
-	}
-
-	// Subject
-	properties.Subject = genruntime.ClonePointerToString(source.Subject)
-
-	// Thumbprint
-	properties.Thumbprint = genruntime.ClonePointerToString(source.Thumbprint)
-
-	// Updated
-	properties.Updated = genruntime.ClonePointerToString(source.Updated)
-
-	// Update the property bag
-	if len(propertyBag) > 0 {
-		properties.PropertyBag = propertyBag
-	} else {
-		properties.PropertyBag = nil
-	}
-
-	// Invoke the augmentConversionForCertificateProperties_STATUS interface (if implemented) to customize the conversion
-	var propertiesAsAny any = properties
-	if augmentedProperties, ok := propertiesAsAny.(augmentConversionForCertificateProperties_STATUS); ok {
-		err := augmentedProperties.AssignPropertiesFrom(source)
-		if err != nil {
-			return eris.Wrap(err, "calling augmented AssignPropertiesFrom() for conversion")
-		}
-	}
-
-	// No error
-	return nil
-}
-
-// AssignProperties_To_CertificateProperties_STATUS populates the provided destination CertificateProperties_STATUS from our CertificateProperties_STATUS
-func (properties *CertificateProperties_STATUS) AssignProperties_To_CertificateProperties_STATUS(destination *storage.CertificateProperties_STATUS) error {
-	// Clone the existing property bag
-	propertyBag := genruntime.NewPropertyBag(properties.PropertyBag)
-
-	// Certificate
-	destination.Certificate = genruntime.ClonePointerToString(properties.Certificate)
-
-	// Created
-	destination.Created = genruntime.ClonePointerToString(properties.Created)
-
-	// Expiry
-	destination.Expiry = genruntime.ClonePointerToString(properties.Expiry)
-
-	// IsVerified
-	if properties.IsVerified != nil {
-		isVerified := *properties.IsVerified
-		destination.IsVerified = &isVerified
-	} else {
-		destination.IsVerified = nil
-	}
-
-	// Subject
-	destination.Subject = genruntime.ClonePointerToString(properties.Subject)
-
-	// Thumbprint
-	destination.Thumbprint = genruntime.ClonePointerToString(properties.Thumbprint)
-
-	// Updated
-	destination.Updated = genruntime.ClonePointerToString(properties.Updated)
-
-	// Update the property bag
-	if len(propertyBag) > 0 {
-		destination.PropertyBag = propertyBag
-	} else {
-		destination.PropertyBag = nil
-	}
-
-	// Invoke the augmentConversionForCertificateProperties_STATUS interface (if implemented) to customize the conversion
-	var propertiesAsAny any = properties
-	if augmentedProperties, ok := propertiesAsAny.(augmentConversionForCertificateProperties_STATUS); ok {
-		err := augmentedProperties.AssignPropertiesTo(destination)
-		if err != nil {
-			return eris.Wrap(err, "calling augmented AssignPropertiesTo() for conversion")
-		}
-	}
-
-	// No error
-	return nil
-}
-
 // Storage version of v20230630.IotHubsCertificateOperatorSpec
 // Details for configuring operator behavior. Fields in this struct are interpreted by the operator directly rather than being passed to Azure
 type IotHubsCertificateOperatorSpec struct {
 	ConfigMapExpressions []*core.DestinationExpression `json:"configMapExpressions,omitempty"`
 	PropertyBag          genruntime.PropertyBag        `json:"$propertyBag,omitempty"`
 	SecretExpressions    []*core.DestinationExpression `json:"secretExpressions,omitempty"`
-}
-
-type augmentConversionForCertificateProperties interface {
-	AssignPropertiesFrom(src *storage.CertificateProperties) error
-	AssignPropertiesTo(dst *storage.CertificateProperties) error
-}
-
-type augmentConversionForCertificateProperties_STATUS interface {
-	AssignPropertiesFrom(src *storage.CertificateProperties_STATUS) error
-	AssignPropertiesTo(dst *storage.CertificateProperties_STATUS) error
 }
 
 func init() {

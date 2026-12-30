@@ -60,15 +60,11 @@ func ClustersPool_SpecGenerator() *rapid.Generator[ClustersPool_Spec] {
 
 	name := rapid.String()
 	properties := rapid.Ptr(PoolPropertiesGenerator(), true)
-	tags := rapid.MapOf(
-		rapid.String(),
-		rapid.String())
 
 	clustersPool_SpecGenerator = rapid.Custom(func(t *rapid.T) ClustersPool_Spec {
 		var result ClustersPool_Spec
 		result.Name = name.Draw(t, "Name")
 		result.Properties = properties.Draw(t, "Properties")
-		result.Tags = tags.Draw(t, "Tags")
 		return result
 	})
 

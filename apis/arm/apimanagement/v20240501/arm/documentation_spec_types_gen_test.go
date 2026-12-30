@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_DocumentationContractProperties_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DocumentationContractProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDocumentationContractProperties, DocumentationContractPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDocumentationContractProperties)
 }
 
 // RunJSONSerializationTestForDocumentationContractProperties runs a test to see if a specific instance of DocumentationContractProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForDocumentationContractProperties(subject DocumentationContractProperties) string {
+func RunJSONSerializationTestForDocumentationContractProperties(t *rapid.T) {
+	subject := DocumentationContractPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DocumentationContractProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,33 +45,30 @@ func RunJSONSerializationTestForDocumentationContractProperties(subject Document
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DocumentationContractProperties instances for property testing - lazily instantiated by
 // DocumentationContractPropertiesGenerator()
-var documentationContractPropertiesGenerator gopter.Gen
+var documentationContractPropertiesGenerator *rapid.Generator[DocumentationContractProperties]
 
 // DocumentationContractPropertiesGenerator returns a generator of DocumentationContractProperties instances for property testing.
-func DocumentationContractPropertiesGenerator() gopter.Gen {
+func DocumentationContractPropertiesGenerator() *rapid.Generator[DocumentationContractProperties] {
 	if documentationContractPropertiesGenerator != nil {
 		return documentationContractPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDocumentationContractProperties(generators)
-	documentationContractPropertiesGenerator = gen.Struct(reflect.TypeOf(DocumentationContractProperties{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	documentationContractPropertiesGenerator = rapid.Custom(func(t *rapid.T) DocumentationContractProperties {
+		var result DocumentationContractProperties
+		result.Content = ptrString.Draw(t, "Content")
+		result.Title = ptrString.Draw(t, "Title")
+		return result
+	})
 
 	return documentationContractPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDocumentationContractProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDocumentationContractProperties(gens map[string]gopter.Gen) {
-	gens["Content"] = gen.PtrOf(gen.AlphaString())
-	gens["Title"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_Documentation_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -91,29 +78,23 @@ func Test_Documentation_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of Documentation_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDocumentation_Spec, Documentation_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDocumentation_Spec)
 }
 
 // RunJSONSerializationTestForDocumentation_Spec runs a test to see if a specific instance of Documentation_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForDocumentation_Spec(subject Documentation_Spec) string {
+func RunJSONSerializationTestForDocumentation_Spec(t *rapid.T) {
+	subject := Documentation_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual Documentation_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -122,43 +103,28 @@ func RunJSONSerializationTestForDocumentation_Spec(subject Documentation_Spec) s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of Documentation_Spec instances for property testing - lazily instantiated by Documentation_SpecGenerator()
-var documentation_SpecGenerator gopter.Gen
+var documentation_SpecGenerator *rapid.Generator[Documentation_Spec]
 
 // Documentation_SpecGenerator returns a generator of Documentation_Spec instances for property testing.
-// We first initialize documentation_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func Documentation_SpecGenerator() gopter.Gen {
+func Documentation_SpecGenerator() *rapid.Generator[Documentation_Spec] {
 	if documentation_SpecGenerator != nil {
 		return documentation_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDocumentation_Spec(generators)
-	documentation_SpecGenerator = gen.Struct(reflect.TypeOf(Documentation_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(DocumentationContractPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDocumentation_Spec(generators)
-	AddRelatedPropertyGeneratorsForDocumentation_Spec(generators)
-	documentation_SpecGenerator = gen.Struct(reflect.TypeOf(Documentation_Spec{}), generators)
+	documentation_SpecGenerator = rapid.Custom(func(t *rapid.T) Documentation_Spec {
+		var result Documentation_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return documentation_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDocumentation_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDocumentation_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForDocumentation_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForDocumentation_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(DocumentationContractPropertiesGenerator())
 }

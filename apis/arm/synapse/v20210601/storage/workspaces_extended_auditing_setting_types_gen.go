@@ -28,7 +28,7 @@ import (
 // +kubebuilder:printcolumn:name="Message",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].message"
 // Storage version of v20210601.WorkspacesExtendedAuditingSetting
 // Generator information:
-// - Generated from: /synapse/resource-manager/Microsoft.Synapse/stable/2021-06-01/sqlServer.json
+// - Generated from: /synapse/resource-manager/Microsoft.Synapse/Synapse/stable/2021-06-01/sqlServer.json
 // - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Synapse/workspaces/{workspaceName}/extendedAuditingSettings/default
 type WorkspacesExtendedAuditingSetting struct {
 	metav1.TypeMeta   `json:",inline"`
@@ -158,7 +158,7 @@ func (setting *WorkspacesExtendedAuditingSetting) OriginalGVK() *schema.GroupVer
 // +kubebuilder:object:root=true
 // Storage version of v20210601.WorkspacesExtendedAuditingSetting
 // Generator information:
-// - Generated from: /synapse/resource-manager/Microsoft.Synapse/stable/2021-06-01/sqlServer.json
+// - Generated from: /synapse/resource-manager/Microsoft.Synapse/Synapse/stable/2021-06-01/sqlServer.json
 // - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Synapse/workspaces/{workspaceName}/extendedAuditingSettings/default
 type WorkspacesExtendedAuditingSettingList struct {
 	metav1.TypeMeta `json:",inline"`

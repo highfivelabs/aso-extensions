@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_NodeCustomizationProperties_WhenSerializedToJson_DeserializesAsEqual(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of NodeCustomizationProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForNodeCustomizationProperties, NodeCustomizationPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForNodeCustomizationProperties)
 }
 
 // RunJSONSerializationTestForNodeCustomizationProperties runs a test to see if a specific instance of NodeCustomizationProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForNodeCustomizationProperties(subject NodeCustomizationProperties) string {
+func RunJSONSerializationTestForNodeCustomizationProperties(t *rapid.T) {
+	subject := NodeCustomizationPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual NodeCustomizationProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,47 +45,33 @@ func RunJSONSerializationTestForNodeCustomizationProperties(subject NodeCustomiz
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of NodeCustomizationProperties instances for property testing - lazily instantiated by
 // NodeCustomizationPropertiesGenerator()
-var nodeCustomizationPropertiesGenerator gopter.Gen
+var nodeCustomizationPropertiesGenerator *rapid.Generator[NodeCustomizationProperties]
 
 // NodeCustomizationPropertiesGenerator returns a generator of NodeCustomizationProperties instances for property testing.
-// We first initialize nodeCustomizationPropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func NodeCustomizationPropertiesGenerator() gopter.Gen {
+func NodeCustomizationPropertiesGenerator() *rapid.Generator[NodeCustomizationProperties] {
 	if nodeCustomizationPropertiesGenerator != nil {
 		return nodeCustomizationPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForNodeCustomizationProperties(generators)
-	nodeCustomizationPropertiesGenerator = gen.Struct(reflect.TypeOf(NodeCustomizationProperties{}), generators)
+	containerImages := rapid.SliceOf(rapid.String())
+	customizationScripts := rapid.SliceOf(NodeCustomizationScriptGenerator())
+	version := rapid.Ptr(rapid.String(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForNodeCustomizationProperties(generators)
-	AddRelatedPropertyGeneratorsForNodeCustomizationProperties(generators)
-	nodeCustomizationPropertiesGenerator = gen.Struct(reflect.TypeOf(NodeCustomizationProperties{}), generators)
+	nodeCustomizationPropertiesGenerator = rapid.Custom(func(t *rapid.T) NodeCustomizationProperties {
+		var result NodeCustomizationProperties
+		result.ContainerImages = containerImages.Draw(t, "ContainerImages")
+		result.CustomizationScripts = customizationScripts.Draw(t, "CustomizationScripts")
+		result.Version = version.Draw(t, "Version")
+		return result
+	})
 
 	return nodeCustomizationPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForNodeCustomizationProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForNodeCustomizationProperties(gens map[string]gopter.Gen) {
-	gens["ContainerImages"] = gen.SliceOf(gen.AlphaString())
-	gens["Version"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForNodeCustomizationProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForNodeCustomizationProperties(gens map[string]gopter.Gen) {
-	gens["CustomizationScripts"] = gen.SliceOf(NodeCustomizationScriptGenerator())
 }
 
 func Test_NodeCustomizationScript_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -105,29 +81,23 @@ func Test_NodeCustomizationScript_WhenSerializedToJson_DeserializesAsEqual(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of NodeCustomizationScript via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForNodeCustomizationScript, NodeCustomizationScriptGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForNodeCustomizationScript)
 }
 
 // RunJSONSerializationTestForNodeCustomizationScript runs a test to see if a specific instance of NodeCustomizationScript round trips to JSON and back losslessly
-func RunJSONSerializationTestForNodeCustomizationScript(subject NodeCustomizationScript) string {
+func RunJSONSerializationTestForNodeCustomizationScript(t *rapid.T) {
+	subject := NodeCustomizationScriptGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual NodeCustomizationScript
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -136,36 +106,36 @@ func RunJSONSerializationTestForNodeCustomizationScript(subject NodeCustomizatio
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of NodeCustomizationScript instances for property testing - lazily instantiated by
 // NodeCustomizationScriptGenerator()
-var nodeCustomizationScriptGenerator gopter.Gen
+var nodeCustomizationScriptGenerator *rapid.Generator[NodeCustomizationScript]
 
 // NodeCustomizationScriptGenerator returns a generator of NodeCustomizationScript instances for property testing.
-func NodeCustomizationScriptGenerator() gopter.Gen {
+func NodeCustomizationScriptGenerator() *rapid.Generator[NodeCustomizationScript] {
 	if nodeCustomizationScriptGenerator != nil {
 		return nodeCustomizationScriptGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForNodeCustomizationScript(generators)
-	nodeCustomizationScriptGenerator = gen.Struct(reflect.TypeOf(NodeCustomizationScript{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	executionPoint := rapid.Ptr(rapid.SampledFrom([]ExecutionPoint{ExecutionPoint_NodeImageBuildTime, ExecutionPoint_NodeProvisionTime}), true)
+	rebootAfter := rapid.Ptr(rapid.Bool(), true)
+	scriptType := rapid.Ptr(rapid.SampledFrom([]ScriptType{ScriptType_Bash, ScriptType_PowerShell}), true)
+
+	nodeCustomizationScriptGenerator = rapid.Custom(func(t *rapid.T) NodeCustomizationScript {
+		var result NodeCustomizationScript
+		result.ExecutionPoint = executionPoint.Draw(t, "ExecutionPoint")
+		result.Name = ptrString.Draw(t, "Name")
+		result.RebootAfter = rebootAfter.Draw(t, "RebootAfter")
+		result.Script = ptrString.Draw(t, "Script")
+		result.ScriptType = scriptType.Draw(t, "ScriptType")
+		return result
+	})
 
 	return nodeCustomizationScriptGenerator
-}
-
-// AddIndependentPropertyGeneratorsForNodeCustomizationScript is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForNodeCustomizationScript(gens map[string]gopter.Gen) {
-	gens["ExecutionPoint"] = gen.PtrOf(gen.OneConstOf(ExecutionPoint_NodeImageBuildTime, ExecutionPoint_NodeProvisionTime))
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["RebootAfter"] = gen.PtrOf(gen.Bool())
-	gens["Script"] = gen.PtrOf(gen.AlphaString())
-	gens["ScriptType"] = gen.PtrOf(gen.OneConstOf(ScriptType_Bash, ScriptType_PowerShell))
 }
 
 func Test_NodeCustomization_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -175,29 +145,23 @@ func Test_NodeCustomization_Spec_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of NodeCustomization_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForNodeCustomization_Spec, NodeCustomization_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForNodeCustomization_Spec)
 }
 
 // RunJSONSerializationTestForNodeCustomization_Spec runs a test to see if a specific instance of NodeCustomization_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForNodeCustomization_Spec(subject NodeCustomization_Spec) string {
+func RunJSONSerializationTestForNodeCustomization_Spec(t *rapid.T) {
+	subject := NodeCustomization_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual NodeCustomization_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -206,48 +170,35 @@ func RunJSONSerializationTestForNodeCustomization_Spec(subject NodeCustomization
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of NodeCustomization_Spec instances for property testing - lazily instantiated by
 // NodeCustomization_SpecGenerator()
-var nodeCustomization_SpecGenerator gopter.Gen
+var nodeCustomization_SpecGenerator *rapid.Generator[NodeCustomization_Spec]
 
 // NodeCustomization_SpecGenerator returns a generator of NodeCustomization_Spec instances for property testing.
-// We first initialize nodeCustomization_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func NodeCustomization_SpecGenerator() gopter.Gen {
+func NodeCustomization_SpecGenerator() *rapid.Generator[NodeCustomization_Spec] {
 	if nodeCustomization_SpecGenerator != nil {
 		return nodeCustomization_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForNodeCustomization_Spec(generators)
-	nodeCustomization_SpecGenerator = gen.Struct(reflect.TypeOf(NodeCustomization_Spec{}), generators)
+	location := rapid.Ptr(rapid.String(), true)
+	name := rapid.String()
+	properties := rapid.Ptr(NodeCustomizationPropertiesGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForNodeCustomization_Spec(generators)
-	AddRelatedPropertyGeneratorsForNodeCustomization_Spec(generators)
-	nodeCustomization_SpecGenerator = gen.Struct(reflect.TypeOf(NodeCustomization_Spec{}), generators)
+	nodeCustomization_SpecGenerator = rapid.Custom(func(t *rapid.T) NodeCustomization_Spec {
+		var result NodeCustomization_Spec
+		result.Location = location.Draw(t, "Location")
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Tags = tags.Draw(t, "Tags")
+		return result
+	})
 
 	return nodeCustomization_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForNodeCustomization_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForNodeCustomization_Spec(gens map[string]gopter.Gen) {
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.AlphaString()
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForNodeCustomization_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForNodeCustomization_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(NodeCustomizationPropertiesGenerator())
 }

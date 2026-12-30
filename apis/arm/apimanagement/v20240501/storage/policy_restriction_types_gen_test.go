@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_PolicyRestriction_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PolicyRestriction via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPolicyRestriction, PolicyRestrictionGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPolicyRestriction)
 }
 
 // RunJSONSerializationTestForPolicyRestriction runs a test to see if a specific instance of PolicyRestriction round trips to JSON and back losslessly
-func RunJSONSerializationTestForPolicyRestriction(subject PolicyRestriction) string {
+func RunJSONSerializationTestForPolicyRestriction(t *rapid.T) {
+	subject := PolicyRestrictionGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PolicyRestriction
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,32 +45,30 @@ func RunJSONSerializationTestForPolicyRestriction(subject PolicyRestriction) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PolicyRestriction instances for property testing - lazily instantiated by PolicyRestrictionGenerator()
-var policyRestrictionGenerator gopter.Gen
+var policyRestrictionGenerator *rapid.Generator[PolicyRestriction]
 
 // PolicyRestrictionGenerator returns a generator of PolicyRestriction instances for property testing.
-func PolicyRestrictionGenerator() gopter.Gen {
+func PolicyRestrictionGenerator() *rapid.Generator[PolicyRestriction] {
 	if policyRestrictionGenerator != nil {
 		return policyRestrictionGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForPolicyRestriction(generators)
-	policyRestrictionGenerator = gen.Struct(reflect.TypeOf(PolicyRestriction{}), generators)
+	spec := PolicyRestriction_SpecGenerator()
+	status := PolicyRestriction_STATUSGenerator()
+
+	policyRestrictionGenerator = rapid.Custom(func(t *rapid.T) PolicyRestriction {
+		var result PolicyRestriction
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return policyRestrictionGenerator
-}
-
-// AddRelatedPropertyGeneratorsForPolicyRestriction is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForPolicyRestriction(gens map[string]gopter.Gen) {
-	gens["Spec"] = PolicyRestriction_SpecGenerator()
-	gens["Status"] = PolicyRestriction_STATUSGenerator()
 }
 
 func Test_PolicyRestrictionOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -90,29 +78,23 @@ func Test_PolicyRestrictionOperatorSpec_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PolicyRestrictionOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPolicyRestrictionOperatorSpec, PolicyRestrictionOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPolicyRestrictionOperatorSpec)
 }
 
 // RunJSONSerializationTestForPolicyRestrictionOperatorSpec runs a test to see if a specific instance of PolicyRestrictionOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForPolicyRestrictionOperatorSpec(subject PolicyRestrictionOperatorSpec) string {
+func RunJSONSerializationTestForPolicyRestrictionOperatorSpec(t *rapid.T) {
+	subject := PolicyRestrictionOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PolicyRestrictionOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -121,24 +103,21 @@ func RunJSONSerializationTestForPolicyRestrictionOperatorSpec(subject PolicyRest
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PolicyRestrictionOperatorSpec instances for property testing - lazily instantiated by
 // PolicyRestrictionOperatorSpecGenerator()
-var policyRestrictionOperatorSpecGenerator gopter.Gen
+var policyRestrictionOperatorSpecGenerator *rapid.Generator[PolicyRestrictionOperatorSpec]
 
 // PolicyRestrictionOperatorSpecGenerator returns a generator of PolicyRestrictionOperatorSpec instances for property testing.
-func PolicyRestrictionOperatorSpecGenerator() gopter.Gen {
+func PolicyRestrictionOperatorSpecGenerator() *rapid.Generator[PolicyRestrictionOperatorSpec] {
 	if policyRestrictionOperatorSpecGenerator != nil {
 		return policyRestrictionOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	policyRestrictionOperatorSpecGenerator = gen.Struct(reflect.TypeOf(PolicyRestrictionOperatorSpec{}), generators)
+	policyRestrictionOperatorSpecGenerator = rapid.Just(PolicyRestrictionOperatorSpec{})
 
 	return policyRestrictionOperatorSpecGenerator
 }
@@ -150,29 +129,23 @@ func Test_PolicyRestriction_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PolicyRestriction_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPolicyRestriction_STATUS, PolicyRestriction_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPolicyRestriction_STATUS)
 }
 
 // RunJSONSerializationTestForPolicyRestriction_STATUS runs a test to see if a specific instance of PolicyRestriction_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForPolicyRestriction_STATUS(subject PolicyRestriction_STATUS) string {
+func RunJSONSerializationTestForPolicyRestriction_STATUS(t *rapid.T) {
+	subject := PolicyRestriction_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PolicyRestriction_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -181,36 +154,33 @@ func RunJSONSerializationTestForPolicyRestriction_STATUS(subject PolicyRestricti
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PolicyRestriction_STATUS instances for property testing - lazily instantiated by
 // PolicyRestriction_STATUSGenerator()
-var policyRestriction_STATUSGenerator gopter.Gen
+var policyRestriction_STATUSGenerator *rapid.Generator[PolicyRestriction_STATUS]
 
 // PolicyRestriction_STATUSGenerator returns a generator of PolicyRestriction_STATUS instances for property testing.
-func PolicyRestriction_STATUSGenerator() gopter.Gen {
+func PolicyRestriction_STATUSGenerator() *rapid.Generator[PolicyRestriction_STATUS] {
 	if policyRestriction_STATUSGenerator != nil {
 		return policyRestriction_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPolicyRestriction_STATUS(generators)
-	policyRestriction_STATUSGenerator = gen.Struct(reflect.TypeOf(PolicyRestriction_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	policyRestriction_STATUSGenerator = rapid.Custom(func(t *rapid.T) PolicyRestriction_STATUS {
+		var result PolicyRestriction_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.RequireBase = ptrString.Draw(t, "RequireBase")
+		result.Scope = ptrString.Draw(t, "Scope")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return policyRestriction_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForPolicyRestriction_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForPolicyRestriction_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["RequireBase"] = gen.PtrOf(gen.AlphaString())
-	gens["Scope"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_PolicyRestriction_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -220,29 +190,23 @@ func Test_PolicyRestriction_Spec_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PolicyRestriction_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPolicyRestriction_Spec, PolicyRestriction_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPolicyRestriction_Spec)
 }
 
 // RunJSONSerializationTestForPolicyRestriction_Spec runs a test to see if a specific instance of PolicyRestriction_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForPolicyRestriction_Spec(subject PolicyRestriction_Spec) string {
+func RunJSONSerializationTestForPolicyRestriction_Spec(t *rapid.T) {
+	subject := PolicyRestriction_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PolicyRestriction_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -251,47 +215,33 @@ func RunJSONSerializationTestForPolicyRestriction_Spec(subject PolicyRestriction
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PolicyRestriction_Spec instances for property testing - lazily instantiated by
 // PolicyRestriction_SpecGenerator()
-var policyRestriction_SpecGenerator gopter.Gen
+var policyRestriction_SpecGenerator *rapid.Generator[PolicyRestriction_Spec]
 
 // PolicyRestriction_SpecGenerator returns a generator of PolicyRestriction_Spec instances for property testing.
-// We first initialize policyRestriction_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func PolicyRestriction_SpecGenerator() gopter.Gen {
+func PolicyRestriction_SpecGenerator() *rapid.Generator[PolicyRestriction_Spec] {
 	if policyRestriction_SpecGenerator != nil {
 		return policyRestriction_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPolicyRestriction_Spec(generators)
-	policyRestriction_SpecGenerator = gen.Struct(reflect.TypeOf(PolicyRestriction_Spec{}), generators)
+	genString := rapid.String()
+	ptrString := rapid.Ptr(rapid.String(), true)
+	operatorSpec := rapid.Ptr(PolicyRestrictionOperatorSpecGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPolicyRestriction_Spec(generators)
-	AddRelatedPropertyGeneratorsForPolicyRestriction_Spec(generators)
-	policyRestriction_SpecGenerator = gen.Struct(reflect.TypeOf(PolicyRestriction_Spec{}), generators)
+	policyRestriction_SpecGenerator = rapid.Custom(func(t *rapid.T) PolicyRestriction_Spec {
+		var result PolicyRestriction_Spec
+		result.AzureName = genString.Draw(t, "AzureName")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
+		result.RequireBase = ptrString.Draw(t, "RequireBase")
+		result.Scope = ptrString.Draw(t, "Scope")
+		return result
+	})
 
 	return policyRestriction_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForPolicyRestriction_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForPolicyRestriction_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["OriginalVersion"] = gen.AlphaString()
-	gens["RequireBase"] = gen.PtrOf(gen.AlphaString())
-	gens["Scope"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForPolicyRestriction_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForPolicyRestriction_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(PolicyRestrictionOperatorSpecGenerator())
 }

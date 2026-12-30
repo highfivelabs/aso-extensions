@@ -9,7 +9,7 @@ type ProvisioningServicesCertificate_Spec struct {
 	Name string `json:"name,omitempty"`
 
 	// Properties: properties of a certificate
-	Properties *CertificateProperties `json:"properties,omitempty"`
+	Properties *IotdpsCertificateProperties `json:"properties,omitempty"`
 }
 
 var _ genruntime.ARMResourceSpec = &ProvisioningServicesCertificate_Spec{}
@@ -30,7 +30,7 @@ func (certificate *ProvisioningServicesCertificate_Spec) GetType() string {
 }
 
 // The description of an X509 CA Certificate.
-type CertificateProperties struct {
+type IotdpsCertificateProperties struct {
 	// Certificate: base-64 representation of X509 certificate .cer file or just .pem file content.
 	Certificate *string `json:"certificate,omitempty"`
 

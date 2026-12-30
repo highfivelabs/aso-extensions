@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_FlexibleServersBackupsV2_Spec_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of FlexibleServersBackupsV2_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForFlexibleServersBackupsV2_Spec, FlexibleServersBackupsV2_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForFlexibleServersBackupsV2_Spec)
 }
 
 // RunJSONSerializationTestForFlexibleServersBackupsV2_Spec runs a test to see if a specific instance of FlexibleServersBackupsV2_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForFlexibleServersBackupsV2_Spec(subject FlexibleServersBackupsV2_Spec) string {
+func RunJSONSerializationTestForFlexibleServersBackupsV2_Spec(t *rapid.T) {
+	subject := FlexibleServersBackupsV2_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual FlexibleServersBackupsV2_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,46 +45,31 @@ func RunJSONSerializationTestForFlexibleServersBackupsV2_Spec(subject FlexibleSe
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of FlexibleServersBackupsV2_Spec instances for property testing - lazily instantiated by
 // FlexibleServersBackupsV2_SpecGenerator()
-var flexibleServersBackupsV2_SpecGenerator gopter.Gen
+var flexibleServersBackupsV2_SpecGenerator *rapid.Generator[FlexibleServersBackupsV2_Spec]
 
 // FlexibleServersBackupsV2_SpecGenerator returns a generator of FlexibleServersBackupsV2_Spec instances for property testing.
-// We first initialize flexibleServersBackupsV2_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func FlexibleServersBackupsV2_SpecGenerator() gopter.Gen {
+func FlexibleServersBackupsV2_SpecGenerator() *rapid.Generator[FlexibleServersBackupsV2_Spec] {
 	if flexibleServersBackupsV2_SpecGenerator != nil {
 		return flexibleServersBackupsV2_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFlexibleServersBackupsV2_Spec(generators)
-	flexibleServersBackupsV2_SpecGenerator = gen.Struct(reflect.TypeOf(FlexibleServersBackupsV2_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(ServerBackupPropertiesV2Generator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFlexibleServersBackupsV2_Spec(generators)
-	AddRelatedPropertyGeneratorsForFlexibleServersBackupsV2_Spec(generators)
-	flexibleServersBackupsV2_SpecGenerator = gen.Struct(reflect.TypeOf(FlexibleServersBackupsV2_Spec{}), generators)
+	flexibleServersBackupsV2_SpecGenerator = rapid.Custom(func(t *rapid.T) FlexibleServersBackupsV2_Spec {
+		var result FlexibleServersBackupsV2_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return flexibleServersBackupsV2_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForFlexibleServersBackupsV2_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForFlexibleServersBackupsV2_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForFlexibleServersBackupsV2_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForFlexibleServersBackupsV2_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(ServerBackupPropertiesV2Generator())
 }
 
 func Test_ServerBackupPropertiesV2_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -104,29 +79,23 @@ func Test_ServerBackupPropertiesV2_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServerBackupPropertiesV2 via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServerBackupPropertiesV2, ServerBackupPropertiesV2Generator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServerBackupPropertiesV2)
 }
 
 // RunJSONSerializationTestForServerBackupPropertiesV2 runs a test to see if a specific instance of ServerBackupPropertiesV2 round trips to JSON and back losslessly
-func RunJSONSerializationTestForServerBackupPropertiesV2(subject ServerBackupPropertiesV2) string {
+func RunJSONSerializationTestForServerBackupPropertiesV2(t *rapid.T) {
+	subject := ServerBackupPropertiesV2Generator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServerBackupPropertiesV2
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -135,32 +104,30 @@ func RunJSONSerializationTestForServerBackupPropertiesV2(subject ServerBackupPro
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServerBackupPropertiesV2 instances for property testing - lazily instantiated by
 // ServerBackupPropertiesV2Generator()
-var serverBackupPropertiesV2Generator gopter.Gen
+var serverBackupPropertiesV2Generator *rapid.Generator[ServerBackupPropertiesV2]
 
 // ServerBackupPropertiesV2Generator returns a generator of ServerBackupPropertiesV2 instances for property testing.
-func ServerBackupPropertiesV2Generator() gopter.Gen {
+func ServerBackupPropertiesV2Generator() *rapid.Generator[ServerBackupPropertiesV2] {
 	if serverBackupPropertiesV2Generator != nil {
 		return serverBackupPropertiesV2Generator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerBackupPropertiesV2(generators)
-	serverBackupPropertiesV2Generator = gen.Struct(reflect.TypeOf(ServerBackupPropertiesV2{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	backupType := rapid.Ptr(rapid.SampledFrom([]BackupType{BackupType_FULL}), true)
+
+	serverBackupPropertiesV2Generator = rapid.Custom(func(t *rapid.T) ServerBackupPropertiesV2 {
+		var result ServerBackupPropertiesV2
+		result.BackupNameV2 = ptrString.Draw(t, "BackupNameV2")
+		result.BackupType = backupType.Draw(t, "BackupType")
+		result.Source = ptrString.Draw(t, "Source")
+		return result
+	})
 
 	return serverBackupPropertiesV2Generator
-}
-
-// AddIndependentPropertyGeneratorsForServerBackupPropertiesV2 is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServerBackupPropertiesV2(gens map[string]gopter.Gen) {
-	gens["BackupNameV2"] = gen.PtrOf(gen.AlphaString())
-	gens["BackupType"] = gen.PtrOf(gen.OneConstOf(BackupType_FULL))
-	gens["Source"] = gen.PtrOf(gen.AlphaString())
 }

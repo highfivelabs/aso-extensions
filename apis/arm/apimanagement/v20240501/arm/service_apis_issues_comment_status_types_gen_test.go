@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_IssueCommentContractProperties_STATUS_WhenSerializedToJson_Deserialize
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of IssueCommentContractProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForIssueCommentContractProperties_STATUS, IssueCommentContractProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForIssueCommentContractProperties_STATUS)
 }
 
 // RunJSONSerializationTestForIssueCommentContractProperties_STATUS runs a test to see if a specific instance of IssueCommentContractProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForIssueCommentContractProperties_STATUS(subject IssueCommentContractProperties_STATUS) string {
+func RunJSONSerializationTestForIssueCommentContractProperties_STATUS(t *rapid.T) {
+	subject := IssueCommentContractProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual IssueCommentContractProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,34 +45,31 @@ func RunJSONSerializationTestForIssueCommentContractProperties_STATUS(subject Is
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of IssueCommentContractProperties_STATUS instances for property testing - lazily instantiated by
 // IssueCommentContractProperties_STATUSGenerator()
-var issueCommentContractProperties_STATUSGenerator gopter.Gen
+var issueCommentContractProperties_STATUSGenerator *rapid.Generator[IssueCommentContractProperties_STATUS]
 
 // IssueCommentContractProperties_STATUSGenerator returns a generator of IssueCommentContractProperties_STATUS instances for property testing.
-func IssueCommentContractProperties_STATUSGenerator() gopter.Gen {
+func IssueCommentContractProperties_STATUSGenerator() *rapid.Generator[IssueCommentContractProperties_STATUS] {
 	if issueCommentContractProperties_STATUSGenerator != nil {
 		return issueCommentContractProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForIssueCommentContractProperties_STATUS(generators)
-	issueCommentContractProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(IssueCommentContractProperties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	issueCommentContractProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) IssueCommentContractProperties_STATUS {
+		var result IssueCommentContractProperties_STATUS
+		result.CreatedDate = ptrString.Draw(t, "CreatedDate")
+		result.Text = ptrString.Draw(t, "Text")
+		result.UserId = ptrString.Draw(t, "UserId")
+		return result
+	})
 
 	return issueCommentContractProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForIssueCommentContractProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForIssueCommentContractProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["CreatedDate"] = gen.PtrOf(gen.AlphaString())
-	gens["Text"] = gen.PtrOf(gen.AlphaString())
-	gens["UserId"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_ServiceApisIssuesComment_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -92,29 +79,23 @@ func Test_ServiceApisIssuesComment_STATUS_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceApisIssuesComment_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceApisIssuesComment_STATUS, ServiceApisIssuesComment_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceApisIssuesComment_STATUS)
 }
 
 // RunJSONSerializationTestForServiceApisIssuesComment_STATUS runs a test to see if a specific instance of ServiceApisIssuesComment_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceApisIssuesComment_STATUS(subject ServiceApisIssuesComment_STATUS) string {
+func RunJSONSerializationTestForServiceApisIssuesComment_STATUS(t *rapid.T) {
+	subject := ServiceApisIssuesComment_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceApisIssuesComment_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -123,46 +104,31 @@ func RunJSONSerializationTestForServiceApisIssuesComment_STATUS(subject ServiceA
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceApisIssuesComment_STATUS instances for property testing - lazily instantiated by
 // ServiceApisIssuesComment_STATUSGenerator()
-var serviceApisIssuesComment_STATUSGenerator gopter.Gen
+var serviceApisIssuesComment_STATUSGenerator *rapid.Generator[ServiceApisIssuesComment_STATUS]
 
 // ServiceApisIssuesComment_STATUSGenerator returns a generator of ServiceApisIssuesComment_STATUS instances for property testing.
-// We first initialize serviceApisIssuesComment_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServiceApisIssuesComment_STATUSGenerator() gopter.Gen {
+func ServiceApisIssuesComment_STATUSGenerator() *rapid.Generator[ServiceApisIssuesComment_STATUS] {
 	if serviceApisIssuesComment_STATUSGenerator != nil {
 		return serviceApisIssuesComment_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceApisIssuesComment_STATUS(generators)
-	serviceApisIssuesComment_STATUSGenerator = gen.Struct(reflect.TypeOf(ServiceApisIssuesComment_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(IssueCommentContractProperties_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceApisIssuesComment_STATUS(generators)
-	AddRelatedPropertyGeneratorsForServiceApisIssuesComment_STATUS(generators)
-	serviceApisIssuesComment_STATUSGenerator = gen.Struct(reflect.TypeOf(ServiceApisIssuesComment_STATUS{}), generators)
+	serviceApisIssuesComment_STATUSGenerator = rapid.Custom(func(t *rapid.T) ServiceApisIssuesComment_STATUS {
+		var result ServiceApisIssuesComment_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return serviceApisIssuesComment_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServiceApisIssuesComment_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServiceApisIssuesComment_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForServiceApisIssuesComment_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServiceApisIssuesComment_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(IssueCommentContractProperties_STATUSGenerator())
 }

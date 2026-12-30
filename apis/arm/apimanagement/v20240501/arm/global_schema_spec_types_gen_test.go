@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_GlobalSchemaContractProperties_WhenSerializedToJson_DeserializesAsEqua
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GlobalSchemaContractProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGlobalSchemaContractProperties, GlobalSchemaContractPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGlobalSchemaContractProperties)
 }
 
 // RunJSONSerializationTestForGlobalSchemaContractProperties runs a test to see if a specific instance of GlobalSchemaContractProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForGlobalSchemaContractProperties(subject GlobalSchemaContractProperties) string {
+func RunJSONSerializationTestForGlobalSchemaContractProperties(t *rapid.T) {
+	subject := GlobalSchemaContractPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GlobalSchemaContractProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,33 +45,31 @@ func RunJSONSerializationTestForGlobalSchemaContractProperties(subject GlobalSch
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GlobalSchemaContractProperties instances for property testing - lazily instantiated by
 // GlobalSchemaContractPropertiesGenerator()
-var globalSchemaContractPropertiesGenerator gopter.Gen
+var globalSchemaContractPropertiesGenerator *rapid.Generator[GlobalSchemaContractProperties]
 
 // GlobalSchemaContractPropertiesGenerator returns a generator of GlobalSchemaContractProperties instances for property testing.
-func GlobalSchemaContractPropertiesGenerator() gopter.Gen {
+func GlobalSchemaContractPropertiesGenerator() *rapid.Generator[GlobalSchemaContractProperties] {
 	if globalSchemaContractPropertiesGenerator != nil {
 		return globalSchemaContractPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGlobalSchemaContractProperties(generators)
-	globalSchemaContractPropertiesGenerator = gen.Struct(reflect.TypeOf(GlobalSchemaContractProperties{}), generators)
+	description := rapid.Ptr(rapid.String(), true)
+	schemaType := rapid.Ptr(rapid.SampledFrom([]GlobalSchemaContractProperties_SchemaType{GlobalSchemaContractProperties_SchemaType_Json, GlobalSchemaContractProperties_SchemaType_Xml}), true)
+
+	globalSchemaContractPropertiesGenerator = rapid.Custom(func(t *rapid.T) GlobalSchemaContractProperties {
+		var result GlobalSchemaContractProperties
+		result.Description = description.Draw(t, "Description")
+		result.SchemaType = schemaType.Draw(t, "SchemaType")
+		return result
+	})
 
 	return globalSchemaContractPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGlobalSchemaContractProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGlobalSchemaContractProperties(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["SchemaType"] = gen.PtrOf(gen.OneConstOf(GlobalSchemaContractProperties_SchemaType_Json, GlobalSchemaContractProperties_SchemaType_Xml))
 }
 
 func Test_GlobalSchema_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -91,29 +79,23 @@ func Test_GlobalSchema_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GlobalSchema_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGlobalSchema_Spec, GlobalSchema_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGlobalSchema_Spec)
 }
 
 // RunJSONSerializationTestForGlobalSchema_Spec runs a test to see if a specific instance of GlobalSchema_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForGlobalSchema_Spec(subject GlobalSchema_Spec) string {
+func RunJSONSerializationTestForGlobalSchema_Spec(t *rapid.T) {
+	subject := GlobalSchema_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GlobalSchema_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -122,43 +104,28 @@ func RunJSONSerializationTestForGlobalSchema_Spec(subject GlobalSchema_Spec) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GlobalSchema_Spec instances for property testing - lazily instantiated by GlobalSchema_SpecGenerator()
-var globalSchema_SpecGenerator gopter.Gen
+var globalSchema_SpecGenerator *rapid.Generator[GlobalSchema_Spec]
 
 // GlobalSchema_SpecGenerator returns a generator of GlobalSchema_Spec instances for property testing.
-// We first initialize globalSchema_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func GlobalSchema_SpecGenerator() gopter.Gen {
+func GlobalSchema_SpecGenerator() *rapid.Generator[GlobalSchema_Spec] {
 	if globalSchema_SpecGenerator != nil {
 		return globalSchema_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGlobalSchema_Spec(generators)
-	globalSchema_SpecGenerator = gen.Struct(reflect.TypeOf(GlobalSchema_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(GlobalSchemaContractPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGlobalSchema_Spec(generators)
-	AddRelatedPropertyGeneratorsForGlobalSchema_Spec(generators)
-	globalSchema_SpecGenerator = gen.Struct(reflect.TypeOf(GlobalSchema_Spec{}), generators)
+	globalSchema_SpecGenerator = rapid.Custom(func(t *rapid.T) GlobalSchema_Spec {
+		var result GlobalSchema_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return globalSchema_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGlobalSchema_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGlobalSchema_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForGlobalSchema_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGlobalSchema_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(GlobalSchemaContractPropertiesGenerator())
 }

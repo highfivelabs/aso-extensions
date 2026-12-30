@@ -35,6 +35,10 @@ type FormulaProperties_STATUS struct {
 	// CreationDate: The creation date of the formula.
 	CreationDate *string `json:"creationDate,omitempty"`
 
+	// CredentialState: The configured credential state of the formula. This property does not expose the credential value or
+	// storage mechanism.
+	CredentialState *FormulaCredentialState_STATUS `json:"credentialState,omitempty"`
+
 	// Description: The description of the formula.
 	Description *string `json:"description,omitempty"`
 
@@ -52,6 +56,22 @@ type FormulaProperties_STATUS struct {
 
 	// Vm: Information about a VM from which a formula is to be created.
 	Vm *FormulaPropertiesFromVm_STATUS `json:"vm,omitempty"`
+}
+
+// The configured credential state of a formula.
+type FormulaCredentialState_STATUS string
+
+const (
+	FormulaCredentialState_STATUS_NotConfigured      = FormulaCredentialState_STATUS("NotConfigured")
+	FormulaCredentialState_STATUS_PasswordConfigured = FormulaCredentialState_STATUS("PasswordConfigured")
+	FormulaCredentialState_STATUS_SshKeyConfigured   = FormulaCredentialState_STATUS("SshKeyConfigured")
+)
+
+// Mapping from string to FormulaCredentialState_STATUS
+var formulaCredentialState_STATUS_Values = map[string]FormulaCredentialState_STATUS{
+	"notconfigured":      FormulaCredentialState_STATUS_NotConfigured,
+	"passwordconfigured": FormulaCredentialState_STATUS_PasswordConfigured,
+	"sshkeyconfigured":   FormulaCredentialState_STATUS_SshKeyConfigured,
 }
 
 // Information about a VM from which a formula is to be created.

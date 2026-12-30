@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_TagApiLinkContractProperties_WhenSerializedToJson_DeserializesAsEqual(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TagApiLinkContractProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTagApiLinkContractProperties, TagApiLinkContractPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTagApiLinkContractProperties)
 }
 
 // RunJSONSerializationTestForTagApiLinkContractProperties runs a test to see if a specific instance of TagApiLinkContractProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForTagApiLinkContractProperties(subject TagApiLinkContractProperties) string {
+func RunJSONSerializationTestForTagApiLinkContractProperties(t *rapid.T) {
+	subject := TagApiLinkContractPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TagApiLinkContractProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,32 +45,29 @@ func RunJSONSerializationTestForTagApiLinkContractProperties(subject TagApiLinkC
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TagApiLinkContractProperties instances for property testing - lazily instantiated by
 // TagApiLinkContractPropertiesGenerator()
-var tagApiLinkContractPropertiesGenerator gopter.Gen
+var tagApiLinkContractPropertiesGenerator *rapid.Generator[TagApiLinkContractProperties]
 
 // TagApiLinkContractPropertiesGenerator returns a generator of TagApiLinkContractProperties instances for property testing.
-func TagApiLinkContractPropertiesGenerator() gopter.Gen {
+func TagApiLinkContractPropertiesGenerator() *rapid.Generator[TagApiLinkContractProperties] {
 	if tagApiLinkContractPropertiesGenerator != nil {
 		return tagApiLinkContractPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTagApiLinkContractProperties(generators)
-	tagApiLinkContractPropertiesGenerator = gen.Struct(reflect.TypeOf(TagApiLinkContractProperties{}), generators)
+	apiId := rapid.Ptr(rapid.String(), true)
+
+	tagApiLinkContractPropertiesGenerator = rapid.Custom(func(t *rapid.T) TagApiLinkContractProperties {
+		var result TagApiLinkContractProperties
+		result.ApiId = apiId.Draw(t, "ApiId")
+		return result
+	})
 
 	return tagApiLinkContractPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForTagApiLinkContractProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForTagApiLinkContractProperties(gens map[string]gopter.Gen) {
-	gens["ApiId"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_TagApiLink_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -90,29 +77,23 @@ func Test_TagApiLink_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T)
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TagApiLink_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTagApiLink_Spec, TagApiLink_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTagApiLink_Spec)
 }
 
 // RunJSONSerializationTestForTagApiLink_Spec runs a test to see if a specific instance of TagApiLink_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForTagApiLink_Spec(subject TagApiLink_Spec) string {
+func RunJSONSerializationTestForTagApiLink_Spec(t *rapid.T) {
+	subject := TagApiLink_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TagApiLink_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -121,43 +102,28 @@ func RunJSONSerializationTestForTagApiLink_Spec(subject TagApiLink_Spec) string 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TagApiLink_Spec instances for property testing - lazily instantiated by TagApiLink_SpecGenerator()
-var tagApiLink_SpecGenerator gopter.Gen
+var tagApiLink_SpecGenerator *rapid.Generator[TagApiLink_Spec]
 
 // TagApiLink_SpecGenerator returns a generator of TagApiLink_Spec instances for property testing.
-// We first initialize tagApiLink_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func TagApiLink_SpecGenerator() gopter.Gen {
+func TagApiLink_SpecGenerator() *rapid.Generator[TagApiLink_Spec] {
 	if tagApiLink_SpecGenerator != nil {
 		return tagApiLink_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTagApiLink_Spec(generators)
-	tagApiLink_SpecGenerator = gen.Struct(reflect.TypeOf(TagApiLink_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(TagApiLinkContractPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTagApiLink_Spec(generators)
-	AddRelatedPropertyGeneratorsForTagApiLink_Spec(generators)
-	tagApiLink_SpecGenerator = gen.Struct(reflect.TypeOf(TagApiLink_Spec{}), generators)
+	tagApiLink_SpecGenerator = rapid.Custom(func(t *rapid.T) TagApiLink_Spec {
+		var result TagApiLink_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return tagApiLink_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForTagApiLink_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForTagApiLink_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForTagApiLink_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForTagApiLink_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(TagApiLinkContractPropertiesGenerator())
 }

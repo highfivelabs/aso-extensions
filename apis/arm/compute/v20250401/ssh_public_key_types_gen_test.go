@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20250401/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_SshPublicKey_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of SshPublicKey round trips to the hub storage version and back losslessly
 func Test_SshPublicKey_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_SshPublicKey_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from SshPublicKey to hub returns original",
-		prop.ForAll(RunResourceConversionTestForSshPublicKey, SshPublicKeyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := SshPublicKeyGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.SshPublicKey
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual SshPublicKey
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForSshPublicKey tests if a specific instance of SshPublicKey round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForSshPublicKey(subject SshPublicKey) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.SshPublicKey
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual SshPublicKey
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_SshPublicKey_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of SshPublicKey can be assigned to storage and back losslessly
 func Test_SshPublicKey_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_SshPublicKey_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from SshPublicKey to SshPublicKey via AssignProperties_To_SshPublicKey & AssignProperties_From_SshPublicKey returns original",
-		prop.ForAll(RunPropertyAssignmentTestForSshPublicKey, SshPublicKeyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := SshPublicKeyGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForSshPublicKey tests if a specific instance of SshPublicKey can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForSshPublicKey(subject SshPublicKey) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.SshPublicKey
+		err := copied.AssignProperties_To_SshPublicKey(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.SshPublicKey
-	err := copied.AssignProperties_To_SshPublicKey(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual SshPublicKey
+		err = actual.AssignProperties_From_SshPublicKey(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual SshPublicKey
-	err = actual.AssignProperties_From_SshPublicKey(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_SshPublicKey_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_SshPublicKey_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SshPublicKey via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSshPublicKey, SshPublicKeyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSshPublicKey)
 }
 
 // RunJSONSerializationTestForSshPublicKey runs a test to see if a specific instance of SshPublicKey round trips to JSON and back losslessly
-func RunJSONSerializationTestForSshPublicKey(subject SshPublicKey) string {
+func RunJSONSerializationTestForSshPublicKey(t *rapid.T) {
+	subject := SshPublicKeyGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SshPublicKey
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,34 +122,33 @@ func RunJSONSerializationTestForSshPublicKey(subject SshPublicKey) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SshPublicKey instances for property testing - lazily instantiated by SshPublicKeyGenerator()
-var sshPublicKeyGenerator gopter.Gen
+var sshPublicKeyGenerator *rapid.Generator[SshPublicKey]
 
 // SshPublicKeyGenerator returns a generator of SshPublicKey instances for property testing.
-func SshPublicKeyGenerator() gopter.Gen {
+func SshPublicKeyGenerator() *rapid.Generator[SshPublicKey] {
 	if sshPublicKeyGenerator != nil {
 		return sshPublicKeyGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForSshPublicKey(generators)
-	sshPublicKeyGenerator = gen.Struct(reflect.TypeOf(SshPublicKey{}), generators)
+	spec := SshPublicKey_SpecGenerator()
+	status := SshPublicKeyResource_STATUSGenerator()
+
+	sshPublicKeyGenerator = rapid.Custom(func(t *rapid.T) SshPublicKey {
+		var result SshPublicKey
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return sshPublicKeyGenerator
 }
 
-// AddRelatedPropertyGeneratorsForSshPublicKey is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForSshPublicKey(gens map[string]gopter.Gen) {
-	gens["Spec"] = SshPublicKey_SpecGenerator()
-	gens["Status"] = SshPublicKeyResource_STATUSGenerator()
-}
-
+// Test_SshPublicKeyOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of SshPublicKeyOperatorSpec can be assigned to storage and back losslessly
 func Test_SshPublicKeyOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -186,44 +156,34 @@ func Test_SshPublicKeyOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from SshPublicKeyOperatorSpec to SshPublicKeyOperatorSpec via AssignProperties_To_SshPublicKeyOperatorSpec & AssignProperties_From_SshPublicKeyOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForSshPublicKeyOperatorSpec, SshPublicKeyOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := SshPublicKeyOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForSshPublicKeyOperatorSpec tests if a specific instance of SshPublicKeyOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForSshPublicKeyOperatorSpec(subject SshPublicKeyOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.SshPublicKeyOperatorSpec
+		err := copied.AssignProperties_To_SshPublicKeyOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.SshPublicKeyOperatorSpec
-	err := copied.AssignProperties_To_SshPublicKeyOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual SshPublicKeyOperatorSpec
+		err = actual.AssignProperties_From_SshPublicKeyOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual SshPublicKeyOperatorSpec
-	err = actual.AssignProperties_From_SshPublicKeyOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_SshPublicKeyOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -233,29 +193,23 @@ func Test_SshPublicKeyOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SshPublicKeyOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSshPublicKeyOperatorSpec, SshPublicKeyOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSshPublicKeyOperatorSpec)
 }
 
 // RunJSONSerializationTestForSshPublicKeyOperatorSpec runs a test to see if a specific instance of SshPublicKeyOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForSshPublicKeyOperatorSpec(subject SshPublicKeyOperatorSpec) string {
+func RunJSONSerializationTestForSshPublicKeyOperatorSpec(t *rapid.T) {
+	subject := SshPublicKeyOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SshPublicKeyOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -264,28 +218,26 @@ func RunJSONSerializationTestForSshPublicKeyOperatorSpec(subject SshPublicKeyOpe
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SshPublicKeyOperatorSpec instances for property testing - lazily instantiated by
 // SshPublicKeyOperatorSpecGenerator()
-var sshPublicKeyOperatorSpecGenerator gopter.Gen
+var sshPublicKeyOperatorSpecGenerator *rapid.Generator[SshPublicKeyOperatorSpec]
 
 // SshPublicKeyOperatorSpecGenerator returns a generator of SshPublicKeyOperatorSpec instances for property testing.
-func SshPublicKeyOperatorSpecGenerator() gopter.Gen {
+func SshPublicKeyOperatorSpecGenerator() *rapid.Generator[SshPublicKeyOperatorSpec] {
 	if sshPublicKeyOperatorSpecGenerator != nil {
 		return sshPublicKeyOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	sshPublicKeyOperatorSpecGenerator = gen.Struct(reflect.TypeOf(SshPublicKeyOperatorSpec{}), generators)
+	sshPublicKeyOperatorSpecGenerator = rapid.Just(SshPublicKeyOperatorSpec{})
 
 	return sshPublicKeyOperatorSpecGenerator
 }
 
+// Test_SshPublicKeyResource_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of SshPublicKeyResource_STATUS can be assigned to storage and back losslessly
 func Test_SshPublicKeyResource_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -293,44 +245,34 @@ func Test_SshPublicKeyResource_STATUS_WhenPropertiesConverted_RoundTripsWithoutL
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from SshPublicKeyResource_STATUS to SshPublicKeyResource_STATUS via AssignProperties_To_SshPublicKeyResource_STATUS & AssignProperties_From_SshPublicKeyResource_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForSshPublicKeyResource_STATUS, SshPublicKeyResource_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := SshPublicKeyResource_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForSshPublicKeyResource_STATUS tests if a specific instance of SshPublicKeyResource_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForSshPublicKeyResource_STATUS(subject SshPublicKeyResource_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.SshPublicKeyResource_STATUS
+		err := copied.AssignProperties_To_SshPublicKeyResource_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.SshPublicKeyResource_STATUS
-	err := copied.AssignProperties_To_SshPublicKeyResource_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual SshPublicKeyResource_STATUS
+		err = actual.AssignProperties_From_SshPublicKeyResource_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual SshPublicKeyResource_STATUS
-	err = actual.AssignProperties_From_SshPublicKeyResource_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_SshPublicKeyResource_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -340,29 +282,23 @@ func Test_SshPublicKeyResource_STATUS_WhenSerializedToJson_DeserializesAsEqual(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SshPublicKeyResource_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSshPublicKeyResource_STATUS, SshPublicKeyResource_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSshPublicKeyResource_STATUS)
 }
 
 // RunJSONSerializationTestForSshPublicKeyResource_STATUS runs a test to see if a specific instance of SshPublicKeyResource_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForSshPublicKeyResource_STATUS(subject SshPublicKeyResource_STATUS) string {
+func RunJSONSerializationTestForSshPublicKeyResource_STATUS(t *rapid.T) {
+	subject := SshPublicKeyResource_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SshPublicKeyResource_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -371,55 +307,42 @@ func RunJSONSerializationTestForSshPublicKeyResource_STATUS(subject SshPublicKey
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SshPublicKeyResource_STATUS instances for property testing - lazily instantiated by
 // SshPublicKeyResource_STATUSGenerator()
-var sshPublicKeyResource_STATUSGenerator gopter.Gen
+var sshPublicKeyResource_STATUSGenerator *rapid.Generator[SshPublicKeyResource_STATUS]
 
 // SshPublicKeyResource_STATUSGenerator returns a generator of SshPublicKeyResource_STATUS instances for property testing.
-// We first initialize sshPublicKeyResource_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func SshPublicKeyResource_STATUSGenerator() gopter.Gen {
+func SshPublicKeyResource_STATUSGenerator() *rapid.Generator[SshPublicKeyResource_STATUS] {
 	if sshPublicKeyResource_STATUSGenerator != nil {
 		return sshPublicKeyResource_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSshPublicKeyResource_STATUS(generators)
-	sshPublicKeyResource_STATUSGenerator = gen.Struct(reflect.TypeOf(SshPublicKeyResource_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSshPublicKeyResource_STATUS(generators)
-	AddRelatedPropertyGeneratorsForSshPublicKeyResource_STATUS(generators)
-	sshPublicKeyResource_STATUSGenerator = gen.Struct(reflect.TypeOf(SshPublicKeyResource_STATUS{}), generators)
+	sshPublicKeyResource_STATUSGenerator = rapid.Custom(func(t *rapid.T) SshPublicKeyResource_STATUS {
+		var result SshPublicKeyResource_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Location = ptrString.Draw(t, "Location")
+		result.Name = ptrString.Draw(t, "Name")
+		result.PublicKey = ptrString.Draw(t, "PublicKey")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Tags = tags.Draw(t, "Tags")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return sshPublicKeyResource_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForSshPublicKeyResource_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSshPublicKeyResource_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["PublicKey"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForSshPublicKeyResource_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForSshPublicKeyResource_STATUS(gens map[string]gopter.Gen) {
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
-}
-
+// Test_SshPublicKey_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of SshPublicKey_Spec can be assigned to storage and back losslessly
 func Test_SshPublicKey_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -427,44 +350,34 @@ func Test_SshPublicKey_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from SshPublicKey_Spec to SshPublicKey_Spec via AssignProperties_To_SshPublicKey_Spec & AssignProperties_From_SshPublicKey_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForSshPublicKey_Spec, SshPublicKey_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := SshPublicKey_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForSshPublicKey_Spec tests if a specific instance of SshPublicKey_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForSshPublicKey_Spec(subject SshPublicKey_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.SshPublicKey_Spec
+		err := copied.AssignProperties_To_SshPublicKey_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.SshPublicKey_Spec
-	err := copied.AssignProperties_To_SshPublicKey_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual SshPublicKey_Spec
+		err = actual.AssignProperties_From_SshPublicKey_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual SshPublicKey_Spec
-	err = actual.AssignProperties_From_SshPublicKey_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_SshPublicKey_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -474,29 +387,23 @@ func Test_SshPublicKey_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SshPublicKey_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSshPublicKey_Spec, SshPublicKey_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSshPublicKey_Spec)
 }
 
 // RunJSONSerializationTestForSshPublicKey_Spec runs a test to see if a specific instance of SshPublicKey_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForSshPublicKey_Spec(subject SshPublicKey_Spec) string {
+func RunJSONSerializationTestForSshPublicKey_Spec(t *rapid.T) {
+	subject := SshPublicKey_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SshPublicKey_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -505,48 +412,35 @@ func RunJSONSerializationTestForSshPublicKey_Spec(subject SshPublicKey_Spec) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SshPublicKey_Spec instances for property testing - lazily instantiated by SshPublicKey_SpecGenerator()
-var sshPublicKey_SpecGenerator gopter.Gen
+var sshPublicKey_SpecGenerator *rapid.Generator[SshPublicKey_Spec]
 
 // SshPublicKey_SpecGenerator returns a generator of SshPublicKey_Spec instances for property testing.
-// We first initialize sshPublicKey_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func SshPublicKey_SpecGenerator() gopter.Gen {
+func SshPublicKey_SpecGenerator() *rapid.Generator[SshPublicKey_Spec] {
 	if sshPublicKey_SpecGenerator != nil {
 		return sshPublicKey_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSshPublicKey_Spec(generators)
-	sshPublicKey_SpecGenerator = gen.Struct(reflect.TypeOf(SshPublicKey_Spec{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	azureName := rapid.String()
+	operatorSpec := rapid.Ptr(SshPublicKeyOperatorSpecGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSshPublicKey_Spec(generators)
-	AddRelatedPropertyGeneratorsForSshPublicKey_Spec(generators)
-	sshPublicKey_SpecGenerator = gen.Struct(reflect.TypeOf(SshPublicKey_Spec{}), generators)
+	sshPublicKey_SpecGenerator = rapid.Custom(func(t *rapid.T) SshPublicKey_Spec {
+		var result SshPublicKey_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.Location = ptrString.Draw(t, "Location")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.PublicKey = ptrString.Draw(t, "PublicKey")
+		result.Tags = tags.Draw(t, "Tags")
+		return result
+	})
 
 	return sshPublicKey_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSshPublicKey_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSshPublicKey_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["PublicKey"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForSshPublicKey_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForSshPublicKey_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(SshPublicKeyOperatorSpecGenerator())
 }

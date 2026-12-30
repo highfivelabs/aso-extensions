@@ -6,20 +6,12 @@ package arm
 import "github.com/Azure/azure-service-operator/v2/pkg/genruntime"
 
 type WorkloadSpacesCapability_Spec struct {
-	// Kind: Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g.
-	// ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this
-	// value.
+	// Kind: The capability to enable, fixed when the capability is created.
 	Kind *CapabilityKind `json:"kind,omitempty"`
-
-	// Location: The geo-location where the resource lives
-	Location *string `json:"location,omitempty"`
-	Name     string  `json:"name,omitempty"`
+	Name string          `json:"name,omitempty"`
 
 	// Properties: The resource-specific properties for this resource.
 	Properties *CapabilityProperties `json:"properties,omitempty"`
-
-	// Tags: Resource tags.
-	Tags map[string]string `json:"tags,omitempty"`
 }
 
 var _ genruntime.ARMResourceSpec = &WorkloadSpacesCapability_Spec{}
@@ -40,29 +32,45 @@ func (capability *WorkloadSpacesCapability_Spec) GetType() string {
 }
 
 // The capability enabled for a workload space.
-// +kubebuilder:validation:Enum={"AgentSandbox"}
+// +kubebuilder:validation:Enum={"AgentSandbox","PodSnapshotRestore"}
 type CapabilityKind string
 
-const CapabilityKind_AgentSandbox = CapabilityKind("AgentSandbox")
+const (
+	CapabilityKind_AgentSandbox       = CapabilityKind("AgentSandbox")
+	CapabilityKind_PodSnapshotRestore = CapabilityKind("PodSnapshotRestore")
+)
 
 // Mapping from string to CapabilityKind
 var capabilityKind_Values = map[string]CapabilityKind{
-	"agentsandbox": CapabilityKind_AgentSandbox,
+	"agentsandbox":       CapabilityKind_AgentSandbox,
+	"podsnapshotrestore": CapabilityKind_PodSnapshotRestore,
 }
 
 // Properties of a capability enabled for a workload space.
 type CapabilityProperties struct {
+	// Settings: Capability-specific configuration entries. AKS core capabilities require this collection to be empty or
+	// omitted.
+	Settings []CapabilitySetting `json:"settings,omitempty"`
+
 	// VersionPolicy: The version selection policy for the capability.
-	VersionPolicy *VersionPolicy `json:"versionPolicy,omitempty"`
+	VersionPolicy *CapabilityProperties_VersionPolicy `json:"versionPolicy,omitempty"`
 }
 
-// The version selection policy for a capability.
 // +kubebuilder:validation:Enum={"ServiceManaged"}
-type VersionPolicy string
+type CapabilityProperties_VersionPolicy string
 
-const VersionPolicy_ServiceManaged = VersionPolicy("ServiceManaged")
+const CapabilityProperties_VersionPolicy_ServiceManaged = CapabilityProperties_VersionPolicy("ServiceManaged")
 
-// Mapping from string to VersionPolicy
-var versionPolicy_Values = map[string]VersionPolicy{
-	"servicemanaged": VersionPolicy_ServiceManaged,
+// Mapping from string to CapabilityProperties_VersionPolicy
+var capabilityProperties_VersionPolicy_Values = map[string]CapabilityProperties_VersionPolicy{
+	"servicemanaged": CapabilityProperties_VersionPolicy_ServiceManaged,
+}
+
+// A named capability-specific configuration value.
+type CapabilitySetting struct {
+	// Name: The name of the capability-specific setting.
+	Name *string `json:"name,omitempty"`
+
+	// Value: The string value of the capability-specific setting.
+	Value *string `json:"value,omitempty"`
 }

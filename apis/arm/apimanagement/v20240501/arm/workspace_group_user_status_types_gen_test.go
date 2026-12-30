@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_WorkspaceGroupUser_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceGroupUser_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceGroupUser_STATUS, WorkspaceGroupUser_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceGroupUser_STATUS)
 }
 
 // RunJSONSerializationTestForWorkspaceGroupUser_STATUS runs a test to see if a specific instance of WorkspaceGroupUser_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceGroupUser_STATUS(subject WorkspaceGroupUser_STATUS) string {
+func RunJSONSerializationTestForWorkspaceGroupUser_STATUS(t *rapid.T) {
+	subject := WorkspaceGroupUser_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceGroupUser_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,24 +45,21 @@ func RunJSONSerializationTestForWorkspaceGroupUser_STATUS(subject WorkspaceGroup
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceGroupUser_STATUS instances for property testing - lazily instantiated by
 // WorkspaceGroupUser_STATUSGenerator()
-var workspaceGroupUser_STATUSGenerator gopter.Gen
+var workspaceGroupUser_STATUSGenerator *rapid.Generator[WorkspaceGroupUser_STATUS]
 
 // WorkspaceGroupUser_STATUSGenerator returns a generator of WorkspaceGroupUser_STATUS instances for property testing.
-func WorkspaceGroupUser_STATUSGenerator() gopter.Gen {
+func WorkspaceGroupUser_STATUSGenerator() *rapid.Generator[WorkspaceGroupUser_STATUS] {
 	if workspaceGroupUser_STATUSGenerator != nil {
 		return workspaceGroupUser_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	workspaceGroupUser_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkspaceGroupUser_STATUS{}), generators)
+	workspaceGroupUser_STATUSGenerator = rapid.Just(WorkspaceGroupUser_STATUS{})
 
 	return workspaceGroupUser_STATUSGenerator
 }

@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/app/v20260101/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_ManagedEnvironmentStorageProperties_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ManagedEnvironmentStorageProperties can be assigned to storage and back losslessly
 func Test_ManagedEnvironmentStorageProperties_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,44 +22,34 @@ func Test_ManagedEnvironmentStorageProperties_WhenPropertiesConverted_RoundTrips
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ManagedEnvironmentStorageProperties to ManagedEnvironmentStorageProperties via AssignProperties_To_ManagedEnvironmentStorageProperties & AssignProperties_From_ManagedEnvironmentStorageProperties returns original",
-		prop.ForAll(RunPropertyAssignmentTestForManagedEnvironmentStorageProperties, ManagedEnvironmentStoragePropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ManagedEnvironmentStoragePropertiesGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForManagedEnvironmentStorageProperties tests if a specific instance of ManagedEnvironmentStorageProperties can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForManagedEnvironmentStorageProperties(subject ManagedEnvironmentStorageProperties) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ManagedEnvironmentStorageProperties
+		err := copied.AssignProperties_To_ManagedEnvironmentStorageProperties(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ManagedEnvironmentStorageProperties
-	err := copied.AssignProperties_To_ManagedEnvironmentStorageProperties(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ManagedEnvironmentStorageProperties
+		err = actual.AssignProperties_From_ManagedEnvironmentStorageProperties(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ManagedEnvironmentStorageProperties
-	err = actual.AssignProperties_From_ManagedEnvironmentStorageProperties(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ManagedEnvironmentStorageProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -72,29 +59,23 @@ func Test_ManagedEnvironmentStorageProperties_WhenSerializedToJson_DeserializesA
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironmentStorageProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironmentStorageProperties, ManagedEnvironmentStoragePropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironmentStorageProperties)
 }
 
 // RunJSONSerializationTestForManagedEnvironmentStorageProperties runs a test to see if a specific instance of ManagedEnvironmentStorageProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironmentStorageProperties(subject ManagedEnvironmentStorageProperties) string {
+func RunJSONSerializationTestForManagedEnvironmentStorageProperties(t *rapid.T) {
+	subject := ManagedEnvironmentStoragePropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironmentStorageProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -103,35 +84,34 @@ func RunJSONSerializationTestForManagedEnvironmentStorageProperties(subject Mana
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironmentStorageProperties instances for property testing - lazily instantiated by
 // ManagedEnvironmentStoragePropertiesGenerator()
-var managedEnvironmentStoragePropertiesGenerator gopter.Gen
+var managedEnvironmentStoragePropertiesGenerator *rapid.Generator[ManagedEnvironmentStorageProperties]
 
 // ManagedEnvironmentStoragePropertiesGenerator returns a generator of ManagedEnvironmentStorageProperties instances for property testing.
-func ManagedEnvironmentStoragePropertiesGenerator() gopter.Gen {
+func ManagedEnvironmentStoragePropertiesGenerator() *rapid.Generator[ManagedEnvironmentStorageProperties] {
 	if managedEnvironmentStoragePropertiesGenerator != nil {
 		return managedEnvironmentStoragePropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForManagedEnvironmentStorageProperties(generators)
-	managedEnvironmentStoragePropertiesGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentStorageProperties{}), generators)
+	azureFile := rapid.Ptr(AzureFilePropertiesGenerator(), true)
+	nfsAzureFile := rapid.Ptr(NfsAzureFilePropertiesGenerator(), true)
+
+	managedEnvironmentStoragePropertiesGenerator = rapid.Custom(func(t *rapid.T) ManagedEnvironmentStorageProperties {
+		var result ManagedEnvironmentStorageProperties
+		result.AzureFile = azureFile.Draw(t, "AzureFile")
+		result.NfsAzureFile = nfsAzureFile.Draw(t, "NfsAzureFile")
+		return result
+	})
 
 	return managedEnvironmentStoragePropertiesGenerator
 }
 
-// AddRelatedPropertyGeneratorsForManagedEnvironmentStorageProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedEnvironmentStorageProperties(gens map[string]gopter.Gen) {
-	gens["AzureFile"] = gen.PtrOf(AzureFilePropertiesGenerator())
-	gens["NfsAzureFile"] = gen.PtrOf(NfsAzureFilePropertiesGenerator())
-}
-
+// Test_ManagedEnvironmentStorageProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ManagedEnvironmentStorageProperties_STATUS can be assigned to storage and back losslessly
 func Test_ManagedEnvironmentStorageProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -139,44 +119,34 @@ func Test_ManagedEnvironmentStorageProperties_STATUS_WhenPropertiesConverted_Rou
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ManagedEnvironmentStorageProperties_STATUS to ManagedEnvironmentStorageProperties_STATUS via AssignProperties_To_ManagedEnvironmentStorageProperties_STATUS & AssignProperties_From_ManagedEnvironmentStorageProperties_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForManagedEnvironmentStorageProperties_STATUS, ManagedEnvironmentStorageProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ManagedEnvironmentStorageProperties_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForManagedEnvironmentStorageProperties_STATUS tests if a specific instance of ManagedEnvironmentStorageProperties_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForManagedEnvironmentStorageProperties_STATUS(subject ManagedEnvironmentStorageProperties_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ManagedEnvironmentStorageProperties_STATUS
+		err := copied.AssignProperties_To_ManagedEnvironmentStorageProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ManagedEnvironmentStorageProperties_STATUS
-	err := copied.AssignProperties_To_ManagedEnvironmentStorageProperties_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ManagedEnvironmentStorageProperties_STATUS
+		err = actual.AssignProperties_From_ManagedEnvironmentStorageProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ManagedEnvironmentStorageProperties_STATUS
-	err = actual.AssignProperties_From_ManagedEnvironmentStorageProperties_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ManagedEnvironmentStorageProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -186,29 +156,23 @@ func Test_ManagedEnvironmentStorageProperties_STATUS_WhenSerializedToJson_Deseri
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironmentStorageProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironmentStorageProperties_STATUS, ManagedEnvironmentStorageProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironmentStorageProperties_STATUS)
 }
 
 // RunJSONSerializationTestForManagedEnvironmentStorageProperties_STATUS runs a test to see if a specific instance of ManagedEnvironmentStorageProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironmentStorageProperties_STATUS(subject ManagedEnvironmentStorageProperties_STATUS) string {
+func RunJSONSerializationTestForManagedEnvironmentStorageProperties_STATUS(t *rapid.T) {
+	subject := ManagedEnvironmentStorageProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironmentStorageProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -217,35 +181,34 @@ func RunJSONSerializationTestForManagedEnvironmentStorageProperties_STATUS(subje
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironmentStorageProperties_STATUS instances for property testing - lazily instantiated by
 // ManagedEnvironmentStorageProperties_STATUSGenerator()
-var managedEnvironmentStorageProperties_STATUSGenerator gopter.Gen
+var managedEnvironmentStorageProperties_STATUSGenerator *rapid.Generator[ManagedEnvironmentStorageProperties_STATUS]
 
 // ManagedEnvironmentStorageProperties_STATUSGenerator returns a generator of ManagedEnvironmentStorageProperties_STATUS instances for property testing.
-func ManagedEnvironmentStorageProperties_STATUSGenerator() gopter.Gen {
+func ManagedEnvironmentStorageProperties_STATUSGenerator() *rapid.Generator[ManagedEnvironmentStorageProperties_STATUS] {
 	if managedEnvironmentStorageProperties_STATUSGenerator != nil {
 		return managedEnvironmentStorageProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForManagedEnvironmentStorageProperties_STATUS(generators)
-	managedEnvironmentStorageProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentStorageProperties_STATUS{}), generators)
+	azureFile := rapid.Ptr(AzureFileProperties_STATUSGenerator(), true)
+	nfsAzureFile := rapid.Ptr(NfsAzureFileProperties_STATUSGenerator(), true)
+
+	managedEnvironmentStorageProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) ManagedEnvironmentStorageProperties_STATUS {
+		var result ManagedEnvironmentStorageProperties_STATUS
+		result.AzureFile = azureFile.Draw(t, "AzureFile")
+		result.NfsAzureFile = nfsAzureFile.Draw(t, "NfsAzureFile")
+		return result
+	})
 
 	return managedEnvironmentStorageProperties_STATUSGenerator
 }
 
-// AddRelatedPropertyGeneratorsForManagedEnvironmentStorageProperties_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedEnvironmentStorageProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["AzureFile"] = gen.PtrOf(AzureFileProperties_STATUSGenerator())
-	gens["NfsAzureFile"] = gen.PtrOf(NfsAzureFileProperties_STATUSGenerator())
-}
-
+// Test_ManagedEnvironmentsStorage_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of ManagedEnvironmentsStorage round trips to the hub storage version and back losslessly
 func Test_ManagedEnvironmentsStorage_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -253,47 +216,37 @@ func Test_ManagedEnvironmentsStorage_WhenConvertedToHub_RoundTripsWithoutLoss(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ManagedEnvironmentsStorage to hub returns original",
-		prop.ForAll(RunResourceConversionTestForManagedEnvironmentsStorage, ManagedEnvironmentsStorageGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ManagedEnvironmentsStorageGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.ManagedEnvironmentsStorage
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual ManagedEnvironmentsStorage
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForManagedEnvironmentsStorage tests if a specific instance of ManagedEnvironmentsStorage round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForManagedEnvironmentsStorage(subject ManagedEnvironmentsStorage) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.ManagedEnvironmentsStorage
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual ManagedEnvironmentsStorage
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_ManagedEnvironmentsStorage_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ManagedEnvironmentsStorage can be assigned to storage and back losslessly
 func Test_ManagedEnvironmentsStorage_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -301,44 +254,34 @@ func Test_ManagedEnvironmentsStorage_WhenPropertiesConverted_RoundTripsWithoutLo
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ManagedEnvironmentsStorage to ManagedEnvironmentsStorage via AssignProperties_To_ManagedEnvironmentsStorage & AssignProperties_From_ManagedEnvironmentsStorage returns original",
-		prop.ForAll(RunPropertyAssignmentTestForManagedEnvironmentsStorage, ManagedEnvironmentsStorageGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ManagedEnvironmentsStorageGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForManagedEnvironmentsStorage tests if a specific instance of ManagedEnvironmentsStorage can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForManagedEnvironmentsStorage(subject ManagedEnvironmentsStorage) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ManagedEnvironmentsStorage
+		err := copied.AssignProperties_To_ManagedEnvironmentsStorage(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ManagedEnvironmentsStorage
-	err := copied.AssignProperties_To_ManagedEnvironmentsStorage(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ManagedEnvironmentsStorage
+		err = actual.AssignProperties_From_ManagedEnvironmentsStorage(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ManagedEnvironmentsStorage
-	err = actual.AssignProperties_From_ManagedEnvironmentsStorage(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ManagedEnvironmentsStorage_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -348,29 +291,23 @@ func Test_ManagedEnvironmentsStorage_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironmentsStorage via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironmentsStorage, ManagedEnvironmentsStorageGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironmentsStorage)
 }
 
 // RunJSONSerializationTestForManagedEnvironmentsStorage runs a test to see if a specific instance of ManagedEnvironmentsStorage round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironmentsStorage(subject ManagedEnvironmentsStorage) string {
+func RunJSONSerializationTestForManagedEnvironmentsStorage(t *rapid.T) {
+	subject := ManagedEnvironmentsStorageGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironmentsStorage
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -379,35 +316,34 @@ func RunJSONSerializationTestForManagedEnvironmentsStorage(subject ManagedEnviro
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironmentsStorage instances for property testing - lazily instantiated by
 // ManagedEnvironmentsStorageGenerator()
-var managedEnvironmentsStorageGenerator gopter.Gen
+var managedEnvironmentsStorageGenerator *rapid.Generator[ManagedEnvironmentsStorage]
 
 // ManagedEnvironmentsStorageGenerator returns a generator of ManagedEnvironmentsStorage instances for property testing.
-func ManagedEnvironmentsStorageGenerator() gopter.Gen {
+func ManagedEnvironmentsStorageGenerator() *rapid.Generator[ManagedEnvironmentsStorage] {
 	if managedEnvironmentsStorageGenerator != nil {
 		return managedEnvironmentsStorageGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForManagedEnvironmentsStorage(generators)
-	managedEnvironmentsStorageGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsStorage{}), generators)
+	spec := ManagedEnvironmentsStorage_SpecGenerator()
+	status := ManagedEnvironmentsStorage_STATUSGenerator()
+
+	managedEnvironmentsStorageGenerator = rapid.Custom(func(t *rapid.T) ManagedEnvironmentsStorage {
+		var result ManagedEnvironmentsStorage
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return managedEnvironmentsStorageGenerator
 }
 
-// AddRelatedPropertyGeneratorsForManagedEnvironmentsStorage is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedEnvironmentsStorage(gens map[string]gopter.Gen) {
-	gens["Spec"] = ManagedEnvironmentsStorage_SpecGenerator()
-	gens["Status"] = ManagedEnvironmentsStorage_STATUSGenerator()
-}
-
+// Test_ManagedEnvironmentsStorageOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ManagedEnvironmentsStorageOperatorSpec can be assigned to storage and back losslessly
 func Test_ManagedEnvironmentsStorageOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -415,44 +351,34 @@ func Test_ManagedEnvironmentsStorageOperatorSpec_WhenPropertiesConverted_RoundTr
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ManagedEnvironmentsStorageOperatorSpec to ManagedEnvironmentsStorageOperatorSpec via AssignProperties_To_ManagedEnvironmentsStorageOperatorSpec & AssignProperties_From_ManagedEnvironmentsStorageOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForManagedEnvironmentsStorageOperatorSpec, ManagedEnvironmentsStorageOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ManagedEnvironmentsStorageOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForManagedEnvironmentsStorageOperatorSpec tests if a specific instance of ManagedEnvironmentsStorageOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForManagedEnvironmentsStorageOperatorSpec(subject ManagedEnvironmentsStorageOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ManagedEnvironmentsStorageOperatorSpec
+		err := copied.AssignProperties_To_ManagedEnvironmentsStorageOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ManagedEnvironmentsStorageOperatorSpec
-	err := copied.AssignProperties_To_ManagedEnvironmentsStorageOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ManagedEnvironmentsStorageOperatorSpec
+		err = actual.AssignProperties_From_ManagedEnvironmentsStorageOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ManagedEnvironmentsStorageOperatorSpec
-	err = actual.AssignProperties_From_ManagedEnvironmentsStorageOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ManagedEnvironmentsStorageOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -462,29 +388,23 @@ func Test_ManagedEnvironmentsStorageOperatorSpec_WhenSerializedToJson_Deserializ
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironmentsStorageOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironmentsStorageOperatorSpec, ManagedEnvironmentsStorageOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironmentsStorageOperatorSpec)
 }
 
 // RunJSONSerializationTestForManagedEnvironmentsStorageOperatorSpec runs a test to see if a specific instance of ManagedEnvironmentsStorageOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironmentsStorageOperatorSpec(subject ManagedEnvironmentsStorageOperatorSpec) string {
+func RunJSONSerializationTestForManagedEnvironmentsStorageOperatorSpec(t *rapid.T) {
+	subject := ManagedEnvironmentsStorageOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironmentsStorageOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -493,28 +413,26 @@ func RunJSONSerializationTestForManagedEnvironmentsStorageOperatorSpec(subject M
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironmentsStorageOperatorSpec instances for property testing - lazily instantiated by
 // ManagedEnvironmentsStorageOperatorSpecGenerator()
-var managedEnvironmentsStorageOperatorSpecGenerator gopter.Gen
+var managedEnvironmentsStorageOperatorSpecGenerator *rapid.Generator[ManagedEnvironmentsStorageOperatorSpec]
 
 // ManagedEnvironmentsStorageOperatorSpecGenerator returns a generator of ManagedEnvironmentsStorageOperatorSpec instances for property testing.
-func ManagedEnvironmentsStorageOperatorSpecGenerator() gopter.Gen {
+func ManagedEnvironmentsStorageOperatorSpecGenerator() *rapid.Generator[ManagedEnvironmentsStorageOperatorSpec] {
 	if managedEnvironmentsStorageOperatorSpecGenerator != nil {
 		return managedEnvironmentsStorageOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	managedEnvironmentsStorageOperatorSpecGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsStorageOperatorSpec{}), generators)
+	managedEnvironmentsStorageOperatorSpecGenerator = rapid.Just(ManagedEnvironmentsStorageOperatorSpec{})
 
 	return managedEnvironmentsStorageOperatorSpecGenerator
 }
 
+// Test_ManagedEnvironmentsStorage_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ManagedEnvironmentsStorage_STATUS can be assigned to storage and back losslessly
 func Test_ManagedEnvironmentsStorage_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -522,44 +440,34 @@ func Test_ManagedEnvironmentsStorage_STATUS_WhenPropertiesConverted_RoundTripsWi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ManagedEnvironmentsStorage_STATUS to ManagedEnvironmentsStorage_STATUS via AssignProperties_To_ManagedEnvironmentsStorage_STATUS & AssignProperties_From_ManagedEnvironmentsStorage_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForManagedEnvironmentsStorage_STATUS, ManagedEnvironmentsStorage_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ManagedEnvironmentsStorage_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForManagedEnvironmentsStorage_STATUS tests if a specific instance of ManagedEnvironmentsStorage_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForManagedEnvironmentsStorage_STATUS(subject ManagedEnvironmentsStorage_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ManagedEnvironmentsStorage_STATUS
+		err := copied.AssignProperties_To_ManagedEnvironmentsStorage_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ManagedEnvironmentsStorage_STATUS
-	err := copied.AssignProperties_To_ManagedEnvironmentsStorage_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ManagedEnvironmentsStorage_STATUS
+		err = actual.AssignProperties_From_ManagedEnvironmentsStorage_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ManagedEnvironmentsStorage_STATUS
-	err = actual.AssignProperties_From_ManagedEnvironmentsStorage_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ManagedEnvironmentsStorage_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -569,29 +477,23 @@ func Test_ManagedEnvironmentsStorage_STATUS_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironmentsStorage_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironmentsStorage_STATUS, ManagedEnvironmentsStorage_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironmentsStorage_STATUS)
 }
 
 // RunJSONSerializationTestForManagedEnvironmentsStorage_STATUS runs a test to see if a specific instance of ManagedEnvironmentsStorage_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironmentsStorage_STATUS(subject ManagedEnvironmentsStorage_STATUS) string {
+func RunJSONSerializationTestForManagedEnvironmentsStorage_STATUS(t *rapid.T) {
+	subject := ManagedEnvironmentsStorage_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironmentsStorage_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -600,51 +502,38 @@ func RunJSONSerializationTestForManagedEnvironmentsStorage_STATUS(subject Manage
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironmentsStorage_STATUS instances for property testing - lazily instantiated by
 // ManagedEnvironmentsStorage_STATUSGenerator()
-var managedEnvironmentsStorage_STATUSGenerator gopter.Gen
+var managedEnvironmentsStorage_STATUSGenerator *rapid.Generator[ManagedEnvironmentsStorage_STATUS]
 
 // ManagedEnvironmentsStorage_STATUSGenerator returns a generator of ManagedEnvironmentsStorage_STATUS instances for property testing.
-// We first initialize managedEnvironmentsStorage_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ManagedEnvironmentsStorage_STATUSGenerator() gopter.Gen {
+func ManagedEnvironmentsStorage_STATUSGenerator() *rapid.Generator[ManagedEnvironmentsStorage_STATUS] {
 	if managedEnvironmentsStorage_STATUSGenerator != nil {
 		return managedEnvironmentsStorage_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsStorage_STATUS(generators)
-	managedEnvironmentsStorage_STATUSGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsStorage_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(ManagedEnvironmentStorageProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsStorage_STATUS(generators)
-	AddRelatedPropertyGeneratorsForManagedEnvironmentsStorage_STATUS(generators)
-	managedEnvironmentsStorage_STATUSGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsStorage_STATUS{}), generators)
+	managedEnvironmentsStorage_STATUSGenerator = rapid.Custom(func(t *rapid.T) ManagedEnvironmentsStorage_STATUS {
+		var result ManagedEnvironmentsStorage_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return managedEnvironmentsStorage_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForManagedEnvironmentsStorage_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedEnvironmentsStorage_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForManagedEnvironmentsStorage_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedEnvironmentsStorage_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(ManagedEnvironmentStorageProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
-}
-
+// Test_ManagedEnvironmentsStorage_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ManagedEnvironmentsStorage_Spec can be assigned to storage and back losslessly
 func Test_ManagedEnvironmentsStorage_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -652,44 +541,34 @@ func Test_ManagedEnvironmentsStorage_Spec_WhenPropertiesConverted_RoundTripsWith
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ManagedEnvironmentsStorage_Spec to ManagedEnvironmentsStorage_Spec via AssignProperties_To_ManagedEnvironmentsStorage_Spec & AssignProperties_From_ManagedEnvironmentsStorage_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForManagedEnvironmentsStorage_Spec, ManagedEnvironmentsStorage_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ManagedEnvironmentsStorage_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForManagedEnvironmentsStorage_Spec tests if a specific instance of ManagedEnvironmentsStorage_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForManagedEnvironmentsStorage_Spec(subject ManagedEnvironmentsStorage_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ManagedEnvironmentsStorage_Spec
+		err := copied.AssignProperties_To_ManagedEnvironmentsStorage_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ManagedEnvironmentsStorage_Spec
-	err := copied.AssignProperties_To_ManagedEnvironmentsStorage_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ManagedEnvironmentsStorage_Spec
+		err = actual.AssignProperties_From_ManagedEnvironmentsStorage_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ManagedEnvironmentsStorage_Spec
-	err = actual.AssignProperties_From_ManagedEnvironmentsStorage_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ManagedEnvironmentsStorage_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -699,29 +578,23 @@ func Test_ManagedEnvironmentsStorage_Spec_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironmentsStorage_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironmentsStorage_Spec, ManagedEnvironmentsStorage_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironmentsStorage_Spec)
 }
 
 // RunJSONSerializationTestForManagedEnvironmentsStorage_Spec runs a test to see if a specific instance of ManagedEnvironmentsStorage_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironmentsStorage_Spec(subject ManagedEnvironmentsStorage_Spec) string {
+func RunJSONSerializationTestForManagedEnvironmentsStorage_Spec(t *rapid.T) {
+	subject := ManagedEnvironmentsStorage_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironmentsStorage_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -730,49 +603,36 @@ func RunJSONSerializationTestForManagedEnvironmentsStorage_Spec(subject ManagedE
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironmentsStorage_Spec instances for property testing - lazily instantiated by
 // ManagedEnvironmentsStorage_SpecGenerator()
-var managedEnvironmentsStorage_SpecGenerator gopter.Gen
+var managedEnvironmentsStorage_SpecGenerator *rapid.Generator[ManagedEnvironmentsStorage_Spec]
 
 // ManagedEnvironmentsStorage_SpecGenerator returns a generator of ManagedEnvironmentsStorage_Spec instances for property testing.
-// We first initialize managedEnvironmentsStorage_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ManagedEnvironmentsStorage_SpecGenerator() gopter.Gen {
+func ManagedEnvironmentsStorage_SpecGenerator() *rapid.Generator[ManagedEnvironmentsStorage_Spec] {
 	if managedEnvironmentsStorage_SpecGenerator != nil {
 		return managedEnvironmentsStorage_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsStorage_Spec(generators)
-	managedEnvironmentsStorage_SpecGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsStorage_Spec{}), generators)
+	azureName := rapid.String()
+	operatorSpec := rapid.Ptr(ManagedEnvironmentsStorageOperatorSpecGenerator(), true)
+	properties := rapid.Ptr(ManagedEnvironmentStoragePropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsStorage_Spec(generators)
-	AddRelatedPropertyGeneratorsForManagedEnvironmentsStorage_Spec(generators)
-	managedEnvironmentsStorage_SpecGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsStorage_Spec{}), generators)
+	managedEnvironmentsStorage_SpecGenerator = rapid.Custom(func(t *rapid.T) ManagedEnvironmentsStorage_Spec {
+		var result ManagedEnvironmentsStorage_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return managedEnvironmentsStorage_SpecGenerator
 }
 
-// AddIndependentPropertyGeneratorsForManagedEnvironmentsStorage_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedEnvironmentsStorage_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForManagedEnvironmentsStorage_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedEnvironmentsStorage_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(ManagedEnvironmentsStorageOperatorSpecGenerator())
-	gens["Properties"] = gen.PtrOf(ManagedEnvironmentStoragePropertiesGenerator())
-}
-
+// Test_NfsAzureFileProperties_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of NfsAzureFileProperties can be assigned to storage and back losslessly
 func Test_NfsAzureFileProperties_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -780,44 +640,34 @@ func Test_NfsAzureFileProperties_WhenPropertiesConverted_RoundTripsWithoutLoss(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from NfsAzureFileProperties to NfsAzureFileProperties via AssignProperties_To_NfsAzureFileProperties & AssignProperties_From_NfsAzureFileProperties returns original",
-		prop.ForAll(RunPropertyAssignmentTestForNfsAzureFileProperties, NfsAzureFilePropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := NfsAzureFilePropertiesGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForNfsAzureFileProperties tests if a specific instance of NfsAzureFileProperties can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForNfsAzureFileProperties(subject NfsAzureFileProperties) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.NfsAzureFileProperties
+		err := copied.AssignProperties_To_NfsAzureFileProperties(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.NfsAzureFileProperties
-	err := copied.AssignProperties_To_NfsAzureFileProperties(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual NfsAzureFileProperties
+		err = actual.AssignProperties_From_NfsAzureFileProperties(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual NfsAzureFileProperties
-	err = actual.AssignProperties_From_NfsAzureFileProperties(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_NfsAzureFileProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -827,29 +677,23 @@ func Test_NfsAzureFileProperties_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of NfsAzureFileProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForNfsAzureFileProperties, NfsAzureFilePropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForNfsAzureFileProperties)
 }
 
 // RunJSONSerializationTestForNfsAzureFileProperties runs a test to see if a specific instance of NfsAzureFileProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForNfsAzureFileProperties(subject NfsAzureFileProperties) string {
+func RunJSONSerializationTestForNfsAzureFileProperties(t *rapid.T) {
+	subject := NfsAzureFilePropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual NfsAzureFileProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -858,36 +702,35 @@ func RunJSONSerializationTestForNfsAzureFileProperties(subject NfsAzureFilePrope
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of NfsAzureFileProperties instances for property testing - lazily instantiated by
 // NfsAzureFilePropertiesGenerator()
-var nfsAzureFilePropertiesGenerator gopter.Gen
+var nfsAzureFilePropertiesGenerator *rapid.Generator[NfsAzureFileProperties]
 
 // NfsAzureFilePropertiesGenerator returns a generator of NfsAzureFileProperties instances for property testing.
-func NfsAzureFilePropertiesGenerator() gopter.Gen {
+func NfsAzureFilePropertiesGenerator() *rapid.Generator[NfsAzureFileProperties] {
 	if nfsAzureFilePropertiesGenerator != nil {
 		return nfsAzureFilePropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForNfsAzureFileProperties(generators)
-	nfsAzureFilePropertiesGenerator = gen.Struct(reflect.TypeOf(NfsAzureFileProperties{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	accessMode := rapid.Ptr(rapid.SampledFrom([]AccessMode{AccessMode_ReadOnly, AccessMode_ReadWrite}), true)
+
+	nfsAzureFilePropertiesGenerator = rapid.Custom(func(t *rapid.T) NfsAzureFileProperties {
+		var result NfsAzureFileProperties
+		result.AccessMode = accessMode.Draw(t, "AccessMode")
+		result.Server = ptrString.Draw(t, "Server")
+		result.ShareName = ptrString.Draw(t, "ShareName")
+		return result
+	})
 
 	return nfsAzureFilePropertiesGenerator
 }
 
-// AddIndependentPropertyGeneratorsForNfsAzureFileProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForNfsAzureFileProperties(gens map[string]gopter.Gen) {
-	gens["AccessMode"] = gen.PtrOf(gen.OneConstOf(AccessMode_ReadOnly, AccessMode_ReadWrite))
-	gens["Server"] = gen.PtrOf(gen.AlphaString())
-	gens["ShareName"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_NfsAzureFileProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of NfsAzureFileProperties_STATUS can be assigned to storage and back losslessly
 func Test_NfsAzureFileProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -895,44 +738,34 @@ func Test_NfsAzureFileProperties_STATUS_WhenPropertiesConverted_RoundTripsWithou
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from NfsAzureFileProperties_STATUS to NfsAzureFileProperties_STATUS via AssignProperties_To_NfsAzureFileProperties_STATUS & AssignProperties_From_NfsAzureFileProperties_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForNfsAzureFileProperties_STATUS, NfsAzureFileProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := NfsAzureFileProperties_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForNfsAzureFileProperties_STATUS tests if a specific instance of NfsAzureFileProperties_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForNfsAzureFileProperties_STATUS(subject NfsAzureFileProperties_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.NfsAzureFileProperties_STATUS
+		err := copied.AssignProperties_To_NfsAzureFileProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.NfsAzureFileProperties_STATUS
-	err := copied.AssignProperties_To_NfsAzureFileProperties_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual NfsAzureFileProperties_STATUS
+		err = actual.AssignProperties_From_NfsAzureFileProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual NfsAzureFileProperties_STATUS
-	err = actual.AssignProperties_From_NfsAzureFileProperties_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_NfsAzureFileProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -942,29 +775,23 @@ func Test_NfsAzureFileProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of NfsAzureFileProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForNfsAzureFileProperties_STATUS, NfsAzureFileProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForNfsAzureFileProperties_STATUS)
 }
 
 // RunJSONSerializationTestForNfsAzureFileProperties_STATUS runs a test to see if a specific instance of NfsAzureFileProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForNfsAzureFileProperties_STATUS(subject NfsAzureFileProperties_STATUS) string {
+func RunJSONSerializationTestForNfsAzureFileProperties_STATUS(t *rapid.T) {
+	subject := NfsAzureFileProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual NfsAzureFileProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -973,32 +800,30 @@ func RunJSONSerializationTestForNfsAzureFileProperties_STATUS(subject NfsAzureFi
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of NfsAzureFileProperties_STATUS instances for property testing - lazily instantiated by
 // NfsAzureFileProperties_STATUSGenerator()
-var nfsAzureFileProperties_STATUSGenerator gopter.Gen
+var nfsAzureFileProperties_STATUSGenerator *rapid.Generator[NfsAzureFileProperties_STATUS]
 
 // NfsAzureFileProperties_STATUSGenerator returns a generator of NfsAzureFileProperties_STATUS instances for property testing.
-func NfsAzureFileProperties_STATUSGenerator() gopter.Gen {
+func NfsAzureFileProperties_STATUSGenerator() *rapid.Generator[NfsAzureFileProperties_STATUS] {
 	if nfsAzureFileProperties_STATUSGenerator != nil {
 		return nfsAzureFileProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForNfsAzureFileProperties_STATUS(generators)
-	nfsAzureFileProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(NfsAzureFileProperties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	accessMode := rapid.Ptr(rapid.SampledFrom([]AccessMode_STATUS{AccessMode_STATUS_ReadOnly, AccessMode_STATUS_ReadWrite}), true)
+
+	nfsAzureFileProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) NfsAzureFileProperties_STATUS {
+		var result NfsAzureFileProperties_STATUS
+		result.AccessMode = accessMode.Draw(t, "AccessMode")
+		result.Server = ptrString.Draw(t, "Server")
+		result.ShareName = ptrString.Draw(t, "ShareName")
+		return result
+	})
 
 	return nfsAzureFileProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForNfsAzureFileProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForNfsAzureFileProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["AccessMode"] = gen.PtrOf(gen.OneConstOf(AccessMode_STATUS_ReadOnly, AccessMode_STATUS_ReadWrite))
-	gens["Server"] = gen.PtrOf(gen.AlphaString())
-	gens["ShareName"] = gen.PtrOf(gen.AlphaString())
 }

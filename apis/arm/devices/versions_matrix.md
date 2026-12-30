@@ -5,8 +5,8 @@
 | AccessRightsDescription_STATUS                                       |           | v20261101 |
 | AllocationPolicy                                                     |           | v20261101 |
 | AllocationPolicy_STATUS                                              |           | v20261101 |
-| CertificateProperties                                                | v20230630 | v20261101 |
-| CertificateProperties_STATUS                                         | v20230630 | v20261101 |
+| CertificateProperties                                                | v20230630 |           |
+| CertificateProperties_STATUS                                         | v20230630 |           |
 | DeviceRegistryNamespaceAuthenticationType_STATUS                     |           | v20261101 |
 | DeviceRegistryNamespaceDescription_STATUS                            |           | v20261101 |
 | EventHubConsumerGroupName                                            | v20230630 |           |
@@ -29,10 +29,13 @@
 | IotHubsPrivateEndpointConnection                                     | v20230630 |           |
 | IotHubsPrivateEndpointConnection_STATUS                              | v20230630 |           |
 | IotHubsPrivateEndpointConnection_Spec                                | v20230630 |           |
+| IotdpsCertificateProperties                                          |           | v20261101 |
+| IotdpsCertificateProperties_STATUS                                   |           | v20261101 |
+| IotdpsIpFilterRule                                                   |           | v20261101 |
+| IotdpsIpFilterRule_STATUS                                            |           | v20261101 |
+| IotdpsPrivateEndpointConnection_STATUS                               |           | v20261101 |
 | IpFilterActionType                                                   |           | v20261101 |
 | IpFilterActionType_STATUS                                            |           | v20261101 |
-| IpFilterRule                                                         |           | v20261101 |
-| IpFilterRule_STATUS                                                  |           | v20261101 |
 | IpFilterTargetType                                                   |           | v20261101 |
 | IpFilterTargetType_STATUS                                            |           | v20261101 |
 | LinkingState_STATUS                                                  |           | v20261101 |
@@ -42,7 +45,6 @@
 | ManagedServiceIdentity_STATUS                                        |           | v20261101 |
 | PrivateEndpointConnectionProperties                                  | v20230630 | v20261101 |
 | PrivateEndpointConnectionProperties_STATUS                           | v20230630 | v20261101 |
-| PrivateEndpointConnection_STATUS                                     |           | v20261101 |
 | PrivateEndpoint_STATUS                                               | v20230630 | v20261101 |
 | PrivateLinkServiceConnectionState                                    | v20230630 | v20261101 |
 | PrivateLinkServiceConnectionState_STATUS                             | v20230630 | v20261101 |

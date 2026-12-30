@@ -15,7 +15,7 @@ type ProvisioningServicesCertificate_STATUS struct {
 	Name *string `json:"name,omitempty"`
 
 	// Properties: properties of a certificate
-	Properties *CertificateProperties_STATUS `json:"properties,omitempty"`
+	Properties *IotdpsCertificateProperties_STATUS `json:"properties,omitempty"`
 
 	// SystemData: Azure Resource Manager metadata containing createdBy and modifiedBy information.
 	SystemData *SystemData_STATUS `json:"systemData,omitempty"`
@@ -25,7 +25,7 @@ type ProvisioningServicesCertificate_STATUS struct {
 }
 
 // The description of an X509 CA Certificate.
-type CertificateProperties_STATUS struct {
+type IotdpsCertificateProperties_STATUS struct {
 	// Certificate: base-64 representation of X509 certificate .cer file or just .pem file content.
 	Certificate *string `json:"certificate,omitempty"`
 

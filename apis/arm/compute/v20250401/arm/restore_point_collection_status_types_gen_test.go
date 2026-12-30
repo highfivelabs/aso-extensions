@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_RestorePointCollectionProperties_STATUS_WhenSerializedToJson_Deseriali
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RestorePointCollectionProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRestorePointCollectionProperties_STATUS, RestorePointCollectionProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRestorePointCollectionProperties_STATUS)
 }
 
 // RunJSONSerializationTestForRestorePointCollectionProperties_STATUS runs a test to see if a specific instance of RestorePointCollectionProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForRestorePointCollectionProperties_STATUS(subject RestorePointCollectionProperties_STATUS) string {
+func RunJSONSerializationTestForRestorePointCollectionProperties_STATUS(t *rapid.T) {
+	subject := RestorePointCollectionProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RestorePointCollectionProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,49 +45,36 @@ func RunJSONSerializationTestForRestorePointCollectionProperties_STATUS(subject 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RestorePointCollectionProperties_STATUS instances for property testing - lazily instantiated by
 // RestorePointCollectionProperties_STATUSGenerator()
-var restorePointCollectionProperties_STATUSGenerator gopter.Gen
+var restorePointCollectionProperties_STATUSGenerator *rapid.Generator[RestorePointCollectionProperties_STATUS]
 
 // RestorePointCollectionProperties_STATUSGenerator returns a generator of RestorePointCollectionProperties_STATUS instances for property testing.
-// We first initialize restorePointCollectionProperties_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func RestorePointCollectionProperties_STATUSGenerator() gopter.Gen {
+func RestorePointCollectionProperties_STATUSGenerator() *rapid.Generator[RestorePointCollectionProperties_STATUS] {
 	if restorePointCollectionProperties_STATUSGenerator != nil {
 		return restorePointCollectionProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRestorePointCollectionProperties_STATUS(generators)
-	restorePointCollectionProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(RestorePointCollectionProperties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	instantAccess := rapid.Ptr(rapid.Bool(), true)
+	restorePoints := rapid.SliceOf(RestorePoint_STATUSGenerator())
+	source := rapid.Ptr(RestorePointCollectionSourceProperties_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRestorePointCollectionProperties_STATUS(generators)
-	AddRelatedPropertyGeneratorsForRestorePointCollectionProperties_STATUS(generators)
-	restorePointCollectionProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(RestorePointCollectionProperties_STATUS{}), generators)
+	restorePointCollectionProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) RestorePointCollectionProperties_STATUS {
+		var result RestorePointCollectionProperties_STATUS
+		result.InstantAccess = instantAccess.Draw(t, "InstantAccess")
+		result.ProvisioningState = ptrString.Draw(t, "ProvisioningState")
+		result.RestorePointCollectionId = ptrString.Draw(t, "RestorePointCollectionId")
+		result.RestorePoints = restorePoints.Draw(t, "RestorePoints")
+		result.Source = source.Draw(t, "Source")
+		return result
+	})
 
 	return restorePointCollectionProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForRestorePointCollectionProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRestorePointCollectionProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["InstantAccess"] = gen.PtrOf(gen.Bool())
-	gens["ProvisioningState"] = gen.PtrOf(gen.AlphaString())
-	gens["RestorePointCollectionId"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForRestorePointCollectionProperties_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForRestorePointCollectionProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["RestorePoints"] = gen.SliceOf(RestorePoint_STATUSGenerator())
-	gens["Source"] = gen.PtrOf(RestorePointCollectionSourceProperties_STATUSGenerator())
 }
 
 func Test_RestorePointCollectionSourceProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -107,29 +84,23 @@ func Test_RestorePointCollectionSourceProperties_STATUS_WhenSerializedToJson_Des
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RestorePointCollectionSourceProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRestorePointCollectionSourceProperties_STATUS, RestorePointCollectionSourceProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRestorePointCollectionSourceProperties_STATUS)
 }
 
 // RunJSONSerializationTestForRestorePointCollectionSourceProperties_STATUS runs a test to see if a specific instance of RestorePointCollectionSourceProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForRestorePointCollectionSourceProperties_STATUS(subject RestorePointCollectionSourceProperties_STATUS) string {
+func RunJSONSerializationTestForRestorePointCollectionSourceProperties_STATUS(t *rapid.T) {
+	subject := RestorePointCollectionSourceProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RestorePointCollectionSourceProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -138,33 +109,30 @@ func RunJSONSerializationTestForRestorePointCollectionSourceProperties_STATUS(su
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RestorePointCollectionSourceProperties_STATUS instances for property testing - lazily instantiated by
 // RestorePointCollectionSourceProperties_STATUSGenerator()
-var restorePointCollectionSourceProperties_STATUSGenerator gopter.Gen
+var restorePointCollectionSourceProperties_STATUSGenerator *rapid.Generator[RestorePointCollectionSourceProperties_STATUS]
 
 // RestorePointCollectionSourceProperties_STATUSGenerator returns a generator of RestorePointCollectionSourceProperties_STATUS instances for property testing.
-func RestorePointCollectionSourceProperties_STATUSGenerator() gopter.Gen {
+func RestorePointCollectionSourceProperties_STATUSGenerator() *rapid.Generator[RestorePointCollectionSourceProperties_STATUS] {
 	if restorePointCollectionSourceProperties_STATUSGenerator != nil {
 		return restorePointCollectionSourceProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRestorePointCollectionSourceProperties_STATUS(generators)
-	restorePointCollectionSourceProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(RestorePointCollectionSourceProperties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	restorePointCollectionSourceProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) RestorePointCollectionSourceProperties_STATUS {
+		var result RestorePointCollectionSourceProperties_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Location = ptrString.Draw(t, "Location")
+		return result
+	})
 
 	return restorePointCollectionSourceProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForRestorePointCollectionSourceProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRestorePointCollectionSourceProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_RestorePointCollection_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -174,29 +142,23 @@ func Test_RestorePointCollection_STATUS_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RestorePointCollection_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRestorePointCollection_STATUS, RestorePointCollection_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRestorePointCollection_STATUS)
 }
 
 // RunJSONSerializationTestForRestorePointCollection_STATUS runs a test to see if a specific instance of RestorePointCollection_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForRestorePointCollection_STATUS(subject RestorePointCollection_STATUS) string {
+func RunJSONSerializationTestForRestorePointCollection_STATUS(t *rapid.T) {
+	subject := RestorePointCollection_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RestorePointCollection_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -205,53 +167,40 @@ func RunJSONSerializationTestForRestorePointCollection_STATUS(subject RestorePoi
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RestorePointCollection_STATUS instances for property testing - lazily instantiated by
 // RestorePointCollection_STATUSGenerator()
-var restorePointCollection_STATUSGenerator gopter.Gen
+var restorePointCollection_STATUSGenerator *rapid.Generator[RestorePointCollection_STATUS]
 
 // RestorePointCollection_STATUSGenerator returns a generator of RestorePointCollection_STATUS instances for property testing.
-// We first initialize restorePointCollection_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func RestorePointCollection_STATUSGenerator() gopter.Gen {
+func RestorePointCollection_STATUSGenerator() *rapid.Generator[RestorePointCollection_STATUS] {
 	if restorePointCollection_STATUSGenerator != nil {
 		return restorePointCollection_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRestorePointCollection_STATUS(generators)
-	restorePointCollection_STATUSGenerator = gen.Struct(reflect.TypeOf(RestorePointCollection_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(RestorePointCollectionProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRestorePointCollection_STATUS(generators)
-	AddRelatedPropertyGeneratorsForRestorePointCollection_STATUS(generators)
-	restorePointCollection_STATUSGenerator = gen.Struct(reflect.TypeOf(RestorePointCollection_STATUS{}), generators)
+	restorePointCollection_STATUSGenerator = rapid.Custom(func(t *rapid.T) RestorePointCollection_STATUS {
+		var result RestorePointCollection_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Location = ptrString.Draw(t, "Location")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Tags = tags.Draw(t, "Tags")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return restorePointCollection_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForRestorePointCollection_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRestorePointCollection_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForRestorePointCollection_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForRestorePointCollection_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(RestorePointCollectionProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }
 
 func Test_RestorePoint_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -261,29 +210,23 @@ func Test_RestorePoint_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RestorePoint_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRestorePoint_STATUS, RestorePoint_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRestorePoint_STATUS)
 }
 
 // RunJSONSerializationTestForRestorePoint_STATUS runs a test to see if a specific instance of RestorePoint_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForRestorePoint_STATUS(subject RestorePoint_STATUS) string {
+func RunJSONSerializationTestForRestorePoint_STATUS(t *rapid.T) {
+	subject := RestorePoint_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RestorePoint_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -292,30 +235,27 @@ func RunJSONSerializationTestForRestorePoint_STATUS(subject RestorePoint_STATUS)
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RestorePoint_STATUS instances for property testing - lazily instantiated by
 // RestorePoint_STATUSGenerator()
-var restorePoint_STATUSGenerator gopter.Gen
+var restorePoint_STATUSGenerator *rapid.Generator[RestorePoint_STATUS]
 
 // RestorePoint_STATUSGenerator returns a generator of RestorePoint_STATUS instances for property testing.
-func RestorePoint_STATUSGenerator() gopter.Gen {
+func RestorePoint_STATUSGenerator() *rapid.Generator[RestorePoint_STATUS] {
 	if restorePoint_STATUSGenerator != nil {
 		return restorePoint_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRestorePoint_STATUS(generators)
-	restorePoint_STATUSGenerator = gen.Struct(reflect.TypeOf(RestorePoint_STATUS{}), generators)
+	id := rapid.Ptr(rapid.String(), true)
+
+	restorePoint_STATUSGenerator = rapid.Custom(func(t *rapid.T) RestorePoint_STATUS {
+		var result RestorePoint_STATUS
+		result.Id = id.Draw(t, "Id")
+		return result
+	})
 
 	return restorePoint_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForRestorePoint_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRestorePoint_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
 }

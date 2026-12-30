@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_PortalSignupSettingsProperties_WhenSerializedToJson_DeserializesAsEqua
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PortalSignupSettingsProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPortalSignupSettingsProperties, PortalSignupSettingsPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPortalSignupSettingsProperties)
 }
 
 // RunJSONSerializationTestForPortalSignupSettingsProperties runs a test to see if a specific instance of PortalSignupSettingsProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForPortalSignupSettingsProperties(subject PortalSignupSettingsProperties) string {
+func RunJSONSerializationTestForPortalSignupSettingsProperties(t *rapid.T) {
+	subject := PortalSignupSettingsPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PortalSignupSettingsProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,46 +45,31 @@ func RunJSONSerializationTestForPortalSignupSettingsProperties(subject PortalSig
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PortalSignupSettingsProperties instances for property testing - lazily instantiated by
 // PortalSignupSettingsPropertiesGenerator()
-var portalSignupSettingsPropertiesGenerator gopter.Gen
+var portalSignupSettingsPropertiesGenerator *rapid.Generator[PortalSignupSettingsProperties]
 
 // PortalSignupSettingsPropertiesGenerator returns a generator of PortalSignupSettingsProperties instances for property testing.
-// We first initialize portalSignupSettingsPropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func PortalSignupSettingsPropertiesGenerator() gopter.Gen {
+func PortalSignupSettingsPropertiesGenerator() *rapid.Generator[PortalSignupSettingsProperties] {
 	if portalSignupSettingsPropertiesGenerator != nil {
 		return portalSignupSettingsPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPortalSignupSettingsProperties(generators)
-	portalSignupSettingsPropertiesGenerator = gen.Struct(reflect.TypeOf(PortalSignupSettingsProperties{}), generators)
+	enabled := rapid.Ptr(rapid.Bool(), true)
+	termsOfService := rapid.Ptr(TermsOfServicePropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPortalSignupSettingsProperties(generators)
-	AddRelatedPropertyGeneratorsForPortalSignupSettingsProperties(generators)
-	portalSignupSettingsPropertiesGenerator = gen.Struct(reflect.TypeOf(PortalSignupSettingsProperties{}), generators)
+	portalSignupSettingsPropertiesGenerator = rapid.Custom(func(t *rapid.T) PortalSignupSettingsProperties {
+		var result PortalSignupSettingsProperties
+		result.Enabled = enabled.Draw(t, "Enabled")
+		result.TermsOfService = termsOfService.Draw(t, "TermsOfService")
+		return result
+	})
 
 	return portalSignupSettingsPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForPortalSignupSettingsProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForPortalSignupSettingsProperties(gens map[string]gopter.Gen) {
-	gens["Enabled"] = gen.PtrOf(gen.Bool())
-}
-
-// AddRelatedPropertyGeneratorsForPortalSignupSettingsProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForPortalSignupSettingsProperties(gens map[string]gopter.Gen) {
-	gens["TermsOfService"] = gen.PtrOf(TermsOfServicePropertiesGenerator())
 }
 
 func Test_ServicePortalsettingsSignup_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -104,29 +79,23 @@ func Test_ServicePortalsettingsSignup_Spec_WhenSerializedToJson_DeserializesAsEq
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServicePortalsettingsSignup_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServicePortalsettingsSignup_Spec, ServicePortalsettingsSignup_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServicePortalsettingsSignup_Spec)
 }
 
 // RunJSONSerializationTestForServicePortalsettingsSignup_Spec runs a test to see if a specific instance of ServicePortalsettingsSignup_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServicePortalsettingsSignup_Spec(subject ServicePortalsettingsSignup_Spec) string {
+func RunJSONSerializationTestForServicePortalsettingsSignup_Spec(t *rapid.T) {
+	subject := ServicePortalsettingsSignup_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServicePortalsettingsSignup_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -135,46 +104,31 @@ func RunJSONSerializationTestForServicePortalsettingsSignup_Spec(subject Service
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServicePortalsettingsSignup_Spec instances for property testing - lazily instantiated by
 // ServicePortalsettingsSignup_SpecGenerator()
-var servicePortalsettingsSignup_SpecGenerator gopter.Gen
+var servicePortalsettingsSignup_SpecGenerator *rapid.Generator[ServicePortalsettingsSignup_Spec]
 
 // ServicePortalsettingsSignup_SpecGenerator returns a generator of ServicePortalsettingsSignup_Spec instances for property testing.
-// We first initialize servicePortalsettingsSignup_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServicePortalsettingsSignup_SpecGenerator() gopter.Gen {
+func ServicePortalsettingsSignup_SpecGenerator() *rapid.Generator[ServicePortalsettingsSignup_Spec] {
 	if servicePortalsettingsSignup_SpecGenerator != nil {
 		return servicePortalsettingsSignup_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServicePortalsettingsSignup_Spec(generators)
-	servicePortalsettingsSignup_SpecGenerator = gen.Struct(reflect.TypeOf(ServicePortalsettingsSignup_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(PortalSignupSettingsPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServicePortalsettingsSignup_Spec(generators)
-	AddRelatedPropertyGeneratorsForServicePortalsettingsSignup_Spec(generators)
-	servicePortalsettingsSignup_SpecGenerator = gen.Struct(reflect.TypeOf(ServicePortalsettingsSignup_Spec{}), generators)
+	servicePortalsettingsSignup_SpecGenerator = rapid.Custom(func(t *rapid.T) ServicePortalsettingsSignup_Spec {
+		var result ServicePortalsettingsSignup_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return servicePortalsettingsSignup_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServicePortalsettingsSignup_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServicePortalsettingsSignup_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForServicePortalsettingsSignup_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServicePortalsettingsSignup_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(PortalSignupSettingsPropertiesGenerator())
 }
 
 func Test_TermsOfServiceProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -184,29 +138,23 @@ func Test_TermsOfServiceProperties_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TermsOfServiceProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTermsOfServiceProperties, TermsOfServicePropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTermsOfServiceProperties)
 }
 
 // RunJSONSerializationTestForTermsOfServiceProperties runs a test to see if a specific instance of TermsOfServiceProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForTermsOfServiceProperties(subject TermsOfServiceProperties) string {
+func RunJSONSerializationTestForTermsOfServiceProperties(t *rapid.T) {
+	subject := TermsOfServicePropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TermsOfServiceProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -215,32 +163,30 @@ func RunJSONSerializationTestForTermsOfServiceProperties(subject TermsOfServiceP
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TermsOfServiceProperties instances for property testing - lazily instantiated by
 // TermsOfServicePropertiesGenerator()
-var termsOfServicePropertiesGenerator gopter.Gen
+var termsOfServicePropertiesGenerator *rapid.Generator[TermsOfServiceProperties]
 
 // TermsOfServicePropertiesGenerator returns a generator of TermsOfServiceProperties instances for property testing.
-func TermsOfServicePropertiesGenerator() gopter.Gen {
+func TermsOfServicePropertiesGenerator() *rapid.Generator[TermsOfServiceProperties] {
 	if termsOfServicePropertiesGenerator != nil {
 		return termsOfServicePropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTermsOfServiceProperties(generators)
-	termsOfServicePropertiesGenerator = gen.Struct(reflect.TypeOf(TermsOfServiceProperties{}), generators)
+	ptrBool := rapid.Ptr(rapid.Bool(), true)
+	text := rapid.Ptr(rapid.String(), true)
+
+	termsOfServicePropertiesGenerator = rapid.Custom(func(t *rapid.T) TermsOfServiceProperties {
+		var result TermsOfServiceProperties
+		result.ConsentRequired = ptrBool.Draw(t, "ConsentRequired")
+		result.Enabled = ptrBool.Draw(t, "Enabled")
+		result.Text = text.Draw(t, "Text")
+		return result
+	})
 
 	return termsOfServicePropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForTermsOfServiceProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForTermsOfServiceProperties(gens map[string]gopter.Gen) {
-	gens["ConsentRequired"] = gen.PtrOf(gen.Bool())
-	gens["Enabled"] = gen.PtrOf(gen.Bool())
-	gens["Text"] = gen.PtrOf(gen.AlphaString())
 }

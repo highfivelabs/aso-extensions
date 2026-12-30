@@ -127,7 +127,7 @@ func ClusterProperties_STATUSGenerator() *rapid.Generator[ClusterProperties_STAT
 	dataEncryption := rapid.Ptr(HorizonDbClusterDataEncryption_STATUSGenerator(), true)
 	network := rapid.Ptr(Network_STATUSGenerator(), true)
 	postgreSqlVersion := rapid.Ptr(rapid.SampledFrom([]PostgreSqlVersion_STATUS{PostgreSqlVersion_STATUS_17, PostgreSqlVersion_STATUS_18}), true)
-	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_InProgress, ProvisioningState_STATUS_Provisioning, ProvisioningState_STATUS_Succeeded}), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_InProgress, ProvisioningState_STATUS_Provisioning, ProvisioningState_STATUS_Succeeded, ProvisioningState_STATUS_Updating}), true)
 	readWritePool := rapid.Ptr(ReadWritePoolProperties_STATUSGenerator(), true)
 	state := rapid.Ptr(rapid.SampledFrom([]ClusterState_STATUS{ClusterState_STATUS_Deleting, ClusterState_STATUS_Inaccessible, ClusterState_STATUS_Provisioning, ClusterState_STATUS_Ready, ClusterState_STATUS_Updating}), true)
 

@@ -532,24 +532,24 @@ type Volume_STATUS struct {
 // Storage version of v20260701.AzureFileVolume
 // The properties of the Azure File volume. Azure File shares are mounted as volumes.
 type AzureFileVolume struct {
-	PropertyBag                  genruntime.PropertyBag      `json:"$propertyBag,omitempty"`
-	ReadOnly                     *bool                       `json:"readOnly,omitempty"`
-	ShareName                    *string                     `json:"shareName,omitempty"`
-	StorageAccountKey            *genruntime.SecretReference `json:"storageAccountKey,omitempty"`
-	StorageAccountKeyReference   *string                     `json:"storageAccountKeyReference,omitempty"`
-	StorageAccountName           *string                     `json:"storageAccountName,omitempty"`
-	UserAssignedIdentityClientId *string                     `json:"userAssignedIdentityClientId,omitempty"`
+	PropertyBag                 genruntime.PropertyBag      `json:"$propertyBag,omitempty"`
+	ReadOnly                    *bool                       `json:"readOnly,omitempty"`
+	ShareName                   *string                     `json:"shareName,omitempty"`
+	StorageAccountKey           *genruntime.SecretReference `json:"storageAccountKey,omitempty"`
+	StorageAccountKeyReference  *string                     `json:"storageAccountKeyReference,omitempty"`
+	StorageAccountName          *string                     `json:"storageAccountName,omitempty"`
+	UserManagedIdentityClientId *string                     `json:"userManagedIdentityClientId,omitempty"`
 }
 
 // Storage version of v20260701.AzureFileVolume_STATUS
 // The properties of the Azure File volume. Azure File shares are mounted as volumes.
 type AzureFileVolume_STATUS struct {
-	PropertyBag                  genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	ReadOnly                     *bool                  `json:"readOnly,omitempty"`
-	ShareName                    *string                `json:"shareName,omitempty"`
-	StorageAccountKeyReference   *string                `json:"storageAccountKeyReference,omitempty"`
-	StorageAccountName           *string                `json:"storageAccountName,omitempty"`
-	UserAssignedIdentityClientId *string                `json:"userAssignedIdentityClientId,omitempty"`
+	PropertyBag                 genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	ReadOnly                    *bool                  `json:"readOnly,omitempty"`
+	ShareName                   *string                `json:"shareName,omitempty"`
+	StorageAccountKeyReference  *string                `json:"storageAccountKeyReference,omitempty"`
+	StorageAccountName          *string                `json:"storageAccountName,omitempty"`
+	UserManagedIdentityClientId *string                `json:"userManagedIdentityClientId,omitempty"`
 }
 
 // Storage version of v20260701.ConfigMap

@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_AgentConnectorProperties_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AgentConnectorProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAgentConnectorProperties, AgentConnectorPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAgentConnectorProperties)
 }
 
 // RunJSONSerializationTestForAgentConnectorProperties runs a test to see if a specific instance of AgentConnectorProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForAgentConnectorProperties(subject AgentConnectorProperties) string {
+func RunJSONSerializationTestForAgentConnectorProperties(t *rapid.T) {
+	subject := AgentConnectorPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AgentConnectorProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,33 +45,30 @@ func RunJSONSerializationTestForAgentConnectorProperties(subject AgentConnectorP
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AgentConnectorProperties instances for property testing - lazily instantiated by
 // AgentConnectorPropertiesGenerator()
-var agentConnectorPropertiesGenerator gopter.Gen
+var agentConnectorPropertiesGenerator *rapid.Generator[AgentConnectorProperties]
 
 // AgentConnectorPropertiesGenerator returns a generator of AgentConnectorProperties instances for property testing.
-func AgentConnectorPropertiesGenerator() gopter.Gen {
+func AgentConnectorPropertiesGenerator() *rapid.Generator[AgentConnectorProperties] {
 	if agentConnectorPropertiesGenerator != nil {
 		return agentConnectorPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAgentConnectorProperties(generators)
-	agentConnectorPropertiesGenerator = gen.Struct(reflect.TypeOf(AgentConnectorProperties{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	agentConnectorPropertiesGenerator = rapid.Custom(func(t *rapid.T) AgentConnectorProperties {
+		var result AgentConnectorProperties
+		result.DataConnectorType = ptrString.Draw(t, "DataConnectorType")
+		result.Endpoint = ptrString.Draw(t, "Endpoint")
+		return result
+	})
 
 	return agentConnectorPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAgentConnectorProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAgentConnectorProperties(gens map[string]gopter.Gen) {
-	gens["DataConnectorType"] = gen.PtrOf(gen.AlphaString())
-	gens["Endpoint"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_AgentConnectorProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -91,29 +78,23 @@ func Test_AgentConnectorProperties_STATUS_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AgentConnectorProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAgentConnectorProperties_STATUS, AgentConnectorProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAgentConnectorProperties_STATUS)
 }
 
 // RunJSONSerializationTestForAgentConnectorProperties_STATUS runs a test to see if a specific instance of AgentConnectorProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForAgentConnectorProperties_STATUS(subject AgentConnectorProperties_STATUS) string {
+func RunJSONSerializationTestForAgentConnectorProperties_STATUS(t *rapid.T) {
+	subject := AgentConnectorProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AgentConnectorProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -122,36 +103,33 @@ func RunJSONSerializationTestForAgentConnectorProperties_STATUS(subject AgentCon
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AgentConnectorProperties_STATUS instances for property testing - lazily instantiated by
 // AgentConnectorProperties_STATUSGenerator()
-var agentConnectorProperties_STATUSGenerator gopter.Gen
+var agentConnectorProperties_STATUSGenerator *rapid.Generator[AgentConnectorProperties_STATUS]
 
 // AgentConnectorProperties_STATUSGenerator returns a generator of AgentConnectorProperties_STATUS instances for property testing.
-func AgentConnectorProperties_STATUSGenerator() gopter.Gen {
+func AgentConnectorProperties_STATUSGenerator() *rapid.Generator[AgentConnectorProperties_STATUS] {
 	if agentConnectorProperties_STATUSGenerator != nil {
 		return agentConnectorProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAgentConnectorProperties_STATUS(generators)
-	agentConnectorProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(AgentConnectorProperties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	agentConnectorProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) AgentConnectorProperties_STATUS {
+		var result AgentConnectorProperties_STATUS
+		result.DataConnectorType = ptrString.Draw(t, "DataConnectorType")
+		result.DeploymentError = ptrString.Draw(t, "DeploymentError")
+		result.Endpoint = ptrString.Draw(t, "Endpoint")
+		result.Identity = ptrString.Draw(t, "Identity")
+		result.ProvisioningState = ptrString.Draw(t, "ProvisioningState")
+		return result
+	})
 
 	return agentConnectorProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAgentConnectorProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAgentConnectorProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["DataConnectorType"] = gen.PtrOf(gen.AlphaString())
-	gens["DeploymentError"] = gen.PtrOf(gen.AlphaString())
-	gens["Endpoint"] = gen.PtrOf(gen.AlphaString())
-	gens["Identity"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_AgentsConnector_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -161,29 +139,23 @@ func Test_AgentsConnector_WhenSerializedToJson_DeserializesAsEqual(t *testing.T)
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AgentsConnector via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAgentsConnector, AgentsConnectorGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAgentsConnector)
 }
 
 // RunJSONSerializationTestForAgentsConnector runs a test to see if a specific instance of AgentsConnector round trips to JSON and back losslessly
-func RunJSONSerializationTestForAgentsConnector(subject AgentsConnector) string {
+func RunJSONSerializationTestForAgentsConnector(t *rapid.T) {
+	subject := AgentsConnectorGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AgentsConnector
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -192,32 +164,30 @@ func RunJSONSerializationTestForAgentsConnector(subject AgentsConnector) string 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AgentsConnector instances for property testing - lazily instantiated by AgentsConnectorGenerator()
-var agentsConnectorGenerator gopter.Gen
+var agentsConnectorGenerator *rapid.Generator[AgentsConnector]
 
 // AgentsConnectorGenerator returns a generator of AgentsConnector instances for property testing.
-func AgentsConnectorGenerator() gopter.Gen {
+func AgentsConnectorGenerator() *rapid.Generator[AgentsConnector] {
 	if agentsConnectorGenerator != nil {
 		return agentsConnectorGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForAgentsConnector(generators)
-	agentsConnectorGenerator = gen.Struct(reflect.TypeOf(AgentsConnector{}), generators)
+	spec := AgentsConnector_SpecGenerator()
+	status := AgentsConnector_STATUSGenerator()
+
+	agentsConnectorGenerator = rapid.Custom(func(t *rapid.T) AgentsConnector {
+		var result AgentsConnector
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return agentsConnectorGenerator
-}
-
-// AddRelatedPropertyGeneratorsForAgentsConnector is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAgentsConnector(gens map[string]gopter.Gen) {
-	gens["Spec"] = AgentsConnector_SpecGenerator()
-	gens["Status"] = AgentsConnector_STATUSGenerator()
 }
 
 func Test_AgentsConnectorOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -227,29 +197,23 @@ func Test_AgentsConnectorOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AgentsConnectorOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAgentsConnectorOperatorSpec, AgentsConnectorOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAgentsConnectorOperatorSpec)
 }
 
 // RunJSONSerializationTestForAgentsConnectorOperatorSpec runs a test to see if a specific instance of AgentsConnectorOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForAgentsConnectorOperatorSpec(subject AgentsConnectorOperatorSpec) string {
+func RunJSONSerializationTestForAgentsConnectorOperatorSpec(t *rapid.T) {
+	subject := AgentsConnectorOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AgentsConnectorOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -258,24 +222,21 @@ func RunJSONSerializationTestForAgentsConnectorOperatorSpec(subject AgentsConnec
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AgentsConnectorOperatorSpec instances for property testing - lazily instantiated by
 // AgentsConnectorOperatorSpecGenerator()
-var agentsConnectorOperatorSpecGenerator gopter.Gen
+var agentsConnectorOperatorSpecGenerator *rapid.Generator[AgentsConnectorOperatorSpec]
 
 // AgentsConnectorOperatorSpecGenerator returns a generator of AgentsConnectorOperatorSpec instances for property testing.
-func AgentsConnectorOperatorSpecGenerator() gopter.Gen {
+func AgentsConnectorOperatorSpecGenerator() *rapid.Generator[AgentsConnectorOperatorSpec] {
 	if agentsConnectorOperatorSpecGenerator != nil {
 		return agentsConnectorOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	agentsConnectorOperatorSpecGenerator = gen.Struct(reflect.TypeOf(AgentsConnectorOperatorSpec{}), generators)
+	agentsConnectorOperatorSpecGenerator = rapid.Just(AgentsConnectorOperatorSpec{})
 
 	return agentsConnectorOperatorSpecGenerator
 }
@@ -287,29 +248,23 @@ func Test_AgentsConnector_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AgentsConnector_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAgentsConnector_STATUS, AgentsConnector_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAgentsConnector_STATUS)
 }
 
 // RunJSONSerializationTestForAgentsConnector_STATUS runs a test to see if a specific instance of AgentsConnector_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForAgentsConnector_STATUS(subject AgentsConnector_STATUS) string {
+func RunJSONSerializationTestForAgentsConnector_STATUS(t *rapid.T) {
+	subject := AgentsConnector_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AgentsConnector_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -318,49 +273,35 @@ func RunJSONSerializationTestForAgentsConnector_STATUS(subject AgentsConnector_S
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AgentsConnector_STATUS instances for property testing - lazily instantiated by
 // AgentsConnector_STATUSGenerator()
-var agentsConnector_STATUSGenerator gopter.Gen
+var agentsConnector_STATUSGenerator *rapid.Generator[AgentsConnector_STATUS]
 
 // AgentsConnector_STATUSGenerator returns a generator of AgentsConnector_STATUS instances for property testing.
-// We first initialize agentsConnector_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func AgentsConnector_STATUSGenerator() gopter.Gen {
+func AgentsConnector_STATUSGenerator() *rapid.Generator[AgentsConnector_STATUS] {
 	if agentsConnector_STATUSGenerator != nil {
 		return agentsConnector_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAgentsConnector_STATUS(generators)
-	agentsConnector_STATUSGenerator = gen.Struct(reflect.TypeOf(AgentsConnector_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(AgentConnectorProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAgentsConnector_STATUS(generators)
-	AddRelatedPropertyGeneratorsForAgentsConnector_STATUS(generators)
-	agentsConnector_STATUSGenerator = gen.Struct(reflect.TypeOf(AgentsConnector_STATUS{}), generators)
+	agentsConnector_STATUSGenerator = rapid.Custom(func(t *rapid.T) AgentsConnector_STATUS {
+		var result AgentsConnector_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return agentsConnector_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAgentsConnector_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAgentsConnector_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForAgentsConnector_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAgentsConnector_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(AgentConnectorProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }
 
 func Test_AgentsConnector_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -370,29 +311,23 @@ func Test_AgentsConnector_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AgentsConnector_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAgentsConnector_Spec, AgentsConnector_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAgentsConnector_Spec)
 }
 
 // RunJSONSerializationTestForAgentsConnector_Spec runs a test to see if a specific instance of AgentsConnector_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForAgentsConnector_Spec(subject AgentsConnector_Spec) string {
+func RunJSONSerializationTestForAgentsConnector_Spec(t *rapid.T) {
+	subject := AgentsConnector_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AgentsConnector_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -401,46 +336,32 @@ func RunJSONSerializationTestForAgentsConnector_Spec(subject AgentsConnector_Spe
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AgentsConnector_Spec instances for property testing - lazily instantiated by
 // AgentsConnector_SpecGenerator()
-var agentsConnector_SpecGenerator gopter.Gen
+var agentsConnector_SpecGenerator *rapid.Generator[AgentsConnector_Spec]
 
 // AgentsConnector_SpecGenerator returns a generator of AgentsConnector_Spec instances for property testing.
-// We first initialize agentsConnector_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func AgentsConnector_SpecGenerator() gopter.Gen {
+func AgentsConnector_SpecGenerator() *rapid.Generator[AgentsConnector_Spec] {
 	if agentsConnector_SpecGenerator != nil {
 		return agentsConnector_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAgentsConnector_Spec(generators)
-	agentsConnector_SpecGenerator = gen.Struct(reflect.TypeOf(AgentsConnector_Spec{}), generators)
+	genString := rapid.String()
+	operatorSpec := rapid.Ptr(AgentsConnectorOperatorSpecGenerator(), true)
+	properties := rapid.Ptr(AgentConnectorPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAgentsConnector_Spec(generators)
-	AddRelatedPropertyGeneratorsForAgentsConnector_Spec(generators)
-	agentsConnector_SpecGenerator = gen.Struct(reflect.TypeOf(AgentsConnector_Spec{}), generators)
+	agentsConnector_SpecGenerator = rapid.Custom(func(t *rapid.T) AgentsConnector_Spec {
+		var result AgentsConnector_Spec
+		result.AzureName = genString.Draw(t, "AzureName")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return agentsConnector_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAgentsConnector_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAgentsConnector_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["OriginalVersion"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForAgentsConnector_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAgentsConnector_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(AgentsConnectorOperatorSpecGenerator())
-	gens["Properties"] = gen.PtrOf(AgentConnectorPropertiesGenerator())
 }

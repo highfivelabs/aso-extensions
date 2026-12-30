@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_WorkspaceApiOperationPolicy_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of WorkspaceApiOperationPolicy round trips to the hub storage version and back losslessly
 func Test_WorkspaceApiOperationPolicy_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_WorkspaceApiOperationPolicy_WhenConvertedToHub_RoundTripsWithoutLoss(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceApiOperationPolicy to hub returns original",
-		prop.ForAll(RunResourceConversionTestForWorkspaceApiOperationPolicy, WorkspaceApiOperationPolicyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceApiOperationPolicyGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.WorkspaceApiOperationPolicy
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual WorkspaceApiOperationPolicy
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForWorkspaceApiOperationPolicy tests if a specific instance of WorkspaceApiOperationPolicy round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForWorkspaceApiOperationPolicy(subject WorkspaceApiOperationPolicy) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.WorkspaceApiOperationPolicy
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual WorkspaceApiOperationPolicy
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_WorkspaceApiOperationPolicy_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceApiOperationPolicy can be assigned to storage and back losslessly
 func Test_WorkspaceApiOperationPolicy_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_WorkspaceApiOperationPolicy_WhenPropertiesConverted_RoundTripsWithoutL
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceApiOperationPolicy to WorkspaceApiOperationPolicy via AssignProperties_To_WorkspaceApiOperationPolicy & AssignProperties_From_WorkspaceApiOperationPolicy returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceApiOperationPolicy, WorkspaceApiOperationPolicyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceApiOperationPolicyGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceApiOperationPolicy tests if a specific instance of WorkspaceApiOperationPolicy can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceApiOperationPolicy(subject WorkspaceApiOperationPolicy) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceApiOperationPolicy
+		err := copied.AssignProperties_To_WorkspaceApiOperationPolicy(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceApiOperationPolicy
-	err := copied.AssignProperties_To_WorkspaceApiOperationPolicy(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceApiOperationPolicy
+		err = actual.AssignProperties_From_WorkspaceApiOperationPolicy(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceApiOperationPolicy
-	err = actual.AssignProperties_From_WorkspaceApiOperationPolicy(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceApiOperationPolicy_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_WorkspaceApiOperationPolicy_WhenSerializedToJson_DeserializesAsEqual(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceApiOperationPolicy via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceApiOperationPolicy, WorkspaceApiOperationPolicyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceApiOperationPolicy)
 }
 
 // RunJSONSerializationTestForWorkspaceApiOperationPolicy runs a test to see if a specific instance of WorkspaceApiOperationPolicy round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceApiOperationPolicy(subject WorkspaceApiOperationPolicy) string {
+func RunJSONSerializationTestForWorkspaceApiOperationPolicy(t *rapid.T) {
+	subject := WorkspaceApiOperationPolicyGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceApiOperationPolicy
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,35 +122,34 @@ func RunJSONSerializationTestForWorkspaceApiOperationPolicy(subject WorkspaceApi
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceApiOperationPolicy instances for property testing - lazily instantiated by
 // WorkspaceApiOperationPolicyGenerator()
-var workspaceApiOperationPolicyGenerator gopter.Gen
+var workspaceApiOperationPolicyGenerator *rapid.Generator[WorkspaceApiOperationPolicy]
 
 // WorkspaceApiOperationPolicyGenerator returns a generator of WorkspaceApiOperationPolicy instances for property testing.
-func WorkspaceApiOperationPolicyGenerator() gopter.Gen {
+func WorkspaceApiOperationPolicyGenerator() *rapid.Generator[WorkspaceApiOperationPolicy] {
 	if workspaceApiOperationPolicyGenerator != nil {
 		return workspaceApiOperationPolicyGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForWorkspaceApiOperationPolicy(generators)
-	workspaceApiOperationPolicyGenerator = gen.Struct(reflect.TypeOf(WorkspaceApiOperationPolicy{}), generators)
+	spec := WorkspaceApiOperationPolicy_SpecGenerator()
+	status := WorkspaceApiOperationPolicy_STATUSGenerator()
+
+	workspaceApiOperationPolicyGenerator = rapid.Custom(func(t *rapid.T) WorkspaceApiOperationPolicy {
+		var result WorkspaceApiOperationPolicy
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return workspaceApiOperationPolicyGenerator
 }
 
-// AddRelatedPropertyGeneratorsForWorkspaceApiOperationPolicy is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceApiOperationPolicy(gens map[string]gopter.Gen) {
-	gens["Spec"] = WorkspaceApiOperationPolicy_SpecGenerator()
-	gens["Status"] = WorkspaceApiOperationPolicy_STATUSGenerator()
-}
-
+// Test_WorkspaceApiOperationPolicyOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceApiOperationPolicyOperatorSpec can be assigned to storage and back losslessly
 func Test_WorkspaceApiOperationPolicyOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -187,44 +157,34 @@ func Test_WorkspaceApiOperationPolicyOperatorSpec_WhenPropertiesConverted_RoundT
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceApiOperationPolicyOperatorSpec to WorkspaceApiOperationPolicyOperatorSpec via AssignProperties_To_WorkspaceApiOperationPolicyOperatorSpec & AssignProperties_From_WorkspaceApiOperationPolicyOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceApiOperationPolicyOperatorSpec, WorkspaceApiOperationPolicyOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceApiOperationPolicyOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceApiOperationPolicyOperatorSpec tests if a specific instance of WorkspaceApiOperationPolicyOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceApiOperationPolicyOperatorSpec(subject WorkspaceApiOperationPolicyOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceApiOperationPolicyOperatorSpec
+		err := copied.AssignProperties_To_WorkspaceApiOperationPolicyOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceApiOperationPolicyOperatorSpec
-	err := copied.AssignProperties_To_WorkspaceApiOperationPolicyOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceApiOperationPolicyOperatorSpec
+		err = actual.AssignProperties_From_WorkspaceApiOperationPolicyOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceApiOperationPolicyOperatorSpec
-	err = actual.AssignProperties_From_WorkspaceApiOperationPolicyOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceApiOperationPolicyOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -234,29 +194,23 @@ func Test_WorkspaceApiOperationPolicyOperatorSpec_WhenSerializedToJson_Deseriali
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceApiOperationPolicyOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceApiOperationPolicyOperatorSpec, WorkspaceApiOperationPolicyOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceApiOperationPolicyOperatorSpec)
 }
 
 // RunJSONSerializationTestForWorkspaceApiOperationPolicyOperatorSpec runs a test to see if a specific instance of WorkspaceApiOperationPolicyOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceApiOperationPolicyOperatorSpec(subject WorkspaceApiOperationPolicyOperatorSpec) string {
+func RunJSONSerializationTestForWorkspaceApiOperationPolicyOperatorSpec(t *rapid.T) {
+	subject := WorkspaceApiOperationPolicyOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceApiOperationPolicyOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -265,28 +219,26 @@ func RunJSONSerializationTestForWorkspaceApiOperationPolicyOperatorSpec(subject 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceApiOperationPolicyOperatorSpec instances for property testing - lazily instantiated by
 // WorkspaceApiOperationPolicyOperatorSpecGenerator()
-var workspaceApiOperationPolicyOperatorSpecGenerator gopter.Gen
+var workspaceApiOperationPolicyOperatorSpecGenerator *rapid.Generator[WorkspaceApiOperationPolicyOperatorSpec]
 
 // WorkspaceApiOperationPolicyOperatorSpecGenerator returns a generator of WorkspaceApiOperationPolicyOperatorSpec instances for property testing.
-func WorkspaceApiOperationPolicyOperatorSpecGenerator() gopter.Gen {
+func WorkspaceApiOperationPolicyOperatorSpecGenerator() *rapid.Generator[WorkspaceApiOperationPolicyOperatorSpec] {
 	if workspaceApiOperationPolicyOperatorSpecGenerator != nil {
 		return workspaceApiOperationPolicyOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	workspaceApiOperationPolicyOperatorSpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceApiOperationPolicyOperatorSpec{}), generators)
+	workspaceApiOperationPolicyOperatorSpecGenerator = rapid.Just(WorkspaceApiOperationPolicyOperatorSpec{})
 
 	return workspaceApiOperationPolicyOperatorSpecGenerator
 }
 
+// Test_WorkspaceApiOperationPolicy_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceApiOperationPolicy_STATUS can be assigned to storage and back losslessly
 func Test_WorkspaceApiOperationPolicy_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -294,44 +246,34 @@ func Test_WorkspaceApiOperationPolicy_STATUS_WhenPropertiesConverted_RoundTripsW
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceApiOperationPolicy_STATUS to WorkspaceApiOperationPolicy_STATUS via AssignProperties_To_WorkspaceApiOperationPolicy_STATUS & AssignProperties_From_WorkspaceApiOperationPolicy_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceApiOperationPolicy_STATUS, WorkspaceApiOperationPolicy_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceApiOperationPolicy_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceApiOperationPolicy_STATUS tests if a specific instance of WorkspaceApiOperationPolicy_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceApiOperationPolicy_STATUS(subject WorkspaceApiOperationPolicy_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceApiOperationPolicy_STATUS
+		err := copied.AssignProperties_To_WorkspaceApiOperationPolicy_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceApiOperationPolicy_STATUS
-	err := copied.AssignProperties_To_WorkspaceApiOperationPolicy_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceApiOperationPolicy_STATUS
+		err = actual.AssignProperties_From_WorkspaceApiOperationPolicy_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceApiOperationPolicy_STATUS
-	err = actual.AssignProperties_From_WorkspaceApiOperationPolicy_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceApiOperationPolicy_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -341,29 +283,23 @@ func Test_WorkspaceApiOperationPolicy_STATUS_WhenSerializedToJson_DeserializesAs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceApiOperationPolicy_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceApiOperationPolicy_STATUS, WorkspaceApiOperationPolicy_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceApiOperationPolicy_STATUS)
 }
 
 // RunJSONSerializationTestForWorkspaceApiOperationPolicy_STATUS runs a test to see if a specific instance of WorkspaceApiOperationPolicy_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceApiOperationPolicy_STATUS(subject WorkspaceApiOperationPolicy_STATUS) string {
+func RunJSONSerializationTestForWorkspaceApiOperationPolicy_STATUS(t *rapid.T) {
+	subject := WorkspaceApiOperationPolicy_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceApiOperationPolicy_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -372,42 +308,37 @@ func RunJSONSerializationTestForWorkspaceApiOperationPolicy_STATUS(subject Works
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceApiOperationPolicy_STATUS instances for property testing - lazily instantiated by
 // WorkspaceApiOperationPolicy_STATUSGenerator()
-var workspaceApiOperationPolicy_STATUSGenerator gopter.Gen
+var workspaceApiOperationPolicy_STATUSGenerator *rapid.Generator[WorkspaceApiOperationPolicy_STATUS]
 
 // WorkspaceApiOperationPolicy_STATUSGenerator returns a generator of WorkspaceApiOperationPolicy_STATUS instances for property testing.
-func WorkspaceApiOperationPolicy_STATUSGenerator() gopter.Gen {
+func WorkspaceApiOperationPolicy_STATUSGenerator() *rapid.Generator[WorkspaceApiOperationPolicy_STATUS] {
 	if workspaceApiOperationPolicy_STATUSGenerator != nil {
 		return workspaceApiOperationPolicy_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceApiOperationPolicy_STATUS(generators)
-	workspaceApiOperationPolicy_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkspaceApiOperationPolicy_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	format := rapid.Ptr(rapid.SampledFrom([]PolicyContractProperties_Format_STATUS{PolicyContractProperties_Format_STATUS_Rawxml, PolicyContractProperties_Format_STATUS_RawxmlLink, PolicyContractProperties_Format_STATUS_Xml, PolicyContractProperties_Format_STATUS_XmlLink}), true)
+
+	workspaceApiOperationPolicy_STATUSGenerator = rapid.Custom(func(t *rapid.T) WorkspaceApiOperationPolicy_STATUS {
+		var result WorkspaceApiOperationPolicy_STATUS
+		result.Format = format.Draw(t, "Format")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Type = ptrString.Draw(t, "Type")
+		result.Value = ptrString.Draw(t, "Value")
+		return result
+	})
 
 	return workspaceApiOperationPolicy_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForWorkspaceApiOperationPolicy_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceApiOperationPolicy_STATUS(gens map[string]gopter.Gen) {
-	gens["Format"] = gen.PtrOf(gen.OneConstOf(
-		PolicyContractProperties_Format_STATUS_Rawxml,
-		PolicyContractProperties_Format_STATUS_RawxmlLink,
-		PolicyContractProperties_Format_STATUS_Xml,
-		PolicyContractProperties_Format_STATUS_XmlLink))
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-	gens["Value"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_WorkspaceApiOperationPolicy_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceApiOperationPolicy_Spec can be assigned to storage and back losslessly
 func Test_WorkspaceApiOperationPolicy_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -415,44 +346,34 @@ func Test_WorkspaceApiOperationPolicy_Spec_WhenPropertiesConverted_RoundTripsWit
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceApiOperationPolicy_Spec to WorkspaceApiOperationPolicy_Spec via AssignProperties_To_WorkspaceApiOperationPolicy_Spec & AssignProperties_From_WorkspaceApiOperationPolicy_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceApiOperationPolicy_Spec, WorkspaceApiOperationPolicy_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceApiOperationPolicy_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceApiOperationPolicy_Spec tests if a specific instance of WorkspaceApiOperationPolicy_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceApiOperationPolicy_Spec(subject WorkspaceApiOperationPolicy_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceApiOperationPolicy_Spec
+		err := copied.AssignProperties_To_WorkspaceApiOperationPolicy_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceApiOperationPolicy_Spec
-	err := copied.AssignProperties_To_WorkspaceApiOperationPolicy_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceApiOperationPolicy_Spec
+		err = actual.AssignProperties_From_WorkspaceApiOperationPolicy_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceApiOperationPolicy_Spec
-	err = actual.AssignProperties_From_WorkspaceApiOperationPolicy_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceApiOperationPolicy_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -462,29 +383,23 @@ func Test_WorkspaceApiOperationPolicy_Spec_WhenSerializedToJson_DeserializesAsEq
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceApiOperationPolicy_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceApiOperationPolicy_Spec, WorkspaceApiOperationPolicy_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceApiOperationPolicy_Spec)
 }
 
 // RunJSONSerializationTestForWorkspaceApiOperationPolicy_Spec runs a test to see if a specific instance of WorkspaceApiOperationPolicy_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceApiOperationPolicy_Spec(subject WorkspaceApiOperationPolicy_Spec) string {
+func RunJSONSerializationTestForWorkspaceApiOperationPolicy_Spec(t *rapid.T) {
+	subject := WorkspaceApiOperationPolicy_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceApiOperationPolicy_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -493,49 +408,31 @@ func RunJSONSerializationTestForWorkspaceApiOperationPolicy_Spec(subject Workspa
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceApiOperationPolicy_Spec instances for property testing - lazily instantiated by
 // WorkspaceApiOperationPolicy_SpecGenerator()
-var workspaceApiOperationPolicy_SpecGenerator gopter.Gen
+var workspaceApiOperationPolicy_SpecGenerator *rapid.Generator[WorkspaceApiOperationPolicy_Spec]
 
 // WorkspaceApiOperationPolicy_SpecGenerator returns a generator of WorkspaceApiOperationPolicy_Spec instances for property testing.
-// We first initialize workspaceApiOperationPolicy_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkspaceApiOperationPolicy_SpecGenerator() gopter.Gen {
+func WorkspaceApiOperationPolicy_SpecGenerator() *rapid.Generator[WorkspaceApiOperationPolicy_Spec] {
 	if workspaceApiOperationPolicy_SpecGenerator != nil {
 		return workspaceApiOperationPolicy_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceApiOperationPolicy_Spec(generators)
-	workspaceApiOperationPolicy_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceApiOperationPolicy_Spec{}), generators)
+	format := rapid.Ptr(rapid.SampledFrom([]PolicyContractProperties_Format{PolicyContractProperties_Format_Rawxml, PolicyContractProperties_Format_RawxmlLink, PolicyContractProperties_Format_Xml, PolicyContractProperties_Format_XmlLink}), true)
+	operatorSpec := rapid.Ptr(WorkspaceApiOperationPolicyOperatorSpecGenerator(), true)
+	value := rapid.Ptr(rapid.String(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceApiOperationPolicy_Spec(generators)
-	AddRelatedPropertyGeneratorsForWorkspaceApiOperationPolicy_Spec(generators)
-	workspaceApiOperationPolicy_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceApiOperationPolicy_Spec{}), generators)
+	workspaceApiOperationPolicy_SpecGenerator = rapid.Custom(func(t *rapid.T) WorkspaceApiOperationPolicy_Spec {
+		var result WorkspaceApiOperationPolicy_Spec
+		result.Format = format.Draw(t, "Format")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.Value = value.Draw(t, "Value")
+		return result
+	})
 
 	return workspaceApiOperationPolicy_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkspaceApiOperationPolicy_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceApiOperationPolicy_Spec(gens map[string]gopter.Gen) {
-	gens["Format"] = gen.PtrOf(gen.OneConstOf(
-		PolicyContractProperties_Format_Rawxml,
-		PolicyContractProperties_Format_RawxmlLink,
-		PolicyContractProperties_Format_Xml,
-		PolicyContractProperties_Format_XmlLink))
-	gens["Value"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceApiOperationPolicy_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceApiOperationPolicy_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(WorkspaceApiOperationPolicyOperatorSpecGenerator())
 }

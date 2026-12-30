@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_WorkspacePolicy_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspacePolicy_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspacePolicy_Spec, WorkspacePolicy_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspacePolicy_Spec)
 }
 
 // RunJSONSerializationTestForWorkspacePolicy_Spec runs a test to see if a specific instance of WorkspacePolicy_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspacePolicy_Spec(subject WorkspacePolicy_Spec) string {
+func RunJSONSerializationTestForWorkspacePolicy_Spec(t *rapid.T) {
+	subject := WorkspacePolicy_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspacePolicy_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,44 +45,29 @@ func RunJSONSerializationTestForWorkspacePolicy_Spec(subject WorkspacePolicy_Spe
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspacePolicy_Spec instances for property testing - lazily instantiated by
 // WorkspacePolicy_SpecGenerator()
-var workspacePolicy_SpecGenerator gopter.Gen
+var workspacePolicy_SpecGenerator *rapid.Generator[WorkspacePolicy_Spec]
 
 // WorkspacePolicy_SpecGenerator returns a generator of WorkspacePolicy_Spec instances for property testing.
-// We first initialize workspacePolicy_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkspacePolicy_SpecGenerator() gopter.Gen {
+func WorkspacePolicy_SpecGenerator() *rapid.Generator[WorkspacePolicy_Spec] {
 	if workspacePolicy_SpecGenerator != nil {
 		return workspacePolicy_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspacePolicy_Spec(generators)
-	workspacePolicy_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspacePolicy_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(PolicyContractPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspacePolicy_Spec(generators)
-	AddRelatedPropertyGeneratorsForWorkspacePolicy_Spec(generators)
-	workspacePolicy_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspacePolicy_Spec{}), generators)
+	workspacePolicy_SpecGenerator = rapid.Custom(func(t *rapid.T) WorkspacePolicy_Spec {
+		var result WorkspacePolicy_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return workspacePolicy_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkspacePolicy_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspacePolicy_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForWorkspacePolicy_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspacePolicy_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(PolicyContractPropertiesGenerator())
 }

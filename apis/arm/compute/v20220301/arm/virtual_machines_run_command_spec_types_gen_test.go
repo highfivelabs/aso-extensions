@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_RunCommandInputParameter_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RunCommandInputParameter via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRunCommandInputParameter, RunCommandInputParameterGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRunCommandInputParameter)
 }
 
 // RunJSONSerializationTestForRunCommandInputParameter runs a test to see if a specific instance of RunCommandInputParameter round trips to JSON and back losslessly
-func RunJSONSerializationTestForRunCommandInputParameter(subject RunCommandInputParameter) string {
+func RunJSONSerializationTestForRunCommandInputParameter(t *rapid.T) {
+	subject := RunCommandInputParameterGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RunCommandInputParameter
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,33 +45,30 @@ func RunJSONSerializationTestForRunCommandInputParameter(subject RunCommandInput
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RunCommandInputParameter instances for property testing - lazily instantiated by
 // RunCommandInputParameterGenerator()
-var runCommandInputParameterGenerator gopter.Gen
+var runCommandInputParameterGenerator *rapid.Generator[RunCommandInputParameter]
 
 // RunCommandInputParameterGenerator returns a generator of RunCommandInputParameter instances for property testing.
-func RunCommandInputParameterGenerator() gopter.Gen {
+func RunCommandInputParameterGenerator() *rapid.Generator[RunCommandInputParameter] {
 	if runCommandInputParameterGenerator != nil {
 		return runCommandInputParameterGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRunCommandInputParameter(generators)
-	runCommandInputParameterGenerator = gen.Struct(reflect.TypeOf(RunCommandInputParameter{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	runCommandInputParameterGenerator = rapid.Custom(func(t *rapid.T) RunCommandInputParameter {
+		var result RunCommandInputParameter
+		result.Name = ptrString.Draw(t, "Name")
+		result.Value = ptrString.Draw(t, "Value")
+		return result
+	})
 
 	return runCommandInputParameterGenerator
-}
-
-// AddIndependentPropertyGeneratorsForRunCommandInputParameter is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRunCommandInputParameter(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Value"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_VirtualMachineRunCommandProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -91,29 +78,23 @@ func Test_VirtualMachineRunCommandProperties_WhenSerializedToJson_DeserializesAs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of VirtualMachineRunCommandProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForVirtualMachineRunCommandProperties, VirtualMachineRunCommandPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForVirtualMachineRunCommandProperties)
 }
 
 // RunJSONSerializationTestForVirtualMachineRunCommandProperties runs a test to see if a specific instance of VirtualMachineRunCommandProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForVirtualMachineRunCommandProperties(subject VirtualMachineRunCommandProperties) string {
+func RunJSONSerializationTestForVirtualMachineRunCommandProperties(t *rapid.T) {
+	subject := VirtualMachineRunCommandPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual VirtualMachineRunCommandProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -122,53 +103,41 @@ func RunJSONSerializationTestForVirtualMachineRunCommandProperties(subject Virtu
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of VirtualMachineRunCommandProperties instances for property testing - lazily instantiated by
 // VirtualMachineRunCommandPropertiesGenerator()
-var virtualMachineRunCommandPropertiesGenerator gopter.Gen
+var virtualMachineRunCommandPropertiesGenerator *rapid.Generator[VirtualMachineRunCommandProperties]
 
 // VirtualMachineRunCommandPropertiesGenerator returns a generator of VirtualMachineRunCommandProperties instances for property testing.
-// We first initialize virtualMachineRunCommandPropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func VirtualMachineRunCommandPropertiesGenerator() gopter.Gen {
+func VirtualMachineRunCommandPropertiesGenerator() *rapid.Generator[VirtualMachineRunCommandProperties] {
 	if virtualMachineRunCommandPropertiesGenerator != nil {
 		return virtualMachineRunCommandPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForVirtualMachineRunCommandProperties(generators)
-	virtualMachineRunCommandPropertiesGenerator = gen.Struct(reflect.TypeOf(VirtualMachineRunCommandProperties{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	sliceOfRunCommandInputParameter := rapid.SliceOf(RunCommandInputParameterGenerator())
+	asyncExecution := rapid.Ptr(rapid.Bool(), true)
+	source := rapid.Ptr(VirtualMachineRunCommandScriptSourceGenerator(), true)
+	timeoutInSeconds := rapid.Ptr(rapid.Int(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForVirtualMachineRunCommandProperties(generators)
-	AddRelatedPropertyGeneratorsForVirtualMachineRunCommandProperties(generators)
-	virtualMachineRunCommandPropertiesGenerator = gen.Struct(reflect.TypeOf(VirtualMachineRunCommandProperties{}), generators)
+	virtualMachineRunCommandPropertiesGenerator = rapid.Custom(func(t *rapid.T) VirtualMachineRunCommandProperties {
+		var result VirtualMachineRunCommandProperties
+		result.AsyncExecution = asyncExecution.Draw(t, "AsyncExecution")
+		result.ErrorBlobUri = ptrString.Draw(t, "ErrorBlobUri")
+		result.OutputBlobUri = ptrString.Draw(t, "OutputBlobUri")
+		result.Parameters = sliceOfRunCommandInputParameter.Draw(t, "Parameters")
+		result.ProtectedParameters = sliceOfRunCommandInputParameter.Draw(t, "ProtectedParameters")
+		result.RunAsPassword = ptrString.Draw(t, "RunAsPassword")
+		result.RunAsUser = ptrString.Draw(t, "RunAsUser")
+		result.Source = source.Draw(t, "Source")
+		result.TimeoutInSeconds = timeoutInSeconds.Draw(t, "TimeoutInSeconds")
+		return result
+	})
 
 	return virtualMachineRunCommandPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForVirtualMachineRunCommandProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForVirtualMachineRunCommandProperties(gens map[string]gopter.Gen) {
-	gens["AsyncExecution"] = gen.PtrOf(gen.Bool())
-	gens["ErrorBlobUri"] = gen.PtrOf(gen.AlphaString())
-	gens["OutputBlobUri"] = gen.PtrOf(gen.AlphaString())
-	gens["RunAsPassword"] = gen.PtrOf(gen.AlphaString())
-	gens["RunAsUser"] = gen.PtrOf(gen.AlphaString())
-	gens["TimeoutInSeconds"] = gen.PtrOf(gen.Int())
-}
-
-// AddRelatedPropertyGeneratorsForVirtualMachineRunCommandProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForVirtualMachineRunCommandProperties(gens map[string]gopter.Gen) {
-	gens["Parameters"] = gen.SliceOf(RunCommandInputParameterGenerator())
-	gens["ProtectedParameters"] = gen.SliceOf(RunCommandInputParameterGenerator())
-	gens["Source"] = gen.PtrOf(VirtualMachineRunCommandScriptSourceGenerator())
 }
 
 func Test_VirtualMachineRunCommandScriptSource_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -178,29 +147,23 @@ func Test_VirtualMachineRunCommandScriptSource_WhenSerializedToJson_Deserializes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of VirtualMachineRunCommandScriptSource via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForVirtualMachineRunCommandScriptSource, VirtualMachineRunCommandScriptSourceGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForVirtualMachineRunCommandScriptSource)
 }
 
 // RunJSONSerializationTestForVirtualMachineRunCommandScriptSource runs a test to see if a specific instance of VirtualMachineRunCommandScriptSource round trips to JSON and back losslessly
-func RunJSONSerializationTestForVirtualMachineRunCommandScriptSource(subject VirtualMachineRunCommandScriptSource) string {
+func RunJSONSerializationTestForVirtualMachineRunCommandScriptSource(t *rapid.T) {
+	subject := VirtualMachineRunCommandScriptSourceGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual VirtualMachineRunCommandScriptSource
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -209,34 +172,31 @@ func RunJSONSerializationTestForVirtualMachineRunCommandScriptSource(subject Vir
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of VirtualMachineRunCommandScriptSource instances for property testing - lazily instantiated by
 // VirtualMachineRunCommandScriptSourceGenerator()
-var virtualMachineRunCommandScriptSourceGenerator gopter.Gen
+var virtualMachineRunCommandScriptSourceGenerator *rapid.Generator[VirtualMachineRunCommandScriptSource]
 
 // VirtualMachineRunCommandScriptSourceGenerator returns a generator of VirtualMachineRunCommandScriptSource instances for property testing.
-func VirtualMachineRunCommandScriptSourceGenerator() gopter.Gen {
+func VirtualMachineRunCommandScriptSourceGenerator() *rapid.Generator[VirtualMachineRunCommandScriptSource] {
 	if virtualMachineRunCommandScriptSourceGenerator != nil {
 		return virtualMachineRunCommandScriptSourceGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForVirtualMachineRunCommandScriptSource(generators)
-	virtualMachineRunCommandScriptSourceGenerator = gen.Struct(reflect.TypeOf(VirtualMachineRunCommandScriptSource{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	virtualMachineRunCommandScriptSourceGenerator = rapid.Custom(func(t *rapid.T) VirtualMachineRunCommandScriptSource {
+		var result VirtualMachineRunCommandScriptSource
+		result.CommandId = ptrString.Draw(t, "CommandId")
+		result.Script = ptrString.Draw(t, "Script")
+		result.ScriptUri = ptrString.Draw(t, "ScriptUri")
+		return result
+	})
 
 	return virtualMachineRunCommandScriptSourceGenerator
-}
-
-// AddIndependentPropertyGeneratorsForVirtualMachineRunCommandScriptSource is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForVirtualMachineRunCommandScriptSource(gens map[string]gopter.Gen) {
-	gens["CommandId"] = gen.PtrOf(gen.AlphaString())
-	gens["Script"] = gen.PtrOf(gen.AlphaString())
-	gens["ScriptUri"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_VirtualMachinesRunCommand_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -246,29 +206,23 @@ func Test_VirtualMachinesRunCommand_Spec_WhenSerializedToJson_DeserializesAsEqua
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of VirtualMachinesRunCommand_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForVirtualMachinesRunCommand_Spec, VirtualMachinesRunCommand_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForVirtualMachinesRunCommand_Spec)
 }
 
 // RunJSONSerializationTestForVirtualMachinesRunCommand_Spec runs a test to see if a specific instance of VirtualMachinesRunCommand_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForVirtualMachinesRunCommand_Spec(subject VirtualMachinesRunCommand_Spec) string {
+func RunJSONSerializationTestForVirtualMachinesRunCommand_Spec(t *rapid.T) {
+	subject := VirtualMachinesRunCommand_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual VirtualMachinesRunCommand_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -277,48 +231,35 @@ func RunJSONSerializationTestForVirtualMachinesRunCommand_Spec(subject VirtualMa
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of VirtualMachinesRunCommand_Spec instances for property testing - lazily instantiated by
 // VirtualMachinesRunCommand_SpecGenerator()
-var virtualMachinesRunCommand_SpecGenerator gopter.Gen
+var virtualMachinesRunCommand_SpecGenerator *rapid.Generator[VirtualMachinesRunCommand_Spec]
 
 // VirtualMachinesRunCommand_SpecGenerator returns a generator of VirtualMachinesRunCommand_Spec instances for property testing.
-// We first initialize virtualMachinesRunCommand_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func VirtualMachinesRunCommand_SpecGenerator() gopter.Gen {
+func VirtualMachinesRunCommand_SpecGenerator() *rapid.Generator[VirtualMachinesRunCommand_Spec] {
 	if virtualMachinesRunCommand_SpecGenerator != nil {
 		return virtualMachinesRunCommand_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForVirtualMachinesRunCommand_Spec(generators)
-	virtualMachinesRunCommand_SpecGenerator = gen.Struct(reflect.TypeOf(VirtualMachinesRunCommand_Spec{}), generators)
+	location := rapid.Ptr(rapid.String(), true)
+	name := rapid.String()
+	properties := rapid.Ptr(VirtualMachineRunCommandPropertiesGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForVirtualMachinesRunCommand_Spec(generators)
-	AddRelatedPropertyGeneratorsForVirtualMachinesRunCommand_Spec(generators)
-	virtualMachinesRunCommand_SpecGenerator = gen.Struct(reflect.TypeOf(VirtualMachinesRunCommand_Spec{}), generators)
+	virtualMachinesRunCommand_SpecGenerator = rapid.Custom(func(t *rapid.T) VirtualMachinesRunCommand_Spec {
+		var result VirtualMachinesRunCommand_Spec
+		result.Location = location.Draw(t, "Location")
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Tags = tags.Draw(t, "Tags")
+		return result
+	})
 
 	return virtualMachinesRunCommand_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForVirtualMachinesRunCommand_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForVirtualMachinesRunCommand_Spec(gens map[string]gopter.Gen) {
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.AlphaString()
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForVirtualMachinesRunCommand_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForVirtualMachinesRunCommand_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(VirtualMachineRunCommandPropertiesGenerator())
 }

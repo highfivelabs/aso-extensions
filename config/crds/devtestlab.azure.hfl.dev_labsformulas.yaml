@@ -807,6 +807,11 @@ spec:
               creationDate:
                 description: 'CreationDate: The creation date of the formula.'
                 type: string
+              credentialState:
+                description: |-
+                  CredentialState: The configured credential state of the formula. This property does not expose the credential value or
+                  storage mechanism.
+                type: string
               description:
                 description: 'Description: The description of the formula.'
                 type: string

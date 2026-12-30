@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ServiceGroupsUser_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceGroupsUser_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceGroupsUser_STATUS, ServiceGroupsUser_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceGroupsUser_STATUS)
 }
 
 // RunJSONSerializationTestForServiceGroupsUser_STATUS runs a test to see if a specific instance of ServiceGroupsUser_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceGroupsUser_STATUS(subject ServiceGroupsUser_STATUS) string {
+func RunJSONSerializationTestForServiceGroupsUser_STATUS(t *rapid.T) {
+	subject := ServiceGroupsUser_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceGroupsUser_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,24 +45,21 @@ func RunJSONSerializationTestForServiceGroupsUser_STATUS(subject ServiceGroupsUs
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceGroupsUser_STATUS instances for property testing - lazily instantiated by
 // ServiceGroupsUser_STATUSGenerator()
-var serviceGroupsUser_STATUSGenerator gopter.Gen
+var serviceGroupsUser_STATUSGenerator *rapid.Generator[ServiceGroupsUser_STATUS]
 
 // ServiceGroupsUser_STATUSGenerator returns a generator of ServiceGroupsUser_STATUS instances for property testing.
-func ServiceGroupsUser_STATUSGenerator() gopter.Gen {
+func ServiceGroupsUser_STATUSGenerator() *rapid.Generator[ServiceGroupsUser_STATUS] {
 	if serviceGroupsUser_STATUSGenerator != nil {
 		return serviceGroupsUser_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	serviceGroupsUser_STATUSGenerator = gen.Struct(reflect.TypeOf(ServiceGroupsUser_STATUS{}), generators)
+	serviceGroupsUser_STATUSGenerator = rapid.Just(ServiceGroupsUser_STATUS{})
 
 	return serviceGroupsUser_STATUSGenerator
 }

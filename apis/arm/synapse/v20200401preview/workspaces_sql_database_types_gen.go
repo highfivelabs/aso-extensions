@@ -28,7 +28,7 @@ import (
 // +kubebuilder:printcolumn:name="Reason",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].reason"
 // +kubebuilder:printcolumn:name="Message",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].message"
 // Generator information:
-// - Generated from: /synapse/resource-manager/Microsoft.Synapse/preview/2020-04-01-preview/sqlDatabase.json
+// - Generated from: /synapse/resource-manager/Microsoft.Synapse/Synapse/preview/2020-04-01-preview/sqlDatabase.json
 // - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Synapse/workspaces/{workspaceName}/sqlDatabases/{sqlDatabaseName}
 type WorkspacesSqlDatabase struct {
 	metav1.TypeMeta   `json:",inline"`
@@ -243,7 +243,7 @@ func (database *WorkspacesSqlDatabase) OriginalGVK() *schema.GroupVersionKind {
 
 // +kubebuilder:object:root=true
 // Generator information:
-// - Generated from: /synapse/resource-manager/Microsoft.Synapse/preview/2020-04-01-preview/sqlDatabase.json
+// - Generated from: /synapse/resource-manager/Microsoft.Synapse/Synapse/preview/2020-04-01-preview/sqlDatabase.json
 // - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Synapse/workspaces/{workspaceName}/sqlDatabases/{sqlDatabaseName}
 type WorkspacesSqlDatabaseList struct {
 	metav1.TypeMeta `json:",inline"`

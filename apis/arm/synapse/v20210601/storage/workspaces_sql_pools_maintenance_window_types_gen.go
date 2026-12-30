@@ -28,7 +28,7 @@ import (
 // +kubebuilder:printcolumn:name="Message",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].message"
 // Storage version of v20210601.WorkspacesSqlPoolsMaintenanceWindow
 // Generator information:
-// - Generated from: /synapse/resource-manager/Microsoft.Synapse/stable/2021-06-01/sqlPool.json
+// - Generated from: /synapse/resource-manager/Microsoft.Synapse/Synapse/stable/2021-06-01/sqlPool.json
 // - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Synapse/workspaces/{workspaceName}/sqlPools/{sqlPoolName}/maintenancewindows/current
 type WorkspacesSqlPoolsMaintenanceWindow struct {
 	metav1.TypeMeta   `json:",inline"`
@@ -158,7 +158,7 @@ func (window *WorkspacesSqlPoolsMaintenanceWindow) OriginalGVK() *schema.GroupVe
 // +kubebuilder:object:root=true
 // Storage version of v20210601.WorkspacesSqlPoolsMaintenanceWindow
 // Generator information:
-// - Generated from: /synapse/resource-manager/Microsoft.Synapse/stable/2021-06-01/sqlPool.json
+// - Generated from: /synapse/resource-manager/Microsoft.Synapse/Synapse/stable/2021-06-01/sqlPool.json
 // - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Synapse/workspaces/{workspaceName}/sqlPools/{sqlPoolName}/maintenancewindows/current
 type WorkspacesSqlPoolsMaintenanceWindowList struct {
 	metav1.TypeMeta `json:",inline"`

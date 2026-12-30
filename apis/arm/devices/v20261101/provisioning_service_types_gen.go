@@ -1087,7 +1087,7 @@ type IotDpsPropertiesDescription struct {
 	IotHubs []IotHubDefinitionDescription `json:"iotHubs,omitempty"`
 
 	// IpFilterRules: The IP filter rules.
-	IpFilterRules []IpFilterRule `json:"ipFilterRules,omitempty"`
+	IpFilterRules []IotdpsIpFilterRule `json:"ipFilterRules,omitempty"`
 
 	// PortalOperationsHostName: Portal endpoint to enable CORS for this provisioning service.
 	PortalOperationsHostName *string `json:"portalOperationsHostName,omitempty"`
@@ -1155,7 +1155,7 @@ func (description *IotDpsPropertiesDescription) ConvertToARM(resolved genruntime
 		if err != nil {
 			return nil, err
 		}
-		result.IpFilterRules = append(result.IpFilterRules, *item_ARM.(*arm.IpFilterRule))
+		result.IpFilterRules = append(result.IpFilterRules, *item_ARM.(*arm.IotdpsIpFilterRule))
 	}
 
 	// Set property "PortalOperationsHostName":
@@ -1242,7 +1242,7 @@ func (description *IotDpsPropertiesDescription) PopulateFromARM(owner genruntime
 
 	// Set property "IpFilterRules":
 	for _, item := range typedInput.IpFilterRules {
-		var item1 IpFilterRule
+		var item1 IotdpsIpFilterRule
 		err := item1.PopulateFromARM(owner, item)
 		if err != nil {
 			return err
@@ -1344,12 +1344,12 @@ func (description *IotDpsPropertiesDescription) AssignProperties_From_IotDpsProp
 
 	// IpFilterRules
 	if source.IpFilterRules != nil {
-		ipFilterRuleList := make([]IpFilterRule, len(source.IpFilterRules))
+		ipFilterRuleList := make([]IotdpsIpFilterRule, len(source.IpFilterRules))
 		for ipFilterRuleIndex, ipFilterRuleItem := range source.IpFilterRules {
-			var ipFilterRule IpFilterRule
-			err := ipFilterRule.AssignProperties_From_IpFilterRule(&ipFilterRuleItem)
+			var ipFilterRule IotdpsIpFilterRule
+			err := ipFilterRule.AssignProperties_From_IotdpsIpFilterRule(&ipFilterRuleItem)
 			if err != nil {
-				return eris.Wrap(err, "calling AssignProperties_From_IpFilterRule() to populate field IpFilterRules")
+				return eris.Wrap(err, "calling AssignProperties_From_IotdpsIpFilterRule() to populate field IpFilterRules")
 			}
 			ipFilterRuleList[ipFilterRuleIndex] = ipFilterRule
 		}
@@ -1449,12 +1449,12 @@ func (description *IotDpsPropertiesDescription) AssignProperties_To_IotDpsProper
 
 	// IpFilterRules
 	if description.IpFilterRules != nil {
-		ipFilterRuleList := make([]storage.IpFilterRule, len(description.IpFilterRules))
+		ipFilterRuleList := make([]storage.IotdpsIpFilterRule, len(description.IpFilterRules))
 		for ipFilterRuleIndex, ipFilterRuleItem := range description.IpFilterRules {
-			var ipFilterRule storage.IpFilterRule
-			err := ipFilterRuleItem.AssignProperties_To_IpFilterRule(&ipFilterRule)
+			var ipFilterRule storage.IotdpsIpFilterRule
+			err := ipFilterRuleItem.AssignProperties_To_IotdpsIpFilterRule(&ipFilterRule)
 			if err != nil {
-				return eris.Wrap(err, "calling AssignProperties_To_IpFilterRule() to populate field IpFilterRules")
+				return eris.Wrap(err, "calling AssignProperties_To_IotdpsIpFilterRule() to populate field IpFilterRules")
 			}
 			ipFilterRuleList[ipFilterRuleIndex] = ipFilterRule
 		}
@@ -1557,12 +1557,12 @@ func (description *IotDpsPropertiesDescription) Initialize_From_IotDpsProperties
 
 	// IpFilterRules
 	if source.IpFilterRules != nil {
-		ipFilterRuleList := make([]IpFilterRule, len(source.IpFilterRules))
+		ipFilterRuleList := make([]IotdpsIpFilterRule, len(source.IpFilterRules))
 		for ipFilterRuleIndex, ipFilterRuleItem := range source.IpFilterRules {
-			var ipFilterRule IpFilterRule
-			err := ipFilterRule.Initialize_From_IpFilterRule_STATUS(&ipFilterRuleItem)
+			var ipFilterRule IotdpsIpFilterRule
+			err := ipFilterRule.Initialize_From_IotdpsIpFilterRule_STATUS(&ipFilterRuleItem)
 			if err != nil {
-				return eris.Wrap(err, "calling Initialize_From_IpFilterRule_STATUS() to populate field IpFilterRules")
+				return eris.Wrap(err, "calling Initialize_From_IotdpsIpFilterRule_STATUS() to populate field IpFilterRules")
 			}
 			ipFilterRuleList[ipFilterRuleIndex] = ipFilterRule
 		}
@@ -1626,13 +1626,13 @@ type IotDpsPropertiesDescription_STATUS struct {
 	IotHubs []IotHubDefinitionDescription_STATUS `json:"iotHubs,omitempty"`
 
 	// IpFilterRules: The IP filter rules.
-	IpFilterRules []IpFilterRule_STATUS `json:"ipFilterRules,omitempty"`
+	IpFilterRules []IotdpsIpFilterRule_STATUS `json:"ipFilterRules,omitempty"`
 
 	// PortalOperationsHostName: Portal endpoint to enable CORS for this provisioning service.
 	PortalOperationsHostName *string `json:"portalOperationsHostName,omitempty"`
 
 	// PrivateEndpointConnections: Private endpoint connections created on this IotHub
-	PrivateEndpointConnections []PrivateEndpointConnection_STATUS `json:"privateEndpointConnections,omitempty"`
+	PrivateEndpointConnections []IotdpsPrivateEndpointConnection_STATUS `json:"privateEndpointConnections,omitempty"`
 
 	// ProvisioningState: The ARM provisioning state of the provisioning service.
 	ProvisioningState *string `json:"provisioningState,omitempty"`
@@ -1725,7 +1725,7 @@ func (description *IotDpsPropertiesDescription_STATUS) PopulateFromARM(owner gen
 
 	// Set property "IpFilterRules":
 	for _, item := range typedInput.IpFilterRules {
-		var item1 IpFilterRule_STATUS
+		var item1 IotdpsIpFilterRule_STATUS
 		err := item1.PopulateFromARM(owner, item)
 		if err != nil {
 			return err
@@ -1741,7 +1741,7 @@ func (description *IotDpsPropertiesDescription_STATUS) PopulateFromARM(owner gen
 
 	// Set property "PrivateEndpointConnections":
 	for _, item := range typedInput.PrivateEndpointConnections {
-		var item1 PrivateEndpointConnection_STATUS
+		var item1 IotdpsPrivateEndpointConnection_STATUS
 		err := item1.PopulateFromARM(owner, item)
 		if err != nil {
 			return err
@@ -1865,12 +1865,12 @@ func (description *IotDpsPropertiesDescription_STATUS) AssignProperties_From_Iot
 
 	// IpFilterRules
 	if source.IpFilterRules != nil {
-		ipFilterRuleList := make([]IpFilterRule_STATUS, len(source.IpFilterRules))
+		ipFilterRuleList := make([]IotdpsIpFilterRule_STATUS, len(source.IpFilterRules))
 		for ipFilterRuleIndex, ipFilterRuleItem := range source.IpFilterRules {
-			var ipFilterRule IpFilterRule_STATUS
-			err := ipFilterRule.AssignProperties_From_IpFilterRule_STATUS(&ipFilterRuleItem)
+			var ipFilterRule IotdpsIpFilterRule_STATUS
+			err := ipFilterRule.AssignProperties_From_IotdpsIpFilterRule_STATUS(&ipFilterRuleItem)
 			if err != nil {
-				return eris.Wrap(err, "calling AssignProperties_From_IpFilterRule_STATUS() to populate field IpFilterRules")
+				return eris.Wrap(err, "calling AssignProperties_From_IotdpsIpFilterRule_STATUS() to populate field IpFilterRules")
 			}
 			ipFilterRuleList[ipFilterRuleIndex] = ipFilterRule
 		}
@@ -1884,12 +1884,12 @@ func (description *IotDpsPropertiesDescription_STATUS) AssignProperties_From_Iot
 
 	// PrivateEndpointConnections
 	if source.PrivateEndpointConnections != nil {
-		privateEndpointConnectionList := make([]PrivateEndpointConnection_STATUS, len(source.PrivateEndpointConnections))
+		privateEndpointConnectionList := make([]IotdpsPrivateEndpointConnection_STATUS, len(source.PrivateEndpointConnections))
 		for privateEndpointConnectionIndex, privateEndpointConnectionItem := range source.PrivateEndpointConnections {
-			var privateEndpointConnection PrivateEndpointConnection_STATUS
-			err := privateEndpointConnection.AssignProperties_From_PrivateEndpointConnection_STATUS(&privateEndpointConnectionItem)
+			var privateEndpointConnection IotdpsPrivateEndpointConnection_STATUS
+			err := privateEndpointConnection.AssignProperties_From_IotdpsPrivateEndpointConnection_STATUS(&privateEndpointConnectionItem)
 			if err != nil {
-				return eris.Wrap(err, "calling AssignProperties_From_PrivateEndpointConnection_STATUS() to populate field PrivateEndpointConnections")
+				return eris.Wrap(err, "calling AssignProperties_From_IotdpsPrivateEndpointConnection_STATUS() to populate field PrivateEndpointConnections")
 			}
 			privateEndpointConnectionList[privateEndpointConnectionIndex] = privateEndpointConnection
 		}
@@ -2011,12 +2011,12 @@ func (description *IotDpsPropertiesDescription_STATUS) AssignProperties_To_IotDp
 
 	// IpFilterRules
 	if description.IpFilterRules != nil {
-		ipFilterRuleList := make([]storage.IpFilterRule_STATUS, len(description.IpFilterRules))
+		ipFilterRuleList := make([]storage.IotdpsIpFilterRule_STATUS, len(description.IpFilterRules))
 		for ipFilterRuleIndex, ipFilterRuleItem := range description.IpFilterRules {
-			var ipFilterRule storage.IpFilterRule_STATUS
-			err := ipFilterRuleItem.AssignProperties_To_IpFilterRule_STATUS(&ipFilterRule)
+			var ipFilterRule storage.IotdpsIpFilterRule_STATUS
+			err := ipFilterRuleItem.AssignProperties_To_IotdpsIpFilterRule_STATUS(&ipFilterRule)
 			if err != nil {
-				return eris.Wrap(err, "calling AssignProperties_To_IpFilterRule_STATUS() to populate field IpFilterRules")
+				return eris.Wrap(err, "calling AssignProperties_To_IotdpsIpFilterRule_STATUS() to populate field IpFilterRules")
 			}
 			ipFilterRuleList[ipFilterRuleIndex] = ipFilterRule
 		}
@@ -2030,12 +2030,12 @@ func (description *IotDpsPropertiesDescription_STATUS) AssignProperties_To_IotDp
 
 	// PrivateEndpointConnections
 	if description.PrivateEndpointConnections != nil {
-		privateEndpointConnectionList := make([]storage.PrivateEndpointConnection_STATUS, len(description.PrivateEndpointConnections))
+		privateEndpointConnectionList := make([]storage.IotdpsPrivateEndpointConnection_STATUS, len(description.PrivateEndpointConnections))
 		for privateEndpointConnectionIndex, privateEndpointConnectionItem := range description.PrivateEndpointConnections {
-			var privateEndpointConnection storage.PrivateEndpointConnection_STATUS
-			err := privateEndpointConnectionItem.AssignProperties_To_PrivateEndpointConnection_STATUS(&privateEndpointConnection)
+			var privateEndpointConnection storage.IotdpsPrivateEndpointConnection_STATUS
+			err := privateEndpointConnectionItem.AssignProperties_To_IotdpsPrivateEndpointConnection_STATUS(&privateEndpointConnection)
 			if err != nil {
-				return eris.Wrap(err, "calling AssignProperties_To_PrivateEndpointConnection_STATUS() to populate field PrivateEndpointConnections")
+				return eris.Wrap(err, "calling AssignProperties_To_IotdpsPrivateEndpointConnection_STATUS() to populate field PrivateEndpointConnections")
 			}
 			privateEndpointConnectionList[privateEndpointConnectionIndex] = privateEndpointConnection
 		}
@@ -3087,6 +3087,395 @@ func (description *DeviceRegistryNamespaceDescription_STATUS) AssignProperties_T
 	return nil
 }
 
+// The IP filter rules for a provisioning Service.
+type IotdpsIpFilterRule struct {
+	// +kubebuilder:validation:Required
+	// Action: The desired action for requests captured by this rule.
+	Action *IpFilterActionType `json:"action,omitempty"`
+
+	// +kubebuilder:validation:Required
+	// FilterName: The name of the IP filter rule.
+	FilterName *string `json:"filterName,omitempty"`
+
+	// +kubebuilder:validation:Required
+	// IpMask: A string that contains the IP address range in CIDR notation for the rule.
+	IpMask *string `json:"ipMask,omitempty"`
+
+	// Target: Target for requests captured by this rule.
+	Target *IpFilterTargetType `json:"target,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &IotdpsIpFilterRule{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (rule *IotdpsIpFilterRule) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if rule == nil {
+		return nil, nil
+	}
+	result := &arm.IotdpsIpFilterRule{}
+
+	// Set property "Action":
+	if rule.Action != nil {
+		var temp string
+		temp = string(*rule.Action)
+		action := arm.IpFilterActionType(temp)
+		result.Action = &action
+	}
+
+	// Set property "FilterName":
+	if rule.FilterName != nil {
+		filterName := *rule.FilterName
+		result.FilterName = &filterName
+	}
+
+	// Set property "IpMask":
+	if rule.IpMask != nil {
+		ipMask := *rule.IpMask
+		result.IpMask = &ipMask
+	}
+
+	// Set property "Target":
+	if rule.Target != nil {
+		var temp string
+		temp = string(*rule.Target)
+		target := arm.IpFilterTargetType(temp)
+		result.Target = &target
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (rule *IotdpsIpFilterRule) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.IotdpsIpFilterRule{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (rule *IotdpsIpFilterRule) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.IotdpsIpFilterRule)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.IotdpsIpFilterRule, got %T", armInput)
+	}
+
+	// Set property "Action":
+	if typedInput.Action != nil {
+		var temp string
+		temp = string(*typedInput.Action)
+		action := IpFilterActionType(temp)
+		rule.Action = &action
+	}
+
+	// Set property "FilterName":
+	if typedInput.FilterName != nil {
+		filterName := *typedInput.FilterName
+		rule.FilterName = &filterName
+	}
+
+	// Set property "IpMask":
+	if typedInput.IpMask != nil {
+		ipMask := *typedInput.IpMask
+		rule.IpMask = &ipMask
+	}
+
+	// Set property "Target":
+	if typedInput.Target != nil {
+		var temp string
+		temp = string(*typedInput.Target)
+		target := IpFilterTargetType(temp)
+		rule.Target = &target
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_IotdpsIpFilterRule populates our IotdpsIpFilterRule from the provided source IotdpsIpFilterRule
+func (rule *IotdpsIpFilterRule) AssignProperties_From_IotdpsIpFilterRule(source *storage.IotdpsIpFilterRule) error {
+
+	// Action
+	if source.Action != nil {
+		action := *source.Action
+		actionTemp := genruntime.ToEnum(action, ipFilterActionType_Values)
+		rule.Action = &actionTemp
+	} else {
+		rule.Action = nil
+	}
+
+	// FilterName
+	rule.FilterName = genruntime.ClonePointerToString(source.FilterName)
+
+	// IpMask
+	rule.IpMask = genruntime.ClonePointerToString(source.IpMask)
+
+	// Target
+	if source.Target != nil {
+		target := *source.Target
+		targetTemp := genruntime.ToEnum(target, ipFilterTargetType_Values)
+		rule.Target = &targetTemp
+	} else {
+		rule.Target = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_IotdpsIpFilterRule populates the provided destination IotdpsIpFilterRule from our IotdpsIpFilterRule
+func (rule *IotdpsIpFilterRule) AssignProperties_To_IotdpsIpFilterRule(destination *storage.IotdpsIpFilterRule) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Action
+	if rule.Action != nil {
+		action := string(*rule.Action)
+		destination.Action = &action
+	} else {
+		destination.Action = nil
+	}
+
+	// FilterName
+	destination.FilterName = genruntime.ClonePointerToString(rule.FilterName)
+
+	// IpMask
+	destination.IpMask = genruntime.ClonePointerToString(rule.IpMask)
+
+	// Target
+	if rule.Target != nil {
+		target := string(*rule.Target)
+		destination.Target = &target
+	} else {
+		destination.Target = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_IotdpsIpFilterRule_STATUS populates our IotdpsIpFilterRule from the provided source IotdpsIpFilterRule_STATUS
+func (rule *IotdpsIpFilterRule) Initialize_From_IotdpsIpFilterRule_STATUS(source *IotdpsIpFilterRule_STATUS) error {
+
+	// Action
+	if source.Action != nil {
+		action := genruntime.ToEnum(string(*source.Action), ipFilterActionType_Values)
+		rule.Action = &action
+	} else {
+		rule.Action = nil
+	}
+
+	// FilterName
+	rule.FilterName = genruntime.ClonePointerToString(source.FilterName)
+
+	// IpMask
+	rule.IpMask = genruntime.ClonePointerToString(source.IpMask)
+
+	// Target
+	if source.Target != nil {
+		target := genruntime.ToEnum(string(*source.Target), ipFilterTargetType_Values)
+		rule.Target = &target
+	} else {
+		rule.Target = nil
+	}
+
+	// No error
+	return nil
+}
+
+// The IP filter rules for a provisioning Service.
+type IotdpsIpFilterRule_STATUS struct {
+	// Action: The desired action for requests captured by this rule.
+	Action *IpFilterActionType_STATUS `json:"action,omitempty"`
+
+	// FilterName: The name of the IP filter rule.
+	FilterName *string `json:"filterName,omitempty"`
+
+	// IpMask: A string that contains the IP address range in CIDR notation for the rule.
+	IpMask *string `json:"ipMask,omitempty"`
+
+	// Target: Target for requests captured by this rule.
+	Target *IpFilterTargetType_STATUS `json:"target,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &IotdpsIpFilterRule_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (rule *IotdpsIpFilterRule_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.IotdpsIpFilterRule_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (rule *IotdpsIpFilterRule_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.IotdpsIpFilterRule_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.IotdpsIpFilterRule_STATUS, got %T", armInput)
+	}
+
+	// Set property "Action":
+	if typedInput.Action != nil {
+		var temp string
+		temp = string(*typedInput.Action)
+		action := IpFilterActionType_STATUS(temp)
+		rule.Action = &action
+	}
+
+	// Set property "FilterName":
+	if typedInput.FilterName != nil {
+		filterName := *typedInput.FilterName
+		rule.FilterName = &filterName
+	}
+
+	// Set property "IpMask":
+	if typedInput.IpMask != nil {
+		ipMask := *typedInput.IpMask
+		rule.IpMask = &ipMask
+	}
+
+	// Set property "Target":
+	if typedInput.Target != nil {
+		var temp string
+		temp = string(*typedInput.Target)
+		target := IpFilterTargetType_STATUS(temp)
+		rule.Target = &target
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_IotdpsIpFilterRule_STATUS populates our IotdpsIpFilterRule_STATUS from the provided source IotdpsIpFilterRule_STATUS
+func (rule *IotdpsIpFilterRule_STATUS) AssignProperties_From_IotdpsIpFilterRule_STATUS(source *storage.IotdpsIpFilterRule_STATUS) error {
+
+	// Action
+	if source.Action != nil {
+		action := *source.Action
+		actionTemp := genruntime.ToEnum(action, ipFilterActionType_STATUS_Values)
+		rule.Action = &actionTemp
+	} else {
+		rule.Action = nil
+	}
+
+	// FilterName
+	rule.FilterName = genruntime.ClonePointerToString(source.FilterName)
+
+	// IpMask
+	rule.IpMask = genruntime.ClonePointerToString(source.IpMask)
+
+	// Target
+	if source.Target != nil {
+		target := *source.Target
+		targetTemp := genruntime.ToEnum(target, ipFilterTargetType_STATUS_Values)
+		rule.Target = &targetTemp
+	} else {
+		rule.Target = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_IotdpsIpFilterRule_STATUS populates the provided destination IotdpsIpFilterRule_STATUS from our IotdpsIpFilterRule_STATUS
+func (rule *IotdpsIpFilterRule_STATUS) AssignProperties_To_IotdpsIpFilterRule_STATUS(destination *storage.IotdpsIpFilterRule_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Action
+	if rule.Action != nil {
+		action := string(*rule.Action)
+		destination.Action = &action
+	} else {
+		destination.Action = nil
+	}
+
+	// FilterName
+	destination.FilterName = genruntime.ClonePointerToString(rule.FilterName)
+
+	// IpMask
+	destination.IpMask = genruntime.ClonePointerToString(rule.IpMask)
+
+	// Target
+	if rule.Target != nil {
+		target := string(*rule.Target)
+		destination.Target = &target
+	} else {
+		destination.Target = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// The private endpoint connection of a provisioning service
+type IotdpsPrivateEndpointConnection_STATUS struct {
+	// Id: Fully qualified resource ID for the resource. Ex -
+	// /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	Id *string `json:"id,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &IotdpsPrivateEndpointConnection_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (connection *IotdpsPrivateEndpointConnection_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.IotdpsPrivateEndpointConnection_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (connection *IotdpsPrivateEndpointConnection_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.IotdpsPrivateEndpointConnection_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.IotdpsPrivateEndpointConnection_STATUS, got %T", armInput)
+	}
+
+	// Set property "Id":
+	if typedInput.Id != nil {
+		id := *typedInput.Id
+		connection.Id = &id
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_IotdpsPrivateEndpointConnection_STATUS populates our IotdpsPrivateEndpointConnection_STATUS from the provided source IotdpsPrivateEndpointConnection_STATUS
+func (connection *IotdpsPrivateEndpointConnection_STATUS) AssignProperties_From_IotdpsPrivateEndpointConnection_STATUS(source *storage.IotdpsPrivateEndpointConnection_STATUS) error {
+
+	// Id
+	connection.Id = genruntime.ClonePointerToString(source.Id)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_IotdpsPrivateEndpointConnection_STATUS populates the provided destination IotdpsPrivateEndpointConnection_STATUS from our IotdpsPrivateEndpointConnection_STATUS
+func (connection *IotdpsPrivateEndpointConnection_STATUS) AssignProperties_To_IotdpsPrivateEndpointConnection_STATUS(destination *storage.IotdpsPrivateEndpointConnection_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Id
+	destination.Id = genruntime.ClonePointerToString(connection.Id)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
 // Sku name.
 // +kubebuilder:validation:Enum={"S1"}
 type IotDpsSku string
@@ -3568,335 +3957,6 @@ func (description *IotHubDefinitionDescription_STATUS) AssignProperties_To_IotHu
 	return nil
 }
 
-// The IP filter rules for a provisioning Service.
-type IpFilterRule struct {
-	// +kubebuilder:validation:Required
-	// Action: The desired action for requests captured by this rule.
-	Action *IpFilterActionType `json:"action,omitempty"`
-
-	// +kubebuilder:validation:Required
-	// FilterName: The name of the IP filter rule.
-	FilterName *string `json:"filterName,omitempty"`
-
-	// +kubebuilder:validation:Required
-	// IpMask: A string that contains the IP address range in CIDR notation for the rule.
-	IpMask *string `json:"ipMask,omitempty"`
-
-	// Target: Target for requests captured by this rule.
-	Target *IpFilterTargetType `json:"target,omitempty"`
-}
-
-var _ genruntime.ARMTransformer = &IpFilterRule{}
-
-// ConvertToARM converts from a Kubernetes CRD object to an ARM object
-func (rule *IpFilterRule) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
-	if rule == nil {
-		return nil, nil
-	}
-	result := &arm.IpFilterRule{}
-
-	// Set property "Action":
-	if rule.Action != nil {
-		var temp string
-		temp = string(*rule.Action)
-		action := arm.IpFilterActionType(temp)
-		result.Action = &action
-	}
-
-	// Set property "FilterName":
-	if rule.FilterName != nil {
-		filterName := *rule.FilterName
-		result.FilterName = &filterName
-	}
-
-	// Set property "IpMask":
-	if rule.IpMask != nil {
-		ipMask := *rule.IpMask
-		result.IpMask = &ipMask
-	}
-
-	// Set property "Target":
-	if rule.Target != nil {
-		var temp string
-		temp = string(*rule.Target)
-		target := arm.IpFilterTargetType(temp)
-		result.Target = &target
-	}
-	return result, nil
-}
-
-// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
-func (rule *IpFilterRule) NewEmptyARMValue() genruntime.ARMResourceStatus {
-	return &arm.IpFilterRule{}
-}
-
-// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
-func (rule *IpFilterRule) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
-	typedInput, ok := armInput.(arm.IpFilterRule)
-	if !ok {
-		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.IpFilterRule, got %T", armInput)
-	}
-
-	// Set property "Action":
-	if typedInput.Action != nil {
-		var temp string
-		temp = string(*typedInput.Action)
-		action := IpFilterActionType(temp)
-		rule.Action = &action
-	}
-
-	// Set property "FilterName":
-	if typedInput.FilterName != nil {
-		filterName := *typedInput.FilterName
-		rule.FilterName = &filterName
-	}
-
-	// Set property "IpMask":
-	if typedInput.IpMask != nil {
-		ipMask := *typedInput.IpMask
-		rule.IpMask = &ipMask
-	}
-
-	// Set property "Target":
-	if typedInput.Target != nil {
-		var temp string
-		temp = string(*typedInput.Target)
-		target := IpFilterTargetType(temp)
-		rule.Target = &target
-	}
-
-	// No error
-	return nil
-}
-
-// AssignProperties_From_IpFilterRule populates our IpFilterRule from the provided source IpFilterRule
-func (rule *IpFilterRule) AssignProperties_From_IpFilterRule(source *storage.IpFilterRule) error {
-
-	// Action
-	if source.Action != nil {
-		action := *source.Action
-		actionTemp := genruntime.ToEnum(action, ipFilterActionType_Values)
-		rule.Action = &actionTemp
-	} else {
-		rule.Action = nil
-	}
-
-	// FilterName
-	rule.FilterName = genruntime.ClonePointerToString(source.FilterName)
-
-	// IpMask
-	rule.IpMask = genruntime.ClonePointerToString(source.IpMask)
-
-	// Target
-	if source.Target != nil {
-		target := *source.Target
-		targetTemp := genruntime.ToEnum(target, ipFilterTargetType_Values)
-		rule.Target = &targetTemp
-	} else {
-		rule.Target = nil
-	}
-
-	// No error
-	return nil
-}
-
-// AssignProperties_To_IpFilterRule populates the provided destination IpFilterRule from our IpFilterRule
-func (rule *IpFilterRule) AssignProperties_To_IpFilterRule(destination *storage.IpFilterRule) error {
-	// Create a new property bag
-	propertyBag := genruntime.NewPropertyBag()
-
-	// Action
-	if rule.Action != nil {
-		action := string(*rule.Action)
-		destination.Action = &action
-	} else {
-		destination.Action = nil
-	}
-
-	// FilterName
-	destination.FilterName = genruntime.ClonePointerToString(rule.FilterName)
-
-	// IpMask
-	destination.IpMask = genruntime.ClonePointerToString(rule.IpMask)
-
-	// Target
-	if rule.Target != nil {
-		target := string(*rule.Target)
-		destination.Target = &target
-	} else {
-		destination.Target = nil
-	}
-
-	// Update the property bag
-	if len(propertyBag) > 0 {
-		destination.PropertyBag = propertyBag
-	} else {
-		destination.PropertyBag = nil
-	}
-
-	// No error
-	return nil
-}
-
-// Initialize_From_IpFilterRule_STATUS populates our IpFilterRule from the provided source IpFilterRule_STATUS
-func (rule *IpFilterRule) Initialize_From_IpFilterRule_STATUS(source *IpFilterRule_STATUS) error {
-
-	// Action
-	if source.Action != nil {
-		action := genruntime.ToEnum(string(*source.Action), ipFilterActionType_Values)
-		rule.Action = &action
-	} else {
-		rule.Action = nil
-	}
-
-	// FilterName
-	rule.FilterName = genruntime.ClonePointerToString(source.FilterName)
-
-	// IpMask
-	rule.IpMask = genruntime.ClonePointerToString(source.IpMask)
-
-	// Target
-	if source.Target != nil {
-		target := genruntime.ToEnum(string(*source.Target), ipFilterTargetType_Values)
-		rule.Target = &target
-	} else {
-		rule.Target = nil
-	}
-
-	// No error
-	return nil
-}
-
-// The IP filter rules for a provisioning Service.
-type IpFilterRule_STATUS struct {
-	// Action: The desired action for requests captured by this rule.
-	Action *IpFilterActionType_STATUS `json:"action,omitempty"`
-
-	// FilterName: The name of the IP filter rule.
-	FilterName *string `json:"filterName,omitempty"`
-
-	// IpMask: A string that contains the IP address range in CIDR notation for the rule.
-	IpMask *string `json:"ipMask,omitempty"`
-
-	// Target: Target for requests captured by this rule.
-	Target *IpFilterTargetType_STATUS `json:"target,omitempty"`
-}
-
-var _ genruntime.FromARMConverter = &IpFilterRule_STATUS{}
-
-// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
-func (rule *IpFilterRule_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
-	return &arm.IpFilterRule_STATUS{}
-}
-
-// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
-func (rule *IpFilterRule_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
-	typedInput, ok := armInput.(arm.IpFilterRule_STATUS)
-	if !ok {
-		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.IpFilterRule_STATUS, got %T", armInput)
-	}
-
-	// Set property "Action":
-	if typedInput.Action != nil {
-		var temp string
-		temp = string(*typedInput.Action)
-		action := IpFilterActionType_STATUS(temp)
-		rule.Action = &action
-	}
-
-	// Set property "FilterName":
-	if typedInput.FilterName != nil {
-		filterName := *typedInput.FilterName
-		rule.FilterName = &filterName
-	}
-
-	// Set property "IpMask":
-	if typedInput.IpMask != nil {
-		ipMask := *typedInput.IpMask
-		rule.IpMask = &ipMask
-	}
-
-	// Set property "Target":
-	if typedInput.Target != nil {
-		var temp string
-		temp = string(*typedInput.Target)
-		target := IpFilterTargetType_STATUS(temp)
-		rule.Target = &target
-	}
-
-	// No error
-	return nil
-}
-
-// AssignProperties_From_IpFilterRule_STATUS populates our IpFilterRule_STATUS from the provided source IpFilterRule_STATUS
-func (rule *IpFilterRule_STATUS) AssignProperties_From_IpFilterRule_STATUS(source *storage.IpFilterRule_STATUS) error {
-
-	// Action
-	if source.Action != nil {
-		action := *source.Action
-		actionTemp := genruntime.ToEnum(action, ipFilterActionType_STATUS_Values)
-		rule.Action = &actionTemp
-	} else {
-		rule.Action = nil
-	}
-
-	// FilterName
-	rule.FilterName = genruntime.ClonePointerToString(source.FilterName)
-
-	// IpMask
-	rule.IpMask = genruntime.ClonePointerToString(source.IpMask)
-
-	// Target
-	if source.Target != nil {
-		target := *source.Target
-		targetTemp := genruntime.ToEnum(target, ipFilterTargetType_STATUS_Values)
-		rule.Target = &targetTemp
-	} else {
-		rule.Target = nil
-	}
-
-	// No error
-	return nil
-}
-
-// AssignProperties_To_IpFilterRule_STATUS populates the provided destination IpFilterRule_STATUS from our IpFilterRule_STATUS
-func (rule *IpFilterRule_STATUS) AssignProperties_To_IpFilterRule_STATUS(destination *storage.IpFilterRule_STATUS) error {
-	// Create a new property bag
-	propertyBag := genruntime.NewPropertyBag()
-
-	// Action
-	if rule.Action != nil {
-		action := string(*rule.Action)
-		destination.Action = &action
-	} else {
-		destination.Action = nil
-	}
-
-	// FilterName
-	destination.FilterName = genruntime.ClonePointerToString(rule.FilterName)
-
-	// IpMask
-	destination.IpMask = genruntime.ClonePointerToString(rule.IpMask)
-
-	// Target
-	if rule.Target != nil {
-		target := string(*rule.Target)
-		destination.Target = &target
-	} else {
-		destination.Target = nil
-	}
-
-	// Update the property bag
-	if len(propertyBag) > 0 {
-		destination.PropertyBag = propertyBag
-	} else {
-		destination.PropertyBag = nil
-	}
-
-	// No error
-	return nil
-}
-
 // Type of managed service identity (where both SystemAssigned and UserAssigned types are allowed).
 // +kubebuilder:validation:Enum={"None","SystemAssigned","SystemAssigned,UserAssigned","UserAssigned"}
 type ManagedServiceIdentityType string
@@ -3932,66 +3992,6 @@ var managedServiceIdentityType_STATUS_Values = map[string]ManagedServiceIdentity
 	"systemassigned":              ManagedServiceIdentityType_STATUS_SystemAssigned,
 	"systemassigned,userassigned": ManagedServiceIdentityType_STATUS_SystemAssignedUserAssigned,
 	"userassigned":                ManagedServiceIdentityType_STATUS_UserAssigned,
-}
-
-// The private endpoint connection of a provisioning service
-type PrivateEndpointConnection_STATUS struct {
-	// Id: Fully qualified resource ID for the resource. Ex -
-	// /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-	Id *string `json:"id,omitempty"`
-}
-
-var _ genruntime.FromARMConverter = &PrivateEndpointConnection_STATUS{}
-
-// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
-func (connection *PrivateEndpointConnection_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
-	return &arm.PrivateEndpointConnection_STATUS{}
-}
-
-// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
-func (connection *PrivateEndpointConnection_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
-	typedInput, ok := armInput.(arm.PrivateEndpointConnection_STATUS)
-	if !ok {
-		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.PrivateEndpointConnection_STATUS, got %T", armInput)
-	}
-
-	// Set property "Id":
-	if typedInput.Id != nil {
-		id := *typedInput.Id
-		connection.Id = &id
-	}
-
-	// No error
-	return nil
-}
-
-// AssignProperties_From_PrivateEndpointConnection_STATUS populates our PrivateEndpointConnection_STATUS from the provided source PrivateEndpointConnection_STATUS
-func (connection *PrivateEndpointConnection_STATUS) AssignProperties_From_PrivateEndpointConnection_STATUS(source *storage.PrivateEndpointConnection_STATUS) error {
-
-	// Id
-	connection.Id = genruntime.ClonePointerToString(source.Id)
-
-	// No error
-	return nil
-}
-
-// AssignProperties_To_PrivateEndpointConnection_STATUS populates the provided destination PrivateEndpointConnection_STATUS from our PrivateEndpointConnection_STATUS
-func (connection *PrivateEndpointConnection_STATUS) AssignProperties_To_PrivateEndpointConnection_STATUS(destination *storage.PrivateEndpointConnection_STATUS) error {
-	// Create a new property bag
-	propertyBag := genruntime.NewPropertyBag()
-
-	// Id
-	destination.Id = genruntime.ClonePointerToString(connection.Id)
-
-	// Update the property bag
-	if len(propertyBag) > 0 {
-		destination.PropertyBag = propertyBag
-	} else {
-		destination.PropertyBag = nil
-	}
-
-	// No error
-	return nil
 }
 
 // Whether requests from Public Network are allowed

@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_CacheContractProperties_STATUS_WhenSerializedToJson_DeserializesAsEqua
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of CacheContractProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForCacheContractProperties_STATUS, CacheContractProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForCacheContractProperties_STATUS)
 }
 
 // RunJSONSerializationTestForCacheContractProperties_STATUS runs a test to see if a specific instance of CacheContractProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForCacheContractProperties_STATUS(subject CacheContractProperties_STATUS) string {
+func RunJSONSerializationTestForCacheContractProperties_STATUS(t *rapid.T) {
+	subject := CacheContractProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual CacheContractProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,34 +45,31 @@ func RunJSONSerializationTestForCacheContractProperties_STATUS(subject CacheCont
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of CacheContractProperties_STATUS instances for property testing - lazily instantiated by
 // CacheContractProperties_STATUSGenerator()
-var cacheContractProperties_STATUSGenerator gopter.Gen
+var cacheContractProperties_STATUSGenerator *rapid.Generator[CacheContractProperties_STATUS]
 
 // CacheContractProperties_STATUSGenerator returns a generator of CacheContractProperties_STATUS instances for property testing.
-func CacheContractProperties_STATUSGenerator() gopter.Gen {
+func CacheContractProperties_STATUSGenerator() *rapid.Generator[CacheContractProperties_STATUS] {
 	if cacheContractProperties_STATUSGenerator != nil {
 		return cacheContractProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForCacheContractProperties_STATUS(generators)
-	cacheContractProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(CacheContractProperties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	cacheContractProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) CacheContractProperties_STATUS {
+		var result CacheContractProperties_STATUS
+		result.Description = ptrString.Draw(t, "Description")
+		result.ResourceId = ptrString.Draw(t, "ResourceId")
+		result.UseFromLocation = ptrString.Draw(t, "UseFromLocation")
+		return result
+	})
 
 	return cacheContractProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForCacheContractProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForCacheContractProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["ResourceId"] = gen.PtrOf(gen.AlphaString())
-	gens["UseFromLocation"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_Cache_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -92,29 +79,23 @@ func Test_Cache_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of Cache_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForCache_STATUS, Cache_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForCache_STATUS)
 }
 
 // RunJSONSerializationTestForCache_STATUS runs a test to see if a specific instance of Cache_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForCache_STATUS(subject Cache_STATUS) string {
+func RunJSONSerializationTestForCache_STATUS(t *rapid.T) {
+	subject := Cache_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual Cache_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -123,45 +104,30 @@ func RunJSONSerializationTestForCache_STATUS(subject Cache_STATUS) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of Cache_STATUS instances for property testing - lazily instantiated by Cache_STATUSGenerator()
-var cache_STATUSGenerator gopter.Gen
+var cache_STATUSGenerator *rapid.Generator[Cache_STATUS]
 
 // Cache_STATUSGenerator returns a generator of Cache_STATUS instances for property testing.
-// We first initialize cache_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func Cache_STATUSGenerator() gopter.Gen {
+func Cache_STATUSGenerator() *rapid.Generator[Cache_STATUS] {
 	if cache_STATUSGenerator != nil {
 		return cache_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForCache_STATUS(generators)
-	cache_STATUSGenerator = gen.Struct(reflect.TypeOf(Cache_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(CacheContractProperties_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForCache_STATUS(generators)
-	AddRelatedPropertyGeneratorsForCache_STATUS(generators)
-	cache_STATUSGenerator = gen.Struct(reflect.TypeOf(Cache_STATUS{}), generators)
+	cache_STATUSGenerator = rapid.Custom(func(t *rapid.T) Cache_STATUS {
+		var result Cache_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return cache_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForCache_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForCache_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForCache_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForCache_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(CacheContractProperties_STATUSGenerator())
 }

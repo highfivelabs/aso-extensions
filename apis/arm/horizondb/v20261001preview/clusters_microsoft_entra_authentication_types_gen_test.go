@@ -615,7 +615,7 @@ func MicrosoftEntraAuthenticationProperties_STATUSGenerator() *rapid.Generator[M
 		return microsoftEntraAuthenticationProperties_STATUSGenerator
 	}
 
-	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_InProgress, ProvisioningState_STATUS_Provisioning, ProvisioningState_STATUS_Succeeded}), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_InProgress, ProvisioningState_STATUS_Provisioning, ProvisioningState_STATUS_Succeeded, ProvisioningState_STATUS_Updating}), true)
 	state := rapid.Ptr(rapid.SampledFrom([]AuthenticationState_STATUS{AuthenticationState_STATUS_Disabled, AuthenticationState_STATUS_Enabled}), true)
 
 	microsoftEntraAuthenticationProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) MicrosoftEntraAuthenticationProperties_STATUS {

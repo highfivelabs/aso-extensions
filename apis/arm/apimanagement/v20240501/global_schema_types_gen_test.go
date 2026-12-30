@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_GlobalSchema_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of GlobalSchema round trips to the hub storage version and back losslessly
 func Test_GlobalSchema_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_GlobalSchema_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from GlobalSchema to hub returns original",
-		prop.ForAll(RunResourceConversionTestForGlobalSchema, GlobalSchemaGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := GlobalSchemaGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.GlobalSchema
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual GlobalSchema
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForGlobalSchema tests if a specific instance of GlobalSchema round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForGlobalSchema(subject GlobalSchema) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.GlobalSchema
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual GlobalSchema
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_GlobalSchema_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of GlobalSchema can be assigned to storage and back losslessly
 func Test_GlobalSchema_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_GlobalSchema_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from GlobalSchema to GlobalSchema via AssignProperties_To_GlobalSchema & AssignProperties_From_GlobalSchema returns original",
-		prop.ForAll(RunPropertyAssignmentTestForGlobalSchema, GlobalSchemaGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := GlobalSchemaGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForGlobalSchema tests if a specific instance of GlobalSchema can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForGlobalSchema(subject GlobalSchema) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.GlobalSchema
+		err := copied.AssignProperties_To_GlobalSchema(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.GlobalSchema
-	err := copied.AssignProperties_To_GlobalSchema(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual GlobalSchema
+		err = actual.AssignProperties_From_GlobalSchema(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual GlobalSchema
-	err = actual.AssignProperties_From_GlobalSchema(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_GlobalSchema_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_GlobalSchema_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GlobalSchema via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGlobalSchema, GlobalSchemaGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGlobalSchema)
 }
 
 // RunJSONSerializationTestForGlobalSchema runs a test to see if a specific instance of GlobalSchema round trips to JSON and back losslessly
-func RunJSONSerializationTestForGlobalSchema(subject GlobalSchema) string {
+func RunJSONSerializationTestForGlobalSchema(t *rapid.T) {
+	subject := GlobalSchemaGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GlobalSchema
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,34 +122,33 @@ func RunJSONSerializationTestForGlobalSchema(subject GlobalSchema) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GlobalSchema instances for property testing - lazily instantiated by GlobalSchemaGenerator()
-var globalSchemaGenerator gopter.Gen
+var globalSchemaGenerator *rapid.Generator[GlobalSchema]
 
 // GlobalSchemaGenerator returns a generator of GlobalSchema instances for property testing.
-func GlobalSchemaGenerator() gopter.Gen {
+func GlobalSchemaGenerator() *rapid.Generator[GlobalSchema] {
 	if globalSchemaGenerator != nil {
 		return globalSchemaGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForGlobalSchema(generators)
-	globalSchemaGenerator = gen.Struct(reflect.TypeOf(GlobalSchema{}), generators)
+	spec := GlobalSchema_SpecGenerator()
+	status := GlobalSchema_STATUSGenerator()
+
+	globalSchemaGenerator = rapid.Custom(func(t *rapid.T) GlobalSchema {
+		var result GlobalSchema
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return globalSchemaGenerator
 }
 
-// AddRelatedPropertyGeneratorsForGlobalSchema is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGlobalSchema(gens map[string]gopter.Gen) {
-	gens["Spec"] = GlobalSchema_SpecGenerator()
-	gens["Status"] = GlobalSchema_STATUSGenerator()
-}
-
+// Test_GlobalSchemaOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of GlobalSchemaOperatorSpec can be assigned to storage and back losslessly
 func Test_GlobalSchemaOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -186,44 +156,34 @@ func Test_GlobalSchemaOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from GlobalSchemaOperatorSpec to GlobalSchemaOperatorSpec via AssignProperties_To_GlobalSchemaOperatorSpec & AssignProperties_From_GlobalSchemaOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForGlobalSchemaOperatorSpec, GlobalSchemaOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := GlobalSchemaOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForGlobalSchemaOperatorSpec tests if a specific instance of GlobalSchemaOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForGlobalSchemaOperatorSpec(subject GlobalSchemaOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.GlobalSchemaOperatorSpec
+		err := copied.AssignProperties_To_GlobalSchemaOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.GlobalSchemaOperatorSpec
-	err := copied.AssignProperties_To_GlobalSchemaOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual GlobalSchemaOperatorSpec
+		err = actual.AssignProperties_From_GlobalSchemaOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual GlobalSchemaOperatorSpec
-	err = actual.AssignProperties_From_GlobalSchemaOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_GlobalSchemaOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -233,29 +193,23 @@ func Test_GlobalSchemaOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GlobalSchemaOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGlobalSchemaOperatorSpec, GlobalSchemaOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGlobalSchemaOperatorSpec)
 }
 
 // RunJSONSerializationTestForGlobalSchemaOperatorSpec runs a test to see if a specific instance of GlobalSchemaOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForGlobalSchemaOperatorSpec(subject GlobalSchemaOperatorSpec) string {
+func RunJSONSerializationTestForGlobalSchemaOperatorSpec(t *rapid.T) {
+	subject := GlobalSchemaOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GlobalSchemaOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -264,28 +218,26 @@ func RunJSONSerializationTestForGlobalSchemaOperatorSpec(subject GlobalSchemaOpe
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GlobalSchemaOperatorSpec instances for property testing - lazily instantiated by
 // GlobalSchemaOperatorSpecGenerator()
-var globalSchemaOperatorSpecGenerator gopter.Gen
+var globalSchemaOperatorSpecGenerator *rapid.Generator[GlobalSchemaOperatorSpec]
 
 // GlobalSchemaOperatorSpecGenerator returns a generator of GlobalSchemaOperatorSpec instances for property testing.
-func GlobalSchemaOperatorSpecGenerator() gopter.Gen {
+func GlobalSchemaOperatorSpecGenerator() *rapid.Generator[GlobalSchemaOperatorSpec] {
 	if globalSchemaOperatorSpecGenerator != nil {
 		return globalSchemaOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	globalSchemaOperatorSpecGenerator = gen.Struct(reflect.TypeOf(GlobalSchemaOperatorSpec{}), generators)
+	globalSchemaOperatorSpecGenerator = rapid.Just(GlobalSchemaOperatorSpec{})
 
 	return globalSchemaOperatorSpecGenerator
 }
 
+// Test_GlobalSchema_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of GlobalSchema_STATUS can be assigned to storage and back losslessly
 func Test_GlobalSchema_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -293,44 +245,34 @@ func Test_GlobalSchema_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from GlobalSchema_STATUS to GlobalSchema_STATUS via AssignProperties_To_GlobalSchema_STATUS & AssignProperties_From_GlobalSchema_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForGlobalSchema_STATUS, GlobalSchema_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := GlobalSchema_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForGlobalSchema_STATUS tests if a specific instance of GlobalSchema_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForGlobalSchema_STATUS(subject GlobalSchema_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.GlobalSchema_STATUS
+		err := copied.AssignProperties_To_GlobalSchema_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.GlobalSchema_STATUS
-	err := copied.AssignProperties_To_GlobalSchema_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual GlobalSchema_STATUS
+		err = actual.AssignProperties_From_GlobalSchema_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual GlobalSchema_STATUS
-	err = actual.AssignProperties_From_GlobalSchema_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_GlobalSchema_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -340,29 +282,23 @@ func Test_GlobalSchema_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GlobalSchema_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGlobalSchema_STATUS, GlobalSchema_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGlobalSchema_STATUS)
 }
 
 // RunJSONSerializationTestForGlobalSchema_STATUS runs a test to see if a specific instance of GlobalSchema_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForGlobalSchema_STATUS(subject GlobalSchema_STATUS) string {
+func RunJSONSerializationTestForGlobalSchema_STATUS(t *rapid.T) {
+	subject := GlobalSchema_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GlobalSchema_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -371,39 +307,38 @@ func RunJSONSerializationTestForGlobalSchema_STATUS(subject GlobalSchema_STATUS)
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GlobalSchema_STATUS instances for property testing - lazily instantiated by
 // GlobalSchema_STATUSGenerator()
-var globalSchema_STATUSGenerator gopter.Gen
+var globalSchema_STATUSGenerator *rapid.Generator[GlobalSchema_STATUS]
 
 // GlobalSchema_STATUSGenerator returns a generator of GlobalSchema_STATUS instances for property testing.
-func GlobalSchema_STATUSGenerator() gopter.Gen {
+func GlobalSchema_STATUSGenerator() *rapid.Generator[GlobalSchema_STATUS] {
 	if globalSchema_STATUSGenerator != nil {
 		return globalSchema_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGlobalSchema_STATUS(generators)
-	globalSchema_STATUSGenerator = gen.Struct(reflect.TypeOf(GlobalSchema_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	schemaType := rapid.Ptr(rapid.SampledFrom([]GlobalSchemaContractProperties_SchemaType_STATUS{GlobalSchemaContractProperties_SchemaType_STATUS_Json, GlobalSchemaContractProperties_SchemaType_STATUS_Xml}), true)
+
+	globalSchema_STATUSGenerator = rapid.Custom(func(t *rapid.T) GlobalSchema_STATUS {
+		var result GlobalSchema_STATUS
+		result.Description = ptrString.Draw(t, "Description")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.ProvisioningState = ptrString.Draw(t, "ProvisioningState")
+		result.SchemaType = schemaType.Draw(t, "SchemaType")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return globalSchema_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForGlobalSchema_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGlobalSchema_STATUS(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.AlphaString())
-	gens["SchemaType"] = gen.PtrOf(gen.OneConstOf(GlobalSchemaContractProperties_SchemaType_STATUS_Json, GlobalSchemaContractProperties_SchemaType_STATUS_Xml))
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_GlobalSchema_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of GlobalSchema_Spec can be assigned to storage and back losslessly
 func Test_GlobalSchema_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -411,44 +346,34 @@ func Test_GlobalSchema_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from GlobalSchema_Spec to GlobalSchema_Spec via AssignProperties_To_GlobalSchema_Spec & AssignProperties_From_GlobalSchema_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForGlobalSchema_Spec, GlobalSchema_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := GlobalSchema_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForGlobalSchema_Spec tests if a specific instance of GlobalSchema_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForGlobalSchema_Spec(subject GlobalSchema_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.GlobalSchema_Spec
+		err := copied.AssignProperties_To_GlobalSchema_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.GlobalSchema_Spec
-	err := copied.AssignProperties_To_GlobalSchema_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual GlobalSchema_Spec
+		err = actual.AssignProperties_From_GlobalSchema_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual GlobalSchema_Spec
-	err = actual.AssignProperties_From_GlobalSchema_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_GlobalSchema_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -458,29 +383,23 @@ func Test_GlobalSchema_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GlobalSchema_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGlobalSchema_Spec, GlobalSchema_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGlobalSchema_Spec)
 }
 
 // RunJSONSerializationTestForGlobalSchema_Spec runs a test to see if a specific instance of GlobalSchema_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForGlobalSchema_Spec(subject GlobalSchema_Spec) string {
+func RunJSONSerializationTestForGlobalSchema_Spec(t *rapid.T) {
+	subject := GlobalSchema_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GlobalSchema_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -489,45 +408,32 @@ func RunJSONSerializationTestForGlobalSchema_Spec(subject GlobalSchema_Spec) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GlobalSchema_Spec instances for property testing - lazily instantiated by GlobalSchema_SpecGenerator()
-var globalSchema_SpecGenerator gopter.Gen
+var globalSchema_SpecGenerator *rapid.Generator[GlobalSchema_Spec]
 
 // GlobalSchema_SpecGenerator returns a generator of GlobalSchema_Spec instances for property testing.
-// We first initialize globalSchema_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func GlobalSchema_SpecGenerator() gopter.Gen {
+func GlobalSchema_SpecGenerator() *rapid.Generator[GlobalSchema_Spec] {
 	if globalSchema_SpecGenerator != nil {
 		return globalSchema_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGlobalSchema_Spec(generators)
-	globalSchema_SpecGenerator = gen.Struct(reflect.TypeOf(GlobalSchema_Spec{}), generators)
+	azureName := rapid.String()
+	description := rapid.Ptr(rapid.String(), true)
+	operatorSpec := rapid.Ptr(GlobalSchemaOperatorSpecGenerator(), true)
+	schemaType := rapid.Ptr(rapid.SampledFrom([]GlobalSchemaContractProperties_SchemaType{GlobalSchemaContractProperties_SchemaType_Json, GlobalSchemaContractProperties_SchemaType_Xml}), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGlobalSchema_Spec(generators)
-	AddRelatedPropertyGeneratorsForGlobalSchema_Spec(generators)
-	globalSchema_SpecGenerator = gen.Struct(reflect.TypeOf(GlobalSchema_Spec{}), generators)
+	globalSchema_SpecGenerator = rapid.Custom(func(t *rapid.T) GlobalSchema_Spec {
+		var result GlobalSchema_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.Description = description.Draw(t, "Description")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.SchemaType = schemaType.Draw(t, "SchemaType")
+		return result
+	})
 
 	return globalSchema_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGlobalSchema_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGlobalSchema_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["SchemaType"] = gen.PtrOf(gen.OneConstOf(GlobalSchemaContractProperties_SchemaType_Json, GlobalSchemaContractProperties_SchemaType_Xml))
-}
-
-// AddRelatedPropertyGeneratorsForGlobalSchema_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGlobalSchema_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(GlobalSchemaOperatorSpecGenerator())
 }

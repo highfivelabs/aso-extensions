@@ -261,6 +261,9 @@ type WorkloadSpace_Spec struct {
 	// doesn't have to be.
 	AzureName string `json:"azureName,omitempty"`
 
+	// Identity: The managed service identities assigned to this resource.
+	Identity *SystemAssignedServiceIdentity `json:"identity,omitempty"`
+
 	// +kubebuilder:validation:Required
 	// Location: The geo-location where the resource lives
 	Location *string `json:"location,omitempty"`
@@ -287,6 +290,16 @@ func (space *WorkloadSpace_Spec) ConvertToARM(resolved genruntime.ConvertToARMRe
 		return nil, nil
 	}
 	result := &arm.WorkloadSpace_Spec{}
+
+	// Set property "Identity":
+	if space.Identity != nil {
+		identity_ARM, err := space.Identity.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		identity := *identity_ARM.(*arm.SystemAssignedServiceIdentity)
+		result.Identity = &identity
+	}
 
 	// Set property "Location":
 	if space.Location != nil {
@@ -321,6 +334,17 @@ func (space *WorkloadSpace_Spec) PopulateFromARM(owner genruntime.ArbitraryOwner
 
 	// Set property "AzureName":
 	space.SetAzureName(genruntime.ExtractKubernetesResourceNameFromARMName(typedInput.Name))
+
+	// Set property "Identity":
+	if typedInput.Identity != nil {
+		var identity1 SystemAssignedServiceIdentity
+		err := identity1.PopulateFromARM(owner, *typedInput.Identity)
+		if err != nil {
+			return err
+		}
+		identity := identity1
+		space.Identity = &identity
+	}
 
 	// Set property "Location":
 	if typedInput.Location != nil {
@@ -404,6 +428,18 @@ func (space *WorkloadSpace_Spec) AssignProperties_From_WorkloadSpace_Spec(source
 	// AzureName
 	space.AzureName = source.AzureName
 
+	// Identity
+	if source.Identity != nil {
+		var identity SystemAssignedServiceIdentity
+		err := identity.AssignProperties_From_SystemAssignedServiceIdentity(source.Identity)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_SystemAssignedServiceIdentity() to populate field Identity")
+		}
+		space.Identity = &identity
+	} else {
+		space.Identity = nil
+	}
+
 	// Location
 	space.Location = genruntime.ClonePointerToString(source.Location)
 
@@ -441,6 +477,18 @@ func (space *WorkloadSpace_Spec) AssignProperties_To_WorkloadSpace_Spec(destinat
 
 	// AzureName
 	destination.AzureName = space.AzureName
+
+	// Identity
+	if space.Identity != nil {
+		var identity storage.SystemAssignedServiceIdentity
+		err := space.Identity.AssignProperties_To_SystemAssignedServiceIdentity(&identity)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_SystemAssignedServiceIdentity() to populate field Identity")
+		}
+		destination.Identity = &identity
+	} else {
+		destination.Identity = nil
+	}
 
 	// Location
 	destination.Location = genruntime.ClonePointerToString(space.Location)
@@ -485,6 +533,18 @@ func (space *WorkloadSpace_Spec) AssignProperties_To_WorkloadSpace_Spec(destinat
 // Initialize_From_WorkloadSpace_STATUS populates our WorkloadSpace_Spec from the provided source WorkloadSpace_STATUS
 func (space *WorkloadSpace_Spec) Initialize_From_WorkloadSpace_STATUS(source *WorkloadSpace_STATUS) error {
 
+	// Identity
+	if source.Identity != nil {
+		var identity SystemAssignedServiceIdentity
+		err := identity.Initialize_From_SystemAssignedServiceIdentity_STATUS(source.Identity)
+		if err != nil {
+			return eris.Wrap(err, "calling Initialize_From_SystemAssignedServiceIdentity_STATUS() to populate field Identity")
+		}
+		space.Identity = &identity
+	} else {
+		space.Identity = nil
+	}
+
 	// Location
 	space.Location = genruntime.ClonePointerToString(source.Location)
 
@@ -511,6 +571,9 @@ type WorkloadSpace_STATUS struct {
 	// Id: Fully qualified resource ID for the resource. E.g.
 	// "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
 	Id *string `json:"id,omitempty"`
+
+	// Identity: The managed service identities assigned to this resource.
+	Identity *SystemAssignedServiceIdentity_STATUS `json:"identity,omitempty"`
 
 	// Location: The geo-location where the resource lives
 	Location *string `json:"location,omitempty"`
@@ -603,6 +666,17 @@ func (space *WorkloadSpace_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwn
 		space.Id = &id
 	}
 
+	// Set property "Identity":
+	if typedInput.Identity != nil {
+		var identity1 SystemAssignedServiceIdentity_STATUS
+		err := identity1.PopulateFromARM(owner, *typedInput.Identity)
+		if err != nil {
+			return err
+		}
+		identity := identity1
+		space.Identity = &identity
+	}
+
 	// Set property "Location":
 	if typedInput.Location != nil {
 		location := *typedInput.Location
@@ -664,6 +738,18 @@ func (space *WorkloadSpace_STATUS) AssignProperties_From_WorkloadSpace_STATUS(so
 	// Id
 	space.Id = genruntime.ClonePointerToString(source.Id)
 
+	// Identity
+	if source.Identity != nil {
+		var identity SystemAssignedServiceIdentity_STATUS
+		err := identity.AssignProperties_From_SystemAssignedServiceIdentity_STATUS(source.Identity)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_SystemAssignedServiceIdentity_STATUS() to populate field Identity")
+		}
+		space.Identity = &identity
+	} else {
+		space.Identity = nil
+	}
+
 	// Location
 	space.Location = genruntime.ClonePointerToString(source.Location)
 
@@ -715,6 +801,18 @@ func (space *WorkloadSpace_STATUS) AssignProperties_To_WorkloadSpace_STATUS(dest
 	// Id
 	destination.Id = genruntime.ClonePointerToString(space.Id)
 
+	// Identity
+	if space.Identity != nil {
+		var identity storage.SystemAssignedServiceIdentity_STATUS
+		err := space.Identity.AssignProperties_To_SystemAssignedServiceIdentity_STATUS(&identity)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_SystemAssignedServiceIdentity_STATUS() to populate field Identity")
+		}
+		destination.Identity = &identity
+	} else {
+		destination.Identity = nil
+	}
+
 	// Location
 	destination.Location = genruntime.ClonePointerToString(space.Location)
 
@@ -750,6 +848,215 @@ func (space *WorkloadSpace_STATUS) AssignProperties_To_WorkloadSpace_STATUS(dest
 
 	// Type
 	destination.Type = genruntime.ClonePointerToString(space.Type)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Managed service identity (either system assigned, or none)
+type SystemAssignedServiceIdentity struct {
+	// +kubebuilder:validation:Required
+	// Type: Type of managed service identity (either system assigned, or none).
+	Type *SystemAssignedServiceIdentityType `json:"type,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &SystemAssignedServiceIdentity{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (identity *SystemAssignedServiceIdentity) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if identity == nil {
+		return nil, nil
+	}
+	result := &arm.SystemAssignedServiceIdentity{}
+
+	// Set property "Type":
+	if identity.Type != nil {
+		var temp string
+		temp = string(*identity.Type)
+		typeVar := arm.SystemAssignedServiceIdentityType(temp)
+		result.Type = &typeVar
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (identity *SystemAssignedServiceIdentity) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.SystemAssignedServiceIdentity{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (identity *SystemAssignedServiceIdentity) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.SystemAssignedServiceIdentity)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.SystemAssignedServiceIdentity, got %T", armInput)
+	}
+
+	// Set property "Type":
+	if typedInput.Type != nil {
+		var temp string
+		temp = string(*typedInput.Type)
+		typeVar := SystemAssignedServiceIdentityType(temp)
+		identity.Type = &typeVar
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_SystemAssignedServiceIdentity populates our SystemAssignedServiceIdentity from the provided source SystemAssignedServiceIdentity
+func (identity *SystemAssignedServiceIdentity) AssignProperties_From_SystemAssignedServiceIdentity(source *storage.SystemAssignedServiceIdentity) error {
+
+	// Type
+	if source.Type != nil {
+		typeVar := *source.Type
+		typeTemp := genruntime.ToEnum(typeVar, systemAssignedServiceIdentityType_Values)
+		identity.Type = &typeTemp
+	} else {
+		identity.Type = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_SystemAssignedServiceIdentity populates the provided destination SystemAssignedServiceIdentity from our SystemAssignedServiceIdentity
+func (identity *SystemAssignedServiceIdentity) AssignProperties_To_SystemAssignedServiceIdentity(destination *storage.SystemAssignedServiceIdentity) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Type
+	if identity.Type != nil {
+		typeVar := string(*identity.Type)
+		destination.Type = &typeVar
+	} else {
+		destination.Type = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_SystemAssignedServiceIdentity_STATUS populates our SystemAssignedServiceIdentity from the provided source SystemAssignedServiceIdentity_STATUS
+func (identity *SystemAssignedServiceIdentity) Initialize_From_SystemAssignedServiceIdentity_STATUS(source *SystemAssignedServiceIdentity_STATUS) error {
+
+	// Type
+	if source.Type != nil {
+		typeVar := genruntime.ToEnum(string(*source.Type), systemAssignedServiceIdentityType_Values)
+		identity.Type = &typeVar
+	} else {
+		identity.Type = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Managed service identity (either system assigned, or none)
+type SystemAssignedServiceIdentity_STATUS struct {
+	// PrincipalId: The service principal ID of the system assigned identity. This property will only be provided for a system
+	// assigned identity.
+	PrincipalId *string `json:"principalId,omitempty"`
+
+	// TenantId: The tenant ID of the system assigned identity. This property will only be provided for a system assigned
+	// identity.
+	TenantId *string `json:"tenantId,omitempty"`
+
+	// Type: Type of managed service identity (either system assigned, or none).
+	Type *SystemAssignedServiceIdentityType_STATUS `json:"type,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &SystemAssignedServiceIdentity_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (identity *SystemAssignedServiceIdentity_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.SystemAssignedServiceIdentity_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (identity *SystemAssignedServiceIdentity_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.SystemAssignedServiceIdentity_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.SystemAssignedServiceIdentity_STATUS, got %T", armInput)
+	}
+
+	// Set property "PrincipalId":
+	if typedInput.PrincipalId != nil {
+		principalId := *typedInput.PrincipalId
+		identity.PrincipalId = &principalId
+	}
+
+	// Set property "TenantId":
+	if typedInput.TenantId != nil {
+		tenantId := *typedInput.TenantId
+		identity.TenantId = &tenantId
+	}
+
+	// Set property "Type":
+	if typedInput.Type != nil {
+		var temp string
+		temp = string(*typedInput.Type)
+		typeVar := SystemAssignedServiceIdentityType_STATUS(temp)
+		identity.Type = &typeVar
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_SystemAssignedServiceIdentity_STATUS populates our SystemAssignedServiceIdentity_STATUS from the provided source SystemAssignedServiceIdentity_STATUS
+func (identity *SystemAssignedServiceIdentity_STATUS) AssignProperties_From_SystemAssignedServiceIdentity_STATUS(source *storage.SystemAssignedServiceIdentity_STATUS) error {
+
+	// PrincipalId
+	identity.PrincipalId = genruntime.ClonePointerToString(source.PrincipalId)
+
+	// TenantId
+	identity.TenantId = genruntime.ClonePointerToString(source.TenantId)
+
+	// Type
+	if source.Type != nil {
+		typeVar := *source.Type
+		typeTemp := genruntime.ToEnum(typeVar, systemAssignedServiceIdentityType_STATUS_Values)
+		identity.Type = &typeTemp
+	} else {
+		identity.Type = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_SystemAssignedServiceIdentity_STATUS populates the provided destination SystemAssignedServiceIdentity_STATUS from our SystemAssignedServiceIdentity_STATUS
+func (identity *SystemAssignedServiceIdentity_STATUS) AssignProperties_To_SystemAssignedServiceIdentity_STATUS(destination *storage.SystemAssignedServiceIdentity_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// PrincipalId
+	destination.PrincipalId = genruntime.ClonePointerToString(identity.PrincipalId)
+
+	// TenantId
+	destination.TenantId = genruntime.ClonePointerToString(identity.TenantId)
+
+	// Type
+	if identity.Type != nil {
+		typeVar := string(*identity.Type)
+		destination.Type = &typeVar
+	} else {
+		destination.Type = nil
+	}
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
@@ -1020,8 +1327,14 @@ func (operator *WorkloadSpaceOperatorSpec) AssignProperties_To_WorkloadSpaceOper
 
 // Properties of a workload space.
 type WorkloadSpaceProperties_STATUS struct {
+	// OperationStatus: Aggregate status across children and dependencies.
+	OperationStatus *AggregateOperationStatus_STATUS `json:"operationStatus,omitempty"`
+
 	// ProvisioningState: The provisioning state of the workload space.
 	ProvisioningState *ProvisioningState_STATUS `json:"provisioningState,omitempty"`
+
+	// State: The readiness of the composed runtime environment.
+	State *WorkloadSpaceState_STATUS `json:"state,omitempty"`
 }
 
 var _ genruntime.FromARMConverter = &WorkloadSpaceProperties_STATUS{}
@@ -1038,12 +1351,31 @@ func (properties *WorkloadSpaceProperties_STATUS) PopulateFromARM(owner genrunti
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.WorkloadSpaceProperties_STATUS, got %T", armInput)
 	}
 
+	// Set property "OperationStatus":
+	if typedInput.OperationStatus != nil {
+		var operationStatus1 AggregateOperationStatus_STATUS
+		err := operationStatus1.PopulateFromARM(owner, *typedInput.OperationStatus)
+		if err != nil {
+			return err
+		}
+		operationStatus := operationStatus1
+		properties.OperationStatus = &operationStatus
+	}
+
 	// Set property "ProvisioningState":
 	if typedInput.ProvisioningState != nil {
 		var temp string
 		temp = string(*typedInput.ProvisioningState)
 		provisioningState := ProvisioningState_STATUS(temp)
 		properties.ProvisioningState = &provisioningState
+	}
+
+	// Set property "State":
+	if typedInput.State != nil {
+		var temp string
+		temp = string(*typedInput.State)
+		state := WorkloadSpaceState_STATUS(temp)
+		properties.State = &state
 	}
 
 	// No error
@@ -1053,6 +1385,18 @@ func (properties *WorkloadSpaceProperties_STATUS) PopulateFromARM(owner genrunti
 // AssignProperties_From_WorkloadSpaceProperties_STATUS populates our WorkloadSpaceProperties_STATUS from the provided source WorkloadSpaceProperties_STATUS
 func (properties *WorkloadSpaceProperties_STATUS) AssignProperties_From_WorkloadSpaceProperties_STATUS(source *storage.WorkloadSpaceProperties_STATUS) error {
 
+	// OperationStatus
+	if source.OperationStatus != nil {
+		var operationStatus AggregateOperationStatus_STATUS
+		err := operationStatus.AssignProperties_From_AggregateOperationStatus_STATUS(source.OperationStatus)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_AggregateOperationStatus_STATUS() to populate field OperationStatus")
+		}
+		properties.OperationStatus = &operationStatus
+	} else {
+		properties.OperationStatus = nil
+	}
+
 	// ProvisioningState
 	if source.ProvisioningState != nil {
 		provisioningState := *source.ProvisioningState
@@ -1060,6 +1404,15 @@ func (properties *WorkloadSpaceProperties_STATUS) AssignProperties_From_Workload
 		properties.ProvisioningState = &provisioningStateTemp
 	} else {
 		properties.ProvisioningState = nil
+	}
+
+	// State
+	if source.State != nil {
+		state := *source.State
+		stateTemp := genruntime.ToEnum(state, workloadSpaceState_STATUS_Values)
+		properties.State = &stateTemp
+	} else {
+		properties.State = nil
 	}
 
 	// No error
@@ -1071,12 +1424,235 @@ func (properties *WorkloadSpaceProperties_STATUS) AssignProperties_To_WorkloadSp
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
 
+	// OperationStatus
+	if properties.OperationStatus != nil {
+		var operationStatus storage.AggregateOperationStatus_STATUS
+		err := properties.OperationStatus.AssignProperties_To_AggregateOperationStatus_STATUS(&operationStatus)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_AggregateOperationStatus_STATUS() to populate field OperationStatus")
+		}
+		destination.OperationStatus = &operationStatus
+	} else {
+		destination.OperationStatus = nil
+	}
+
 	// ProvisioningState
 	if properties.ProvisioningState != nil {
 		provisioningState := string(*properties.ProvisioningState)
 		destination.ProvisioningState = &provisioningState
 	} else {
 		destination.ProvisioningState = nil
+	}
+
+	// State
+	if properties.State != nil {
+		state := string(*properties.State)
+		destination.State = &state
+	} else {
+		destination.State = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Aggregate status across workload-space dependencies.
+type AggregateOperationStatus_STATUS struct {
+	// Capabilities: Dependency status for each capability, identified by its resource name.
+	Capabilities []CapabilityDependencyStatus_STATUS `json:"capabilities,omitempty"`
+
+	// KubernetesBinding: The summarized status of Kubernetes runtime bindings.
+	KubernetesBinding *DependencyStatus_STATUS `json:"kubernetesBinding,omitempty"`
+
+	// RuntimeLink: The summarized status of runtime links.
+	RuntimeLink *DependencyStatus_STATUS `json:"runtimeLink,omitempty"`
+
+	// ServerlessBinding: The summarized status of serverless container runtime bindings.
+	ServerlessBinding *DependencyStatus_STATUS `json:"serverlessBinding,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &AggregateOperationStatus_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (status *AggregateOperationStatus_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.AggregateOperationStatus_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (status *AggregateOperationStatus_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.AggregateOperationStatus_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.AggregateOperationStatus_STATUS, got %T", armInput)
+	}
+
+	// Set property "Capabilities":
+	for _, item := range typedInput.Capabilities {
+		var item1 CapabilityDependencyStatus_STATUS
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		status.Capabilities = append(status.Capabilities, item1)
+	}
+
+	// Set property "KubernetesBinding":
+	if typedInput.KubernetesBinding != nil {
+		var kubernetesBinding1 DependencyStatus_STATUS
+		err := kubernetesBinding1.PopulateFromARM(owner, *typedInput.KubernetesBinding)
+		if err != nil {
+			return err
+		}
+		kubernetesBinding := kubernetesBinding1
+		status.KubernetesBinding = &kubernetesBinding
+	}
+
+	// Set property "RuntimeLink":
+	if typedInput.RuntimeLink != nil {
+		var runtimeLink1 DependencyStatus_STATUS
+		err := runtimeLink1.PopulateFromARM(owner, *typedInput.RuntimeLink)
+		if err != nil {
+			return err
+		}
+		runtimeLink := runtimeLink1
+		status.RuntimeLink = &runtimeLink
+	}
+
+	// Set property "ServerlessBinding":
+	if typedInput.ServerlessBinding != nil {
+		var serverlessBinding1 DependencyStatus_STATUS
+		err := serverlessBinding1.PopulateFromARM(owner, *typedInput.ServerlessBinding)
+		if err != nil {
+			return err
+		}
+		serverlessBinding := serverlessBinding1
+		status.ServerlessBinding = &serverlessBinding
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_AggregateOperationStatus_STATUS populates our AggregateOperationStatus_STATUS from the provided source AggregateOperationStatus_STATUS
+func (status *AggregateOperationStatus_STATUS) AssignProperties_From_AggregateOperationStatus_STATUS(source *storage.AggregateOperationStatus_STATUS) error {
+
+	// Capabilities
+	if source.Capabilities != nil {
+		capabilityList := make([]CapabilityDependencyStatus_STATUS, len(source.Capabilities))
+		for capabilityIndex, capabilityItem := range source.Capabilities {
+			var capability CapabilityDependencyStatus_STATUS
+			err := capability.AssignProperties_From_CapabilityDependencyStatus_STATUS(&capabilityItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_CapabilityDependencyStatus_STATUS() to populate field Capabilities")
+			}
+			capabilityList[capabilityIndex] = capability
+		}
+		status.Capabilities = capabilityList
+	} else {
+		status.Capabilities = nil
+	}
+
+	// KubernetesBinding
+	if source.KubernetesBinding != nil {
+		var kubernetesBinding DependencyStatus_STATUS
+		err := kubernetesBinding.AssignProperties_From_DependencyStatus_STATUS(source.KubernetesBinding)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_DependencyStatus_STATUS() to populate field KubernetesBinding")
+		}
+		status.KubernetesBinding = &kubernetesBinding
+	} else {
+		status.KubernetesBinding = nil
+	}
+
+	// RuntimeLink
+	if source.RuntimeLink != nil {
+		var runtimeLink DependencyStatus_STATUS
+		err := runtimeLink.AssignProperties_From_DependencyStatus_STATUS(source.RuntimeLink)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_DependencyStatus_STATUS() to populate field RuntimeLink")
+		}
+		status.RuntimeLink = &runtimeLink
+	} else {
+		status.RuntimeLink = nil
+	}
+
+	// ServerlessBinding
+	if source.ServerlessBinding != nil {
+		var serverlessBinding DependencyStatus_STATUS
+		err := serverlessBinding.AssignProperties_From_DependencyStatus_STATUS(source.ServerlessBinding)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_From_DependencyStatus_STATUS() to populate field ServerlessBinding")
+		}
+		status.ServerlessBinding = &serverlessBinding
+	} else {
+		status.ServerlessBinding = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_AggregateOperationStatus_STATUS populates the provided destination AggregateOperationStatus_STATUS from our AggregateOperationStatus_STATUS
+func (status *AggregateOperationStatus_STATUS) AssignProperties_To_AggregateOperationStatus_STATUS(destination *storage.AggregateOperationStatus_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Capabilities
+	if status.Capabilities != nil {
+		capabilityList := make([]storage.CapabilityDependencyStatus_STATUS, len(status.Capabilities))
+		for capabilityIndex, capabilityItem := range status.Capabilities {
+			var capability storage.CapabilityDependencyStatus_STATUS
+			err := capabilityItem.AssignProperties_To_CapabilityDependencyStatus_STATUS(&capability)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_CapabilityDependencyStatus_STATUS() to populate field Capabilities")
+			}
+			capabilityList[capabilityIndex] = capability
+		}
+		destination.Capabilities = capabilityList
+	} else {
+		destination.Capabilities = nil
+	}
+
+	// KubernetesBinding
+	if status.KubernetesBinding != nil {
+		var kubernetesBinding storage.DependencyStatus_STATUS
+		err := status.KubernetesBinding.AssignProperties_To_DependencyStatus_STATUS(&kubernetesBinding)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_DependencyStatus_STATUS() to populate field KubernetesBinding")
+		}
+		destination.KubernetesBinding = &kubernetesBinding
+	} else {
+		destination.KubernetesBinding = nil
+	}
+
+	// RuntimeLink
+	if status.RuntimeLink != nil {
+		var runtimeLink storage.DependencyStatus_STATUS
+		err := status.RuntimeLink.AssignProperties_To_DependencyStatus_STATUS(&runtimeLink)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_DependencyStatus_STATUS() to populate field RuntimeLink")
+		}
+		destination.RuntimeLink = &runtimeLink
+	} else {
+		destination.RuntimeLink = nil
+	}
+
+	// ServerlessBinding
+	if status.ServerlessBinding != nil {
+		var serverlessBinding storage.DependencyStatus_STATUS
+		err := status.ServerlessBinding.AssignProperties_To_DependencyStatus_STATUS(&serverlessBinding)
+		if err != nil {
+			return eris.Wrap(err, "calling AssignProperties_To_DependencyStatus_STATUS() to populate field ServerlessBinding")
+		}
+		destination.ServerlessBinding = &serverlessBinding
+	} else {
+		destination.ServerlessBinding = nil
 	}
 
 	// Update the property bag
@@ -1114,6 +1690,35 @@ var provisioningState_STATUS_Values = map[string]ProvisioningState_STATUS{
 	"updating":     ProvisioningState_STATUS_Updating,
 }
 
+// Type of managed service identity (either system assigned, or none).
+// +kubebuilder:validation:Enum={"None","SystemAssigned"}
+type SystemAssignedServiceIdentityType string
+
+const (
+	SystemAssignedServiceIdentityType_None           = SystemAssignedServiceIdentityType("None")
+	SystemAssignedServiceIdentityType_SystemAssigned = SystemAssignedServiceIdentityType("SystemAssigned")
+)
+
+// Mapping from string to SystemAssignedServiceIdentityType
+var systemAssignedServiceIdentityType_Values = map[string]SystemAssignedServiceIdentityType{
+	"none":           SystemAssignedServiceIdentityType_None,
+	"systemassigned": SystemAssignedServiceIdentityType_SystemAssigned,
+}
+
+// Type of managed service identity (either system assigned, or none).
+type SystemAssignedServiceIdentityType_STATUS string
+
+const (
+	SystemAssignedServiceIdentityType_STATUS_None           = SystemAssignedServiceIdentityType_STATUS("None")
+	SystemAssignedServiceIdentityType_STATUS_SystemAssigned = SystemAssignedServiceIdentityType_STATUS("SystemAssigned")
+)
+
+// Mapping from string to SystemAssignedServiceIdentityType_STATUS
+var systemAssignedServiceIdentityType_STATUS_Values = map[string]SystemAssignedServiceIdentityType_STATUS{
+	"none":           SystemAssignedServiceIdentityType_STATUS_None,
+	"systemassigned": SystemAssignedServiceIdentityType_STATUS_SystemAssigned,
+}
+
 type SystemData_CreatedByType_STATUS string
 
 const (
@@ -1146,6 +1751,248 @@ var systemData_LastModifiedByType_STATUS_Values = map[string]SystemData_LastModi
 	"key":             SystemData_LastModifiedByType_STATUS_Key,
 	"managedidentity": SystemData_LastModifiedByType_STATUS_ManagedIdentity,
 	"user":            SystemData_LastModifiedByType_STATUS_User,
+}
+
+// The customer-visible readiness of a workload space.
+type WorkloadSpaceState_STATUS string
+
+const (
+	WorkloadSpaceState_STATUS_Deleting             = WorkloadSpaceState_STATUS("Deleting")
+	WorkloadSpaceState_STATUS_Failed               = WorkloadSpaceState_STATUS("Failed")
+	WorkloadSpaceState_STATUS_PendingConfiguration = WorkloadSpaceState_STATUS("PendingConfiguration")
+	WorkloadSpaceState_STATUS_Ready                = WorkloadSpaceState_STATUS("Ready")
+)
+
+// Mapping from string to WorkloadSpaceState_STATUS
+var workloadSpaceState_STATUS_Values = map[string]WorkloadSpaceState_STATUS{
+	"deleting":             WorkloadSpaceState_STATUS_Deleting,
+	"failed":               WorkloadSpaceState_STATUS_Failed,
+	"pendingconfiguration": WorkloadSpaceState_STATUS_PendingConfiguration,
+	"ready":                WorkloadSpaceState_STATUS_Ready,
+}
+
+// The status of an individual capability within a workload space.
+type CapabilityDependencyStatus_STATUS struct {
+	// Message: Actionable detail when the dependency is not ready.
+	Message *string `json:"message,omitempty"`
+
+	// Name: The capability resource name.
+	Name *string `json:"name,omitempty"`
+
+	// State: The current dependency state.
+	State *DependencyState_STATUS `json:"state,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &CapabilityDependencyStatus_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (status *CapabilityDependencyStatus_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.CapabilityDependencyStatus_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (status *CapabilityDependencyStatus_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.CapabilityDependencyStatus_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.CapabilityDependencyStatus_STATUS, got %T", armInput)
+	}
+
+	// Set property "Message":
+	if typedInput.Message != nil {
+		message := *typedInput.Message
+		status.Message = &message
+	}
+
+	// Set property "Name":
+	if typedInput.Name != nil {
+		name := *typedInput.Name
+		status.Name = &name
+	}
+
+	// Set property "State":
+	if typedInput.State != nil {
+		var temp string
+		temp = string(*typedInput.State)
+		state := DependencyState_STATUS(temp)
+		status.State = &state
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_CapabilityDependencyStatus_STATUS populates our CapabilityDependencyStatus_STATUS from the provided source CapabilityDependencyStatus_STATUS
+func (status *CapabilityDependencyStatus_STATUS) AssignProperties_From_CapabilityDependencyStatus_STATUS(source *storage.CapabilityDependencyStatus_STATUS) error {
+
+	// Message
+	status.Message = genruntime.ClonePointerToString(source.Message)
+
+	// Name
+	status.Name = genruntime.ClonePointerToString(source.Name)
+
+	// State
+	if source.State != nil {
+		state := *source.State
+		stateTemp := genruntime.ToEnum(state, dependencyState_STATUS_Values)
+		status.State = &stateTemp
+	} else {
+		status.State = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_CapabilityDependencyStatus_STATUS populates the provided destination CapabilityDependencyStatus_STATUS from our CapabilityDependencyStatus_STATUS
+func (status *CapabilityDependencyStatus_STATUS) AssignProperties_To_CapabilityDependencyStatus_STATUS(destination *storage.CapabilityDependencyStatus_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Message
+	destination.Message = genruntime.ClonePointerToString(status.Message)
+
+	// Name
+	destination.Name = genruntime.ClonePointerToString(status.Name)
+
+	// State
+	if status.State != nil {
+		state := string(*status.State)
+		destination.State = &state
+	} else {
+		destination.State = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// The provisioning and readiness status of a workload-space dependency.
+type DependencyStatus_STATUS struct {
+	// Message: Actionable detail when the dependency is not ready.
+	Message *string `json:"message,omitempty"`
+
+	// ProviderResourceId: The provider resource realizing the dependency.
+	ProviderResourceId *string `json:"providerResourceId,omitempty"`
+
+	// State: The current dependency state.
+	State *DependencyState_STATUS `json:"state,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &DependencyStatus_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (status *DependencyStatus_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.DependencyStatus_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (status *DependencyStatus_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.DependencyStatus_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.DependencyStatus_STATUS, got %T", armInput)
+	}
+
+	// Set property "Message":
+	if typedInput.Message != nil {
+		message := *typedInput.Message
+		status.Message = &message
+	}
+
+	// Set property "ProviderResourceId":
+	if typedInput.ProviderResourceId != nil {
+		providerResourceId := *typedInput.ProviderResourceId
+		status.ProviderResourceId = &providerResourceId
+	}
+
+	// Set property "State":
+	if typedInput.State != nil {
+		var temp string
+		temp = string(*typedInput.State)
+		state := DependencyState_STATUS(temp)
+		status.State = &state
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_DependencyStatus_STATUS populates our DependencyStatus_STATUS from the provided source DependencyStatus_STATUS
+func (status *DependencyStatus_STATUS) AssignProperties_From_DependencyStatus_STATUS(source *storage.DependencyStatus_STATUS) error {
+
+	// Message
+	status.Message = genruntime.ClonePointerToString(source.Message)
+
+	// ProviderResourceId
+	status.ProviderResourceId = genruntime.ClonePointerToString(source.ProviderResourceId)
+
+	// State
+	if source.State != nil {
+		state := *source.State
+		stateTemp := genruntime.ToEnum(state, dependencyState_STATUS_Values)
+		status.State = &stateTemp
+	} else {
+		status.State = nil
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_DependencyStatus_STATUS populates the provided destination DependencyStatus_STATUS from our DependencyStatus_STATUS
+func (status *DependencyStatus_STATUS) AssignProperties_To_DependencyStatus_STATUS(destination *storage.DependencyStatus_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Message
+	destination.Message = genruntime.ClonePointerToString(status.Message)
+
+	// ProviderResourceId
+	destination.ProviderResourceId = genruntime.ClonePointerToString(status.ProviderResourceId)
+
+	// State
+	if status.State != nil {
+		state := string(*status.State)
+		destination.State = &state
+	} else {
+		destination.State = nil
+	}
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// The state of a dependency involved in composing a workload space.
+type DependencyState_STATUS string
+
+const (
+	DependencyState_STATUS_Failed       = DependencyState_STATUS("Failed")
+	DependencyState_STATUS_InProgress   = DependencyState_STATUS("InProgress")
+	DependencyState_STATUS_NotRequested = DependencyState_STATUS("NotRequested")
+	DependencyState_STATUS_Pending      = DependencyState_STATUS("Pending")
+	DependencyState_STATUS_Succeeded    = DependencyState_STATUS("Succeeded")
+)
+
+// Mapping from string to DependencyState_STATUS
+var dependencyState_STATUS_Values = map[string]DependencyState_STATUS{
+	"failed":       DependencyState_STATUS_Failed,
+	"inprogress":   DependencyState_STATUS_InProgress,
+	"notrequested": DependencyState_STATUS_NotRequested,
+	"pending":      DependencyState_STATUS_Pending,
+	"succeeded":    DependencyState_STATUS_Succeeded,
 }
 
 func init() {

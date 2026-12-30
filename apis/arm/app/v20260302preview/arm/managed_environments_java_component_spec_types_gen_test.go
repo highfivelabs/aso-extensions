@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_JavaComponentConfigurationProperty_WhenSerializedToJson_DeserializesAs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of JavaComponentConfigurationProperty via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForJavaComponentConfigurationProperty, JavaComponentConfigurationPropertyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForJavaComponentConfigurationProperty)
 }
 
 // RunJSONSerializationTestForJavaComponentConfigurationProperty runs a test to see if a specific instance of JavaComponentConfigurationProperty round trips to JSON and back losslessly
-func RunJSONSerializationTestForJavaComponentConfigurationProperty(subject JavaComponentConfigurationProperty) string {
+func RunJSONSerializationTestForJavaComponentConfigurationProperty(t *rapid.T) {
+	subject := JavaComponentConfigurationPropertyGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual JavaComponentConfigurationProperty
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,33 +45,30 @@ func RunJSONSerializationTestForJavaComponentConfigurationProperty(subject JavaC
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of JavaComponentConfigurationProperty instances for property testing - lazily instantiated by
 // JavaComponentConfigurationPropertyGenerator()
-var javaComponentConfigurationPropertyGenerator gopter.Gen
+var javaComponentConfigurationPropertyGenerator *rapid.Generator[JavaComponentConfigurationProperty]
 
 // JavaComponentConfigurationPropertyGenerator returns a generator of JavaComponentConfigurationProperty instances for property testing.
-func JavaComponentConfigurationPropertyGenerator() gopter.Gen {
+func JavaComponentConfigurationPropertyGenerator() *rapid.Generator[JavaComponentConfigurationProperty] {
 	if javaComponentConfigurationPropertyGenerator != nil {
 		return javaComponentConfigurationPropertyGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForJavaComponentConfigurationProperty(generators)
-	javaComponentConfigurationPropertyGenerator = gen.Struct(reflect.TypeOf(JavaComponentConfigurationProperty{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	javaComponentConfigurationPropertyGenerator = rapid.Custom(func(t *rapid.T) JavaComponentConfigurationProperty {
+		var result JavaComponentConfigurationProperty
+		result.PropertyName = ptrString.Draw(t, "PropertyName")
+		result.Value = ptrString.Draw(t, "Value")
+		return result
+	})
 
 	return javaComponentConfigurationPropertyGenerator
-}
-
-// AddIndependentPropertyGeneratorsForJavaComponentConfigurationProperty is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForJavaComponentConfigurationProperty(gens map[string]gopter.Gen) {
-	gens["PropertyName"] = gen.PtrOf(gen.AlphaString())
-	gens["Value"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_JavaComponentProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -91,29 +78,23 @@ func Test_JavaComponentProperties_WhenSerializedToJson_DeserializesAsEqual(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of JavaComponentProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForJavaComponentProperties, JavaComponentPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForJavaComponentProperties)
 }
 
 // RunJSONSerializationTestForJavaComponentProperties runs a test to see if a specific instance of JavaComponentProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForJavaComponentProperties(subject JavaComponentProperties) string {
+func RunJSONSerializationTestForJavaComponentProperties(t *rapid.T) {
+	subject := JavaComponentPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual JavaComponentProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -122,53 +103,65 @@ func RunJSONSerializationTestForJavaComponentProperties(subject JavaComponentPro
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of JavaComponentProperties instances for property testing - lazily instantiated by
 // JavaComponentPropertiesGenerator()
-var javaComponentPropertiesGenerator gopter.Gen
+var javaComponentPropertiesGenerator *rapid.Generator[JavaComponentProperties]
 
 // JavaComponentPropertiesGenerator returns a generator of JavaComponentProperties instances for property testing.
-func JavaComponentPropertiesGenerator() gopter.Gen {
+func JavaComponentPropertiesGenerator() *rapid.Generator[JavaComponentProperties] {
 	if javaComponentPropertiesGenerator != nil {
 		return javaComponentPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForJavaComponentProperties(generators)
-
 	// handle OneOf by choosing only one field to instantiate
-	var gens []gopter.Gen
-	for propName, propGen := range generators {
-		props := map[string]gopter.Gen{propName: propGen}
-		gens = append(gens, gen.Struct(reflect.TypeOf(JavaComponentProperties{}), props))
-	}
-	javaComponentPropertiesGenerator = gen.OneGenOf(gens...)
+	var gens []*rapid.Generator[JavaComponentProperties]
+	gens = append(gens, rapid.Custom(func(t *rapid.T) JavaComponentProperties {
+		var result JavaComponentProperties
+		result.Nacos = rapid.Map(NacosComponentGenerator(), func(it NacosComponent) *NacosComponent {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "Nacos")
+		return result
+	}))
+	gens = append(gens, rapid.Custom(func(t *rapid.T) JavaComponentProperties {
+		var result JavaComponentProperties
+		result.SpringBootAdmin = rapid.Map(SpringBootAdminComponentGenerator(), func(it SpringBootAdminComponent) *SpringBootAdminComponent {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "SpringBootAdmin")
+		return result
+	}))
+	gens = append(gens, rapid.Custom(func(t *rapid.T) JavaComponentProperties {
+		var result JavaComponentProperties
+		result.SpringCloudConfig = rapid.Map(SpringCloudConfigComponentGenerator(), func(it SpringCloudConfigComponent) *SpringCloudConfigComponent {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "SpringCloudConfig")
+		return result
+	}))
+	gens = append(gens, rapid.Custom(func(t *rapid.T) JavaComponentProperties {
+		var result JavaComponentProperties
+		result.SpringCloudEureka = rapid.Map(SpringCloudEurekaComponentGenerator(), func(it SpringCloudEurekaComponent) *SpringCloudEurekaComponent {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "SpringCloudEureka")
+		return result
+	}))
+	gens = append(gens, rapid.Custom(func(t *rapid.T) JavaComponentProperties {
+		var result JavaComponentProperties
+		result.SpringCloudGateway = rapid.Map(SpringCloudGatewayComponentGenerator(), func(it SpringCloudGatewayComponent) *SpringCloudGatewayComponent {
+			return &it
+		}). // generate one case for OneOf type
+			Draw(t, "SpringCloudGateway")
+		return result
+	}))
+	javaComponentPropertiesGenerator = rapid.OneOf(gens...)
 
 	return javaComponentPropertiesGenerator
-}
-
-// AddRelatedPropertyGeneratorsForJavaComponentProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForJavaComponentProperties(gens map[string]gopter.Gen) {
-	gens["Nacos"] = NacosComponentGenerator().Map(func(it NacosComponent) *NacosComponent {
-		return &it
-	}) // generate one case for OneOf type
-	gens["SpringBootAdmin"] = SpringBootAdminComponentGenerator().Map(func(it SpringBootAdminComponent) *SpringBootAdminComponent {
-		return &it
-	}) // generate one case for OneOf type
-	gens["SpringCloudConfig"] = SpringCloudConfigComponentGenerator().Map(func(it SpringCloudConfigComponent) *SpringCloudConfigComponent {
-		return &it
-	}) // generate one case for OneOf type
-	gens["SpringCloudEureka"] = SpringCloudEurekaComponentGenerator().Map(func(it SpringCloudEurekaComponent) *SpringCloudEurekaComponent {
-		return &it
-	}) // generate one case for OneOf type
-	gens["SpringCloudGateway"] = SpringCloudGatewayComponentGenerator().Map(func(it SpringCloudGatewayComponent) *SpringCloudGatewayComponent {
-		return &it
-	}) // generate one case for OneOf type
 }
 
 func Test_JavaComponentPropertiesScale_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -178,29 +171,23 @@ func Test_JavaComponentPropertiesScale_WhenSerializedToJson_DeserializesAsEqual(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of JavaComponentPropertiesScale via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForJavaComponentPropertiesScale, JavaComponentPropertiesScaleGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForJavaComponentPropertiesScale)
 }
 
 // RunJSONSerializationTestForJavaComponentPropertiesScale runs a test to see if a specific instance of JavaComponentPropertiesScale round trips to JSON and back losslessly
-func RunJSONSerializationTestForJavaComponentPropertiesScale(subject JavaComponentPropertiesScale) string {
+func RunJSONSerializationTestForJavaComponentPropertiesScale(t *rapid.T) {
+	subject := JavaComponentPropertiesScaleGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual JavaComponentPropertiesScale
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -209,33 +196,30 @@ func RunJSONSerializationTestForJavaComponentPropertiesScale(subject JavaCompone
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of JavaComponentPropertiesScale instances for property testing - lazily instantiated by
 // JavaComponentPropertiesScaleGenerator()
-var javaComponentPropertiesScaleGenerator gopter.Gen
+var javaComponentPropertiesScaleGenerator *rapid.Generator[JavaComponentPropertiesScale]
 
 // JavaComponentPropertiesScaleGenerator returns a generator of JavaComponentPropertiesScale instances for property testing.
-func JavaComponentPropertiesScaleGenerator() gopter.Gen {
+func JavaComponentPropertiesScaleGenerator() *rapid.Generator[JavaComponentPropertiesScale] {
 	if javaComponentPropertiesScaleGenerator != nil {
 		return javaComponentPropertiesScaleGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForJavaComponentPropertiesScale(generators)
-	javaComponentPropertiesScaleGenerator = gen.Struct(reflect.TypeOf(JavaComponentPropertiesScale{}), generators)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+
+	javaComponentPropertiesScaleGenerator = rapid.Custom(func(t *rapid.T) JavaComponentPropertiesScale {
+		var result JavaComponentPropertiesScale
+		result.MaxReplicas = ptrInt.Draw(t, "MaxReplicas")
+		result.MinReplicas = ptrInt.Draw(t, "MinReplicas")
+		return result
+	})
 
 	return javaComponentPropertiesScaleGenerator
-}
-
-// AddIndependentPropertyGeneratorsForJavaComponentPropertiesScale is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForJavaComponentPropertiesScale(gens map[string]gopter.Gen) {
-	gens["MaxReplicas"] = gen.PtrOf(gen.Int())
-	gens["MinReplicas"] = gen.PtrOf(gen.Int())
 }
 
 func Test_JavaComponentServiceBind_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -245,29 +229,23 @@ func Test_JavaComponentServiceBind_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of JavaComponentServiceBind via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForJavaComponentServiceBind, JavaComponentServiceBindGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForJavaComponentServiceBind)
 }
 
 // RunJSONSerializationTestForJavaComponentServiceBind runs a test to see if a specific instance of JavaComponentServiceBind round trips to JSON and back losslessly
-func RunJSONSerializationTestForJavaComponentServiceBind(subject JavaComponentServiceBind) string {
+func RunJSONSerializationTestForJavaComponentServiceBind(t *rapid.T) {
+	subject := JavaComponentServiceBindGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual JavaComponentServiceBind
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -276,33 +254,30 @@ func RunJSONSerializationTestForJavaComponentServiceBind(subject JavaComponentSe
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of JavaComponentServiceBind instances for property testing - lazily instantiated by
 // JavaComponentServiceBindGenerator()
-var javaComponentServiceBindGenerator gopter.Gen
+var javaComponentServiceBindGenerator *rapid.Generator[JavaComponentServiceBind]
 
 // JavaComponentServiceBindGenerator returns a generator of JavaComponentServiceBind instances for property testing.
-func JavaComponentServiceBindGenerator() gopter.Gen {
+func JavaComponentServiceBindGenerator() *rapid.Generator[JavaComponentServiceBind] {
 	if javaComponentServiceBindGenerator != nil {
 		return javaComponentServiceBindGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForJavaComponentServiceBind(generators)
-	javaComponentServiceBindGenerator = gen.Struct(reflect.TypeOf(JavaComponentServiceBind{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	javaComponentServiceBindGenerator = rapid.Custom(func(t *rapid.T) JavaComponentServiceBind {
+		var result JavaComponentServiceBind
+		result.Name = ptrString.Draw(t, "Name")
+		result.ServiceId = ptrString.Draw(t, "ServiceId")
+		return result
+	})
 
 	return javaComponentServiceBindGenerator
-}
-
-// AddIndependentPropertyGeneratorsForJavaComponentServiceBind is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForJavaComponentServiceBind(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["ServiceId"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_ManagedEnvironmentsJavaComponent_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -312,29 +287,23 @@ func Test_ManagedEnvironmentsJavaComponent_Spec_WhenSerializedToJson_Deserialize
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironmentsJavaComponent_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironmentsJavaComponent_Spec, ManagedEnvironmentsJavaComponent_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironmentsJavaComponent_Spec)
 }
 
 // RunJSONSerializationTestForManagedEnvironmentsJavaComponent_Spec runs a test to see if a specific instance of ManagedEnvironmentsJavaComponent_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironmentsJavaComponent_Spec(subject ManagedEnvironmentsJavaComponent_Spec) string {
+func RunJSONSerializationTestForManagedEnvironmentsJavaComponent_Spec(t *rapid.T) {
+	subject := ManagedEnvironmentsJavaComponent_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironmentsJavaComponent_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -343,46 +312,31 @@ func RunJSONSerializationTestForManagedEnvironmentsJavaComponent_Spec(subject Ma
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironmentsJavaComponent_Spec instances for property testing - lazily instantiated by
 // ManagedEnvironmentsJavaComponent_SpecGenerator()
-var managedEnvironmentsJavaComponent_SpecGenerator gopter.Gen
+var managedEnvironmentsJavaComponent_SpecGenerator *rapid.Generator[ManagedEnvironmentsJavaComponent_Spec]
 
 // ManagedEnvironmentsJavaComponent_SpecGenerator returns a generator of ManagedEnvironmentsJavaComponent_Spec instances for property testing.
-// We first initialize managedEnvironmentsJavaComponent_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ManagedEnvironmentsJavaComponent_SpecGenerator() gopter.Gen {
+func ManagedEnvironmentsJavaComponent_SpecGenerator() *rapid.Generator[ManagedEnvironmentsJavaComponent_Spec] {
 	if managedEnvironmentsJavaComponent_SpecGenerator != nil {
 		return managedEnvironmentsJavaComponent_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsJavaComponent_Spec(generators)
-	managedEnvironmentsJavaComponent_SpecGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsJavaComponent_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(JavaComponentPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsJavaComponent_Spec(generators)
-	AddRelatedPropertyGeneratorsForManagedEnvironmentsJavaComponent_Spec(generators)
-	managedEnvironmentsJavaComponent_SpecGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsJavaComponent_Spec{}), generators)
+	managedEnvironmentsJavaComponent_SpecGenerator = rapid.Custom(func(t *rapid.T) ManagedEnvironmentsJavaComponent_Spec {
+		var result ManagedEnvironmentsJavaComponent_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return managedEnvironmentsJavaComponent_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForManagedEnvironmentsJavaComponent_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedEnvironmentsJavaComponent_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForManagedEnvironmentsJavaComponent_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedEnvironmentsJavaComponent_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(JavaComponentPropertiesGenerator())
 }
 
 func Test_NacosComponent_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -392,29 +346,23 @@ func Test_NacosComponent_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of NacosComponent via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForNacosComponent, NacosComponentGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForNacosComponent)
 }
 
 // RunJSONSerializationTestForNacosComponent runs a test to see if a specific instance of NacosComponent round trips to JSON and back losslessly
-func RunJSONSerializationTestForNacosComponent(subject NacosComponent) string {
+func RunJSONSerializationTestForNacosComponent(t *rapid.T) {
+	subject := NacosComponentGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual NacosComponent
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -423,47 +371,34 @@ func RunJSONSerializationTestForNacosComponent(subject NacosComponent) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of NacosComponent instances for property testing - lazily instantiated by NacosComponentGenerator()
-var nacosComponentGenerator gopter.Gen
+var nacosComponentGenerator *rapid.Generator[NacosComponent]
 
 // NacosComponentGenerator returns a generator of NacosComponent instances for property testing.
-// We first initialize nacosComponentGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func NacosComponentGenerator() gopter.Gen {
+func NacosComponentGenerator() *rapid.Generator[NacosComponent] {
 	if nacosComponentGenerator != nil {
 		return nacosComponentGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForNacosComponent(generators)
-	nacosComponentGenerator = gen.Struct(reflect.TypeOf(NacosComponent{}), generators)
+	componentType := rapid.SampledFrom([]NacosComponent_ComponentType{NacosComponent_ComponentType_Nacos})
+	configurations := rapid.SliceOf(JavaComponentConfigurationPropertyGenerator())
+	scale := rapid.Ptr(JavaComponentPropertiesScaleGenerator(), true)
+	serviceBinds := rapid.SliceOf(JavaComponentServiceBindGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForNacosComponent(generators)
-	AddRelatedPropertyGeneratorsForNacosComponent(generators)
-	nacosComponentGenerator = gen.Struct(reflect.TypeOf(NacosComponent{}), generators)
+	nacosComponentGenerator = rapid.Custom(func(t *rapid.T) NacosComponent {
+		var result NacosComponent
+		result.ComponentType = componentType.Draw(t, "ComponentType")
+		result.Configurations = configurations.Draw(t, "Configurations")
+		result.Scale = scale.Draw(t, "Scale")
+		result.ServiceBinds = serviceBinds.Draw(t, "ServiceBinds")
+		return result
+	})
 
 	return nacosComponentGenerator
-}
-
-// AddIndependentPropertyGeneratorsForNacosComponent is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForNacosComponent(gens map[string]gopter.Gen) {
-	gens["ComponentType"] = gen.OneConstOf(NacosComponent_ComponentType_Nacos)
-}
-
-// AddRelatedPropertyGeneratorsForNacosComponent is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForNacosComponent(gens map[string]gopter.Gen) {
-	gens["Configurations"] = gen.SliceOf(JavaComponentConfigurationPropertyGenerator())
-	gens["Scale"] = gen.PtrOf(JavaComponentPropertiesScaleGenerator())
-	gens["ServiceBinds"] = gen.SliceOf(JavaComponentServiceBindGenerator())
 }
 
 func Test_ScgRoute_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -473,29 +408,23 @@ func Test_ScgRoute_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ScgRoute via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForScgRoute, ScgRouteGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForScgRoute)
 }
 
 // RunJSONSerializationTestForScgRoute runs a test to see if a specific instance of ScgRoute round trips to JSON and back losslessly
-func RunJSONSerializationTestForScgRoute(subject ScgRoute) string {
+func RunJSONSerializationTestForScgRoute(t *rapid.T) {
+	subject := ScgRouteGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ScgRoute
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -504,35 +433,34 @@ func RunJSONSerializationTestForScgRoute(subject ScgRoute) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ScgRoute instances for property testing - lazily instantiated by ScgRouteGenerator()
-var scgRouteGenerator gopter.Gen
+var scgRouteGenerator *rapid.Generator[ScgRoute]
 
 // ScgRouteGenerator returns a generator of ScgRoute instances for property testing.
-func ScgRouteGenerator() gopter.Gen {
+func ScgRouteGenerator() *rapid.Generator[ScgRoute] {
 	if scgRouteGenerator != nil {
 		return scgRouteGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForScgRoute(generators)
-	scgRouteGenerator = gen.Struct(reflect.TypeOf(ScgRoute{}), generators)
+	sliceOfString := rapid.SliceOf(rapid.String())
+	ptrString := rapid.Ptr(rapid.String(), true)
+	order := rapid.Ptr(rapid.Int(), true)
+
+	scgRouteGenerator = rapid.Custom(func(t *rapid.T) ScgRoute {
+		var result ScgRoute
+		result.Filters = sliceOfString.Draw(t, "Filters")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Order = order.Draw(t, "Order")
+		result.Predicates = sliceOfString.Draw(t, "Predicates")
+		result.Uri = ptrString.Draw(t, "Uri")
+		return result
+	})
 
 	return scgRouteGenerator
-}
-
-// AddIndependentPropertyGeneratorsForScgRoute is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForScgRoute(gens map[string]gopter.Gen) {
-	gens["Filters"] = gen.SliceOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Order"] = gen.PtrOf(gen.Int())
-	gens["Predicates"] = gen.SliceOf(gen.AlphaString())
-	gens["Uri"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_SpringBootAdminComponent_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -542,29 +470,23 @@ func Test_SpringBootAdminComponent_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SpringBootAdminComponent via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSpringBootAdminComponent, SpringBootAdminComponentGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSpringBootAdminComponent)
 }
 
 // RunJSONSerializationTestForSpringBootAdminComponent runs a test to see if a specific instance of SpringBootAdminComponent round trips to JSON and back losslessly
-func RunJSONSerializationTestForSpringBootAdminComponent(subject SpringBootAdminComponent) string {
+func RunJSONSerializationTestForSpringBootAdminComponent(t *rapid.T) {
+	subject := SpringBootAdminComponentGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SpringBootAdminComponent
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -573,48 +495,35 @@ func RunJSONSerializationTestForSpringBootAdminComponent(subject SpringBootAdmin
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SpringBootAdminComponent instances for property testing - lazily instantiated by
 // SpringBootAdminComponentGenerator()
-var springBootAdminComponentGenerator gopter.Gen
+var springBootAdminComponentGenerator *rapid.Generator[SpringBootAdminComponent]
 
 // SpringBootAdminComponentGenerator returns a generator of SpringBootAdminComponent instances for property testing.
-// We first initialize springBootAdminComponentGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func SpringBootAdminComponentGenerator() gopter.Gen {
+func SpringBootAdminComponentGenerator() *rapid.Generator[SpringBootAdminComponent] {
 	if springBootAdminComponentGenerator != nil {
 		return springBootAdminComponentGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSpringBootAdminComponent(generators)
-	springBootAdminComponentGenerator = gen.Struct(reflect.TypeOf(SpringBootAdminComponent{}), generators)
+	componentType := rapid.SampledFrom([]SpringBootAdminComponent_ComponentType{SpringBootAdminComponent_ComponentType_SpringBootAdmin})
+	configurations := rapid.SliceOf(JavaComponentConfigurationPropertyGenerator())
+	scale := rapid.Ptr(JavaComponentPropertiesScaleGenerator(), true)
+	serviceBinds := rapid.SliceOf(JavaComponentServiceBindGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSpringBootAdminComponent(generators)
-	AddRelatedPropertyGeneratorsForSpringBootAdminComponent(generators)
-	springBootAdminComponentGenerator = gen.Struct(reflect.TypeOf(SpringBootAdminComponent{}), generators)
+	springBootAdminComponentGenerator = rapid.Custom(func(t *rapid.T) SpringBootAdminComponent {
+		var result SpringBootAdminComponent
+		result.ComponentType = componentType.Draw(t, "ComponentType")
+		result.Configurations = configurations.Draw(t, "Configurations")
+		result.Scale = scale.Draw(t, "Scale")
+		result.ServiceBinds = serviceBinds.Draw(t, "ServiceBinds")
+		return result
+	})
 
 	return springBootAdminComponentGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSpringBootAdminComponent is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSpringBootAdminComponent(gens map[string]gopter.Gen) {
-	gens["ComponentType"] = gen.OneConstOf(SpringBootAdminComponent_ComponentType_SpringBootAdmin)
-}
-
-// AddRelatedPropertyGeneratorsForSpringBootAdminComponent is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForSpringBootAdminComponent(gens map[string]gopter.Gen) {
-	gens["Configurations"] = gen.SliceOf(JavaComponentConfigurationPropertyGenerator())
-	gens["Scale"] = gen.PtrOf(JavaComponentPropertiesScaleGenerator())
-	gens["ServiceBinds"] = gen.SliceOf(JavaComponentServiceBindGenerator())
 }
 
 func Test_SpringCloudConfigComponent_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -624,29 +533,23 @@ func Test_SpringCloudConfigComponent_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SpringCloudConfigComponent via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSpringCloudConfigComponent, SpringCloudConfigComponentGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSpringCloudConfigComponent)
 }
 
 // RunJSONSerializationTestForSpringCloudConfigComponent runs a test to see if a specific instance of SpringCloudConfigComponent round trips to JSON and back losslessly
-func RunJSONSerializationTestForSpringCloudConfigComponent(subject SpringCloudConfigComponent) string {
+func RunJSONSerializationTestForSpringCloudConfigComponent(t *rapid.T) {
+	subject := SpringCloudConfigComponentGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SpringCloudConfigComponent
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -655,48 +558,35 @@ func RunJSONSerializationTestForSpringCloudConfigComponent(subject SpringCloudCo
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SpringCloudConfigComponent instances for property testing - lazily instantiated by
 // SpringCloudConfigComponentGenerator()
-var springCloudConfigComponentGenerator gopter.Gen
+var springCloudConfigComponentGenerator *rapid.Generator[SpringCloudConfigComponent]
 
 // SpringCloudConfigComponentGenerator returns a generator of SpringCloudConfigComponent instances for property testing.
-// We first initialize springCloudConfigComponentGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func SpringCloudConfigComponentGenerator() gopter.Gen {
+func SpringCloudConfigComponentGenerator() *rapid.Generator[SpringCloudConfigComponent] {
 	if springCloudConfigComponentGenerator != nil {
 		return springCloudConfigComponentGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSpringCloudConfigComponent(generators)
-	springCloudConfigComponentGenerator = gen.Struct(reflect.TypeOf(SpringCloudConfigComponent{}), generators)
+	componentType := rapid.SampledFrom([]SpringCloudConfigComponent_ComponentType{SpringCloudConfigComponent_ComponentType_SpringCloudConfig})
+	configurations := rapid.SliceOf(JavaComponentConfigurationPropertyGenerator())
+	scale := rapid.Ptr(JavaComponentPropertiesScaleGenerator(), true)
+	serviceBinds := rapid.SliceOf(JavaComponentServiceBindGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSpringCloudConfigComponent(generators)
-	AddRelatedPropertyGeneratorsForSpringCloudConfigComponent(generators)
-	springCloudConfigComponentGenerator = gen.Struct(reflect.TypeOf(SpringCloudConfigComponent{}), generators)
+	springCloudConfigComponentGenerator = rapid.Custom(func(t *rapid.T) SpringCloudConfigComponent {
+		var result SpringCloudConfigComponent
+		result.ComponentType = componentType.Draw(t, "ComponentType")
+		result.Configurations = configurations.Draw(t, "Configurations")
+		result.Scale = scale.Draw(t, "Scale")
+		result.ServiceBinds = serviceBinds.Draw(t, "ServiceBinds")
+		return result
+	})
 
 	return springCloudConfigComponentGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSpringCloudConfigComponent is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSpringCloudConfigComponent(gens map[string]gopter.Gen) {
-	gens["ComponentType"] = gen.OneConstOf(SpringCloudConfigComponent_ComponentType_SpringCloudConfig)
-}
-
-// AddRelatedPropertyGeneratorsForSpringCloudConfigComponent is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForSpringCloudConfigComponent(gens map[string]gopter.Gen) {
-	gens["Configurations"] = gen.SliceOf(JavaComponentConfigurationPropertyGenerator())
-	gens["Scale"] = gen.PtrOf(JavaComponentPropertiesScaleGenerator())
-	gens["ServiceBinds"] = gen.SliceOf(JavaComponentServiceBindGenerator())
 }
 
 func Test_SpringCloudEurekaComponent_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -706,29 +596,23 @@ func Test_SpringCloudEurekaComponent_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SpringCloudEurekaComponent via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSpringCloudEurekaComponent, SpringCloudEurekaComponentGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSpringCloudEurekaComponent)
 }
 
 // RunJSONSerializationTestForSpringCloudEurekaComponent runs a test to see if a specific instance of SpringCloudEurekaComponent round trips to JSON and back losslessly
-func RunJSONSerializationTestForSpringCloudEurekaComponent(subject SpringCloudEurekaComponent) string {
+func RunJSONSerializationTestForSpringCloudEurekaComponent(t *rapid.T) {
+	subject := SpringCloudEurekaComponentGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SpringCloudEurekaComponent
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -737,48 +621,35 @@ func RunJSONSerializationTestForSpringCloudEurekaComponent(subject SpringCloudEu
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SpringCloudEurekaComponent instances for property testing - lazily instantiated by
 // SpringCloudEurekaComponentGenerator()
-var springCloudEurekaComponentGenerator gopter.Gen
+var springCloudEurekaComponentGenerator *rapid.Generator[SpringCloudEurekaComponent]
 
 // SpringCloudEurekaComponentGenerator returns a generator of SpringCloudEurekaComponent instances for property testing.
-// We first initialize springCloudEurekaComponentGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func SpringCloudEurekaComponentGenerator() gopter.Gen {
+func SpringCloudEurekaComponentGenerator() *rapid.Generator[SpringCloudEurekaComponent] {
 	if springCloudEurekaComponentGenerator != nil {
 		return springCloudEurekaComponentGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSpringCloudEurekaComponent(generators)
-	springCloudEurekaComponentGenerator = gen.Struct(reflect.TypeOf(SpringCloudEurekaComponent{}), generators)
+	componentType := rapid.SampledFrom([]SpringCloudEurekaComponent_ComponentType{SpringCloudEurekaComponent_ComponentType_SpringCloudEureka})
+	configurations := rapid.SliceOf(JavaComponentConfigurationPropertyGenerator())
+	scale := rapid.Ptr(JavaComponentPropertiesScaleGenerator(), true)
+	serviceBinds := rapid.SliceOf(JavaComponentServiceBindGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSpringCloudEurekaComponent(generators)
-	AddRelatedPropertyGeneratorsForSpringCloudEurekaComponent(generators)
-	springCloudEurekaComponentGenerator = gen.Struct(reflect.TypeOf(SpringCloudEurekaComponent{}), generators)
+	springCloudEurekaComponentGenerator = rapid.Custom(func(t *rapid.T) SpringCloudEurekaComponent {
+		var result SpringCloudEurekaComponent
+		result.ComponentType = componentType.Draw(t, "ComponentType")
+		result.Configurations = configurations.Draw(t, "Configurations")
+		result.Scale = scale.Draw(t, "Scale")
+		result.ServiceBinds = serviceBinds.Draw(t, "ServiceBinds")
+		return result
+	})
 
 	return springCloudEurekaComponentGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSpringCloudEurekaComponent is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSpringCloudEurekaComponent(gens map[string]gopter.Gen) {
-	gens["ComponentType"] = gen.OneConstOf(SpringCloudEurekaComponent_ComponentType_SpringCloudEureka)
-}
-
-// AddRelatedPropertyGeneratorsForSpringCloudEurekaComponent is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForSpringCloudEurekaComponent(gens map[string]gopter.Gen) {
-	gens["Configurations"] = gen.SliceOf(JavaComponentConfigurationPropertyGenerator())
-	gens["Scale"] = gen.PtrOf(JavaComponentPropertiesScaleGenerator())
-	gens["ServiceBinds"] = gen.SliceOf(JavaComponentServiceBindGenerator())
 }
 
 func Test_SpringCloudGatewayComponent_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -788,29 +659,23 @@ func Test_SpringCloudGatewayComponent_WhenSerializedToJson_DeserializesAsEqual(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SpringCloudGatewayComponent via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSpringCloudGatewayComponent, SpringCloudGatewayComponentGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSpringCloudGatewayComponent)
 }
 
 // RunJSONSerializationTestForSpringCloudGatewayComponent runs a test to see if a specific instance of SpringCloudGatewayComponent round trips to JSON and back losslessly
-func RunJSONSerializationTestForSpringCloudGatewayComponent(subject SpringCloudGatewayComponent) string {
+func RunJSONSerializationTestForSpringCloudGatewayComponent(t *rapid.T) {
+	subject := SpringCloudGatewayComponentGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SpringCloudGatewayComponent
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -819,47 +684,35 @@ func RunJSONSerializationTestForSpringCloudGatewayComponent(subject SpringCloudG
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SpringCloudGatewayComponent instances for property testing - lazily instantiated by
 // SpringCloudGatewayComponentGenerator()
-var springCloudGatewayComponentGenerator gopter.Gen
+var springCloudGatewayComponentGenerator *rapid.Generator[SpringCloudGatewayComponent]
 
 // SpringCloudGatewayComponentGenerator returns a generator of SpringCloudGatewayComponent instances for property testing.
-// We first initialize springCloudGatewayComponentGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func SpringCloudGatewayComponentGenerator() gopter.Gen {
+func SpringCloudGatewayComponentGenerator() *rapid.Generator[SpringCloudGatewayComponent] {
 	if springCloudGatewayComponentGenerator != nil {
 		return springCloudGatewayComponentGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSpringCloudGatewayComponent(generators)
-	springCloudGatewayComponentGenerator = gen.Struct(reflect.TypeOf(SpringCloudGatewayComponent{}), generators)
+	componentType := rapid.SampledFrom([]SpringCloudGatewayComponent_ComponentType{SpringCloudGatewayComponent_ComponentType_SpringCloudGateway})
+	configurations := rapid.SliceOf(JavaComponentConfigurationPropertyGenerator())
+	scale := rapid.Ptr(JavaComponentPropertiesScaleGenerator(), true)
+	serviceBinds := rapid.SliceOf(JavaComponentServiceBindGenerator())
+	springCloudGatewayRoutes := rapid.SliceOf(ScgRouteGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSpringCloudGatewayComponent(generators)
-	AddRelatedPropertyGeneratorsForSpringCloudGatewayComponent(generators)
-	springCloudGatewayComponentGenerator = gen.Struct(reflect.TypeOf(SpringCloudGatewayComponent{}), generators)
+	springCloudGatewayComponentGenerator = rapid.Custom(func(t *rapid.T) SpringCloudGatewayComponent {
+		var result SpringCloudGatewayComponent
+		result.ComponentType = componentType.Draw(t, "ComponentType")
+		result.Configurations = configurations.Draw(t, "Configurations")
+		result.Scale = scale.Draw(t, "Scale")
+		result.ServiceBinds = serviceBinds.Draw(t, "ServiceBinds")
+		result.SpringCloudGatewayRoutes = springCloudGatewayRoutes.Draw(t, "SpringCloudGatewayRoutes")
+		return result
+	})
 
 	return springCloudGatewayComponentGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSpringCloudGatewayComponent is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSpringCloudGatewayComponent(gens map[string]gopter.Gen) {
-	gens["ComponentType"] = gen.OneConstOf(SpringCloudGatewayComponent_ComponentType_SpringCloudGateway)
-}
-
-// AddRelatedPropertyGeneratorsForSpringCloudGatewayComponent is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForSpringCloudGatewayComponent(gens map[string]gopter.Gen) {
-	gens["Configurations"] = gen.SliceOf(JavaComponentConfigurationPropertyGenerator())
-	gens["Scale"] = gen.PtrOf(JavaComponentPropertiesScaleGenerator())
-	gens["ServiceBinds"] = gen.SliceOf(JavaComponentServiceBindGenerator())
-	gens["SpringCloudGatewayRoutes"] = gen.SliceOf(ScgRouteGenerator())
 }

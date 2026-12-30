@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ServiceWorkspacesNotificationsRecipientEmail_STATUS_WhenSerializedToJs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceWorkspacesNotificationsRecipientEmail_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceWorkspacesNotificationsRecipientEmail_STATUS, ServiceWorkspacesNotificationsRecipientEmail_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceWorkspacesNotificationsRecipientEmail_STATUS)
 }
 
 // RunJSONSerializationTestForServiceWorkspacesNotificationsRecipientEmail_STATUS runs a test to see if a specific instance of ServiceWorkspacesNotificationsRecipientEmail_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceWorkspacesNotificationsRecipientEmail_STATUS(subject ServiceWorkspacesNotificationsRecipientEmail_STATUS) string {
+func RunJSONSerializationTestForServiceWorkspacesNotificationsRecipientEmail_STATUS(t *rapid.T) {
+	subject := ServiceWorkspacesNotificationsRecipientEmail_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceWorkspacesNotificationsRecipientEmail_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,24 +45,21 @@ func RunJSONSerializationTestForServiceWorkspacesNotificationsRecipientEmail_STA
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceWorkspacesNotificationsRecipientEmail_STATUS instances for property testing - lazily instantiated
 // by ServiceWorkspacesNotificationsRecipientEmail_STATUSGenerator()
-var serviceWorkspacesNotificationsRecipientEmail_STATUSGenerator gopter.Gen
+var serviceWorkspacesNotificationsRecipientEmail_STATUSGenerator *rapid.Generator[ServiceWorkspacesNotificationsRecipientEmail_STATUS]
 
 // ServiceWorkspacesNotificationsRecipientEmail_STATUSGenerator returns a generator of ServiceWorkspacesNotificationsRecipientEmail_STATUS instances for property testing.
-func ServiceWorkspacesNotificationsRecipientEmail_STATUSGenerator() gopter.Gen {
+func ServiceWorkspacesNotificationsRecipientEmail_STATUSGenerator() *rapid.Generator[ServiceWorkspacesNotificationsRecipientEmail_STATUS] {
 	if serviceWorkspacesNotificationsRecipientEmail_STATUSGenerator != nil {
 		return serviceWorkspacesNotificationsRecipientEmail_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	serviceWorkspacesNotificationsRecipientEmail_STATUSGenerator = gen.Struct(reflect.TypeOf(ServiceWorkspacesNotificationsRecipientEmail_STATUS{}), generators)
+	serviceWorkspacesNotificationsRecipientEmail_STATUSGenerator = rapid.Just(ServiceWorkspacesNotificationsRecipientEmail_STATUS{})
 
 	return serviceWorkspacesNotificationsRecipientEmail_STATUSGenerator
 }

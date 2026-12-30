@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ApiResolver_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiResolver_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiResolver_Spec, ApiResolver_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiResolver_Spec)
 }
 
 // RunJSONSerializationTestForApiResolver_Spec runs a test to see if a specific instance of ApiResolver_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiResolver_Spec(subject ApiResolver_Spec) string {
+func RunJSONSerializationTestForApiResolver_Spec(t *rapid.T) {
+	subject := ApiResolver_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiResolver_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,45 +45,30 @@ func RunJSONSerializationTestForApiResolver_Spec(subject ApiResolver_Spec) strin
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiResolver_Spec instances for property testing - lazily instantiated by ApiResolver_SpecGenerator()
-var apiResolver_SpecGenerator gopter.Gen
+var apiResolver_SpecGenerator *rapid.Generator[ApiResolver_Spec]
 
 // ApiResolver_SpecGenerator returns a generator of ApiResolver_Spec instances for property testing.
-// We first initialize apiResolver_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ApiResolver_SpecGenerator() gopter.Gen {
+func ApiResolver_SpecGenerator() *rapid.Generator[ApiResolver_Spec] {
 	if apiResolver_SpecGenerator != nil {
 		return apiResolver_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiResolver_Spec(generators)
-	apiResolver_SpecGenerator = gen.Struct(reflect.TypeOf(ApiResolver_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(ResolverEntityBaseContractGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiResolver_Spec(generators)
-	AddRelatedPropertyGeneratorsForApiResolver_Spec(generators)
-	apiResolver_SpecGenerator = gen.Struct(reflect.TypeOf(ApiResolver_Spec{}), generators)
+	apiResolver_SpecGenerator = rapid.Custom(func(t *rapid.T) ApiResolver_Spec {
+		var result ApiResolver_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return apiResolver_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForApiResolver_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForApiResolver_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForApiResolver_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForApiResolver_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(ResolverEntityBaseContractGenerator())
 }
 
 func Test_ResolverEntityBaseContract_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -103,29 +78,23 @@ func Test_ResolverEntityBaseContract_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ResolverEntityBaseContract via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForResolverEntityBaseContract, ResolverEntityBaseContractGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForResolverEntityBaseContract)
 }
 
 // RunJSONSerializationTestForResolverEntityBaseContract runs a test to see if a specific instance of ResolverEntityBaseContract round trips to JSON and back losslessly
-func RunJSONSerializationTestForResolverEntityBaseContract(subject ResolverEntityBaseContract) string {
+func RunJSONSerializationTestForResolverEntityBaseContract(t *rapid.T) {
+	subject := ResolverEntityBaseContractGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ResolverEntityBaseContract
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -134,32 +103,29 @@ func RunJSONSerializationTestForResolverEntityBaseContract(subject ResolverEntit
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ResolverEntityBaseContract instances for property testing - lazily instantiated by
 // ResolverEntityBaseContractGenerator()
-var resolverEntityBaseContractGenerator gopter.Gen
+var resolverEntityBaseContractGenerator *rapid.Generator[ResolverEntityBaseContract]
 
 // ResolverEntityBaseContractGenerator returns a generator of ResolverEntityBaseContract instances for property testing.
-func ResolverEntityBaseContractGenerator() gopter.Gen {
+func ResolverEntityBaseContractGenerator() *rapid.Generator[ResolverEntityBaseContract] {
 	if resolverEntityBaseContractGenerator != nil {
 		return resolverEntityBaseContractGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForResolverEntityBaseContract(generators)
-	resolverEntityBaseContractGenerator = gen.Struct(reflect.TypeOf(ResolverEntityBaseContract{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	resolverEntityBaseContractGenerator = rapid.Custom(func(t *rapid.T) ResolverEntityBaseContract {
+		var result ResolverEntityBaseContract
+		result.Description = ptrString.Draw(t, "Description")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.Path = ptrString.Draw(t, "Path")
+		return result
+	})
 
 	return resolverEntityBaseContractGenerator
-}
-
-// AddIndependentPropertyGeneratorsForResolverEntityBaseContract is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForResolverEntityBaseContract(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["DisplayName"] = gen.PtrOf(gen.AlphaString())
-	gens["Path"] = gen.PtrOf(gen.AlphaString())
 }

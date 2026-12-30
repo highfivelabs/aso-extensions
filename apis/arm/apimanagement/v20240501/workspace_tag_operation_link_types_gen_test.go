@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_WorkspaceTagOperationLink_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of WorkspaceTagOperationLink round trips to the hub storage version and back losslessly
 func Test_WorkspaceTagOperationLink_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_WorkspaceTagOperationLink_WhenConvertedToHub_RoundTripsWithoutLoss(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceTagOperationLink to hub returns original",
-		prop.ForAll(RunResourceConversionTestForWorkspaceTagOperationLink, WorkspaceTagOperationLinkGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceTagOperationLinkGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.WorkspaceTagOperationLink
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual WorkspaceTagOperationLink
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForWorkspaceTagOperationLink tests if a specific instance of WorkspaceTagOperationLink round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForWorkspaceTagOperationLink(subject WorkspaceTagOperationLink) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.WorkspaceTagOperationLink
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual WorkspaceTagOperationLink
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_WorkspaceTagOperationLink_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceTagOperationLink can be assigned to storage and back losslessly
 func Test_WorkspaceTagOperationLink_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_WorkspaceTagOperationLink_WhenPropertiesConverted_RoundTripsWithoutLos
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceTagOperationLink to WorkspaceTagOperationLink via AssignProperties_To_WorkspaceTagOperationLink & AssignProperties_From_WorkspaceTagOperationLink returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceTagOperationLink, WorkspaceTagOperationLinkGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceTagOperationLinkGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceTagOperationLink tests if a specific instance of WorkspaceTagOperationLink can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceTagOperationLink(subject WorkspaceTagOperationLink) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceTagOperationLink
+		err := copied.AssignProperties_To_WorkspaceTagOperationLink(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceTagOperationLink
-	err := copied.AssignProperties_To_WorkspaceTagOperationLink(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceTagOperationLink
+		err = actual.AssignProperties_From_WorkspaceTagOperationLink(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceTagOperationLink
-	err = actual.AssignProperties_From_WorkspaceTagOperationLink(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceTagOperationLink_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_WorkspaceTagOperationLink_WhenSerializedToJson_DeserializesAsEqual(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceTagOperationLink via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceTagOperationLink, WorkspaceTagOperationLinkGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceTagOperationLink)
 }
 
 // RunJSONSerializationTestForWorkspaceTagOperationLink runs a test to see if a specific instance of WorkspaceTagOperationLink round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceTagOperationLink(subject WorkspaceTagOperationLink) string {
+func RunJSONSerializationTestForWorkspaceTagOperationLink(t *rapid.T) {
+	subject := WorkspaceTagOperationLinkGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceTagOperationLink
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,35 +122,34 @@ func RunJSONSerializationTestForWorkspaceTagOperationLink(subject WorkspaceTagOp
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceTagOperationLink instances for property testing - lazily instantiated by
 // WorkspaceTagOperationLinkGenerator()
-var workspaceTagOperationLinkGenerator gopter.Gen
+var workspaceTagOperationLinkGenerator *rapid.Generator[WorkspaceTagOperationLink]
 
 // WorkspaceTagOperationLinkGenerator returns a generator of WorkspaceTagOperationLink instances for property testing.
-func WorkspaceTagOperationLinkGenerator() gopter.Gen {
+func WorkspaceTagOperationLinkGenerator() *rapid.Generator[WorkspaceTagOperationLink] {
 	if workspaceTagOperationLinkGenerator != nil {
 		return workspaceTagOperationLinkGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForWorkspaceTagOperationLink(generators)
-	workspaceTagOperationLinkGenerator = gen.Struct(reflect.TypeOf(WorkspaceTagOperationLink{}), generators)
+	spec := WorkspaceTagOperationLink_SpecGenerator()
+	status := WorkspaceTagOperationLink_STATUSGenerator()
+
+	workspaceTagOperationLinkGenerator = rapid.Custom(func(t *rapid.T) WorkspaceTagOperationLink {
+		var result WorkspaceTagOperationLink
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return workspaceTagOperationLinkGenerator
 }
 
-// AddRelatedPropertyGeneratorsForWorkspaceTagOperationLink is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceTagOperationLink(gens map[string]gopter.Gen) {
-	gens["Spec"] = WorkspaceTagOperationLink_SpecGenerator()
-	gens["Status"] = WorkspaceTagOperationLink_STATUSGenerator()
-}
-
+// Test_WorkspaceTagOperationLinkOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceTagOperationLinkOperatorSpec can be assigned to storage and back losslessly
 func Test_WorkspaceTagOperationLinkOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -187,44 +157,34 @@ func Test_WorkspaceTagOperationLinkOperatorSpec_WhenPropertiesConverted_RoundTri
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceTagOperationLinkOperatorSpec to WorkspaceTagOperationLinkOperatorSpec via AssignProperties_To_WorkspaceTagOperationLinkOperatorSpec & AssignProperties_From_WorkspaceTagOperationLinkOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceTagOperationLinkOperatorSpec, WorkspaceTagOperationLinkOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceTagOperationLinkOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceTagOperationLinkOperatorSpec tests if a specific instance of WorkspaceTagOperationLinkOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceTagOperationLinkOperatorSpec(subject WorkspaceTagOperationLinkOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceTagOperationLinkOperatorSpec
+		err := copied.AssignProperties_To_WorkspaceTagOperationLinkOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceTagOperationLinkOperatorSpec
-	err := copied.AssignProperties_To_WorkspaceTagOperationLinkOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceTagOperationLinkOperatorSpec
+		err = actual.AssignProperties_From_WorkspaceTagOperationLinkOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceTagOperationLinkOperatorSpec
-	err = actual.AssignProperties_From_WorkspaceTagOperationLinkOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceTagOperationLinkOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -234,29 +194,23 @@ func Test_WorkspaceTagOperationLinkOperatorSpec_WhenSerializedToJson_Deserialize
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceTagOperationLinkOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceTagOperationLinkOperatorSpec, WorkspaceTagOperationLinkOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceTagOperationLinkOperatorSpec)
 }
 
 // RunJSONSerializationTestForWorkspaceTagOperationLinkOperatorSpec runs a test to see if a specific instance of WorkspaceTagOperationLinkOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceTagOperationLinkOperatorSpec(subject WorkspaceTagOperationLinkOperatorSpec) string {
+func RunJSONSerializationTestForWorkspaceTagOperationLinkOperatorSpec(t *rapid.T) {
+	subject := WorkspaceTagOperationLinkOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceTagOperationLinkOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -265,28 +219,26 @@ func RunJSONSerializationTestForWorkspaceTagOperationLinkOperatorSpec(subject Wo
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceTagOperationLinkOperatorSpec instances for property testing - lazily instantiated by
 // WorkspaceTagOperationLinkOperatorSpecGenerator()
-var workspaceTagOperationLinkOperatorSpecGenerator gopter.Gen
+var workspaceTagOperationLinkOperatorSpecGenerator *rapid.Generator[WorkspaceTagOperationLinkOperatorSpec]
 
 // WorkspaceTagOperationLinkOperatorSpecGenerator returns a generator of WorkspaceTagOperationLinkOperatorSpec instances for property testing.
-func WorkspaceTagOperationLinkOperatorSpecGenerator() gopter.Gen {
+func WorkspaceTagOperationLinkOperatorSpecGenerator() *rapid.Generator[WorkspaceTagOperationLinkOperatorSpec] {
 	if workspaceTagOperationLinkOperatorSpecGenerator != nil {
 		return workspaceTagOperationLinkOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	workspaceTagOperationLinkOperatorSpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceTagOperationLinkOperatorSpec{}), generators)
+	workspaceTagOperationLinkOperatorSpecGenerator = rapid.Just(WorkspaceTagOperationLinkOperatorSpec{})
 
 	return workspaceTagOperationLinkOperatorSpecGenerator
 }
 
+// Test_WorkspaceTagOperationLink_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceTagOperationLink_STATUS can be assigned to storage and back losslessly
 func Test_WorkspaceTagOperationLink_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -294,44 +246,34 @@ func Test_WorkspaceTagOperationLink_STATUS_WhenPropertiesConverted_RoundTripsWit
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceTagOperationLink_STATUS to WorkspaceTagOperationLink_STATUS via AssignProperties_To_WorkspaceTagOperationLink_STATUS & AssignProperties_From_WorkspaceTagOperationLink_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceTagOperationLink_STATUS, WorkspaceTagOperationLink_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceTagOperationLink_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceTagOperationLink_STATUS tests if a specific instance of WorkspaceTagOperationLink_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceTagOperationLink_STATUS(subject WorkspaceTagOperationLink_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceTagOperationLink_STATUS
+		err := copied.AssignProperties_To_WorkspaceTagOperationLink_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceTagOperationLink_STATUS
-	err := copied.AssignProperties_To_WorkspaceTagOperationLink_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceTagOperationLink_STATUS
+		err = actual.AssignProperties_From_WorkspaceTagOperationLink_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceTagOperationLink_STATUS
-	err = actual.AssignProperties_From_WorkspaceTagOperationLink_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceTagOperationLink_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -341,29 +283,23 @@ func Test_WorkspaceTagOperationLink_STATUS_WhenSerializedToJson_DeserializesAsEq
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceTagOperationLink_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceTagOperationLink_STATUS, WorkspaceTagOperationLink_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceTagOperationLink_STATUS)
 }
 
 // RunJSONSerializationTestForWorkspaceTagOperationLink_STATUS runs a test to see if a specific instance of WorkspaceTagOperationLink_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceTagOperationLink_STATUS(subject WorkspaceTagOperationLink_STATUS) string {
+func RunJSONSerializationTestForWorkspaceTagOperationLink_STATUS(t *rapid.T) {
+	subject := WorkspaceTagOperationLink_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceTagOperationLink_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -372,37 +308,35 @@ func RunJSONSerializationTestForWorkspaceTagOperationLink_STATUS(subject Workspa
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceTagOperationLink_STATUS instances for property testing - lazily instantiated by
 // WorkspaceTagOperationLink_STATUSGenerator()
-var workspaceTagOperationLink_STATUSGenerator gopter.Gen
+var workspaceTagOperationLink_STATUSGenerator *rapid.Generator[WorkspaceTagOperationLink_STATUS]
 
 // WorkspaceTagOperationLink_STATUSGenerator returns a generator of WorkspaceTagOperationLink_STATUS instances for property testing.
-func WorkspaceTagOperationLink_STATUSGenerator() gopter.Gen {
+func WorkspaceTagOperationLink_STATUSGenerator() *rapid.Generator[WorkspaceTagOperationLink_STATUS] {
 	if workspaceTagOperationLink_STATUSGenerator != nil {
 		return workspaceTagOperationLink_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceTagOperationLink_STATUS(generators)
-	workspaceTagOperationLink_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkspaceTagOperationLink_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	workspaceTagOperationLink_STATUSGenerator = rapid.Custom(func(t *rapid.T) WorkspaceTagOperationLink_STATUS {
+		var result WorkspaceTagOperationLink_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.OperationId = ptrString.Draw(t, "OperationId")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return workspaceTagOperationLink_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForWorkspaceTagOperationLink_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceTagOperationLink_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["OperationId"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_WorkspaceTagOperationLink_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceTagOperationLink_Spec can be assigned to storage and back losslessly
 func Test_WorkspaceTagOperationLink_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -410,44 +344,34 @@ func Test_WorkspaceTagOperationLink_Spec_WhenPropertiesConverted_RoundTripsWitho
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceTagOperationLink_Spec to WorkspaceTagOperationLink_Spec via AssignProperties_To_WorkspaceTagOperationLink_Spec & AssignProperties_From_WorkspaceTagOperationLink_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceTagOperationLink_Spec, WorkspaceTagOperationLink_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceTagOperationLink_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceTagOperationLink_Spec tests if a specific instance of WorkspaceTagOperationLink_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceTagOperationLink_Spec(subject WorkspaceTagOperationLink_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceTagOperationLink_Spec
+		err := copied.AssignProperties_To_WorkspaceTagOperationLink_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceTagOperationLink_Spec
-	err := copied.AssignProperties_To_WorkspaceTagOperationLink_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceTagOperationLink_Spec
+		err = actual.AssignProperties_From_WorkspaceTagOperationLink_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceTagOperationLink_Spec
-	err = actual.AssignProperties_From_WorkspaceTagOperationLink_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceTagOperationLink_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -457,29 +381,23 @@ func Test_WorkspaceTagOperationLink_Spec_WhenSerializedToJson_DeserializesAsEqua
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceTagOperationLink_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceTagOperationLink_Spec, WorkspaceTagOperationLink_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceTagOperationLink_Spec)
 }
 
 // RunJSONSerializationTestForWorkspaceTagOperationLink_Spec runs a test to see if a specific instance of WorkspaceTagOperationLink_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceTagOperationLink_Spec(subject WorkspaceTagOperationLink_Spec) string {
+func RunJSONSerializationTestForWorkspaceTagOperationLink_Spec(t *rapid.T) {
+	subject := WorkspaceTagOperationLink_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceTagOperationLink_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -488,44 +406,29 @@ func RunJSONSerializationTestForWorkspaceTagOperationLink_Spec(subject Workspace
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceTagOperationLink_Spec instances for property testing - lazily instantiated by
 // WorkspaceTagOperationLink_SpecGenerator()
-var workspaceTagOperationLink_SpecGenerator gopter.Gen
+var workspaceTagOperationLink_SpecGenerator *rapid.Generator[WorkspaceTagOperationLink_Spec]
 
 // WorkspaceTagOperationLink_SpecGenerator returns a generator of WorkspaceTagOperationLink_Spec instances for property testing.
-// We first initialize workspaceTagOperationLink_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkspaceTagOperationLink_SpecGenerator() gopter.Gen {
+func WorkspaceTagOperationLink_SpecGenerator() *rapid.Generator[WorkspaceTagOperationLink_Spec] {
 	if workspaceTagOperationLink_SpecGenerator != nil {
 		return workspaceTagOperationLink_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceTagOperationLink_Spec(generators)
-	workspaceTagOperationLink_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceTagOperationLink_Spec{}), generators)
+	azureName := rapid.String()
+	operatorSpec := rapid.Ptr(WorkspaceTagOperationLinkOperatorSpecGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceTagOperationLink_Spec(generators)
-	AddRelatedPropertyGeneratorsForWorkspaceTagOperationLink_Spec(generators)
-	workspaceTagOperationLink_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceTagOperationLink_Spec{}), generators)
+	workspaceTagOperationLink_SpecGenerator = rapid.Custom(func(t *rapid.T) WorkspaceTagOperationLink_Spec {
+		var result WorkspaceTagOperationLink_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		return result
+	})
 
 	return workspaceTagOperationLink_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkspaceTagOperationLink_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceTagOperationLink_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceTagOperationLink_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceTagOperationLink_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(WorkspaceTagOperationLinkOperatorSpecGenerator())
 }

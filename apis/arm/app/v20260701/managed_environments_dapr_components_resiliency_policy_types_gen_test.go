@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/app/v20260701/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration can be assigned to storage and back losslessly
 func Test_DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,44 +22,34 @@ func Test_DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_WhenPro
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration to DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration via AssignProperties_To_DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration & AssignProperties_From_DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration returns original",
-		prop.ForAll(RunPropertyAssignmentTestForDaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration, DaprComponentResiliencyPolicyCircuitBreakerPolicyConfigurationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := DaprComponentResiliencyPolicyCircuitBreakerPolicyConfigurationGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForDaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration tests if a specific instance of DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForDaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration(subject DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration
+		err := copied.AssignProperties_To_DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration
-	err := copied.AssignProperties_To_DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration
+		err = actual.AssignProperties_From_DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration
-	err = actual.AssignProperties_From_DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -72,29 +59,23 @@ func Test_DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_WhenSer
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration, DaprComponentResiliencyPolicyCircuitBreakerPolicyConfigurationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration)
 }
 
 // RunJSONSerializationTestForDaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration runs a test to see if a specific instance of DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration round trips to JSON and back losslessly
-func RunJSONSerializationTestForDaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration(subject DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration) string {
+func RunJSONSerializationTestForDaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration(t *rapid.T) {
+	subject := DaprComponentResiliencyPolicyCircuitBreakerPolicyConfigurationGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -103,36 +84,34 @@ func RunJSONSerializationTestForDaprComponentResiliencyPolicyCircuitBreakerPolic
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration instances for property testing - lazily
 // instantiated by DaprComponentResiliencyPolicyCircuitBreakerPolicyConfigurationGenerator()
-var daprComponentResiliencyPolicyCircuitBreakerPolicyConfigurationGenerator gopter.Gen
+var daprComponentResiliencyPolicyCircuitBreakerPolicyConfigurationGenerator *rapid.Generator[DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration]
 
 // DaprComponentResiliencyPolicyCircuitBreakerPolicyConfigurationGenerator returns a generator of DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration instances for property testing.
-func DaprComponentResiliencyPolicyCircuitBreakerPolicyConfigurationGenerator() gopter.Gen {
+func DaprComponentResiliencyPolicyCircuitBreakerPolicyConfigurationGenerator() *rapid.Generator[DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration] {
 	if daprComponentResiliencyPolicyCircuitBreakerPolicyConfigurationGenerator != nil {
 		return daprComponentResiliencyPolicyCircuitBreakerPolicyConfigurationGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration(generators)
-	daprComponentResiliencyPolicyCircuitBreakerPolicyConfigurationGenerator = gen.Struct(reflect.TypeOf(DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration{}), generators)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+
+	daprComponentResiliencyPolicyCircuitBreakerPolicyConfigurationGenerator = rapid.Custom(func(t *rapid.T) DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration {
+		var result DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration
+		result.ConsecutiveErrors = ptrInt.Draw(t, "ConsecutiveErrors")
+		result.IntervalInSeconds = ptrInt.Draw(t, "IntervalInSeconds")
+		result.TimeoutInSeconds = ptrInt.Draw(t, "TimeoutInSeconds")
+		return result
+	})
 
 	return daprComponentResiliencyPolicyCircuitBreakerPolicyConfigurationGenerator
 }
 
-// AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration(gens map[string]gopter.Gen) {
-	gens["ConsecutiveErrors"] = gen.PtrOf(gen.Int())
-	gens["IntervalInSeconds"] = gen.PtrOf(gen.Int())
-	gens["TimeoutInSeconds"] = gen.PtrOf(gen.Int())
-}
-
+// Test_DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS can be assigned to storage and back losslessly
 func Test_DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -140,44 +119,34 @@ func Test_DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS_
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS to DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS via AssignProperties_To_DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS & AssignProperties_From_DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForDaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS, DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForDaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS tests if a specific instance of DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForDaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS(subject DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS
+		err := copied.AssignProperties_To_DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS
-	err := copied.AssignProperties_To_DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS
+		err = actual.AssignProperties_From_DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS
-	err = actual.AssignProperties_From_DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -187,29 +156,23 @@ func Test_DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS_
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS, DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS)
 }
 
 // RunJSONSerializationTestForDaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS runs a test to see if a specific instance of DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS(subject DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS) string {
+func RunJSONSerializationTestForDaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS(t *rapid.T) {
+	subject := DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -218,36 +181,34 @@ func RunJSONSerializationTestForDaprComponentResiliencyPolicyCircuitBreakerPolic
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS instances for property testing -
 // lazily instantiated by DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator()
-var daprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator gopter.Gen
+var daprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator *rapid.Generator[DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS]
 
 // DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator returns a generator of DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS instances for property testing.
-func DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator() gopter.Gen {
+func DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator() *rapid.Generator[DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS] {
 	if daprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator != nil {
 		return daprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS(generators)
-	daprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator = gen.Struct(reflect.TypeOf(DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS{}), generators)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+
+	daprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator = rapid.Custom(func(t *rapid.T) DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS {
+		var result DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS
+		result.ConsecutiveErrors = ptrInt.Draw(t, "ConsecutiveErrors")
+		result.IntervalInSeconds = ptrInt.Draw(t, "IntervalInSeconds")
+		result.TimeoutInSeconds = ptrInt.Draw(t, "TimeoutInSeconds")
+		return result
+	})
 
 	return daprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUS(gens map[string]gopter.Gen) {
-	gens["ConsecutiveErrors"] = gen.PtrOf(gen.Int())
-	gens["IntervalInSeconds"] = gen.PtrOf(gen.Int())
-	gens["TimeoutInSeconds"] = gen.PtrOf(gen.Int())
-}
-
+// Test_DaprComponentResiliencyPolicyConfiguration_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of DaprComponentResiliencyPolicyConfiguration can be assigned to storage and back losslessly
 func Test_DaprComponentResiliencyPolicyConfiguration_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -255,44 +216,34 @@ func Test_DaprComponentResiliencyPolicyConfiguration_WhenPropertiesConverted_Rou
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from DaprComponentResiliencyPolicyConfiguration to DaprComponentResiliencyPolicyConfiguration via AssignProperties_To_DaprComponentResiliencyPolicyConfiguration & AssignProperties_From_DaprComponentResiliencyPolicyConfiguration returns original",
-		prop.ForAll(RunPropertyAssignmentTestForDaprComponentResiliencyPolicyConfiguration, DaprComponentResiliencyPolicyConfigurationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := DaprComponentResiliencyPolicyConfigurationGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForDaprComponentResiliencyPolicyConfiguration tests if a specific instance of DaprComponentResiliencyPolicyConfiguration can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForDaprComponentResiliencyPolicyConfiguration(subject DaprComponentResiliencyPolicyConfiguration) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.DaprComponentResiliencyPolicyConfiguration
+		err := copied.AssignProperties_To_DaprComponentResiliencyPolicyConfiguration(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.DaprComponentResiliencyPolicyConfiguration
-	err := copied.AssignProperties_To_DaprComponentResiliencyPolicyConfiguration(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual DaprComponentResiliencyPolicyConfiguration
+		err = actual.AssignProperties_From_DaprComponentResiliencyPolicyConfiguration(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual DaprComponentResiliencyPolicyConfiguration
-	err = actual.AssignProperties_From_DaprComponentResiliencyPolicyConfiguration(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_DaprComponentResiliencyPolicyConfiguration_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -302,29 +253,23 @@ func Test_DaprComponentResiliencyPolicyConfiguration_WhenSerializedToJson_Deseri
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DaprComponentResiliencyPolicyConfiguration via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDaprComponentResiliencyPolicyConfiguration, DaprComponentResiliencyPolicyConfigurationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDaprComponentResiliencyPolicyConfiguration)
 }
 
 // RunJSONSerializationTestForDaprComponentResiliencyPolicyConfiguration runs a test to see if a specific instance of DaprComponentResiliencyPolicyConfiguration round trips to JSON and back losslessly
-func RunJSONSerializationTestForDaprComponentResiliencyPolicyConfiguration(subject DaprComponentResiliencyPolicyConfiguration) string {
+func RunJSONSerializationTestForDaprComponentResiliencyPolicyConfiguration(t *rapid.T) {
+	subject := DaprComponentResiliencyPolicyConfigurationGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DaprComponentResiliencyPolicyConfiguration
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -333,36 +278,36 @@ func RunJSONSerializationTestForDaprComponentResiliencyPolicyConfiguration(subje
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DaprComponentResiliencyPolicyConfiguration instances for property testing - lazily instantiated by
 // DaprComponentResiliencyPolicyConfigurationGenerator()
-var daprComponentResiliencyPolicyConfigurationGenerator gopter.Gen
+var daprComponentResiliencyPolicyConfigurationGenerator *rapid.Generator[DaprComponentResiliencyPolicyConfiguration]
 
 // DaprComponentResiliencyPolicyConfigurationGenerator returns a generator of DaprComponentResiliencyPolicyConfiguration instances for property testing.
-func DaprComponentResiliencyPolicyConfigurationGenerator() gopter.Gen {
+func DaprComponentResiliencyPolicyConfigurationGenerator() *rapid.Generator[DaprComponentResiliencyPolicyConfiguration] {
 	if daprComponentResiliencyPolicyConfigurationGenerator != nil {
 		return daprComponentResiliencyPolicyConfigurationGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForDaprComponentResiliencyPolicyConfiguration(generators)
-	daprComponentResiliencyPolicyConfigurationGenerator = gen.Struct(reflect.TypeOf(DaprComponentResiliencyPolicyConfiguration{}), generators)
+	circuitBreakerPolicy := rapid.Ptr(DaprComponentResiliencyPolicyCircuitBreakerPolicyConfigurationGenerator(), true)
+	httpRetryPolicy := rapid.Ptr(DaprComponentResiliencyPolicyHttpRetryPolicyConfigurationGenerator(), true)
+	timeoutPolicy := rapid.Ptr(DaprComponentResiliencyPolicyTimeoutPolicyConfigurationGenerator(), true)
+
+	daprComponentResiliencyPolicyConfigurationGenerator = rapid.Custom(func(t *rapid.T) DaprComponentResiliencyPolicyConfiguration {
+		var result DaprComponentResiliencyPolicyConfiguration
+		result.CircuitBreakerPolicy = circuitBreakerPolicy.Draw(t, "CircuitBreakerPolicy")
+		result.HttpRetryPolicy = httpRetryPolicy.Draw(t, "HttpRetryPolicy")
+		result.TimeoutPolicy = timeoutPolicy.Draw(t, "TimeoutPolicy")
+		return result
+	})
 
 	return daprComponentResiliencyPolicyConfigurationGenerator
 }
 
-// AddRelatedPropertyGeneratorsForDaprComponentResiliencyPolicyConfiguration is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForDaprComponentResiliencyPolicyConfiguration(gens map[string]gopter.Gen) {
-	gens["CircuitBreakerPolicy"] = gen.PtrOf(DaprComponentResiliencyPolicyCircuitBreakerPolicyConfigurationGenerator())
-	gens["HttpRetryPolicy"] = gen.PtrOf(DaprComponentResiliencyPolicyHttpRetryPolicyConfigurationGenerator())
-	gens["TimeoutPolicy"] = gen.PtrOf(DaprComponentResiliencyPolicyTimeoutPolicyConfigurationGenerator())
-}
-
+// Test_DaprComponentResiliencyPolicyConfiguration_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of DaprComponentResiliencyPolicyConfiguration_STATUS can be assigned to storage and back losslessly
 func Test_DaprComponentResiliencyPolicyConfiguration_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -370,44 +315,34 @@ func Test_DaprComponentResiliencyPolicyConfiguration_STATUS_WhenPropertiesConver
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from DaprComponentResiliencyPolicyConfiguration_STATUS to DaprComponentResiliencyPolicyConfiguration_STATUS via AssignProperties_To_DaprComponentResiliencyPolicyConfiguration_STATUS & AssignProperties_From_DaprComponentResiliencyPolicyConfiguration_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForDaprComponentResiliencyPolicyConfiguration_STATUS, DaprComponentResiliencyPolicyConfiguration_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := DaprComponentResiliencyPolicyConfiguration_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForDaprComponentResiliencyPolicyConfiguration_STATUS tests if a specific instance of DaprComponentResiliencyPolicyConfiguration_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForDaprComponentResiliencyPolicyConfiguration_STATUS(subject DaprComponentResiliencyPolicyConfiguration_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.DaprComponentResiliencyPolicyConfiguration_STATUS
+		err := copied.AssignProperties_To_DaprComponentResiliencyPolicyConfiguration_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.DaprComponentResiliencyPolicyConfiguration_STATUS
-	err := copied.AssignProperties_To_DaprComponentResiliencyPolicyConfiguration_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual DaprComponentResiliencyPolicyConfiguration_STATUS
+		err = actual.AssignProperties_From_DaprComponentResiliencyPolicyConfiguration_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual DaprComponentResiliencyPolicyConfiguration_STATUS
-	err = actual.AssignProperties_From_DaprComponentResiliencyPolicyConfiguration_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_DaprComponentResiliencyPolicyConfiguration_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -417,29 +352,23 @@ func Test_DaprComponentResiliencyPolicyConfiguration_STATUS_WhenSerializedToJson
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DaprComponentResiliencyPolicyConfiguration_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDaprComponentResiliencyPolicyConfiguration_STATUS, DaprComponentResiliencyPolicyConfiguration_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDaprComponentResiliencyPolicyConfiguration_STATUS)
 }
 
 // RunJSONSerializationTestForDaprComponentResiliencyPolicyConfiguration_STATUS runs a test to see if a specific instance of DaprComponentResiliencyPolicyConfiguration_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDaprComponentResiliencyPolicyConfiguration_STATUS(subject DaprComponentResiliencyPolicyConfiguration_STATUS) string {
+func RunJSONSerializationTestForDaprComponentResiliencyPolicyConfiguration_STATUS(t *rapid.T) {
+	subject := DaprComponentResiliencyPolicyConfiguration_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DaprComponentResiliencyPolicyConfiguration_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -448,36 +377,36 @@ func RunJSONSerializationTestForDaprComponentResiliencyPolicyConfiguration_STATU
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DaprComponentResiliencyPolicyConfiguration_STATUS instances for property testing - lazily instantiated
 // by DaprComponentResiliencyPolicyConfiguration_STATUSGenerator()
-var daprComponentResiliencyPolicyConfiguration_STATUSGenerator gopter.Gen
+var daprComponentResiliencyPolicyConfiguration_STATUSGenerator *rapid.Generator[DaprComponentResiliencyPolicyConfiguration_STATUS]
 
 // DaprComponentResiliencyPolicyConfiguration_STATUSGenerator returns a generator of DaprComponentResiliencyPolicyConfiguration_STATUS instances for property testing.
-func DaprComponentResiliencyPolicyConfiguration_STATUSGenerator() gopter.Gen {
+func DaprComponentResiliencyPolicyConfiguration_STATUSGenerator() *rapid.Generator[DaprComponentResiliencyPolicyConfiguration_STATUS] {
 	if daprComponentResiliencyPolicyConfiguration_STATUSGenerator != nil {
 		return daprComponentResiliencyPolicyConfiguration_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForDaprComponentResiliencyPolicyConfiguration_STATUS(generators)
-	daprComponentResiliencyPolicyConfiguration_STATUSGenerator = gen.Struct(reflect.TypeOf(DaprComponentResiliencyPolicyConfiguration_STATUS{}), generators)
+	circuitBreakerPolicy := rapid.Ptr(DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator(), true)
+	httpRetryPolicy := rapid.Ptr(DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator(), true)
+	timeoutPolicy := rapid.Ptr(DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator(), true)
+
+	daprComponentResiliencyPolicyConfiguration_STATUSGenerator = rapid.Custom(func(t *rapid.T) DaprComponentResiliencyPolicyConfiguration_STATUS {
+		var result DaprComponentResiliencyPolicyConfiguration_STATUS
+		result.CircuitBreakerPolicy = circuitBreakerPolicy.Draw(t, "CircuitBreakerPolicy")
+		result.HttpRetryPolicy = httpRetryPolicy.Draw(t, "HttpRetryPolicy")
+		result.TimeoutPolicy = timeoutPolicy.Draw(t, "TimeoutPolicy")
+		return result
+	})
 
 	return daprComponentResiliencyPolicyConfiguration_STATUSGenerator
 }
 
-// AddRelatedPropertyGeneratorsForDaprComponentResiliencyPolicyConfiguration_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForDaprComponentResiliencyPolicyConfiguration_STATUS(gens map[string]gopter.Gen) {
-	gens["CircuitBreakerPolicy"] = gen.PtrOf(DaprComponentResiliencyPolicyCircuitBreakerPolicyConfiguration_STATUSGenerator())
-	gens["HttpRetryPolicy"] = gen.PtrOf(DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator())
-	gens["TimeoutPolicy"] = gen.PtrOf(DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator())
-}
-
+// Test_DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration can be assigned to storage and back losslessly
 func Test_DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -485,44 +414,34 @@ func Test_DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_WhenPropert
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration to DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration via AssignProperties_To_DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration & AssignProperties_From_DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration returns original",
-		prop.ForAll(RunPropertyAssignmentTestForDaprComponentResiliencyPolicyHttpRetryBackOffConfiguration, DaprComponentResiliencyPolicyHttpRetryBackOffConfigurationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := DaprComponentResiliencyPolicyHttpRetryBackOffConfigurationGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForDaprComponentResiliencyPolicyHttpRetryBackOffConfiguration tests if a specific instance of DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForDaprComponentResiliencyPolicyHttpRetryBackOffConfiguration(subject DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration
+		err := copied.AssignProperties_To_DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration
-	err := copied.AssignProperties_To_DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration
+		err = actual.AssignProperties_From_DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration
-	err = actual.AssignProperties_From_DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -532,29 +451,23 @@ func Test_DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_WhenSeriali
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryBackOffConfiguration, DaprComponentResiliencyPolicyHttpRetryBackOffConfigurationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryBackOffConfiguration)
 }
 
 // RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryBackOffConfiguration runs a test to see if a specific instance of DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration round trips to JSON and back losslessly
-func RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryBackOffConfiguration(subject DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration) string {
+func RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryBackOffConfiguration(t *rapid.T) {
+	subject := DaprComponentResiliencyPolicyHttpRetryBackOffConfigurationGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -563,35 +476,33 @@ func RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryBackOffCon
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration instances for property testing - lazily
 // instantiated by DaprComponentResiliencyPolicyHttpRetryBackOffConfigurationGenerator()
-var daprComponentResiliencyPolicyHttpRetryBackOffConfigurationGenerator gopter.Gen
+var daprComponentResiliencyPolicyHttpRetryBackOffConfigurationGenerator *rapid.Generator[DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration]
 
 // DaprComponentResiliencyPolicyHttpRetryBackOffConfigurationGenerator returns a generator of DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration instances for property testing.
-func DaprComponentResiliencyPolicyHttpRetryBackOffConfigurationGenerator() gopter.Gen {
+func DaprComponentResiliencyPolicyHttpRetryBackOffConfigurationGenerator() *rapid.Generator[DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration] {
 	if daprComponentResiliencyPolicyHttpRetryBackOffConfigurationGenerator != nil {
 		return daprComponentResiliencyPolicyHttpRetryBackOffConfigurationGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyHttpRetryBackOffConfiguration(generators)
-	daprComponentResiliencyPolicyHttpRetryBackOffConfigurationGenerator = gen.Struct(reflect.TypeOf(DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration{}), generators)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+
+	daprComponentResiliencyPolicyHttpRetryBackOffConfigurationGenerator = rapid.Custom(func(t *rapid.T) DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration {
+		var result DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration
+		result.InitialDelayInMilliseconds = ptrInt.Draw(t, "InitialDelayInMilliseconds")
+		result.MaxIntervalInMilliseconds = ptrInt.Draw(t, "MaxIntervalInMilliseconds")
+		return result
+	})
 
 	return daprComponentResiliencyPolicyHttpRetryBackOffConfigurationGenerator
 }
 
-// AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyHttpRetryBackOffConfiguration is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyHttpRetryBackOffConfiguration(gens map[string]gopter.Gen) {
-	gens["InitialDelayInMilliseconds"] = gen.PtrOf(gen.Int())
-	gens["MaxIntervalInMilliseconds"] = gen.PtrOf(gen.Int())
-}
-
+// Test_DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS can be assigned to storage and back losslessly
 func Test_DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -599,44 +510,34 @@ func Test_DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS_When
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS to DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS via AssignProperties_To_DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS & AssignProperties_From_DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForDaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS, DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForDaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS tests if a specific instance of DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForDaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS(subject DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS
+		err := copied.AssignProperties_To_DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS
-	err := copied.AssignProperties_To_DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS
+		err = actual.AssignProperties_From_DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS
-	err = actual.AssignProperties_From_DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -646,29 +547,23 @@ func Test_DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS_When
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS, DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS)
 }
 
 // RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS runs a test to see if a specific instance of DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS(subject DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS) string {
+func RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS(t *rapid.T) {
+	subject := DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -677,35 +572,33 @@ func RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryBackOffCon
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS instances for property testing -
 // lazily instantiated by DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator()
-var daprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator gopter.Gen
+var daprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator *rapid.Generator[DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS]
 
 // DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator returns a generator of DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS instances for property testing.
-func DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator() gopter.Gen {
+func DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator() *rapid.Generator[DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS] {
 	if daprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator != nil {
 		return daprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS(generators)
-	daprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator = gen.Struct(reflect.TypeOf(DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS{}), generators)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+
+	daprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator = rapid.Custom(func(t *rapid.T) DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS {
+		var result DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS
+		result.InitialDelayInMilliseconds = ptrInt.Draw(t, "InitialDelayInMilliseconds")
+		result.MaxIntervalInMilliseconds = ptrInt.Draw(t, "MaxIntervalInMilliseconds")
+		return result
+	})
 
 	return daprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUS(gens map[string]gopter.Gen) {
-	gens["InitialDelayInMilliseconds"] = gen.PtrOf(gen.Int())
-	gens["MaxIntervalInMilliseconds"] = gen.PtrOf(gen.Int())
-}
-
+// Test_DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration can be assigned to storage and back losslessly
 func Test_DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -713,44 +606,34 @@ func Test_DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_WhenProperti
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration to DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration via AssignProperties_To_DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration & AssignProperties_From_DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration returns original",
-		prop.ForAll(RunPropertyAssignmentTestForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration, DaprComponentResiliencyPolicyHttpRetryPolicyConfigurationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := DaprComponentResiliencyPolicyHttpRetryPolicyConfigurationGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration tests if a specific instance of DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration(subject DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration
+		err := copied.AssignProperties_To_DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration
-	err := copied.AssignProperties_To_DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration
+		err = actual.AssignProperties_From_DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration
-	err = actual.AssignProperties_From_DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -760,29 +643,23 @@ func Test_DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_WhenSerializ
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration, DaprComponentResiliencyPolicyHttpRetryPolicyConfigurationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration)
 }
 
 // RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration runs a test to see if a specific instance of DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration round trips to JSON and back losslessly
-func RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration(subject DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration) string {
+func RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration(t *rapid.T) {
+	subject := DaprComponentResiliencyPolicyHttpRetryPolicyConfigurationGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -791,48 +668,34 @@ func RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryPolicyConf
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration instances for property testing - lazily
 // instantiated by DaprComponentResiliencyPolicyHttpRetryPolicyConfigurationGenerator()
-var daprComponentResiliencyPolicyHttpRetryPolicyConfigurationGenerator gopter.Gen
+var daprComponentResiliencyPolicyHttpRetryPolicyConfigurationGenerator *rapid.Generator[DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration]
 
 // DaprComponentResiliencyPolicyHttpRetryPolicyConfigurationGenerator returns a generator of DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration instances for property testing.
-// We first initialize daprComponentResiliencyPolicyHttpRetryPolicyConfigurationGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func DaprComponentResiliencyPolicyHttpRetryPolicyConfigurationGenerator() gopter.Gen {
+func DaprComponentResiliencyPolicyHttpRetryPolicyConfigurationGenerator() *rapid.Generator[DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration] {
 	if daprComponentResiliencyPolicyHttpRetryPolicyConfigurationGenerator != nil {
 		return daprComponentResiliencyPolicyHttpRetryPolicyConfigurationGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration(generators)
-	daprComponentResiliencyPolicyHttpRetryPolicyConfigurationGenerator = gen.Struct(reflect.TypeOf(DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration{}), generators)
+	maxRetries := rapid.Ptr(rapid.Int(), true)
+	retryBackOff := rapid.Ptr(DaprComponentResiliencyPolicyHttpRetryBackOffConfigurationGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration(generators)
-	AddRelatedPropertyGeneratorsForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration(generators)
-	daprComponentResiliencyPolicyHttpRetryPolicyConfigurationGenerator = gen.Struct(reflect.TypeOf(DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration{}), generators)
+	daprComponentResiliencyPolicyHttpRetryPolicyConfigurationGenerator = rapid.Custom(func(t *rapid.T) DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration {
+		var result DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration
+		result.MaxRetries = maxRetries.Draw(t, "MaxRetries")
+		result.RetryBackOff = retryBackOff.Draw(t, "RetryBackOff")
+		return result
+	})
 
 	return daprComponentResiliencyPolicyHttpRetryPolicyConfigurationGenerator
 }
 
-// AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration(gens map[string]gopter.Gen) {
-	gens["MaxRetries"] = gen.PtrOf(gen.Int())
-}
-
-// AddRelatedPropertyGeneratorsForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration(gens map[string]gopter.Gen) {
-	gens["RetryBackOff"] = gen.PtrOf(DaprComponentResiliencyPolicyHttpRetryBackOffConfigurationGenerator())
-}
-
+// Test_DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS can be assigned to storage and back losslessly
 func Test_DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -840,44 +703,34 @@ func Test_DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS_WhenP
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS to DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS via AssignProperties_To_DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS & AssignProperties_From_DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS, DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS tests if a specific instance of DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS(subject DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS
+		err := copied.AssignProperties_To_DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS
-	err := copied.AssignProperties_To_DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS
+		err = actual.AssignProperties_From_DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS
-	err = actual.AssignProperties_From_DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -887,29 +740,23 @@ func Test_DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS_WhenS
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS, DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS)
 }
 
 // RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS runs a test to see if a specific instance of DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS(subject DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS) string {
+func RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS(t *rapid.T) {
+	subject := DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -918,48 +765,34 @@ func RunJSONSerializationTestForDaprComponentResiliencyPolicyHttpRetryPolicyConf
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS instances for property testing - lazily
 // instantiated by DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator()
-var daprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator gopter.Gen
+var daprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator *rapid.Generator[DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS]
 
 // DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator returns a generator of DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS instances for property testing.
-// We first initialize daprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator() gopter.Gen {
+func DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator() *rapid.Generator[DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS] {
 	if daprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator != nil {
 		return daprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS(generators)
-	daprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator = gen.Struct(reflect.TypeOf(DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS{}), generators)
+	maxRetries := rapid.Ptr(rapid.Int(), true)
+	retryBackOff := rapid.Ptr(DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS(generators)
-	AddRelatedPropertyGeneratorsForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS(generators)
-	daprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator = gen.Struct(reflect.TypeOf(DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS{}), generators)
+	daprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator = rapid.Custom(func(t *rapid.T) DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS {
+		var result DaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS
+		result.MaxRetries = maxRetries.Draw(t, "MaxRetries")
+		result.RetryBackOff = retryBackOff.Draw(t, "RetryBackOff")
+		return result
+	})
 
 	return daprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS(gens map[string]gopter.Gen) {
-	gens["MaxRetries"] = gen.PtrOf(gen.Int())
-}
-
-// AddRelatedPropertyGeneratorsForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForDaprComponentResiliencyPolicyHttpRetryPolicyConfiguration_STATUS(gens map[string]gopter.Gen) {
-	gens["RetryBackOff"] = gen.PtrOf(DaprComponentResiliencyPolicyHttpRetryBackOffConfiguration_STATUSGenerator())
-}
-
+// Test_DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of DaprComponentResiliencyPolicyTimeoutPolicyConfiguration can be assigned to storage and back losslessly
 func Test_DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -967,44 +800,34 @@ func Test_DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_WhenProperties
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from DaprComponentResiliencyPolicyTimeoutPolicyConfiguration to DaprComponentResiliencyPolicyTimeoutPolicyConfiguration via AssignProperties_To_DaprComponentResiliencyPolicyTimeoutPolicyConfiguration & AssignProperties_From_DaprComponentResiliencyPolicyTimeoutPolicyConfiguration returns original",
-		prop.ForAll(RunPropertyAssignmentTestForDaprComponentResiliencyPolicyTimeoutPolicyConfiguration, DaprComponentResiliencyPolicyTimeoutPolicyConfigurationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := DaprComponentResiliencyPolicyTimeoutPolicyConfigurationGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForDaprComponentResiliencyPolicyTimeoutPolicyConfiguration tests if a specific instance of DaprComponentResiliencyPolicyTimeoutPolicyConfiguration can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForDaprComponentResiliencyPolicyTimeoutPolicyConfiguration(subject DaprComponentResiliencyPolicyTimeoutPolicyConfiguration) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.DaprComponentResiliencyPolicyTimeoutPolicyConfiguration
+		err := copied.AssignProperties_To_DaprComponentResiliencyPolicyTimeoutPolicyConfiguration(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.DaprComponentResiliencyPolicyTimeoutPolicyConfiguration
-	err := copied.AssignProperties_To_DaprComponentResiliencyPolicyTimeoutPolicyConfiguration(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual DaprComponentResiliencyPolicyTimeoutPolicyConfiguration
+		err = actual.AssignProperties_From_DaprComponentResiliencyPolicyTimeoutPolicyConfiguration(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual DaprComponentResiliencyPolicyTimeoutPolicyConfiguration
-	err = actual.AssignProperties_From_DaprComponentResiliencyPolicyTimeoutPolicyConfiguration(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1014,29 +837,23 @@ func Test_DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_WhenSerialized
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DaprComponentResiliencyPolicyTimeoutPolicyConfiguration via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDaprComponentResiliencyPolicyTimeoutPolicyConfiguration, DaprComponentResiliencyPolicyTimeoutPolicyConfigurationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDaprComponentResiliencyPolicyTimeoutPolicyConfiguration)
 }
 
 // RunJSONSerializationTestForDaprComponentResiliencyPolicyTimeoutPolicyConfiguration runs a test to see if a specific instance of DaprComponentResiliencyPolicyTimeoutPolicyConfiguration round trips to JSON and back losslessly
-func RunJSONSerializationTestForDaprComponentResiliencyPolicyTimeoutPolicyConfiguration(subject DaprComponentResiliencyPolicyTimeoutPolicyConfiguration) string {
+func RunJSONSerializationTestForDaprComponentResiliencyPolicyTimeoutPolicyConfiguration(t *rapid.T) {
+	subject := DaprComponentResiliencyPolicyTimeoutPolicyConfigurationGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DaprComponentResiliencyPolicyTimeoutPolicyConfiguration
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1045,34 +862,32 @@ func RunJSONSerializationTestForDaprComponentResiliencyPolicyTimeoutPolicyConfig
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DaprComponentResiliencyPolicyTimeoutPolicyConfiguration instances for property testing - lazily
 // instantiated by DaprComponentResiliencyPolicyTimeoutPolicyConfigurationGenerator()
-var daprComponentResiliencyPolicyTimeoutPolicyConfigurationGenerator gopter.Gen
+var daprComponentResiliencyPolicyTimeoutPolicyConfigurationGenerator *rapid.Generator[DaprComponentResiliencyPolicyTimeoutPolicyConfiguration]
 
 // DaprComponentResiliencyPolicyTimeoutPolicyConfigurationGenerator returns a generator of DaprComponentResiliencyPolicyTimeoutPolicyConfiguration instances for property testing.
-func DaprComponentResiliencyPolicyTimeoutPolicyConfigurationGenerator() gopter.Gen {
+func DaprComponentResiliencyPolicyTimeoutPolicyConfigurationGenerator() *rapid.Generator[DaprComponentResiliencyPolicyTimeoutPolicyConfiguration] {
 	if daprComponentResiliencyPolicyTimeoutPolicyConfigurationGenerator != nil {
 		return daprComponentResiliencyPolicyTimeoutPolicyConfigurationGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyTimeoutPolicyConfiguration(generators)
-	daprComponentResiliencyPolicyTimeoutPolicyConfigurationGenerator = gen.Struct(reflect.TypeOf(DaprComponentResiliencyPolicyTimeoutPolicyConfiguration{}), generators)
+	responseTimeoutInSeconds := rapid.Ptr(rapid.Int(), true)
+
+	daprComponentResiliencyPolicyTimeoutPolicyConfigurationGenerator = rapid.Custom(func(t *rapid.T) DaprComponentResiliencyPolicyTimeoutPolicyConfiguration {
+		var result DaprComponentResiliencyPolicyTimeoutPolicyConfiguration
+		result.ResponseTimeoutInSeconds = responseTimeoutInSeconds.Draw(t, "ResponseTimeoutInSeconds")
+		return result
+	})
 
 	return daprComponentResiliencyPolicyTimeoutPolicyConfigurationGenerator
 }
 
-// AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyTimeoutPolicyConfiguration is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyTimeoutPolicyConfiguration(gens map[string]gopter.Gen) {
-	gens["ResponseTimeoutInSeconds"] = gen.PtrOf(gen.Int())
-}
-
+// Test_DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS can be assigned to storage and back losslessly
 func Test_DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1080,44 +895,34 @@ func Test_DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS_WhenPro
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS to DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS via AssignProperties_To_DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS & AssignProperties_From_DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForDaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS, DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForDaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS tests if a specific instance of DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForDaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS(subject DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS
+		err := copied.AssignProperties_To_DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS
-	err := copied.AssignProperties_To_DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS
+		err = actual.AssignProperties_From_DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS
-	err = actual.AssignProperties_From_DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1127,29 +932,23 @@ func Test_DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS_WhenSer
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS, DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS)
 }
 
 // RunJSONSerializationTestForDaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS runs a test to see if a specific instance of DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS(subject DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS) string {
+func RunJSONSerializationTestForDaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS(t *rapid.T) {
+	subject := DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1158,34 +957,32 @@ func RunJSONSerializationTestForDaprComponentResiliencyPolicyTimeoutPolicyConfig
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS instances for property testing - lazily
 // instantiated by DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator()
-var daprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator gopter.Gen
+var daprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator *rapid.Generator[DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS]
 
 // DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator returns a generator of DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS instances for property testing.
-func DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator() gopter.Gen {
+func DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator() *rapid.Generator[DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS] {
 	if daprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator != nil {
 		return daprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS(generators)
-	daprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator = gen.Struct(reflect.TypeOf(DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS{}), generators)
+	responseTimeoutInSeconds := rapid.Ptr(rapid.Int(), true)
+
+	daprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator = rapid.Custom(func(t *rapid.T) DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS {
+		var result DaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS
+		result.ResponseTimeoutInSeconds = responseTimeoutInSeconds.Draw(t, "ResponseTimeoutInSeconds")
+		return result
+	})
 
 	return daprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDaprComponentResiliencyPolicyTimeoutPolicyConfiguration_STATUS(gens map[string]gopter.Gen) {
-	gens["ResponseTimeoutInSeconds"] = gen.PtrOf(gen.Int())
-}
-
+// Test_ManagedEnvironmentsDaprComponentsResiliencyPolicy_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of ManagedEnvironmentsDaprComponentsResiliencyPolicy round trips to the hub storage version and back losslessly
 func Test_ManagedEnvironmentsDaprComponentsResiliencyPolicy_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1193,47 +990,37 @@ func Test_ManagedEnvironmentsDaprComponentsResiliencyPolicy_WhenConvertedToHub_R
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ManagedEnvironmentsDaprComponentsResiliencyPolicy to hub returns original",
-		prop.ForAll(RunResourceConversionTestForManagedEnvironmentsDaprComponentsResiliencyPolicy, ManagedEnvironmentsDaprComponentsResiliencyPolicyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ManagedEnvironmentsDaprComponentsResiliencyPolicyGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.ManagedEnvironmentsDaprComponentsResiliencyPolicy
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual ManagedEnvironmentsDaprComponentsResiliencyPolicy
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForManagedEnvironmentsDaprComponentsResiliencyPolicy tests if a specific instance of ManagedEnvironmentsDaprComponentsResiliencyPolicy round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForManagedEnvironmentsDaprComponentsResiliencyPolicy(subject ManagedEnvironmentsDaprComponentsResiliencyPolicy) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.ManagedEnvironmentsDaprComponentsResiliencyPolicy
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual ManagedEnvironmentsDaprComponentsResiliencyPolicy
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_ManagedEnvironmentsDaprComponentsResiliencyPolicy_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ManagedEnvironmentsDaprComponentsResiliencyPolicy can be assigned to storage and back losslessly
 func Test_ManagedEnvironmentsDaprComponentsResiliencyPolicy_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1241,44 +1028,34 @@ func Test_ManagedEnvironmentsDaprComponentsResiliencyPolicy_WhenPropertiesConver
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ManagedEnvironmentsDaprComponentsResiliencyPolicy to ManagedEnvironmentsDaprComponentsResiliencyPolicy via AssignProperties_To_ManagedEnvironmentsDaprComponentsResiliencyPolicy & AssignProperties_From_ManagedEnvironmentsDaprComponentsResiliencyPolicy returns original",
-		prop.ForAll(RunPropertyAssignmentTestForManagedEnvironmentsDaprComponentsResiliencyPolicy, ManagedEnvironmentsDaprComponentsResiliencyPolicyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ManagedEnvironmentsDaprComponentsResiliencyPolicyGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForManagedEnvironmentsDaprComponentsResiliencyPolicy tests if a specific instance of ManagedEnvironmentsDaprComponentsResiliencyPolicy can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForManagedEnvironmentsDaprComponentsResiliencyPolicy(subject ManagedEnvironmentsDaprComponentsResiliencyPolicy) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ManagedEnvironmentsDaprComponentsResiliencyPolicy
+		err := copied.AssignProperties_To_ManagedEnvironmentsDaprComponentsResiliencyPolicy(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ManagedEnvironmentsDaprComponentsResiliencyPolicy
-	err := copied.AssignProperties_To_ManagedEnvironmentsDaprComponentsResiliencyPolicy(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ManagedEnvironmentsDaprComponentsResiliencyPolicy
+		err = actual.AssignProperties_From_ManagedEnvironmentsDaprComponentsResiliencyPolicy(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ManagedEnvironmentsDaprComponentsResiliencyPolicy
-	err = actual.AssignProperties_From_ManagedEnvironmentsDaprComponentsResiliencyPolicy(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ManagedEnvironmentsDaprComponentsResiliencyPolicy_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1288,29 +1065,23 @@ func Test_ManagedEnvironmentsDaprComponentsResiliencyPolicy_WhenSerializedToJson
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironmentsDaprComponentsResiliencyPolicy via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironmentsDaprComponentsResiliencyPolicy, ManagedEnvironmentsDaprComponentsResiliencyPolicyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironmentsDaprComponentsResiliencyPolicy)
 }
 
 // RunJSONSerializationTestForManagedEnvironmentsDaprComponentsResiliencyPolicy runs a test to see if a specific instance of ManagedEnvironmentsDaprComponentsResiliencyPolicy round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironmentsDaprComponentsResiliencyPolicy(subject ManagedEnvironmentsDaprComponentsResiliencyPolicy) string {
+func RunJSONSerializationTestForManagedEnvironmentsDaprComponentsResiliencyPolicy(t *rapid.T) {
+	subject := ManagedEnvironmentsDaprComponentsResiliencyPolicyGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironmentsDaprComponentsResiliencyPolicy
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1319,35 +1090,34 @@ func RunJSONSerializationTestForManagedEnvironmentsDaprComponentsResiliencyPolic
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironmentsDaprComponentsResiliencyPolicy instances for property testing - lazily instantiated
 // by ManagedEnvironmentsDaprComponentsResiliencyPolicyGenerator()
-var managedEnvironmentsDaprComponentsResiliencyPolicyGenerator gopter.Gen
+var managedEnvironmentsDaprComponentsResiliencyPolicyGenerator *rapid.Generator[ManagedEnvironmentsDaprComponentsResiliencyPolicy]
 
 // ManagedEnvironmentsDaprComponentsResiliencyPolicyGenerator returns a generator of ManagedEnvironmentsDaprComponentsResiliencyPolicy instances for property testing.
-func ManagedEnvironmentsDaprComponentsResiliencyPolicyGenerator() gopter.Gen {
+func ManagedEnvironmentsDaprComponentsResiliencyPolicyGenerator() *rapid.Generator[ManagedEnvironmentsDaprComponentsResiliencyPolicy] {
 	if managedEnvironmentsDaprComponentsResiliencyPolicyGenerator != nil {
 		return managedEnvironmentsDaprComponentsResiliencyPolicyGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForManagedEnvironmentsDaprComponentsResiliencyPolicy(generators)
-	managedEnvironmentsDaprComponentsResiliencyPolicyGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsDaprComponentsResiliencyPolicy{}), generators)
+	spec := ManagedEnvironmentsDaprComponentsResiliencyPolicy_SpecGenerator()
+	status := ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator()
+
+	managedEnvironmentsDaprComponentsResiliencyPolicyGenerator = rapid.Custom(func(t *rapid.T) ManagedEnvironmentsDaprComponentsResiliencyPolicy {
+		var result ManagedEnvironmentsDaprComponentsResiliencyPolicy
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return managedEnvironmentsDaprComponentsResiliencyPolicyGenerator
 }
 
-// AddRelatedPropertyGeneratorsForManagedEnvironmentsDaprComponentsResiliencyPolicy is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedEnvironmentsDaprComponentsResiliencyPolicy(gens map[string]gopter.Gen) {
-	gens["Spec"] = ManagedEnvironmentsDaprComponentsResiliencyPolicy_SpecGenerator()
-	gens["Status"] = ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator()
-}
-
+// Test_ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec can be assigned to storage and back losslessly
 func Test_ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1355,44 +1125,34 @@ func Test_ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec_WhenProp
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec to ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec via AssignProperties_To_ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec & AssignProperties_From_ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec, ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec tests if a specific instance of ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec(subject ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec
+		err := copied.AssignProperties_To_ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec
-	err := copied.AssignProperties_To_ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec
+		err = actual.AssignProperties_From_ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec
-	err = actual.AssignProperties_From_ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1402,29 +1162,23 @@ func Test_ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec_WhenSeri
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec, ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec)
 }
 
 // RunJSONSerializationTestForManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec runs a test to see if a specific instance of ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec(subject ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec) string {
+func RunJSONSerializationTestForManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec(t *rapid.T) {
+	subject := ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1433,28 +1187,26 @@ func RunJSONSerializationTestForManagedEnvironmentsDaprComponentsResiliencyPolic
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec instances for property testing - lazily
 // instantiated by ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpecGenerator()
-var managedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpecGenerator gopter.Gen
+var managedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpecGenerator *rapid.Generator[ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec]
 
 // ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpecGenerator returns a generator of ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec instances for property testing.
-func ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpecGenerator() gopter.Gen {
+func ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpecGenerator() *rapid.Generator[ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec] {
 	if managedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpecGenerator != nil {
 		return managedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	managedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpecGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec{}), generators)
+	managedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpecGenerator = rapid.Just(ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpec{})
 
 	return managedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpecGenerator
 }
 
+// Test_ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS can be assigned to storage and back losslessly
 func Test_ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1462,44 +1214,34 @@ func Test_ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS_WhenPropertie
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS to ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS via AssignProperties_To_ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS & AssignProperties_From_ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS, ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS tests if a specific instance of ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS(subject ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS
+		err := copied.AssignProperties_To_ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS
-	err := copied.AssignProperties_To_ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS
+		err = actual.AssignProperties_From_ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS
-	err = actual.AssignProperties_From_ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1509,29 +1251,23 @@ func Test_ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS_WhenSerialize
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS, ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS)
 }
 
 // RunJSONSerializationTestForManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS runs a test to see if a specific instance of ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS(subject ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS) string {
+func RunJSONSerializationTestForManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS(t *rapid.T) {
+	subject := ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1540,52 +1276,39 @@ func RunJSONSerializationTestForManagedEnvironmentsDaprComponentsResiliencyPolic
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS instances for property testing - lazily
 // instantiated by ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator()
-var managedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator gopter.Gen
+var managedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator *rapid.Generator[ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS]
 
 // ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator returns a generator of ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS instances for property testing.
-// We first initialize managedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator() gopter.Gen {
+func ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator() *rapid.Generator[ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS] {
 	if managedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator != nil {
 		return managedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS(generators)
-	managedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	ptrDaprComponentResiliencyPolicyConfigurationSTATUS := rapid.Ptr(DaprComponentResiliencyPolicyConfiguration_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS(generators)
-	AddRelatedPropertyGeneratorsForManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS(generators)
-	managedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS{}), generators)
+	managedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator = rapid.Custom(func(t *rapid.T) ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS {
+		var result ManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.InboundPolicy = ptrDaprComponentResiliencyPolicyConfigurationSTATUS.Draw(t, "InboundPolicy")
+		result.Name = ptrString.Draw(t, "Name")
+		result.OutboundPolicy = ptrDaprComponentResiliencyPolicyConfigurationSTATUS.Draw(t, "OutboundPolicy")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return managedEnvironmentsDaprComponentsResiliencyPolicy_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedEnvironmentsDaprComponentsResiliencyPolicy_STATUS(gens map[string]gopter.Gen) {
-	gens["InboundPolicy"] = gen.PtrOf(DaprComponentResiliencyPolicyConfiguration_STATUSGenerator())
-	gens["OutboundPolicy"] = gen.PtrOf(DaprComponentResiliencyPolicyConfiguration_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
-}
-
+// Test_ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec can be assigned to storage and back losslessly
 func Test_ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1593,44 +1316,34 @@ func Test_ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec_WhenPropertiesC
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec to ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec via AssignProperties_To_ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec & AssignProperties_From_ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec, ManagedEnvironmentsDaprComponentsResiliencyPolicy_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ManagedEnvironmentsDaprComponentsResiliencyPolicy_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec tests if a specific instance of ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec(subject ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec
+		err := copied.AssignProperties_To_ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec
-	err := copied.AssignProperties_To_ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec
+		err = actual.AssignProperties_From_ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec
-	err = actual.AssignProperties_From_ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1640,29 +1353,23 @@ func Test_ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec_WhenSerializedT
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec, ManagedEnvironmentsDaprComponentsResiliencyPolicy_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec)
 }
 
 // RunJSONSerializationTestForManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec runs a test to see if a specific instance of ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec(subject ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec) string {
+func RunJSONSerializationTestForManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec(t *rapid.T) {
+	subject := ManagedEnvironmentsDaprComponentsResiliencyPolicy_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1671,46 +1378,32 @@ func RunJSONSerializationTestForManagedEnvironmentsDaprComponentsResiliencyPolic
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec instances for property testing - lazily
 // instantiated by ManagedEnvironmentsDaprComponentsResiliencyPolicy_SpecGenerator()
-var managedEnvironmentsDaprComponentsResiliencyPolicy_SpecGenerator gopter.Gen
+var managedEnvironmentsDaprComponentsResiliencyPolicy_SpecGenerator *rapid.Generator[ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec]
 
 // ManagedEnvironmentsDaprComponentsResiliencyPolicy_SpecGenerator returns a generator of ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec instances for property testing.
-// We first initialize managedEnvironmentsDaprComponentsResiliencyPolicy_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ManagedEnvironmentsDaprComponentsResiliencyPolicy_SpecGenerator() gopter.Gen {
+func ManagedEnvironmentsDaprComponentsResiliencyPolicy_SpecGenerator() *rapid.Generator[ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec] {
 	if managedEnvironmentsDaprComponentsResiliencyPolicy_SpecGenerator != nil {
 		return managedEnvironmentsDaprComponentsResiliencyPolicy_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec(generators)
-	managedEnvironmentsDaprComponentsResiliencyPolicy_SpecGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec{}), generators)
+	ptrDaprComponentResiliencyPolicyConfiguration := rapid.Ptr(DaprComponentResiliencyPolicyConfigurationGenerator(), true)
+	azureName := rapid.String()
+	operatorSpec := rapid.Ptr(ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpecGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec(generators)
-	AddRelatedPropertyGeneratorsForManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec(generators)
-	managedEnvironmentsDaprComponentsResiliencyPolicy_SpecGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec{}), generators)
+	managedEnvironmentsDaprComponentsResiliencyPolicy_SpecGenerator = rapid.Custom(func(t *rapid.T) ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec {
+		var result ManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.InboundPolicy = ptrDaprComponentResiliencyPolicyConfiguration.Draw(t, "InboundPolicy")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.OutboundPolicy = ptrDaprComponentResiliencyPolicyConfiguration.Draw(t, "OutboundPolicy")
+		return result
+	})
 
 	return managedEnvironmentsDaprComponentsResiliencyPolicy_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedEnvironmentsDaprComponentsResiliencyPolicy_Spec(gens map[string]gopter.Gen) {
-	gens["InboundPolicy"] = gen.PtrOf(DaprComponentResiliencyPolicyConfigurationGenerator())
-	gens["OperatorSpec"] = gen.PtrOf(ManagedEnvironmentsDaprComponentsResiliencyPolicyOperatorSpecGenerator())
-	gens["OutboundPolicy"] = gen.PtrOf(DaprComponentResiliencyPolicyConfigurationGenerator())
 }

@@ -100,12 +100,13 @@ Cluster: Resource
     │   ├── PostgreSqlVersion: *Enum (2 values)
     │   │   ├── "17"
     │   │   └── "18"
-    │   ├── ProvisioningState: *Enum (5 values)
+    │   ├── ProvisioningState: *Enum (6 values)
     │   │   ├── "Canceled"
     │   │   ├── "Failed"
     │   │   ├── "InProgress"
     │   │   ├── "Provisioning"
-    │   │   └── "Succeeded"
+    │   │   ├── "Succeeded"
+    │   │   └── "Updating"
     │   ├── ReadWritePool: *Object (1 property)
     │   │   └── DesignatedPoolResourceId: *string
     │   └── State: *Enum (5 values)
@@ -182,12 +183,13 @@ ClustersChangeDataCapture: Resource
     │   │   └── ReadWriteEndpointState: *Enum (2 values)
     │   │       ├── "Ready"
     │   │       └── "Unavailable"
-    │   ├── ProvisioningState: *Enum (5 values)
+    │   ├── ProvisioningState: *Enum (6 values)
     │   │   ├── "Canceled"
     │   │   ├── "Failed"
     │   │   ├── "InProgress"
     │   │   ├── "Provisioning"
-    │   │   └── "Succeeded"
+    │   │   ├── "Succeeded"
+    │   │   └── "Updating"
     │   ├── ReplicationArchitecture: *Enum (3 values)
     │   │   ├── "ComputeBased"
     │   │   ├── "Hybrid"
@@ -260,12 +262,13 @@ ClustersChangeDataCaptureConfiguration: Resource
     │   │   │   └── "Upgrading"
     │   │   └── Version: *string
     │   ├── LogicalStreamId: *string
-    │   ├── ProvisioningState: *Enum (5 values)
+    │   ├── ProvisioningState: *Enum (6 values)
     │   │   ├── "Canceled"
     │   │   ├── "Failed"
     │   │   ├── "InProgress"
     │   │   ├── "Provisioning"
-    │   │   └── "Succeeded"
+    │   │   ├── "Succeeded"
+    │   │   └── "Updating"
     │   ├── Replication: *Object (3 properties)
     │   │   ├── ExternalArtifactId: *string
     │   │   ├── LastConnectedAtUtc: *string
@@ -359,12 +362,13 @@ ClustersChangeDataCaptureDestination: Resource
     │   │   ├── "Enabling"
     │   │   ├── "Failed"
     │   │   └── "WaitingForIdentity"
-    │   ├── ProvisioningState: *Enum (5 values)
+    │   ├── ProvisioningState: *Enum (6 values)
     │   │   ├── "Canceled"
     │   │   ├── "Failed"
     │   │   ├── "InProgress"
     │   │   ├── "Provisioning"
-    │   │   └── "Succeeded"
+    │   │   ├── "Succeeded"
+    │   │   └── "Updating"
     │   └── Status: *Object (2 properties)
     │       ├── Code: *string
     │       └── Message: *string
@@ -417,12 +421,13 @@ ClustersChangeDataCaptureDestinationsIdentityAssignment: Resource
     │   │   └── "Removing"
     │   ├── IdentityResourceId: *string
     │   ├── PrincipalId: *string
-    │   ├── ProvisioningState: *Enum (5 values)
+    │   ├── ProvisioningState: *Enum (6 values)
     │   │   ├── "Canceled"
     │   │   ├── "Failed"
     │   │   ├── "InProgress"
     │   │   ├── "Provisioning"
-    │   │   └── "Succeeded"
+    │   │   ├── "Succeeded"
+    │   │   └── "Updating"
     │   ├── Status: *Object (2 properties)
     │   │   ├── Code: *string
     │   │   └── Message: *string
@@ -495,12 +500,13 @@ ClustersMicrosoftEntraAdministrator: Resource
     │   │   ├── "ServicePrincipal"
     │   │   ├── "Unknown"
     │   │   └── "User"
-    │   ├── ProvisioningState: *Enum (5 values)
+    │   ├── ProvisioningState: *Enum (6 values)
     │   │   ├── "Canceled"
     │   │   ├── "Failed"
     │   │   ├── "InProgress"
     │   │   ├── "Provisioning"
-    │   │   └── "Succeeded"
+    │   │   ├── "Succeeded"
+    │   │   └── "Updating"
     │   └── TenantId: *string
     ├── SystemData: *Object (6 properties)
     │   ├── CreatedAt: *string
@@ -535,12 +541,13 @@ ClustersMicrosoftEntraAuthentication: Resource
     ├── Id: *string
     ├── Name: *string
     ├── Properties: *Object (2 properties)
-    │   ├── ProvisioningState: *Enum (5 values)
+    │   ├── ProvisioningState: *Enum (6 values)
     │   │   ├── "Canceled"
     │   │   ├── "Failed"
     │   │   ├── "InProgress"
     │   │   ├── "Provisioning"
-    │   │   └── "Succeeded"
+    │   │   ├── "Succeeded"
+    │   │   └── "Updating"
     │   └── State: *Enum (2 values)
     │       ├── "Disabled"
     │       └── "Enabled"
@@ -582,12 +589,13 @@ ClustersPasswordAuthentication: Resource
     ├── Id: *string
     ├── Name: *string
     ├── Properties: *Object (2 properties)
-    │   ├── ProvisioningState: *Enum (5 values)
+    │   ├── ProvisioningState: *Enum (6 values)
     │   │   ├── "Canceled"
     │   │   ├── "Failed"
     │   │   ├── "InProgress"
     │   │   ├── "Provisioning"
-    │   │   └── "Succeeded"
+    │   │   ├── "Succeeded"
+    │   │   └── "Updating"
     │   └── State: *Enum (2 values)
     │       ├── "Disabled"
     │       └── "Enabled"
@@ -610,7 +618,7 @@ ClustersPasswordAuthentication: Resource
 
 ClustersPool: Resource
 ├── Owner: Cluster
-├── Spec: Object (5 properties)
+├── Spec: Object (4 properties)
 │   ├── AzureName: Validated<string> (3 rules)
 │   │   ├── Rule 0: MaxLength: 63
 │   │   ├── Rule 1: MinLength: 1
@@ -619,37 +627,36 @@ ClustersPool: Resource
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── Owner: *genruntime.KnownResourceReference
-│   ├── Properties: *Object (5 properties)
-│   │   ├── ComputeModel: *Object (4 properties)
-│   │   │   ├── ComputeGeneration: Validated<*int> (1 rule)
-│   │   │   │   └── Rule 0: Minimum: 1
-│   │   │   ├── ComputeProcessor: *Enum (2 values)
-│   │   │   │   ├── "AMD"
-│   │   │   │   └── "Intel"
-│   │   │   ├── Type: *Enum (1 value)
-│   │   │   │   └── "Provisioned"
-│   │   │   └── VCores: *Validated<int> (2 rules)
-│   │   │       ├── Rule 0: Maximum: 192
-│   │   │       └── Rule 1: Minimum: 2
-│   │   ├── HighAvailability: *Object (1 property)
-│   │   │   └── Mode: *Enum (3 values)
-│   │   │       ├── "AnyZone"
-│   │   │       ├── "Disabled"
-│   │   │       └── "ZoneRedundant"
-│   │   ├── NodeCount: *Validated<int> (2 rules)
-│   │   │   ├── Rule 0: Maximum: 16
-│   │   │   └── Rule 1: Minimum: 1
-│   │   ├── ParameterGroup: *Object (2 properties)
-│   │   │   ├── ApplyMethod: *Enum (2 values)
-│   │   │   │   ├── "Immediate"
-│   │   │   │   └── "PendingReboot"
-│   │   │   └── ParameterGroupResourceReference: *genruntime.ResourceReference
-│   │   └── ScheduledMaintenance: *Object (1 property)
-│   │       └── System: *Object (1 property)
-│   │           └── MaintenanceManagementType: *Enum (1 value)
-│   │               └── "System"
-│   └── Tags: map[string]string
-└── Status: Object (7 properties)
+│   └── Properties: *Object (5 properties)
+│       ├── ComputeModel: *Object (4 properties)
+│       │   ├── ComputeGeneration: Validated<*int> (1 rule)
+│       │   │   └── Rule 0: Minimum: 1
+│       │   ├── ComputeProcessor: *Enum (2 values)
+│       │   │   ├── "AMD"
+│       │   │   └── "Intel"
+│       │   ├── Type: *Enum (1 value)
+│       │   │   └── "Provisioned"
+│       │   └── VCores: *Validated<int> (2 rules)
+│       │       ├── Rule 0: Maximum: 192
+│       │       └── Rule 1: Minimum: 2
+│       ├── HighAvailability: *Object (1 property)
+│       │   └── Mode: *Enum (3 values)
+│       │       ├── "AnyZone"
+│       │       ├── "Disabled"
+│       │       └── "ZoneRedundant"
+│       ├── NodeCount: *Validated<int> (2 rules)
+│       │   ├── Rule 0: Maximum: 16
+│       │   └── Rule 1: Minimum: 1
+│       ├── ParameterGroup: *Object (2 properties)
+│       │   ├── ApplyMethod: *Enum (2 values)
+│       │   │   ├── "Immediate"
+│       │   │   └── "PendingReboot"
+│       │   └── ParameterGroupResourceReference: *genruntime.ResourceReference
+│       └── ScheduledMaintenance: *Object (1 property)
+│           └── System: *Object (1 property)
+│               └── MaintenanceManagementType: *Enum (1 value)
+│                   └── "System"
+└── Status: Object (6 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string
     ├── Name: *string
@@ -678,12 +685,13 @@ ClustersPool: Resource
     │   │       ├── "FailedToApply"
     │   │       ├── "InSync"
     │   │       └── "PendingReboot"
-    │   ├── ProvisioningState: *Enum (5 values)
+    │   ├── ProvisioningState: *Enum (6 values)
     │   │   ├── "Canceled"
     │   │   ├── "Failed"
     │   │   ├── "InProgress"
     │   │   ├── "Provisioning"
-    │   │   └── "Succeeded"
+    │   │   ├── "Succeeded"
+    │   │   └── "Updating"
     │   ├── ScheduledMaintenance: *Object (1 property)
     │   │   └── System: *Object (1 property)
     │   │       └── MaintenanceManagementType: *Enum (1 value)
@@ -713,16 +721,15 @@ ClustersPool: Resource
     │       ├── "Key"
     │       ├── "ManagedIdentity"
     │       └── "User"
-    ├── Tags: map[string]string
     └── Type: *string
 
 ClustersPoolsFirewallRule: Resource
 ├── Owner: ClustersPool
 ├── Spec: Object (4 properties)
 │   ├── AzureName: Validated<string> (3 rules)
-│   │   ├── Rule 0: MaxLength: 128
+│   │   ├── Rule 0: MaxLength: 80
 │   │   ├── Rule 1: MinLength: 1
-│   │   └── Rule 2: Pattern: "^[a-zA-Z0-9][-a-zA-Z0-9]*[a-zA-Z0-9]$"
+│   │   └── Rule 2: Pattern: "^[a-zA-Z0-9](?:[a-zA-Z0-9_.-]{0,78}[a-zA-Z0-9_])?$"
 │   ├── OperatorSpec: *Object (2 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   └── SecretExpressions: *core.DestinationExpression[]
@@ -741,12 +748,13 @@ ClustersPoolsFirewallRule: Resource
     ├── Properties: *Object (4 properties)
     │   ├── Description: *string
     │   ├── EndIpAddress: *string
-    │   ├── ProvisioningState: *Enum (5 values)
+    │   ├── ProvisioningState: *Enum (6 values)
     │   │   ├── "Canceled"
     │   │   ├── "Failed"
     │   │   ├── "InProgress"
     │   │   ├── "Provisioning"
-    │   │   └── "Succeeded"
+    │   │   ├── "Succeeded"
+    │   │   └── "Updating"
     │   └── StartIpAddress: *string
     ├── SystemData: *Object (6 properties)
     │   ├── CreatedAt: *string
@@ -862,12 +870,13 @@ ParameterGroup: Resource
     │   ├── PostgreSqlVersion: *Enum (2 values)
     │   │   ├── "17"
     │   │   └── "18"
-    │   └── ProvisioningState: *Enum (5 values)
+    │   └── ProvisioningState: *Enum (6 values)
     │       ├── "Canceled"
     │       ├── "Failed"
     │       ├── "InProgress"
     │       ├── "Provisioning"
-    │       └── "Succeeded"
+    │       ├── "Succeeded"
+    │       └── "Updating"
     ├── SystemData: *Object (6 properties)
     │   ├── CreatedAt: *string
     │   ├── CreatedBy: *string

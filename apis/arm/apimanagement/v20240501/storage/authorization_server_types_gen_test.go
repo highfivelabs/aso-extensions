@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_AuthorizationServer_WhenSerializedToJson_DeserializesAsEqual(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AuthorizationServer via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAuthorizationServer, AuthorizationServerGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAuthorizationServer)
 }
 
 // RunJSONSerializationTestForAuthorizationServer runs a test to see if a specific instance of AuthorizationServer round trips to JSON and back losslessly
-func RunJSONSerializationTestForAuthorizationServer(subject AuthorizationServer) string {
+func RunJSONSerializationTestForAuthorizationServer(t *rapid.T) {
+	subject := AuthorizationServerGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AuthorizationServer
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,33 +45,31 @@ func RunJSONSerializationTestForAuthorizationServer(subject AuthorizationServer)
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AuthorizationServer instances for property testing - lazily instantiated by
 // AuthorizationServerGenerator()
-var authorizationServerGenerator gopter.Gen
+var authorizationServerGenerator *rapid.Generator[AuthorizationServer]
 
 // AuthorizationServerGenerator returns a generator of AuthorizationServer instances for property testing.
-func AuthorizationServerGenerator() gopter.Gen {
+func AuthorizationServerGenerator() *rapid.Generator[AuthorizationServer] {
 	if authorizationServerGenerator != nil {
 		return authorizationServerGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForAuthorizationServer(generators)
-	authorizationServerGenerator = gen.Struct(reflect.TypeOf(AuthorizationServer{}), generators)
+	spec := AuthorizationServer_SpecGenerator()
+	status := AuthorizationServer_STATUSGenerator()
+
+	authorizationServerGenerator = rapid.Custom(func(t *rapid.T) AuthorizationServer {
+		var result AuthorizationServer
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return authorizationServerGenerator
-}
-
-// AddRelatedPropertyGeneratorsForAuthorizationServer is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAuthorizationServer(gens map[string]gopter.Gen) {
-	gens["Spec"] = AuthorizationServer_SpecGenerator()
-	gens["Status"] = AuthorizationServer_STATUSGenerator()
 }
 
 func Test_AuthorizationServerOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -91,29 +79,23 @@ func Test_AuthorizationServerOperatorSpec_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AuthorizationServerOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAuthorizationServerOperatorSpec, AuthorizationServerOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAuthorizationServerOperatorSpec)
 }
 
 // RunJSONSerializationTestForAuthorizationServerOperatorSpec runs a test to see if a specific instance of AuthorizationServerOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForAuthorizationServerOperatorSpec(subject AuthorizationServerOperatorSpec) string {
+func RunJSONSerializationTestForAuthorizationServerOperatorSpec(t *rapid.T) {
+	subject := AuthorizationServerOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AuthorizationServerOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -122,24 +104,21 @@ func RunJSONSerializationTestForAuthorizationServerOperatorSpec(subject Authoriz
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AuthorizationServerOperatorSpec instances for property testing - lazily instantiated by
 // AuthorizationServerOperatorSpecGenerator()
-var authorizationServerOperatorSpecGenerator gopter.Gen
+var authorizationServerOperatorSpecGenerator *rapid.Generator[AuthorizationServerOperatorSpec]
 
 // AuthorizationServerOperatorSpecGenerator returns a generator of AuthorizationServerOperatorSpec instances for property testing.
-func AuthorizationServerOperatorSpecGenerator() gopter.Gen {
+func AuthorizationServerOperatorSpecGenerator() *rapid.Generator[AuthorizationServerOperatorSpec] {
 	if authorizationServerOperatorSpecGenerator != nil {
 		return authorizationServerOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	authorizationServerOperatorSpecGenerator = gen.Struct(reflect.TypeOf(AuthorizationServerOperatorSpec{}), generators)
+	authorizationServerOperatorSpecGenerator = rapid.Just(AuthorizationServerOperatorSpec{})
 
 	return authorizationServerOperatorSpecGenerator
 }
@@ -151,29 +130,23 @@ func Test_AuthorizationServer_STATUS_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AuthorizationServer_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAuthorizationServer_STATUS, AuthorizationServer_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAuthorizationServer_STATUS)
 }
 
 // RunJSONSerializationTestForAuthorizationServer_STATUS runs a test to see if a specific instance of AuthorizationServer_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForAuthorizationServer_STATUS(subject AuthorizationServer_STATUS) string {
+func RunJSONSerializationTestForAuthorizationServer_STATUS(t *rapid.T) {
+	subject := AuthorizationServer_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AuthorizationServer_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -182,63 +155,50 @@ func RunJSONSerializationTestForAuthorizationServer_STATUS(subject Authorization
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AuthorizationServer_STATUS instances for property testing - lazily instantiated by
 // AuthorizationServer_STATUSGenerator()
-var authorizationServer_STATUSGenerator gopter.Gen
+var authorizationServer_STATUSGenerator *rapid.Generator[AuthorizationServer_STATUS]
 
 // AuthorizationServer_STATUSGenerator returns a generator of AuthorizationServer_STATUS instances for property testing.
-// We first initialize authorizationServer_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func AuthorizationServer_STATUSGenerator() gopter.Gen {
+func AuthorizationServer_STATUSGenerator() *rapid.Generator[AuthorizationServer_STATUS] {
 	if authorizationServer_STATUSGenerator != nil {
 		return authorizationServer_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAuthorizationServer_STATUS(generators)
-	authorizationServer_STATUSGenerator = gen.Struct(reflect.TypeOf(AuthorizationServer_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	sliceOfString := rapid.SliceOf(rapid.String())
+	ptrBool := rapid.Ptr(rapid.Bool(), true)
+	tokenBodyParameters := rapid.SliceOf(TokenBodyParameterContract_STATUSGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAuthorizationServer_STATUS(generators)
-	AddRelatedPropertyGeneratorsForAuthorizationServer_STATUS(generators)
-	authorizationServer_STATUSGenerator = gen.Struct(reflect.TypeOf(AuthorizationServer_STATUS{}), generators)
+	authorizationServer_STATUSGenerator = rapid.Custom(func(t *rapid.T) AuthorizationServer_STATUS {
+		var result AuthorizationServer_STATUS
+		result.AuthorizationEndpoint = ptrString.Draw(t, "AuthorizationEndpoint")
+		result.AuthorizationMethods = sliceOfString.Draw(t, "AuthorizationMethods")
+		result.BearerTokenSendingMethods = sliceOfString.Draw(t, "BearerTokenSendingMethods")
+		result.ClientAuthenticationMethod = sliceOfString.Draw(t, "ClientAuthenticationMethod")
+		result.ClientId = ptrString.Draw(t, "ClientId")
+		result.ClientRegistrationEndpoint = ptrString.Draw(t, "ClientRegistrationEndpoint")
+		result.DefaultScope = ptrString.Draw(t, "DefaultScope")
+		result.Description = ptrString.Draw(t, "Description")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.GrantTypes = sliceOfString.Draw(t, "GrantTypes")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.ResourceOwnerUsername = ptrString.Draw(t, "ResourceOwnerUsername")
+		result.SupportState = ptrBool.Draw(t, "SupportState")
+		result.TokenBodyParameters = tokenBodyParameters.Draw(t, "TokenBodyParameters")
+		result.TokenEndpoint = ptrString.Draw(t, "TokenEndpoint")
+		result.Type = ptrString.Draw(t, "Type")
+		result.UseInApiDocumentation = ptrBool.Draw(t, "UseInApiDocumentation")
+		result.UseInTestConsole = ptrBool.Draw(t, "UseInTestConsole")
+		return result
+	})
 
 	return authorizationServer_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAuthorizationServer_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAuthorizationServer_STATUS(gens map[string]gopter.Gen) {
-	gens["AuthorizationEndpoint"] = gen.PtrOf(gen.AlphaString())
-	gens["AuthorizationMethods"] = gen.SliceOf(gen.AlphaString())
-	gens["BearerTokenSendingMethods"] = gen.SliceOf(gen.AlphaString())
-	gens["ClientAuthenticationMethod"] = gen.SliceOf(gen.AlphaString())
-	gens["ClientId"] = gen.PtrOf(gen.AlphaString())
-	gens["ClientRegistrationEndpoint"] = gen.PtrOf(gen.AlphaString())
-	gens["DefaultScope"] = gen.PtrOf(gen.AlphaString())
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["DisplayName"] = gen.PtrOf(gen.AlphaString())
-	gens["GrantTypes"] = gen.SliceOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["ResourceOwnerUsername"] = gen.PtrOf(gen.AlphaString())
-	gens["SupportState"] = gen.PtrOf(gen.Bool())
-	gens["TokenEndpoint"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-	gens["UseInApiDocumentation"] = gen.PtrOf(gen.Bool())
-	gens["UseInTestConsole"] = gen.PtrOf(gen.Bool())
-}
-
-// AddRelatedPropertyGeneratorsForAuthorizationServer_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAuthorizationServer_STATUS(gens map[string]gopter.Gen) {
-	gens["TokenBodyParameters"] = gen.SliceOf(TokenBodyParameterContract_STATUSGenerator())
 }
 
 func Test_AuthorizationServer_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -248,29 +208,23 @@ func Test_AuthorizationServer_Spec_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AuthorizationServer_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAuthorizationServer_Spec, AuthorizationServer_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAuthorizationServer_Spec)
 }
 
 // RunJSONSerializationTestForAuthorizationServer_Spec runs a test to see if a specific instance of AuthorizationServer_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForAuthorizationServer_Spec(subject AuthorizationServer_Spec) string {
+func RunJSONSerializationTestForAuthorizationServer_Spec(t *rapid.T) {
+	subject := AuthorizationServer_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AuthorizationServer_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -279,63 +233,52 @@ func RunJSONSerializationTestForAuthorizationServer_Spec(subject AuthorizationSe
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AuthorizationServer_Spec instances for property testing - lazily instantiated by
 // AuthorizationServer_SpecGenerator()
-var authorizationServer_SpecGenerator gopter.Gen
+var authorizationServer_SpecGenerator *rapid.Generator[AuthorizationServer_Spec]
 
 // AuthorizationServer_SpecGenerator returns a generator of AuthorizationServer_Spec instances for property testing.
-// We first initialize authorizationServer_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func AuthorizationServer_SpecGenerator() gopter.Gen {
+func AuthorizationServer_SpecGenerator() *rapid.Generator[AuthorizationServer_Spec] {
 	if authorizationServer_SpecGenerator != nil {
 		return authorizationServer_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAuthorizationServer_Spec(generators)
-	authorizationServer_SpecGenerator = gen.Struct(reflect.TypeOf(AuthorizationServer_Spec{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	sliceOfString := rapid.SliceOf(rapid.String())
+	genString := rapid.String()
+	ptrBool := rapid.Ptr(rapid.Bool(), true)
+	operatorSpec := rapid.Ptr(AuthorizationServerOperatorSpecGenerator(), true)
+	tokenBodyParameters := rapid.SliceOf(TokenBodyParameterContractGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAuthorizationServer_Spec(generators)
-	AddRelatedPropertyGeneratorsForAuthorizationServer_Spec(generators)
-	authorizationServer_SpecGenerator = gen.Struct(reflect.TypeOf(AuthorizationServer_Spec{}), generators)
+	authorizationServer_SpecGenerator = rapid.Custom(func(t *rapid.T) AuthorizationServer_Spec {
+		var result AuthorizationServer_Spec
+		result.AuthorizationEndpoint = ptrString.Draw(t, "AuthorizationEndpoint")
+		result.AuthorizationMethods = sliceOfString.Draw(t, "AuthorizationMethods")
+		result.AzureName = genString.Draw(t, "AzureName")
+		result.BearerTokenSendingMethods = sliceOfString.Draw(t, "BearerTokenSendingMethods")
+		result.ClientAuthenticationMethod = sliceOfString.Draw(t, "ClientAuthenticationMethod")
+		result.ClientId = ptrString.Draw(t, "ClientId")
+		result.ClientRegistrationEndpoint = ptrString.Draw(t, "ClientRegistrationEndpoint")
+		result.DefaultScope = ptrString.Draw(t, "DefaultScope")
+		result.Description = ptrString.Draw(t, "Description")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.GrantTypes = sliceOfString.Draw(t, "GrantTypes")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
+		result.ResourceOwnerUsername = ptrString.Draw(t, "ResourceOwnerUsername")
+		result.SupportState = ptrBool.Draw(t, "SupportState")
+		result.TokenBodyParameters = tokenBodyParameters.Draw(t, "TokenBodyParameters")
+		result.TokenEndpoint = ptrString.Draw(t, "TokenEndpoint")
+		result.UseInApiDocumentation = ptrBool.Draw(t, "UseInApiDocumentation")
+		result.UseInTestConsole = ptrBool.Draw(t, "UseInTestConsole")
+		return result
+	})
 
 	return authorizationServer_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAuthorizationServer_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAuthorizationServer_Spec(gens map[string]gopter.Gen) {
-	gens["AuthorizationEndpoint"] = gen.PtrOf(gen.AlphaString())
-	gens["AuthorizationMethods"] = gen.SliceOf(gen.AlphaString())
-	gens["AzureName"] = gen.AlphaString()
-	gens["BearerTokenSendingMethods"] = gen.SliceOf(gen.AlphaString())
-	gens["ClientAuthenticationMethod"] = gen.SliceOf(gen.AlphaString())
-	gens["ClientId"] = gen.PtrOf(gen.AlphaString())
-	gens["ClientRegistrationEndpoint"] = gen.PtrOf(gen.AlphaString())
-	gens["DefaultScope"] = gen.PtrOf(gen.AlphaString())
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["DisplayName"] = gen.PtrOf(gen.AlphaString())
-	gens["GrantTypes"] = gen.SliceOf(gen.AlphaString())
-	gens["OriginalVersion"] = gen.AlphaString()
-	gens["ResourceOwnerUsername"] = gen.PtrOf(gen.AlphaString())
-	gens["SupportState"] = gen.PtrOf(gen.Bool())
-	gens["TokenEndpoint"] = gen.PtrOf(gen.AlphaString())
-	gens["UseInApiDocumentation"] = gen.PtrOf(gen.Bool())
-	gens["UseInTestConsole"] = gen.PtrOf(gen.Bool())
-}
-
-// AddRelatedPropertyGeneratorsForAuthorizationServer_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAuthorizationServer_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(AuthorizationServerOperatorSpecGenerator())
-	gens["TokenBodyParameters"] = gen.SliceOf(TokenBodyParameterContractGenerator())
 }
 
 func Test_TokenBodyParameterContract_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -345,29 +288,23 @@ func Test_TokenBodyParameterContract_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TokenBodyParameterContract via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTokenBodyParameterContract, TokenBodyParameterContractGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTokenBodyParameterContract)
 }
 
 // RunJSONSerializationTestForTokenBodyParameterContract runs a test to see if a specific instance of TokenBodyParameterContract round trips to JSON and back losslessly
-func RunJSONSerializationTestForTokenBodyParameterContract(subject TokenBodyParameterContract) string {
+func RunJSONSerializationTestForTokenBodyParameterContract(t *rapid.T) {
+	subject := TokenBodyParameterContractGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TokenBodyParameterContract
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -376,33 +313,30 @@ func RunJSONSerializationTestForTokenBodyParameterContract(subject TokenBodyPara
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TokenBodyParameterContract instances for property testing - lazily instantiated by
 // TokenBodyParameterContractGenerator()
-var tokenBodyParameterContractGenerator gopter.Gen
+var tokenBodyParameterContractGenerator *rapid.Generator[TokenBodyParameterContract]
 
 // TokenBodyParameterContractGenerator returns a generator of TokenBodyParameterContract instances for property testing.
-func TokenBodyParameterContractGenerator() gopter.Gen {
+func TokenBodyParameterContractGenerator() *rapid.Generator[TokenBodyParameterContract] {
 	if tokenBodyParameterContractGenerator != nil {
 		return tokenBodyParameterContractGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTokenBodyParameterContract(generators)
-	tokenBodyParameterContractGenerator = gen.Struct(reflect.TypeOf(TokenBodyParameterContract{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	tokenBodyParameterContractGenerator = rapid.Custom(func(t *rapid.T) TokenBodyParameterContract {
+		var result TokenBodyParameterContract
+		result.Name = ptrString.Draw(t, "Name")
+		result.Value = ptrString.Draw(t, "Value")
+		return result
+	})
 
 	return tokenBodyParameterContractGenerator
-}
-
-// AddIndependentPropertyGeneratorsForTokenBodyParameterContract is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForTokenBodyParameterContract(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Value"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_TokenBodyParameterContract_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -412,29 +346,23 @@ func Test_TokenBodyParameterContract_STATUS_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TokenBodyParameterContract_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTokenBodyParameterContract_STATUS, TokenBodyParameterContract_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTokenBodyParameterContract_STATUS)
 }
 
 // RunJSONSerializationTestForTokenBodyParameterContract_STATUS runs a test to see if a specific instance of TokenBodyParameterContract_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForTokenBodyParameterContract_STATUS(subject TokenBodyParameterContract_STATUS) string {
+func RunJSONSerializationTestForTokenBodyParameterContract_STATUS(t *rapid.T) {
+	subject := TokenBodyParameterContract_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TokenBodyParameterContract_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -443,31 +371,28 @@ func RunJSONSerializationTestForTokenBodyParameterContract_STATUS(subject TokenB
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TokenBodyParameterContract_STATUS instances for property testing - lazily instantiated by
 // TokenBodyParameterContract_STATUSGenerator()
-var tokenBodyParameterContract_STATUSGenerator gopter.Gen
+var tokenBodyParameterContract_STATUSGenerator *rapid.Generator[TokenBodyParameterContract_STATUS]
 
 // TokenBodyParameterContract_STATUSGenerator returns a generator of TokenBodyParameterContract_STATUS instances for property testing.
-func TokenBodyParameterContract_STATUSGenerator() gopter.Gen {
+func TokenBodyParameterContract_STATUSGenerator() *rapid.Generator[TokenBodyParameterContract_STATUS] {
 	if tokenBodyParameterContract_STATUSGenerator != nil {
 		return tokenBodyParameterContract_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTokenBodyParameterContract_STATUS(generators)
-	tokenBodyParameterContract_STATUSGenerator = gen.Struct(reflect.TypeOf(TokenBodyParameterContract_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	tokenBodyParameterContract_STATUSGenerator = rapid.Custom(func(t *rapid.T) TokenBodyParameterContract_STATUS {
+		var result TokenBodyParameterContract_STATUS
+		result.Name = ptrString.Draw(t, "Name")
+		result.Value = ptrString.Draw(t, "Value")
+		return result
+	})
 
 	return tokenBodyParameterContract_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForTokenBodyParameterContract_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForTokenBodyParameterContract_STATUS(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Value"] = gen.PtrOf(gen.AlphaString())
 }

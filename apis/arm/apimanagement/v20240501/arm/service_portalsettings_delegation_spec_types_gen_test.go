@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_PortalDelegationSettingsProperties_WhenSerializedToJson_DeserializesAs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PortalDelegationSettingsProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPortalDelegationSettingsProperties, PortalDelegationSettingsPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPortalDelegationSettingsProperties)
 }
 
 // RunJSONSerializationTestForPortalDelegationSettingsProperties runs a test to see if a specific instance of PortalDelegationSettingsProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForPortalDelegationSettingsProperties(subject PortalDelegationSettingsProperties) string {
+func RunJSONSerializationTestForPortalDelegationSettingsProperties(t *rapid.T) {
+	subject := PortalDelegationSettingsPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PortalDelegationSettingsProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,48 +45,34 @@ func RunJSONSerializationTestForPortalDelegationSettingsProperties(subject Porta
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PortalDelegationSettingsProperties instances for property testing - lazily instantiated by
 // PortalDelegationSettingsPropertiesGenerator()
-var portalDelegationSettingsPropertiesGenerator gopter.Gen
+var portalDelegationSettingsPropertiesGenerator *rapid.Generator[PortalDelegationSettingsProperties]
 
 // PortalDelegationSettingsPropertiesGenerator returns a generator of PortalDelegationSettingsProperties instances for property testing.
-// We first initialize portalDelegationSettingsPropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func PortalDelegationSettingsPropertiesGenerator() gopter.Gen {
+func PortalDelegationSettingsPropertiesGenerator() *rapid.Generator[PortalDelegationSettingsProperties] {
 	if portalDelegationSettingsPropertiesGenerator != nil {
 		return portalDelegationSettingsPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPortalDelegationSettingsProperties(generators)
-	portalDelegationSettingsPropertiesGenerator = gen.Struct(reflect.TypeOf(PortalDelegationSettingsProperties{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	subscriptions := rapid.Ptr(SubscriptionsDelegationSettingsPropertiesGenerator(), true)
+	userRegistration := rapid.Ptr(RegistrationDelegationSettingsPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPortalDelegationSettingsProperties(generators)
-	AddRelatedPropertyGeneratorsForPortalDelegationSettingsProperties(generators)
-	portalDelegationSettingsPropertiesGenerator = gen.Struct(reflect.TypeOf(PortalDelegationSettingsProperties{}), generators)
+	portalDelegationSettingsPropertiesGenerator = rapid.Custom(func(t *rapid.T) PortalDelegationSettingsProperties {
+		var result PortalDelegationSettingsProperties
+		result.Subscriptions = subscriptions.Draw(t, "Subscriptions")
+		result.Url = ptrString.Draw(t, "Url")
+		result.UserRegistration = userRegistration.Draw(t, "UserRegistration")
+		result.ValidationKey = ptrString.Draw(t, "ValidationKey")
+		return result
+	})
 
 	return portalDelegationSettingsPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForPortalDelegationSettingsProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForPortalDelegationSettingsProperties(gens map[string]gopter.Gen) {
-	gens["Url"] = gen.PtrOf(gen.AlphaString())
-	gens["ValidationKey"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForPortalDelegationSettingsProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForPortalDelegationSettingsProperties(gens map[string]gopter.Gen) {
-	gens["Subscriptions"] = gen.PtrOf(SubscriptionsDelegationSettingsPropertiesGenerator())
-	gens["UserRegistration"] = gen.PtrOf(RegistrationDelegationSettingsPropertiesGenerator())
 }
 
 func Test_RegistrationDelegationSettingsProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -106,29 +82,23 @@ func Test_RegistrationDelegationSettingsProperties_WhenSerializedToJson_Deserial
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RegistrationDelegationSettingsProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRegistrationDelegationSettingsProperties, RegistrationDelegationSettingsPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRegistrationDelegationSettingsProperties)
 }
 
 // RunJSONSerializationTestForRegistrationDelegationSettingsProperties runs a test to see if a specific instance of RegistrationDelegationSettingsProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForRegistrationDelegationSettingsProperties(subject RegistrationDelegationSettingsProperties) string {
+func RunJSONSerializationTestForRegistrationDelegationSettingsProperties(t *rapid.T) {
+	subject := RegistrationDelegationSettingsPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RegistrationDelegationSettingsProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -137,32 +107,29 @@ func RunJSONSerializationTestForRegistrationDelegationSettingsProperties(subject
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RegistrationDelegationSettingsProperties instances for property testing - lazily instantiated by
 // RegistrationDelegationSettingsPropertiesGenerator()
-var registrationDelegationSettingsPropertiesGenerator gopter.Gen
+var registrationDelegationSettingsPropertiesGenerator *rapid.Generator[RegistrationDelegationSettingsProperties]
 
 // RegistrationDelegationSettingsPropertiesGenerator returns a generator of RegistrationDelegationSettingsProperties instances for property testing.
-func RegistrationDelegationSettingsPropertiesGenerator() gopter.Gen {
+func RegistrationDelegationSettingsPropertiesGenerator() *rapid.Generator[RegistrationDelegationSettingsProperties] {
 	if registrationDelegationSettingsPropertiesGenerator != nil {
 		return registrationDelegationSettingsPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRegistrationDelegationSettingsProperties(generators)
-	registrationDelegationSettingsPropertiesGenerator = gen.Struct(reflect.TypeOf(RegistrationDelegationSettingsProperties{}), generators)
+	enabled := rapid.Ptr(rapid.Bool(), true)
+
+	registrationDelegationSettingsPropertiesGenerator = rapid.Custom(func(t *rapid.T) RegistrationDelegationSettingsProperties {
+		var result RegistrationDelegationSettingsProperties
+		result.Enabled = enabled.Draw(t, "Enabled")
+		return result
+	})
 
 	return registrationDelegationSettingsPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForRegistrationDelegationSettingsProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRegistrationDelegationSettingsProperties(gens map[string]gopter.Gen) {
-	gens["Enabled"] = gen.PtrOf(gen.Bool())
 }
 
 func Test_ServicePortalsettingsDelegation_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -172,29 +139,23 @@ func Test_ServicePortalsettingsDelegation_Spec_WhenSerializedToJson_Deserializes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServicePortalsettingsDelegation_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServicePortalsettingsDelegation_Spec, ServicePortalsettingsDelegation_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServicePortalsettingsDelegation_Spec)
 }
 
 // RunJSONSerializationTestForServicePortalsettingsDelegation_Spec runs a test to see if a specific instance of ServicePortalsettingsDelegation_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServicePortalsettingsDelegation_Spec(subject ServicePortalsettingsDelegation_Spec) string {
+func RunJSONSerializationTestForServicePortalsettingsDelegation_Spec(t *rapid.T) {
+	subject := ServicePortalsettingsDelegation_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServicePortalsettingsDelegation_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -203,46 +164,31 @@ func RunJSONSerializationTestForServicePortalsettingsDelegation_Spec(subject Ser
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServicePortalsettingsDelegation_Spec instances for property testing - lazily instantiated by
 // ServicePortalsettingsDelegation_SpecGenerator()
-var servicePortalsettingsDelegation_SpecGenerator gopter.Gen
+var servicePortalsettingsDelegation_SpecGenerator *rapid.Generator[ServicePortalsettingsDelegation_Spec]
 
 // ServicePortalsettingsDelegation_SpecGenerator returns a generator of ServicePortalsettingsDelegation_Spec instances for property testing.
-// We first initialize servicePortalsettingsDelegation_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServicePortalsettingsDelegation_SpecGenerator() gopter.Gen {
+func ServicePortalsettingsDelegation_SpecGenerator() *rapid.Generator[ServicePortalsettingsDelegation_Spec] {
 	if servicePortalsettingsDelegation_SpecGenerator != nil {
 		return servicePortalsettingsDelegation_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServicePortalsettingsDelegation_Spec(generators)
-	servicePortalsettingsDelegation_SpecGenerator = gen.Struct(reflect.TypeOf(ServicePortalsettingsDelegation_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(PortalDelegationSettingsPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServicePortalsettingsDelegation_Spec(generators)
-	AddRelatedPropertyGeneratorsForServicePortalsettingsDelegation_Spec(generators)
-	servicePortalsettingsDelegation_SpecGenerator = gen.Struct(reflect.TypeOf(ServicePortalsettingsDelegation_Spec{}), generators)
+	servicePortalsettingsDelegation_SpecGenerator = rapid.Custom(func(t *rapid.T) ServicePortalsettingsDelegation_Spec {
+		var result ServicePortalsettingsDelegation_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return servicePortalsettingsDelegation_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServicePortalsettingsDelegation_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServicePortalsettingsDelegation_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForServicePortalsettingsDelegation_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServicePortalsettingsDelegation_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(PortalDelegationSettingsPropertiesGenerator())
 }
 
 func Test_SubscriptionsDelegationSettingsProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -252,29 +198,23 @@ func Test_SubscriptionsDelegationSettingsProperties_WhenSerializedToJson_Deseria
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SubscriptionsDelegationSettingsProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSubscriptionsDelegationSettingsProperties, SubscriptionsDelegationSettingsPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSubscriptionsDelegationSettingsProperties)
 }
 
 // RunJSONSerializationTestForSubscriptionsDelegationSettingsProperties runs a test to see if a specific instance of SubscriptionsDelegationSettingsProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForSubscriptionsDelegationSettingsProperties(subject SubscriptionsDelegationSettingsProperties) string {
+func RunJSONSerializationTestForSubscriptionsDelegationSettingsProperties(t *rapid.T) {
+	subject := SubscriptionsDelegationSettingsPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SubscriptionsDelegationSettingsProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -283,30 +223,27 @@ func RunJSONSerializationTestForSubscriptionsDelegationSettingsProperties(subjec
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SubscriptionsDelegationSettingsProperties instances for property testing - lazily instantiated by
 // SubscriptionsDelegationSettingsPropertiesGenerator()
-var subscriptionsDelegationSettingsPropertiesGenerator gopter.Gen
+var subscriptionsDelegationSettingsPropertiesGenerator *rapid.Generator[SubscriptionsDelegationSettingsProperties]
 
 // SubscriptionsDelegationSettingsPropertiesGenerator returns a generator of SubscriptionsDelegationSettingsProperties instances for property testing.
-func SubscriptionsDelegationSettingsPropertiesGenerator() gopter.Gen {
+func SubscriptionsDelegationSettingsPropertiesGenerator() *rapid.Generator[SubscriptionsDelegationSettingsProperties] {
 	if subscriptionsDelegationSettingsPropertiesGenerator != nil {
 		return subscriptionsDelegationSettingsPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSubscriptionsDelegationSettingsProperties(generators)
-	subscriptionsDelegationSettingsPropertiesGenerator = gen.Struct(reflect.TypeOf(SubscriptionsDelegationSettingsProperties{}), generators)
+	enabled := rapid.Ptr(rapid.Bool(), true)
+
+	subscriptionsDelegationSettingsPropertiesGenerator = rapid.Custom(func(t *rapid.T) SubscriptionsDelegationSettingsProperties {
+		var result SubscriptionsDelegationSettingsProperties
+		result.Enabled = enabled.Draw(t, "Enabled")
+		return result
+	})
 
 	return subscriptionsDelegationSettingsPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSubscriptionsDelegationSettingsProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSubscriptionsDelegationSettingsProperties(gens map[string]gopter.Gen) {
-	gens["Enabled"] = gen.PtrOf(gen.Bool())
 }

@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_DedicatedHostGroupProperties_WhenSerializedToJson_DeserializesAsEqual(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DedicatedHostGroupProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDedicatedHostGroupProperties, DedicatedHostGroupPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDedicatedHostGroupProperties)
 }
 
 // RunJSONSerializationTestForDedicatedHostGroupProperties runs a test to see if a specific instance of DedicatedHostGroupProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForDedicatedHostGroupProperties(subject DedicatedHostGroupProperties) string {
+func RunJSONSerializationTestForDedicatedHostGroupProperties(t *rapid.T) {
+	subject := DedicatedHostGroupPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DedicatedHostGroupProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,47 +45,33 @@ func RunJSONSerializationTestForDedicatedHostGroupProperties(subject DedicatedHo
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DedicatedHostGroupProperties instances for property testing - lazily instantiated by
 // DedicatedHostGroupPropertiesGenerator()
-var dedicatedHostGroupPropertiesGenerator gopter.Gen
+var dedicatedHostGroupPropertiesGenerator *rapid.Generator[DedicatedHostGroupProperties]
 
 // DedicatedHostGroupPropertiesGenerator returns a generator of DedicatedHostGroupProperties instances for property testing.
-// We first initialize dedicatedHostGroupPropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func DedicatedHostGroupPropertiesGenerator() gopter.Gen {
+func DedicatedHostGroupPropertiesGenerator() *rapid.Generator[DedicatedHostGroupProperties] {
 	if dedicatedHostGroupPropertiesGenerator != nil {
 		return dedicatedHostGroupPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDedicatedHostGroupProperties(generators)
-	dedicatedHostGroupPropertiesGenerator = gen.Struct(reflect.TypeOf(DedicatedHostGroupProperties{}), generators)
+	additionalCapabilities := rapid.Ptr(DedicatedHostGroupPropertiesAdditionalCapabilitiesGenerator(), true)
+	platformFaultDomainCount := rapid.Ptr(rapid.Int(), true)
+	supportAutomaticPlacement := rapid.Ptr(rapid.Bool(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDedicatedHostGroupProperties(generators)
-	AddRelatedPropertyGeneratorsForDedicatedHostGroupProperties(generators)
-	dedicatedHostGroupPropertiesGenerator = gen.Struct(reflect.TypeOf(DedicatedHostGroupProperties{}), generators)
+	dedicatedHostGroupPropertiesGenerator = rapid.Custom(func(t *rapid.T) DedicatedHostGroupProperties {
+		var result DedicatedHostGroupProperties
+		result.AdditionalCapabilities = additionalCapabilities.Draw(t, "AdditionalCapabilities")
+		result.PlatformFaultDomainCount = platformFaultDomainCount.Draw(t, "PlatformFaultDomainCount")
+		result.SupportAutomaticPlacement = supportAutomaticPlacement.Draw(t, "SupportAutomaticPlacement")
+		return result
+	})
 
 	return dedicatedHostGroupPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDedicatedHostGroupProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDedicatedHostGroupProperties(gens map[string]gopter.Gen) {
-	gens["PlatformFaultDomainCount"] = gen.PtrOf(gen.Int())
-	gens["SupportAutomaticPlacement"] = gen.PtrOf(gen.Bool())
-}
-
-// AddRelatedPropertyGeneratorsForDedicatedHostGroupProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForDedicatedHostGroupProperties(gens map[string]gopter.Gen) {
-	gens["AdditionalCapabilities"] = gen.PtrOf(DedicatedHostGroupPropertiesAdditionalCapabilitiesGenerator())
 }
 
 func Test_DedicatedHostGroupPropertiesAdditionalCapabilities_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -105,29 +81,23 @@ func Test_DedicatedHostGroupPropertiesAdditionalCapabilities_WhenSerializedToJso
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DedicatedHostGroupPropertiesAdditionalCapabilities via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDedicatedHostGroupPropertiesAdditionalCapabilities, DedicatedHostGroupPropertiesAdditionalCapabilitiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDedicatedHostGroupPropertiesAdditionalCapabilities)
 }
 
 // RunJSONSerializationTestForDedicatedHostGroupPropertiesAdditionalCapabilities runs a test to see if a specific instance of DedicatedHostGroupPropertiesAdditionalCapabilities round trips to JSON and back losslessly
-func RunJSONSerializationTestForDedicatedHostGroupPropertiesAdditionalCapabilities(subject DedicatedHostGroupPropertiesAdditionalCapabilities) string {
+func RunJSONSerializationTestForDedicatedHostGroupPropertiesAdditionalCapabilities(t *rapid.T) {
+	subject := DedicatedHostGroupPropertiesAdditionalCapabilitiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DedicatedHostGroupPropertiesAdditionalCapabilities
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -136,32 +106,29 @@ func RunJSONSerializationTestForDedicatedHostGroupPropertiesAdditionalCapabiliti
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DedicatedHostGroupPropertiesAdditionalCapabilities instances for property testing - lazily instantiated
 // by DedicatedHostGroupPropertiesAdditionalCapabilitiesGenerator()
-var dedicatedHostGroupPropertiesAdditionalCapabilitiesGenerator gopter.Gen
+var dedicatedHostGroupPropertiesAdditionalCapabilitiesGenerator *rapid.Generator[DedicatedHostGroupPropertiesAdditionalCapabilities]
 
 // DedicatedHostGroupPropertiesAdditionalCapabilitiesGenerator returns a generator of DedicatedHostGroupPropertiesAdditionalCapabilities instances for property testing.
-func DedicatedHostGroupPropertiesAdditionalCapabilitiesGenerator() gopter.Gen {
+func DedicatedHostGroupPropertiesAdditionalCapabilitiesGenerator() *rapid.Generator[DedicatedHostGroupPropertiesAdditionalCapabilities] {
 	if dedicatedHostGroupPropertiesAdditionalCapabilitiesGenerator != nil {
 		return dedicatedHostGroupPropertiesAdditionalCapabilitiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDedicatedHostGroupPropertiesAdditionalCapabilities(generators)
-	dedicatedHostGroupPropertiesAdditionalCapabilitiesGenerator = gen.Struct(reflect.TypeOf(DedicatedHostGroupPropertiesAdditionalCapabilities{}), generators)
+	ultraSSDEnabled := rapid.Ptr(rapid.Bool(), true)
+
+	dedicatedHostGroupPropertiesAdditionalCapabilitiesGenerator = rapid.Custom(func(t *rapid.T) DedicatedHostGroupPropertiesAdditionalCapabilities {
+		var result DedicatedHostGroupPropertiesAdditionalCapabilities
+		result.UltraSSDEnabled = ultraSSDEnabled.Draw(t, "UltraSSDEnabled")
+		return result
+	})
 
 	return dedicatedHostGroupPropertiesAdditionalCapabilitiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDedicatedHostGroupPropertiesAdditionalCapabilities is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDedicatedHostGroupPropertiesAdditionalCapabilities(gens map[string]gopter.Gen) {
-	gens["UltraSSDEnabled"] = gen.PtrOf(gen.Bool())
 }
 
 func Test_HostGroup_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -171,29 +138,23 @@ func Test_HostGroup_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of HostGroup_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForHostGroup_Spec, HostGroup_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForHostGroup_Spec)
 }
 
 // RunJSONSerializationTestForHostGroup_Spec runs a test to see if a specific instance of HostGroup_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForHostGroup_Spec(subject HostGroup_Spec) string {
+func RunJSONSerializationTestForHostGroup_Spec(t *rapid.T) {
+	subject := HostGroup_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual HostGroup_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -202,48 +163,36 @@ func RunJSONSerializationTestForHostGroup_Spec(subject HostGroup_Spec) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of HostGroup_Spec instances for property testing - lazily instantiated by HostGroup_SpecGenerator()
-var hostGroup_SpecGenerator gopter.Gen
+var hostGroup_SpecGenerator *rapid.Generator[HostGroup_Spec]
 
 // HostGroup_SpecGenerator returns a generator of HostGroup_Spec instances for property testing.
-// We first initialize hostGroup_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func HostGroup_SpecGenerator() gopter.Gen {
+func HostGroup_SpecGenerator() *rapid.Generator[HostGroup_Spec] {
 	if hostGroup_SpecGenerator != nil {
 		return hostGroup_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHostGroup_Spec(generators)
-	hostGroup_SpecGenerator = gen.Struct(reflect.TypeOf(HostGroup_Spec{}), generators)
+	location := rapid.Ptr(rapid.String(), true)
+	name := rapid.String()
+	properties := rapid.Ptr(DedicatedHostGroupPropertiesGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
+	zones := rapid.SliceOf(rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHostGroup_Spec(generators)
-	AddRelatedPropertyGeneratorsForHostGroup_Spec(generators)
-	hostGroup_SpecGenerator = gen.Struct(reflect.TypeOf(HostGroup_Spec{}), generators)
+	hostGroup_SpecGenerator = rapid.Custom(func(t *rapid.T) HostGroup_Spec {
+		var result HostGroup_Spec
+		result.Location = location.Draw(t, "Location")
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Tags = tags.Draw(t, "Tags")
+		result.Zones = zones.Draw(t, "Zones")
+		return result
+	})
 
 	return hostGroup_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForHostGroup_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForHostGroup_Spec(gens map[string]gopter.Gen) {
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.AlphaString()
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["Zones"] = gen.SliceOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForHostGroup_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForHostGroup_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(DedicatedHostGroupPropertiesGenerator())
 }

@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ManagedEnvironmentStorageProperties_STATUS_WhenSerializedToJson_Deseri
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironmentStorageProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironmentStorageProperties_STATUS, ManagedEnvironmentStorageProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironmentStorageProperties_STATUS)
 }
 
 // RunJSONSerializationTestForManagedEnvironmentStorageProperties_STATUS runs a test to see if a specific instance of ManagedEnvironmentStorageProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironmentStorageProperties_STATUS(subject ManagedEnvironmentStorageProperties_STATUS) string {
+func RunJSONSerializationTestForManagedEnvironmentStorageProperties_STATUS(t *rapid.T) {
+	subject := ManagedEnvironmentStorageProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironmentStorageProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,33 +45,31 @@ func RunJSONSerializationTestForManagedEnvironmentStorageProperties_STATUS(subje
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironmentStorageProperties_STATUS instances for property testing - lazily instantiated by
 // ManagedEnvironmentStorageProperties_STATUSGenerator()
-var managedEnvironmentStorageProperties_STATUSGenerator gopter.Gen
+var managedEnvironmentStorageProperties_STATUSGenerator *rapid.Generator[ManagedEnvironmentStorageProperties_STATUS]
 
 // ManagedEnvironmentStorageProperties_STATUSGenerator returns a generator of ManagedEnvironmentStorageProperties_STATUS instances for property testing.
-func ManagedEnvironmentStorageProperties_STATUSGenerator() gopter.Gen {
+func ManagedEnvironmentStorageProperties_STATUSGenerator() *rapid.Generator[ManagedEnvironmentStorageProperties_STATUS] {
 	if managedEnvironmentStorageProperties_STATUSGenerator != nil {
 		return managedEnvironmentStorageProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForManagedEnvironmentStorageProperties_STATUS(generators)
-	managedEnvironmentStorageProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentStorageProperties_STATUS{}), generators)
+	azureFile := rapid.Ptr(AzureFileProperties_STATUSGenerator(), true)
+	nfsAzureFile := rapid.Ptr(NfsAzureFileProperties_STATUSGenerator(), true)
+
+	managedEnvironmentStorageProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) ManagedEnvironmentStorageProperties_STATUS {
+		var result ManagedEnvironmentStorageProperties_STATUS
+		result.AzureFile = azureFile.Draw(t, "AzureFile")
+		result.NfsAzureFile = nfsAzureFile.Draw(t, "NfsAzureFile")
+		return result
+	})
 
 	return managedEnvironmentStorageProperties_STATUSGenerator
-}
-
-// AddRelatedPropertyGeneratorsForManagedEnvironmentStorageProperties_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedEnvironmentStorageProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["AzureFile"] = gen.PtrOf(AzureFileProperties_STATUSGenerator())
-	gens["NfsAzureFile"] = gen.PtrOf(NfsAzureFileProperties_STATUSGenerator())
 }
 
 func Test_ManagedEnvironmentsStorage_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -91,29 +79,23 @@ func Test_ManagedEnvironmentsStorage_STATUS_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironmentsStorage_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironmentsStorage_STATUS, ManagedEnvironmentsStorage_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironmentsStorage_STATUS)
 }
 
 // RunJSONSerializationTestForManagedEnvironmentsStorage_STATUS runs a test to see if a specific instance of ManagedEnvironmentsStorage_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironmentsStorage_STATUS(subject ManagedEnvironmentsStorage_STATUS) string {
+func RunJSONSerializationTestForManagedEnvironmentsStorage_STATUS(t *rapid.T) {
+	subject := ManagedEnvironmentsStorage_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironmentsStorage_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -122,49 +104,35 @@ func RunJSONSerializationTestForManagedEnvironmentsStorage_STATUS(subject Manage
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironmentsStorage_STATUS instances for property testing - lazily instantiated by
 // ManagedEnvironmentsStorage_STATUSGenerator()
-var managedEnvironmentsStorage_STATUSGenerator gopter.Gen
+var managedEnvironmentsStorage_STATUSGenerator *rapid.Generator[ManagedEnvironmentsStorage_STATUS]
 
 // ManagedEnvironmentsStorage_STATUSGenerator returns a generator of ManagedEnvironmentsStorage_STATUS instances for property testing.
-// We first initialize managedEnvironmentsStorage_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ManagedEnvironmentsStorage_STATUSGenerator() gopter.Gen {
+func ManagedEnvironmentsStorage_STATUSGenerator() *rapid.Generator[ManagedEnvironmentsStorage_STATUS] {
 	if managedEnvironmentsStorage_STATUSGenerator != nil {
 		return managedEnvironmentsStorage_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsStorage_STATUS(generators)
-	managedEnvironmentsStorage_STATUSGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsStorage_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(ManagedEnvironmentStorageProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsStorage_STATUS(generators)
-	AddRelatedPropertyGeneratorsForManagedEnvironmentsStorage_STATUS(generators)
-	managedEnvironmentsStorage_STATUSGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsStorage_STATUS{}), generators)
+	managedEnvironmentsStorage_STATUSGenerator = rapid.Custom(func(t *rapid.T) ManagedEnvironmentsStorage_STATUS {
+		var result ManagedEnvironmentsStorage_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return managedEnvironmentsStorage_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForManagedEnvironmentsStorage_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedEnvironmentsStorage_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForManagedEnvironmentsStorage_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedEnvironmentsStorage_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(ManagedEnvironmentStorageProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }
 
 func Test_NfsAzureFileProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -174,29 +142,23 @@ func Test_NfsAzureFileProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of NfsAzureFileProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForNfsAzureFileProperties_STATUS, NfsAzureFileProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForNfsAzureFileProperties_STATUS)
 }
 
 // RunJSONSerializationTestForNfsAzureFileProperties_STATUS runs a test to see if a specific instance of NfsAzureFileProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForNfsAzureFileProperties_STATUS(subject NfsAzureFileProperties_STATUS) string {
+func RunJSONSerializationTestForNfsAzureFileProperties_STATUS(t *rapid.T) {
+	subject := NfsAzureFileProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual NfsAzureFileProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -205,32 +167,30 @@ func RunJSONSerializationTestForNfsAzureFileProperties_STATUS(subject NfsAzureFi
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of NfsAzureFileProperties_STATUS instances for property testing - lazily instantiated by
 // NfsAzureFileProperties_STATUSGenerator()
-var nfsAzureFileProperties_STATUSGenerator gopter.Gen
+var nfsAzureFileProperties_STATUSGenerator *rapid.Generator[NfsAzureFileProperties_STATUS]
 
 // NfsAzureFileProperties_STATUSGenerator returns a generator of NfsAzureFileProperties_STATUS instances for property testing.
-func NfsAzureFileProperties_STATUSGenerator() gopter.Gen {
+func NfsAzureFileProperties_STATUSGenerator() *rapid.Generator[NfsAzureFileProperties_STATUS] {
 	if nfsAzureFileProperties_STATUSGenerator != nil {
 		return nfsAzureFileProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForNfsAzureFileProperties_STATUS(generators)
-	nfsAzureFileProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(NfsAzureFileProperties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	accessMode := rapid.Ptr(rapid.SampledFrom([]AccessMode_STATUS{AccessMode_STATUS_ReadOnly, AccessMode_STATUS_ReadWrite}), true)
+
+	nfsAzureFileProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) NfsAzureFileProperties_STATUS {
+		var result NfsAzureFileProperties_STATUS
+		result.AccessMode = accessMode.Draw(t, "AccessMode")
+		result.Server = ptrString.Draw(t, "Server")
+		result.ShareName = ptrString.Draw(t, "ShareName")
+		return result
+	})
 
 	return nfsAzureFileProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForNfsAzureFileProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForNfsAzureFileProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["AccessMode"] = gen.PtrOf(gen.OneConstOf(AccessMode_STATUS_ReadOnly, AccessMode_STATUS_ReadWrite))
-	gens["Server"] = gen.PtrOf(gen.AlphaString())
-	gens["ShareName"] = gen.PtrOf(gen.AlphaString())
 }

@@ -28,7 +28,7 @@ import (
 // +kubebuilder:printcolumn:name="Message",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].message"
 // Storage version of v20210601.WorkspacesManagedIdentitySqlControlSetting
 // Generator information:
-// - Generated from: /synapse/resource-manager/Microsoft.Synapse/stable/2021-06-01/workspace.json
+// - Generated from: /synapse/resource-manager/Microsoft.Synapse/Synapse/stable/2021-06-01/workspace.json
 // - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Synapse/workspaces/{workspaceName}/managedIdentitySqlControlSettings/default
 type WorkspacesManagedIdentitySqlControlSetting struct {
 	metav1.TypeMeta   `json:",inline"`
@@ -158,7 +158,7 @@ func (setting *WorkspacesManagedIdentitySqlControlSetting) OriginalGVK() *schema
 // +kubebuilder:object:root=true
 // Storage version of v20210601.WorkspacesManagedIdentitySqlControlSetting
 // Generator information:
-// - Generated from: /synapse/resource-manager/Microsoft.Synapse/stable/2021-06-01/workspace.json
+// - Generated from: /synapse/resource-manager/Microsoft.Synapse/Synapse/stable/2021-06-01/workspace.json
 // - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Synapse/workspaces/{workspaceName}/managedIdentitySqlControlSettings/default
 type WorkspacesManagedIdentitySqlControlSettingList struct {
 	metav1.TypeMeta `json:",inline"`

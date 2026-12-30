@@ -197,10 +197,10 @@ spec:
                                       the storage account that contains the Azure
                                       File share.'
                                     type: string
-                                  userAssignedIdentityClientId:
-                                    description: |-
-                                      UserAssignedIdentityClientId: The client id of the user-assigned managed identity that has access to the Azure File
-                                      share.
+                                  userManagedIdentityClientId:
+                                    description: 'UserManagedIdentityClientId: The
+                                      client id of the user-assigned managed identity
+                                      that has access to the Azure File share.'
                                     type: string
                                 required:
                                 - shareName
@@ -776,10 +776,10 @@ spec:
                                       the storage account that contains the Azure
                                       File share.'
                                     type: string
-                                  userAssignedIdentityClientId:
-                                    description: |-
-                                      UserAssignedIdentityClientId: The client id of the user-assigned managed identity that has access to the Azure File
-                                      share.
+                                  userManagedIdentityClientId:
+                                    description: 'UserManagedIdentityClientId: The
+                                      client id of the user-assigned managed identity
+                                      that has access to the Azure File share.'
                                     type: string
                                 type: object
                               name:

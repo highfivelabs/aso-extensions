@@ -35,7 +35,7 @@ spec:
       openAPIV3Schema:
         description: |-
           Generator information:
-          - Generated from: /synapse/resource-manager/Microsoft.Synapse/stable/2021-06-01/privateEndpointConnections.json
+          - Generated from: /synapse/resource-manager/Microsoft.Synapse/Synapse/stable/2021-06-01/privateEndpointConnections.json
           - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Synapse/workspaces/{workspaceName}/privateEndpointConnections/{privateEndpointConnectionName}
         properties:
           apiVersion:

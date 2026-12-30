@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_TagProductLink_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of TagProductLink round trips to the hub storage version and back losslessly
 func Test_TagProductLink_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_TagProductLink_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from TagProductLink to hub returns original",
-		prop.ForAll(RunResourceConversionTestForTagProductLink, TagProductLinkGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := TagProductLinkGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.TagProductLink
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual TagProductLink
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForTagProductLink tests if a specific instance of TagProductLink round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForTagProductLink(subject TagProductLink) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.TagProductLink
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual TagProductLink
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_TagProductLink_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of TagProductLink can be assigned to storage and back losslessly
 func Test_TagProductLink_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_TagProductLink_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from TagProductLink to TagProductLink via AssignProperties_To_TagProductLink & AssignProperties_From_TagProductLink returns original",
-		prop.ForAll(RunPropertyAssignmentTestForTagProductLink, TagProductLinkGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := TagProductLinkGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForTagProductLink tests if a specific instance of TagProductLink can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForTagProductLink(subject TagProductLink) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.TagProductLink
+		err := copied.AssignProperties_To_TagProductLink(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.TagProductLink
-	err := copied.AssignProperties_To_TagProductLink(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual TagProductLink
+		err = actual.AssignProperties_From_TagProductLink(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual TagProductLink
-	err = actual.AssignProperties_From_TagProductLink(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_TagProductLink_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_TagProductLink_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TagProductLink via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTagProductLink, TagProductLinkGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTagProductLink)
 }
 
 // RunJSONSerializationTestForTagProductLink runs a test to see if a specific instance of TagProductLink round trips to JSON and back losslessly
-func RunJSONSerializationTestForTagProductLink(subject TagProductLink) string {
+func RunJSONSerializationTestForTagProductLink(t *rapid.T) {
+	subject := TagProductLinkGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TagProductLink
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,34 +122,33 @@ func RunJSONSerializationTestForTagProductLink(subject TagProductLink) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TagProductLink instances for property testing - lazily instantiated by TagProductLinkGenerator()
-var tagProductLinkGenerator gopter.Gen
+var tagProductLinkGenerator *rapid.Generator[TagProductLink]
 
 // TagProductLinkGenerator returns a generator of TagProductLink instances for property testing.
-func TagProductLinkGenerator() gopter.Gen {
+func TagProductLinkGenerator() *rapid.Generator[TagProductLink] {
 	if tagProductLinkGenerator != nil {
 		return tagProductLinkGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForTagProductLink(generators)
-	tagProductLinkGenerator = gen.Struct(reflect.TypeOf(TagProductLink{}), generators)
+	spec := TagProductLink_SpecGenerator()
+	status := TagProductLink_STATUSGenerator()
+
+	tagProductLinkGenerator = rapid.Custom(func(t *rapid.T) TagProductLink {
+		var result TagProductLink
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return tagProductLinkGenerator
 }
 
-// AddRelatedPropertyGeneratorsForTagProductLink is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForTagProductLink(gens map[string]gopter.Gen) {
-	gens["Spec"] = TagProductLink_SpecGenerator()
-	gens["Status"] = TagProductLink_STATUSGenerator()
-}
-
+// Test_TagProductLinkOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of TagProductLinkOperatorSpec can be assigned to storage and back losslessly
 func Test_TagProductLinkOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -186,44 +156,34 @@ func Test_TagProductLinkOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLo
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from TagProductLinkOperatorSpec to TagProductLinkOperatorSpec via AssignProperties_To_TagProductLinkOperatorSpec & AssignProperties_From_TagProductLinkOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForTagProductLinkOperatorSpec, TagProductLinkOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := TagProductLinkOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForTagProductLinkOperatorSpec tests if a specific instance of TagProductLinkOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForTagProductLinkOperatorSpec(subject TagProductLinkOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.TagProductLinkOperatorSpec
+		err := copied.AssignProperties_To_TagProductLinkOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.TagProductLinkOperatorSpec
-	err := copied.AssignProperties_To_TagProductLinkOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual TagProductLinkOperatorSpec
+		err = actual.AssignProperties_From_TagProductLinkOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual TagProductLinkOperatorSpec
-	err = actual.AssignProperties_From_TagProductLinkOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_TagProductLinkOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -233,29 +193,23 @@ func Test_TagProductLinkOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TagProductLinkOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTagProductLinkOperatorSpec, TagProductLinkOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTagProductLinkOperatorSpec)
 }
 
 // RunJSONSerializationTestForTagProductLinkOperatorSpec runs a test to see if a specific instance of TagProductLinkOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForTagProductLinkOperatorSpec(subject TagProductLinkOperatorSpec) string {
+func RunJSONSerializationTestForTagProductLinkOperatorSpec(t *rapid.T) {
+	subject := TagProductLinkOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TagProductLinkOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -264,28 +218,26 @@ func RunJSONSerializationTestForTagProductLinkOperatorSpec(subject TagProductLin
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TagProductLinkOperatorSpec instances for property testing - lazily instantiated by
 // TagProductLinkOperatorSpecGenerator()
-var tagProductLinkOperatorSpecGenerator gopter.Gen
+var tagProductLinkOperatorSpecGenerator *rapid.Generator[TagProductLinkOperatorSpec]
 
 // TagProductLinkOperatorSpecGenerator returns a generator of TagProductLinkOperatorSpec instances for property testing.
-func TagProductLinkOperatorSpecGenerator() gopter.Gen {
+func TagProductLinkOperatorSpecGenerator() *rapid.Generator[TagProductLinkOperatorSpec] {
 	if tagProductLinkOperatorSpecGenerator != nil {
 		return tagProductLinkOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	tagProductLinkOperatorSpecGenerator = gen.Struct(reflect.TypeOf(TagProductLinkOperatorSpec{}), generators)
+	tagProductLinkOperatorSpecGenerator = rapid.Just(TagProductLinkOperatorSpec{})
 
 	return tagProductLinkOperatorSpecGenerator
 }
 
+// Test_TagProductLink_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of TagProductLink_STATUS can be assigned to storage and back losslessly
 func Test_TagProductLink_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -293,44 +245,34 @@ func Test_TagProductLink_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from TagProductLink_STATUS to TagProductLink_STATUS via AssignProperties_To_TagProductLink_STATUS & AssignProperties_From_TagProductLink_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForTagProductLink_STATUS, TagProductLink_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := TagProductLink_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForTagProductLink_STATUS tests if a specific instance of TagProductLink_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForTagProductLink_STATUS(subject TagProductLink_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.TagProductLink_STATUS
+		err := copied.AssignProperties_To_TagProductLink_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.TagProductLink_STATUS
-	err := copied.AssignProperties_To_TagProductLink_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual TagProductLink_STATUS
+		err = actual.AssignProperties_From_TagProductLink_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual TagProductLink_STATUS
-	err = actual.AssignProperties_From_TagProductLink_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_TagProductLink_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -340,29 +282,23 @@ func Test_TagProductLink_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TagProductLink_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTagProductLink_STATUS, TagProductLink_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTagProductLink_STATUS)
 }
 
 // RunJSONSerializationTestForTagProductLink_STATUS runs a test to see if a specific instance of TagProductLink_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForTagProductLink_STATUS(subject TagProductLink_STATUS) string {
+func RunJSONSerializationTestForTagProductLink_STATUS(t *rapid.T) {
+	subject := TagProductLink_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TagProductLink_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -371,37 +307,35 @@ func RunJSONSerializationTestForTagProductLink_STATUS(subject TagProductLink_STA
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TagProductLink_STATUS instances for property testing - lazily instantiated by
 // TagProductLink_STATUSGenerator()
-var tagProductLink_STATUSGenerator gopter.Gen
+var tagProductLink_STATUSGenerator *rapid.Generator[TagProductLink_STATUS]
 
 // TagProductLink_STATUSGenerator returns a generator of TagProductLink_STATUS instances for property testing.
-func TagProductLink_STATUSGenerator() gopter.Gen {
+func TagProductLink_STATUSGenerator() *rapid.Generator[TagProductLink_STATUS] {
 	if tagProductLink_STATUSGenerator != nil {
 		return tagProductLink_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTagProductLink_STATUS(generators)
-	tagProductLink_STATUSGenerator = gen.Struct(reflect.TypeOf(TagProductLink_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	tagProductLink_STATUSGenerator = rapid.Custom(func(t *rapid.T) TagProductLink_STATUS {
+		var result TagProductLink_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.ProductId = ptrString.Draw(t, "ProductId")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return tagProductLink_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForTagProductLink_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForTagProductLink_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["ProductId"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_TagProductLink_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of TagProductLink_Spec can be assigned to storage and back losslessly
 func Test_TagProductLink_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -409,44 +343,34 @@ func Test_TagProductLink_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from TagProductLink_Spec to TagProductLink_Spec via AssignProperties_To_TagProductLink_Spec & AssignProperties_From_TagProductLink_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForTagProductLink_Spec, TagProductLink_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := TagProductLink_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForTagProductLink_Spec tests if a specific instance of TagProductLink_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForTagProductLink_Spec(subject TagProductLink_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.TagProductLink_Spec
+		err := copied.AssignProperties_To_TagProductLink_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.TagProductLink_Spec
-	err := copied.AssignProperties_To_TagProductLink_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual TagProductLink_Spec
+		err = actual.AssignProperties_From_TagProductLink_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual TagProductLink_Spec
-	err = actual.AssignProperties_From_TagProductLink_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_TagProductLink_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -456,29 +380,23 @@ func Test_TagProductLink_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TagProductLink_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTagProductLink_Spec, TagProductLink_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTagProductLink_Spec)
 }
 
 // RunJSONSerializationTestForTagProductLink_Spec runs a test to see if a specific instance of TagProductLink_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForTagProductLink_Spec(subject TagProductLink_Spec) string {
+func RunJSONSerializationTestForTagProductLink_Spec(t *rapid.T) {
+	subject := TagProductLink_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TagProductLink_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -487,44 +405,29 @@ func RunJSONSerializationTestForTagProductLink_Spec(subject TagProductLink_Spec)
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TagProductLink_Spec instances for property testing - lazily instantiated by
 // TagProductLink_SpecGenerator()
-var tagProductLink_SpecGenerator gopter.Gen
+var tagProductLink_SpecGenerator *rapid.Generator[TagProductLink_Spec]
 
 // TagProductLink_SpecGenerator returns a generator of TagProductLink_Spec instances for property testing.
-// We first initialize tagProductLink_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func TagProductLink_SpecGenerator() gopter.Gen {
+func TagProductLink_SpecGenerator() *rapid.Generator[TagProductLink_Spec] {
 	if tagProductLink_SpecGenerator != nil {
 		return tagProductLink_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTagProductLink_Spec(generators)
-	tagProductLink_SpecGenerator = gen.Struct(reflect.TypeOf(TagProductLink_Spec{}), generators)
+	azureName := rapid.String()
+	operatorSpec := rapid.Ptr(TagProductLinkOperatorSpecGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTagProductLink_Spec(generators)
-	AddRelatedPropertyGeneratorsForTagProductLink_Spec(generators)
-	tagProductLink_SpecGenerator = gen.Struct(reflect.TypeOf(TagProductLink_Spec{}), generators)
+	tagProductLink_SpecGenerator = rapid.Custom(func(t *rapid.T) TagProductLink_Spec {
+		var result TagProductLink_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		return result
+	})
 
 	return tagProductLink_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForTagProductLink_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForTagProductLink_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForTagProductLink_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForTagProductLink_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(TagProductLinkOperatorSpecGenerator())
 }

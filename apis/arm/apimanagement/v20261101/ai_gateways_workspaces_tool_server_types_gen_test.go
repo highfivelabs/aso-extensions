@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20261101/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_AiGatewayMcpUrlConfiguration_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of AiGatewayMcpUrlConfiguration can be assigned to storage and back losslessly
 func Test_AiGatewayMcpUrlConfiguration_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,44 +22,34 @@ func Test_AiGatewayMcpUrlConfiguration_WhenPropertiesConverted_RoundTripsWithout
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from AiGatewayMcpUrlConfiguration to AiGatewayMcpUrlConfiguration via AssignProperties_To_AiGatewayMcpUrlConfiguration & AssignProperties_From_AiGatewayMcpUrlConfiguration returns original",
-		prop.ForAll(RunPropertyAssignmentTestForAiGatewayMcpUrlConfiguration, AiGatewayMcpUrlConfigurationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := AiGatewayMcpUrlConfigurationGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForAiGatewayMcpUrlConfiguration tests if a specific instance of AiGatewayMcpUrlConfiguration can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForAiGatewayMcpUrlConfiguration(subject AiGatewayMcpUrlConfiguration) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.AiGatewayMcpUrlConfiguration
+		err := copied.AssignProperties_To_AiGatewayMcpUrlConfiguration(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.AiGatewayMcpUrlConfiguration
-	err := copied.AssignProperties_To_AiGatewayMcpUrlConfiguration(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual AiGatewayMcpUrlConfiguration
+		err = actual.AssignProperties_From_AiGatewayMcpUrlConfiguration(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual AiGatewayMcpUrlConfiguration
-	err = actual.AssignProperties_From_AiGatewayMcpUrlConfiguration(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_AiGatewayMcpUrlConfiguration_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -72,29 +59,23 @@ func Test_AiGatewayMcpUrlConfiguration_WhenSerializedToJson_DeserializesAsEqual(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewayMcpUrlConfiguration via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewayMcpUrlConfiguration, AiGatewayMcpUrlConfigurationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewayMcpUrlConfiguration)
 }
 
 // RunJSONSerializationTestForAiGatewayMcpUrlConfiguration runs a test to see if a specific instance of AiGatewayMcpUrlConfiguration round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewayMcpUrlConfiguration(subject AiGatewayMcpUrlConfiguration) string {
+func RunJSONSerializationTestForAiGatewayMcpUrlConfiguration(t *rapid.T) {
+	subject := AiGatewayMcpUrlConfigurationGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewayMcpUrlConfiguration
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -103,35 +84,34 @@ func RunJSONSerializationTestForAiGatewayMcpUrlConfiguration(subject AiGatewayMc
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewayMcpUrlConfiguration instances for property testing - lazily instantiated by
 // AiGatewayMcpUrlConfigurationGenerator()
-var aiGatewayMcpUrlConfigurationGenerator gopter.Gen
+var aiGatewayMcpUrlConfigurationGenerator *rapid.Generator[AiGatewayMcpUrlConfiguration]
 
 // AiGatewayMcpUrlConfigurationGenerator returns a generator of AiGatewayMcpUrlConfiguration instances for property testing.
-func AiGatewayMcpUrlConfigurationGenerator() gopter.Gen {
+func AiGatewayMcpUrlConfigurationGenerator() *rapid.Generator[AiGatewayMcpUrlConfiguration] {
 	if aiGatewayMcpUrlConfigurationGenerator != nil {
 		return aiGatewayMcpUrlConfigurationGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayMcpUrlConfiguration(generators)
-	aiGatewayMcpUrlConfigurationGenerator = gen.Struct(reflect.TypeOf(AiGatewayMcpUrlConfiguration{}), generators)
+	transport := rapid.Ptr(rapid.SampledFrom([]AiGatewayToolServerMcpTransport{AiGatewayToolServerMcpTransport_StreamableHttp}), true)
+	url := rapid.Ptr(rapid.String(), true)
+
+	aiGatewayMcpUrlConfigurationGenerator = rapid.Custom(func(t *rapid.T) AiGatewayMcpUrlConfiguration {
+		var result AiGatewayMcpUrlConfiguration
+		result.Transport = transport.Draw(t, "Transport")
+		result.Url = url.Draw(t, "Url")
+		return result
+	})
 
 	return aiGatewayMcpUrlConfigurationGenerator
 }
 
-// AddIndependentPropertyGeneratorsForAiGatewayMcpUrlConfiguration is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiGatewayMcpUrlConfiguration(gens map[string]gopter.Gen) {
-	gens["Transport"] = gen.PtrOf(gen.OneConstOf(AiGatewayToolServerMcpTransport_StreamableHttp))
-	gens["Url"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_AiGatewayMcpUrlConfiguration_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of AiGatewayMcpUrlConfiguration_STATUS can be assigned to storage and back losslessly
 func Test_AiGatewayMcpUrlConfiguration_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -139,44 +119,34 @@ func Test_AiGatewayMcpUrlConfiguration_STATUS_WhenPropertiesConverted_RoundTrips
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from AiGatewayMcpUrlConfiguration_STATUS to AiGatewayMcpUrlConfiguration_STATUS via AssignProperties_To_AiGatewayMcpUrlConfiguration_STATUS & AssignProperties_From_AiGatewayMcpUrlConfiguration_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForAiGatewayMcpUrlConfiguration_STATUS, AiGatewayMcpUrlConfiguration_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := AiGatewayMcpUrlConfiguration_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForAiGatewayMcpUrlConfiguration_STATUS tests if a specific instance of AiGatewayMcpUrlConfiguration_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForAiGatewayMcpUrlConfiguration_STATUS(subject AiGatewayMcpUrlConfiguration_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.AiGatewayMcpUrlConfiguration_STATUS
+		err := copied.AssignProperties_To_AiGatewayMcpUrlConfiguration_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.AiGatewayMcpUrlConfiguration_STATUS
-	err := copied.AssignProperties_To_AiGatewayMcpUrlConfiguration_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual AiGatewayMcpUrlConfiguration_STATUS
+		err = actual.AssignProperties_From_AiGatewayMcpUrlConfiguration_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual AiGatewayMcpUrlConfiguration_STATUS
-	err = actual.AssignProperties_From_AiGatewayMcpUrlConfiguration_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_AiGatewayMcpUrlConfiguration_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -186,29 +156,23 @@ func Test_AiGatewayMcpUrlConfiguration_STATUS_WhenSerializedToJson_DeserializesA
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewayMcpUrlConfiguration_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewayMcpUrlConfiguration_STATUS, AiGatewayMcpUrlConfiguration_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewayMcpUrlConfiguration_STATUS)
 }
 
 // RunJSONSerializationTestForAiGatewayMcpUrlConfiguration_STATUS runs a test to see if a specific instance of AiGatewayMcpUrlConfiguration_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewayMcpUrlConfiguration_STATUS(subject AiGatewayMcpUrlConfiguration_STATUS) string {
+func RunJSONSerializationTestForAiGatewayMcpUrlConfiguration_STATUS(t *rapid.T) {
+	subject := AiGatewayMcpUrlConfiguration_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewayMcpUrlConfiguration_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -217,35 +181,34 @@ func RunJSONSerializationTestForAiGatewayMcpUrlConfiguration_STATUS(subject AiGa
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewayMcpUrlConfiguration_STATUS instances for property testing - lazily instantiated by
 // AiGatewayMcpUrlConfiguration_STATUSGenerator()
-var aiGatewayMcpUrlConfiguration_STATUSGenerator gopter.Gen
+var aiGatewayMcpUrlConfiguration_STATUSGenerator *rapid.Generator[AiGatewayMcpUrlConfiguration_STATUS]
 
 // AiGatewayMcpUrlConfiguration_STATUSGenerator returns a generator of AiGatewayMcpUrlConfiguration_STATUS instances for property testing.
-func AiGatewayMcpUrlConfiguration_STATUSGenerator() gopter.Gen {
+func AiGatewayMcpUrlConfiguration_STATUSGenerator() *rapid.Generator[AiGatewayMcpUrlConfiguration_STATUS] {
 	if aiGatewayMcpUrlConfiguration_STATUSGenerator != nil {
 		return aiGatewayMcpUrlConfiguration_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayMcpUrlConfiguration_STATUS(generators)
-	aiGatewayMcpUrlConfiguration_STATUSGenerator = gen.Struct(reflect.TypeOf(AiGatewayMcpUrlConfiguration_STATUS{}), generators)
+	transport := rapid.Ptr(rapid.SampledFrom([]AiGatewayToolServerMcpTransport_STATUS{AiGatewayToolServerMcpTransport_STATUS_StreamableHttp}), true)
+	url := rapid.Ptr(rapid.String(), true)
+
+	aiGatewayMcpUrlConfiguration_STATUSGenerator = rapid.Custom(func(t *rapid.T) AiGatewayMcpUrlConfiguration_STATUS {
+		var result AiGatewayMcpUrlConfiguration_STATUS
+		result.Transport = transport.Draw(t, "Transport")
+		result.Url = url.Draw(t, "Url")
+		return result
+	})
 
 	return aiGatewayMcpUrlConfiguration_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForAiGatewayMcpUrlConfiguration_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiGatewayMcpUrlConfiguration_STATUS(gens map[string]gopter.Gen) {
-	gens["Transport"] = gen.PtrOf(gen.OneConstOf(AiGatewayToolServerMcpTransport_STATUS_StreamableHttp))
-	gens["Url"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_AiGatewayOpenApiConfiguration_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of AiGatewayOpenApiConfiguration can be assigned to storage and back losslessly
 func Test_AiGatewayOpenApiConfiguration_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -253,44 +216,34 @@ func Test_AiGatewayOpenApiConfiguration_WhenPropertiesConverted_RoundTripsWithou
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from AiGatewayOpenApiConfiguration to AiGatewayOpenApiConfiguration via AssignProperties_To_AiGatewayOpenApiConfiguration & AssignProperties_From_AiGatewayOpenApiConfiguration returns original",
-		prop.ForAll(RunPropertyAssignmentTestForAiGatewayOpenApiConfiguration, AiGatewayOpenApiConfigurationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := AiGatewayOpenApiConfigurationGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForAiGatewayOpenApiConfiguration tests if a specific instance of AiGatewayOpenApiConfiguration can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForAiGatewayOpenApiConfiguration(subject AiGatewayOpenApiConfiguration) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.AiGatewayOpenApiConfiguration
+		err := copied.AssignProperties_To_AiGatewayOpenApiConfiguration(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.AiGatewayOpenApiConfiguration
-	err := copied.AssignProperties_To_AiGatewayOpenApiConfiguration(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual AiGatewayOpenApiConfiguration
+		err = actual.AssignProperties_From_AiGatewayOpenApiConfiguration(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual AiGatewayOpenApiConfiguration
-	err = actual.AssignProperties_From_AiGatewayOpenApiConfiguration(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_AiGatewayOpenApiConfiguration_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -300,29 +253,23 @@ func Test_AiGatewayOpenApiConfiguration_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewayOpenApiConfiguration via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewayOpenApiConfiguration, AiGatewayOpenApiConfigurationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewayOpenApiConfiguration)
 }
 
 // RunJSONSerializationTestForAiGatewayOpenApiConfiguration runs a test to see if a specific instance of AiGatewayOpenApiConfiguration round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewayOpenApiConfiguration(subject AiGatewayOpenApiConfiguration) string {
+func RunJSONSerializationTestForAiGatewayOpenApiConfiguration(t *rapid.T) {
+	subject := AiGatewayOpenApiConfigurationGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewayOpenApiConfiguration
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -331,34 +278,32 @@ func RunJSONSerializationTestForAiGatewayOpenApiConfiguration(subject AiGatewayO
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewayOpenApiConfiguration instances for property testing - lazily instantiated by
 // AiGatewayOpenApiConfigurationGenerator()
-var aiGatewayOpenApiConfigurationGenerator gopter.Gen
+var aiGatewayOpenApiConfigurationGenerator *rapid.Generator[AiGatewayOpenApiConfiguration]
 
 // AiGatewayOpenApiConfigurationGenerator returns a generator of AiGatewayOpenApiConfiguration instances for property testing.
-func AiGatewayOpenApiConfigurationGenerator() gopter.Gen {
+func AiGatewayOpenApiConfigurationGenerator() *rapid.Generator[AiGatewayOpenApiConfiguration] {
 	if aiGatewayOpenApiConfigurationGenerator != nil {
 		return aiGatewayOpenApiConfigurationGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForAiGatewayOpenApiConfiguration(generators)
-	aiGatewayOpenApiConfigurationGenerator = gen.Struct(reflect.TypeOf(AiGatewayOpenApiConfiguration{}), generators)
+	specSource := rapid.Ptr(AiGatewayOpenApiSpecSourceGenerator(), true)
+
+	aiGatewayOpenApiConfigurationGenerator = rapid.Custom(func(t *rapid.T) AiGatewayOpenApiConfiguration {
+		var result AiGatewayOpenApiConfiguration
+		result.SpecSource = specSource.Draw(t, "SpecSource")
+		return result
+	})
 
 	return aiGatewayOpenApiConfigurationGenerator
 }
 
-// AddRelatedPropertyGeneratorsForAiGatewayOpenApiConfiguration is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAiGatewayOpenApiConfiguration(gens map[string]gopter.Gen) {
-	gens["SpecSource"] = gen.PtrOf(AiGatewayOpenApiSpecSourceGenerator())
-}
-
+// Test_AiGatewayOpenApiConfiguration_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of AiGatewayOpenApiConfiguration_STATUS can be assigned to storage and back losslessly
 func Test_AiGatewayOpenApiConfiguration_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -366,44 +311,34 @@ func Test_AiGatewayOpenApiConfiguration_STATUS_WhenPropertiesConverted_RoundTrip
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from AiGatewayOpenApiConfiguration_STATUS to AiGatewayOpenApiConfiguration_STATUS via AssignProperties_To_AiGatewayOpenApiConfiguration_STATUS & AssignProperties_From_AiGatewayOpenApiConfiguration_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForAiGatewayOpenApiConfiguration_STATUS, AiGatewayOpenApiConfiguration_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := AiGatewayOpenApiConfiguration_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForAiGatewayOpenApiConfiguration_STATUS tests if a specific instance of AiGatewayOpenApiConfiguration_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForAiGatewayOpenApiConfiguration_STATUS(subject AiGatewayOpenApiConfiguration_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.AiGatewayOpenApiConfiguration_STATUS
+		err := copied.AssignProperties_To_AiGatewayOpenApiConfiguration_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.AiGatewayOpenApiConfiguration_STATUS
-	err := copied.AssignProperties_To_AiGatewayOpenApiConfiguration_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual AiGatewayOpenApiConfiguration_STATUS
+		err = actual.AssignProperties_From_AiGatewayOpenApiConfiguration_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual AiGatewayOpenApiConfiguration_STATUS
-	err = actual.AssignProperties_From_AiGatewayOpenApiConfiguration_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_AiGatewayOpenApiConfiguration_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -413,29 +348,23 @@ func Test_AiGatewayOpenApiConfiguration_STATUS_WhenSerializedToJson_Deserializes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewayOpenApiConfiguration_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewayOpenApiConfiguration_STATUS, AiGatewayOpenApiConfiguration_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewayOpenApiConfiguration_STATUS)
 }
 
 // RunJSONSerializationTestForAiGatewayOpenApiConfiguration_STATUS runs a test to see if a specific instance of AiGatewayOpenApiConfiguration_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewayOpenApiConfiguration_STATUS(subject AiGatewayOpenApiConfiguration_STATUS) string {
+func RunJSONSerializationTestForAiGatewayOpenApiConfiguration_STATUS(t *rapid.T) {
+	subject := AiGatewayOpenApiConfiguration_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewayOpenApiConfiguration_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -444,34 +373,32 @@ func RunJSONSerializationTestForAiGatewayOpenApiConfiguration_STATUS(subject AiG
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewayOpenApiConfiguration_STATUS instances for property testing - lazily instantiated by
 // AiGatewayOpenApiConfiguration_STATUSGenerator()
-var aiGatewayOpenApiConfiguration_STATUSGenerator gopter.Gen
+var aiGatewayOpenApiConfiguration_STATUSGenerator *rapid.Generator[AiGatewayOpenApiConfiguration_STATUS]
 
 // AiGatewayOpenApiConfiguration_STATUSGenerator returns a generator of AiGatewayOpenApiConfiguration_STATUS instances for property testing.
-func AiGatewayOpenApiConfiguration_STATUSGenerator() gopter.Gen {
+func AiGatewayOpenApiConfiguration_STATUSGenerator() *rapid.Generator[AiGatewayOpenApiConfiguration_STATUS] {
 	if aiGatewayOpenApiConfiguration_STATUSGenerator != nil {
 		return aiGatewayOpenApiConfiguration_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForAiGatewayOpenApiConfiguration_STATUS(generators)
-	aiGatewayOpenApiConfiguration_STATUSGenerator = gen.Struct(reflect.TypeOf(AiGatewayOpenApiConfiguration_STATUS{}), generators)
+	specSource := rapid.Ptr(AiGatewayOpenApiSpecSource_STATUSGenerator(), true)
+
+	aiGatewayOpenApiConfiguration_STATUSGenerator = rapid.Custom(func(t *rapid.T) AiGatewayOpenApiConfiguration_STATUS {
+		var result AiGatewayOpenApiConfiguration_STATUS
+		result.SpecSource = specSource.Draw(t, "SpecSource")
+		return result
+	})
 
 	return aiGatewayOpenApiConfiguration_STATUSGenerator
 }
 
-// AddRelatedPropertyGeneratorsForAiGatewayOpenApiConfiguration_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAiGatewayOpenApiConfiguration_STATUS(gens map[string]gopter.Gen) {
-	gens["SpecSource"] = gen.PtrOf(AiGatewayOpenApiSpecSource_STATUSGenerator())
-}
-
+// Test_AiGatewayOpenApiSpecSource_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of AiGatewayOpenApiSpecSource can be assigned to storage and back losslessly
 func Test_AiGatewayOpenApiSpecSource_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -479,44 +406,34 @@ func Test_AiGatewayOpenApiSpecSource_WhenPropertiesConverted_RoundTripsWithoutLo
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from AiGatewayOpenApiSpecSource to AiGatewayOpenApiSpecSource via AssignProperties_To_AiGatewayOpenApiSpecSource & AssignProperties_From_AiGatewayOpenApiSpecSource returns original",
-		prop.ForAll(RunPropertyAssignmentTestForAiGatewayOpenApiSpecSource, AiGatewayOpenApiSpecSourceGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := AiGatewayOpenApiSpecSourceGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForAiGatewayOpenApiSpecSource tests if a specific instance of AiGatewayOpenApiSpecSource can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForAiGatewayOpenApiSpecSource(subject AiGatewayOpenApiSpecSource) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.AiGatewayOpenApiSpecSource
+		err := copied.AssignProperties_To_AiGatewayOpenApiSpecSource(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.AiGatewayOpenApiSpecSource
-	err := copied.AssignProperties_To_AiGatewayOpenApiSpecSource(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual AiGatewayOpenApiSpecSource
+		err = actual.AssignProperties_From_AiGatewayOpenApiSpecSource(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual AiGatewayOpenApiSpecSource
-	err = actual.AssignProperties_From_AiGatewayOpenApiSpecSource(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_AiGatewayOpenApiSpecSource_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -526,29 +443,23 @@ func Test_AiGatewayOpenApiSpecSource_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewayOpenApiSpecSource via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewayOpenApiSpecSource, AiGatewayOpenApiSpecSourceGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewayOpenApiSpecSource)
 }
 
 // RunJSONSerializationTestForAiGatewayOpenApiSpecSource runs a test to see if a specific instance of AiGatewayOpenApiSpecSource round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewayOpenApiSpecSource(subject AiGatewayOpenApiSpecSource) string {
+func RunJSONSerializationTestForAiGatewayOpenApiSpecSource(t *rapid.T) {
+	subject := AiGatewayOpenApiSpecSourceGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewayOpenApiSpecSource
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -557,35 +468,34 @@ func RunJSONSerializationTestForAiGatewayOpenApiSpecSource(subject AiGatewayOpen
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewayOpenApiSpecSource instances for property testing - lazily instantiated by
 // AiGatewayOpenApiSpecSourceGenerator()
-var aiGatewayOpenApiSpecSourceGenerator gopter.Gen
+var aiGatewayOpenApiSpecSourceGenerator *rapid.Generator[AiGatewayOpenApiSpecSource]
 
 // AiGatewayOpenApiSpecSourceGenerator returns a generator of AiGatewayOpenApiSpecSource instances for property testing.
-func AiGatewayOpenApiSpecSourceGenerator() gopter.Gen {
+func AiGatewayOpenApiSpecSourceGenerator() *rapid.Generator[AiGatewayOpenApiSpecSource] {
 	if aiGatewayOpenApiSpecSourceGenerator != nil {
 		return aiGatewayOpenApiSpecSourceGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayOpenApiSpecSource(generators)
-	aiGatewayOpenApiSpecSourceGenerator = gen.Struct(reflect.TypeOf(AiGatewayOpenApiSpecSource{}), generators)
+	typeVar := rapid.Ptr(rapid.SampledFrom([]AiGatewayToolServerOpenApiSourceType{AiGatewayToolServerOpenApiSourceType_Inline, AiGatewayToolServerOpenApiSourceType_Url}), true)
+	url := rapid.Ptr(rapid.String(), true)
+
+	aiGatewayOpenApiSpecSourceGenerator = rapid.Custom(func(t *rapid.T) AiGatewayOpenApiSpecSource {
+		var result AiGatewayOpenApiSpecSource
+		result.Type = typeVar.Draw(t, "Type")
+		result.Url = url.Draw(t, "Url")
+		return result
+	})
 
 	return aiGatewayOpenApiSpecSourceGenerator
 }
 
-// AddIndependentPropertyGeneratorsForAiGatewayOpenApiSpecSource is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiGatewayOpenApiSpecSource(gens map[string]gopter.Gen) {
-	gens["Type"] = gen.PtrOf(gen.OneConstOf(AiGatewayToolServerOpenApiSourceType_Inline, AiGatewayToolServerOpenApiSourceType_Url))
-	gens["Url"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_AiGatewayOpenApiSpecSource_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of AiGatewayOpenApiSpecSource_STATUS can be assigned to storage and back losslessly
 func Test_AiGatewayOpenApiSpecSource_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -593,44 +503,34 @@ func Test_AiGatewayOpenApiSpecSource_STATUS_WhenPropertiesConverted_RoundTripsWi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from AiGatewayOpenApiSpecSource_STATUS to AiGatewayOpenApiSpecSource_STATUS via AssignProperties_To_AiGatewayOpenApiSpecSource_STATUS & AssignProperties_From_AiGatewayOpenApiSpecSource_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForAiGatewayOpenApiSpecSource_STATUS, AiGatewayOpenApiSpecSource_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := AiGatewayOpenApiSpecSource_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForAiGatewayOpenApiSpecSource_STATUS tests if a specific instance of AiGatewayOpenApiSpecSource_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForAiGatewayOpenApiSpecSource_STATUS(subject AiGatewayOpenApiSpecSource_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.AiGatewayOpenApiSpecSource_STATUS
+		err := copied.AssignProperties_To_AiGatewayOpenApiSpecSource_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.AiGatewayOpenApiSpecSource_STATUS
-	err := copied.AssignProperties_To_AiGatewayOpenApiSpecSource_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual AiGatewayOpenApiSpecSource_STATUS
+		err = actual.AssignProperties_From_AiGatewayOpenApiSpecSource_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual AiGatewayOpenApiSpecSource_STATUS
-	err = actual.AssignProperties_From_AiGatewayOpenApiSpecSource_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_AiGatewayOpenApiSpecSource_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -640,29 +540,23 @@ func Test_AiGatewayOpenApiSpecSource_STATUS_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewayOpenApiSpecSource_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewayOpenApiSpecSource_STATUS, AiGatewayOpenApiSpecSource_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewayOpenApiSpecSource_STATUS)
 }
 
 // RunJSONSerializationTestForAiGatewayOpenApiSpecSource_STATUS runs a test to see if a specific instance of AiGatewayOpenApiSpecSource_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewayOpenApiSpecSource_STATUS(subject AiGatewayOpenApiSpecSource_STATUS) string {
+func RunJSONSerializationTestForAiGatewayOpenApiSpecSource_STATUS(t *rapid.T) {
+	subject := AiGatewayOpenApiSpecSource_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewayOpenApiSpecSource_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -671,35 +565,34 @@ func RunJSONSerializationTestForAiGatewayOpenApiSpecSource_STATUS(subject AiGate
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewayOpenApiSpecSource_STATUS instances for property testing - lazily instantiated by
 // AiGatewayOpenApiSpecSource_STATUSGenerator()
-var aiGatewayOpenApiSpecSource_STATUSGenerator gopter.Gen
+var aiGatewayOpenApiSpecSource_STATUSGenerator *rapid.Generator[AiGatewayOpenApiSpecSource_STATUS]
 
 // AiGatewayOpenApiSpecSource_STATUSGenerator returns a generator of AiGatewayOpenApiSpecSource_STATUS instances for property testing.
-func AiGatewayOpenApiSpecSource_STATUSGenerator() gopter.Gen {
+func AiGatewayOpenApiSpecSource_STATUSGenerator() *rapid.Generator[AiGatewayOpenApiSpecSource_STATUS] {
 	if aiGatewayOpenApiSpecSource_STATUSGenerator != nil {
 		return aiGatewayOpenApiSpecSource_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayOpenApiSpecSource_STATUS(generators)
-	aiGatewayOpenApiSpecSource_STATUSGenerator = gen.Struct(reflect.TypeOf(AiGatewayOpenApiSpecSource_STATUS{}), generators)
+	typeVar := rapid.Ptr(rapid.SampledFrom([]AiGatewayToolServerOpenApiSourceType_STATUS{AiGatewayToolServerOpenApiSourceType_STATUS_Inline, AiGatewayToolServerOpenApiSourceType_STATUS_Url}), true)
+	url := rapid.Ptr(rapid.String(), true)
+
+	aiGatewayOpenApiSpecSource_STATUSGenerator = rapid.Custom(func(t *rapid.T) AiGatewayOpenApiSpecSource_STATUS {
+		var result AiGatewayOpenApiSpecSource_STATUS
+		result.Type = typeVar.Draw(t, "Type")
+		result.Url = url.Draw(t, "Url")
+		return result
+	})
 
 	return aiGatewayOpenApiSpecSource_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForAiGatewayOpenApiSpecSource_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiGatewayOpenApiSpecSource_STATUS(gens map[string]gopter.Gen) {
-	gens["Type"] = gen.PtrOf(gen.OneConstOf(AiGatewayToolServerOpenApiSourceType_STATUS_Inline, AiGatewayToolServerOpenApiSourceType_STATUS_Url))
-	gens["Url"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_AiGatewayToolServerCredentials_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of AiGatewayToolServerCredentials can be assigned to storage and back losslessly
 func Test_AiGatewayToolServerCredentials_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -707,44 +600,34 @@ func Test_AiGatewayToolServerCredentials_WhenPropertiesConverted_RoundTripsWitho
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from AiGatewayToolServerCredentials to AiGatewayToolServerCredentials via AssignProperties_To_AiGatewayToolServerCredentials & AssignProperties_From_AiGatewayToolServerCredentials returns original",
-		prop.ForAll(RunPropertyAssignmentTestForAiGatewayToolServerCredentials, AiGatewayToolServerCredentialsGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := AiGatewayToolServerCredentialsGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForAiGatewayToolServerCredentials tests if a specific instance of AiGatewayToolServerCredentials can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForAiGatewayToolServerCredentials(subject AiGatewayToolServerCredentials) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.AiGatewayToolServerCredentials
+		err := copied.AssignProperties_To_AiGatewayToolServerCredentials(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.AiGatewayToolServerCredentials
-	err := copied.AssignProperties_To_AiGatewayToolServerCredentials(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual AiGatewayToolServerCredentials
+		err = actual.AssignProperties_From_AiGatewayToolServerCredentials(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual AiGatewayToolServerCredentials
-	err = actual.AssignProperties_From_AiGatewayToolServerCredentials(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_AiGatewayToolServerCredentials_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -754,29 +637,23 @@ func Test_AiGatewayToolServerCredentials_WhenSerializedToJson_DeserializesAsEqua
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewayToolServerCredentials via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewayToolServerCredentials, AiGatewayToolServerCredentialsGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewayToolServerCredentials)
 }
 
 // RunJSONSerializationTestForAiGatewayToolServerCredentials runs a test to see if a specific instance of AiGatewayToolServerCredentials round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewayToolServerCredentials(subject AiGatewayToolServerCredentials) string {
+func RunJSONSerializationTestForAiGatewayToolServerCredentials(t *rapid.T) {
+	subject := AiGatewayToolServerCredentialsGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewayToolServerCredentials
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -785,54 +662,38 @@ func RunJSONSerializationTestForAiGatewayToolServerCredentials(subject AiGateway
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewayToolServerCredentials instances for property testing - lazily instantiated by
 // AiGatewayToolServerCredentialsGenerator()
-var aiGatewayToolServerCredentialsGenerator gopter.Gen
+var aiGatewayToolServerCredentialsGenerator *rapid.Generator[AiGatewayToolServerCredentials]
 
 // AiGatewayToolServerCredentialsGenerator returns a generator of AiGatewayToolServerCredentials instances for property testing.
-// We first initialize aiGatewayToolServerCredentialsGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func AiGatewayToolServerCredentialsGenerator() gopter.Gen {
+func AiGatewayToolServerCredentialsGenerator() *rapid.Generator[AiGatewayToolServerCredentials] {
 	if aiGatewayToolServerCredentialsGenerator != nil {
 		return aiGatewayToolServerCredentialsGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayToolServerCredentials(generators)
-	aiGatewayToolServerCredentialsGenerator = gen.Struct(reflect.TypeOf(AiGatewayToolServerCredentials{}), generators)
+	headers := rapid.SliceOf(AiGatewayToolServerHeaderGenerator())
+	managedIdentity := rapid.Ptr(AiGatewayToolServerManagedIdentityAuthenticationGenerator(), true)
+	oauth2 := rapid.Ptr(AiGatewayToolServerOauth2AuthenticationGenerator(), true)
+	typeVar := rapid.Ptr(rapid.SampledFrom([]AiGatewayToolServerAuthenticationType{AiGatewayToolServerAuthenticationType_Header, AiGatewayToolServerAuthenticationType_ManagedIdentity, AiGatewayToolServerAuthenticationType_None, AiGatewayToolServerAuthenticationType_Oauth2}), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayToolServerCredentials(generators)
-	AddRelatedPropertyGeneratorsForAiGatewayToolServerCredentials(generators)
-	aiGatewayToolServerCredentialsGenerator = gen.Struct(reflect.TypeOf(AiGatewayToolServerCredentials{}), generators)
+	aiGatewayToolServerCredentialsGenerator = rapid.Custom(func(t *rapid.T) AiGatewayToolServerCredentials {
+		var result AiGatewayToolServerCredentials
+		result.Headers = headers.Draw(t, "Headers")
+		result.ManagedIdentity = managedIdentity.Draw(t, "ManagedIdentity")
+		result.Oauth2 = oauth2.Draw(t, "Oauth2")
+		result.Type = typeVar.Draw(t, "Type")
+		return result
+	})
 
 	return aiGatewayToolServerCredentialsGenerator
 }
 
-// AddIndependentPropertyGeneratorsForAiGatewayToolServerCredentials is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiGatewayToolServerCredentials(gens map[string]gopter.Gen) {
-	gens["Type"] = gen.PtrOf(gen.OneConstOf(
-		AiGatewayToolServerAuthenticationType_Header,
-		AiGatewayToolServerAuthenticationType_ManagedIdentity,
-		AiGatewayToolServerAuthenticationType_None,
-		AiGatewayToolServerAuthenticationType_Oauth2))
-}
-
-// AddRelatedPropertyGeneratorsForAiGatewayToolServerCredentials is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAiGatewayToolServerCredentials(gens map[string]gopter.Gen) {
-	gens["Headers"] = gen.SliceOf(AiGatewayToolServerHeaderGenerator())
-	gens["ManagedIdentity"] = gen.PtrOf(AiGatewayToolServerManagedIdentityAuthenticationGenerator())
-	gens["Oauth2"] = gen.PtrOf(AiGatewayToolServerOauth2AuthenticationGenerator())
-}
-
+// Test_AiGatewayToolServerCredentials_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of AiGatewayToolServerCredentials_STATUS can be assigned to storage and back losslessly
 func Test_AiGatewayToolServerCredentials_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -840,44 +701,34 @@ func Test_AiGatewayToolServerCredentials_STATUS_WhenPropertiesConverted_RoundTri
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from AiGatewayToolServerCredentials_STATUS to AiGatewayToolServerCredentials_STATUS via AssignProperties_To_AiGatewayToolServerCredentials_STATUS & AssignProperties_From_AiGatewayToolServerCredentials_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForAiGatewayToolServerCredentials_STATUS, AiGatewayToolServerCredentials_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := AiGatewayToolServerCredentials_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForAiGatewayToolServerCredentials_STATUS tests if a specific instance of AiGatewayToolServerCredentials_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForAiGatewayToolServerCredentials_STATUS(subject AiGatewayToolServerCredentials_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.AiGatewayToolServerCredentials_STATUS
+		err := copied.AssignProperties_To_AiGatewayToolServerCredentials_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.AiGatewayToolServerCredentials_STATUS
-	err := copied.AssignProperties_To_AiGatewayToolServerCredentials_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual AiGatewayToolServerCredentials_STATUS
+		err = actual.AssignProperties_From_AiGatewayToolServerCredentials_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual AiGatewayToolServerCredentials_STATUS
-	err = actual.AssignProperties_From_AiGatewayToolServerCredentials_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_AiGatewayToolServerCredentials_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -887,29 +738,23 @@ func Test_AiGatewayToolServerCredentials_STATUS_WhenSerializedToJson_Deserialize
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewayToolServerCredentials_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewayToolServerCredentials_STATUS, AiGatewayToolServerCredentials_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewayToolServerCredentials_STATUS)
 }
 
 // RunJSONSerializationTestForAiGatewayToolServerCredentials_STATUS runs a test to see if a specific instance of AiGatewayToolServerCredentials_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewayToolServerCredentials_STATUS(subject AiGatewayToolServerCredentials_STATUS) string {
+func RunJSONSerializationTestForAiGatewayToolServerCredentials_STATUS(t *rapid.T) {
+	subject := AiGatewayToolServerCredentials_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewayToolServerCredentials_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -918,54 +763,38 @@ func RunJSONSerializationTestForAiGatewayToolServerCredentials_STATUS(subject Ai
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewayToolServerCredentials_STATUS instances for property testing - lazily instantiated by
 // AiGatewayToolServerCredentials_STATUSGenerator()
-var aiGatewayToolServerCredentials_STATUSGenerator gopter.Gen
+var aiGatewayToolServerCredentials_STATUSGenerator *rapid.Generator[AiGatewayToolServerCredentials_STATUS]
 
 // AiGatewayToolServerCredentials_STATUSGenerator returns a generator of AiGatewayToolServerCredentials_STATUS instances for property testing.
-// We first initialize aiGatewayToolServerCredentials_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func AiGatewayToolServerCredentials_STATUSGenerator() gopter.Gen {
+func AiGatewayToolServerCredentials_STATUSGenerator() *rapid.Generator[AiGatewayToolServerCredentials_STATUS] {
 	if aiGatewayToolServerCredentials_STATUSGenerator != nil {
 		return aiGatewayToolServerCredentials_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayToolServerCredentials_STATUS(generators)
-	aiGatewayToolServerCredentials_STATUSGenerator = gen.Struct(reflect.TypeOf(AiGatewayToolServerCredentials_STATUS{}), generators)
+	headers := rapid.SliceOf(AiGatewayToolServerHeader_STATUSGenerator())
+	managedIdentity := rapid.Ptr(AiGatewayToolServerManagedIdentityAuthentication_STATUSGenerator(), true)
+	oauth2 := rapid.Ptr(AiGatewayToolServerOauth2Authentication_STATUSGenerator(), true)
+	typeVar := rapid.Ptr(rapid.SampledFrom([]AiGatewayToolServerAuthenticationType_STATUS{AiGatewayToolServerAuthenticationType_STATUS_Header, AiGatewayToolServerAuthenticationType_STATUS_ManagedIdentity, AiGatewayToolServerAuthenticationType_STATUS_None, AiGatewayToolServerAuthenticationType_STATUS_Oauth2}), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayToolServerCredentials_STATUS(generators)
-	AddRelatedPropertyGeneratorsForAiGatewayToolServerCredentials_STATUS(generators)
-	aiGatewayToolServerCredentials_STATUSGenerator = gen.Struct(reflect.TypeOf(AiGatewayToolServerCredentials_STATUS{}), generators)
+	aiGatewayToolServerCredentials_STATUSGenerator = rapid.Custom(func(t *rapid.T) AiGatewayToolServerCredentials_STATUS {
+		var result AiGatewayToolServerCredentials_STATUS
+		result.Headers = headers.Draw(t, "Headers")
+		result.ManagedIdentity = managedIdentity.Draw(t, "ManagedIdentity")
+		result.Oauth2 = oauth2.Draw(t, "Oauth2")
+		result.Type = typeVar.Draw(t, "Type")
+		return result
+	})
 
 	return aiGatewayToolServerCredentials_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForAiGatewayToolServerCredentials_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiGatewayToolServerCredentials_STATUS(gens map[string]gopter.Gen) {
-	gens["Type"] = gen.PtrOf(gen.OneConstOf(
-		AiGatewayToolServerAuthenticationType_STATUS_Header,
-		AiGatewayToolServerAuthenticationType_STATUS_ManagedIdentity,
-		AiGatewayToolServerAuthenticationType_STATUS_None,
-		AiGatewayToolServerAuthenticationType_STATUS_Oauth2))
-}
-
-// AddRelatedPropertyGeneratorsForAiGatewayToolServerCredentials_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAiGatewayToolServerCredentials_STATUS(gens map[string]gopter.Gen) {
-	gens["Headers"] = gen.SliceOf(AiGatewayToolServerHeader_STATUSGenerator())
-	gens["ManagedIdentity"] = gen.PtrOf(AiGatewayToolServerManagedIdentityAuthentication_STATUSGenerator())
-	gens["Oauth2"] = gen.PtrOf(AiGatewayToolServerOauth2Authentication_STATUSGenerator())
-}
-
+// Test_AiGatewayToolServerEndpoint_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of AiGatewayToolServerEndpoint can be assigned to storage and back losslessly
 func Test_AiGatewayToolServerEndpoint_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -973,44 +802,34 @@ func Test_AiGatewayToolServerEndpoint_WhenPropertiesConverted_RoundTripsWithoutL
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from AiGatewayToolServerEndpoint to AiGatewayToolServerEndpoint via AssignProperties_To_AiGatewayToolServerEndpoint & AssignProperties_From_AiGatewayToolServerEndpoint returns original",
-		prop.ForAll(RunPropertyAssignmentTestForAiGatewayToolServerEndpoint, AiGatewayToolServerEndpointGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := AiGatewayToolServerEndpointGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForAiGatewayToolServerEndpoint tests if a specific instance of AiGatewayToolServerEndpoint can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForAiGatewayToolServerEndpoint(subject AiGatewayToolServerEndpoint) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.AiGatewayToolServerEndpoint
+		err := copied.AssignProperties_To_AiGatewayToolServerEndpoint(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.AiGatewayToolServerEndpoint
-	err := copied.AssignProperties_To_AiGatewayToolServerEndpoint(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual AiGatewayToolServerEndpoint
+		err = actual.AssignProperties_From_AiGatewayToolServerEndpoint(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual AiGatewayToolServerEndpoint
-	err = actual.AssignProperties_From_AiGatewayToolServerEndpoint(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_AiGatewayToolServerEndpoint_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1020,29 +839,23 @@ func Test_AiGatewayToolServerEndpoint_WhenSerializedToJson_DeserializesAsEqual(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewayToolServerEndpoint via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewayToolServerEndpoint, AiGatewayToolServerEndpointGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewayToolServerEndpoint)
 }
 
 // RunJSONSerializationTestForAiGatewayToolServerEndpoint runs a test to see if a specific instance of AiGatewayToolServerEndpoint round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewayToolServerEndpoint(subject AiGatewayToolServerEndpoint) string {
+func RunJSONSerializationTestForAiGatewayToolServerEndpoint(t *rapid.T) {
+	subject := AiGatewayToolServerEndpointGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewayToolServerEndpoint
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1051,54 +864,45 @@ func RunJSONSerializationTestForAiGatewayToolServerEndpoint(subject AiGatewayToo
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewayToolServerEndpoint instances for property testing - lazily instantiated by
 // AiGatewayToolServerEndpointGenerator()
-var aiGatewayToolServerEndpointGenerator gopter.Gen
+var aiGatewayToolServerEndpointGenerator *rapid.Generator[AiGatewayToolServerEndpoint]
 
 // AiGatewayToolServerEndpointGenerator returns a generator of AiGatewayToolServerEndpoint instances for property testing.
-// We first initialize aiGatewayToolServerEndpointGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func AiGatewayToolServerEndpointGenerator() gopter.Gen {
+func AiGatewayToolServerEndpointGenerator() *rapid.Generator[AiGatewayToolServerEndpoint] {
 	if aiGatewayToolServerEndpointGenerator != nil {
 		return aiGatewayToolServerEndpointGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayToolServerEndpoint(generators)
-	aiGatewayToolServerEndpointGenerator = gen.Struct(reflect.TypeOf(AiGatewayToolServerEndpoint{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	credentials := rapid.Ptr(AiGatewayToolServerCredentialsGenerator(), true)
+	kind := rapid.Ptr(rapid.SampledFrom([]AiGatewayToolServerEndpointSourceKind{AiGatewayToolServerEndpointSourceKind_Mcp, AiGatewayToolServerEndpointSourceKind_OpenApi}), true)
+	mcp := rapid.Ptr(AiGatewayMcpUrlConfigurationGenerator(), true)
+	openApi := rapid.Ptr(AiGatewayOpenApiConfigurationGenerator(), true)
+	required := rapid.Ptr(rapid.Bool(), true)
+	tools := rapid.SliceOf(rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayToolServerEndpoint(generators)
-	AddRelatedPropertyGeneratorsForAiGatewayToolServerEndpoint(generators)
-	aiGatewayToolServerEndpointGenerator = gen.Struct(reflect.TypeOf(AiGatewayToolServerEndpoint{}), generators)
+	aiGatewayToolServerEndpointGenerator = rapid.Custom(func(t *rapid.T) AiGatewayToolServerEndpoint {
+		var result AiGatewayToolServerEndpoint
+		result.Credentials = credentials.Draw(t, "Credentials")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Kind = kind.Draw(t, "Kind")
+		result.Mcp = mcp.Draw(t, "Mcp")
+		result.Namespace = ptrString.Draw(t, "Namespace")
+		result.OpenApi = openApi.Draw(t, "OpenApi")
+		result.Required = required.Draw(t, "Required")
+		result.Tools = tools.Draw(t, "Tools")
+		return result
+	})
 
 	return aiGatewayToolServerEndpointGenerator
 }
 
-// AddIndependentPropertyGeneratorsForAiGatewayToolServerEndpoint is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiGatewayToolServerEndpoint(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Kind"] = gen.PtrOf(gen.OneConstOf(AiGatewayToolServerEndpointSourceKind_Mcp, AiGatewayToolServerEndpointSourceKind_OpenApi))
-	gens["Namespace"] = gen.PtrOf(gen.AlphaString())
-	gens["Required"] = gen.PtrOf(gen.Bool())
-	gens["Tools"] = gen.SliceOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForAiGatewayToolServerEndpoint is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAiGatewayToolServerEndpoint(gens map[string]gopter.Gen) {
-	gens["Credentials"] = gen.PtrOf(AiGatewayToolServerCredentialsGenerator())
-	gens["Mcp"] = gen.PtrOf(AiGatewayMcpUrlConfigurationGenerator())
-	gens["OpenApi"] = gen.PtrOf(AiGatewayOpenApiConfigurationGenerator())
-}
-
+// Test_AiGatewayToolServerEndpoint_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of AiGatewayToolServerEndpoint_STATUS can be assigned to storage and back losslessly
 func Test_AiGatewayToolServerEndpoint_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1106,44 +910,34 @@ func Test_AiGatewayToolServerEndpoint_STATUS_WhenPropertiesConverted_RoundTripsW
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from AiGatewayToolServerEndpoint_STATUS to AiGatewayToolServerEndpoint_STATUS via AssignProperties_To_AiGatewayToolServerEndpoint_STATUS & AssignProperties_From_AiGatewayToolServerEndpoint_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForAiGatewayToolServerEndpoint_STATUS, AiGatewayToolServerEndpoint_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := AiGatewayToolServerEndpoint_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForAiGatewayToolServerEndpoint_STATUS tests if a specific instance of AiGatewayToolServerEndpoint_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForAiGatewayToolServerEndpoint_STATUS(subject AiGatewayToolServerEndpoint_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.AiGatewayToolServerEndpoint_STATUS
+		err := copied.AssignProperties_To_AiGatewayToolServerEndpoint_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.AiGatewayToolServerEndpoint_STATUS
-	err := copied.AssignProperties_To_AiGatewayToolServerEndpoint_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual AiGatewayToolServerEndpoint_STATUS
+		err = actual.AssignProperties_From_AiGatewayToolServerEndpoint_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual AiGatewayToolServerEndpoint_STATUS
-	err = actual.AssignProperties_From_AiGatewayToolServerEndpoint_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_AiGatewayToolServerEndpoint_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1153,29 +947,23 @@ func Test_AiGatewayToolServerEndpoint_STATUS_WhenSerializedToJson_DeserializesAs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewayToolServerEndpoint_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewayToolServerEndpoint_STATUS, AiGatewayToolServerEndpoint_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewayToolServerEndpoint_STATUS)
 }
 
 // RunJSONSerializationTestForAiGatewayToolServerEndpoint_STATUS runs a test to see if a specific instance of AiGatewayToolServerEndpoint_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewayToolServerEndpoint_STATUS(subject AiGatewayToolServerEndpoint_STATUS) string {
+func RunJSONSerializationTestForAiGatewayToolServerEndpoint_STATUS(t *rapid.T) {
+	subject := AiGatewayToolServerEndpoint_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewayToolServerEndpoint_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1184,54 +972,45 @@ func RunJSONSerializationTestForAiGatewayToolServerEndpoint_STATUS(subject AiGat
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewayToolServerEndpoint_STATUS instances for property testing - lazily instantiated by
 // AiGatewayToolServerEndpoint_STATUSGenerator()
-var aiGatewayToolServerEndpoint_STATUSGenerator gopter.Gen
+var aiGatewayToolServerEndpoint_STATUSGenerator *rapid.Generator[AiGatewayToolServerEndpoint_STATUS]
 
 // AiGatewayToolServerEndpoint_STATUSGenerator returns a generator of AiGatewayToolServerEndpoint_STATUS instances for property testing.
-// We first initialize aiGatewayToolServerEndpoint_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func AiGatewayToolServerEndpoint_STATUSGenerator() gopter.Gen {
+func AiGatewayToolServerEndpoint_STATUSGenerator() *rapid.Generator[AiGatewayToolServerEndpoint_STATUS] {
 	if aiGatewayToolServerEndpoint_STATUSGenerator != nil {
 		return aiGatewayToolServerEndpoint_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayToolServerEndpoint_STATUS(generators)
-	aiGatewayToolServerEndpoint_STATUSGenerator = gen.Struct(reflect.TypeOf(AiGatewayToolServerEndpoint_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	credentials := rapid.Ptr(AiGatewayToolServerCredentials_STATUSGenerator(), true)
+	kind := rapid.Ptr(rapid.SampledFrom([]AiGatewayToolServerEndpointSourceKind_STATUS{AiGatewayToolServerEndpointSourceKind_STATUS_Mcp, AiGatewayToolServerEndpointSourceKind_STATUS_OpenApi}), true)
+	mcp := rapid.Ptr(AiGatewayMcpUrlConfiguration_STATUSGenerator(), true)
+	openApi := rapid.Ptr(AiGatewayOpenApiConfiguration_STATUSGenerator(), true)
+	required := rapid.Ptr(rapid.Bool(), true)
+	tools := rapid.SliceOf(rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayToolServerEndpoint_STATUS(generators)
-	AddRelatedPropertyGeneratorsForAiGatewayToolServerEndpoint_STATUS(generators)
-	aiGatewayToolServerEndpoint_STATUSGenerator = gen.Struct(reflect.TypeOf(AiGatewayToolServerEndpoint_STATUS{}), generators)
+	aiGatewayToolServerEndpoint_STATUSGenerator = rapid.Custom(func(t *rapid.T) AiGatewayToolServerEndpoint_STATUS {
+		var result AiGatewayToolServerEndpoint_STATUS
+		result.Credentials = credentials.Draw(t, "Credentials")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Kind = kind.Draw(t, "Kind")
+		result.Mcp = mcp.Draw(t, "Mcp")
+		result.Namespace = ptrString.Draw(t, "Namespace")
+		result.OpenApi = openApi.Draw(t, "OpenApi")
+		result.Required = required.Draw(t, "Required")
+		result.Tools = tools.Draw(t, "Tools")
+		return result
+	})
 
 	return aiGatewayToolServerEndpoint_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForAiGatewayToolServerEndpoint_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiGatewayToolServerEndpoint_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Kind"] = gen.PtrOf(gen.OneConstOf(AiGatewayToolServerEndpointSourceKind_STATUS_Mcp, AiGatewayToolServerEndpointSourceKind_STATUS_OpenApi))
-	gens["Namespace"] = gen.PtrOf(gen.AlphaString())
-	gens["Required"] = gen.PtrOf(gen.Bool())
-	gens["Tools"] = gen.SliceOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForAiGatewayToolServerEndpoint_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAiGatewayToolServerEndpoint_STATUS(gens map[string]gopter.Gen) {
-	gens["Credentials"] = gen.PtrOf(AiGatewayToolServerCredentials_STATUSGenerator())
-	gens["Mcp"] = gen.PtrOf(AiGatewayMcpUrlConfiguration_STATUSGenerator())
-	gens["OpenApi"] = gen.PtrOf(AiGatewayOpenApiConfiguration_STATUSGenerator())
-}
-
+// Test_AiGatewayToolServerHeader_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of AiGatewayToolServerHeader can be assigned to storage and back losslessly
 func Test_AiGatewayToolServerHeader_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1239,44 +1018,34 @@ func Test_AiGatewayToolServerHeader_WhenPropertiesConverted_RoundTripsWithoutLos
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from AiGatewayToolServerHeader to AiGatewayToolServerHeader via AssignProperties_To_AiGatewayToolServerHeader & AssignProperties_From_AiGatewayToolServerHeader returns original",
-		prop.ForAll(RunPropertyAssignmentTestForAiGatewayToolServerHeader, AiGatewayToolServerHeaderGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := AiGatewayToolServerHeaderGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForAiGatewayToolServerHeader tests if a specific instance of AiGatewayToolServerHeader can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForAiGatewayToolServerHeader(subject AiGatewayToolServerHeader) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.AiGatewayToolServerHeader
+		err := copied.AssignProperties_To_AiGatewayToolServerHeader(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.AiGatewayToolServerHeader
-	err := copied.AssignProperties_To_AiGatewayToolServerHeader(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual AiGatewayToolServerHeader
+		err = actual.AssignProperties_From_AiGatewayToolServerHeader(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual AiGatewayToolServerHeader
-	err = actual.AssignProperties_From_AiGatewayToolServerHeader(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_AiGatewayToolServerHeader_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1286,29 +1055,23 @@ func Test_AiGatewayToolServerHeader_WhenSerializedToJson_DeserializesAsEqual(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewayToolServerHeader via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewayToolServerHeader, AiGatewayToolServerHeaderGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewayToolServerHeader)
 }
 
 // RunJSONSerializationTestForAiGatewayToolServerHeader runs a test to see if a specific instance of AiGatewayToolServerHeader round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewayToolServerHeader(subject AiGatewayToolServerHeader) string {
+func RunJSONSerializationTestForAiGatewayToolServerHeader(t *rapid.T) {
+	subject := AiGatewayToolServerHeaderGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewayToolServerHeader
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1317,34 +1080,32 @@ func RunJSONSerializationTestForAiGatewayToolServerHeader(subject AiGatewayToolS
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewayToolServerHeader instances for property testing - lazily instantiated by
 // AiGatewayToolServerHeaderGenerator()
-var aiGatewayToolServerHeaderGenerator gopter.Gen
+var aiGatewayToolServerHeaderGenerator *rapid.Generator[AiGatewayToolServerHeader]
 
 // AiGatewayToolServerHeaderGenerator returns a generator of AiGatewayToolServerHeader instances for property testing.
-func AiGatewayToolServerHeaderGenerator() gopter.Gen {
+func AiGatewayToolServerHeaderGenerator() *rapid.Generator[AiGatewayToolServerHeader] {
 	if aiGatewayToolServerHeaderGenerator != nil {
 		return aiGatewayToolServerHeaderGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayToolServerHeader(generators)
-	aiGatewayToolServerHeaderGenerator = gen.Struct(reflect.TypeOf(AiGatewayToolServerHeader{}), generators)
+	name := rapid.Ptr(rapid.String(), true)
+
+	aiGatewayToolServerHeaderGenerator = rapid.Custom(func(t *rapid.T) AiGatewayToolServerHeader {
+		var result AiGatewayToolServerHeader
+		result.Name = name.Draw(t, "Name")
+		return result
+	})
 
 	return aiGatewayToolServerHeaderGenerator
 }
 
-// AddIndependentPropertyGeneratorsForAiGatewayToolServerHeader is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiGatewayToolServerHeader(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_AiGatewayToolServerHeader_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of AiGatewayToolServerHeader_STATUS can be assigned to storage and back losslessly
 func Test_AiGatewayToolServerHeader_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1352,44 +1113,34 @@ func Test_AiGatewayToolServerHeader_STATUS_WhenPropertiesConverted_RoundTripsWit
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from AiGatewayToolServerHeader_STATUS to AiGatewayToolServerHeader_STATUS via AssignProperties_To_AiGatewayToolServerHeader_STATUS & AssignProperties_From_AiGatewayToolServerHeader_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForAiGatewayToolServerHeader_STATUS, AiGatewayToolServerHeader_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := AiGatewayToolServerHeader_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForAiGatewayToolServerHeader_STATUS tests if a specific instance of AiGatewayToolServerHeader_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForAiGatewayToolServerHeader_STATUS(subject AiGatewayToolServerHeader_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.AiGatewayToolServerHeader_STATUS
+		err := copied.AssignProperties_To_AiGatewayToolServerHeader_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.AiGatewayToolServerHeader_STATUS
-	err := copied.AssignProperties_To_AiGatewayToolServerHeader_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual AiGatewayToolServerHeader_STATUS
+		err = actual.AssignProperties_From_AiGatewayToolServerHeader_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual AiGatewayToolServerHeader_STATUS
-	err = actual.AssignProperties_From_AiGatewayToolServerHeader_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_AiGatewayToolServerHeader_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1399,29 +1150,23 @@ func Test_AiGatewayToolServerHeader_STATUS_WhenSerializedToJson_DeserializesAsEq
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewayToolServerHeader_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewayToolServerHeader_STATUS, AiGatewayToolServerHeader_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewayToolServerHeader_STATUS)
 }
 
 // RunJSONSerializationTestForAiGatewayToolServerHeader_STATUS runs a test to see if a specific instance of AiGatewayToolServerHeader_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewayToolServerHeader_STATUS(subject AiGatewayToolServerHeader_STATUS) string {
+func RunJSONSerializationTestForAiGatewayToolServerHeader_STATUS(t *rapid.T) {
+	subject := AiGatewayToolServerHeader_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewayToolServerHeader_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1430,34 +1175,32 @@ func RunJSONSerializationTestForAiGatewayToolServerHeader_STATUS(subject AiGatew
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewayToolServerHeader_STATUS instances for property testing - lazily instantiated by
 // AiGatewayToolServerHeader_STATUSGenerator()
-var aiGatewayToolServerHeader_STATUSGenerator gopter.Gen
+var aiGatewayToolServerHeader_STATUSGenerator *rapid.Generator[AiGatewayToolServerHeader_STATUS]
 
 // AiGatewayToolServerHeader_STATUSGenerator returns a generator of AiGatewayToolServerHeader_STATUS instances for property testing.
-func AiGatewayToolServerHeader_STATUSGenerator() gopter.Gen {
+func AiGatewayToolServerHeader_STATUSGenerator() *rapid.Generator[AiGatewayToolServerHeader_STATUS] {
 	if aiGatewayToolServerHeader_STATUSGenerator != nil {
 		return aiGatewayToolServerHeader_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayToolServerHeader_STATUS(generators)
-	aiGatewayToolServerHeader_STATUSGenerator = gen.Struct(reflect.TypeOf(AiGatewayToolServerHeader_STATUS{}), generators)
+	name := rapid.Ptr(rapid.String(), true)
+
+	aiGatewayToolServerHeader_STATUSGenerator = rapid.Custom(func(t *rapid.T) AiGatewayToolServerHeader_STATUS {
+		var result AiGatewayToolServerHeader_STATUS
+		result.Name = name.Draw(t, "Name")
+		return result
+	})
 
 	return aiGatewayToolServerHeader_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForAiGatewayToolServerHeader_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiGatewayToolServerHeader_STATUS(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_AiGatewayToolServerManagedIdentityAuthentication_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of AiGatewayToolServerManagedIdentityAuthentication can be assigned to storage and back losslessly
 func Test_AiGatewayToolServerManagedIdentityAuthentication_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1465,44 +1208,34 @@ func Test_AiGatewayToolServerManagedIdentityAuthentication_WhenPropertiesConvert
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from AiGatewayToolServerManagedIdentityAuthentication to AiGatewayToolServerManagedIdentityAuthentication via AssignProperties_To_AiGatewayToolServerManagedIdentityAuthentication & AssignProperties_From_AiGatewayToolServerManagedIdentityAuthentication returns original",
-		prop.ForAll(RunPropertyAssignmentTestForAiGatewayToolServerManagedIdentityAuthentication, AiGatewayToolServerManagedIdentityAuthenticationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := AiGatewayToolServerManagedIdentityAuthenticationGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForAiGatewayToolServerManagedIdentityAuthentication tests if a specific instance of AiGatewayToolServerManagedIdentityAuthentication can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForAiGatewayToolServerManagedIdentityAuthentication(subject AiGatewayToolServerManagedIdentityAuthentication) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.AiGatewayToolServerManagedIdentityAuthentication
+		err := copied.AssignProperties_To_AiGatewayToolServerManagedIdentityAuthentication(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.AiGatewayToolServerManagedIdentityAuthentication
-	err := copied.AssignProperties_To_AiGatewayToolServerManagedIdentityAuthentication(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual AiGatewayToolServerManagedIdentityAuthentication
+		err = actual.AssignProperties_From_AiGatewayToolServerManagedIdentityAuthentication(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual AiGatewayToolServerManagedIdentityAuthentication
-	err = actual.AssignProperties_From_AiGatewayToolServerManagedIdentityAuthentication(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_AiGatewayToolServerManagedIdentityAuthentication_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1512,29 +1245,23 @@ func Test_AiGatewayToolServerManagedIdentityAuthentication_WhenSerializedToJson_
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewayToolServerManagedIdentityAuthentication via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewayToolServerManagedIdentityAuthentication, AiGatewayToolServerManagedIdentityAuthenticationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewayToolServerManagedIdentityAuthentication)
 }
 
 // RunJSONSerializationTestForAiGatewayToolServerManagedIdentityAuthentication runs a test to see if a specific instance of AiGatewayToolServerManagedIdentityAuthentication round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewayToolServerManagedIdentityAuthentication(subject AiGatewayToolServerManagedIdentityAuthentication) string {
+func RunJSONSerializationTestForAiGatewayToolServerManagedIdentityAuthentication(t *rapid.T) {
+	subject := AiGatewayToolServerManagedIdentityAuthenticationGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewayToolServerManagedIdentityAuthentication
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1543,35 +1270,33 @@ func RunJSONSerializationTestForAiGatewayToolServerManagedIdentityAuthentication
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewayToolServerManagedIdentityAuthentication instances for property testing - lazily instantiated by
 // AiGatewayToolServerManagedIdentityAuthenticationGenerator()
-var aiGatewayToolServerManagedIdentityAuthenticationGenerator gopter.Gen
+var aiGatewayToolServerManagedIdentityAuthenticationGenerator *rapid.Generator[AiGatewayToolServerManagedIdentityAuthentication]
 
 // AiGatewayToolServerManagedIdentityAuthenticationGenerator returns a generator of AiGatewayToolServerManagedIdentityAuthentication instances for property testing.
-func AiGatewayToolServerManagedIdentityAuthenticationGenerator() gopter.Gen {
+func AiGatewayToolServerManagedIdentityAuthenticationGenerator() *rapid.Generator[AiGatewayToolServerManagedIdentityAuthentication] {
 	if aiGatewayToolServerManagedIdentityAuthenticationGenerator != nil {
 		return aiGatewayToolServerManagedIdentityAuthenticationGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayToolServerManagedIdentityAuthentication(generators)
-	aiGatewayToolServerManagedIdentityAuthenticationGenerator = gen.Struct(reflect.TypeOf(AiGatewayToolServerManagedIdentityAuthentication{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	aiGatewayToolServerManagedIdentityAuthenticationGenerator = rapid.Custom(func(t *rapid.T) AiGatewayToolServerManagedIdentityAuthentication {
+		var result AiGatewayToolServerManagedIdentityAuthentication
+		result.ClientId = ptrString.Draw(t, "ClientId")
+		result.Resource = ptrString.Draw(t, "Resource")
+		return result
+	})
 
 	return aiGatewayToolServerManagedIdentityAuthenticationGenerator
 }
 
-// AddIndependentPropertyGeneratorsForAiGatewayToolServerManagedIdentityAuthentication is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiGatewayToolServerManagedIdentityAuthentication(gens map[string]gopter.Gen) {
-	gens["ClientId"] = gen.PtrOf(gen.AlphaString())
-	gens["Resource"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_AiGatewayToolServerManagedIdentityAuthentication_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of AiGatewayToolServerManagedIdentityAuthentication_STATUS can be assigned to storage and back losslessly
 func Test_AiGatewayToolServerManagedIdentityAuthentication_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1579,44 +1304,34 @@ func Test_AiGatewayToolServerManagedIdentityAuthentication_STATUS_WhenProperties
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from AiGatewayToolServerManagedIdentityAuthentication_STATUS to AiGatewayToolServerManagedIdentityAuthentication_STATUS via AssignProperties_To_AiGatewayToolServerManagedIdentityAuthentication_STATUS & AssignProperties_From_AiGatewayToolServerManagedIdentityAuthentication_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForAiGatewayToolServerManagedIdentityAuthentication_STATUS, AiGatewayToolServerManagedIdentityAuthentication_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := AiGatewayToolServerManagedIdentityAuthentication_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForAiGatewayToolServerManagedIdentityAuthentication_STATUS tests if a specific instance of AiGatewayToolServerManagedIdentityAuthentication_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForAiGatewayToolServerManagedIdentityAuthentication_STATUS(subject AiGatewayToolServerManagedIdentityAuthentication_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.AiGatewayToolServerManagedIdentityAuthentication_STATUS
+		err := copied.AssignProperties_To_AiGatewayToolServerManagedIdentityAuthentication_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.AiGatewayToolServerManagedIdentityAuthentication_STATUS
-	err := copied.AssignProperties_To_AiGatewayToolServerManagedIdentityAuthentication_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual AiGatewayToolServerManagedIdentityAuthentication_STATUS
+		err = actual.AssignProperties_From_AiGatewayToolServerManagedIdentityAuthentication_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual AiGatewayToolServerManagedIdentityAuthentication_STATUS
-	err = actual.AssignProperties_From_AiGatewayToolServerManagedIdentityAuthentication_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_AiGatewayToolServerManagedIdentityAuthentication_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1626,29 +1341,23 @@ func Test_AiGatewayToolServerManagedIdentityAuthentication_STATUS_WhenSerialized
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewayToolServerManagedIdentityAuthentication_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewayToolServerManagedIdentityAuthentication_STATUS, AiGatewayToolServerManagedIdentityAuthentication_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewayToolServerManagedIdentityAuthentication_STATUS)
 }
 
 // RunJSONSerializationTestForAiGatewayToolServerManagedIdentityAuthentication_STATUS runs a test to see if a specific instance of AiGatewayToolServerManagedIdentityAuthentication_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewayToolServerManagedIdentityAuthentication_STATUS(subject AiGatewayToolServerManagedIdentityAuthentication_STATUS) string {
+func RunJSONSerializationTestForAiGatewayToolServerManagedIdentityAuthentication_STATUS(t *rapid.T) {
+	subject := AiGatewayToolServerManagedIdentityAuthentication_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewayToolServerManagedIdentityAuthentication_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1657,35 +1366,33 @@ func RunJSONSerializationTestForAiGatewayToolServerManagedIdentityAuthentication
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewayToolServerManagedIdentityAuthentication_STATUS instances for property testing - lazily
 // instantiated by AiGatewayToolServerManagedIdentityAuthentication_STATUSGenerator()
-var aiGatewayToolServerManagedIdentityAuthentication_STATUSGenerator gopter.Gen
+var aiGatewayToolServerManagedIdentityAuthentication_STATUSGenerator *rapid.Generator[AiGatewayToolServerManagedIdentityAuthentication_STATUS]
 
 // AiGatewayToolServerManagedIdentityAuthentication_STATUSGenerator returns a generator of AiGatewayToolServerManagedIdentityAuthentication_STATUS instances for property testing.
-func AiGatewayToolServerManagedIdentityAuthentication_STATUSGenerator() gopter.Gen {
+func AiGatewayToolServerManagedIdentityAuthentication_STATUSGenerator() *rapid.Generator[AiGatewayToolServerManagedIdentityAuthentication_STATUS] {
 	if aiGatewayToolServerManagedIdentityAuthentication_STATUSGenerator != nil {
 		return aiGatewayToolServerManagedIdentityAuthentication_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayToolServerManagedIdentityAuthentication_STATUS(generators)
-	aiGatewayToolServerManagedIdentityAuthentication_STATUSGenerator = gen.Struct(reflect.TypeOf(AiGatewayToolServerManagedIdentityAuthentication_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	aiGatewayToolServerManagedIdentityAuthentication_STATUSGenerator = rapid.Custom(func(t *rapid.T) AiGatewayToolServerManagedIdentityAuthentication_STATUS {
+		var result AiGatewayToolServerManagedIdentityAuthentication_STATUS
+		result.ClientId = ptrString.Draw(t, "ClientId")
+		result.Resource = ptrString.Draw(t, "Resource")
+		return result
+	})
 
 	return aiGatewayToolServerManagedIdentityAuthentication_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForAiGatewayToolServerManagedIdentityAuthentication_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiGatewayToolServerManagedIdentityAuthentication_STATUS(gens map[string]gopter.Gen) {
-	gens["ClientId"] = gen.PtrOf(gen.AlphaString())
-	gens["Resource"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_AiGatewayToolServerOauth2Authentication_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of AiGatewayToolServerOauth2Authentication can be assigned to storage and back losslessly
 func Test_AiGatewayToolServerOauth2Authentication_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1693,44 +1400,34 @@ func Test_AiGatewayToolServerOauth2Authentication_WhenPropertiesConverted_RoundT
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from AiGatewayToolServerOauth2Authentication to AiGatewayToolServerOauth2Authentication via AssignProperties_To_AiGatewayToolServerOauth2Authentication & AssignProperties_From_AiGatewayToolServerOauth2Authentication returns original",
-		prop.ForAll(RunPropertyAssignmentTestForAiGatewayToolServerOauth2Authentication, AiGatewayToolServerOauth2AuthenticationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := AiGatewayToolServerOauth2AuthenticationGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForAiGatewayToolServerOauth2Authentication tests if a specific instance of AiGatewayToolServerOauth2Authentication can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForAiGatewayToolServerOauth2Authentication(subject AiGatewayToolServerOauth2Authentication) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.AiGatewayToolServerOauth2Authentication
+		err := copied.AssignProperties_To_AiGatewayToolServerOauth2Authentication(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.AiGatewayToolServerOauth2Authentication
-	err := copied.AssignProperties_To_AiGatewayToolServerOauth2Authentication(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual AiGatewayToolServerOauth2Authentication
+		err = actual.AssignProperties_From_AiGatewayToolServerOauth2Authentication(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual AiGatewayToolServerOauth2Authentication
-	err = actual.AssignProperties_From_AiGatewayToolServerOauth2Authentication(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_AiGatewayToolServerOauth2Authentication_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1740,29 +1437,23 @@ func Test_AiGatewayToolServerOauth2Authentication_WhenSerializedToJson_Deseriali
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewayToolServerOauth2Authentication via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewayToolServerOauth2Authentication, AiGatewayToolServerOauth2AuthenticationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewayToolServerOauth2Authentication)
 }
 
 // RunJSONSerializationTestForAiGatewayToolServerOauth2Authentication runs a test to see if a specific instance of AiGatewayToolServerOauth2Authentication round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewayToolServerOauth2Authentication(subject AiGatewayToolServerOauth2Authentication) string {
+func RunJSONSerializationTestForAiGatewayToolServerOauth2Authentication(t *rapid.T) {
+	subject := AiGatewayToolServerOauth2AuthenticationGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewayToolServerOauth2Authentication
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1771,54 +1462,43 @@ func RunJSONSerializationTestForAiGatewayToolServerOauth2Authentication(subject 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewayToolServerOauth2Authentication instances for property testing - lazily instantiated by
 // AiGatewayToolServerOauth2AuthenticationGenerator()
-var aiGatewayToolServerOauth2AuthenticationGenerator gopter.Gen
+var aiGatewayToolServerOauth2AuthenticationGenerator *rapid.Generator[AiGatewayToolServerOauth2Authentication]
 
 // AiGatewayToolServerOauth2AuthenticationGenerator returns a generator of AiGatewayToolServerOauth2Authentication instances for property testing.
-// We first initialize aiGatewayToolServerOauth2AuthenticationGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func AiGatewayToolServerOauth2AuthenticationGenerator() gopter.Gen {
+func AiGatewayToolServerOauth2AuthenticationGenerator() *rapid.Generator[AiGatewayToolServerOauth2Authentication] {
 	if aiGatewayToolServerOauth2AuthenticationGenerator != nil {
 		return aiGatewayToolServerOauth2AuthenticationGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayToolServerOauth2Authentication(generators)
-	aiGatewayToolServerOauth2AuthenticationGenerator = gen.Struct(reflect.TypeOf(AiGatewayToolServerOauth2Authentication{}), generators)
+	sliceOfAiGatewayToolServerOauth2Parameter := rapid.SliceOf(AiGatewayToolServerOauth2ParameterGenerator())
+	ptrString := rapid.Ptr(rapid.String(), true)
+	clientId := rapid.Ptr(rapid.String(), true)
+	grantType := rapid.Ptr(rapid.SampledFrom([]AiGatewayToolServerOauth2GrantType{AiGatewayToolServerOauth2GrantType_AuthorizationCode, AiGatewayToolServerOauth2GrantType_ClientCredentials}), true)
+	scopes := rapid.SliceOf(rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayToolServerOauth2Authentication(generators)
-	AddRelatedPropertyGeneratorsForAiGatewayToolServerOauth2Authentication(generators)
-	aiGatewayToolServerOauth2AuthenticationGenerator = gen.Struct(reflect.TypeOf(AiGatewayToolServerOauth2Authentication{}), generators)
+	aiGatewayToolServerOauth2AuthenticationGenerator = rapid.Custom(func(t *rapid.T) AiGatewayToolServerOauth2Authentication {
+		var result AiGatewayToolServerOauth2Authentication
+		result.AuthorizationParameters = sliceOfAiGatewayToolServerOauth2Parameter.Draw(t, "AuthorizationParameters")
+		result.AuthorizationUrl = ptrString.Draw(t, "AuthorizationUrl")
+		result.ClientId = clientId.Draw(t, "ClientId")
+		result.GrantType = grantType.Draw(t, "GrantType")
+		result.Issuer = ptrString.Draw(t, "Issuer")
+		result.Scopes = scopes.Draw(t, "Scopes")
+		result.TokenParameters = sliceOfAiGatewayToolServerOauth2Parameter.Draw(t, "TokenParameters")
+		result.TokenUrl = ptrString.Draw(t, "TokenUrl")
+		return result
+	})
 
 	return aiGatewayToolServerOauth2AuthenticationGenerator
 }
 
-// AddIndependentPropertyGeneratorsForAiGatewayToolServerOauth2Authentication is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiGatewayToolServerOauth2Authentication(gens map[string]gopter.Gen) {
-	gens["AuthorizationUrl"] = gen.PtrOf(gen.AlphaString())
-	gens["ClientId"] = gen.PtrOf(gen.AlphaString())
-	gens["GrantType"] = gen.PtrOf(gen.OneConstOf(AiGatewayToolServerOauth2GrantType_AuthorizationCode, AiGatewayToolServerOauth2GrantType_ClientCredentials))
-	gens["Issuer"] = gen.PtrOf(gen.AlphaString())
-	gens["Scopes"] = gen.SliceOf(gen.AlphaString())
-	gens["TokenUrl"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForAiGatewayToolServerOauth2Authentication is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAiGatewayToolServerOauth2Authentication(gens map[string]gopter.Gen) {
-	gens["AuthorizationParameters"] = gen.SliceOf(AiGatewayToolServerOauth2ParameterGenerator())
-	gens["TokenParameters"] = gen.SliceOf(AiGatewayToolServerOauth2ParameterGenerator())
-}
-
+// Test_AiGatewayToolServerOauth2Authentication_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of AiGatewayToolServerOauth2Authentication_STATUS can be assigned to storage and back losslessly
 func Test_AiGatewayToolServerOauth2Authentication_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1826,44 +1506,34 @@ func Test_AiGatewayToolServerOauth2Authentication_STATUS_WhenPropertiesConverted
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from AiGatewayToolServerOauth2Authentication_STATUS to AiGatewayToolServerOauth2Authentication_STATUS via AssignProperties_To_AiGatewayToolServerOauth2Authentication_STATUS & AssignProperties_From_AiGatewayToolServerOauth2Authentication_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForAiGatewayToolServerOauth2Authentication_STATUS, AiGatewayToolServerOauth2Authentication_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := AiGatewayToolServerOauth2Authentication_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForAiGatewayToolServerOauth2Authentication_STATUS tests if a specific instance of AiGatewayToolServerOauth2Authentication_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForAiGatewayToolServerOauth2Authentication_STATUS(subject AiGatewayToolServerOauth2Authentication_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.AiGatewayToolServerOauth2Authentication_STATUS
+		err := copied.AssignProperties_To_AiGatewayToolServerOauth2Authentication_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.AiGatewayToolServerOauth2Authentication_STATUS
-	err := copied.AssignProperties_To_AiGatewayToolServerOauth2Authentication_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual AiGatewayToolServerOauth2Authentication_STATUS
+		err = actual.AssignProperties_From_AiGatewayToolServerOauth2Authentication_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual AiGatewayToolServerOauth2Authentication_STATUS
-	err = actual.AssignProperties_From_AiGatewayToolServerOauth2Authentication_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_AiGatewayToolServerOauth2Authentication_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1873,29 +1543,23 @@ func Test_AiGatewayToolServerOauth2Authentication_STATUS_WhenSerializedToJson_De
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewayToolServerOauth2Authentication_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewayToolServerOauth2Authentication_STATUS, AiGatewayToolServerOauth2Authentication_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewayToolServerOauth2Authentication_STATUS)
 }
 
 // RunJSONSerializationTestForAiGatewayToolServerOauth2Authentication_STATUS runs a test to see if a specific instance of AiGatewayToolServerOauth2Authentication_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewayToolServerOauth2Authentication_STATUS(subject AiGatewayToolServerOauth2Authentication_STATUS) string {
+func RunJSONSerializationTestForAiGatewayToolServerOauth2Authentication_STATUS(t *rapid.T) {
+	subject := AiGatewayToolServerOauth2Authentication_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewayToolServerOauth2Authentication_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1904,56 +1568,44 @@ func RunJSONSerializationTestForAiGatewayToolServerOauth2Authentication_STATUS(s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewayToolServerOauth2Authentication_STATUS instances for property testing - lazily instantiated by
 // AiGatewayToolServerOauth2Authentication_STATUSGenerator()
-var aiGatewayToolServerOauth2Authentication_STATUSGenerator gopter.Gen
+var aiGatewayToolServerOauth2Authentication_STATUSGenerator *rapid.Generator[AiGatewayToolServerOauth2Authentication_STATUS]
 
 // AiGatewayToolServerOauth2Authentication_STATUSGenerator returns a generator of AiGatewayToolServerOauth2Authentication_STATUS instances for property testing.
-// We first initialize aiGatewayToolServerOauth2Authentication_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func AiGatewayToolServerOauth2Authentication_STATUSGenerator() gopter.Gen {
+func AiGatewayToolServerOauth2Authentication_STATUSGenerator() *rapid.Generator[AiGatewayToolServerOauth2Authentication_STATUS] {
 	if aiGatewayToolServerOauth2Authentication_STATUSGenerator != nil {
 		return aiGatewayToolServerOauth2Authentication_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayToolServerOauth2Authentication_STATUS(generators)
-	aiGatewayToolServerOauth2Authentication_STATUSGenerator = gen.Struct(reflect.TypeOf(AiGatewayToolServerOauth2Authentication_STATUS{}), generators)
+	sliceOfAiGatewayToolServerOauth2ParameterSTATUS := rapid.SliceOf(AiGatewayToolServerOauth2Parameter_STATUSGenerator())
+	ptrString := rapid.Ptr(rapid.String(), true)
+	grantType := rapid.Ptr(rapid.SampledFrom([]AiGatewayToolServerOauth2GrantType_STATUS{AiGatewayToolServerOauth2GrantType_STATUS_AuthorizationCode, AiGatewayToolServerOauth2GrantType_STATUS_ClientCredentials}), true)
+	scopes := rapid.SliceOf(rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayToolServerOauth2Authentication_STATUS(generators)
-	AddRelatedPropertyGeneratorsForAiGatewayToolServerOauth2Authentication_STATUS(generators)
-	aiGatewayToolServerOauth2Authentication_STATUSGenerator = gen.Struct(reflect.TypeOf(AiGatewayToolServerOauth2Authentication_STATUS{}), generators)
+	aiGatewayToolServerOauth2Authentication_STATUSGenerator = rapid.Custom(func(t *rapid.T) AiGatewayToolServerOauth2Authentication_STATUS {
+		var result AiGatewayToolServerOauth2Authentication_STATUS
+		result.AuthorizationParameters = sliceOfAiGatewayToolServerOauth2ParameterSTATUS.Draw(t, "AuthorizationParameters")
+		result.AuthorizationUrl = ptrString.Draw(t, "AuthorizationUrl")
+		result.ClientId = ptrString.Draw(t, "ClientId")
+		result.GrantType = grantType.Draw(t, "GrantType")
+		result.Issuer = ptrString.Draw(t, "Issuer")
+		result.Scopes = scopes.Draw(t, "Scopes")
+		result.Status = ptrString.Draw(t, "Status")
+		result.StatusUpdatedUtc = ptrString.Draw(t, "StatusUpdatedUtc")
+		result.TokenParameters = sliceOfAiGatewayToolServerOauth2ParameterSTATUS.Draw(t, "TokenParameters")
+		result.TokenUrl = ptrString.Draw(t, "TokenUrl")
+		return result
+	})
 
 	return aiGatewayToolServerOauth2Authentication_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForAiGatewayToolServerOauth2Authentication_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiGatewayToolServerOauth2Authentication_STATUS(gens map[string]gopter.Gen) {
-	gens["AuthorizationUrl"] = gen.PtrOf(gen.AlphaString())
-	gens["ClientId"] = gen.PtrOf(gen.AlphaString())
-	gens["GrantType"] = gen.PtrOf(gen.OneConstOf(AiGatewayToolServerOauth2GrantType_STATUS_AuthorizationCode, AiGatewayToolServerOauth2GrantType_STATUS_ClientCredentials))
-	gens["Issuer"] = gen.PtrOf(gen.AlphaString())
-	gens["Scopes"] = gen.SliceOf(gen.AlphaString())
-	gens["Status"] = gen.PtrOf(gen.AlphaString())
-	gens["StatusUpdatedUtc"] = gen.PtrOf(gen.AlphaString())
-	gens["TokenUrl"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForAiGatewayToolServerOauth2Authentication_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAiGatewayToolServerOauth2Authentication_STATUS(gens map[string]gopter.Gen) {
-	gens["AuthorizationParameters"] = gen.SliceOf(AiGatewayToolServerOauth2Parameter_STATUSGenerator())
-	gens["TokenParameters"] = gen.SliceOf(AiGatewayToolServerOauth2Parameter_STATUSGenerator())
-}
-
+// Test_AiGatewayToolServerOauth2Parameter_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of AiGatewayToolServerOauth2Parameter can be assigned to storage and back losslessly
 func Test_AiGatewayToolServerOauth2Parameter_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1961,44 +1613,34 @@ func Test_AiGatewayToolServerOauth2Parameter_WhenPropertiesConverted_RoundTripsW
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from AiGatewayToolServerOauth2Parameter to AiGatewayToolServerOauth2Parameter via AssignProperties_To_AiGatewayToolServerOauth2Parameter & AssignProperties_From_AiGatewayToolServerOauth2Parameter returns original",
-		prop.ForAll(RunPropertyAssignmentTestForAiGatewayToolServerOauth2Parameter, AiGatewayToolServerOauth2ParameterGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := AiGatewayToolServerOauth2ParameterGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForAiGatewayToolServerOauth2Parameter tests if a specific instance of AiGatewayToolServerOauth2Parameter can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForAiGatewayToolServerOauth2Parameter(subject AiGatewayToolServerOauth2Parameter) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.AiGatewayToolServerOauth2Parameter
+		err := copied.AssignProperties_To_AiGatewayToolServerOauth2Parameter(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.AiGatewayToolServerOauth2Parameter
-	err := copied.AssignProperties_To_AiGatewayToolServerOauth2Parameter(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual AiGatewayToolServerOauth2Parameter
+		err = actual.AssignProperties_From_AiGatewayToolServerOauth2Parameter(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual AiGatewayToolServerOauth2Parameter
-	err = actual.AssignProperties_From_AiGatewayToolServerOauth2Parameter(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_AiGatewayToolServerOauth2Parameter_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2008,29 +1650,23 @@ func Test_AiGatewayToolServerOauth2Parameter_WhenSerializedToJson_DeserializesAs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewayToolServerOauth2Parameter via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewayToolServerOauth2Parameter, AiGatewayToolServerOauth2ParameterGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewayToolServerOauth2Parameter)
 }
 
 // RunJSONSerializationTestForAiGatewayToolServerOauth2Parameter runs a test to see if a specific instance of AiGatewayToolServerOauth2Parameter round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewayToolServerOauth2Parameter(subject AiGatewayToolServerOauth2Parameter) string {
+func RunJSONSerializationTestForAiGatewayToolServerOauth2Parameter(t *rapid.T) {
+	subject := AiGatewayToolServerOauth2ParameterGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewayToolServerOauth2Parameter
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2039,35 +1675,33 @@ func RunJSONSerializationTestForAiGatewayToolServerOauth2Parameter(subject AiGat
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewayToolServerOauth2Parameter instances for property testing - lazily instantiated by
 // AiGatewayToolServerOauth2ParameterGenerator()
-var aiGatewayToolServerOauth2ParameterGenerator gopter.Gen
+var aiGatewayToolServerOauth2ParameterGenerator *rapid.Generator[AiGatewayToolServerOauth2Parameter]
 
 // AiGatewayToolServerOauth2ParameterGenerator returns a generator of AiGatewayToolServerOauth2Parameter instances for property testing.
-func AiGatewayToolServerOauth2ParameterGenerator() gopter.Gen {
+func AiGatewayToolServerOauth2ParameterGenerator() *rapid.Generator[AiGatewayToolServerOauth2Parameter] {
 	if aiGatewayToolServerOauth2ParameterGenerator != nil {
 		return aiGatewayToolServerOauth2ParameterGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayToolServerOauth2Parameter(generators)
-	aiGatewayToolServerOauth2ParameterGenerator = gen.Struct(reflect.TypeOf(AiGatewayToolServerOauth2Parameter{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	aiGatewayToolServerOauth2ParameterGenerator = rapid.Custom(func(t *rapid.T) AiGatewayToolServerOauth2Parameter {
+		var result AiGatewayToolServerOauth2Parameter
+		result.Name = ptrString.Draw(t, "Name")
+		result.Value = ptrString.Draw(t, "Value")
+		return result
+	})
 
 	return aiGatewayToolServerOauth2ParameterGenerator
 }
 
-// AddIndependentPropertyGeneratorsForAiGatewayToolServerOauth2Parameter is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiGatewayToolServerOauth2Parameter(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Value"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_AiGatewayToolServerOauth2Parameter_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of AiGatewayToolServerOauth2Parameter_STATUS can be assigned to storage and back losslessly
 func Test_AiGatewayToolServerOauth2Parameter_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -2075,44 +1709,34 @@ func Test_AiGatewayToolServerOauth2Parameter_STATUS_WhenPropertiesConverted_Roun
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from AiGatewayToolServerOauth2Parameter_STATUS to AiGatewayToolServerOauth2Parameter_STATUS via AssignProperties_To_AiGatewayToolServerOauth2Parameter_STATUS & AssignProperties_From_AiGatewayToolServerOauth2Parameter_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForAiGatewayToolServerOauth2Parameter_STATUS, AiGatewayToolServerOauth2Parameter_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := AiGatewayToolServerOauth2Parameter_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForAiGatewayToolServerOauth2Parameter_STATUS tests if a specific instance of AiGatewayToolServerOauth2Parameter_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForAiGatewayToolServerOauth2Parameter_STATUS(subject AiGatewayToolServerOauth2Parameter_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.AiGatewayToolServerOauth2Parameter_STATUS
+		err := copied.AssignProperties_To_AiGatewayToolServerOauth2Parameter_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.AiGatewayToolServerOauth2Parameter_STATUS
-	err := copied.AssignProperties_To_AiGatewayToolServerOauth2Parameter_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual AiGatewayToolServerOauth2Parameter_STATUS
+		err = actual.AssignProperties_From_AiGatewayToolServerOauth2Parameter_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual AiGatewayToolServerOauth2Parameter_STATUS
-	err = actual.AssignProperties_From_AiGatewayToolServerOauth2Parameter_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_AiGatewayToolServerOauth2Parameter_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2122,29 +1746,23 @@ func Test_AiGatewayToolServerOauth2Parameter_STATUS_WhenSerializedToJson_Deseria
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewayToolServerOauth2Parameter_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewayToolServerOauth2Parameter_STATUS, AiGatewayToolServerOauth2Parameter_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewayToolServerOauth2Parameter_STATUS)
 }
 
 // RunJSONSerializationTestForAiGatewayToolServerOauth2Parameter_STATUS runs a test to see if a specific instance of AiGatewayToolServerOauth2Parameter_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewayToolServerOauth2Parameter_STATUS(subject AiGatewayToolServerOauth2Parameter_STATUS) string {
+func RunJSONSerializationTestForAiGatewayToolServerOauth2Parameter_STATUS(t *rapid.T) {
+	subject := AiGatewayToolServerOauth2Parameter_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewayToolServerOauth2Parameter_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2153,34 +1771,32 @@ func RunJSONSerializationTestForAiGatewayToolServerOauth2Parameter_STATUS(subjec
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewayToolServerOauth2Parameter_STATUS instances for property testing - lazily instantiated by
 // AiGatewayToolServerOauth2Parameter_STATUSGenerator()
-var aiGatewayToolServerOauth2Parameter_STATUSGenerator gopter.Gen
+var aiGatewayToolServerOauth2Parameter_STATUSGenerator *rapid.Generator[AiGatewayToolServerOauth2Parameter_STATUS]
 
 // AiGatewayToolServerOauth2Parameter_STATUSGenerator returns a generator of AiGatewayToolServerOauth2Parameter_STATUS instances for property testing.
-func AiGatewayToolServerOauth2Parameter_STATUSGenerator() gopter.Gen {
+func AiGatewayToolServerOauth2Parameter_STATUSGenerator() *rapid.Generator[AiGatewayToolServerOauth2Parameter_STATUS] {
 	if aiGatewayToolServerOauth2Parameter_STATUSGenerator != nil {
 		return aiGatewayToolServerOauth2Parameter_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayToolServerOauth2Parameter_STATUS(generators)
-	aiGatewayToolServerOauth2Parameter_STATUSGenerator = gen.Struct(reflect.TypeOf(AiGatewayToolServerOauth2Parameter_STATUS{}), generators)
+	name := rapid.Ptr(rapid.String(), true)
+
+	aiGatewayToolServerOauth2Parameter_STATUSGenerator = rapid.Custom(func(t *rapid.T) AiGatewayToolServerOauth2Parameter_STATUS {
+		var result AiGatewayToolServerOauth2Parameter_STATUS
+		result.Name = name.Draw(t, "Name")
+		return result
+	})
 
 	return aiGatewayToolServerOauth2Parameter_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForAiGatewayToolServerOauth2Parameter_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiGatewayToolServerOauth2Parameter_STATUS(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_AiGatewayToolServerProperties_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of AiGatewayToolServerProperties can be assigned to storage and back losslessly
 func Test_AiGatewayToolServerProperties_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -2188,44 +1804,34 @@ func Test_AiGatewayToolServerProperties_WhenPropertiesConverted_RoundTripsWithou
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from AiGatewayToolServerProperties to AiGatewayToolServerProperties via AssignProperties_To_AiGatewayToolServerProperties & AssignProperties_From_AiGatewayToolServerProperties returns original",
-		prop.ForAll(RunPropertyAssignmentTestForAiGatewayToolServerProperties, AiGatewayToolServerPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := AiGatewayToolServerPropertiesGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForAiGatewayToolServerProperties tests if a specific instance of AiGatewayToolServerProperties can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForAiGatewayToolServerProperties(subject AiGatewayToolServerProperties) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.AiGatewayToolServerProperties
+		err := copied.AssignProperties_To_AiGatewayToolServerProperties(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.AiGatewayToolServerProperties
-	err := copied.AssignProperties_To_AiGatewayToolServerProperties(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual AiGatewayToolServerProperties
+		err = actual.AssignProperties_From_AiGatewayToolServerProperties(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual AiGatewayToolServerProperties
-	err = actual.AssignProperties_From_AiGatewayToolServerProperties(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_AiGatewayToolServerProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2235,29 +1841,23 @@ func Test_AiGatewayToolServerProperties_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewayToolServerProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewayToolServerProperties, AiGatewayToolServerPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewayToolServerProperties)
 }
 
 // RunJSONSerializationTestForAiGatewayToolServerProperties runs a test to see if a specific instance of AiGatewayToolServerProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewayToolServerProperties(subject AiGatewayToolServerProperties) string {
+func RunJSONSerializationTestForAiGatewayToolServerProperties(t *rapid.T) {
+	subject := AiGatewayToolServerPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewayToolServerProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2266,57 +1866,48 @@ func RunJSONSerializationTestForAiGatewayToolServerProperties(subject AiGatewayT
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewayToolServerProperties instances for property testing - lazily instantiated by
 // AiGatewayToolServerPropertiesGenerator()
-var aiGatewayToolServerPropertiesGenerator gopter.Gen
+var aiGatewayToolServerPropertiesGenerator *rapid.Generator[AiGatewayToolServerProperties]
 
 // AiGatewayToolServerPropertiesGenerator returns a generator of AiGatewayToolServerProperties instances for property testing.
-// We first initialize aiGatewayToolServerPropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func AiGatewayToolServerPropertiesGenerator() gopter.Gen {
+func AiGatewayToolServerPropertiesGenerator() *rapid.Generator[AiGatewayToolServerProperties] {
 	if aiGatewayToolServerPropertiesGenerator != nil {
 		return aiGatewayToolServerPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayToolServerProperties(generators)
-	aiGatewayToolServerPropertiesGenerator = gen.Struct(reflect.TypeOf(AiGatewayToolServerProperties{}), generators)
+	sliceOfString := rapid.SliceOf(rapid.String())
+	ptrString := rapid.Ptr(rapid.String(), true)
+	accessState := rapid.Ptr(rapid.SampledFrom([]AiGatewayToolServerAccessState{AiGatewayToolServerAccessState_Active, AiGatewayToolServerAccessState_Blocked}), true)
+	endpoints := rapid.SliceOf(AiGatewayToolServerEndpointGenerator())
+	policies := rapid.SliceOf(AiGatewayPolicyGenerator())
+	subscriptionRequired := rapid.Ptr(rapid.Bool(), true)
+	typeVar := rapid.Ptr(rapid.SampledFrom([]AiGatewayToolServerType{AiGatewayToolServerType_Connector, AiGatewayToolServerType_Mcp, AiGatewayToolServerType_OpenApi}), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayToolServerProperties(generators)
-	AddRelatedPropertyGeneratorsForAiGatewayToolServerProperties(generators)
-	aiGatewayToolServerPropertiesGenerator = gen.Struct(reflect.TypeOf(AiGatewayToolServerProperties{}), generators)
+	aiGatewayToolServerPropertiesGenerator = rapid.Custom(func(t *rapid.T) AiGatewayToolServerProperties {
+		var result AiGatewayToolServerProperties
+		result.AccessState = accessState.Draw(t, "AccessState")
+		result.AllowList = sliceOfString.Draw(t, "AllowList")
+		result.Blocked = sliceOfString.Draw(t, "Blocked")
+		result.Description = ptrString.Draw(t, "Description")
+		result.Endpoints = endpoints.Draw(t, "Endpoints")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Path = ptrString.Draw(t, "Path")
+		result.Policies = policies.Draw(t, "Policies")
+		result.SubscriptionRequired = subscriptionRequired.Draw(t, "SubscriptionRequired")
+		result.Type = typeVar.Draw(t, "Type")
+		result.Versions = sliceOfString.Draw(t, "Versions")
+		return result
+	})
 
 	return aiGatewayToolServerPropertiesGenerator
 }
 
-// AddIndependentPropertyGeneratorsForAiGatewayToolServerProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiGatewayToolServerProperties(gens map[string]gopter.Gen) {
-	gens["AccessState"] = gen.PtrOf(gen.OneConstOf(AiGatewayToolServerAccessState_Active, AiGatewayToolServerAccessState_Blocked))
-	gens["AllowList"] = gen.SliceOf(gen.AlphaString())
-	gens["Blocked"] = gen.SliceOf(gen.AlphaString())
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Path"] = gen.PtrOf(gen.AlphaString())
-	gens["SubscriptionRequired"] = gen.PtrOf(gen.Bool())
-	gens["Type"] = gen.PtrOf(gen.OneConstOf(AiGatewayToolServerType_Connector, AiGatewayToolServerType_Mcp, AiGatewayToolServerType_OpenApi))
-	gens["Versions"] = gen.SliceOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForAiGatewayToolServerProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAiGatewayToolServerProperties(gens map[string]gopter.Gen) {
-	gens["Endpoints"] = gen.SliceOf(AiGatewayToolServerEndpointGenerator())
-	gens["Policies"] = gen.SliceOf(AiGatewayPolicyGenerator())
-}
-
+// Test_AiGatewayToolServerProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of AiGatewayToolServerProperties_STATUS can be assigned to storage and back losslessly
 func Test_AiGatewayToolServerProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -2324,44 +1915,34 @@ func Test_AiGatewayToolServerProperties_STATUS_WhenPropertiesConverted_RoundTrip
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from AiGatewayToolServerProperties_STATUS to AiGatewayToolServerProperties_STATUS via AssignProperties_To_AiGatewayToolServerProperties_STATUS & AssignProperties_From_AiGatewayToolServerProperties_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForAiGatewayToolServerProperties_STATUS, AiGatewayToolServerProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := AiGatewayToolServerProperties_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForAiGatewayToolServerProperties_STATUS tests if a specific instance of AiGatewayToolServerProperties_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForAiGatewayToolServerProperties_STATUS(subject AiGatewayToolServerProperties_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.AiGatewayToolServerProperties_STATUS
+		err := copied.AssignProperties_To_AiGatewayToolServerProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.AiGatewayToolServerProperties_STATUS
-	err := copied.AssignProperties_To_AiGatewayToolServerProperties_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual AiGatewayToolServerProperties_STATUS
+		err = actual.AssignProperties_From_AiGatewayToolServerProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual AiGatewayToolServerProperties_STATUS
-	err = actual.AssignProperties_From_AiGatewayToolServerProperties_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_AiGatewayToolServerProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2371,29 +1952,23 @@ func Test_AiGatewayToolServerProperties_STATUS_WhenSerializedToJson_Deserializes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewayToolServerProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewayToolServerProperties_STATUS, AiGatewayToolServerProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewayToolServerProperties_STATUS)
 }
 
 // RunJSONSerializationTestForAiGatewayToolServerProperties_STATUS runs a test to see if a specific instance of AiGatewayToolServerProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewayToolServerProperties_STATUS(subject AiGatewayToolServerProperties_STATUS) string {
+func RunJSONSerializationTestForAiGatewayToolServerProperties_STATUS(t *rapid.T) {
+	subject := AiGatewayToolServerProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewayToolServerProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2402,59 +1977,52 @@ func RunJSONSerializationTestForAiGatewayToolServerProperties_STATUS(subject AiG
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewayToolServerProperties_STATUS instances for property testing - lazily instantiated by
 // AiGatewayToolServerProperties_STATUSGenerator()
-var aiGatewayToolServerProperties_STATUSGenerator gopter.Gen
+var aiGatewayToolServerProperties_STATUSGenerator *rapid.Generator[AiGatewayToolServerProperties_STATUS]
 
 // AiGatewayToolServerProperties_STATUSGenerator returns a generator of AiGatewayToolServerProperties_STATUS instances for property testing.
-// We first initialize aiGatewayToolServerProperties_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func AiGatewayToolServerProperties_STATUSGenerator() gopter.Gen {
+func AiGatewayToolServerProperties_STATUSGenerator() *rapid.Generator[AiGatewayToolServerProperties_STATUS] {
 	if aiGatewayToolServerProperties_STATUSGenerator != nil {
 		return aiGatewayToolServerProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayToolServerProperties_STATUS(generators)
-	aiGatewayToolServerProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(AiGatewayToolServerProperties_STATUS{}), generators)
+	sliceOfString := rapid.SliceOf(rapid.String())
+	ptrString := rapid.Ptr(rapid.String(), true)
+	accessState := rapid.Ptr(rapid.SampledFrom([]AiGatewayToolServerAccessState_STATUS{AiGatewayToolServerAccessState_STATUS_Active, AiGatewayToolServerAccessState_STATUS_Blocked}), true)
+	endpoints := rapid.SliceOf(AiGatewayToolServerEndpoint_STATUSGenerator())
+	gatewayEndpoints := rapid.SliceOf(AiGatewayEndpoint_STATUSGenerator())
+	policies := rapid.SliceOf(AiGatewayPolicy_STATUSGenerator())
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]AiGatewayProvisioningState_STATUS{AiGatewayProvisioningState_STATUS_Canceled, AiGatewayProvisioningState_STATUS_Failed, AiGatewayProvisioningState_STATUS_Succeeded}), true)
+	subscriptionRequired := rapid.Ptr(rapid.Bool(), true)
+	typeVar := rapid.Ptr(rapid.SampledFrom([]AiGatewayToolServerType_STATUS{AiGatewayToolServerType_STATUS_Connector, AiGatewayToolServerType_STATUS_Mcp, AiGatewayToolServerType_STATUS_OpenApi}), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewayToolServerProperties_STATUS(generators)
-	AddRelatedPropertyGeneratorsForAiGatewayToolServerProperties_STATUS(generators)
-	aiGatewayToolServerProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(AiGatewayToolServerProperties_STATUS{}), generators)
+	aiGatewayToolServerProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) AiGatewayToolServerProperties_STATUS {
+		var result AiGatewayToolServerProperties_STATUS
+		result.AccessState = accessState.Draw(t, "AccessState")
+		result.AllowList = sliceOfString.Draw(t, "AllowList")
+		result.Blocked = sliceOfString.Draw(t, "Blocked")
+		result.Description = ptrString.Draw(t, "Description")
+		result.Endpoints = endpoints.Draw(t, "Endpoints")
+		result.GatewayEndpoints = gatewayEndpoints.Draw(t, "GatewayEndpoints")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Path = ptrString.Draw(t, "Path")
+		result.Policies = policies.Draw(t, "Policies")
+		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
+		result.SubscriptionRequired = subscriptionRequired.Draw(t, "SubscriptionRequired")
+		result.Type = typeVar.Draw(t, "Type")
+		result.Versions = sliceOfString.Draw(t, "Versions")
+		return result
+	})
 
 	return aiGatewayToolServerProperties_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForAiGatewayToolServerProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiGatewayToolServerProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["AccessState"] = gen.PtrOf(gen.OneConstOf(AiGatewayToolServerAccessState_STATUS_Active, AiGatewayToolServerAccessState_STATUS_Blocked))
-	gens["AllowList"] = gen.SliceOf(gen.AlphaString())
-	gens["Blocked"] = gen.SliceOf(gen.AlphaString())
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Path"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(AiGatewayProvisioningState_STATUS_Canceled, AiGatewayProvisioningState_STATUS_Failed, AiGatewayProvisioningState_STATUS_Succeeded))
-	gens["SubscriptionRequired"] = gen.PtrOf(gen.Bool())
-	gens["Type"] = gen.PtrOf(gen.OneConstOf(AiGatewayToolServerType_STATUS_Connector, AiGatewayToolServerType_STATUS_Mcp, AiGatewayToolServerType_STATUS_OpenApi))
-	gens["Versions"] = gen.SliceOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForAiGatewayToolServerProperties_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAiGatewayToolServerProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["Endpoints"] = gen.SliceOf(AiGatewayToolServerEndpoint_STATUSGenerator())
-	gens["GatewayEndpoints"] = gen.SliceOf(AiGatewayEndpoint_STATUSGenerator())
-	gens["Policies"] = gen.SliceOf(AiGatewayPolicy_STATUSGenerator())
-}
-
+// Test_AiGatewaysWorkspacesToolServer_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of AiGatewaysWorkspacesToolServer round trips to the hub storage version and back losslessly
 func Test_AiGatewaysWorkspacesToolServer_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -2462,47 +2030,37 @@ func Test_AiGatewaysWorkspacesToolServer_WhenConvertedToHub_RoundTripsWithoutLos
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from AiGatewaysWorkspacesToolServer to hub returns original",
-		prop.ForAll(RunResourceConversionTestForAiGatewaysWorkspacesToolServer, AiGatewaysWorkspacesToolServerGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := AiGatewaysWorkspacesToolServerGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.AiGatewaysWorkspacesToolServer
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual AiGatewaysWorkspacesToolServer
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForAiGatewaysWorkspacesToolServer tests if a specific instance of AiGatewaysWorkspacesToolServer round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForAiGatewaysWorkspacesToolServer(subject AiGatewaysWorkspacesToolServer) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.AiGatewaysWorkspacesToolServer
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual AiGatewaysWorkspacesToolServer
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_AiGatewaysWorkspacesToolServer_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of AiGatewaysWorkspacesToolServer can be assigned to storage and back losslessly
 func Test_AiGatewaysWorkspacesToolServer_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -2510,44 +2068,34 @@ func Test_AiGatewaysWorkspacesToolServer_WhenPropertiesConverted_RoundTripsWitho
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from AiGatewaysWorkspacesToolServer to AiGatewaysWorkspacesToolServer via AssignProperties_To_AiGatewaysWorkspacesToolServer & AssignProperties_From_AiGatewaysWorkspacesToolServer returns original",
-		prop.ForAll(RunPropertyAssignmentTestForAiGatewaysWorkspacesToolServer, AiGatewaysWorkspacesToolServerGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := AiGatewaysWorkspacesToolServerGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForAiGatewaysWorkspacesToolServer tests if a specific instance of AiGatewaysWorkspacesToolServer can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForAiGatewaysWorkspacesToolServer(subject AiGatewaysWorkspacesToolServer) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.AiGatewaysWorkspacesToolServer
+		err := copied.AssignProperties_To_AiGatewaysWorkspacesToolServer(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.AiGatewaysWorkspacesToolServer
-	err := copied.AssignProperties_To_AiGatewaysWorkspacesToolServer(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual AiGatewaysWorkspacesToolServer
+		err = actual.AssignProperties_From_AiGatewaysWorkspacesToolServer(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual AiGatewaysWorkspacesToolServer
-	err = actual.AssignProperties_From_AiGatewaysWorkspacesToolServer(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_AiGatewaysWorkspacesToolServer_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2557,29 +2105,23 @@ func Test_AiGatewaysWorkspacesToolServer_WhenSerializedToJson_DeserializesAsEqua
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewaysWorkspacesToolServer via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewaysWorkspacesToolServer, AiGatewaysWorkspacesToolServerGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewaysWorkspacesToolServer)
 }
 
 // RunJSONSerializationTestForAiGatewaysWorkspacesToolServer runs a test to see if a specific instance of AiGatewaysWorkspacesToolServer round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewaysWorkspacesToolServer(subject AiGatewaysWorkspacesToolServer) string {
+func RunJSONSerializationTestForAiGatewaysWorkspacesToolServer(t *rapid.T) {
+	subject := AiGatewaysWorkspacesToolServerGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewaysWorkspacesToolServer
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2588,35 +2130,34 @@ func RunJSONSerializationTestForAiGatewaysWorkspacesToolServer(subject AiGateway
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewaysWorkspacesToolServer instances for property testing - lazily instantiated by
 // AiGatewaysWorkspacesToolServerGenerator()
-var aiGatewaysWorkspacesToolServerGenerator gopter.Gen
+var aiGatewaysWorkspacesToolServerGenerator *rapid.Generator[AiGatewaysWorkspacesToolServer]
 
 // AiGatewaysWorkspacesToolServerGenerator returns a generator of AiGatewaysWorkspacesToolServer instances for property testing.
-func AiGatewaysWorkspacesToolServerGenerator() gopter.Gen {
+func AiGatewaysWorkspacesToolServerGenerator() *rapid.Generator[AiGatewaysWorkspacesToolServer] {
 	if aiGatewaysWorkspacesToolServerGenerator != nil {
 		return aiGatewaysWorkspacesToolServerGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForAiGatewaysWorkspacesToolServer(generators)
-	aiGatewaysWorkspacesToolServerGenerator = gen.Struct(reflect.TypeOf(AiGatewaysWorkspacesToolServer{}), generators)
+	spec := AiGatewaysWorkspacesToolServer_SpecGenerator()
+	status := AiGatewaysWorkspacesToolServer_STATUSGenerator()
+
+	aiGatewaysWorkspacesToolServerGenerator = rapid.Custom(func(t *rapid.T) AiGatewaysWorkspacesToolServer {
+		var result AiGatewaysWorkspacesToolServer
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return aiGatewaysWorkspacesToolServerGenerator
 }
 
-// AddRelatedPropertyGeneratorsForAiGatewaysWorkspacesToolServer is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAiGatewaysWorkspacesToolServer(gens map[string]gopter.Gen) {
-	gens["Spec"] = AiGatewaysWorkspacesToolServer_SpecGenerator()
-	gens["Status"] = AiGatewaysWorkspacesToolServer_STATUSGenerator()
-}
-
+// Test_AiGatewaysWorkspacesToolServerOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of AiGatewaysWorkspacesToolServerOperatorSpec can be assigned to storage and back losslessly
 func Test_AiGatewaysWorkspacesToolServerOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -2624,44 +2165,34 @@ func Test_AiGatewaysWorkspacesToolServerOperatorSpec_WhenPropertiesConverted_Rou
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from AiGatewaysWorkspacesToolServerOperatorSpec to AiGatewaysWorkspacesToolServerOperatorSpec via AssignProperties_To_AiGatewaysWorkspacesToolServerOperatorSpec & AssignProperties_From_AiGatewaysWorkspacesToolServerOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForAiGatewaysWorkspacesToolServerOperatorSpec, AiGatewaysWorkspacesToolServerOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := AiGatewaysWorkspacesToolServerOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForAiGatewaysWorkspacesToolServerOperatorSpec tests if a specific instance of AiGatewaysWorkspacesToolServerOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForAiGatewaysWorkspacesToolServerOperatorSpec(subject AiGatewaysWorkspacesToolServerOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.AiGatewaysWorkspacesToolServerOperatorSpec
+		err := copied.AssignProperties_To_AiGatewaysWorkspacesToolServerOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.AiGatewaysWorkspacesToolServerOperatorSpec
-	err := copied.AssignProperties_To_AiGatewaysWorkspacesToolServerOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual AiGatewaysWorkspacesToolServerOperatorSpec
+		err = actual.AssignProperties_From_AiGatewaysWorkspacesToolServerOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual AiGatewaysWorkspacesToolServerOperatorSpec
-	err = actual.AssignProperties_From_AiGatewaysWorkspacesToolServerOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_AiGatewaysWorkspacesToolServerOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2671,29 +2202,23 @@ func Test_AiGatewaysWorkspacesToolServerOperatorSpec_WhenSerializedToJson_Deseri
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewaysWorkspacesToolServerOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewaysWorkspacesToolServerOperatorSpec, AiGatewaysWorkspacesToolServerOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewaysWorkspacesToolServerOperatorSpec)
 }
 
 // RunJSONSerializationTestForAiGatewaysWorkspacesToolServerOperatorSpec runs a test to see if a specific instance of AiGatewaysWorkspacesToolServerOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewaysWorkspacesToolServerOperatorSpec(subject AiGatewaysWorkspacesToolServerOperatorSpec) string {
+func RunJSONSerializationTestForAiGatewaysWorkspacesToolServerOperatorSpec(t *rapid.T) {
+	subject := AiGatewaysWorkspacesToolServerOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewaysWorkspacesToolServerOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2702,28 +2227,26 @@ func RunJSONSerializationTestForAiGatewaysWorkspacesToolServerOperatorSpec(subje
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewaysWorkspacesToolServerOperatorSpec instances for property testing - lazily instantiated by
 // AiGatewaysWorkspacesToolServerOperatorSpecGenerator()
-var aiGatewaysWorkspacesToolServerOperatorSpecGenerator gopter.Gen
+var aiGatewaysWorkspacesToolServerOperatorSpecGenerator *rapid.Generator[AiGatewaysWorkspacesToolServerOperatorSpec]
 
 // AiGatewaysWorkspacesToolServerOperatorSpecGenerator returns a generator of AiGatewaysWorkspacesToolServerOperatorSpec instances for property testing.
-func AiGatewaysWorkspacesToolServerOperatorSpecGenerator() gopter.Gen {
+func AiGatewaysWorkspacesToolServerOperatorSpecGenerator() *rapid.Generator[AiGatewaysWorkspacesToolServerOperatorSpec] {
 	if aiGatewaysWorkspacesToolServerOperatorSpecGenerator != nil {
 		return aiGatewaysWorkspacesToolServerOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	aiGatewaysWorkspacesToolServerOperatorSpecGenerator = gen.Struct(reflect.TypeOf(AiGatewaysWorkspacesToolServerOperatorSpec{}), generators)
+	aiGatewaysWorkspacesToolServerOperatorSpecGenerator = rapid.Just(AiGatewaysWorkspacesToolServerOperatorSpec{})
 
 	return aiGatewaysWorkspacesToolServerOperatorSpecGenerator
 }
 
+// Test_AiGatewaysWorkspacesToolServer_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of AiGatewaysWorkspacesToolServer_STATUS can be assigned to storage and back losslessly
 func Test_AiGatewaysWorkspacesToolServer_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -2731,44 +2254,34 @@ func Test_AiGatewaysWorkspacesToolServer_STATUS_WhenPropertiesConverted_RoundTri
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from AiGatewaysWorkspacesToolServer_STATUS to AiGatewaysWorkspacesToolServer_STATUS via AssignProperties_To_AiGatewaysWorkspacesToolServer_STATUS & AssignProperties_From_AiGatewaysWorkspacesToolServer_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForAiGatewaysWorkspacesToolServer_STATUS, AiGatewaysWorkspacesToolServer_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := AiGatewaysWorkspacesToolServer_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForAiGatewaysWorkspacesToolServer_STATUS tests if a specific instance of AiGatewaysWorkspacesToolServer_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForAiGatewaysWorkspacesToolServer_STATUS(subject AiGatewaysWorkspacesToolServer_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.AiGatewaysWorkspacesToolServer_STATUS
+		err := copied.AssignProperties_To_AiGatewaysWorkspacesToolServer_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.AiGatewaysWorkspacesToolServer_STATUS
-	err := copied.AssignProperties_To_AiGatewaysWorkspacesToolServer_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual AiGatewaysWorkspacesToolServer_STATUS
+		err = actual.AssignProperties_From_AiGatewaysWorkspacesToolServer_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual AiGatewaysWorkspacesToolServer_STATUS
-	err = actual.AssignProperties_From_AiGatewaysWorkspacesToolServer_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_AiGatewaysWorkspacesToolServer_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2778,29 +2291,23 @@ func Test_AiGatewaysWorkspacesToolServer_STATUS_WhenSerializedToJson_Deserialize
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewaysWorkspacesToolServer_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewaysWorkspacesToolServer_STATUS, AiGatewaysWorkspacesToolServer_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewaysWorkspacesToolServer_STATUS)
 }
 
 // RunJSONSerializationTestForAiGatewaysWorkspacesToolServer_STATUS runs a test to see if a specific instance of AiGatewaysWorkspacesToolServer_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewaysWorkspacesToolServer_STATUS(subject AiGatewaysWorkspacesToolServer_STATUS) string {
+func RunJSONSerializationTestForAiGatewaysWorkspacesToolServer_STATUS(t *rapid.T) {
+	subject := AiGatewaysWorkspacesToolServer_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewaysWorkspacesToolServer_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2809,52 +2316,39 @@ func RunJSONSerializationTestForAiGatewaysWorkspacesToolServer_STATUS(subject Ai
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewaysWorkspacesToolServer_STATUS instances for property testing - lazily instantiated by
 // AiGatewaysWorkspacesToolServer_STATUSGenerator()
-var aiGatewaysWorkspacesToolServer_STATUSGenerator gopter.Gen
+var aiGatewaysWorkspacesToolServer_STATUSGenerator *rapid.Generator[AiGatewaysWorkspacesToolServer_STATUS]
 
 // AiGatewaysWorkspacesToolServer_STATUSGenerator returns a generator of AiGatewaysWorkspacesToolServer_STATUS instances for property testing.
-// We first initialize aiGatewaysWorkspacesToolServer_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func AiGatewaysWorkspacesToolServer_STATUSGenerator() gopter.Gen {
+func AiGatewaysWorkspacesToolServer_STATUSGenerator() *rapid.Generator[AiGatewaysWorkspacesToolServer_STATUS] {
 	if aiGatewaysWorkspacesToolServer_STATUSGenerator != nil {
 		return aiGatewaysWorkspacesToolServer_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewaysWorkspacesToolServer_STATUS(generators)
-	aiGatewaysWorkspacesToolServer_STATUSGenerator = gen.Struct(reflect.TypeOf(AiGatewaysWorkspacesToolServer_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(AiGatewayToolServerProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewaysWorkspacesToolServer_STATUS(generators)
-	AddRelatedPropertyGeneratorsForAiGatewaysWorkspacesToolServer_STATUS(generators)
-	aiGatewaysWorkspacesToolServer_STATUSGenerator = gen.Struct(reflect.TypeOf(AiGatewaysWorkspacesToolServer_STATUS{}), generators)
+	aiGatewaysWorkspacesToolServer_STATUSGenerator = rapid.Custom(func(t *rapid.T) AiGatewaysWorkspacesToolServer_STATUS {
+		var result AiGatewaysWorkspacesToolServer_STATUS
+		result.ETag = ptrString.Draw(t, "ETag")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return aiGatewaysWorkspacesToolServer_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForAiGatewaysWorkspacesToolServer_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiGatewaysWorkspacesToolServer_STATUS(gens map[string]gopter.Gen) {
-	gens["ETag"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForAiGatewaysWorkspacesToolServer_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAiGatewaysWorkspacesToolServer_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(AiGatewayToolServerProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
-}
-
+// Test_AiGatewaysWorkspacesToolServer_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of AiGatewaysWorkspacesToolServer_Spec can be assigned to storage and back losslessly
 func Test_AiGatewaysWorkspacesToolServer_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -2862,44 +2356,34 @@ func Test_AiGatewaysWorkspacesToolServer_Spec_WhenPropertiesConverted_RoundTrips
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from AiGatewaysWorkspacesToolServer_Spec to AiGatewaysWorkspacesToolServer_Spec via AssignProperties_To_AiGatewaysWorkspacesToolServer_Spec & AssignProperties_From_AiGatewaysWorkspacesToolServer_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForAiGatewaysWorkspacesToolServer_Spec, AiGatewaysWorkspacesToolServer_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := AiGatewaysWorkspacesToolServer_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForAiGatewaysWorkspacesToolServer_Spec tests if a specific instance of AiGatewaysWorkspacesToolServer_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForAiGatewaysWorkspacesToolServer_Spec(subject AiGatewaysWorkspacesToolServer_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.AiGatewaysWorkspacesToolServer_Spec
+		err := copied.AssignProperties_To_AiGatewaysWorkspacesToolServer_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.AiGatewaysWorkspacesToolServer_Spec
-	err := copied.AssignProperties_To_AiGatewaysWorkspacesToolServer_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual AiGatewaysWorkspacesToolServer_Spec
+		err = actual.AssignProperties_From_AiGatewaysWorkspacesToolServer_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual AiGatewaysWorkspacesToolServer_Spec
-	err = actual.AssignProperties_From_AiGatewaysWorkspacesToolServer_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_AiGatewaysWorkspacesToolServer_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2909,29 +2393,23 @@ func Test_AiGatewaysWorkspacesToolServer_Spec_WhenSerializedToJson_DeserializesA
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiGatewaysWorkspacesToolServer_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiGatewaysWorkspacesToolServer_Spec, AiGatewaysWorkspacesToolServer_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiGatewaysWorkspacesToolServer_Spec)
 }
 
 // RunJSONSerializationTestForAiGatewaysWorkspacesToolServer_Spec runs a test to see if a specific instance of AiGatewaysWorkspacesToolServer_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiGatewaysWorkspacesToolServer_Spec(subject AiGatewaysWorkspacesToolServer_Spec) string {
+func RunJSONSerializationTestForAiGatewaysWorkspacesToolServer_Spec(t *rapid.T) {
+	subject := AiGatewaysWorkspacesToolServer_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiGatewaysWorkspacesToolServer_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2940,45 +2418,31 @@ func RunJSONSerializationTestForAiGatewaysWorkspacesToolServer_Spec(subject AiGa
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiGatewaysWorkspacesToolServer_Spec instances for property testing - lazily instantiated by
 // AiGatewaysWorkspacesToolServer_SpecGenerator()
-var aiGatewaysWorkspacesToolServer_SpecGenerator gopter.Gen
+var aiGatewaysWorkspacesToolServer_SpecGenerator *rapid.Generator[AiGatewaysWorkspacesToolServer_Spec]
 
 // AiGatewaysWorkspacesToolServer_SpecGenerator returns a generator of AiGatewaysWorkspacesToolServer_Spec instances for property testing.
-// We first initialize aiGatewaysWorkspacesToolServer_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func AiGatewaysWorkspacesToolServer_SpecGenerator() gopter.Gen {
+func AiGatewaysWorkspacesToolServer_SpecGenerator() *rapid.Generator[AiGatewaysWorkspacesToolServer_Spec] {
 	if aiGatewaysWorkspacesToolServer_SpecGenerator != nil {
 		return aiGatewaysWorkspacesToolServer_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewaysWorkspacesToolServer_Spec(generators)
-	aiGatewaysWorkspacesToolServer_SpecGenerator = gen.Struct(reflect.TypeOf(AiGatewaysWorkspacesToolServer_Spec{}), generators)
+	azureName := rapid.String()
+	operatorSpec := rapid.Ptr(AiGatewaysWorkspacesToolServerOperatorSpecGenerator(), true)
+	properties := rapid.Ptr(AiGatewayToolServerPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiGatewaysWorkspacesToolServer_Spec(generators)
-	AddRelatedPropertyGeneratorsForAiGatewaysWorkspacesToolServer_Spec(generators)
-	aiGatewaysWorkspacesToolServer_SpecGenerator = gen.Struct(reflect.TypeOf(AiGatewaysWorkspacesToolServer_Spec{}), generators)
+	aiGatewaysWorkspacesToolServer_SpecGenerator = rapid.Custom(func(t *rapid.T) AiGatewaysWorkspacesToolServer_Spec {
+		var result AiGatewaysWorkspacesToolServer_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return aiGatewaysWorkspacesToolServer_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAiGatewaysWorkspacesToolServer_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiGatewaysWorkspacesToolServer_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForAiGatewaysWorkspacesToolServer_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAiGatewaysWorkspacesToolServer_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(AiGatewaysWorkspacesToolServerOperatorSpecGenerator())
-	gens["Properties"] = gen.PtrOf(AiGatewayToolServerPropertiesGenerator())
 }

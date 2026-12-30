@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_GalleriesApplication_Spec_WhenSerializedToJson_DeserializesAsEqual(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleriesApplication_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleriesApplication_Spec, GalleriesApplication_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleriesApplication_Spec)
 }
 
 // RunJSONSerializationTestForGalleriesApplication_Spec runs a test to see if a specific instance of GalleriesApplication_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleriesApplication_Spec(subject GalleriesApplication_Spec) string {
+func RunJSONSerializationTestForGalleriesApplication_Spec(t *rapid.T) {
+	subject := GalleriesApplication_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleriesApplication_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,50 +45,37 @@ func RunJSONSerializationTestForGalleriesApplication_Spec(subject GalleriesAppli
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleriesApplication_Spec instances for property testing - lazily instantiated by
 // GalleriesApplication_SpecGenerator()
-var galleriesApplication_SpecGenerator gopter.Gen
+var galleriesApplication_SpecGenerator *rapid.Generator[GalleriesApplication_Spec]
 
 // GalleriesApplication_SpecGenerator returns a generator of GalleriesApplication_Spec instances for property testing.
-// We first initialize galleriesApplication_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func GalleriesApplication_SpecGenerator() gopter.Gen {
+func GalleriesApplication_SpecGenerator() *rapid.Generator[GalleriesApplication_Spec] {
 	if galleriesApplication_SpecGenerator != nil {
 		return galleriesApplication_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleriesApplication_Spec(generators)
-	galleriesApplication_SpecGenerator = gen.Struct(reflect.TypeOf(GalleriesApplication_Spec{}), generators)
+	location := rapid.Ptr(rapid.String(), true)
+	name := rapid.String()
+	properties := rapid.Ptr(GalleryApplicationPropertiesGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleriesApplication_Spec(generators)
-	AddRelatedPropertyGeneratorsForGalleriesApplication_Spec(generators)
-	galleriesApplication_SpecGenerator = gen.Struct(reflect.TypeOf(GalleriesApplication_Spec{}), generators)
+	galleriesApplication_SpecGenerator = rapid.Custom(func(t *rapid.T) GalleriesApplication_Spec {
+		var result GalleriesApplication_Spec
+		result.Location = location.Draw(t, "Location")
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Tags = tags.Draw(t, "Tags")
+		return result
+	})
 
 	return galleriesApplication_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGalleriesApplication_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGalleriesApplication_Spec(gens map[string]gopter.Gen) {
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.AlphaString()
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForGalleriesApplication_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGalleriesApplication_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(GalleryApplicationPropertiesGenerator())
 }
 
 func Test_GalleryApplicationCustomAction_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -108,29 +85,23 @@ func Test_GalleryApplicationCustomAction_WhenSerializedToJson_DeserializesAsEqua
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleryApplicationCustomAction via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleryApplicationCustomAction, GalleryApplicationCustomActionGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleryApplicationCustomAction)
 }
 
 // RunJSONSerializationTestForGalleryApplicationCustomAction runs a test to see if a specific instance of GalleryApplicationCustomAction round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleryApplicationCustomAction(subject GalleryApplicationCustomAction) string {
+func RunJSONSerializationTestForGalleryApplicationCustomAction(t *rapid.T) {
+	subject := GalleryApplicationCustomActionGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleryApplicationCustomAction
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -139,48 +110,33 @@ func RunJSONSerializationTestForGalleryApplicationCustomAction(subject GalleryAp
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleryApplicationCustomAction instances for property testing - lazily instantiated by
 // GalleryApplicationCustomActionGenerator()
-var galleryApplicationCustomActionGenerator gopter.Gen
+var galleryApplicationCustomActionGenerator *rapid.Generator[GalleryApplicationCustomAction]
 
 // GalleryApplicationCustomActionGenerator returns a generator of GalleryApplicationCustomAction instances for property testing.
-// We first initialize galleryApplicationCustomActionGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func GalleryApplicationCustomActionGenerator() gopter.Gen {
+func GalleryApplicationCustomActionGenerator() *rapid.Generator[GalleryApplicationCustomAction] {
 	if galleryApplicationCustomActionGenerator != nil {
 		return galleryApplicationCustomActionGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryApplicationCustomAction(generators)
-	galleryApplicationCustomActionGenerator = gen.Struct(reflect.TypeOf(GalleryApplicationCustomAction{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	parameters := rapid.SliceOf(GalleryApplicationCustomActionParameterGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryApplicationCustomAction(generators)
-	AddRelatedPropertyGeneratorsForGalleryApplicationCustomAction(generators)
-	galleryApplicationCustomActionGenerator = gen.Struct(reflect.TypeOf(GalleryApplicationCustomAction{}), generators)
+	galleryApplicationCustomActionGenerator = rapid.Custom(func(t *rapid.T) GalleryApplicationCustomAction {
+		var result GalleryApplicationCustomAction
+		result.Description = ptrString.Draw(t, "Description")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Parameters = parameters.Draw(t, "Parameters")
+		result.Script = ptrString.Draw(t, "Script")
+		return result
+	})
 
 	return galleryApplicationCustomActionGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGalleryApplicationCustomAction is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGalleryApplicationCustomAction(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Script"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForGalleryApplicationCustomAction is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGalleryApplicationCustomAction(gens map[string]gopter.Gen) {
-	gens["Parameters"] = gen.SliceOf(GalleryApplicationCustomActionParameterGenerator())
 }
 
 func Test_GalleryApplicationCustomActionParameter_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -190,29 +146,23 @@ func Test_GalleryApplicationCustomActionParameter_WhenSerializedToJson_Deseriali
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleryApplicationCustomActionParameter via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleryApplicationCustomActionParameter, GalleryApplicationCustomActionParameterGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleryApplicationCustomActionParameter)
 }
 
 // RunJSONSerializationTestForGalleryApplicationCustomActionParameter runs a test to see if a specific instance of GalleryApplicationCustomActionParameter round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleryApplicationCustomActionParameter(subject GalleryApplicationCustomActionParameter) string {
+func RunJSONSerializationTestForGalleryApplicationCustomActionParameter(t *rapid.T) {
+	subject := GalleryApplicationCustomActionParameterGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleryApplicationCustomActionParameter
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -221,36 +171,35 @@ func RunJSONSerializationTestForGalleryApplicationCustomActionParameter(subject 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleryApplicationCustomActionParameter instances for property testing - lazily instantiated by
 // GalleryApplicationCustomActionParameterGenerator()
-var galleryApplicationCustomActionParameterGenerator gopter.Gen
+var galleryApplicationCustomActionParameterGenerator *rapid.Generator[GalleryApplicationCustomActionParameter]
 
 // GalleryApplicationCustomActionParameterGenerator returns a generator of GalleryApplicationCustomActionParameter instances for property testing.
-func GalleryApplicationCustomActionParameterGenerator() gopter.Gen {
+func GalleryApplicationCustomActionParameterGenerator() *rapid.Generator[GalleryApplicationCustomActionParameter] {
 	if galleryApplicationCustomActionParameterGenerator != nil {
 		return galleryApplicationCustomActionParameterGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryApplicationCustomActionParameter(generators)
-	galleryApplicationCustomActionParameterGenerator = gen.Struct(reflect.TypeOf(GalleryApplicationCustomActionParameter{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	required := rapid.Ptr(rapid.Bool(), true)
+	typeVar := rapid.Ptr(rapid.SampledFrom([]GalleryApplicationCustomActionParameterType{GalleryApplicationCustomActionParameterType_ConfigurationDataBlob, GalleryApplicationCustomActionParameterType_LogOutputBlob, GalleryApplicationCustomActionParameterType_String}), true)
+
+	galleryApplicationCustomActionParameterGenerator = rapid.Custom(func(t *rapid.T) GalleryApplicationCustomActionParameter {
+		var result GalleryApplicationCustomActionParameter
+		result.DefaultValue = ptrString.Draw(t, "DefaultValue")
+		result.Description = ptrString.Draw(t, "Description")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Required = required.Draw(t, "Required")
+		result.Type = typeVar.Draw(t, "Type")
+		return result
+	})
 
 	return galleryApplicationCustomActionParameterGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGalleryApplicationCustomActionParameter is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGalleryApplicationCustomActionParameter(gens map[string]gopter.Gen) {
-	gens["DefaultValue"] = gen.PtrOf(gen.AlphaString())
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Required"] = gen.PtrOf(gen.Bool())
-	gens["Type"] = gen.PtrOf(gen.OneConstOf(GalleryApplicationCustomActionParameterType_ConfigurationDataBlob, GalleryApplicationCustomActionParameterType_LogOutputBlob, GalleryApplicationCustomActionParameterType_String))
 }
 
 func Test_GalleryApplicationProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -260,29 +209,23 @@ func Test_GalleryApplicationProperties_WhenSerializedToJson_DeserializesAsEqual(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleryApplicationProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleryApplicationProperties, GalleryApplicationPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleryApplicationProperties)
 }
 
 // RunJSONSerializationTestForGalleryApplicationProperties runs a test to see if a specific instance of GalleryApplicationProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleryApplicationProperties(subject GalleryApplicationProperties) string {
+func RunJSONSerializationTestForGalleryApplicationProperties(t *rapid.T) {
+	subject := GalleryApplicationPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleryApplicationProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -291,49 +234,35 @@ func RunJSONSerializationTestForGalleryApplicationProperties(subject GalleryAppl
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleryApplicationProperties instances for property testing - lazily instantiated by
 // GalleryApplicationPropertiesGenerator()
-var galleryApplicationPropertiesGenerator gopter.Gen
+var galleryApplicationPropertiesGenerator *rapid.Generator[GalleryApplicationProperties]
 
 // GalleryApplicationPropertiesGenerator returns a generator of GalleryApplicationProperties instances for property testing.
-// We first initialize galleryApplicationPropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func GalleryApplicationPropertiesGenerator() gopter.Gen {
+func GalleryApplicationPropertiesGenerator() *rapid.Generator[GalleryApplicationProperties] {
 	if galleryApplicationPropertiesGenerator != nil {
 		return galleryApplicationPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryApplicationProperties(generators)
-	galleryApplicationPropertiesGenerator = gen.Struct(reflect.TypeOf(GalleryApplicationProperties{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	customActions := rapid.SliceOf(GalleryApplicationCustomActionGenerator())
+	supportedOSType := rapid.Ptr(rapid.SampledFrom([]CommonOperatingSystemTypes{CommonOperatingSystemTypes_Linux, CommonOperatingSystemTypes_Windows}), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryApplicationProperties(generators)
-	AddRelatedPropertyGeneratorsForGalleryApplicationProperties(generators)
-	galleryApplicationPropertiesGenerator = gen.Struct(reflect.TypeOf(GalleryApplicationProperties{}), generators)
+	galleryApplicationPropertiesGenerator = rapid.Custom(func(t *rapid.T) GalleryApplicationProperties {
+		var result GalleryApplicationProperties
+		result.CustomActions = customActions.Draw(t, "CustomActions")
+		result.Description = ptrString.Draw(t, "Description")
+		result.EndOfLifeDate = ptrString.Draw(t, "EndOfLifeDate")
+		result.Eula = ptrString.Draw(t, "Eula")
+		result.PrivacyStatementUri = ptrString.Draw(t, "PrivacyStatementUri")
+		result.ReleaseNoteUri = ptrString.Draw(t, "ReleaseNoteUri")
+		result.SupportedOSType = supportedOSType.Draw(t, "SupportedOSType")
+		return result
+	})
 
 	return galleryApplicationPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGalleryApplicationProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGalleryApplicationProperties(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["EndOfLifeDate"] = gen.PtrOf(gen.AlphaString())
-	gens["Eula"] = gen.PtrOf(gen.AlphaString())
-	gens["PrivacyStatementUri"] = gen.PtrOf(gen.AlphaString())
-	gens["ReleaseNoteUri"] = gen.PtrOf(gen.AlphaString())
-	gens["SupportedOSType"] = gen.PtrOf(gen.OneConstOf(CommonOperatingSystemTypes_Linux, CommonOperatingSystemTypes_Windows))
-}
-
-// AddRelatedPropertyGeneratorsForGalleryApplicationProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGalleryApplicationProperties(gens map[string]gopter.Gen) {
-	gens["CustomActions"] = gen.SliceOf(GalleryApplicationCustomActionGenerator())
 }

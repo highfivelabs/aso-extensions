@@ -6,8 +6,11 @@ APIVersion: Enum (1 value)
 
 WorkloadSpace: Resource
 ├── Owner: resources/vv20191001.ResourceGroup
-├── Spec: Object (7 properties)
+├── Spec: Object (8 properties)
 │   ├── AzureName: string
+│   ├── Identity: *Object (2 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── Type: *string
 │   ├── Location: *string
 │   ├── OperatorSpec: *Object (3 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
@@ -17,14 +20,42 @@ WorkloadSpace: Resource
 │   ├── Owner: *genruntime.KnownResourceReference
 │   ├── PropertyBag: genruntime.PropertyBag
 │   └── Tags: map[string]string
-└── Status: Object (9 properties)
+└── Status: Object (10 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string
+    ├── Identity: *Object (4 properties)
+    │   ├── PrincipalId: *string
+    │   ├── PropertyBag: genruntime.PropertyBag
+    │   ├── TenantId: *string
+    │   └── Type: *string
     ├── Location: *string
     ├── Name: *string
-    ├── Properties: *Object (2 properties)
+    ├── Properties: *Object (4 properties)
+    │   ├── OperationStatus: *Object (5 properties)
+    │   │   ├── Capabilities: Object (4 properties)[]
+    │   │   │   ├── Message: *string
+    │   │   │   ├── Name: *string
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   └── State: *string
+    │   │   ├── KubernetesBinding: *Object (4 properties)
+    │   │   │   ├── Message: *string
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── ProviderResourceId: *string
+    │   │   │   └── State: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   ├── RuntimeLink: *Object (4 properties)
+    │   │   │   ├── Message: *string
+    │   │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   │   ├── ProviderResourceId: *string
+    │   │   │   └── State: *string
+    │   │   └── ServerlessBinding: *Object (4 properties)
+    │   │       ├── Message: *string
+    │   │       ├── PropertyBag: genruntime.PropertyBag
+    │   │       ├── ProviderResourceId: *string
+    │   │       └── State: *string
     │   ├── PropertyBag: genruntime.PropertyBag
-    │   └── ProvisioningState: *string
+    │   ├── ProvisioningState: *string
+    │   └── State: *string
     ├── PropertyBag: genruntime.PropertyBag
     ├── SystemData: *Object (7 properties)
     │   ├── CreatedAt: *string
@@ -39,31 +70,37 @@ WorkloadSpace: Resource
 
 WorkloadSpacesCapability: Resource
 ├── Owner: compute/v20261101preview.WorkloadSpace
-├── Spec: Object (9 properties)
+├── Spec: Object (7 properties)
 │   ├── AzureName: string
 │   ├── Kind: *string
-│   ├── Location: *string
 │   ├── OperatorSpec: *Object (3 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── OriginalVersion: string
 │   ├── Owner: *genruntime.KnownResourceReference
-│   ├── Properties: *Object (2 properties)
+│   ├── Properties: *Object (3 properties)
 │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   ├── Settings: Object (3 properties)[]
+│   │   │   ├── Name: *string
+│   │   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   │   └── Value: *string
 │   │   └── VersionPolicy: *string
-│   ├── PropertyBag: genruntime.PropertyBag
-│   └── Tags: map[string]string
-└── Status: Object (10 properties)
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string
     ├── Kind: *string
-    ├── Location: *string
     ├── Name: *string
-    ├── Properties: *Object (4 properties)
-    │   ├── EffectiveVersion: *string
+    ├── Properties: *Object (6 properties)
+    │   ├── Message: *string
     │   ├── PropertyBag: genruntime.PropertyBag
     │   ├── ProvisioningState: *string
+    │   ├── Settings: Object (3 properties)[]
+    │   │   ├── Name: *string
+    │   │   ├── PropertyBag: genruntime.PropertyBag
+    │   │   └── Value: *string
+    │   ├── State: *string
     │   └── VersionPolicy: *string
     ├── PropertyBag: genruntime.PropertyBag
     ├── SystemData: *Object (7 properties)
@@ -74,15 +111,13 @@ WorkloadSpacesCapability: Resource
     │   ├── LastModifiedBy: *string
     │   ├── LastModifiedByType: *string
     │   └── PropertyBag: genruntime.PropertyBag
-    ├── Tags: map[string]string
     └── Type: *string
 
 WorkloadSpacesRuntimeBinding: Resource
 ├── Owner: compute/v20261101preview.WorkloadSpace
-├── Spec: Object (9 properties)
+├── Spec: Object (7 properties)
 │   ├── AzureName: string
 │   ├── Kind: *string
-│   ├── Location: *string
 │   ├── OperatorSpec: *Object (3 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   ├── PropertyBag: genruntime.PropertyBag
@@ -136,16 +171,14 @@ WorkloadSpacesRuntimeBinding: Resource
 │   │       ├── PropertyBag: genruntime.PropertyBag
 │   │       ├── ProvisioningMode: *string
 │   │       └── ResourceReference: *genruntime.ResourceReference
-│   ├── PropertyBag: genruntime.PropertyBag
-│   └── Tags: map[string]string
-└── Status: Object (10 properties)
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (8 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string
     ├── Kind: *string
-    ├── Location: *string
     ├── Name: *string
     ├── Properties: *Object (3 properties)
-    │   ├── Managed: *Object (7 properties)
+    │   ├── Managed: *Object (10 properties)
     │   │   ├── IdentityProfile: *Object (2 properties)
     │   │   │   ├── ExecutionIdentity: *Object (3 properties)
     │   │   │   │   ├── PropertyBag: genruntime.PropertyBag
@@ -164,16 +197,19 @@ WorkloadSpacesRuntimeBinding: Resource
     │   │   │   ├── Offering: *string
     │   │   │   ├── PropertyBag: genruntime.PropertyBag
     │   │   │   └── Provider: *string
+    │   │   ├── Message: *string
     │   │   ├── NetworkProfile: *Object (3 properties)
     │   │   │   ├── EgressMode: *string
     │   │   │   ├── PropertyBag: genruntime.PropertyBag
     │   │   │   └── SubnetResourceId: *string
+    │   │   ├── Ownership: *string
     │   │   ├── PropertyBag: genruntime.PropertyBag
     │   │   ├── ProviderResourceId: *string
     │   │   ├── ProvisioningMode: *string
-    │   │   └── ProvisioningState: *string
+    │   │   ├── ProvisioningState: *string
+    │   │   └── State: *string
     │   ├── PropertyBag: genruntime.PropertyBag
-    │   └── Referenced: *Object (7 properties)
+    │   └── Referenced: *Object (10 properties)
     │       ├── IdentityProfile: *Object (2 properties)
     │       │   ├── ExecutionIdentity: *Object (3 properties)
     │       │   │   ├── PropertyBag: genruntime.PropertyBag
@@ -188,15 +224,18 @@ WorkloadSpacesRuntimeBinding: Resource
     │       │   │       ├── Scope: *string
     │       │   │       └── UserAssignedIdentityResourceId: *string
     │       │   └── PropertyBag: genruntime.PropertyBag
+    │       ├── Message: *string
     │       ├── NetworkProfile: *Object (3 properties)
     │       │   ├── EgressMode: *string
     │       │   ├── PropertyBag: genruntime.PropertyBag
     │       │   └── SubnetResourceId: *string
+    │       ├── Ownership: *string
     │       ├── PropertyBag: genruntime.PropertyBag
     │       ├── ProviderResourceId: *string
     │       ├── ProvisioningMode: *string
     │       ├── ProvisioningState: *string
-    │       └── ResourceId: *string
+    │       ├── ResourceId: *string
+    │       └── State: *string
     ├── PropertyBag: genruntime.PropertyBag
     ├── SystemData: *Object (7 properties)
     │   ├── CreatedAt: *string
@@ -206,21 +245,19 @@ WorkloadSpacesRuntimeBinding: Resource
     │   ├── LastModifiedBy: *string
     │   ├── LastModifiedByType: *string
     │   └── PropertyBag: genruntime.PropertyBag
-    ├── Tags: map[string]string
     └── Type: *string
 
 WorkloadSpacesRuntimeLink: Resource
 ├── Owner: compute/v20261101preview.WorkloadSpace
-├── Spec: Object (8 properties)
+├── Spec: Object (6 properties)
 │   ├── AzureName: string
-│   ├── Location: *string
 │   ├── OperatorSpec: *Object (3 properties)
 │   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
 │   │   ├── PropertyBag: genruntime.PropertyBag
 │   │   └── SecretExpressions: *core.DestinationExpression[]
 │   ├── OriginalVersion: string
 │   ├── Owner: *genruntime.KnownResourceReference
-│   ├── Properties: *Object (5 properties)
+│   ├── Properties: *Object (6 properties)
 │   │   ├── CapacityProfile: *Object (3 properties)
 │   │   │   ├── MaximumNodes: *int
 │   │   │   ├── MinimumNodes: *int
@@ -230,15 +267,14 @@ WorkloadSpacesRuntimeLink: Resource
 │   │   │   ├── ManagedIdentityResourceReference: *genruntime.ResourceReference
 │   │   │   └── PropertyBag: genruntime.PropertyBag
 │   │   ├── OrchestratorBindingResourceReference: *genruntime.ResourceReference
-│   │   └── PropertyBag: genruntime.PropertyBag
-│   ├── PropertyBag: genruntime.PropertyBag
-│   └── Tags: map[string]string
-└── Status: Object (9 properties)
+│   │   ├── PropertyBag: genruntime.PropertyBag
+│   │   └── SubnetResourceReference: *genruntime.ResourceReference
+│   └── PropertyBag: genruntime.PropertyBag
+└── Status: Object (7 properties)
     ├── Conditions: conditions.Condition[]
     ├── Id: *string
-    ├── Location: *string
     ├── Name: *string
-    ├── Properties: *Object (7 properties)
+    ├── Properties: *Object (10 properties)
     │   ├── CapacityProfile: *Object (3 properties)
     │   │   ├── MaximumNodes: *int
     │   │   ├── MinimumNodes: *int
@@ -247,10 +283,13 @@ WorkloadSpacesRuntimeLink: Resource
     │   ├── IntegrationProfile: *Object (2 properties)
     │   │   ├── ManagedIdentityResourceId: *string
     │   │   └── PropertyBag: genruntime.PropertyBag
+    │   ├── Message: *string
     │   ├── OrchestratorBindingResourceId: *string
     │   ├── PropertyBag: genruntime.PropertyBag
     │   ├── ProviderResourceId: *string
-    │   └── ProvisioningState: *string
+    │   ├── ProvisioningState: *string
+    │   ├── State: *string
+    │   └── SubnetResourceId: *string
     ├── PropertyBag: genruntime.PropertyBag
     ├── SystemData: *Object (7 properties)
     │   ├── CreatedAt: *string
@@ -260,7 +299,6 @@ WorkloadSpacesRuntimeLink: Resource
     │   ├── LastModifiedBy: *string
     │   ├── LastModifiedByType: *string
     │   └── PropertyBag: genruntime.PropertyBag
-    ├── Tags: map[string]string
     └── Type: *string
 
 augmentConversionForSystemData_STATUS: Interface

@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_RoleProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RoleProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRoleProperties_STATUS, RoleProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRoleProperties_STATUS)
 }
 
 // RunJSONSerializationTestForRoleProperties_STATUS runs a test to see if a specific instance of RoleProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForRoleProperties_STATUS(subject RoleProperties_STATUS) string {
+func RunJSONSerializationTestForRoleProperties_STATUS(t *rapid.T) {
+	subject := RoleProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RoleProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,36 +45,29 @@ func RunJSONSerializationTestForRoleProperties_STATUS(subject RoleProperties_STA
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RoleProperties_STATUS instances for property testing - lazily instantiated by
 // RoleProperties_STATUSGenerator()
-var roleProperties_STATUSGenerator gopter.Gen
+var roleProperties_STATUSGenerator *rapid.Generator[RoleProperties_STATUS]
 
 // RoleProperties_STATUSGenerator returns a generator of RoleProperties_STATUS instances for property testing.
-func RoleProperties_STATUSGenerator() gopter.Gen {
+func RoleProperties_STATUSGenerator() *rapid.Generator[RoleProperties_STATUS] {
 	if roleProperties_STATUSGenerator != nil {
 		return roleProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRoleProperties_STATUS(generators)
-	roleProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(RoleProperties_STATUS{}), generators)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_InProgress, ProvisioningState_STATUS_Succeeded}), true)
+
+	roleProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) RoleProperties_STATUS {
+		var result RoleProperties_STATUS
+		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
+		return result
+	})
 
 	return roleProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForRoleProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRoleProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		ProvisioningState_STATUS_Canceled,
-		ProvisioningState_STATUS_Failed,
-		ProvisioningState_STATUS_InProgress,
-		ProvisioningState_STATUS_Succeeded))
 }
 
 func Test_ServerGroupsv2Role_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -94,29 +77,23 @@ func Test_ServerGroupsv2Role_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServerGroupsv2Role_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServerGroupsv2Role_STATUS, ServerGroupsv2Role_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServerGroupsv2Role_STATUS)
 }
 
 // RunJSONSerializationTestForServerGroupsv2Role_STATUS runs a test to see if a specific instance of ServerGroupsv2Role_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForServerGroupsv2Role_STATUS(subject ServerGroupsv2Role_STATUS) string {
+func RunJSONSerializationTestForServerGroupsv2Role_STATUS(t *rapid.T) {
+	subject := ServerGroupsv2Role_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServerGroupsv2Role_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -125,47 +102,33 @@ func RunJSONSerializationTestForServerGroupsv2Role_STATUS(subject ServerGroupsv2
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServerGroupsv2Role_STATUS instances for property testing - lazily instantiated by
 // ServerGroupsv2Role_STATUSGenerator()
-var serverGroupsv2Role_STATUSGenerator gopter.Gen
+var serverGroupsv2Role_STATUSGenerator *rapid.Generator[ServerGroupsv2Role_STATUS]
 
 // ServerGroupsv2Role_STATUSGenerator returns a generator of ServerGroupsv2Role_STATUS instances for property testing.
-// We first initialize serverGroupsv2Role_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServerGroupsv2Role_STATUSGenerator() gopter.Gen {
+func ServerGroupsv2Role_STATUSGenerator() *rapid.Generator[ServerGroupsv2Role_STATUS] {
 	if serverGroupsv2Role_STATUSGenerator != nil {
 		return serverGroupsv2Role_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerGroupsv2Role_STATUS(generators)
-	serverGroupsv2Role_STATUSGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2Role_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(RoleProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerGroupsv2Role_STATUS(generators)
-	AddRelatedPropertyGeneratorsForServerGroupsv2Role_STATUS(generators)
-	serverGroupsv2Role_STATUSGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2Role_STATUS{}), generators)
+	serverGroupsv2Role_STATUSGenerator = rapid.Custom(func(t *rapid.T) ServerGroupsv2Role_STATUS {
+		var result ServerGroupsv2Role_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return serverGroupsv2Role_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServerGroupsv2Role_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServerGroupsv2Role_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForServerGroupsv2Role_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServerGroupsv2Role_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(RoleProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }

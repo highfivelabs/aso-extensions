@@ -182,10 +182,11 @@ const APIVersion_Value = APIVersion("2026-11-01-preview")
 type WorkloadSpace_Spec struct {
 	// AzureName: The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it
 	// doesn't have to be.
-	AzureName       string                     `json:"azureName,omitempty"`
-	Location        *string                    `json:"location,omitempty"`
-	OperatorSpec    *WorkloadSpaceOperatorSpec `json:"operatorSpec,omitempty"`
-	OriginalVersion string                     `json:"originalVersion,omitempty"`
+	AzureName       string                         `json:"azureName,omitempty"`
+	Identity        *SystemAssignedServiceIdentity `json:"identity,omitempty"`
+	Location        *string                        `json:"location,omitempty"`
+	OperatorSpec    *WorkloadSpaceOperatorSpec     `json:"operatorSpec,omitempty"`
+	OriginalVersion string                         `json:"originalVersion,omitempty"`
 
 	// +kubebuilder:validation:Required
 	// Owner: The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also
@@ -219,15 +220,16 @@ func (space *WorkloadSpace_Spec) ConvertSpecTo(destination genruntime.Convertibl
 // Storage version of v20261101preview.WorkloadSpace_STATUS
 // A regional governance and lifecycle boundary for composed runtimes.
 type WorkloadSpace_STATUS struct {
-	Conditions  []conditions.Condition          `json:"conditions,omitempty"`
-	Id          *string                         `json:"id,omitempty"`
-	Location    *string                         `json:"location,omitempty"`
-	Name        *string                         `json:"name,omitempty"`
-	Properties  *WorkloadSpaceProperties_STATUS `json:"properties,omitempty"`
-	PropertyBag genruntime.PropertyBag          `json:"$propertyBag,omitempty"`
-	SystemData  *SystemData_STATUS              `json:"systemData,omitempty"`
-	Tags        map[string]string               `json:"tags,omitempty"`
-	Type        *string                         `json:"type,omitempty"`
+	Conditions  []conditions.Condition                `json:"conditions,omitempty"`
+	Id          *string                               `json:"id,omitempty"`
+	Identity    *SystemAssignedServiceIdentity_STATUS `json:"identity,omitempty"`
+	Location    *string                               `json:"location,omitempty"`
+	Name        *string                               `json:"name,omitempty"`
+	Properties  *WorkloadSpaceProperties_STATUS       `json:"properties,omitempty"`
+	PropertyBag genruntime.PropertyBag                `json:"$propertyBag,omitempty"`
+	SystemData  *SystemData_STATUS                    `json:"systemData,omitempty"`
+	Tags        map[string]string                     `json:"tags,omitempty"`
+	Type        *string                               `json:"type,omitempty"`
 }
 
 var _ genruntime.ConvertibleStatus = &WorkloadSpace_STATUS{}
@@ -248,6 +250,22 @@ func (space *WorkloadSpace_STATUS) ConvertStatusTo(destination genruntime.Conver
 	}
 
 	return destination.ConvertStatusFrom(space)
+}
+
+// Storage version of v20261101preview.SystemAssignedServiceIdentity
+// Managed service identity (either system assigned, or none)
+type SystemAssignedServiceIdentity struct {
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	Type        *string                `json:"type,omitempty"`
+}
+
+// Storage version of v20261101preview.SystemAssignedServiceIdentity_STATUS
+// Managed service identity (either system assigned, or none)
+type SystemAssignedServiceIdentity_STATUS struct {
+	PrincipalId *string                `json:"principalId,omitempty"`
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	TenantId    *string                `json:"tenantId,omitempty"`
+	Type        *string                `json:"type,omitempty"`
 }
 
 // Storage version of v20261101preview.SystemData_STATUS
@@ -359,13 +377,43 @@ type WorkloadSpaceOperatorSpec struct {
 // Storage version of v20261101preview.WorkloadSpaceProperties_STATUS
 // Properties of a workload space.
 type WorkloadSpaceProperties_STATUS struct {
-	PropertyBag       genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	ProvisioningState *string                `json:"provisioningState,omitempty"`
+	OperationStatus   *AggregateOperationStatus_STATUS `json:"operationStatus,omitempty"`
+	PropertyBag       genruntime.PropertyBag           `json:"$propertyBag,omitempty"`
+	ProvisioningState *string                          `json:"provisioningState,omitempty"`
+	State             *string                          `json:"state,omitempty"`
+}
+
+// Storage version of v20261101preview.AggregateOperationStatus_STATUS
+// Aggregate status across workload-space dependencies.
+type AggregateOperationStatus_STATUS struct {
+	Capabilities      []CapabilityDependencyStatus_STATUS `json:"capabilities,omitempty"`
+	KubernetesBinding *DependencyStatus_STATUS            `json:"kubernetesBinding,omitempty"`
+	PropertyBag       genruntime.PropertyBag              `json:"$propertyBag,omitempty"`
+	RuntimeLink       *DependencyStatus_STATUS            `json:"runtimeLink,omitempty"`
+	ServerlessBinding *DependencyStatus_STATUS            `json:"serverlessBinding,omitempty"`
 }
 
 type augmentConversionForSystemData_STATUS interface {
 	AssignPropertiesFrom(src *storage.SystemData_STATUS) error
 	AssignPropertiesTo(dst *storage.SystemData_STATUS) error
+}
+
+// Storage version of v20261101preview.CapabilityDependencyStatus_STATUS
+// The status of an individual capability within a workload space.
+type CapabilityDependencyStatus_STATUS struct {
+	Message     *string                `json:"message,omitempty"`
+	Name        *string                `json:"name,omitempty"`
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	State       *string                `json:"state,omitempty"`
+}
+
+// Storage version of v20261101preview.DependencyStatus_STATUS
+// The provisioning and readiness status of a workload-space dependency.
+type DependencyStatus_STATUS struct {
+	Message            *string                `json:"message,omitempty"`
+	PropertyBag        genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	ProviderResourceId *string                `json:"providerResourceId,omitempty"`
+	State              *string                `json:"state,omitempty"`
 }
 
 func init() {

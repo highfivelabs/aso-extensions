@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ProductTag_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T)
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ProductTag_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForProductTag_Spec, ProductTag_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForProductTag_Spec)
 }
 
 // RunJSONSerializationTestForProductTag_Spec runs a test to see if a specific instance of ProductTag_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForProductTag_Spec(subject ProductTag_Spec) string {
+func RunJSONSerializationTestForProductTag_Spec(t *rapid.T) {
+	subject := ProductTag_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ProductTag_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,29 +45,26 @@ func RunJSONSerializationTestForProductTag_Spec(subject ProductTag_Spec) string 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ProductTag_Spec instances for property testing - lazily instantiated by ProductTag_SpecGenerator()
-var productTag_SpecGenerator gopter.Gen
+var productTag_SpecGenerator *rapid.Generator[ProductTag_Spec]
 
 // ProductTag_SpecGenerator returns a generator of ProductTag_Spec instances for property testing.
-func ProductTag_SpecGenerator() gopter.Gen {
+func ProductTag_SpecGenerator() *rapid.Generator[ProductTag_Spec] {
 	if productTag_SpecGenerator != nil {
 		return productTag_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForProductTag_Spec(generators)
-	productTag_SpecGenerator = gen.Struct(reflect.TypeOf(ProductTag_Spec{}), generators)
+	name := rapid.String()
+
+	productTag_SpecGenerator = rapid.Custom(func(t *rapid.T) ProductTag_Spec {
+		var result ProductTag_Spec
+		result.Name = name.Draw(t, "Name")
+		return result
+	})
 
 	return productTag_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForProductTag_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForProductTag_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
 }

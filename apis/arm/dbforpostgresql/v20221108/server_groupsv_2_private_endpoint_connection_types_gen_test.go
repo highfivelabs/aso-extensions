@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/dbforpostgresql/v20221108/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_PrivateEndpoint_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of PrivateEndpoint_STATUS can be assigned to storage and back losslessly
 func Test_PrivateEndpoint_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,44 +22,34 @@ func Test_PrivateEndpoint_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from PrivateEndpoint_STATUS to PrivateEndpoint_STATUS via AssignProperties_To_PrivateEndpoint_STATUS & AssignProperties_From_PrivateEndpoint_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForPrivateEndpoint_STATUS, PrivateEndpoint_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := PrivateEndpoint_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForPrivateEndpoint_STATUS tests if a specific instance of PrivateEndpoint_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForPrivateEndpoint_STATUS(subject PrivateEndpoint_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.PrivateEndpoint_STATUS
+		err := copied.AssignProperties_To_PrivateEndpoint_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.PrivateEndpoint_STATUS
-	err := copied.AssignProperties_To_PrivateEndpoint_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual PrivateEndpoint_STATUS
+		err = actual.AssignProperties_From_PrivateEndpoint_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual PrivateEndpoint_STATUS
-	err = actual.AssignProperties_From_PrivateEndpoint_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_PrivateEndpoint_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -72,29 +59,23 @@ func Test_PrivateEndpoint_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PrivateEndpoint_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPrivateEndpoint_STATUS, PrivateEndpoint_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPrivateEndpoint_STATUS)
 }
 
 // RunJSONSerializationTestForPrivateEndpoint_STATUS runs a test to see if a specific instance of PrivateEndpoint_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForPrivateEndpoint_STATUS(subject PrivateEndpoint_STATUS) string {
+func RunJSONSerializationTestForPrivateEndpoint_STATUS(t *rapid.T) {
+	subject := PrivateEndpoint_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PrivateEndpoint_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -103,34 +84,32 @@ func RunJSONSerializationTestForPrivateEndpoint_STATUS(subject PrivateEndpoint_S
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PrivateEndpoint_STATUS instances for property testing - lazily instantiated by
 // PrivateEndpoint_STATUSGenerator()
-var privateEndpoint_STATUSGenerator gopter.Gen
+var privateEndpoint_STATUSGenerator *rapid.Generator[PrivateEndpoint_STATUS]
 
 // PrivateEndpoint_STATUSGenerator returns a generator of PrivateEndpoint_STATUS instances for property testing.
-func PrivateEndpoint_STATUSGenerator() gopter.Gen {
+func PrivateEndpoint_STATUSGenerator() *rapid.Generator[PrivateEndpoint_STATUS] {
 	if privateEndpoint_STATUSGenerator != nil {
 		return privateEndpoint_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPrivateEndpoint_STATUS(generators)
-	privateEndpoint_STATUSGenerator = gen.Struct(reflect.TypeOf(PrivateEndpoint_STATUS{}), generators)
+	id := rapid.Ptr(rapid.String(), true)
+
+	privateEndpoint_STATUSGenerator = rapid.Custom(func(t *rapid.T) PrivateEndpoint_STATUS {
+		var result PrivateEndpoint_STATUS
+		result.Id = id.Draw(t, "Id")
+		return result
+	})
 
 	return privateEndpoint_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForPrivateEndpoint_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForPrivateEndpoint_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_PrivateLinkServiceConnectionState_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of PrivateLinkServiceConnectionState can be assigned to storage and back losslessly
 func Test_PrivateLinkServiceConnectionState_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -138,44 +117,34 @@ func Test_PrivateLinkServiceConnectionState_WhenPropertiesConverted_RoundTripsWi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from PrivateLinkServiceConnectionState to PrivateLinkServiceConnectionState via AssignProperties_To_PrivateLinkServiceConnectionState & AssignProperties_From_PrivateLinkServiceConnectionState returns original",
-		prop.ForAll(RunPropertyAssignmentTestForPrivateLinkServiceConnectionState, PrivateLinkServiceConnectionStateGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := PrivateLinkServiceConnectionStateGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForPrivateLinkServiceConnectionState tests if a specific instance of PrivateLinkServiceConnectionState can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForPrivateLinkServiceConnectionState(subject PrivateLinkServiceConnectionState) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.PrivateLinkServiceConnectionState
+		err := copied.AssignProperties_To_PrivateLinkServiceConnectionState(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.PrivateLinkServiceConnectionState
-	err := copied.AssignProperties_To_PrivateLinkServiceConnectionState(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual PrivateLinkServiceConnectionState
+		err = actual.AssignProperties_From_PrivateLinkServiceConnectionState(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual PrivateLinkServiceConnectionState
-	err = actual.AssignProperties_From_PrivateLinkServiceConnectionState(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_PrivateLinkServiceConnectionState_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -185,29 +154,23 @@ func Test_PrivateLinkServiceConnectionState_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PrivateLinkServiceConnectionState via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPrivateLinkServiceConnectionState, PrivateLinkServiceConnectionStateGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPrivateLinkServiceConnectionState)
 }
 
 // RunJSONSerializationTestForPrivateLinkServiceConnectionState runs a test to see if a specific instance of PrivateLinkServiceConnectionState round trips to JSON and back losslessly
-func RunJSONSerializationTestForPrivateLinkServiceConnectionState(subject PrivateLinkServiceConnectionState) string {
+func RunJSONSerializationTestForPrivateLinkServiceConnectionState(t *rapid.T) {
+	subject := PrivateLinkServiceConnectionStateGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PrivateLinkServiceConnectionState
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -216,36 +179,35 @@ func RunJSONSerializationTestForPrivateLinkServiceConnectionState(subject Privat
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PrivateLinkServiceConnectionState instances for property testing - lazily instantiated by
 // PrivateLinkServiceConnectionStateGenerator()
-var privateLinkServiceConnectionStateGenerator gopter.Gen
+var privateLinkServiceConnectionStateGenerator *rapid.Generator[PrivateLinkServiceConnectionState]
 
 // PrivateLinkServiceConnectionStateGenerator returns a generator of PrivateLinkServiceConnectionState instances for property testing.
-func PrivateLinkServiceConnectionStateGenerator() gopter.Gen {
+func PrivateLinkServiceConnectionStateGenerator() *rapid.Generator[PrivateLinkServiceConnectionState] {
 	if privateLinkServiceConnectionStateGenerator != nil {
 		return privateLinkServiceConnectionStateGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPrivateLinkServiceConnectionState(generators)
-	privateLinkServiceConnectionStateGenerator = gen.Struct(reflect.TypeOf(PrivateLinkServiceConnectionState{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	status := rapid.Ptr(rapid.SampledFrom([]PrivateEndpointServiceConnectionStatus{PrivateEndpointServiceConnectionStatus_Approved, PrivateEndpointServiceConnectionStatus_Pending, PrivateEndpointServiceConnectionStatus_Rejected}), true)
+
+	privateLinkServiceConnectionStateGenerator = rapid.Custom(func(t *rapid.T) PrivateLinkServiceConnectionState {
+		var result PrivateLinkServiceConnectionState
+		result.ActionsRequired = ptrString.Draw(t, "ActionsRequired")
+		result.Description = ptrString.Draw(t, "Description")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return privateLinkServiceConnectionStateGenerator
 }
 
-// AddIndependentPropertyGeneratorsForPrivateLinkServiceConnectionState is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForPrivateLinkServiceConnectionState(gens map[string]gopter.Gen) {
-	gens["ActionsRequired"] = gen.PtrOf(gen.AlphaString())
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["Status"] = gen.PtrOf(gen.OneConstOf(PrivateEndpointServiceConnectionStatus_Approved, PrivateEndpointServiceConnectionStatus_Pending, PrivateEndpointServiceConnectionStatus_Rejected))
-}
-
+// Test_PrivateLinkServiceConnectionState_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of PrivateLinkServiceConnectionState_STATUS can be assigned to storage and back losslessly
 func Test_PrivateLinkServiceConnectionState_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -253,44 +215,34 @@ func Test_PrivateLinkServiceConnectionState_STATUS_WhenPropertiesConverted_Round
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from PrivateLinkServiceConnectionState_STATUS to PrivateLinkServiceConnectionState_STATUS via AssignProperties_To_PrivateLinkServiceConnectionState_STATUS & AssignProperties_From_PrivateLinkServiceConnectionState_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForPrivateLinkServiceConnectionState_STATUS, PrivateLinkServiceConnectionState_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := PrivateLinkServiceConnectionState_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForPrivateLinkServiceConnectionState_STATUS tests if a specific instance of PrivateLinkServiceConnectionState_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForPrivateLinkServiceConnectionState_STATUS(subject PrivateLinkServiceConnectionState_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.PrivateLinkServiceConnectionState_STATUS
+		err := copied.AssignProperties_To_PrivateLinkServiceConnectionState_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.PrivateLinkServiceConnectionState_STATUS
-	err := copied.AssignProperties_To_PrivateLinkServiceConnectionState_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual PrivateLinkServiceConnectionState_STATUS
+		err = actual.AssignProperties_From_PrivateLinkServiceConnectionState_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual PrivateLinkServiceConnectionState_STATUS
-	err = actual.AssignProperties_From_PrivateLinkServiceConnectionState_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_PrivateLinkServiceConnectionState_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -300,29 +252,23 @@ func Test_PrivateLinkServiceConnectionState_STATUS_WhenSerializedToJson_Deserial
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PrivateLinkServiceConnectionState_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPrivateLinkServiceConnectionState_STATUS, PrivateLinkServiceConnectionState_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPrivateLinkServiceConnectionState_STATUS)
 }
 
 // RunJSONSerializationTestForPrivateLinkServiceConnectionState_STATUS runs a test to see if a specific instance of PrivateLinkServiceConnectionState_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForPrivateLinkServiceConnectionState_STATUS(subject PrivateLinkServiceConnectionState_STATUS) string {
+func RunJSONSerializationTestForPrivateLinkServiceConnectionState_STATUS(t *rapid.T) {
+	subject := PrivateLinkServiceConnectionState_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PrivateLinkServiceConnectionState_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -331,36 +277,35 @@ func RunJSONSerializationTestForPrivateLinkServiceConnectionState_STATUS(subject
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PrivateLinkServiceConnectionState_STATUS instances for property testing - lazily instantiated by
 // PrivateLinkServiceConnectionState_STATUSGenerator()
-var privateLinkServiceConnectionState_STATUSGenerator gopter.Gen
+var privateLinkServiceConnectionState_STATUSGenerator *rapid.Generator[PrivateLinkServiceConnectionState_STATUS]
 
 // PrivateLinkServiceConnectionState_STATUSGenerator returns a generator of PrivateLinkServiceConnectionState_STATUS instances for property testing.
-func PrivateLinkServiceConnectionState_STATUSGenerator() gopter.Gen {
+func PrivateLinkServiceConnectionState_STATUSGenerator() *rapid.Generator[PrivateLinkServiceConnectionState_STATUS] {
 	if privateLinkServiceConnectionState_STATUSGenerator != nil {
 		return privateLinkServiceConnectionState_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPrivateLinkServiceConnectionState_STATUS(generators)
-	privateLinkServiceConnectionState_STATUSGenerator = gen.Struct(reflect.TypeOf(PrivateLinkServiceConnectionState_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	status := rapid.Ptr(rapid.SampledFrom([]PrivateEndpointServiceConnectionStatus_STATUS{PrivateEndpointServiceConnectionStatus_STATUS_Approved, PrivateEndpointServiceConnectionStatus_STATUS_Pending, PrivateEndpointServiceConnectionStatus_STATUS_Rejected}), true)
+
+	privateLinkServiceConnectionState_STATUSGenerator = rapid.Custom(func(t *rapid.T) PrivateLinkServiceConnectionState_STATUS {
+		var result PrivateLinkServiceConnectionState_STATUS
+		result.ActionsRequired = ptrString.Draw(t, "ActionsRequired")
+		result.Description = ptrString.Draw(t, "Description")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return privateLinkServiceConnectionState_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForPrivateLinkServiceConnectionState_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForPrivateLinkServiceConnectionState_STATUS(gens map[string]gopter.Gen) {
-	gens["ActionsRequired"] = gen.PtrOf(gen.AlphaString())
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["Status"] = gen.PtrOf(gen.OneConstOf(PrivateEndpointServiceConnectionStatus_STATUS_Approved, PrivateEndpointServiceConnectionStatus_STATUS_Pending, PrivateEndpointServiceConnectionStatus_STATUS_Rejected))
-}
-
+// Test_ServerGroupsv2PrivateEndpointConnection_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of ServerGroupsv2PrivateEndpointConnection round trips to the hub storage version and back losslessly
 func Test_ServerGroupsv2PrivateEndpointConnection_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -368,47 +313,37 @@ func Test_ServerGroupsv2PrivateEndpointConnection_WhenConvertedToHub_RoundTripsW
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServerGroupsv2PrivateEndpointConnection to hub returns original",
-		prop.ForAll(RunResourceConversionTestForServerGroupsv2PrivateEndpointConnection, ServerGroupsv2PrivateEndpointConnectionGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServerGroupsv2PrivateEndpointConnectionGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.ServerGroupsv2PrivateEndpointConnection
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual ServerGroupsv2PrivateEndpointConnection
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForServerGroupsv2PrivateEndpointConnection tests if a specific instance of ServerGroupsv2PrivateEndpointConnection round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForServerGroupsv2PrivateEndpointConnection(subject ServerGroupsv2PrivateEndpointConnection) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.ServerGroupsv2PrivateEndpointConnection
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual ServerGroupsv2PrivateEndpointConnection
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_ServerGroupsv2PrivateEndpointConnection_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServerGroupsv2PrivateEndpointConnection can be assigned to storage and back losslessly
 func Test_ServerGroupsv2PrivateEndpointConnection_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -416,44 +351,34 @@ func Test_ServerGroupsv2PrivateEndpointConnection_WhenPropertiesConverted_RoundT
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServerGroupsv2PrivateEndpointConnection to ServerGroupsv2PrivateEndpointConnection via AssignProperties_To_ServerGroupsv2PrivateEndpointConnection & AssignProperties_From_ServerGroupsv2PrivateEndpointConnection returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServerGroupsv2PrivateEndpointConnection, ServerGroupsv2PrivateEndpointConnectionGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServerGroupsv2PrivateEndpointConnectionGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServerGroupsv2PrivateEndpointConnection tests if a specific instance of ServerGroupsv2PrivateEndpointConnection can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServerGroupsv2PrivateEndpointConnection(subject ServerGroupsv2PrivateEndpointConnection) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServerGroupsv2PrivateEndpointConnection
+		err := copied.AssignProperties_To_ServerGroupsv2PrivateEndpointConnection(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServerGroupsv2PrivateEndpointConnection
-	err := copied.AssignProperties_To_ServerGroupsv2PrivateEndpointConnection(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServerGroupsv2PrivateEndpointConnection
+		err = actual.AssignProperties_From_ServerGroupsv2PrivateEndpointConnection(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServerGroupsv2PrivateEndpointConnection
-	err = actual.AssignProperties_From_ServerGroupsv2PrivateEndpointConnection(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServerGroupsv2PrivateEndpointConnection_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -463,29 +388,23 @@ func Test_ServerGroupsv2PrivateEndpointConnection_WhenSerializedToJson_Deseriali
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServerGroupsv2PrivateEndpointConnection via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServerGroupsv2PrivateEndpointConnection, ServerGroupsv2PrivateEndpointConnectionGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServerGroupsv2PrivateEndpointConnection)
 }
 
 // RunJSONSerializationTestForServerGroupsv2PrivateEndpointConnection runs a test to see if a specific instance of ServerGroupsv2PrivateEndpointConnection round trips to JSON and back losslessly
-func RunJSONSerializationTestForServerGroupsv2PrivateEndpointConnection(subject ServerGroupsv2PrivateEndpointConnection) string {
+func RunJSONSerializationTestForServerGroupsv2PrivateEndpointConnection(t *rapid.T) {
+	subject := ServerGroupsv2PrivateEndpointConnectionGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServerGroupsv2PrivateEndpointConnection
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -494,35 +413,34 @@ func RunJSONSerializationTestForServerGroupsv2PrivateEndpointConnection(subject 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServerGroupsv2PrivateEndpointConnection instances for property testing - lazily instantiated by
 // ServerGroupsv2PrivateEndpointConnectionGenerator()
-var serverGroupsv2PrivateEndpointConnectionGenerator gopter.Gen
+var serverGroupsv2PrivateEndpointConnectionGenerator *rapid.Generator[ServerGroupsv2PrivateEndpointConnection]
 
 // ServerGroupsv2PrivateEndpointConnectionGenerator returns a generator of ServerGroupsv2PrivateEndpointConnection instances for property testing.
-func ServerGroupsv2PrivateEndpointConnectionGenerator() gopter.Gen {
+func ServerGroupsv2PrivateEndpointConnectionGenerator() *rapid.Generator[ServerGroupsv2PrivateEndpointConnection] {
 	if serverGroupsv2PrivateEndpointConnectionGenerator != nil {
 		return serverGroupsv2PrivateEndpointConnectionGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForServerGroupsv2PrivateEndpointConnection(generators)
-	serverGroupsv2PrivateEndpointConnectionGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2PrivateEndpointConnection{}), generators)
+	spec := ServerGroupsv2PrivateEndpointConnection_SpecGenerator()
+	status := ServerGroupsv2PrivateEndpointConnection_STATUSGenerator()
+
+	serverGroupsv2PrivateEndpointConnectionGenerator = rapid.Custom(func(t *rapid.T) ServerGroupsv2PrivateEndpointConnection {
+		var result ServerGroupsv2PrivateEndpointConnection
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return serverGroupsv2PrivateEndpointConnectionGenerator
 }
 
-// AddRelatedPropertyGeneratorsForServerGroupsv2PrivateEndpointConnection is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServerGroupsv2PrivateEndpointConnection(gens map[string]gopter.Gen) {
-	gens["Spec"] = ServerGroupsv2PrivateEndpointConnection_SpecGenerator()
-	gens["Status"] = ServerGroupsv2PrivateEndpointConnection_STATUSGenerator()
-}
-
+// Test_ServerGroupsv2PrivateEndpointConnectionOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServerGroupsv2PrivateEndpointConnectionOperatorSpec can be assigned to storage and back losslessly
 func Test_ServerGroupsv2PrivateEndpointConnectionOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -530,44 +448,34 @@ func Test_ServerGroupsv2PrivateEndpointConnectionOperatorSpec_WhenPropertiesConv
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServerGroupsv2PrivateEndpointConnectionOperatorSpec to ServerGroupsv2PrivateEndpointConnectionOperatorSpec via AssignProperties_To_ServerGroupsv2PrivateEndpointConnectionOperatorSpec & AssignProperties_From_ServerGroupsv2PrivateEndpointConnectionOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServerGroupsv2PrivateEndpointConnectionOperatorSpec, ServerGroupsv2PrivateEndpointConnectionOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServerGroupsv2PrivateEndpointConnectionOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServerGroupsv2PrivateEndpointConnectionOperatorSpec tests if a specific instance of ServerGroupsv2PrivateEndpointConnectionOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServerGroupsv2PrivateEndpointConnectionOperatorSpec(subject ServerGroupsv2PrivateEndpointConnectionOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServerGroupsv2PrivateEndpointConnectionOperatorSpec
+		err := copied.AssignProperties_To_ServerGroupsv2PrivateEndpointConnectionOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServerGroupsv2PrivateEndpointConnectionOperatorSpec
-	err := copied.AssignProperties_To_ServerGroupsv2PrivateEndpointConnectionOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServerGroupsv2PrivateEndpointConnectionOperatorSpec
+		err = actual.AssignProperties_From_ServerGroupsv2PrivateEndpointConnectionOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServerGroupsv2PrivateEndpointConnectionOperatorSpec
-	err = actual.AssignProperties_From_ServerGroupsv2PrivateEndpointConnectionOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServerGroupsv2PrivateEndpointConnectionOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -577,29 +485,23 @@ func Test_ServerGroupsv2PrivateEndpointConnectionOperatorSpec_WhenSerializedToJs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServerGroupsv2PrivateEndpointConnectionOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServerGroupsv2PrivateEndpointConnectionOperatorSpec, ServerGroupsv2PrivateEndpointConnectionOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServerGroupsv2PrivateEndpointConnectionOperatorSpec)
 }
 
 // RunJSONSerializationTestForServerGroupsv2PrivateEndpointConnectionOperatorSpec runs a test to see if a specific instance of ServerGroupsv2PrivateEndpointConnectionOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServerGroupsv2PrivateEndpointConnectionOperatorSpec(subject ServerGroupsv2PrivateEndpointConnectionOperatorSpec) string {
+func RunJSONSerializationTestForServerGroupsv2PrivateEndpointConnectionOperatorSpec(t *rapid.T) {
+	subject := ServerGroupsv2PrivateEndpointConnectionOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServerGroupsv2PrivateEndpointConnectionOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -608,28 +510,26 @@ func RunJSONSerializationTestForServerGroupsv2PrivateEndpointConnectionOperatorS
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServerGroupsv2PrivateEndpointConnectionOperatorSpec instances for property testing - lazily instantiated
 // by ServerGroupsv2PrivateEndpointConnectionOperatorSpecGenerator()
-var serverGroupsv2PrivateEndpointConnectionOperatorSpecGenerator gopter.Gen
+var serverGroupsv2PrivateEndpointConnectionOperatorSpecGenerator *rapid.Generator[ServerGroupsv2PrivateEndpointConnectionOperatorSpec]
 
 // ServerGroupsv2PrivateEndpointConnectionOperatorSpecGenerator returns a generator of ServerGroupsv2PrivateEndpointConnectionOperatorSpec instances for property testing.
-func ServerGroupsv2PrivateEndpointConnectionOperatorSpecGenerator() gopter.Gen {
+func ServerGroupsv2PrivateEndpointConnectionOperatorSpecGenerator() *rapid.Generator[ServerGroupsv2PrivateEndpointConnectionOperatorSpec] {
 	if serverGroupsv2PrivateEndpointConnectionOperatorSpecGenerator != nil {
 		return serverGroupsv2PrivateEndpointConnectionOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	serverGroupsv2PrivateEndpointConnectionOperatorSpecGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2PrivateEndpointConnectionOperatorSpec{}), generators)
+	serverGroupsv2PrivateEndpointConnectionOperatorSpecGenerator = rapid.Just(ServerGroupsv2PrivateEndpointConnectionOperatorSpec{})
 
 	return serverGroupsv2PrivateEndpointConnectionOperatorSpecGenerator
 }
 
+// Test_ServerGroupsv2PrivateEndpointConnection_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServerGroupsv2PrivateEndpointConnection_STATUS can be assigned to storage and back losslessly
 func Test_ServerGroupsv2PrivateEndpointConnection_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -637,44 +537,34 @@ func Test_ServerGroupsv2PrivateEndpointConnection_STATUS_WhenPropertiesConverted
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServerGroupsv2PrivateEndpointConnection_STATUS to ServerGroupsv2PrivateEndpointConnection_STATUS via AssignProperties_To_ServerGroupsv2PrivateEndpointConnection_STATUS & AssignProperties_From_ServerGroupsv2PrivateEndpointConnection_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServerGroupsv2PrivateEndpointConnection_STATUS, ServerGroupsv2PrivateEndpointConnection_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServerGroupsv2PrivateEndpointConnection_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServerGroupsv2PrivateEndpointConnection_STATUS tests if a specific instance of ServerGroupsv2PrivateEndpointConnection_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServerGroupsv2PrivateEndpointConnection_STATUS(subject ServerGroupsv2PrivateEndpointConnection_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServerGroupsv2PrivateEndpointConnection_STATUS
+		err := copied.AssignProperties_To_ServerGroupsv2PrivateEndpointConnection_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServerGroupsv2PrivateEndpointConnection_STATUS
-	err := copied.AssignProperties_To_ServerGroupsv2PrivateEndpointConnection_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServerGroupsv2PrivateEndpointConnection_STATUS
+		err = actual.AssignProperties_From_ServerGroupsv2PrivateEndpointConnection_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServerGroupsv2PrivateEndpointConnection_STATUS
-	err = actual.AssignProperties_From_ServerGroupsv2PrivateEndpointConnection_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServerGroupsv2PrivateEndpointConnection_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -684,29 +574,23 @@ func Test_ServerGroupsv2PrivateEndpointConnection_STATUS_WhenSerializedToJson_De
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServerGroupsv2PrivateEndpointConnection_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServerGroupsv2PrivateEndpointConnection_STATUS, ServerGroupsv2PrivateEndpointConnection_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServerGroupsv2PrivateEndpointConnection_STATUS)
 }
 
 // RunJSONSerializationTestForServerGroupsv2PrivateEndpointConnection_STATUS runs a test to see if a specific instance of ServerGroupsv2PrivateEndpointConnection_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForServerGroupsv2PrivateEndpointConnection_STATUS(subject ServerGroupsv2PrivateEndpointConnection_STATUS) string {
+func RunJSONSerializationTestForServerGroupsv2PrivateEndpointConnection_STATUS(t *rapid.T) {
+	subject := ServerGroupsv2PrivateEndpointConnection_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServerGroupsv2PrivateEndpointConnection_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -715,58 +599,44 @@ func RunJSONSerializationTestForServerGroupsv2PrivateEndpointConnection_STATUS(s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServerGroupsv2PrivateEndpointConnection_STATUS instances for property testing - lazily instantiated by
 // ServerGroupsv2PrivateEndpointConnection_STATUSGenerator()
-var serverGroupsv2PrivateEndpointConnection_STATUSGenerator gopter.Gen
+var serverGroupsv2PrivateEndpointConnection_STATUSGenerator *rapid.Generator[ServerGroupsv2PrivateEndpointConnection_STATUS]
 
 // ServerGroupsv2PrivateEndpointConnection_STATUSGenerator returns a generator of ServerGroupsv2PrivateEndpointConnection_STATUS instances for property testing.
-// We first initialize serverGroupsv2PrivateEndpointConnection_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServerGroupsv2PrivateEndpointConnection_STATUSGenerator() gopter.Gen {
+func ServerGroupsv2PrivateEndpointConnection_STATUSGenerator() *rapid.Generator[ServerGroupsv2PrivateEndpointConnection_STATUS] {
 	if serverGroupsv2PrivateEndpointConnection_STATUSGenerator != nil {
 		return serverGroupsv2PrivateEndpointConnection_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerGroupsv2PrivateEndpointConnection_STATUS(generators)
-	serverGroupsv2PrivateEndpointConnection_STATUSGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2PrivateEndpointConnection_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	groupIds := rapid.SliceOf(rapid.String())
+	privateEndpoint := rapid.Ptr(PrivateEndpoint_STATUSGenerator(), true)
+	privateLinkServiceConnectionState := rapid.Ptr(PrivateLinkServiceConnectionState_STATUSGenerator(), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]PrivateEndpointConnectionProvisioningState_STATUS{PrivateEndpointConnectionProvisioningState_STATUS_Creating, PrivateEndpointConnectionProvisioningState_STATUS_Deleting, PrivateEndpointConnectionProvisioningState_STATUS_Failed, PrivateEndpointConnectionProvisioningState_STATUS_Succeeded}), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerGroupsv2PrivateEndpointConnection_STATUS(generators)
-	AddRelatedPropertyGeneratorsForServerGroupsv2PrivateEndpointConnection_STATUS(generators)
-	serverGroupsv2PrivateEndpointConnection_STATUSGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2PrivateEndpointConnection_STATUS{}), generators)
+	serverGroupsv2PrivateEndpointConnection_STATUSGenerator = rapid.Custom(func(t *rapid.T) ServerGroupsv2PrivateEndpointConnection_STATUS {
+		var result ServerGroupsv2PrivateEndpointConnection_STATUS
+		result.GroupIds = groupIds.Draw(t, "GroupIds")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.PrivateEndpoint = privateEndpoint.Draw(t, "PrivateEndpoint")
+		result.PrivateLinkServiceConnectionState = privateLinkServiceConnectionState.Draw(t, "PrivateLinkServiceConnectionState")
+		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return serverGroupsv2PrivateEndpointConnection_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForServerGroupsv2PrivateEndpointConnection_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServerGroupsv2PrivateEndpointConnection_STATUS(gens map[string]gopter.Gen) {
-	gens["GroupIds"] = gen.SliceOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		PrivateEndpointConnectionProvisioningState_STATUS_Creating,
-		PrivateEndpointConnectionProvisioningState_STATUS_Deleting,
-		PrivateEndpointConnectionProvisioningState_STATUS_Failed,
-		PrivateEndpointConnectionProvisioningState_STATUS_Succeeded))
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForServerGroupsv2PrivateEndpointConnection_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServerGroupsv2PrivateEndpointConnection_STATUS(gens map[string]gopter.Gen) {
-	gens["PrivateEndpoint"] = gen.PtrOf(PrivateEndpoint_STATUSGenerator())
-	gens["PrivateLinkServiceConnectionState"] = gen.PtrOf(PrivateLinkServiceConnectionState_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
-}
-
+// Test_ServerGroupsv2PrivateEndpointConnection_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServerGroupsv2PrivateEndpointConnection_Spec can be assigned to storage and back losslessly
 func Test_ServerGroupsv2PrivateEndpointConnection_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -774,44 +644,34 @@ func Test_ServerGroupsv2PrivateEndpointConnection_Spec_WhenPropertiesConverted_R
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServerGroupsv2PrivateEndpointConnection_Spec to ServerGroupsv2PrivateEndpointConnection_Spec via AssignProperties_To_ServerGroupsv2PrivateEndpointConnection_Spec & AssignProperties_From_ServerGroupsv2PrivateEndpointConnection_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServerGroupsv2PrivateEndpointConnection_Spec, ServerGroupsv2PrivateEndpointConnection_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServerGroupsv2PrivateEndpointConnection_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServerGroupsv2PrivateEndpointConnection_Spec tests if a specific instance of ServerGroupsv2PrivateEndpointConnection_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServerGroupsv2PrivateEndpointConnection_Spec(subject ServerGroupsv2PrivateEndpointConnection_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServerGroupsv2PrivateEndpointConnection_Spec
+		err := copied.AssignProperties_To_ServerGroupsv2PrivateEndpointConnection_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServerGroupsv2PrivateEndpointConnection_Spec
-	err := copied.AssignProperties_To_ServerGroupsv2PrivateEndpointConnection_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServerGroupsv2PrivateEndpointConnection_Spec
+		err = actual.AssignProperties_From_ServerGroupsv2PrivateEndpointConnection_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServerGroupsv2PrivateEndpointConnection_Spec
-	err = actual.AssignProperties_From_ServerGroupsv2PrivateEndpointConnection_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServerGroupsv2PrivateEndpointConnection_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -821,29 +681,23 @@ func Test_ServerGroupsv2PrivateEndpointConnection_Spec_WhenSerializedToJson_Dese
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServerGroupsv2PrivateEndpointConnection_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServerGroupsv2PrivateEndpointConnection_Spec, ServerGroupsv2PrivateEndpointConnection_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServerGroupsv2PrivateEndpointConnection_Spec)
 }
 
 // RunJSONSerializationTestForServerGroupsv2PrivateEndpointConnection_Spec runs a test to see if a specific instance of ServerGroupsv2PrivateEndpointConnection_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServerGroupsv2PrivateEndpointConnection_Spec(subject ServerGroupsv2PrivateEndpointConnection_Spec) string {
+func RunJSONSerializationTestForServerGroupsv2PrivateEndpointConnection_Spec(t *rapid.T) {
+	subject := ServerGroupsv2PrivateEndpointConnection_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServerGroupsv2PrivateEndpointConnection_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -852,45 +706,31 @@ func RunJSONSerializationTestForServerGroupsv2PrivateEndpointConnection_Spec(sub
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServerGroupsv2PrivateEndpointConnection_Spec instances for property testing - lazily instantiated by
 // ServerGroupsv2PrivateEndpointConnection_SpecGenerator()
-var serverGroupsv2PrivateEndpointConnection_SpecGenerator gopter.Gen
+var serverGroupsv2PrivateEndpointConnection_SpecGenerator *rapid.Generator[ServerGroupsv2PrivateEndpointConnection_Spec]
 
 // ServerGroupsv2PrivateEndpointConnection_SpecGenerator returns a generator of ServerGroupsv2PrivateEndpointConnection_Spec instances for property testing.
-// We first initialize serverGroupsv2PrivateEndpointConnection_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServerGroupsv2PrivateEndpointConnection_SpecGenerator() gopter.Gen {
+func ServerGroupsv2PrivateEndpointConnection_SpecGenerator() *rapid.Generator[ServerGroupsv2PrivateEndpointConnection_Spec] {
 	if serverGroupsv2PrivateEndpointConnection_SpecGenerator != nil {
 		return serverGroupsv2PrivateEndpointConnection_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerGroupsv2PrivateEndpointConnection_Spec(generators)
-	serverGroupsv2PrivateEndpointConnection_SpecGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2PrivateEndpointConnection_Spec{}), generators)
+	azureName := rapid.String()
+	operatorSpec := rapid.Ptr(ServerGroupsv2PrivateEndpointConnectionOperatorSpecGenerator(), true)
+	privateLinkServiceConnectionState := rapid.Ptr(PrivateLinkServiceConnectionStateGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerGroupsv2PrivateEndpointConnection_Spec(generators)
-	AddRelatedPropertyGeneratorsForServerGroupsv2PrivateEndpointConnection_Spec(generators)
-	serverGroupsv2PrivateEndpointConnection_SpecGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2PrivateEndpointConnection_Spec{}), generators)
+	serverGroupsv2PrivateEndpointConnection_SpecGenerator = rapid.Custom(func(t *rapid.T) ServerGroupsv2PrivateEndpointConnection_Spec {
+		var result ServerGroupsv2PrivateEndpointConnection_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.PrivateLinkServiceConnectionState = privateLinkServiceConnectionState.Draw(t, "PrivateLinkServiceConnectionState")
+		return result
+	})
 
 	return serverGroupsv2PrivateEndpointConnection_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServerGroupsv2PrivateEndpointConnection_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServerGroupsv2PrivateEndpointConnection_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForServerGroupsv2PrivateEndpointConnection_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServerGroupsv2PrivateEndpointConnection_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(ServerGroupsv2PrivateEndpointConnectionOperatorSpecGenerator())
-	gens["PrivateLinkServiceConnectionState"] = gen.PtrOf(PrivateLinkServiceConnectionStateGenerator())
 }

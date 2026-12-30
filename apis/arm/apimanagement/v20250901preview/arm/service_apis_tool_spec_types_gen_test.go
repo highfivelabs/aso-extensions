@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ServiceApisTool_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceApisTool_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceApisTool_Spec, ServiceApisTool_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceApisTool_Spec)
 }
 
 // RunJSONSerializationTestForServiceApisTool_Spec runs a test to see if a specific instance of ServiceApisTool_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceApisTool_Spec(subject ServiceApisTool_Spec) string {
+func RunJSONSerializationTestForServiceApisTool_Spec(t *rapid.T) {
+	subject := ServiceApisTool_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceApisTool_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,46 +45,31 @@ func RunJSONSerializationTestForServiceApisTool_Spec(subject ServiceApisTool_Spe
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceApisTool_Spec instances for property testing - lazily instantiated by
 // ServiceApisTool_SpecGenerator()
-var serviceApisTool_SpecGenerator gopter.Gen
+var serviceApisTool_SpecGenerator *rapid.Generator[ServiceApisTool_Spec]
 
 // ServiceApisTool_SpecGenerator returns a generator of ServiceApisTool_Spec instances for property testing.
-// We first initialize serviceApisTool_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServiceApisTool_SpecGenerator() gopter.Gen {
+func ServiceApisTool_SpecGenerator() *rapid.Generator[ServiceApisTool_Spec] {
 	if serviceApisTool_SpecGenerator != nil {
 		return serviceApisTool_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceApisTool_Spec(generators)
-	serviceApisTool_SpecGenerator = gen.Struct(reflect.TypeOf(ServiceApisTool_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(ToolContractPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceApisTool_Spec(generators)
-	AddRelatedPropertyGeneratorsForServiceApisTool_Spec(generators)
-	serviceApisTool_SpecGenerator = gen.Struct(reflect.TypeOf(ServiceApisTool_Spec{}), generators)
+	serviceApisTool_SpecGenerator = rapid.Custom(func(t *rapid.T) ServiceApisTool_Spec {
+		var result ServiceApisTool_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return serviceApisTool_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServiceApisTool_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServiceApisTool_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForServiceApisTool_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServiceApisTool_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(ToolContractPropertiesGenerator())
 }
 
 func Test_ToolContractProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -104,29 +79,23 @@ func Test_ToolContractProperties_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ToolContractProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForToolContractProperties, ToolContractPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForToolContractProperties)
 }
 
 // RunJSONSerializationTestForToolContractProperties runs a test to see if a specific instance of ToolContractProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForToolContractProperties(subject ToolContractProperties) string {
+func RunJSONSerializationTestForToolContractProperties(t *rapid.T) {
+	subject := ToolContractPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ToolContractProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -135,32 +104,29 @@ func RunJSONSerializationTestForToolContractProperties(subject ToolContractPrope
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ToolContractProperties instances for property testing - lazily instantiated by
 // ToolContractPropertiesGenerator()
-var toolContractPropertiesGenerator gopter.Gen
+var toolContractPropertiesGenerator *rapid.Generator[ToolContractProperties]
 
 // ToolContractPropertiesGenerator returns a generator of ToolContractProperties instances for property testing.
-func ToolContractPropertiesGenerator() gopter.Gen {
+func ToolContractPropertiesGenerator() *rapid.Generator[ToolContractProperties] {
 	if toolContractPropertiesGenerator != nil {
 		return toolContractPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForToolContractProperties(generators)
-	toolContractPropertiesGenerator = gen.Struct(reflect.TypeOf(ToolContractProperties{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	toolContractPropertiesGenerator = rapid.Custom(func(t *rapid.T) ToolContractProperties {
+		var result ToolContractProperties
+		result.Description = ptrString.Draw(t, "Description")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.OperationId = ptrString.Draw(t, "OperationId")
+		return result
+	})
 
 	return toolContractPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForToolContractProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForToolContractProperties(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["DisplayName"] = gen.PtrOf(gen.AlphaString())
-	gens["OperationId"] = gen.PtrOf(gen.AlphaString())
 }

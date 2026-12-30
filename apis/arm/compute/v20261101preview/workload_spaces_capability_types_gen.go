@@ -256,14 +256,9 @@ type WorkloadSpacesCapability_Spec struct {
 	// doesn't have to be.
 	AzureName string `json:"azureName,omitempty"`
 
-	// Kind: Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g.
-	// ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this
-	// value.
-	Kind *CapabilityKind `json:"kind,omitempty"`
-
 	// +kubebuilder:validation:Required
-	// Location: The geo-location where the resource lives
-	Location *string `json:"location,omitempty"`
+	// Kind: The capability to enable, fixed when the capability is created.
+	Kind *CapabilityKind `json:"kind,omitempty"`
 
 	// OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
 	// passed directly to Azure
@@ -275,11 +270,9 @@ type WorkloadSpacesCapability_Spec struct {
 	// reference to a compute.azure.hfl.dev/WorkloadSpace resource
 	Owner *genruntime.KnownResourceReference `group:"compute.azure.hfl.dev" json:"owner,omitempty" kind:"WorkloadSpace"`
 
+	// +kubebuilder:validation:Required
 	// Properties: The resource-specific properties for this resource.
 	Properties *CapabilityProperties `json:"properties,omitempty"`
-
-	// Tags: Resource tags.
-	Tags map[string]string `json:"tags,omitempty"`
 }
 
 var _ genruntime.ARMTransformer = &WorkloadSpacesCapability_Spec{}
@@ -299,12 +292,6 @@ func (capability *WorkloadSpacesCapability_Spec) ConvertToARM(resolved genruntim
 		result.Kind = &kind
 	}
 
-	// Set property "Location":
-	if capability.Location != nil {
-		location := *capability.Location
-		result.Location = &location
-	}
-
 	// Set property "Name":
 	result.Name = resolved.Name
 
@@ -316,14 +303,6 @@ func (capability *WorkloadSpacesCapability_Spec) ConvertToARM(resolved genruntim
 		}
 		properties := *properties_ARM.(*arm.CapabilityProperties)
 		result.Properties = &properties
-	}
-
-	// Set property "Tags":
-	if capability.Tags != nil {
-		result.Tags = make(map[string]string, len(capability.Tags))
-		for key, value := range capability.Tags {
-			result.Tags[key] = value
-		}
 	}
 	return result, nil
 }
@@ -351,12 +330,6 @@ func (capability *WorkloadSpacesCapability_Spec) PopulateFromARM(owner genruntim
 		capability.Kind = &kind
 	}
 
-	// Set property "Location":
-	if typedInput.Location != nil {
-		location := *typedInput.Location
-		capability.Location = &location
-	}
-
 	// no assignment for property "OperatorSpec"
 
 	// Set property "Owner":
@@ -374,14 +347,6 @@ func (capability *WorkloadSpacesCapability_Spec) PopulateFromARM(owner genruntim
 		}
 		properties := properties1
 		capability.Properties = &properties
-	}
-
-	// Set property "Tags":
-	if typedInput.Tags != nil {
-		capability.Tags = make(map[string]string, len(typedInput.Tags))
-		for key, value := range typedInput.Tags {
-			capability.Tags[key] = value
-		}
 	}
 
 	// No error
@@ -453,9 +418,6 @@ func (capability *WorkloadSpacesCapability_Spec) AssignProperties_From_WorkloadS
 		capability.Kind = nil
 	}
 
-	// Location
-	capability.Location = genruntime.ClonePointerToString(source.Location)
-
 	// OperatorSpec
 	if source.OperatorSpec != nil {
 		var operatorSpec WorkloadSpacesCapabilityOperatorSpec
@@ -488,9 +450,6 @@ func (capability *WorkloadSpacesCapability_Spec) AssignProperties_From_WorkloadS
 		capability.Properties = nil
 	}
 
-	// Tags
-	capability.Tags = genruntime.CloneMapOfStringToString(source.Tags)
-
 	// No error
 	return nil
 }
@@ -510,9 +469,6 @@ func (capability *WorkloadSpacesCapability_Spec) AssignProperties_To_WorkloadSpa
 	} else {
 		destination.Kind = nil
 	}
-
-	// Location
-	destination.Location = genruntime.ClonePointerToString(capability.Location)
 
 	// OperatorSpec
 	if capability.OperatorSpec != nil {
@@ -549,9 +505,6 @@ func (capability *WorkloadSpacesCapability_Spec) AssignProperties_To_WorkloadSpa
 		destination.Properties = nil
 	}
 
-	// Tags
-	destination.Tags = genruntime.CloneMapOfStringToString(capability.Tags)
-
 	// Update the property bag
 	if len(propertyBag) > 0 {
 		destination.PropertyBag = propertyBag
@@ -574,9 +527,6 @@ func (capability *WorkloadSpacesCapability_Spec) Initialize_From_WorkloadSpacesC
 		capability.Kind = nil
 	}
 
-	// Location
-	capability.Location = genruntime.ClonePointerToString(source.Location)
-
 	// Properties
 	if source.Properties != nil {
 		var property CapabilityProperties
@@ -588,9 +538,6 @@ func (capability *WorkloadSpacesCapability_Spec) Initialize_From_WorkloadSpacesC
 	} else {
 		capability.Properties = nil
 	}
-
-	// Tags
-	capability.Tags = genruntime.CloneMapOfStringToString(source.Tags)
 
 	// No error
 	return nil
@@ -614,13 +561,8 @@ type WorkloadSpacesCapability_STATUS struct {
 	// "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
 	Id *string `json:"id,omitempty"`
 
-	// Kind: Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g.
-	// ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this
-	// value.
+	// Kind: The capability to enable, fixed when the capability is created.
 	Kind *CapabilityKind_STATUS `json:"kind,omitempty"`
-
-	// Location: The geo-location where the resource lives
-	Location *string `json:"location,omitempty"`
 
 	// Name: The name of the resource
 	Name *string `json:"name,omitempty"`
@@ -630,9 +572,6 @@ type WorkloadSpacesCapability_STATUS struct {
 
 	// SystemData: Azure Resource Manager metadata containing createdBy and modifiedBy information.
 	SystemData *SystemData_STATUS `json:"systemData,omitempty"`
-
-	// Tags: Resource tags.
-	Tags map[string]string `json:"tags,omitempty"`
 
 	// Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 	Type *string `json:"type,omitempty"`
@@ -718,12 +657,6 @@ func (capability *WorkloadSpacesCapability_STATUS) PopulateFromARM(owner genrunt
 		capability.Kind = &kind
 	}
 
-	// Set property "Location":
-	if typedInput.Location != nil {
-		location := *typedInput.Location
-		capability.Location = &location
-	}
-
 	// Set property "Name":
 	if typedInput.Name != nil {
 		name := *typedInput.Name
@@ -750,14 +683,6 @@ func (capability *WorkloadSpacesCapability_STATUS) PopulateFromARM(owner genrunt
 		}
 		systemData := systemData1
 		capability.SystemData = &systemData
-	}
-
-	// Set property "Tags":
-	if typedInput.Tags != nil {
-		capability.Tags = make(map[string]string, len(typedInput.Tags))
-		for key, value := range typedInput.Tags {
-			capability.Tags[key] = value
-		}
 	}
 
 	// Set property "Type":
@@ -788,9 +713,6 @@ func (capability *WorkloadSpacesCapability_STATUS) AssignProperties_From_Workloa
 		capability.Kind = nil
 	}
 
-	// Location
-	capability.Location = genruntime.ClonePointerToString(source.Location)
-
 	// Name
 	capability.Name = genruntime.ClonePointerToString(source.Name)
 
@@ -818,9 +740,6 @@ func (capability *WorkloadSpacesCapability_STATUS) AssignProperties_From_Workloa
 		capability.SystemData = nil
 	}
 
-	// Tags
-	capability.Tags = genruntime.CloneMapOfStringToString(source.Tags)
-
 	// Type
 	capability.Type = genruntime.ClonePointerToString(source.Type)
 
@@ -846,9 +765,6 @@ func (capability *WorkloadSpacesCapability_STATUS) AssignProperties_To_WorkloadS
 	} else {
 		destination.Kind = nil
 	}
-
-	// Location
-	destination.Location = genruntime.ClonePointerToString(capability.Location)
 
 	// Name
 	destination.Name = genruntime.ClonePointerToString(capability.Name)
@@ -877,9 +793,6 @@ func (capability *WorkloadSpacesCapability_STATUS) AssignProperties_To_WorkloadS
 		destination.SystemData = nil
 	}
 
-	// Tags
-	destination.Tags = genruntime.CloneMapOfStringToString(capability.Tags)
-
 	// Type
 	destination.Type = genruntime.ClonePointerToString(capability.Type)
 
@@ -895,31 +808,42 @@ func (capability *WorkloadSpacesCapability_STATUS) AssignProperties_To_WorkloadS
 }
 
 // The capability enabled for a workload space.
-// +kubebuilder:validation:Enum={"AgentSandbox"}
+// +kubebuilder:validation:Enum={"AgentSandbox","PodSnapshotRestore"}
 type CapabilityKind string
 
-const CapabilityKind_AgentSandbox = CapabilityKind("AgentSandbox")
+const (
+	CapabilityKind_AgentSandbox       = CapabilityKind("AgentSandbox")
+	CapabilityKind_PodSnapshotRestore = CapabilityKind("PodSnapshotRestore")
+)
 
 // Mapping from string to CapabilityKind
 var capabilityKind_Values = map[string]CapabilityKind{
-	"agentsandbox": CapabilityKind_AgentSandbox,
+	"agentsandbox":       CapabilityKind_AgentSandbox,
+	"podsnapshotrestore": CapabilityKind_PodSnapshotRestore,
 }
 
 // The capability enabled for a workload space.
 type CapabilityKind_STATUS string
 
-const CapabilityKind_STATUS_AgentSandbox = CapabilityKind_STATUS("AgentSandbox")
+const (
+	CapabilityKind_STATUS_AgentSandbox       = CapabilityKind_STATUS("AgentSandbox")
+	CapabilityKind_STATUS_PodSnapshotRestore = CapabilityKind_STATUS("PodSnapshotRestore")
+)
 
 // Mapping from string to CapabilityKind_STATUS
 var capabilityKind_STATUS_Values = map[string]CapabilityKind_STATUS{
-	"agentsandbox": CapabilityKind_STATUS_AgentSandbox,
+	"agentsandbox":       CapabilityKind_STATUS_AgentSandbox,
+	"podsnapshotrestore": CapabilityKind_STATUS_PodSnapshotRestore,
 }
 
 // Properties of a capability enabled for a workload space.
 type CapabilityProperties struct {
-	// +kubebuilder:validation:Required
+	// Settings: Capability-specific configuration entries. AKS core capabilities require this collection to be empty or
+	// omitted.
+	Settings []CapabilitySetting `json:"settings,omitempty"`
+
 	// VersionPolicy: The version selection policy for the capability.
-	VersionPolicy *VersionPolicy `json:"versionPolicy,omitempty"`
+	VersionPolicy *CapabilityProperties_VersionPolicy `json:"versionPolicy,omitempty"`
 }
 
 var _ genruntime.ARMTransformer = &CapabilityProperties{}
@@ -931,11 +855,20 @@ func (properties *CapabilityProperties) ConvertToARM(resolved genruntime.Convert
 	}
 	result := &arm.CapabilityProperties{}
 
+	// Set property "Settings":
+	for _, item := range properties.Settings {
+		item_ARM, err := item.ConvertToARM(resolved)
+		if err != nil {
+			return nil, err
+		}
+		result.Settings = append(result.Settings, *item_ARM.(*arm.CapabilitySetting))
+	}
+
 	// Set property "VersionPolicy":
 	if properties.VersionPolicy != nil {
 		var temp string
 		temp = string(*properties.VersionPolicy)
-		versionPolicy := arm.VersionPolicy(temp)
+		versionPolicy := arm.CapabilityProperties_VersionPolicy(temp)
 		result.VersionPolicy = &versionPolicy
 	}
 	return result, nil
@@ -953,11 +886,21 @@ func (properties *CapabilityProperties) PopulateFromARM(owner genruntime.Arbitra
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.CapabilityProperties, got %T", armInput)
 	}
 
+	// Set property "Settings":
+	for _, item := range typedInput.Settings {
+		var item1 CapabilitySetting
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		properties.Settings = append(properties.Settings, item1)
+	}
+
 	// Set property "VersionPolicy":
 	if typedInput.VersionPolicy != nil {
 		var temp string
 		temp = string(*typedInput.VersionPolicy)
-		versionPolicy := VersionPolicy(temp)
+		versionPolicy := CapabilityProperties_VersionPolicy(temp)
 		properties.VersionPolicy = &versionPolicy
 	}
 
@@ -968,10 +911,26 @@ func (properties *CapabilityProperties) PopulateFromARM(owner genruntime.Arbitra
 // AssignProperties_From_CapabilityProperties populates our CapabilityProperties from the provided source CapabilityProperties
 func (properties *CapabilityProperties) AssignProperties_From_CapabilityProperties(source *storage.CapabilityProperties) error {
 
+	// Settings
+	if source.Settings != nil {
+		settingList := make([]CapabilitySetting, len(source.Settings))
+		for settingIndex, settingItem := range source.Settings {
+			var setting CapabilitySetting
+			err := setting.AssignProperties_From_CapabilitySetting(&settingItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_CapabilitySetting() to populate field Settings")
+			}
+			settingList[settingIndex] = setting
+		}
+		properties.Settings = settingList
+	} else {
+		properties.Settings = nil
+	}
+
 	// VersionPolicy
 	if source.VersionPolicy != nil {
 		versionPolicy := *source.VersionPolicy
-		versionPolicyTemp := genruntime.ToEnum(versionPolicy, versionPolicy_Values)
+		versionPolicyTemp := genruntime.ToEnum(versionPolicy, capabilityProperties_VersionPolicy_Values)
 		properties.VersionPolicy = &versionPolicyTemp
 	} else {
 		properties.VersionPolicy = nil
@@ -985,6 +944,22 @@ func (properties *CapabilityProperties) AssignProperties_From_CapabilityProperti
 func (properties *CapabilityProperties) AssignProperties_To_CapabilityProperties(destination *storage.CapabilityProperties) error {
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
+
+	// Settings
+	if properties.Settings != nil {
+		settingList := make([]storage.CapabilitySetting, len(properties.Settings))
+		for settingIndex, settingItem := range properties.Settings {
+			var setting storage.CapabilitySetting
+			err := settingItem.AssignProperties_To_CapabilitySetting(&setting)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_CapabilitySetting() to populate field Settings")
+			}
+			settingList[settingIndex] = setting
+		}
+		destination.Settings = settingList
+	} else {
+		destination.Settings = nil
+	}
 
 	// VersionPolicy
 	if properties.VersionPolicy != nil {
@@ -1008,9 +983,25 @@ func (properties *CapabilityProperties) AssignProperties_To_CapabilityProperties
 // Initialize_From_CapabilityProperties_STATUS populates our CapabilityProperties from the provided source CapabilityProperties_STATUS
 func (properties *CapabilityProperties) Initialize_From_CapabilityProperties_STATUS(source *CapabilityProperties_STATUS) error {
 
+	// Settings
+	if source.Settings != nil {
+		settingList := make([]CapabilitySetting, len(source.Settings))
+		for settingIndex, settingItem := range source.Settings {
+			var setting CapabilitySetting
+			err := setting.Initialize_From_CapabilitySetting_STATUS(&settingItem)
+			if err != nil {
+				return eris.Wrap(err, "calling Initialize_From_CapabilitySetting_STATUS() to populate field Settings")
+			}
+			settingList[settingIndex] = setting
+		}
+		properties.Settings = settingList
+	} else {
+		properties.Settings = nil
+	}
+
 	// VersionPolicy
 	if source.VersionPolicy != nil {
-		versionPolicy := genruntime.ToEnum(string(*source.VersionPolicy), versionPolicy_Values)
+		versionPolicy := genruntime.ToEnum(string(*source.VersionPolicy), capabilityProperties_VersionPolicy_Values)
 		properties.VersionPolicy = &versionPolicy
 	} else {
 		properties.VersionPolicy = nil
@@ -1022,14 +1013,21 @@ func (properties *CapabilityProperties) Initialize_From_CapabilityProperties_STA
 
 // Properties of a capability enabled for a workload space.
 type CapabilityProperties_STATUS struct {
-	// EffectiveVersion: The effective capability version selected by the service.
-	EffectiveVersion *string `json:"effectiveVersion,omitempty"`
+	// Message: Actionable detail when the capability is not ready.
+	Message *string `json:"message,omitempty"`
 
 	// ProvisioningState: The provisioning state of the capability.
 	ProvisioningState *ProvisioningState_STATUS `json:"provisioningState,omitempty"`
 
+	// Settings: Capability-specific configuration entries. AKS core capabilities require this collection to be empty or
+	// omitted.
+	Settings []CapabilitySetting_STATUS `json:"settings,omitempty"`
+
+	// State: Capability readiness, independent of the most recent write operation.
+	State *CapabilityState_STATUS `json:"state,omitempty"`
+
 	// VersionPolicy: The version selection policy for the capability.
-	VersionPolicy *VersionPolicy_STATUS `json:"versionPolicy,omitempty"`
+	VersionPolicy *CapabilityProperties_VersionPolicy_STATUS `json:"versionPolicy,omitempty"`
 }
 
 var _ genruntime.FromARMConverter = &CapabilityProperties_STATUS{}
@@ -1046,10 +1044,10 @@ func (properties *CapabilityProperties_STATUS) PopulateFromARM(owner genruntime.
 		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.CapabilityProperties_STATUS, got %T", armInput)
 	}
 
-	// Set property "EffectiveVersion":
-	if typedInput.EffectiveVersion != nil {
-		effectiveVersion := *typedInput.EffectiveVersion
-		properties.EffectiveVersion = &effectiveVersion
+	// Set property "Message":
+	if typedInput.Message != nil {
+		message := *typedInput.Message
+		properties.Message = &message
 	}
 
 	// Set property "ProvisioningState":
@@ -1060,11 +1058,29 @@ func (properties *CapabilityProperties_STATUS) PopulateFromARM(owner genruntime.
 		properties.ProvisioningState = &provisioningState
 	}
 
+	// Set property "Settings":
+	for _, item := range typedInput.Settings {
+		var item1 CapabilitySetting_STATUS
+		err := item1.PopulateFromARM(owner, item)
+		if err != nil {
+			return err
+		}
+		properties.Settings = append(properties.Settings, item1)
+	}
+
+	// Set property "State":
+	if typedInput.State != nil {
+		var temp string
+		temp = string(*typedInput.State)
+		state := CapabilityState_STATUS(temp)
+		properties.State = &state
+	}
+
 	// Set property "VersionPolicy":
 	if typedInput.VersionPolicy != nil {
 		var temp string
 		temp = string(*typedInput.VersionPolicy)
-		versionPolicy := VersionPolicy_STATUS(temp)
+		versionPolicy := CapabilityProperties_VersionPolicy_STATUS(temp)
 		properties.VersionPolicy = &versionPolicy
 	}
 
@@ -1075,8 +1091,8 @@ func (properties *CapabilityProperties_STATUS) PopulateFromARM(owner genruntime.
 // AssignProperties_From_CapabilityProperties_STATUS populates our CapabilityProperties_STATUS from the provided source CapabilityProperties_STATUS
 func (properties *CapabilityProperties_STATUS) AssignProperties_From_CapabilityProperties_STATUS(source *storage.CapabilityProperties_STATUS) error {
 
-	// EffectiveVersion
-	properties.EffectiveVersion = genruntime.ClonePointerToString(source.EffectiveVersion)
+	// Message
+	properties.Message = genruntime.ClonePointerToString(source.Message)
 
 	// ProvisioningState
 	if source.ProvisioningState != nil {
@@ -1087,10 +1103,35 @@ func (properties *CapabilityProperties_STATUS) AssignProperties_From_CapabilityP
 		properties.ProvisioningState = nil
 	}
 
+	// Settings
+	if source.Settings != nil {
+		settingList := make([]CapabilitySetting_STATUS, len(source.Settings))
+		for settingIndex, settingItem := range source.Settings {
+			var setting CapabilitySetting_STATUS
+			err := setting.AssignProperties_From_CapabilitySetting_STATUS(&settingItem)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_From_CapabilitySetting_STATUS() to populate field Settings")
+			}
+			settingList[settingIndex] = setting
+		}
+		properties.Settings = settingList
+	} else {
+		properties.Settings = nil
+	}
+
+	// State
+	if source.State != nil {
+		state := *source.State
+		stateTemp := genruntime.ToEnum(state, capabilityState_STATUS_Values)
+		properties.State = &stateTemp
+	} else {
+		properties.State = nil
+	}
+
 	// VersionPolicy
 	if source.VersionPolicy != nil {
 		versionPolicy := *source.VersionPolicy
-		versionPolicyTemp := genruntime.ToEnum(versionPolicy, versionPolicy_STATUS_Values)
+		versionPolicyTemp := genruntime.ToEnum(versionPolicy, capabilityProperties_VersionPolicy_STATUS_Values)
 		properties.VersionPolicy = &versionPolicyTemp
 	} else {
 		properties.VersionPolicy = nil
@@ -1105,8 +1146,8 @@ func (properties *CapabilityProperties_STATUS) AssignProperties_To_CapabilityPro
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
 
-	// EffectiveVersion
-	destination.EffectiveVersion = genruntime.ClonePointerToString(properties.EffectiveVersion)
+	// Message
+	destination.Message = genruntime.ClonePointerToString(properties.Message)
 
 	// ProvisioningState
 	if properties.ProvisioningState != nil {
@@ -1114,6 +1155,30 @@ func (properties *CapabilityProperties_STATUS) AssignProperties_To_CapabilityPro
 		destination.ProvisioningState = &provisioningState
 	} else {
 		destination.ProvisioningState = nil
+	}
+
+	// Settings
+	if properties.Settings != nil {
+		settingList := make([]storage.CapabilitySetting_STATUS, len(properties.Settings))
+		for settingIndex, settingItem := range properties.Settings {
+			var setting storage.CapabilitySetting_STATUS
+			err := settingItem.AssignProperties_To_CapabilitySetting_STATUS(&setting)
+			if err != nil {
+				return eris.Wrap(err, "calling AssignProperties_To_CapabilitySetting_STATUS() to populate field Settings")
+			}
+			settingList[settingIndex] = setting
+		}
+		destination.Settings = settingList
+	} else {
+		destination.Settings = nil
+	}
+
+	// State
+	if properties.State != nil {
+		state := string(*properties.State)
+		destination.State = &state
+	} else {
+		destination.State = nil
 	}
 
 	// VersionPolicy
@@ -1231,25 +1296,223 @@ func (operator *WorkloadSpacesCapabilityOperatorSpec) AssignProperties_To_Worklo
 	return nil
 }
 
-// The version selection policy for a capability.
 // +kubebuilder:validation:Enum={"ServiceManaged"}
-type VersionPolicy string
+type CapabilityProperties_VersionPolicy string
 
-const VersionPolicy_ServiceManaged = VersionPolicy("ServiceManaged")
+const CapabilityProperties_VersionPolicy_ServiceManaged = CapabilityProperties_VersionPolicy("ServiceManaged")
 
-// Mapping from string to VersionPolicy
-var versionPolicy_Values = map[string]VersionPolicy{
-	"servicemanaged": VersionPolicy_ServiceManaged,
+// Mapping from string to CapabilityProperties_VersionPolicy
+var capabilityProperties_VersionPolicy_Values = map[string]CapabilityProperties_VersionPolicy{
+	"servicemanaged": CapabilityProperties_VersionPolicy_ServiceManaged,
 }
 
-// The version selection policy for a capability.
-type VersionPolicy_STATUS string
+type CapabilityProperties_VersionPolicy_STATUS string
 
-const VersionPolicy_STATUS_ServiceManaged = VersionPolicy_STATUS("ServiceManaged")
+const CapabilityProperties_VersionPolicy_STATUS_ServiceManaged = CapabilityProperties_VersionPolicy_STATUS("ServiceManaged")
 
-// Mapping from string to VersionPolicy_STATUS
-var versionPolicy_STATUS_Values = map[string]VersionPolicy_STATUS{
-	"servicemanaged": VersionPolicy_STATUS_ServiceManaged,
+// Mapping from string to CapabilityProperties_VersionPolicy_STATUS
+var capabilityProperties_VersionPolicy_STATUS_Values = map[string]CapabilityProperties_VersionPolicy_STATUS{
+	"servicemanaged": CapabilityProperties_VersionPolicy_STATUS_ServiceManaged,
+}
+
+// A named capability-specific configuration value.
+type CapabilitySetting struct {
+	// +kubebuilder:validation:Required
+	// Name: The name of the capability-specific setting.
+	Name *string `json:"name,omitempty"`
+
+	// +kubebuilder:validation:Required
+	// Value: The string value of the capability-specific setting.
+	Value *string `json:"value,omitempty"`
+}
+
+var _ genruntime.ARMTransformer = &CapabilitySetting{}
+
+// ConvertToARM converts from a Kubernetes CRD object to an ARM object
+func (setting *CapabilitySetting) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+	if setting == nil {
+		return nil, nil
+	}
+	result := &arm.CapabilitySetting{}
+
+	// Set property "Name":
+	if setting.Name != nil {
+		name := *setting.Name
+		result.Name = &name
+	}
+
+	// Set property "Value":
+	if setting.Value != nil {
+		value := *setting.Value
+		result.Value = &value
+	}
+	return result, nil
+}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (setting *CapabilitySetting) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.CapabilitySetting{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (setting *CapabilitySetting) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.CapabilitySetting)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.CapabilitySetting, got %T", armInput)
+	}
+
+	// Set property "Name":
+	if typedInput.Name != nil {
+		name := *typedInput.Name
+		setting.Name = &name
+	}
+
+	// Set property "Value":
+	if typedInput.Value != nil {
+		value := *typedInput.Value
+		setting.Value = &value
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_CapabilitySetting populates our CapabilitySetting from the provided source CapabilitySetting
+func (setting *CapabilitySetting) AssignProperties_From_CapabilitySetting(source *storage.CapabilitySetting) error {
+
+	// Name
+	setting.Name = genruntime.ClonePointerToString(source.Name)
+
+	// Value
+	setting.Value = genruntime.ClonePointerToString(source.Value)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_CapabilitySetting populates the provided destination CapabilitySetting from our CapabilitySetting
+func (setting *CapabilitySetting) AssignProperties_To_CapabilitySetting(destination *storage.CapabilitySetting) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Name
+	destination.Name = genruntime.ClonePointerToString(setting.Name)
+
+	// Value
+	destination.Value = genruntime.ClonePointerToString(setting.Value)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// Initialize_From_CapabilitySetting_STATUS populates our CapabilitySetting from the provided source CapabilitySetting_STATUS
+func (setting *CapabilitySetting) Initialize_From_CapabilitySetting_STATUS(source *CapabilitySetting_STATUS) error {
+
+	// Name
+	setting.Name = genruntime.ClonePointerToString(source.Name)
+
+	// Value
+	setting.Value = genruntime.ClonePointerToString(source.Value)
+
+	// No error
+	return nil
+}
+
+// A named capability-specific configuration value.
+type CapabilitySetting_STATUS struct {
+	// Name: The name of the capability-specific setting.
+	Name *string `json:"name,omitempty"`
+
+	// Value: The string value of the capability-specific setting.
+	Value *string `json:"value,omitempty"`
+}
+
+var _ genruntime.FromARMConverter = &CapabilitySetting_STATUS{}
+
+// NewEmptyARMValue returns an empty ARM value suitable for deserializing into
+func (setting *CapabilitySetting_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.CapabilitySetting_STATUS{}
+}
+
+// PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
+func (setting *CapabilitySetting_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.CapabilitySetting_STATUS)
+	if !ok {
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.CapabilitySetting_STATUS, got %T", armInput)
+	}
+
+	// Set property "Name":
+	if typedInput.Name != nil {
+		name := *typedInput.Name
+		setting.Name = &name
+	}
+
+	// Set property "Value":
+	if typedInput.Value != nil {
+		value := *typedInput.Value
+		setting.Value = &value
+	}
+
+	// No error
+	return nil
+}
+
+// AssignProperties_From_CapabilitySetting_STATUS populates our CapabilitySetting_STATUS from the provided source CapabilitySetting_STATUS
+func (setting *CapabilitySetting_STATUS) AssignProperties_From_CapabilitySetting_STATUS(source *storage.CapabilitySetting_STATUS) error {
+
+	// Name
+	setting.Name = genruntime.ClonePointerToString(source.Name)
+
+	// Value
+	setting.Value = genruntime.ClonePointerToString(source.Value)
+
+	// No error
+	return nil
+}
+
+// AssignProperties_To_CapabilitySetting_STATUS populates the provided destination CapabilitySetting_STATUS from our CapabilitySetting_STATUS
+func (setting *CapabilitySetting_STATUS) AssignProperties_To_CapabilitySetting_STATUS(destination *storage.CapabilitySetting_STATUS) error {
+	// Create a new property bag
+	propertyBag := genruntime.NewPropertyBag()
+
+	// Name
+	destination.Name = genruntime.ClonePointerToString(setting.Name)
+
+	// Value
+	destination.Value = genruntime.ClonePointerToString(setting.Value)
+
+	// Update the property bag
+	if len(propertyBag) > 0 {
+		destination.PropertyBag = propertyBag
+	} else {
+		destination.PropertyBag = nil
+	}
+
+	// No error
+	return nil
+}
+
+// The readiness of a capability.
+type CapabilityState_STATUS string
+
+const (
+	CapabilityState_STATUS_Failed  = CapabilityState_STATUS("Failed")
+	CapabilityState_STATUS_Pending = CapabilityState_STATUS("Pending")
+	CapabilityState_STATUS_Ready   = CapabilityState_STATUS("Ready")
+)
+
+// Mapping from string to CapabilityState_STATUS
+var capabilityState_STATUS_Values = map[string]CapabilityState_STATUS{
+	"failed":  CapabilityState_STATUS_Failed,
+	"pending": CapabilityState_STATUS_Pending,
+	"ready":   CapabilityState_STATUS_Ready,
 }
 
 func init() {

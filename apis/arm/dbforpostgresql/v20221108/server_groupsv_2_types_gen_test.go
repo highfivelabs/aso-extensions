@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/dbforpostgresql/v20221108/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_MaintenanceWindow_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of MaintenanceWindow can be assigned to storage and back losslessly
 func Test_MaintenanceWindow_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,44 +22,34 @@ func Test_MaintenanceWindow_WhenPropertiesConverted_RoundTripsWithoutLoss(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from MaintenanceWindow to MaintenanceWindow via AssignProperties_To_MaintenanceWindow & AssignProperties_From_MaintenanceWindow returns original",
-		prop.ForAll(RunPropertyAssignmentTestForMaintenanceWindow, MaintenanceWindowGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := MaintenanceWindowGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForMaintenanceWindow tests if a specific instance of MaintenanceWindow can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForMaintenanceWindow(subject MaintenanceWindow) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.MaintenanceWindow
+		err := copied.AssignProperties_To_MaintenanceWindow(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.MaintenanceWindow
-	err := copied.AssignProperties_To_MaintenanceWindow(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual MaintenanceWindow
+		err = actual.AssignProperties_From_MaintenanceWindow(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual MaintenanceWindow
-	err = actual.AssignProperties_From_MaintenanceWindow(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_MaintenanceWindow_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -72,29 +59,23 @@ func Test_MaintenanceWindow_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of MaintenanceWindow via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForMaintenanceWindow, MaintenanceWindowGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForMaintenanceWindow)
 }
 
 // RunJSONSerializationTestForMaintenanceWindow runs a test to see if a specific instance of MaintenanceWindow round trips to JSON and back losslessly
-func RunJSONSerializationTestForMaintenanceWindow(subject MaintenanceWindow) string {
+func RunJSONSerializationTestForMaintenanceWindow(t *rapid.T) {
+	subject := MaintenanceWindowGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual MaintenanceWindow
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -103,36 +84,35 @@ func RunJSONSerializationTestForMaintenanceWindow(subject MaintenanceWindow) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of MaintenanceWindow instances for property testing - lazily instantiated by MaintenanceWindowGenerator()
-var maintenanceWindowGenerator gopter.Gen
+var maintenanceWindowGenerator *rapid.Generator[MaintenanceWindow]
 
 // MaintenanceWindowGenerator returns a generator of MaintenanceWindow instances for property testing.
-func MaintenanceWindowGenerator() gopter.Gen {
+func MaintenanceWindowGenerator() *rapid.Generator[MaintenanceWindow] {
 	if maintenanceWindowGenerator != nil {
 		return maintenanceWindowGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForMaintenanceWindow(generators)
-	maintenanceWindowGenerator = gen.Struct(reflect.TypeOf(MaintenanceWindow{}), generators)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+	customWindow := rapid.Ptr(rapid.String(), true)
+
+	maintenanceWindowGenerator = rapid.Custom(func(t *rapid.T) MaintenanceWindow {
+		var result MaintenanceWindow
+		result.CustomWindow = customWindow.Draw(t, "CustomWindow")
+		result.DayOfWeek = ptrInt.Draw(t, "DayOfWeek")
+		result.StartHour = ptrInt.Draw(t, "StartHour")
+		result.StartMinute = ptrInt.Draw(t, "StartMinute")
+		return result
+	})
 
 	return maintenanceWindowGenerator
 }
 
-// AddIndependentPropertyGeneratorsForMaintenanceWindow is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForMaintenanceWindow(gens map[string]gopter.Gen) {
-	gens["CustomWindow"] = gen.PtrOf(gen.AlphaString())
-	gens["DayOfWeek"] = gen.PtrOf(gen.Int())
-	gens["StartHour"] = gen.PtrOf(gen.Int())
-	gens["StartMinute"] = gen.PtrOf(gen.Int())
-}
-
+// Test_MaintenanceWindow_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of MaintenanceWindow_STATUS can be assigned to storage and back losslessly
 func Test_MaintenanceWindow_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -140,44 +120,34 @@ func Test_MaintenanceWindow_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from MaintenanceWindow_STATUS to MaintenanceWindow_STATUS via AssignProperties_To_MaintenanceWindow_STATUS & AssignProperties_From_MaintenanceWindow_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForMaintenanceWindow_STATUS, MaintenanceWindow_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := MaintenanceWindow_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForMaintenanceWindow_STATUS tests if a specific instance of MaintenanceWindow_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForMaintenanceWindow_STATUS(subject MaintenanceWindow_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.MaintenanceWindow_STATUS
+		err := copied.AssignProperties_To_MaintenanceWindow_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.MaintenanceWindow_STATUS
-	err := copied.AssignProperties_To_MaintenanceWindow_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual MaintenanceWindow_STATUS
+		err = actual.AssignProperties_From_MaintenanceWindow_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual MaintenanceWindow_STATUS
-	err = actual.AssignProperties_From_MaintenanceWindow_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_MaintenanceWindow_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -187,29 +157,23 @@ func Test_MaintenanceWindow_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of MaintenanceWindow_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForMaintenanceWindow_STATUS, MaintenanceWindow_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForMaintenanceWindow_STATUS)
 }
 
 // RunJSONSerializationTestForMaintenanceWindow_STATUS runs a test to see if a specific instance of MaintenanceWindow_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForMaintenanceWindow_STATUS(subject MaintenanceWindow_STATUS) string {
+func RunJSONSerializationTestForMaintenanceWindow_STATUS(t *rapid.T) {
+	subject := MaintenanceWindow_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual MaintenanceWindow_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -218,37 +182,36 @@ func RunJSONSerializationTestForMaintenanceWindow_STATUS(subject MaintenanceWind
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of MaintenanceWindow_STATUS instances for property testing - lazily instantiated by
 // MaintenanceWindow_STATUSGenerator()
-var maintenanceWindow_STATUSGenerator gopter.Gen
+var maintenanceWindow_STATUSGenerator *rapid.Generator[MaintenanceWindow_STATUS]
 
 // MaintenanceWindow_STATUSGenerator returns a generator of MaintenanceWindow_STATUS instances for property testing.
-func MaintenanceWindow_STATUSGenerator() gopter.Gen {
+func MaintenanceWindow_STATUSGenerator() *rapid.Generator[MaintenanceWindow_STATUS] {
 	if maintenanceWindow_STATUSGenerator != nil {
 		return maintenanceWindow_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForMaintenanceWindow_STATUS(generators)
-	maintenanceWindow_STATUSGenerator = gen.Struct(reflect.TypeOf(MaintenanceWindow_STATUS{}), generators)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+	customWindow := rapid.Ptr(rapid.String(), true)
+
+	maintenanceWindow_STATUSGenerator = rapid.Custom(func(t *rapid.T) MaintenanceWindow_STATUS {
+		var result MaintenanceWindow_STATUS
+		result.CustomWindow = customWindow.Draw(t, "CustomWindow")
+		result.DayOfWeek = ptrInt.Draw(t, "DayOfWeek")
+		result.StartHour = ptrInt.Draw(t, "StartHour")
+		result.StartMinute = ptrInt.Draw(t, "StartMinute")
+		return result
+	})
 
 	return maintenanceWindow_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForMaintenanceWindow_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForMaintenanceWindow_STATUS(gens map[string]gopter.Gen) {
-	gens["CustomWindow"] = gen.PtrOf(gen.AlphaString())
-	gens["DayOfWeek"] = gen.PtrOf(gen.Int())
-	gens["StartHour"] = gen.PtrOf(gen.Int())
-	gens["StartMinute"] = gen.PtrOf(gen.Int())
-}
-
+// Test_ServerGroupsv2_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of ServerGroupsv2 round trips to the hub storage version and back losslessly
 func Test_ServerGroupsv2_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -256,47 +219,37 @@ func Test_ServerGroupsv2_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServerGroupsv2 to hub returns original",
-		prop.ForAll(RunResourceConversionTestForServerGroupsv2, ServerGroupsv2Generator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServerGroupsv2Generator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.ServerGroupsv2
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual ServerGroupsv2
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForServerGroupsv2 tests if a specific instance of ServerGroupsv2 round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForServerGroupsv2(subject ServerGroupsv2) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.ServerGroupsv2
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual ServerGroupsv2
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_ServerGroupsv2_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServerGroupsv2 can be assigned to storage and back losslessly
 func Test_ServerGroupsv2_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -304,44 +257,34 @@ func Test_ServerGroupsv2_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServerGroupsv2 to ServerGroupsv2 via AssignProperties_To_ServerGroupsv2 & AssignProperties_From_ServerGroupsv2 returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServerGroupsv2, ServerGroupsv2Generator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServerGroupsv2Generator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServerGroupsv2 tests if a specific instance of ServerGroupsv2 can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServerGroupsv2(subject ServerGroupsv2) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServerGroupsv2
+		err := copied.AssignProperties_To_ServerGroupsv2(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServerGroupsv2
-	err := copied.AssignProperties_To_ServerGroupsv2(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServerGroupsv2
+		err = actual.AssignProperties_From_ServerGroupsv2(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServerGroupsv2
-	err = actual.AssignProperties_From_ServerGroupsv2(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServerGroupsv2_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -351,29 +294,23 @@ func Test_ServerGroupsv2_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServerGroupsv2 via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServerGroupsv2, ServerGroupsv2Generator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServerGroupsv2)
 }
 
 // RunJSONSerializationTestForServerGroupsv2 runs a test to see if a specific instance of ServerGroupsv2 round trips to JSON and back losslessly
-func RunJSONSerializationTestForServerGroupsv2(subject ServerGroupsv2) string {
+func RunJSONSerializationTestForServerGroupsv2(t *rapid.T) {
+	subject := ServerGroupsv2Generator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServerGroupsv2
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -382,34 +319,33 @@ func RunJSONSerializationTestForServerGroupsv2(subject ServerGroupsv2) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServerGroupsv2 instances for property testing - lazily instantiated by ServerGroupsv2Generator()
-var serverGroupsv2Generator gopter.Gen
+var serverGroupsv2Generator *rapid.Generator[ServerGroupsv2]
 
 // ServerGroupsv2Generator returns a generator of ServerGroupsv2 instances for property testing.
-func ServerGroupsv2Generator() gopter.Gen {
+func ServerGroupsv2Generator() *rapid.Generator[ServerGroupsv2] {
 	if serverGroupsv2Generator != nil {
 		return serverGroupsv2Generator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForServerGroupsv2(generators)
-	serverGroupsv2Generator = gen.Struct(reflect.TypeOf(ServerGroupsv2{}), generators)
+	spec := ServerGroupsv2_SpecGenerator()
+	status := ServerGroupsv2_STATUSGenerator()
+
+	serverGroupsv2Generator = rapid.Custom(func(t *rapid.T) ServerGroupsv2 {
+		var result ServerGroupsv2
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return serverGroupsv2Generator
 }
 
-// AddRelatedPropertyGeneratorsForServerGroupsv2 is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServerGroupsv2(gens map[string]gopter.Gen) {
-	gens["Spec"] = ServerGroupsv2_SpecGenerator()
-	gens["Status"] = ServerGroupsv2_STATUSGenerator()
-}
-
+// Test_ServerGroupsv2OperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServerGroupsv2OperatorSpec can be assigned to storage and back losslessly
 func Test_ServerGroupsv2OperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -417,44 +353,34 @@ func Test_ServerGroupsv2OperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLo
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServerGroupsv2OperatorSpec to ServerGroupsv2OperatorSpec via AssignProperties_To_ServerGroupsv2OperatorSpec & AssignProperties_From_ServerGroupsv2OperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServerGroupsv2OperatorSpec, ServerGroupsv2OperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServerGroupsv2OperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServerGroupsv2OperatorSpec tests if a specific instance of ServerGroupsv2OperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServerGroupsv2OperatorSpec(subject ServerGroupsv2OperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServerGroupsv2OperatorSpec
+		err := copied.AssignProperties_To_ServerGroupsv2OperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServerGroupsv2OperatorSpec
-	err := copied.AssignProperties_To_ServerGroupsv2OperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServerGroupsv2OperatorSpec
+		err = actual.AssignProperties_From_ServerGroupsv2OperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServerGroupsv2OperatorSpec
-	err = actual.AssignProperties_From_ServerGroupsv2OperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServerGroupsv2OperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -464,29 +390,23 @@ func Test_ServerGroupsv2OperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServerGroupsv2OperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServerGroupsv2OperatorSpec, ServerGroupsv2OperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServerGroupsv2OperatorSpec)
 }
 
 // RunJSONSerializationTestForServerGroupsv2OperatorSpec runs a test to see if a specific instance of ServerGroupsv2OperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServerGroupsv2OperatorSpec(subject ServerGroupsv2OperatorSpec) string {
+func RunJSONSerializationTestForServerGroupsv2OperatorSpec(t *rapid.T) {
+	subject := ServerGroupsv2OperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServerGroupsv2OperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -495,28 +415,26 @@ func RunJSONSerializationTestForServerGroupsv2OperatorSpec(subject ServerGroupsv
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServerGroupsv2OperatorSpec instances for property testing - lazily instantiated by
 // ServerGroupsv2OperatorSpecGenerator()
-var serverGroupsv2OperatorSpecGenerator gopter.Gen
+var serverGroupsv2OperatorSpecGenerator *rapid.Generator[ServerGroupsv2OperatorSpec]
 
 // ServerGroupsv2OperatorSpecGenerator returns a generator of ServerGroupsv2OperatorSpec instances for property testing.
-func ServerGroupsv2OperatorSpecGenerator() gopter.Gen {
+func ServerGroupsv2OperatorSpecGenerator() *rapid.Generator[ServerGroupsv2OperatorSpec] {
 	if serverGroupsv2OperatorSpecGenerator != nil {
 		return serverGroupsv2OperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	serverGroupsv2OperatorSpecGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2OperatorSpec{}), generators)
+	serverGroupsv2OperatorSpecGenerator = rapid.Just(ServerGroupsv2OperatorSpec{})
 
 	return serverGroupsv2OperatorSpecGenerator
 }
 
+// Test_ServerGroupsv2_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServerGroupsv2_STATUS can be assigned to storage and back losslessly
 func Test_ServerGroupsv2_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -524,44 +442,34 @@ func Test_ServerGroupsv2_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServerGroupsv2_STATUS to ServerGroupsv2_STATUS via AssignProperties_To_ServerGroupsv2_STATUS & AssignProperties_From_ServerGroupsv2_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServerGroupsv2_STATUS, ServerGroupsv2_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServerGroupsv2_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServerGroupsv2_STATUS tests if a specific instance of ServerGroupsv2_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServerGroupsv2_STATUS(subject ServerGroupsv2_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServerGroupsv2_STATUS
+		err := copied.AssignProperties_To_ServerGroupsv2_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServerGroupsv2_STATUS
-	err := copied.AssignProperties_To_ServerGroupsv2_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServerGroupsv2_STATUS
+		err = actual.AssignProperties_From_ServerGroupsv2_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServerGroupsv2_STATUS
-	err = actual.AssignProperties_From_ServerGroupsv2_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServerGroupsv2_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -571,29 +479,23 @@ func Test_ServerGroupsv2_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServerGroupsv2_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServerGroupsv2_STATUS, ServerGroupsv2_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServerGroupsv2_STATUS)
 }
 
 // RunJSONSerializationTestForServerGroupsv2_STATUS runs a test to see if a specific instance of ServerGroupsv2_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForServerGroupsv2_STATUS(subject ServerGroupsv2_STATUS) string {
+func RunJSONSerializationTestForServerGroupsv2_STATUS(t *rapid.T) {
+	subject := ServerGroupsv2_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServerGroupsv2_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -602,79 +504,72 @@ func RunJSONSerializationTestForServerGroupsv2_STATUS(subject ServerGroupsv2_STA
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServerGroupsv2_STATUS instances for property testing - lazily instantiated by
 // ServerGroupsv2_STATUSGenerator()
-var serverGroupsv2_STATUSGenerator gopter.Gen
+var serverGroupsv2_STATUSGenerator *rapid.Generator[ServerGroupsv2_STATUS]
 
 // ServerGroupsv2_STATUSGenerator returns a generator of ServerGroupsv2_STATUS instances for property testing.
-// We first initialize serverGroupsv2_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServerGroupsv2_STATUSGenerator() gopter.Gen {
+func ServerGroupsv2_STATUSGenerator() *rapid.Generator[ServerGroupsv2_STATUS] {
 	if serverGroupsv2_STATUSGenerator != nil {
 		return serverGroupsv2_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerGroupsv2_STATUS(generators)
-	serverGroupsv2_STATUSGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	ptrBool := rapid.Ptr(rapid.Bool(), true)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+	maintenanceWindow := rapid.Ptr(MaintenanceWindow_STATUSGenerator(), true)
+	privateEndpointConnections := rapid.SliceOf(SimplePrivateEndpointConnection_STATUSGenerator())
+	readReplicas := rapid.SliceOf(rapid.String())
+	serverNames := rapid.SliceOf(ServerNameItem_STATUSGenerator())
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerGroupsv2_STATUS(generators)
-	AddRelatedPropertyGeneratorsForServerGroupsv2_STATUS(generators)
-	serverGroupsv2_STATUSGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2_STATUS{}), generators)
+	serverGroupsv2_STATUSGenerator = rapid.Custom(func(t *rapid.T) ServerGroupsv2_STATUS {
+		var result ServerGroupsv2_STATUS
+		result.AdministratorLogin = ptrString.Draw(t, "AdministratorLogin")
+		result.CitusVersion = ptrString.Draw(t, "CitusVersion")
+		result.CoordinatorEnablePublicIpAccess = ptrBool.Draw(t, "CoordinatorEnablePublicIpAccess")
+		result.CoordinatorServerEdition = ptrString.Draw(t, "CoordinatorServerEdition")
+		result.CoordinatorStorageQuotaInMb = ptrInt.Draw(t, "CoordinatorStorageQuotaInMb")
+		result.CoordinatorVCores = ptrInt.Draw(t, "CoordinatorVCores")
+		result.EarliestRestoreTime = ptrString.Draw(t, "EarliestRestoreTime")
+		result.EnableHa = ptrBool.Draw(t, "EnableHa")
+		result.EnableShardsOnCoordinator = ptrBool.Draw(t, "EnableShardsOnCoordinator")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Location = ptrString.Draw(t, "Location")
+		result.MaintenanceWindow = maintenanceWindow.Draw(t, "MaintenanceWindow")
+		result.Name = ptrString.Draw(t, "Name")
+		result.NodeCount = ptrInt.Draw(t, "NodeCount")
+		result.NodeEnablePublicIpAccess = ptrBool.Draw(t, "NodeEnablePublicIpAccess")
+		result.NodeServerEdition = ptrString.Draw(t, "NodeServerEdition")
+		result.NodeStorageQuotaInMb = ptrInt.Draw(t, "NodeStorageQuotaInMb")
+		result.NodeVCores = ptrInt.Draw(t, "NodeVCores")
+		result.PointInTimeUTC = ptrString.Draw(t, "PointInTimeUTC")
+		result.PostgresqlVersion = ptrString.Draw(t, "PostgresqlVersion")
+		result.PreferredPrimaryZone = ptrString.Draw(t, "PreferredPrimaryZone")
+		result.PrivateEndpointConnections = privateEndpointConnections.Draw(t, "PrivateEndpointConnections")
+		result.ProvisioningState = ptrString.Draw(t, "ProvisioningState")
+		result.ReadReplicas = readReplicas.Draw(t, "ReadReplicas")
+		result.ServerNames = serverNames.Draw(t, "ServerNames")
+		result.SourceLocation = ptrString.Draw(t, "SourceLocation")
+		result.SourceResourceId = ptrString.Draw(t, "SourceResourceId")
+		result.State = ptrString.Draw(t, "State")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Tags = tags.Draw(t, "Tags")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return serverGroupsv2_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForServerGroupsv2_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServerGroupsv2_STATUS(gens map[string]gopter.Gen) {
-	gens["AdministratorLogin"] = gen.PtrOf(gen.AlphaString())
-	gens["CitusVersion"] = gen.PtrOf(gen.AlphaString())
-	gens["CoordinatorEnablePublicIpAccess"] = gen.PtrOf(gen.Bool())
-	gens["CoordinatorServerEdition"] = gen.PtrOf(gen.AlphaString())
-	gens["CoordinatorStorageQuotaInMb"] = gen.PtrOf(gen.Int())
-	gens["CoordinatorVCores"] = gen.PtrOf(gen.Int())
-	gens["EarliestRestoreTime"] = gen.PtrOf(gen.AlphaString())
-	gens["EnableHa"] = gen.PtrOf(gen.Bool())
-	gens["EnableShardsOnCoordinator"] = gen.PtrOf(gen.Bool())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["NodeCount"] = gen.PtrOf(gen.Int())
-	gens["NodeEnablePublicIpAccess"] = gen.PtrOf(gen.Bool())
-	gens["NodeServerEdition"] = gen.PtrOf(gen.AlphaString())
-	gens["NodeStorageQuotaInMb"] = gen.PtrOf(gen.Int())
-	gens["NodeVCores"] = gen.PtrOf(gen.Int())
-	gens["PointInTimeUTC"] = gen.PtrOf(gen.AlphaString())
-	gens["PostgresqlVersion"] = gen.PtrOf(gen.AlphaString())
-	gens["PreferredPrimaryZone"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.AlphaString())
-	gens["ReadReplicas"] = gen.SliceOf(gen.AlphaString())
-	gens["SourceLocation"] = gen.PtrOf(gen.AlphaString())
-	gens["SourceResourceId"] = gen.PtrOf(gen.AlphaString())
-	gens["State"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForServerGroupsv2_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServerGroupsv2_STATUS(gens map[string]gopter.Gen) {
-	gens["MaintenanceWindow"] = gen.PtrOf(MaintenanceWindow_STATUSGenerator())
-	gens["PrivateEndpointConnections"] = gen.SliceOf(SimplePrivateEndpointConnection_STATUSGenerator())
-	gens["ServerNames"] = gen.SliceOf(ServerNameItem_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
-}
-
+// Test_ServerGroupsv2_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServerGroupsv2_Spec can be assigned to storage and back losslessly
 func Test_ServerGroupsv2_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -682,44 +577,34 @@ func Test_ServerGroupsv2_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServerGroupsv2_Spec to ServerGroupsv2_Spec via AssignProperties_To_ServerGroupsv2_Spec & AssignProperties_From_ServerGroupsv2_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServerGroupsv2_Spec, ServerGroupsv2_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServerGroupsv2_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServerGroupsv2_Spec tests if a specific instance of ServerGroupsv2_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServerGroupsv2_Spec(subject ServerGroupsv2_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServerGroupsv2_Spec
+		err := copied.AssignProperties_To_ServerGroupsv2_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServerGroupsv2_Spec
-	err := copied.AssignProperties_To_ServerGroupsv2_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServerGroupsv2_Spec
+		err = actual.AssignProperties_From_ServerGroupsv2_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServerGroupsv2_Spec
-	err = actual.AssignProperties_From_ServerGroupsv2_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServerGroupsv2_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -729,29 +614,23 @@ func Test_ServerGroupsv2_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServerGroupsv2_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServerGroupsv2_Spec, ServerGroupsv2_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServerGroupsv2_Spec)
 }
 
 // RunJSONSerializationTestForServerGroupsv2_Spec runs a test to see if a specific instance of ServerGroupsv2_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServerGroupsv2_Spec(subject ServerGroupsv2_Spec) string {
+func RunJSONSerializationTestForServerGroupsv2_Spec(t *rapid.T) {
+	subject := ServerGroupsv2_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServerGroupsv2_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -760,69 +639,60 @@ func RunJSONSerializationTestForServerGroupsv2_Spec(subject ServerGroupsv2_Spec)
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServerGroupsv2_Spec instances for property testing - lazily instantiated by
 // ServerGroupsv2_SpecGenerator()
-var serverGroupsv2_SpecGenerator gopter.Gen
+var serverGroupsv2_SpecGenerator *rapid.Generator[ServerGroupsv2_Spec]
 
 // ServerGroupsv2_SpecGenerator returns a generator of ServerGroupsv2_Spec instances for property testing.
-// We first initialize serverGroupsv2_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServerGroupsv2_SpecGenerator() gopter.Gen {
+func ServerGroupsv2_SpecGenerator() *rapid.Generator[ServerGroupsv2_Spec] {
 	if serverGroupsv2_SpecGenerator != nil {
 		return serverGroupsv2_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerGroupsv2_Spec(generators)
-	serverGroupsv2_SpecGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2_Spec{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	ptrBool := rapid.Ptr(rapid.Bool(), true)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+	azureName := rapid.String()
+	maintenanceWindow := rapid.Ptr(MaintenanceWindowGenerator(), true)
+	operatorSpec := rapid.Ptr(ServerGroupsv2OperatorSpecGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerGroupsv2_Spec(generators)
-	AddRelatedPropertyGeneratorsForServerGroupsv2_Spec(generators)
-	serverGroupsv2_SpecGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2_Spec{}), generators)
+	serverGroupsv2_SpecGenerator = rapid.Custom(func(t *rapid.T) ServerGroupsv2_Spec {
+		var result ServerGroupsv2_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.CitusVersion = ptrString.Draw(t, "CitusVersion")
+		result.CoordinatorEnablePublicIpAccess = ptrBool.Draw(t, "CoordinatorEnablePublicIpAccess")
+		result.CoordinatorServerEdition = ptrString.Draw(t, "CoordinatorServerEdition")
+		result.CoordinatorStorageQuotaInMb = ptrInt.Draw(t, "CoordinatorStorageQuotaInMb")
+		result.CoordinatorVCores = ptrInt.Draw(t, "CoordinatorVCores")
+		result.EnableHa = ptrBool.Draw(t, "EnableHa")
+		result.EnableShardsOnCoordinator = ptrBool.Draw(t, "EnableShardsOnCoordinator")
+		result.Location = ptrString.Draw(t, "Location")
+		result.MaintenanceWindow = maintenanceWindow.Draw(t, "MaintenanceWindow")
+		result.NodeCount = ptrInt.Draw(t, "NodeCount")
+		result.NodeEnablePublicIpAccess = ptrBool.Draw(t, "NodeEnablePublicIpAccess")
+		result.NodeServerEdition = ptrString.Draw(t, "NodeServerEdition")
+		result.NodeStorageQuotaInMb = ptrInt.Draw(t, "NodeStorageQuotaInMb")
+		result.NodeVCores = ptrInt.Draw(t, "NodeVCores")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.PointInTimeUTC = ptrString.Draw(t, "PointInTimeUTC")
+		result.PostgresqlVersion = ptrString.Draw(t, "PostgresqlVersion")
+		result.PreferredPrimaryZone = ptrString.Draw(t, "PreferredPrimaryZone")
+		result.SourceLocation = ptrString.Draw(t, "SourceLocation")
+		result.Tags = tags.Draw(t, "Tags")
+		return result
+	})
 
 	return serverGroupsv2_SpecGenerator
 }
 
-// AddIndependentPropertyGeneratorsForServerGroupsv2_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServerGroupsv2_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["CitusVersion"] = gen.PtrOf(gen.AlphaString())
-	gens["CoordinatorEnablePublicIpAccess"] = gen.PtrOf(gen.Bool())
-	gens["CoordinatorServerEdition"] = gen.PtrOf(gen.AlphaString())
-	gens["CoordinatorStorageQuotaInMb"] = gen.PtrOf(gen.Int())
-	gens["CoordinatorVCores"] = gen.PtrOf(gen.Int())
-	gens["EnableHa"] = gen.PtrOf(gen.Bool())
-	gens["EnableShardsOnCoordinator"] = gen.PtrOf(gen.Bool())
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["NodeCount"] = gen.PtrOf(gen.Int())
-	gens["NodeEnablePublicIpAccess"] = gen.PtrOf(gen.Bool())
-	gens["NodeServerEdition"] = gen.PtrOf(gen.AlphaString())
-	gens["NodeStorageQuotaInMb"] = gen.PtrOf(gen.Int())
-	gens["NodeVCores"] = gen.PtrOf(gen.Int())
-	gens["PointInTimeUTC"] = gen.PtrOf(gen.AlphaString())
-	gens["PostgresqlVersion"] = gen.PtrOf(gen.AlphaString())
-	gens["PreferredPrimaryZone"] = gen.PtrOf(gen.AlphaString())
-	gens["SourceLocation"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForServerGroupsv2_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServerGroupsv2_Spec(gens map[string]gopter.Gen) {
-	gens["MaintenanceWindow"] = gen.PtrOf(MaintenanceWindowGenerator())
-	gens["OperatorSpec"] = gen.PtrOf(ServerGroupsv2OperatorSpecGenerator())
-}
-
+// Test_ServerNameItem_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServerNameItem_STATUS can be assigned to storage and back losslessly
 func Test_ServerNameItem_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -830,44 +700,34 @@ func Test_ServerNameItem_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServerNameItem_STATUS to ServerNameItem_STATUS via AssignProperties_To_ServerNameItem_STATUS & AssignProperties_From_ServerNameItem_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServerNameItem_STATUS, ServerNameItem_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServerNameItem_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServerNameItem_STATUS tests if a specific instance of ServerNameItem_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServerNameItem_STATUS(subject ServerNameItem_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServerNameItem_STATUS
+		err := copied.AssignProperties_To_ServerNameItem_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServerNameItem_STATUS
-	err := copied.AssignProperties_To_ServerNameItem_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServerNameItem_STATUS
+		err = actual.AssignProperties_From_ServerNameItem_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServerNameItem_STATUS
-	err = actual.AssignProperties_From_ServerNameItem_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServerNameItem_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -877,29 +737,23 @@ func Test_ServerNameItem_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServerNameItem_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServerNameItem_STATUS, ServerNameItem_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServerNameItem_STATUS)
 }
 
 // RunJSONSerializationTestForServerNameItem_STATUS runs a test to see if a specific instance of ServerNameItem_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForServerNameItem_STATUS(subject ServerNameItem_STATUS) string {
+func RunJSONSerializationTestForServerNameItem_STATUS(t *rapid.T) {
+	subject := ServerNameItem_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServerNameItem_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -908,35 +762,33 @@ func RunJSONSerializationTestForServerNameItem_STATUS(subject ServerNameItem_STA
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServerNameItem_STATUS instances for property testing - lazily instantiated by
 // ServerNameItem_STATUSGenerator()
-var serverNameItem_STATUSGenerator gopter.Gen
+var serverNameItem_STATUSGenerator *rapid.Generator[ServerNameItem_STATUS]
 
 // ServerNameItem_STATUSGenerator returns a generator of ServerNameItem_STATUS instances for property testing.
-func ServerNameItem_STATUSGenerator() gopter.Gen {
+func ServerNameItem_STATUSGenerator() *rapid.Generator[ServerNameItem_STATUS] {
 	if serverNameItem_STATUSGenerator != nil {
 		return serverNameItem_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerNameItem_STATUS(generators)
-	serverNameItem_STATUSGenerator = gen.Struct(reflect.TypeOf(ServerNameItem_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	serverNameItem_STATUSGenerator = rapid.Custom(func(t *rapid.T) ServerNameItem_STATUS {
+		var result ServerNameItem_STATUS
+		result.FullyQualifiedDomainName = ptrString.Draw(t, "FullyQualifiedDomainName")
+		result.Name = ptrString.Draw(t, "Name")
+		return result
+	})
 
 	return serverNameItem_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForServerNameItem_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServerNameItem_STATUS(gens map[string]gopter.Gen) {
-	gens["FullyQualifiedDomainName"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_SimplePrivateEndpointConnection_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of SimplePrivateEndpointConnection_STATUS can be assigned to storage and back losslessly
 func Test_SimplePrivateEndpointConnection_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -944,44 +796,34 @@ func Test_SimplePrivateEndpointConnection_STATUS_WhenPropertiesConverted_RoundTr
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from SimplePrivateEndpointConnection_STATUS to SimplePrivateEndpointConnection_STATUS via AssignProperties_To_SimplePrivateEndpointConnection_STATUS & AssignProperties_From_SimplePrivateEndpointConnection_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForSimplePrivateEndpointConnection_STATUS, SimplePrivateEndpointConnection_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := SimplePrivateEndpointConnection_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForSimplePrivateEndpointConnection_STATUS tests if a specific instance of SimplePrivateEndpointConnection_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForSimplePrivateEndpointConnection_STATUS(subject SimplePrivateEndpointConnection_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.SimplePrivateEndpointConnection_STATUS
+		err := copied.AssignProperties_To_SimplePrivateEndpointConnection_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.SimplePrivateEndpointConnection_STATUS
-	err := copied.AssignProperties_To_SimplePrivateEndpointConnection_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual SimplePrivateEndpointConnection_STATUS
+		err = actual.AssignProperties_From_SimplePrivateEndpointConnection_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual SimplePrivateEndpointConnection_STATUS
-	err = actual.AssignProperties_From_SimplePrivateEndpointConnection_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_SimplePrivateEndpointConnection_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -991,29 +833,23 @@ func Test_SimplePrivateEndpointConnection_STATUS_WhenSerializedToJson_Deserializ
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SimplePrivateEndpointConnection_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSimplePrivateEndpointConnection_STATUS, SimplePrivateEndpointConnection_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSimplePrivateEndpointConnection_STATUS)
 }
 
 // RunJSONSerializationTestForSimplePrivateEndpointConnection_STATUS runs a test to see if a specific instance of SimplePrivateEndpointConnection_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForSimplePrivateEndpointConnection_STATUS(subject SimplePrivateEndpointConnection_STATUS) string {
+func RunJSONSerializationTestForSimplePrivateEndpointConnection_STATUS(t *rapid.T) {
+	subject := SimplePrivateEndpointConnection_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SimplePrivateEndpointConnection_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1022,34 +858,32 @@ func RunJSONSerializationTestForSimplePrivateEndpointConnection_STATUS(subject S
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SimplePrivateEndpointConnection_STATUS instances for property testing - lazily instantiated by
 // SimplePrivateEndpointConnection_STATUSGenerator()
-var simplePrivateEndpointConnection_STATUSGenerator gopter.Gen
+var simplePrivateEndpointConnection_STATUSGenerator *rapid.Generator[SimplePrivateEndpointConnection_STATUS]
 
 // SimplePrivateEndpointConnection_STATUSGenerator returns a generator of SimplePrivateEndpointConnection_STATUS instances for property testing.
-func SimplePrivateEndpointConnection_STATUSGenerator() gopter.Gen {
+func SimplePrivateEndpointConnection_STATUSGenerator() *rapid.Generator[SimplePrivateEndpointConnection_STATUS] {
 	if simplePrivateEndpointConnection_STATUSGenerator != nil {
 		return simplePrivateEndpointConnection_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSimplePrivateEndpointConnection_STATUS(generators)
-	simplePrivateEndpointConnection_STATUSGenerator = gen.Struct(reflect.TypeOf(SimplePrivateEndpointConnection_STATUS{}), generators)
+	id := rapid.Ptr(rapid.String(), true)
+
+	simplePrivateEndpointConnection_STATUSGenerator = rapid.Custom(func(t *rapid.T) SimplePrivateEndpointConnection_STATUS {
+		var result SimplePrivateEndpointConnection_STATUS
+		result.Id = id.Draw(t, "Id")
+		return result
+	})
 
 	return simplePrivateEndpointConnection_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForSimplePrivateEndpointConnection_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSimplePrivateEndpointConnection_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_SystemData_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of SystemData_STATUS can be assigned to storage and back losslessly
 func Test_SystemData_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1057,44 +891,34 @@ func Test_SystemData_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from SystemData_STATUS to SystemData_STATUS via AssignProperties_To_SystemData_STATUS & AssignProperties_From_SystemData_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForSystemData_STATUS, SystemData_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := SystemData_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForSystemData_STATUS tests if a specific instance of SystemData_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForSystemData_STATUS(subject SystemData_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.SystemData_STATUS
+		err := copied.AssignProperties_To_SystemData_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.SystemData_STATUS
-	err := copied.AssignProperties_To_SystemData_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual SystemData_STATUS
+		err = actual.AssignProperties_From_SystemData_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual SystemData_STATUS
-	err = actual.AssignProperties_From_SystemData_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_SystemData_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1104,29 +928,23 @@ func Test_SystemData_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SystemData_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSystemData_STATUS, SystemData_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSystemData_STATUS)
 }
 
 // RunJSONSerializationTestForSystemData_STATUS runs a test to see if a specific instance of SystemData_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForSystemData_STATUS(subject SystemData_STATUS) string {
+func RunJSONSerializationTestForSystemData_STATUS(t *rapid.T) {
+	subject := SystemData_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SystemData_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1135,42 +953,33 @@ func RunJSONSerializationTestForSystemData_STATUS(subject SystemData_STATUS) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SystemData_STATUS instances for property testing - lazily instantiated by SystemData_STATUSGenerator()
-var systemData_STATUSGenerator gopter.Gen
+var systemData_STATUSGenerator *rapid.Generator[SystemData_STATUS]
 
 // SystemData_STATUSGenerator returns a generator of SystemData_STATUS instances for property testing.
-func SystemData_STATUSGenerator() gopter.Gen {
+func SystemData_STATUSGenerator() *rapid.Generator[SystemData_STATUS] {
 	if systemData_STATUSGenerator != nil {
 		return systemData_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSystemData_STATUS(generators)
-	systemData_STATUSGenerator = gen.Struct(reflect.TypeOf(SystemData_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	createdByType := rapid.Ptr(rapid.SampledFrom([]SystemData_CreatedByType_STATUS{SystemData_CreatedByType_STATUS_Application, SystemData_CreatedByType_STATUS_Key, SystemData_CreatedByType_STATUS_ManagedIdentity, SystemData_CreatedByType_STATUS_User}), true)
+	lastModifiedByType := rapid.Ptr(rapid.SampledFrom([]SystemData_LastModifiedByType_STATUS{SystemData_LastModifiedByType_STATUS_Application, SystemData_LastModifiedByType_STATUS_Key, SystemData_LastModifiedByType_STATUS_ManagedIdentity, SystemData_LastModifiedByType_STATUS_User}), true)
+
+	systemData_STATUSGenerator = rapid.Custom(func(t *rapid.T) SystemData_STATUS {
+		var result SystemData_STATUS
+		result.CreatedAt = ptrString.Draw(t, "CreatedAt")
+		result.CreatedBy = ptrString.Draw(t, "CreatedBy")
+		result.CreatedByType = createdByType.Draw(t, "CreatedByType")
+		result.LastModifiedAt = ptrString.Draw(t, "LastModifiedAt")
+		result.LastModifiedBy = ptrString.Draw(t, "LastModifiedBy")
+		result.LastModifiedByType = lastModifiedByType.Draw(t, "LastModifiedByType")
+		return result
+	})
 
 	return systemData_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSystemData_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSystemData_STATUS(gens map[string]gopter.Gen) {
-	gens["CreatedAt"] = gen.PtrOf(gen.AlphaString())
-	gens["CreatedBy"] = gen.PtrOf(gen.AlphaString())
-	gens["CreatedByType"] = gen.PtrOf(gen.OneConstOf(
-		SystemData_CreatedByType_STATUS_Application,
-		SystemData_CreatedByType_STATUS_Key,
-		SystemData_CreatedByType_STATUS_ManagedIdentity,
-		SystemData_CreatedByType_STATUS_User))
-	gens["LastModifiedAt"] = gen.PtrOf(gen.AlphaString())
-	gens["LastModifiedBy"] = gen.PtrOf(gen.AlphaString())
-	gens["LastModifiedByType"] = gen.PtrOf(gen.OneConstOf(
-		SystemData_LastModifiedByType_STATUS_Application,
-		SystemData_LastModifiedByType_STATUS_Key,
-		SystemData_LastModifiedByType_STATUS_ManagedIdentity,
-		SystemData_LastModifiedByType_STATUS_User))
 }

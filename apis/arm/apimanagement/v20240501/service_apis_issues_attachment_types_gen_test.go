@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_ServiceApisIssuesAttachment_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of ServiceApisIssuesAttachment round trips to the hub storage version and back losslessly
 func Test_ServiceApisIssuesAttachment_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_ServiceApisIssuesAttachment_WhenConvertedToHub_RoundTripsWithoutLoss(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServiceApisIssuesAttachment to hub returns original",
-		prop.ForAll(RunResourceConversionTestForServiceApisIssuesAttachment, ServiceApisIssuesAttachmentGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServiceApisIssuesAttachmentGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.ServiceApisIssuesAttachment
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual ServiceApisIssuesAttachment
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForServiceApisIssuesAttachment tests if a specific instance of ServiceApisIssuesAttachment round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForServiceApisIssuesAttachment(subject ServiceApisIssuesAttachment) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.ServiceApisIssuesAttachment
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual ServiceApisIssuesAttachment
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_ServiceApisIssuesAttachment_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServiceApisIssuesAttachment can be assigned to storage and back losslessly
 func Test_ServiceApisIssuesAttachment_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_ServiceApisIssuesAttachment_WhenPropertiesConverted_RoundTripsWithoutL
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServiceApisIssuesAttachment to ServiceApisIssuesAttachment via AssignProperties_To_ServiceApisIssuesAttachment & AssignProperties_From_ServiceApisIssuesAttachment returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServiceApisIssuesAttachment, ServiceApisIssuesAttachmentGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServiceApisIssuesAttachmentGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServiceApisIssuesAttachment tests if a specific instance of ServiceApisIssuesAttachment can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServiceApisIssuesAttachment(subject ServiceApisIssuesAttachment) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServiceApisIssuesAttachment
+		err := copied.AssignProperties_To_ServiceApisIssuesAttachment(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServiceApisIssuesAttachment
-	err := copied.AssignProperties_To_ServiceApisIssuesAttachment(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServiceApisIssuesAttachment
+		err = actual.AssignProperties_From_ServiceApisIssuesAttachment(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServiceApisIssuesAttachment
-	err = actual.AssignProperties_From_ServiceApisIssuesAttachment(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServiceApisIssuesAttachment_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_ServiceApisIssuesAttachment_WhenSerializedToJson_DeserializesAsEqual(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceApisIssuesAttachment via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceApisIssuesAttachment, ServiceApisIssuesAttachmentGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceApisIssuesAttachment)
 }
 
 // RunJSONSerializationTestForServiceApisIssuesAttachment runs a test to see if a specific instance of ServiceApisIssuesAttachment round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceApisIssuesAttachment(subject ServiceApisIssuesAttachment) string {
+func RunJSONSerializationTestForServiceApisIssuesAttachment(t *rapid.T) {
+	subject := ServiceApisIssuesAttachmentGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceApisIssuesAttachment
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,35 +122,34 @@ func RunJSONSerializationTestForServiceApisIssuesAttachment(subject ServiceApisI
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceApisIssuesAttachment instances for property testing - lazily instantiated by
 // ServiceApisIssuesAttachmentGenerator()
-var serviceApisIssuesAttachmentGenerator gopter.Gen
+var serviceApisIssuesAttachmentGenerator *rapid.Generator[ServiceApisIssuesAttachment]
 
 // ServiceApisIssuesAttachmentGenerator returns a generator of ServiceApisIssuesAttachment instances for property testing.
-func ServiceApisIssuesAttachmentGenerator() gopter.Gen {
+func ServiceApisIssuesAttachmentGenerator() *rapid.Generator[ServiceApisIssuesAttachment] {
 	if serviceApisIssuesAttachmentGenerator != nil {
 		return serviceApisIssuesAttachmentGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForServiceApisIssuesAttachment(generators)
-	serviceApisIssuesAttachmentGenerator = gen.Struct(reflect.TypeOf(ServiceApisIssuesAttachment{}), generators)
+	spec := ServiceApisIssuesAttachment_SpecGenerator()
+	status := ServiceApisIssuesAttachment_STATUSGenerator()
+
+	serviceApisIssuesAttachmentGenerator = rapid.Custom(func(t *rapid.T) ServiceApisIssuesAttachment {
+		var result ServiceApisIssuesAttachment
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return serviceApisIssuesAttachmentGenerator
 }
 
-// AddRelatedPropertyGeneratorsForServiceApisIssuesAttachment is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServiceApisIssuesAttachment(gens map[string]gopter.Gen) {
-	gens["Spec"] = ServiceApisIssuesAttachment_SpecGenerator()
-	gens["Status"] = ServiceApisIssuesAttachment_STATUSGenerator()
-}
-
+// Test_ServiceApisIssuesAttachmentOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServiceApisIssuesAttachmentOperatorSpec can be assigned to storage and back losslessly
 func Test_ServiceApisIssuesAttachmentOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -187,44 +157,34 @@ func Test_ServiceApisIssuesAttachmentOperatorSpec_WhenPropertiesConverted_RoundT
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServiceApisIssuesAttachmentOperatorSpec to ServiceApisIssuesAttachmentOperatorSpec via AssignProperties_To_ServiceApisIssuesAttachmentOperatorSpec & AssignProperties_From_ServiceApisIssuesAttachmentOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServiceApisIssuesAttachmentOperatorSpec, ServiceApisIssuesAttachmentOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServiceApisIssuesAttachmentOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServiceApisIssuesAttachmentOperatorSpec tests if a specific instance of ServiceApisIssuesAttachmentOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServiceApisIssuesAttachmentOperatorSpec(subject ServiceApisIssuesAttachmentOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServiceApisIssuesAttachmentOperatorSpec
+		err := copied.AssignProperties_To_ServiceApisIssuesAttachmentOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServiceApisIssuesAttachmentOperatorSpec
-	err := copied.AssignProperties_To_ServiceApisIssuesAttachmentOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServiceApisIssuesAttachmentOperatorSpec
+		err = actual.AssignProperties_From_ServiceApisIssuesAttachmentOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServiceApisIssuesAttachmentOperatorSpec
-	err = actual.AssignProperties_From_ServiceApisIssuesAttachmentOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServiceApisIssuesAttachmentOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -234,29 +194,23 @@ func Test_ServiceApisIssuesAttachmentOperatorSpec_WhenSerializedToJson_Deseriali
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceApisIssuesAttachmentOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceApisIssuesAttachmentOperatorSpec, ServiceApisIssuesAttachmentOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceApisIssuesAttachmentOperatorSpec)
 }
 
 // RunJSONSerializationTestForServiceApisIssuesAttachmentOperatorSpec runs a test to see if a specific instance of ServiceApisIssuesAttachmentOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceApisIssuesAttachmentOperatorSpec(subject ServiceApisIssuesAttachmentOperatorSpec) string {
+func RunJSONSerializationTestForServiceApisIssuesAttachmentOperatorSpec(t *rapid.T) {
+	subject := ServiceApisIssuesAttachmentOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceApisIssuesAttachmentOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -265,28 +219,26 @@ func RunJSONSerializationTestForServiceApisIssuesAttachmentOperatorSpec(subject 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceApisIssuesAttachmentOperatorSpec instances for property testing - lazily instantiated by
 // ServiceApisIssuesAttachmentOperatorSpecGenerator()
-var serviceApisIssuesAttachmentOperatorSpecGenerator gopter.Gen
+var serviceApisIssuesAttachmentOperatorSpecGenerator *rapid.Generator[ServiceApisIssuesAttachmentOperatorSpec]
 
 // ServiceApisIssuesAttachmentOperatorSpecGenerator returns a generator of ServiceApisIssuesAttachmentOperatorSpec instances for property testing.
-func ServiceApisIssuesAttachmentOperatorSpecGenerator() gopter.Gen {
+func ServiceApisIssuesAttachmentOperatorSpecGenerator() *rapid.Generator[ServiceApisIssuesAttachmentOperatorSpec] {
 	if serviceApisIssuesAttachmentOperatorSpecGenerator != nil {
 		return serviceApisIssuesAttachmentOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	serviceApisIssuesAttachmentOperatorSpecGenerator = gen.Struct(reflect.TypeOf(ServiceApisIssuesAttachmentOperatorSpec{}), generators)
+	serviceApisIssuesAttachmentOperatorSpecGenerator = rapid.Just(ServiceApisIssuesAttachmentOperatorSpec{})
 
 	return serviceApisIssuesAttachmentOperatorSpecGenerator
 }
 
+// Test_ServiceApisIssuesAttachment_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServiceApisIssuesAttachment_STATUS can be assigned to storage and back losslessly
 func Test_ServiceApisIssuesAttachment_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -294,44 +246,34 @@ func Test_ServiceApisIssuesAttachment_STATUS_WhenPropertiesConverted_RoundTripsW
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServiceApisIssuesAttachment_STATUS to ServiceApisIssuesAttachment_STATUS via AssignProperties_To_ServiceApisIssuesAttachment_STATUS & AssignProperties_From_ServiceApisIssuesAttachment_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServiceApisIssuesAttachment_STATUS, ServiceApisIssuesAttachment_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServiceApisIssuesAttachment_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServiceApisIssuesAttachment_STATUS tests if a specific instance of ServiceApisIssuesAttachment_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServiceApisIssuesAttachment_STATUS(subject ServiceApisIssuesAttachment_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServiceApisIssuesAttachment_STATUS
+		err := copied.AssignProperties_To_ServiceApisIssuesAttachment_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServiceApisIssuesAttachment_STATUS
-	err := copied.AssignProperties_To_ServiceApisIssuesAttachment_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServiceApisIssuesAttachment_STATUS
+		err = actual.AssignProperties_From_ServiceApisIssuesAttachment_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServiceApisIssuesAttachment_STATUS
-	err = actual.AssignProperties_From_ServiceApisIssuesAttachment_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServiceApisIssuesAttachment_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -341,29 +283,23 @@ func Test_ServiceApisIssuesAttachment_STATUS_WhenSerializedToJson_DeserializesAs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceApisIssuesAttachment_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceApisIssuesAttachment_STATUS, ServiceApisIssuesAttachment_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceApisIssuesAttachment_STATUS)
 }
 
 // RunJSONSerializationTestForServiceApisIssuesAttachment_STATUS runs a test to see if a specific instance of ServiceApisIssuesAttachment_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceApisIssuesAttachment_STATUS(subject ServiceApisIssuesAttachment_STATUS) string {
+func RunJSONSerializationTestForServiceApisIssuesAttachment_STATUS(t *rapid.T) {
+	subject := ServiceApisIssuesAttachment_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceApisIssuesAttachment_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -372,39 +308,37 @@ func RunJSONSerializationTestForServiceApisIssuesAttachment_STATUS(subject Servi
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceApisIssuesAttachment_STATUS instances for property testing - lazily instantiated by
 // ServiceApisIssuesAttachment_STATUSGenerator()
-var serviceApisIssuesAttachment_STATUSGenerator gopter.Gen
+var serviceApisIssuesAttachment_STATUSGenerator *rapid.Generator[ServiceApisIssuesAttachment_STATUS]
 
 // ServiceApisIssuesAttachment_STATUSGenerator returns a generator of ServiceApisIssuesAttachment_STATUS instances for property testing.
-func ServiceApisIssuesAttachment_STATUSGenerator() gopter.Gen {
+func ServiceApisIssuesAttachment_STATUSGenerator() *rapid.Generator[ServiceApisIssuesAttachment_STATUS] {
 	if serviceApisIssuesAttachment_STATUSGenerator != nil {
 		return serviceApisIssuesAttachment_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceApisIssuesAttachment_STATUS(generators)
-	serviceApisIssuesAttachment_STATUSGenerator = gen.Struct(reflect.TypeOf(ServiceApisIssuesAttachment_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	serviceApisIssuesAttachment_STATUSGenerator = rapid.Custom(func(t *rapid.T) ServiceApisIssuesAttachment_STATUS {
+		var result ServiceApisIssuesAttachment_STATUS
+		result.Content = ptrString.Draw(t, "Content")
+		result.ContentFormat = ptrString.Draw(t, "ContentFormat")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Title = ptrString.Draw(t, "Title")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return serviceApisIssuesAttachment_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForServiceApisIssuesAttachment_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServiceApisIssuesAttachment_STATUS(gens map[string]gopter.Gen) {
-	gens["Content"] = gen.PtrOf(gen.AlphaString())
-	gens["ContentFormat"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Title"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_ServiceApisIssuesAttachment_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServiceApisIssuesAttachment_Spec can be assigned to storage and back losslessly
 func Test_ServiceApisIssuesAttachment_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -412,44 +346,34 @@ func Test_ServiceApisIssuesAttachment_Spec_WhenPropertiesConverted_RoundTripsWit
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServiceApisIssuesAttachment_Spec to ServiceApisIssuesAttachment_Spec via AssignProperties_To_ServiceApisIssuesAttachment_Spec & AssignProperties_From_ServiceApisIssuesAttachment_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServiceApisIssuesAttachment_Spec, ServiceApisIssuesAttachment_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServiceApisIssuesAttachment_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServiceApisIssuesAttachment_Spec tests if a specific instance of ServiceApisIssuesAttachment_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServiceApisIssuesAttachment_Spec(subject ServiceApisIssuesAttachment_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServiceApisIssuesAttachment_Spec
+		err := copied.AssignProperties_To_ServiceApisIssuesAttachment_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServiceApisIssuesAttachment_Spec
-	err := copied.AssignProperties_To_ServiceApisIssuesAttachment_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServiceApisIssuesAttachment_Spec
+		err = actual.AssignProperties_From_ServiceApisIssuesAttachment_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServiceApisIssuesAttachment_Spec
-	err = actual.AssignProperties_From_ServiceApisIssuesAttachment_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServiceApisIssuesAttachment_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -459,29 +383,23 @@ func Test_ServiceApisIssuesAttachment_Spec_WhenSerializedToJson_DeserializesAsEq
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceApisIssuesAttachment_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceApisIssuesAttachment_Spec, ServiceApisIssuesAttachment_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceApisIssuesAttachment_Spec)
 }
 
 // RunJSONSerializationTestForServiceApisIssuesAttachment_Spec runs a test to see if a specific instance of ServiceApisIssuesAttachment_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceApisIssuesAttachment_Spec(subject ServiceApisIssuesAttachment_Spec) string {
+func RunJSONSerializationTestForServiceApisIssuesAttachment_Spec(t *rapid.T) {
+	subject := ServiceApisIssuesAttachment_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceApisIssuesAttachment_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -490,47 +408,33 @@ func RunJSONSerializationTestForServiceApisIssuesAttachment_Spec(subject Service
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceApisIssuesAttachment_Spec instances for property testing - lazily instantiated by
 // ServiceApisIssuesAttachment_SpecGenerator()
-var serviceApisIssuesAttachment_SpecGenerator gopter.Gen
+var serviceApisIssuesAttachment_SpecGenerator *rapid.Generator[ServiceApisIssuesAttachment_Spec]
 
 // ServiceApisIssuesAttachment_SpecGenerator returns a generator of ServiceApisIssuesAttachment_Spec instances for property testing.
-// We first initialize serviceApisIssuesAttachment_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServiceApisIssuesAttachment_SpecGenerator() gopter.Gen {
+func ServiceApisIssuesAttachment_SpecGenerator() *rapid.Generator[ServiceApisIssuesAttachment_Spec] {
 	if serviceApisIssuesAttachment_SpecGenerator != nil {
 		return serviceApisIssuesAttachment_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceApisIssuesAttachment_Spec(generators)
-	serviceApisIssuesAttachment_SpecGenerator = gen.Struct(reflect.TypeOf(ServiceApisIssuesAttachment_Spec{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	azureName := rapid.String()
+	operatorSpec := rapid.Ptr(ServiceApisIssuesAttachmentOperatorSpecGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceApisIssuesAttachment_Spec(generators)
-	AddRelatedPropertyGeneratorsForServiceApisIssuesAttachment_Spec(generators)
-	serviceApisIssuesAttachment_SpecGenerator = gen.Struct(reflect.TypeOf(ServiceApisIssuesAttachment_Spec{}), generators)
+	serviceApisIssuesAttachment_SpecGenerator = rapid.Custom(func(t *rapid.T) ServiceApisIssuesAttachment_Spec {
+		var result ServiceApisIssuesAttachment_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.Content = ptrString.Draw(t, "Content")
+		result.ContentFormat = ptrString.Draw(t, "ContentFormat")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.Title = ptrString.Draw(t, "Title")
+		return result
+	})
 
 	return serviceApisIssuesAttachment_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServiceApisIssuesAttachment_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServiceApisIssuesAttachment_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["Content"] = gen.PtrOf(gen.AlphaString())
-	gens["ContentFormat"] = gen.PtrOf(gen.AlphaString())
-	gens["Title"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForServiceApisIssuesAttachment_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServiceApisIssuesAttachment_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(ServiceApisIssuesAttachmentOperatorSpecGenerator())
 }

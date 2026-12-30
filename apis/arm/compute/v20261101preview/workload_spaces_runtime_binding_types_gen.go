@@ -256,14 +256,9 @@ type WorkloadSpacesRuntimeBinding_Spec struct {
 	// doesn't have to be.
 	AzureName string `json:"azureName,omitempty"`
 
-	// Kind: Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g.
-	// ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this
-	// value.
-	Kind *RuntimeBindingKind `json:"kind,omitempty"`
-
 	// +kubebuilder:validation:Required
-	// Location: The geo-location where the resource lives
-	Location *string `json:"location,omitempty"`
+	// Kind: The runtime technology, fixed when the binding is created.
+	Kind *RuntimeBindingKind `json:"kind,omitempty"`
 
 	// OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
 	// passed directly to Azure
@@ -275,11 +270,9 @@ type WorkloadSpacesRuntimeBinding_Spec struct {
 	// reference to a compute.azure.hfl.dev/WorkloadSpace resource
 	Owner *genruntime.KnownResourceReference `group:"compute.azure.hfl.dev" json:"owner,omitempty" kind:"WorkloadSpace"`
 
+	// +kubebuilder:validation:Required
 	// Properties: The resource-specific properties for this resource.
 	Properties *RuntimeBindingProperties `json:"properties,omitempty"`
-
-	// Tags: Resource tags.
-	Tags map[string]string `json:"tags,omitempty"`
 }
 
 var _ genruntime.ARMTransformer = &WorkloadSpacesRuntimeBinding_Spec{}
@@ -299,12 +292,6 @@ func (binding *WorkloadSpacesRuntimeBinding_Spec) ConvertToARM(resolved genrunti
 		result.Kind = &kind
 	}
 
-	// Set property "Location":
-	if binding.Location != nil {
-		location := *binding.Location
-		result.Location = &location
-	}
-
 	// Set property "Name":
 	result.Name = resolved.Name
 
@@ -316,14 +303,6 @@ func (binding *WorkloadSpacesRuntimeBinding_Spec) ConvertToARM(resolved genrunti
 		}
 		properties := *properties_ARM.(*arm.RuntimeBindingProperties)
 		result.Properties = &properties
-	}
-
-	// Set property "Tags":
-	if binding.Tags != nil {
-		result.Tags = make(map[string]string, len(binding.Tags))
-		for key, value := range binding.Tags {
-			result.Tags[key] = value
-		}
 	}
 	return result, nil
 }
@@ -351,12 +330,6 @@ func (binding *WorkloadSpacesRuntimeBinding_Spec) PopulateFromARM(owner genrunti
 		binding.Kind = &kind
 	}
 
-	// Set property "Location":
-	if typedInput.Location != nil {
-		location := *typedInput.Location
-		binding.Location = &location
-	}
-
 	// no assignment for property "OperatorSpec"
 
 	// Set property "Owner":
@@ -374,14 +347,6 @@ func (binding *WorkloadSpacesRuntimeBinding_Spec) PopulateFromARM(owner genrunti
 		}
 		properties := properties1
 		binding.Properties = &properties
-	}
-
-	// Set property "Tags":
-	if typedInput.Tags != nil {
-		binding.Tags = make(map[string]string, len(typedInput.Tags))
-		for key, value := range typedInput.Tags {
-			binding.Tags[key] = value
-		}
 	}
 
 	// No error
@@ -453,9 +418,6 @@ func (binding *WorkloadSpacesRuntimeBinding_Spec) AssignProperties_From_Workload
 		binding.Kind = nil
 	}
 
-	// Location
-	binding.Location = genruntime.ClonePointerToString(source.Location)
-
 	// OperatorSpec
 	if source.OperatorSpec != nil {
 		var operatorSpec WorkloadSpacesRuntimeBindingOperatorSpec
@@ -488,9 +450,6 @@ func (binding *WorkloadSpacesRuntimeBinding_Spec) AssignProperties_From_Workload
 		binding.Properties = nil
 	}
 
-	// Tags
-	binding.Tags = genruntime.CloneMapOfStringToString(source.Tags)
-
 	// No error
 	return nil
 }
@@ -510,9 +469,6 @@ func (binding *WorkloadSpacesRuntimeBinding_Spec) AssignProperties_To_WorkloadSp
 	} else {
 		destination.Kind = nil
 	}
-
-	// Location
-	destination.Location = genruntime.ClonePointerToString(binding.Location)
 
 	// OperatorSpec
 	if binding.OperatorSpec != nil {
@@ -549,9 +505,6 @@ func (binding *WorkloadSpacesRuntimeBinding_Spec) AssignProperties_To_WorkloadSp
 		destination.Properties = nil
 	}
 
-	// Tags
-	destination.Tags = genruntime.CloneMapOfStringToString(binding.Tags)
-
 	// Update the property bag
 	if len(propertyBag) > 0 {
 		destination.PropertyBag = propertyBag
@@ -574,9 +527,6 @@ func (binding *WorkloadSpacesRuntimeBinding_Spec) Initialize_From_WorkloadSpaces
 		binding.Kind = nil
 	}
 
-	// Location
-	binding.Location = genruntime.ClonePointerToString(source.Location)
-
 	// Properties
 	if source.Properties != nil {
 		var property RuntimeBindingProperties
@@ -588,9 +538,6 @@ func (binding *WorkloadSpacesRuntimeBinding_Spec) Initialize_From_WorkloadSpaces
 	} else {
 		binding.Properties = nil
 	}
-
-	// Tags
-	binding.Tags = genruntime.CloneMapOfStringToString(source.Tags)
 
 	// No error
 	return nil
@@ -614,13 +561,8 @@ type WorkloadSpacesRuntimeBinding_STATUS struct {
 	// "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
 	Id *string `json:"id,omitempty"`
 
-	// Kind: Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g.
-	// ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this
-	// value.
+	// Kind: The runtime technology, fixed when the binding is created.
 	Kind *RuntimeBindingKind_STATUS `json:"kind,omitempty"`
-
-	// Location: The geo-location where the resource lives
-	Location *string `json:"location,omitempty"`
 
 	// Name: The name of the resource
 	Name *string `json:"name,omitempty"`
@@ -630,9 +572,6 @@ type WorkloadSpacesRuntimeBinding_STATUS struct {
 
 	// SystemData: Azure Resource Manager metadata containing createdBy and modifiedBy information.
 	SystemData *SystemData_STATUS `json:"systemData,omitempty"`
-
-	// Tags: Resource tags.
-	Tags map[string]string `json:"tags,omitempty"`
 
 	// Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 	Type *string `json:"type,omitempty"`
@@ -718,12 +657,6 @@ func (binding *WorkloadSpacesRuntimeBinding_STATUS) PopulateFromARM(owner genrun
 		binding.Kind = &kind
 	}
 
-	// Set property "Location":
-	if typedInput.Location != nil {
-		location := *typedInput.Location
-		binding.Location = &location
-	}
-
 	// Set property "Name":
 	if typedInput.Name != nil {
 		name := *typedInput.Name
@@ -750,14 +683,6 @@ func (binding *WorkloadSpacesRuntimeBinding_STATUS) PopulateFromARM(owner genrun
 		}
 		systemData := systemData1
 		binding.SystemData = &systemData
-	}
-
-	// Set property "Tags":
-	if typedInput.Tags != nil {
-		binding.Tags = make(map[string]string, len(typedInput.Tags))
-		for key, value := range typedInput.Tags {
-			binding.Tags[key] = value
-		}
 	}
 
 	// Set property "Type":
@@ -788,9 +713,6 @@ func (binding *WorkloadSpacesRuntimeBinding_STATUS) AssignProperties_From_Worklo
 		binding.Kind = nil
 	}
 
-	// Location
-	binding.Location = genruntime.ClonePointerToString(source.Location)
-
 	// Name
 	binding.Name = genruntime.ClonePointerToString(source.Name)
 
@@ -818,9 +740,6 @@ func (binding *WorkloadSpacesRuntimeBinding_STATUS) AssignProperties_From_Worklo
 		binding.SystemData = nil
 	}
 
-	// Tags
-	binding.Tags = genruntime.CloneMapOfStringToString(source.Tags)
-
 	// Type
 	binding.Type = genruntime.ClonePointerToString(source.Type)
 
@@ -846,9 +765,6 @@ func (binding *WorkloadSpacesRuntimeBinding_STATUS) AssignProperties_To_Workload
 	} else {
 		destination.Kind = nil
 	}
-
-	// Location
-	destination.Location = genruntime.ClonePointerToString(binding.Location)
 
 	// Name
 	destination.Name = genruntime.ClonePointerToString(binding.Name)
@@ -876,9 +792,6 @@ func (binding *WorkloadSpacesRuntimeBinding_STATUS) AssignProperties_To_Workload
 	} else {
 		destination.SystemData = nil
 	}
-
-	// Tags
-	destination.Tags = genruntime.CloneMapOfStringToString(binding.Tags)
 
 	// Type
 	destination.Type = genruntime.ClonePointerToString(binding.Type)
@@ -1609,8 +1522,14 @@ type ManagedRuntimeBindingProperties_STATUS struct {
 	// ManagedProfile: The limited service-managed runtime configuration.
 	ManagedProfile *ManagedRuntimeProfile_STATUS `json:"managedProfile,omitempty"`
 
+	// Message: Actionable detail when the binding is not ready.
+	Message *string `json:"message,omitempty"`
+
 	// NetworkProfile: The runtime network configuration for a managed runtime.
 	NetworkProfile *RuntimeNetworkProfile_STATUS `json:"networkProfile,omitempty"`
+
+	// Ownership: The ownership of the provider resource.
+	Ownership *RuntimeOwnership_STATUS `json:"ownership,omitempty"`
 
 	// ProviderResourceId: The provider resource created or referenced by the binding.
 	ProviderResourceId *string `json:"providerResourceId,omitempty"`
@@ -1620,6 +1539,9 @@ type ManagedRuntimeBindingProperties_STATUS struct {
 
 	// ProvisioningState: The provisioning state of the runtime binding.
 	ProvisioningState *ProvisioningState_STATUS `json:"provisioningState,omitempty"`
+
+	// State: Runtime readiness, independent of the most recent write operation.
+	State *RuntimeState_STATUS `json:"state,omitempty"`
 }
 
 var _ genruntime.FromARMConverter = &ManagedRuntimeBindingProperties_STATUS{}
@@ -1658,6 +1580,12 @@ func (properties *ManagedRuntimeBindingProperties_STATUS) PopulateFromARM(owner 
 		properties.ManagedProfile = &managedProfile
 	}
 
+	// Set property "Message":
+	if typedInput.Message != nil {
+		message := *typedInput.Message
+		properties.Message = &message
+	}
+
 	// Set property "NetworkProfile":
 	if typedInput.NetworkProfile != nil {
 		var networkProfile1 RuntimeNetworkProfile_STATUS
@@ -1667,6 +1595,14 @@ func (properties *ManagedRuntimeBindingProperties_STATUS) PopulateFromARM(owner 
 		}
 		networkProfile := networkProfile1
 		properties.NetworkProfile = &networkProfile
+	}
+
+	// Set property "Ownership":
+	if typedInput.Ownership != nil {
+		var temp string
+		temp = string(*typedInput.Ownership)
+		ownership := RuntimeOwnership_STATUS(temp)
+		properties.Ownership = &ownership
 	}
 
 	// Set property "ProviderResourceId":
@@ -1688,6 +1624,14 @@ func (properties *ManagedRuntimeBindingProperties_STATUS) PopulateFromARM(owner 
 		provisioningStateTemp = string(*typedInput.ProvisioningState)
 		provisioningState := ProvisioningState_STATUS(provisioningStateTemp)
 		properties.ProvisioningState = &provisioningState
+	}
+
+	// Set property "State":
+	if typedInput.State != nil {
+		var stateTemp string
+		stateTemp = string(*typedInput.State)
+		state := RuntimeState_STATUS(stateTemp)
+		properties.State = &state
 	}
 
 	// No error
@@ -1721,6 +1665,9 @@ func (properties *ManagedRuntimeBindingProperties_STATUS) AssignProperties_From_
 		properties.ManagedProfile = nil
 	}
 
+	// Message
+	properties.Message = genruntime.ClonePointerToString(source.Message)
+
 	// NetworkProfile
 	if source.NetworkProfile != nil {
 		var networkProfile RuntimeNetworkProfile_STATUS
@@ -1731,6 +1678,15 @@ func (properties *ManagedRuntimeBindingProperties_STATUS) AssignProperties_From_
 		properties.NetworkProfile = &networkProfile
 	} else {
 		properties.NetworkProfile = nil
+	}
+
+	// Ownership
+	if source.Ownership != nil {
+		ownership := *source.Ownership
+		ownershipTemp := genruntime.ToEnum(ownership, runtimeOwnership_STATUS_Values)
+		properties.Ownership = &ownershipTemp
+	} else {
+		properties.Ownership = nil
 	}
 
 	// ProviderResourceId
@@ -1752,6 +1708,15 @@ func (properties *ManagedRuntimeBindingProperties_STATUS) AssignProperties_From_
 		properties.ProvisioningState = &provisioningStateTemp
 	} else {
 		properties.ProvisioningState = nil
+	}
+
+	// State
+	if source.State != nil {
+		state := *source.State
+		stateTemp := genruntime.ToEnum(state, runtimeState_STATUS_Values)
+		properties.State = &stateTemp
+	} else {
+		properties.State = nil
 	}
 
 	// No error
@@ -1787,6 +1752,9 @@ func (properties *ManagedRuntimeBindingProperties_STATUS) AssignProperties_To_Ma
 		destination.ManagedProfile = nil
 	}
 
+	// Message
+	destination.Message = genruntime.ClonePointerToString(properties.Message)
+
 	// NetworkProfile
 	if properties.NetworkProfile != nil {
 		var networkProfile storage.RuntimeNetworkProfile_STATUS
@@ -1797,6 +1765,14 @@ func (properties *ManagedRuntimeBindingProperties_STATUS) AssignProperties_To_Ma
 		destination.NetworkProfile = &networkProfile
 	} else {
 		destination.NetworkProfile = nil
+	}
+
+	// Ownership
+	if properties.Ownership != nil {
+		ownership := string(*properties.Ownership)
+		destination.Ownership = &ownership
+	} else {
+		destination.Ownership = nil
 	}
 
 	// ProviderResourceId
@@ -1816,6 +1792,14 @@ func (properties *ManagedRuntimeBindingProperties_STATUS) AssignProperties_To_Ma
 		destination.ProvisioningState = &provisioningState
 	} else {
 		destination.ProvisioningState = nil
+	}
+
+	// State
+	if properties.State != nil {
+		state := string(*properties.State)
+		destination.State = &state
+	} else {
+		destination.State = nil
 	}
 
 	// Update the property bag
@@ -2097,8 +2081,14 @@ type ReferencedRuntimeBindingProperties_STATUS struct {
 	// IdentityProfile: The runtime identity configuration for a managed runtime.
 	IdentityProfile *RuntimeIdentityProfile_STATUS `json:"identityProfile,omitempty"`
 
+	// Message: Actionable detail when the binding is not ready.
+	Message *string `json:"message,omitempty"`
+
 	// NetworkProfile: The runtime network configuration for a managed runtime.
 	NetworkProfile *RuntimeNetworkProfile_STATUS `json:"networkProfile,omitempty"`
+
+	// Ownership: The ownership of the provider resource.
+	Ownership *RuntimeOwnership_STATUS `json:"ownership,omitempty"`
 
 	// ProviderResourceId: The provider resource created or referenced by the binding.
 	ProviderResourceId *string `json:"providerResourceId,omitempty"`
@@ -2111,6 +2101,9 @@ type ReferencedRuntimeBindingProperties_STATUS struct {
 
 	// ResourceId: The existing customer-owned runtime resource.
 	ResourceId *string `json:"resourceId,omitempty"`
+
+	// State: Runtime readiness, independent of the most recent write operation.
+	State *RuntimeState_STATUS `json:"state,omitempty"`
 }
 
 var _ genruntime.FromARMConverter = &ReferencedRuntimeBindingProperties_STATUS{}
@@ -2138,6 +2131,12 @@ func (properties *ReferencedRuntimeBindingProperties_STATUS) PopulateFromARM(own
 		properties.IdentityProfile = &identityProfile
 	}
 
+	// Set property "Message":
+	if typedInput.Message != nil {
+		message := *typedInput.Message
+		properties.Message = &message
+	}
+
 	// Set property "NetworkProfile":
 	if typedInput.NetworkProfile != nil {
 		var networkProfile1 RuntimeNetworkProfile_STATUS
@@ -2147,6 +2146,14 @@ func (properties *ReferencedRuntimeBindingProperties_STATUS) PopulateFromARM(own
 		}
 		networkProfile := networkProfile1
 		properties.NetworkProfile = &networkProfile
+	}
+
+	// Set property "Ownership":
+	if typedInput.Ownership != nil {
+		var temp string
+		temp = string(*typedInput.Ownership)
+		ownership := RuntimeOwnership_STATUS(temp)
+		properties.Ownership = &ownership
 	}
 
 	// Set property "ProviderResourceId":
@@ -2176,6 +2183,14 @@ func (properties *ReferencedRuntimeBindingProperties_STATUS) PopulateFromARM(own
 		properties.ResourceId = &resourceId
 	}
 
+	// Set property "State":
+	if typedInput.State != nil {
+		var stateTemp string
+		stateTemp = string(*typedInput.State)
+		state := RuntimeState_STATUS(stateTemp)
+		properties.State = &state
+	}
+
 	// No error
 	return nil
 }
@@ -2195,6 +2210,9 @@ func (properties *ReferencedRuntimeBindingProperties_STATUS) AssignProperties_Fr
 		properties.IdentityProfile = nil
 	}
 
+	// Message
+	properties.Message = genruntime.ClonePointerToString(source.Message)
+
 	// NetworkProfile
 	if source.NetworkProfile != nil {
 		var networkProfile RuntimeNetworkProfile_STATUS
@@ -2205,6 +2223,15 @@ func (properties *ReferencedRuntimeBindingProperties_STATUS) AssignProperties_Fr
 		properties.NetworkProfile = &networkProfile
 	} else {
 		properties.NetworkProfile = nil
+	}
+
+	// Ownership
+	if source.Ownership != nil {
+		ownership := *source.Ownership
+		ownershipTemp := genruntime.ToEnum(ownership, runtimeOwnership_STATUS_Values)
+		properties.Ownership = &ownershipTemp
+	} else {
+		properties.Ownership = nil
 	}
 
 	// ProviderResourceId
@@ -2231,6 +2258,15 @@ func (properties *ReferencedRuntimeBindingProperties_STATUS) AssignProperties_Fr
 	// ResourceId
 	properties.ResourceId = genruntime.ClonePointerToString(source.ResourceId)
 
+	// State
+	if source.State != nil {
+		state := *source.State
+		stateTemp := genruntime.ToEnum(state, runtimeState_STATUS_Values)
+		properties.State = &stateTemp
+	} else {
+		properties.State = nil
+	}
+
 	// No error
 	return nil
 }
@@ -2252,6 +2288,9 @@ func (properties *ReferencedRuntimeBindingProperties_STATUS) AssignProperties_To
 		destination.IdentityProfile = nil
 	}
 
+	// Message
+	destination.Message = genruntime.ClonePointerToString(properties.Message)
+
 	// NetworkProfile
 	if properties.NetworkProfile != nil {
 		var networkProfile storage.RuntimeNetworkProfile_STATUS
@@ -2262,6 +2301,14 @@ func (properties *ReferencedRuntimeBindingProperties_STATUS) AssignProperties_To
 		destination.NetworkProfile = &networkProfile
 	} else {
 		destination.NetworkProfile = nil
+	}
+
+	// Ownership
+	if properties.Ownership != nil {
+		ownership := string(*properties.Ownership)
+		destination.Ownership = &ownership
+	} else {
+		destination.Ownership = nil
 	}
 
 	// ProviderResourceId
@@ -2285,6 +2332,14 @@ func (properties *ReferencedRuntimeBindingProperties_STATUS) AssignProperties_To
 
 	// ResourceId
 	destination.ResourceId = genruntime.ClonePointerToString(properties.ResourceId)
+
+	// State
+	if properties.State != nil {
+		state := string(*properties.State)
+		destination.State = &state
+	} else {
+		destination.State = nil
+	}
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
@@ -2519,6 +2574,7 @@ var referencedRuntimeBindingProperties_ProvisioningMode_STATUS_Values = map[stri
 
 // Identity configuration for a managed runtime.
 type RuntimeIdentityProfile struct {
+	// +kubebuilder:validation:Required
 	// ExecutionIdentity: The identity made available to the execution runtime.
 	ExecutionIdentity *ExecutionIdentity `json:"executionIdentity,omitempty"`
 }
@@ -2949,25 +3005,47 @@ func (profile *RuntimeNetworkProfile_STATUS) AssignProperties_To_RuntimeNetworkP
 	return nil
 }
 
+// The ownership of the provider resource associated with a runtime binding.
+type RuntimeOwnership_STATUS string
+
+const (
+	RuntimeOwnership_STATUS_Created    = RuntimeOwnership_STATUS("Created")
+	RuntimeOwnership_STATUS_Referenced = RuntimeOwnership_STATUS("Referenced")
+)
+
+// Mapping from string to RuntimeOwnership_STATUS
+var runtimeOwnership_STATUS_Values = map[string]RuntimeOwnership_STATUS{
+	"created":    RuntimeOwnership_STATUS_Created,
+	"referenced": RuntimeOwnership_STATUS_Referenced,
+}
+
 // The egress ownership mode for a managed runtime.
-// +kubebuilder:validation:Enum={"CustomerManaged"}
+// +kubebuilder:validation:Enum={"CustomerManaged","ServiceManaged"}
 type EgressMode string
 
-const EgressMode_CustomerManaged = EgressMode("CustomerManaged")
+const (
+	EgressMode_CustomerManaged = EgressMode("CustomerManaged")
+	EgressMode_ServiceManaged  = EgressMode("ServiceManaged")
+)
 
 // Mapping from string to EgressMode
 var egressMode_Values = map[string]EgressMode{
 	"customermanaged": EgressMode_CustomerManaged,
+	"servicemanaged":  EgressMode_ServiceManaged,
 }
 
 // The egress ownership mode for a managed runtime.
 type EgressMode_STATUS string
 
-const EgressMode_STATUS_CustomerManaged = EgressMode_STATUS("CustomerManaged")
+const (
+	EgressMode_STATUS_CustomerManaged = EgressMode_STATUS("CustomerManaged")
+	EgressMode_STATUS_ServiceManaged  = EgressMode_STATUS("ServiceManaged")
+)
 
 // Mapping from string to EgressMode_STATUS
 var egressMode_STATUS_Values = map[string]EgressMode_STATUS{
 	"customermanaged": EgressMode_STATUS_CustomerManaged,
+	"servicemanaged":  EgressMode_STATUS_ServiceManaged,
 }
 
 type ExecutionIdentity struct {

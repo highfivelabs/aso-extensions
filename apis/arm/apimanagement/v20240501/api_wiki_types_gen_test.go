@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_ApiWiki_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of ApiWiki round trips to the hub storage version and back losslessly
 func Test_ApiWiki_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_ApiWiki_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ApiWiki to hub returns original",
-		prop.ForAll(RunResourceConversionTestForApiWiki, ApiWikiGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ApiWikiGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.ApiWiki
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual ApiWiki
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForApiWiki tests if a specific instance of ApiWiki round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForApiWiki(subject ApiWiki) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.ApiWiki
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual ApiWiki
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_ApiWiki_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ApiWiki can be assigned to storage and back losslessly
 func Test_ApiWiki_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_ApiWiki_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ApiWiki to ApiWiki via AssignProperties_To_ApiWiki & AssignProperties_From_ApiWiki returns original",
-		prop.ForAll(RunPropertyAssignmentTestForApiWiki, ApiWikiGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ApiWikiGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForApiWiki tests if a specific instance of ApiWiki can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForApiWiki(subject ApiWiki) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ApiWiki
+		err := copied.AssignProperties_To_ApiWiki(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ApiWiki
-	err := copied.AssignProperties_To_ApiWiki(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ApiWiki
+		err = actual.AssignProperties_From_ApiWiki(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ApiWiki
-	err = actual.AssignProperties_From_ApiWiki(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ApiWiki_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_ApiWiki_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiWiki via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiWiki, ApiWikiGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiWiki)
 }
 
 // RunJSONSerializationTestForApiWiki runs a test to see if a specific instance of ApiWiki round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiWiki(subject ApiWiki) string {
+func RunJSONSerializationTestForApiWiki(t *rapid.T) {
+	subject := ApiWikiGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiWiki
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,34 +122,33 @@ func RunJSONSerializationTestForApiWiki(subject ApiWiki) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiWiki instances for property testing - lazily instantiated by ApiWikiGenerator()
-var apiWikiGenerator gopter.Gen
+var apiWikiGenerator *rapid.Generator[ApiWiki]
 
 // ApiWikiGenerator returns a generator of ApiWiki instances for property testing.
-func ApiWikiGenerator() gopter.Gen {
+func ApiWikiGenerator() *rapid.Generator[ApiWiki] {
 	if apiWikiGenerator != nil {
 		return apiWikiGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForApiWiki(generators)
-	apiWikiGenerator = gen.Struct(reflect.TypeOf(ApiWiki{}), generators)
+	spec := ApiWiki_SpecGenerator()
+	status := ApiWiki_STATUSGenerator()
+
+	apiWikiGenerator = rapid.Custom(func(t *rapid.T) ApiWiki {
+		var result ApiWiki
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return apiWikiGenerator
 }
 
-// AddRelatedPropertyGeneratorsForApiWiki is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForApiWiki(gens map[string]gopter.Gen) {
-	gens["Spec"] = ApiWiki_SpecGenerator()
-	gens["Status"] = ApiWiki_STATUSGenerator()
-}
-
+// Test_ApiWikiOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ApiWikiOperatorSpec can be assigned to storage and back losslessly
 func Test_ApiWikiOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -186,44 +156,34 @@ func Test_ApiWikiOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ApiWikiOperatorSpec to ApiWikiOperatorSpec via AssignProperties_To_ApiWikiOperatorSpec & AssignProperties_From_ApiWikiOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForApiWikiOperatorSpec, ApiWikiOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ApiWikiOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForApiWikiOperatorSpec tests if a specific instance of ApiWikiOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForApiWikiOperatorSpec(subject ApiWikiOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ApiWikiOperatorSpec
+		err := copied.AssignProperties_To_ApiWikiOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ApiWikiOperatorSpec
-	err := copied.AssignProperties_To_ApiWikiOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ApiWikiOperatorSpec
+		err = actual.AssignProperties_From_ApiWikiOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ApiWikiOperatorSpec
-	err = actual.AssignProperties_From_ApiWikiOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ApiWikiOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -233,29 +193,23 @@ func Test_ApiWikiOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiWikiOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiWikiOperatorSpec, ApiWikiOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiWikiOperatorSpec)
 }
 
 // RunJSONSerializationTestForApiWikiOperatorSpec runs a test to see if a specific instance of ApiWikiOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiWikiOperatorSpec(subject ApiWikiOperatorSpec) string {
+func RunJSONSerializationTestForApiWikiOperatorSpec(t *rapid.T) {
+	subject := ApiWikiOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiWikiOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -264,28 +218,26 @@ func RunJSONSerializationTestForApiWikiOperatorSpec(subject ApiWikiOperatorSpec)
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiWikiOperatorSpec instances for property testing - lazily instantiated by
 // ApiWikiOperatorSpecGenerator()
-var apiWikiOperatorSpecGenerator gopter.Gen
+var apiWikiOperatorSpecGenerator *rapid.Generator[ApiWikiOperatorSpec]
 
 // ApiWikiOperatorSpecGenerator returns a generator of ApiWikiOperatorSpec instances for property testing.
-func ApiWikiOperatorSpecGenerator() gopter.Gen {
+func ApiWikiOperatorSpecGenerator() *rapid.Generator[ApiWikiOperatorSpec] {
 	if apiWikiOperatorSpecGenerator != nil {
 		return apiWikiOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	apiWikiOperatorSpecGenerator = gen.Struct(reflect.TypeOf(ApiWikiOperatorSpec{}), generators)
+	apiWikiOperatorSpecGenerator = rapid.Just(ApiWikiOperatorSpec{})
 
 	return apiWikiOperatorSpecGenerator
 }
 
+// Test_ApiWiki_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ApiWiki_STATUS can be assigned to storage and back losslessly
 func Test_ApiWiki_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -293,44 +245,34 @@ func Test_ApiWiki_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ApiWiki_STATUS to ApiWiki_STATUS via AssignProperties_To_ApiWiki_STATUS & AssignProperties_From_ApiWiki_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForApiWiki_STATUS, ApiWiki_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ApiWiki_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForApiWiki_STATUS tests if a specific instance of ApiWiki_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForApiWiki_STATUS(subject ApiWiki_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ApiWiki_STATUS
+		err := copied.AssignProperties_To_ApiWiki_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ApiWiki_STATUS
-	err := copied.AssignProperties_To_ApiWiki_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ApiWiki_STATUS
+		err = actual.AssignProperties_From_ApiWiki_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ApiWiki_STATUS
-	err = actual.AssignProperties_From_ApiWiki_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ApiWiki_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -340,29 +282,23 @@ func Test_ApiWiki_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiWiki_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiWiki_STATUS, ApiWiki_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiWiki_STATUS)
 }
 
 // RunJSONSerializationTestForApiWiki_STATUS runs a test to see if a specific instance of ApiWiki_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiWiki_STATUS(subject ApiWiki_STATUS) string {
+func RunJSONSerializationTestForApiWiki_STATUS(t *rapid.T) {
+	subject := ApiWiki_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiWiki_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -371,49 +307,35 @@ func RunJSONSerializationTestForApiWiki_STATUS(subject ApiWiki_STATUS) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiWiki_STATUS instances for property testing - lazily instantiated by ApiWiki_STATUSGenerator()
-var apiWiki_STATUSGenerator gopter.Gen
+var apiWiki_STATUSGenerator *rapid.Generator[ApiWiki_STATUS]
 
 // ApiWiki_STATUSGenerator returns a generator of ApiWiki_STATUS instances for property testing.
-// We first initialize apiWiki_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ApiWiki_STATUSGenerator() gopter.Gen {
+func ApiWiki_STATUSGenerator() *rapid.Generator[ApiWiki_STATUS] {
 	if apiWiki_STATUSGenerator != nil {
 		return apiWiki_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiWiki_STATUS(generators)
-	apiWiki_STATUSGenerator = gen.Struct(reflect.TypeOf(ApiWiki_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	documents := rapid.SliceOf(WikiDocumentationContract_STATUSGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiWiki_STATUS(generators)
-	AddRelatedPropertyGeneratorsForApiWiki_STATUS(generators)
-	apiWiki_STATUSGenerator = gen.Struct(reflect.TypeOf(ApiWiki_STATUS{}), generators)
+	apiWiki_STATUSGenerator = rapid.Custom(func(t *rapid.T) ApiWiki_STATUS {
+		var result ApiWiki_STATUS
+		result.Documents = documents.Draw(t, "Documents")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return apiWiki_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForApiWiki_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForApiWiki_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForApiWiki_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForApiWiki_STATUS(gens map[string]gopter.Gen) {
-	gens["Documents"] = gen.SliceOf(WikiDocumentationContract_STATUSGenerator())
-}
-
+// Test_ApiWiki_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ApiWiki_Spec can be assigned to storage and back losslessly
 func Test_ApiWiki_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -421,44 +343,34 @@ func Test_ApiWiki_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ApiWiki_Spec to ApiWiki_Spec via AssignProperties_To_ApiWiki_Spec & AssignProperties_From_ApiWiki_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForApiWiki_Spec, ApiWiki_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ApiWiki_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForApiWiki_Spec tests if a specific instance of ApiWiki_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForApiWiki_Spec(subject ApiWiki_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ApiWiki_Spec
+		err := copied.AssignProperties_To_ApiWiki_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ApiWiki_Spec
-	err := copied.AssignProperties_To_ApiWiki_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ApiWiki_Spec
+		err = actual.AssignProperties_From_ApiWiki_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ApiWiki_Spec
-	err = actual.AssignProperties_From_ApiWiki_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ApiWiki_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -468,29 +380,23 @@ func Test_ApiWiki_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiWiki_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiWiki_Spec, ApiWiki_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiWiki_Spec)
 }
 
 // RunJSONSerializationTestForApiWiki_Spec runs a test to see if a specific instance of ApiWiki_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiWiki_Spec(subject ApiWiki_Spec) string {
+func RunJSONSerializationTestForApiWiki_Spec(t *rapid.T) {
+	subject := ApiWiki_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiWiki_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -499,34 +405,33 @@ func RunJSONSerializationTestForApiWiki_Spec(subject ApiWiki_Spec) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiWiki_Spec instances for property testing - lazily instantiated by ApiWiki_SpecGenerator()
-var apiWiki_SpecGenerator gopter.Gen
+var apiWiki_SpecGenerator *rapid.Generator[ApiWiki_Spec]
 
 // ApiWiki_SpecGenerator returns a generator of ApiWiki_Spec instances for property testing.
-func ApiWiki_SpecGenerator() gopter.Gen {
+func ApiWiki_SpecGenerator() *rapid.Generator[ApiWiki_Spec] {
 	if apiWiki_SpecGenerator != nil {
 		return apiWiki_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForApiWiki_Spec(generators)
-	apiWiki_SpecGenerator = gen.Struct(reflect.TypeOf(ApiWiki_Spec{}), generators)
+	documents := rapid.SliceOf(WikiDocumentationContractGenerator())
+	operatorSpec := rapid.Ptr(ApiWikiOperatorSpecGenerator(), true)
+
+	apiWiki_SpecGenerator = rapid.Custom(func(t *rapid.T) ApiWiki_Spec {
+		var result ApiWiki_Spec
+		result.Documents = documents.Draw(t, "Documents")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		return result
+	})
 
 	return apiWiki_SpecGenerator
 }
 
-// AddRelatedPropertyGeneratorsForApiWiki_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForApiWiki_Spec(gens map[string]gopter.Gen) {
-	gens["Documents"] = gen.SliceOf(WikiDocumentationContractGenerator())
-	gens["OperatorSpec"] = gen.PtrOf(ApiWikiOperatorSpecGenerator())
-}
-
+// Test_WikiDocumentationContract_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WikiDocumentationContract can be assigned to storage and back losslessly
 func Test_WikiDocumentationContract_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -534,44 +439,34 @@ func Test_WikiDocumentationContract_WhenPropertiesConverted_RoundTripsWithoutLos
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WikiDocumentationContract to WikiDocumentationContract via AssignProperties_To_WikiDocumentationContract & AssignProperties_From_WikiDocumentationContract returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWikiDocumentationContract, WikiDocumentationContractGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WikiDocumentationContractGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWikiDocumentationContract tests if a specific instance of WikiDocumentationContract can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWikiDocumentationContract(subject WikiDocumentationContract) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WikiDocumentationContract
+		err := copied.AssignProperties_To_WikiDocumentationContract(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WikiDocumentationContract
-	err := copied.AssignProperties_To_WikiDocumentationContract(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WikiDocumentationContract
+		err = actual.AssignProperties_From_WikiDocumentationContract(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WikiDocumentationContract
-	err = actual.AssignProperties_From_WikiDocumentationContract(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WikiDocumentationContract_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -581,29 +476,23 @@ func Test_WikiDocumentationContract_WhenSerializedToJson_DeserializesAsEqual(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WikiDocumentationContract via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWikiDocumentationContract, WikiDocumentationContractGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWikiDocumentationContract)
 }
 
 // RunJSONSerializationTestForWikiDocumentationContract runs a test to see if a specific instance of WikiDocumentationContract round trips to JSON and back losslessly
-func RunJSONSerializationTestForWikiDocumentationContract(subject WikiDocumentationContract) string {
+func RunJSONSerializationTestForWikiDocumentationContract(t *rapid.T) {
+	subject := WikiDocumentationContractGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WikiDocumentationContract
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -612,34 +501,32 @@ func RunJSONSerializationTestForWikiDocumentationContract(subject WikiDocumentat
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WikiDocumentationContract instances for property testing - lazily instantiated by
 // WikiDocumentationContractGenerator()
-var wikiDocumentationContractGenerator gopter.Gen
+var wikiDocumentationContractGenerator *rapid.Generator[WikiDocumentationContract]
 
 // WikiDocumentationContractGenerator returns a generator of WikiDocumentationContract instances for property testing.
-func WikiDocumentationContractGenerator() gopter.Gen {
+func WikiDocumentationContractGenerator() *rapid.Generator[WikiDocumentationContract] {
 	if wikiDocumentationContractGenerator != nil {
 		return wikiDocumentationContractGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWikiDocumentationContract(generators)
-	wikiDocumentationContractGenerator = gen.Struct(reflect.TypeOf(WikiDocumentationContract{}), generators)
+	documentationId := rapid.Ptr(rapid.String(), true)
+
+	wikiDocumentationContractGenerator = rapid.Custom(func(t *rapid.T) WikiDocumentationContract {
+		var result WikiDocumentationContract
+		result.DocumentationId = documentationId.Draw(t, "DocumentationId")
+		return result
+	})
 
 	return wikiDocumentationContractGenerator
 }
 
-// AddIndependentPropertyGeneratorsForWikiDocumentationContract is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWikiDocumentationContract(gens map[string]gopter.Gen) {
-	gens["DocumentationId"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_WikiDocumentationContract_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WikiDocumentationContract_STATUS can be assigned to storage and back losslessly
 func Test_WikiDocumentationContract_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -647,44 +534,34 @@ func Test_WikiDocumentationContract_STATUS_WhenPropertiesConverted_RoundTripsWit
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WikiDocumentationContract_STATUS to WikiDocumentationContract_STATUS via AssignProperties_To_WikiDocumentationContract_STATUS & AssignProperties_From_WikiDocumentationContract_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWikiDocumentationContract_STATUS, WikiDocumentationContract_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WikiDocumentationContract_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWikiDocumentationContract_STATUS tests if a specific instance of WikiDocumentationContract_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWikiDocumentationContract_STATUS(subject WikiDocumentationContract_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WikiDocumentationContract_STATUS
+		err := copied.AssignProperties_To_WikiDocumentationContract_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WikiDocumentationContract_STATUS
-	err := copied.AssignProperties_To_WikiDocumentationContract_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WikiDocumentationContract_STATUS
+		err = actual.AssignProperties_From_WikiDocumentationContract_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WikiDocumentationContract_STATUS
-	err = actual.AssignProperties_From_WikiDocumentationContract_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WikiDocumentationContract_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -694,29 +571,23 @@ func Test_WikiDocumentationContract_STATUS_WhenSerializedToJson_DeserializesAsEq
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WikiDocumentationContract_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWikiDocumentationContract_STATUS, WikiDocumentationContract_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWikiDocumentationContract_STATUS)
 }
 
 // RunJSONSerializationTestForWikiDocumentationContract_STATUS runs a test to see if a specific instance of WikiDocumentationContract_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForWikiDocumentationContract_STATUS(subject WikiDocumentationContract_STATUS) string {
+func RunJSONSerializationTestForWikiDocumentationContract_STATUS(t *rapid.T) {
+	subject := WikiDocumentationContract_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WikiDocumentationContract_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -725,30 +596,27 @@ func RunJSONSerializationTestForWikiDocumentationContract_STATUS(subject WikiDoc
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WikiDocumentationContract_STATUS instances for property testing - lazily instantiated by
 // WikiDocumentationContract_STATUSGenerator()
-var wikiDocumentationContract_STATUSGenerator gopter.Gen
+var wikiDocumentationContract_STATUSGenerator *rapid.Generator[WikiDocumentationContract_STATUS]
 
 // WikiDocumentationContract_STATUSGenerator returns a generator of WikiDocumentationContract_STATUS instances for property testing.
-func WikiDocumentationContract_STATUSGenerator() gopter.Gen {
+func WikiDocumentationContract_STATUSGenerator() *rapid.Generator[WikiDocumentationContract_STATUS] {
 	if wikiDocumentationContract_STATUSGenerator != nil {
 		return wikiDocumentationContract_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWikiDocumentationContract_STATUS(generators)
-	wikiDocumentationContract_STATUSGenerator = gen.Struct(reflect.TypeOf(WikiDocumentationContract_STATUS{}), generators)
+	documentationId := rapid.Ptr(rapid.String(), true)
+
+	wikiDocumentationContract_STATUSGenerator = rapid.Custom(func(t *rapid.T) WikiDocumentationContract_STATUS {
+		var result WikiDocumentationContract_STATUS
+		result.DocumentationId = documentationId.Draw(t, "DocumentationId")
+		return result
+	})
 
 	return wikiDocumentationContract_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWikiDocumentationContract_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWikiDocumentationContract_STATUS(gens map[string]gopter.Gen) {
-	gens["DocumentationId"] = gen.PtrOf(gen.AlphaString())
 }

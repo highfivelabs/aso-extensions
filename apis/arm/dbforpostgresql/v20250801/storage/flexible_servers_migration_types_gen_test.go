@@ -10,11 +10,7 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/dbforpostgresql/v20261001/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -25,29 +21,23 @@ func Test_AdminCredentials_WhenSerializedToJson_DeserializesAsEqual(t *testing.T
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AdminCredentials via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAdminCredentials, AdminCredentialsGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAdminCredentials)
 }
 
 // RunJSONSerializationTestForAdminCredentials runs a test to see if a specific instance of AdminCredentials round trips to JSON and back losslessly
-func RunJSONSerializationTestForAdminCredentials(subject AdminCredentials) string {
+func RunJSONSerializationTestForAdminCredentials(t *rapid.T) {
+	subject := AdminCredentialsGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AdminCredentials
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -56,23 +46,20 @@ func RunJSONSerializationTestForAdminCredentials(subject AdminCredentials) strin
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AdminCredentials instances for property testing - lazily instantiated by AdminCredentialsGenerator()
-var adminCredentialsGenerator gopter.Gen
+var adminCredentialsGenerator *rapid.Generator[AdminCredentials]
 
 // AdminCredentialsGenerator returns a generator of AdminCredentials instances for property testing.
-func AdminCredentialsGenerator() gopter.Gen {
+func AdminCredentialsGenerator() *rapid.Generator[AdminCredentials] {
 	if adminCredentialsGenerator != nil {
 		return adminCredentialsGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	adminCredentialsGenerator = gen.Struct(reflect.TypeOf(AdminCredentials{}), generators)
+	adminCredentialsGenerator = rapid.Just(AdminCredentials{})
 
 	return adminCredentialsGenerator
 }
@@ -84,29 +71,23 @@ func Test_DatabaseMigrationState_STATUS_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DatabaseMigrationState_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDatabaseMigrationState_STATUS, DatabaseMigrationState_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDatabaseMigrationState_STATUS)
 }
 
 // RunJSONSerializationTestForDatabaseMigrationState_STATUS runs a test to see if a specific instance of DatabaseMigrationState_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDatabaseMigrationState_STATUS(subject DatabaseMigrationState_STATUS) string {
+func RunJSONSerializationTestForDatabaseMigrationState_STATUS(t *rapid.T) {
+	subject := DatabaseMigrationState_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DatabaseMigrationState_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -115,47 +96,45 @@ func RunJSONSerializationTestForDatabaseMigrationState_STATUS(subject DatabaseMi
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DatabaseMigrationState_STATUS instances for property testing - lazily instantiated by
 // DatabaseMigrationState_STATUSGenerator()
-var databaseMigrationState_STATUSGenerator gopter.Gen
+var databaseMigrationState_STATUSGenerator *rapid.Generator[DatabaseMigrationState_STATUS]
 
 // DatabaseMigrationState_STATUSGenerator returns a generator of DatabaseMigrationState_STATUS instances for property testing.
-func DatabaseMigrationState_STATUSGenerator() gopter.Gen {
+func DatabaseMigrationState_STATUSGenerator() *rapid.Generator[DatabaseMigrationState_STATUS] {
 	if databaseMigrationState_STATUSGenerator != nil {
 		return databaseMigrationState_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDatabaseMigrationState_STATUS(generators)
-	databaseMigrationState_STATUSGenerator = gen.Struct(reflect.TypeOf(DatabaseMigrationState_STATUS{}), generators)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	databaseMigrationState_STATUSGenerator = rapid.Custom(func(t *rapid.T) DatabaseMigrationState_STATUS {
+		var result DatabaseMigrationState_STATUS
+		result.AppliedChanges = ptrInt.Draw(t, "AppliedChanges")
+		result.CdcDeleteCounter = ptrInt.Draw(t, "CdcDeleteCounter")
+		result.CdcInsertCounter = ptrInt.Draw(t, "CdcInsertCounter")
+		result.CdcUpdateCounter = ptrInt.Draw(t, "CdcUpdateCounter")
+		result.DatabaseName = ptrString.Draw(t, "DatabaseName")
+		result.EndedOn = ptrString.Draw(t, "EndedOn")
+		result.FullLoadCompletedTables = ptrInt.Draw(t, "FullLoadCompletedTables")
+		result.FullLoadErroredTables = ptrInt.Draw(t, "FullLoadErroredTables")
+		result.FullLoadLoadingTables = ptrInt.Draw(t, "FullLoadLoadingTables")
+		result.FullLoadQueuedTables = ptrInt.Draw(t, "FullLoadQueuedTables")
+		result.IncomingChanges = ptrInt.Draw(t, "IncomingChanges")
+		result.Latency = ptrInt.Draw(t, "Latency")
+		result.Message = ptrString.Draw(t, "Message")
+		result.MigrationOperation = ptrString.Draw(t, "MigrationOperation")
+		result.MigrationState = ptrString.Draw(t, "MigrationState")
+		result.StartedOn = ptrString.Draw(t, "StartedOn")
+		return result
+	})
 
 	return databaseMigrationState_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDatabaseMigrationState_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDatabaseMigrationState_STATUS(gens map[string]gopter.Gen) {
-	gens["AppliedChanges"] = gen.PtrOf(gen.Int())
-	gens["CdcDeleteCounter"] = gen.PtrOf(gen.Int())
-	gens["CdcInsertCounter"] = gen.PtrOf(gen.Int())
-	gens["CdcUpdateCounter"] = gen.PtrOf(gen.Int())
-	gens["DatabaseName"] = gen.PtrOf(gen.AlphaString())
-	gens["EndedOn"] = gen.PtrOf(gen.AlphaString())
-	gens["FullLoadCompletedTables"] = gen.PtrOf(gen.Int())
-	gens["FullLoadErroredTables"] = gen.PtrOf(gen.Int())
-	gens["FullLoadLoadingTables"] = gen.PtrOf(gen.Int())
-	gens["FullLoadQueuedTables"] = gen.PtrOf(gen.Int())
-	gens["IncomingChanges"] = gen.PtrOf(gen.Int())
-	gens["Latency"] = gen.PtrOf(gen.Int())
-	gens["Message"] = gen.PtrOf(gen.AlphaString())
-	gens["MigrationOperation"] = gen.PtrOf(gen.AlphaString())
-	gens["MigrationState"] = gen.PtrOf(gen.AlphaString())
-	gens["StartedOn"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_DbLevelValidationStatus_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -165,29 +144,23 @@ func Test_DbLevelValidationStatus_STATUS_WhenSerializedToJson_DeserializesAsEqua
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DbLevelValidationStatus_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDbLevelValidationStatus_STATUS, DbLevelValidationStatus_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDbLevelValidationStatus_STATUS)
 }
 
 // RunJSONSerializationTestForDbLevelValidationStatus_STATUS runs a test to see if a specific instance of DbLevelValidationStatus_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDbLevelValidationStatus_STATUS(subject DbLevelValidationStatus_STATUS) string {
+func RunJSONSerializationTestForDbLevelValidationStatus_STATUS(t *rapid.T) {
+	subject := DbLevelValidationStatus_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DbLevelValidationStatus_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -196,48 +169,33 @@ func RunJSONSerializationTestForDbLevelValidationStatus_STATUS(subject DbLevelVa
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DbLevelValidationStatus_STATUS instances for property testing - lazily instantiated by
 // DbLevelValidationStatus_STATUSGenerator()
-var dbLevelValidationStatus_STATUSGenerator gopter.Gen
+var dbLevelValidationStatus_STATUSGenerator *rapid.Generator[DbLevelValidationStatus_STATUS]
 
 // DbLevelValidationStatus_STATUSGenerator returns a generator of DbLevelValidationStatus_STATUS instances for property testing.
-// We first initialize dbLevelValidationStatus_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func DbLevelValidationStatus_STATUSGenerator() gopter.Gen {
+func DbLevelValidationStatus_STATUSGenerator() *rapid.Generator[DbLevelValidationStatus_STATUS] {
 	if dbLevelValidationStatus_STATUSGenerator != nil {
 		return dbLevelValidationStatus_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDbLevelValidationStatus_STATUS(generators)
-	dbLevelValidationStatus_STATUSGenerator = gen.Struct(reflect.TypeOf(DbLevelValidationStatus_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	summary := rapid.SliceOf(ValidationSummaryItem_STATUSGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDbLevelValidationStatus_STATUS(generators)
-	AddRelatedPropertyGeneratorsForDbLevelValidationStatus_STATUS(generators)
-	dbLevelValidationStatus_STATUSGenerator = gen.Struct(reflect.TypeOf(DbLevelValidationStatus_STATUS{}), generators)
+	dbLevelValidationStatus_STATUSGenerator = rapid.Custom(func(t *rapid.T) DbLevelValidationStatus_STATUS {
+		var result DbLevelValidationStatus_STATUS
+		result.DatabaseName = ptrString.Draw(t, "DatabaseName")
+		result.EndedOn = ptrString.Draw(t, "EndedOn")
+		result.StartedOn = ptrString.Draw(t, "StartedOn")
+		result.Summary = summary.Draw(t, "Summary")
+		return result
+	})
 
 	return dbLevelValidationStatus_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDbLevelValidationStatus_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDbLevelValidationStatus_STATUS(gens map[string]gopter.Gen) {
-	gens["DatabaseName"] = gen.PtrOf(gen.AlphaString())
-	gens["EndedOn"] = gen.PtrOf(gen.AlphaString())
-	gens["StartedOn"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForDbLevelValidationStatus_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForDbLevelValidationStatus_STATUS(gens map[string]gopter.Gen) {
-	gens["Summary"] = gen.SliceOf(ValidationSummaryItem_STATUSGenerator())
 }
 
 func Test_DbServerMetadata_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -247,29 +205,23 @@ func Test_DbServerMetadata_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DbServerMetadata_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDbServerMetadata_STATUS, DbServerMetadata_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDbServerMetadata_STATUS)
 }
 
 // RunJSONSerializationTestForDbServerMetadata_STATUS runs a test to see if a specific instance of DbServerMetadata_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDbServerMetadata_STATUS(subject DbServerMetadata_STATUS) string {
+func RunJSONSerializationTestForDbServerMetadata_STATUS(t *rapid.T) {
+	subject := DbServerMetadata_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DbServerMetadata_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -278,48 +230,34 @@ func RunJSONSerializationTestForDbServerMetadata_STATUS(subject DbServerMetadata
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DbServerMetadata_STATUS instances for property testing - lazily instantiated by
 // DbServerMetadata_STATUSGenerator()
-var dbServerMetadata_STATUSGenerator gopter.Gen
+var dbServerMetadata_STATUSGenerator *rapid.Generator[DbServerMetadata_STATUS]
 
 // DbServerMetadata_STATUSGenerator returns a generator of DbServerMetadata_STATUS instances for property testing.
-// We first initialize dbServerMetadata_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func DbServerMetadata_STATUSGenerator() gopter.Gen {
+func DbServerMetadata_STATUSGenerator() *rapid.Generator[DbServerMetadata_STATUS] {
 	if dbServerMetadata_STATUSGenerator != nil {
 		return dbServerMetadata_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDbServerMetadata_STATUS(generators)
-	dbServerMetadata_STATUSGenerator = gen.Struct(reflect.TypeOf(DbServerMetadata_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	sku := rapid.Ptr(ServerSku_STATUSGenerator(), true)
+	storageMb := rapid.Ptr(rapid.Int(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDbServerMetadata_STATUS(generators)
-	AddRelatedPropertyGeneratorsForDbServerMetadata_STATUS(generators)
-	dbServerMetadata_STATUSGenerator = gen.Struct(reflect.TypeOf(DbServerMetadata_STATUS{}), generators)
+	dbServerMetadata_STATUSGenerator = rapid.Custom(func(t *rapid.T) DbServerMetadata_STATUS {
+		var result DbServerMetadata_STATUS
+		result.Location = ptrString.Draw(t, "Location")
+		result.Sku = sku.Draw(t, "Sku")
+		result.StorageMb = storageMb.Draw(t, "StorageMb")
+		result.Version = ptrString.Draw(t, "Version")
+		return result
+	})
 
 	return dbServerMetadata_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDbServerMetadata_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDbServerMetadata_STATUS(gens map[string]gopter.Gen) {
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["StorageMb"] = gen.PtrOf(gen.Int())
-	gens["Version"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForDbServerMetadata_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForDbServerMetadata_STATUS(gens map[string]gopter.Gen) {
-	gens["Sku"] = gen.PtrOf(ServerSku_STATUSGenerator())
 }
 
 func Test_FlexibleServersMigration_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -329,29 +267,23 @@ func Test_FlexibleServersMigration_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of FlexibleServersMigration via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForFlexibleServersMigration, FlexibleServersMigrationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForFlexibleServersMigration)
 }
 
 // RunJSONSerializationTestForFlexibleServersMigration runs a test to see if a specific instance of FlexibleServersMigration round trips to JSON and back losslessly
-func RunJSONSerializationTestForFlexibleServersMigration(subject FlexibleServersMigration) string {
+func RunJSONSerializationTestForFlexibleServersMigration(t *rapid.T) {
+	subject := FlexibleServersMigrationGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual FlexibleServersMigration
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -360,33 +292,31 @@ func RunJSONSerializationTestForFlexibleServersMigration(subject FlexibleServers
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of FlexibleServersMigration instances for property testing - lazily instantiated by
 // FlexibleServersMigrationGenerator()
-var flexibleServersMigrationGenerator gopter.Gen
+var flexibleServersMigrationGenerator *rapid.Generator[FlexibleServersMigration]
 
 // FlexibleServersMigrationGenerator returns a generator of FlexibleServersMigration instances for property testing.
-func FlexibleServersMigrationGenerator() gopter.Gen {
+func FlexibleServersMigrationGenerator() *rapid.Generator[FlexibleServersMigration] {
 	if flexibleServersMigrationGenerator != nil {
 		return flexibleServersMigrationGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForFlexibleServersMigration(generators)
-	flexibleServersMigrationGenerator = gen.Struct(reflect.TypeOf(FlexibleServersMigration{}), generators)
+	spec := FlexibleServersMigration_SpecGenerator()
+	status := FlexibleServersMigration_STATUSGenerator()
+
+	flexibleServersMigrationGenerator = rapid.Custom(func(t *rapid.T) FlexibleServersMigration {
+		var result FlexibleServersMigration
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return flexibleServersMigrationGenerator
-}
-
-// AddRelatedPropertyGeneratorsForFlexibleServersMigration is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForFlexibleServersMigration(gens map[string]gopter.Gen) {
-	gens["Spec"] = FlexibleServersMigration_SpecGenerator()
-	gens["Status"] = FlexibleServersMigration_STATUSGenerator()
 }
 
 func Test_FlexibleServersMigrationOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -396,29 +326,23 @@ func Test_FlexibleServersMigrationOperatorSpec_WhenSerializedToJson_Deserializes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of FlexibleServersMigrationOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForFlexibleServersMigrationOperatorSpec, FlexibleServersMigrationOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForFlexibleServersMigrationOperatorSpec)
 }
 
 // RunJSONSerializationTestForFlexibleServersMigrationOperatorSpec runs a test to see if a specific instance of FlexibleServersMigrationOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForFlexibleServersMigrationOperatorSpec(subject FlexibleServersMigrationOperatorSpec) string {
+func RunJSONSerializationTestForFlexibleServersMigrationOperatorSpec(t *rapid.T) {
+	subject := FlexibleServersMigrationOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual FlexibleServersMigrationOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -427,24 +351,21 @@ func RunJSONSerializationTestForFlexibleServersMigrationOperatorSpec(subject Fle
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of FlexibleServersMigrationOperatorSpec instances for property testing - lazily instantiated by
 // FlexibleServersMigrationOperatorSpecGenerator()
-var flexibleServersMigrationOperatorSpecGenerator gopter.Gen
+var flexibleServersMigrationOperatorSpecGenerator *rapid.Generator[FlexibleServersMigrationOperatorSpec]
 
 // FlexibleServersMigrationOperatorSpecGenerator returns a generator of FlexibleServersMigrationOperatorSpec instances for property testing.
-func FlexibleServersMigrationOperatorSpecGenerator() gopter.Gen {
+func FlexibleServersMigrationOperatorSpecGenerator() *rapid.Generator[FlexibleServersMigrationOperatorSpec] {
 	if flexibleServersMigrationOperatorSpecGenerator != nil {
 		return flexibleServersMigrationOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	flexibleServersMigrationOperatorSpecGenerator = gen.Struct(reflect.TypeOf(FlexibleServersMigrationOperatorSpec{}), generators)
+	flexibleServersMigrationOperatorSpecGenerator = rapid.Just(FlexibleServersMigrationOperatorSpec{})
 
 	return flexibleServersMigrationOperatorSpecGenerator
 }
@@ -456,29 +377,23 @@ func Test_FlexibleServersMigration_STATUS_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of FlexibleServersMigration_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForFlexibleServersMigration_STATUS, FlexibleServersMigration_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForFlexibleServersMigration_STATUS)
 }
 
 // RunJSONSerializationTestForFlexibleServersMigration_STATUS runs a test to see if a specific instance of FlexibleServersMigration_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForFlexibleServersMigration_STATUS(subject FlexibleServersMigration_STATUS) string {
+func RunJSONSerializationTestForFlexibleServersMigration_STATUS(t *rapid.T) {
+	subject := FlexibleServersMigration_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual FlexibleServersMigration_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -487,77 +402,67 @@ func RunJSONSerializationTestForFlexibleServersMigration_STATUS(subject Flexible
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of FlexibleServersMigration_STATUS instances for property testing - lazily instantiated by
 // FlexibleServersMigration_STATUSGenerator()
-var flexibleServersMigration_STATUSGenerator gopter.Gen
+var flexibleServersMigration_STATUSGenerator *rapid.Generator[FlexibleServersMigration_STATUS]
 
 // FlexibleServersMigration_STATUSGenerator returns a generator of FlexibleServersMigration_STATUS instances for property testing.
-// We first initialize flexibleServersMigration_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func FlexibleServersMigration_STATUSGenerator() gopter.Gen {
+func FlexibleServersMigration_STATUSGenerator() *rapid.Generator[FlexibleServersMigration_STATUS] {
 	if flexibleServersMigration_STATUSGenerator != nil {
 		return flexibleServersMigration_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFlexibleServersMigration_STATUS(generators)
-	flexibleServersMigration_STATUSGenerator = gen.Struct(reflect.TypeOf(FlexibleServersMigration_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	sliceOfString := rapid.SliceOf(rapid.String())
+	ptrDbServerMetadataSTATUS := rapid.Ptr(DbServerMetadata_STATUSGenerator(), true)
+	currentStatus := rapid.Ptr(MigrationStatus_STATUSGenerator(), true)
+	secretParameters := rapid.Ptr(MigrationSecretParameters_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFlexibleServersMigration_STATUS(generators)
-	AddRelatedPropertyGeneratorsForFlexibleServersMigration_STATUS(generators)
-	flexibleServersMigration_STATUSGenerator = gen.Struct(reflect.TypeOf(FlexibleServersMigration_STATUS{}), generators)
+	flexibleServersMigration_STATUSGenerator = rapid.Custom(func(t *rapid.T) FlexibleServersMigration_STATUS {
+		var result FlexibleServersMigration_STATUS
+		result.Cancel = ptrString.Draw(t, "Cancel")
+		result.CurrentStatus = currentStatus.Draw(t, "CurrentStatus")
+		result.DbsToCancelMigrationOn = sliceOfString.Draw(t, "DbsToCancelMigrationOn")
+		result.DbsToMigrate = sliceOfString.Draw(t, "DbsToMigrate")
+		result.DbsToTriggerCutoverOn = sliceOfString.Draw(t, "DbsToTriggerCutoverOn")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Location = ptrString.Draw(t, "Location")
+		result.MigrateRoles = ptrString.Draw(t, "MigrateRoles")
+		result.MigrationId = ptrString.Draw(t, "MigrationId")
+		result.MigrationInstanceResourceId = ptrString.Draw(t, "MigrationInstanceResourceId")
+		result.MigrationMode = ptrString.Draw(t, "MigrationMode")
+		result.MigrationOption = ptrString.Draw(t, "MigrationOption")
+		result.MigrationWindowEndTimeInUtc = ptrString.Draw(t, "MigrationWindowEndTimeInUtc")
+		result.MigrationWindowStartTimeInUtc = ptrString.Draw(t, "MigrationWindowStartTimeInUtc")
+		result.Name = ptrString.Draw(t, "Name")
+		result.OverwriteDbsInTarget = ptrString.Draw(t, "OverwriteDbsInTarget")
+		result.SecretParameters = secretParameters.Draw(t, "SecretParameters")
+		result.SetupLogicalReplicationOnSourceDbIfNeeded = ptrString.Draw(t, "SetupLogicalReplicationOnSourceDbIfNeeded")
+		result.SourceDbServerFullyQualifiedDomainName = ptrString.Draw(t, "SourceDbServerFullyQualifiedDomainName")
+		result.SourceDbServerMetadata = ptrDbServerMetadataSTATUS.Draw(t, "SourceDbServerMetadata")
+		result.SourceDbServerResourceId = ptrString.Draw(t, "SourceDbServerResourceId")
+		result.SourceType = ptrString.Draw(t, "SourceType")
+		result.SslMode = ptrString.Draw(t, "SslMode")
+		result.StartDataMigration = ptrString.Draw(t, "StartDataMigration")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Tags = tags.Draw(t, "Tags")
+		result.TargetDbServerFullyQualifiedDomainName = ptrString.Draw(t, "TargetDbServerFullyQualifiedDomainName")
+		result.TargetDbServerMetadata = ptrDbServerMetadataSTATUS.Draw(t, "TargetDbServerMetadata")
+		result.TargetDbServerResourceId = ptrString.Draw(t, "TargetDbServerResourceId")
+		result.TriggerCutover = ptrString.Draw(t, "TriggerCutover")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return flexibleServersMigration_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForFlexibleServersMigration_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForFlexibleServersMigration_STATUS(gens map[string]gopter.Gen) {
-	gens["Cancel"] = gen.PtrOf(gen.AlphaString())
-	gens["DbsToCancelMigrationOn"] = gen.SliceOf(gen.AlphaString())
-	gens["DbsToMigrate"] = gen.SliceOf(gen.AlphaString())
-	gens["DbsToTriggerCutoverOn"] = gen.SliceOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["MigrateRoles"] = gen.PtrOf(gen.AlphaString())
-	gens["MigrationId"] = gen.PtrOf(gen.AlphaString())
-	gens["MigrationInstanceResourceId"] = gen.PtrOf(gen.AlphaString())
-	gens["MigrationMode"] = gen.PtrOf(gen.AlphaString())
-	gens["MigrationOption"] = gen.PtrOf(gen.AlphaString())
-	gens["MigrationWindowEndTimeInUtc"] = gen.PtrOf(gen.AlphaString())
-	gens["MigrationWindowStartTimeInUtc"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["OverwriteDbsInTarget"] = gen.PtrOf(gen.AlphaString())
-	gens["SetupLogicalReplicationOnSourceDbIfNeeded"] = gen.PtrOf(gen.AlphaString())
-	gens["SourceDbServerFullyQualifiedDomainName"] = gen.PtrOf(gen.AlphaString())
-	gens["SourceDbServerResourceId"] = gen.PtrOf(gen.AlphaString())
-	gens["SourceType"] = gen.PtrOf(gen.AlphaString())
-	gens["SslMode"] = gen.PtrOf(gen.AlphaString())
-	gens["StartDataMigration"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["TargetDbServerFullyQualifiedDomainName"] = gen.PtrOf(gen.AlphaString())
-	gens["TargetDbServerResourceId"] = gen.PtrOf(gen.AlphaString())
-	gens["TriggerCutover"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForFlexibleServersMigration_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForFlexibleServersMigration_STATUS(gens map[string]gopter.Gen) {
-	gens["CurrentStatus"] = gen.PtrOf(MigrationStatus_STATUSGenerator())
-	gens["SecretParameters"] = gen.PtrOf(MigrationSecretParameters_STATUSGenerator())
-	gens["SourceDbServerMetadata"] = gen.PtrOf(DbServerMetadata_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
-	gens["TargetDbServerMetadata"] = gen.PtrOf(DbServerMetadata_STATUSGenerator())
 }
 
 func Test_FlexibleServersMigration_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -567,29 +472,23 @@ func Test_FlexibleServersMigration_Spec_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of FlexibleServersMigration_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForFlexibleServersMigration_Spec, FlexibleServersMigration_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForFlexibleServersMigration_Spec)
 }
 
 // RunJSONSerializationTestForFlexibleServersMigration_Spec runs a test to see if a specific instance of FlexibleServersMigration_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForFlexibleServersMigration_Spec(subject FlexibleServersMigration_Spec) string {
+func RunJSONSerializationTestForFlexibleServersMigration_Spec(t *rapid.T) {
+	subject := FlexibleServersMigration_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual FlexibleServersMigration_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -598,70 +497,59 @@ func RunJSONSerializationTestForFlexibleServersMigration_Spec(subject FlexibleSe
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of FlexibleServersMigration_Spec instances for property testing - lazily instantiated by
 // FlexibleServersMigration_SpecGenerator()
-var flexibleServersMigration_SpecGenerator gopter.Gen
+var flexibleServersMigration_SpecGenerator *rapid.Generator[FlexibleServersMigration_Spec]
 
 // FlexibleServersMigration_SpecGenerator returns a generator of FlexibleServersMigration_Spec instances for property testing.
-// We first initialize flexibleServersMigration_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func FlexibleServersMigration_SpecGenerator() gopter.Gen {
+func FlexibleServersMigration_SpecGenerator() *rapid.Generator[FlexibleServersMigration_Spec] {
 	if flexibleServersMigration_SpecGenerator != nil {
 		return flexibleServersMigration_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFlexibleServersMigration_Spec(generators)
-	flexibleServersMigration_SpecGenerator = gen.Struct(reflect.TypeOf(FlexibleServersMigration_Spec{}), generators)
+	genString := rapid.String()
+	ptrString := rapid.Ptr(rapid.String(), true)
+	sliceOfString := rapid.SliceOf(rapid.String())
+	operatorSpec := rapid.Ptr(FlexibleServersMigrationOperatorSpecGenerator(), true)
+	secretParameters := rapid.Ptr(MigrationSecretParametersGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFlexibleServersMigration_Spec(generators)
-	AddRelatedPropertyGeneratorsForFlexibleServersMigration_Spec(generators)
-	flexibleServersMigration_SpecGenerator = gen.Struct(reflect.TypeOf(FlexibleServersMigration_Spec{}), generators)
+	flexibleServersMigration_SpecGenerator = rapid.Custom(func(t *rapid.T) FlexibleServersMigration_Spec {
+		var result FlexibleServersMigration_Spec
+		result.AzureName = genString.Draw(t, "AzureName")
+		result.Cancel = ptrString.Draw(t, "Cancel")
+		result.DbsToCancelMigrationOn = sliceOfString.Draw(t, "DbsToCancelMigrationOn")
+		result.DbsToMigrate = sliceOfString.Draw(t, "DbsToMigrate")
+		result.DbsToTriggerCutoverOn = sliceOfString.Draw(t, "DbsToTriggerCutoverOn")
+		result.Location = ptrString.Draw(t, "Location")
+		result.MigrateRoles = ptrString.Draw(t, "MigrateRoles")
+		result.MigrationMode = ptrString.Draw(t, "MigrationMode")
+		result.MigrationOption = ptrString.Draw(t, "MigrationOption")
+		result.MigrationWindowEndTimeInUtc = ptrString.Draw(t, "MigrationWindowEndTimeInUtc")
+		result.MigrationWindowStartTimeInUtc = ptrString.Draw(t, "MigrationWindowStartTimeInUtc")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
+		result.OverwriteDbsInTarget = ptrString.Draw(t, "OverwriteDbsInTarget")
+		result.SecretParameters = secretParameters.Draw(t, "SecretParameters")
+		result.SetupLogicalReplicationOnSourceDbIfNeeded = ptrString.Draw(t, "SetupLogicalReplicationOnSourceDbIfNeeded")
+		result.SourceDbServerFullyQualifiedDomainName = ptrString.Draw(t, "SourceDbServerFullyQualifiedDomainName")
+		result.SourceDbServerResourceId = ptrString.Draw(t, "SourceDbServerResourceId")
+		result.SourceType = ptrString.Draw(t, "SourceType")
+		result.SslMode = ptrString.Draw(t, "SslMode")
+		result.StartDataMigration = ptrString.Draw(t, "StartDataMigration")
+		result.Tags = tags.Draw(t, "Tags")
+		result.TargetDbServerFullyQualifiedDomainName = ptrString.Draw(t, "TargetDbServerFullyQualifiedDomainName")
+		result.TriggerCutover = ptrString.Draw(t, "TriggerCutover")
+		return result
+	})
 
 	return flexibleServersMigration_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForFlexibleServersMigration_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForFlexibleServersMigration_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["Cancel"] = gen.PtrOf(gen.AlphaString())
-	gens["DbsToCancelMigrationOn"] = gen.SliceOf(gen.AlphaString())
-	gens["DbsToMigrate"] = gen.SliceOf(gen.AlphaString())
-	gens["DbsToTriggerCutoverOn"] = gen.SliceOf(gen.AlphaString())
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["MigrateRoles"] = gen.PtrOf(gen.AlphaString())
-	gens["MigrationMode"] = gen.PtrOf(gen.AlphaString())
-	gens["MigrationOption"] = gen.PtrOf(gen.AlphaString())
-	gens["MigrationWindowEndTimeInUtc"] = gen.PtrOf(gen.AlphaString())
-	gens["MigrationWindowStartTimeInUtc"] = gen.PtrOf(gen.AlphaString())
-	gens["OriginalVersion"] = gen.AlphaString()
-	gens["OverwriteDbsInTarget"] = gen.PtrOf(gen.AlphaString())
-	gens["SetupLogicalReplicationOnSourceDbIfNeeded"] = gen.PtrOf(gen.AlphaString())
-	gens["SourceDbServerFullyQualifiedDomainName"] = gen.PtrOf(gen.AlphaString())
-	gens["SourceDbServerResourceId"] = gen.PtrOf(gen.AlphaString())
-	gens["SourceType"] = gen.PtrOf(gen.AlphaString())
-	gens["SslMode"] = gen.PtrOf(gen.AlphaString())
-	gens["StartDataMigration"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["TargetDbServerFullyQualifiedDomainName"] = gen.PtrOf(gen.AlphaString())
-	gens["TriggerCutover"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForFlexibleServersMigration_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForFlexibleServersMigration_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(FlexibleServersMigrationOperatorSpecGenerator())
-	gens["SecretParameters"] = gen.PtrOf(MigrationSecretParametersGenerator())
 }
 
 func Test_MigrationSecretParameters_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -671,29 +559,23 @@ func Test_MigrationSecretParameters_WhenSerializedToJson_DeserializesAsEqual(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of MigrationSecretParameters via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForMigrationSecretParameters, MigrationSecretParametersGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForMigrationSecretParameters)
 }
 
 // RunJSONSerializationTestForMigrationSecretParameters runs a test to see if a specific instance of MigrationSecretParameters round trips to JSON and back losslessly
-func RunJSONSerializationTestForMigrationSecretParameters(subject MigrationSecretParameters) string {
+func RunJSONSerializationTestForMigrationSecretParameters(t *rapid.T) {
+	subject := MigrationSecretParametersGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual MigrationSecretParameters
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -702,47 +584,32 @@ func RunJSONSerializationTestForMigrationSecretParameters(subject MigrationSecre
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of MigrationSecretParameters instances for property testing - lazily instantiated by
 // MigrationSecretParametersGenerator()
-var migrationSecretParametersGenerator gopter.Gen
+var migrationSecretParametersGenerator *rapid.Generator[MigrationSecretParameters]
 
 // MigrationSecretParametersGenerator returns a generator of MigrationSecretParameters instances for property testing.
-// We first initialize migrationSecretParametersGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func MigrationSecretParametersGenerator() gopter.Gen {
+func MigrationSecretParametersGenerator() *rapid.Generator[MigrationSecretParameters] {
 	if migrationSecretParametersGenerator != nil {
 		return migrationSecretParametersGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForMigrationSecretParameters(generators)
-	migrationSecretParametersGenerator = gen.Struct(reflect.TypeOf(MigrationSecretParameters{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	adminCredentials := rapid.Ptr(AdminCredentialsGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForMigrationSecretParameters(generators)
-	AddRelatedPropertyGeneratorsForMigrationSecretParameters(generators)
-	migrationSecretParametersGenerator = gen.Struct(reflect.TypeOf(MigrationSecretParameters{}), generators)
+	migrationSecretParametersGenerator = rapid.Custom(func(t *rapid.T) MigrationSecretParameters {
+		var result MigrationSecretParameters
+		result.AdminCredentials = adminCredentials.Draw(t, "AdminCredentials")
+		result.SourceServerUsername = ptrString.Draw(t, "SourceServerUsername")
+		result.TargetServerUsername = ptrString.Draw(t, "TargetServerUsername")
+		return result
+	})
 
 	return migrationSecretParametersGenerator
-}
-
-// AddIndependentPropertyGeneratorsForMigrationSecretParameters is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForMigrationSecretParameters(gens map[string]gopter.Gen) {
-	gens["SourceServerUsername"] = gen.PtrOf(gen.AlphaString())
-	gens["TargetServerUsername"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForMigrationSecretParameters is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForMigrationSecretParameters(gens map[string]gopter.Gen) {
-	gens["AdminCredentials"] = gen.PtrOf(AdminCredentialsGenerator())
 }
 
 func Test_MigrationSecretParameters_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -752,29 +619,23 @@ func Test_MigrationSecretParameters_STATUS_WhenSerializedToJson_DeserializesAsEq
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of MigrationSecretParameters_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForMigrationSecretParameters_STATUS, MigrationSecretParameters_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForMigrationSecretParameters_STATUS)
 }
 
 // RunJSONSerializationTestForMigrationSecretParameters_STATUS runs a test to see if a specific instance of MigrationSecretParameters_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForMigrationSecretParameters_STATUS(subject MigrationSecretParameters_STATUS) string {
+func RunJSONSerializationTestForMigrationSecretParameters_STATUS(t *rapid.T) {
+	subject := MigrationSecretParameters_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual MigrationSecretParameters_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -783,33 +644,30 @@ func RunJSONSerializationTestForMigrationSecretParameters_STATUS(subject Migrati
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of MigrationSecretParameters_STATUS instances for property testing - lazily instantiated by
 // MigrationSecretParameters_STATUSGenerator()
-var migrationSecretParameters_STATUSGenerator gopter.Gen
+var migrationSecretParameters_STATUSGenerator *rapid.Generator[MigrationSecretParameters_STATUS]
 
 // MigrationSecretParameters_STATUSGenerator returns a generator of MigrationSecretParameters_STATUS instances for property testing.
-func MigrationSecretParameters_STATUSGenerator() gopter.Gen {
+func MigrationSecretParameters_STATUSGenerator() *rapid.Generator[MigrationSecretParameters_STATUS] {
 	if migrationSecretParameters_STATUSGenerator != nil {
 		return migrationSecretParameters_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForMigrationSecretParameters_STATUS(generators)
-	migrationSecretParameters_STATUSGenerator = gen.Struct(reflect.TypeOf(MigrationSecretParameters_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	migrationSecretParameters_STATUSGenerator = rapid.Custom(func(t *rapid.T) MigrationSecretParameters_STATUS {
+		var result MigrationSecretParameters_STATUS
+		result.SourceServerUsername = ptrString.Draw(t, "SourceServerUsername")
+		result.TargetServerUsername = ptrString.Draw(t, "TargetServerUsername")
+		return result
+	})
 
 	return migrationSecretParameters_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForMigrationSecretParameters_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForMigrationSecretParameters_STATUS(gens map[string]gopter.Gen) {
-	gens["SourceServerUsername"] = gen.PtrOf(gen.AlphaString())
-	gens["TargetServerUsername"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_MigrationStatus_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -819,29 +677,23 @@ func Test_MigrationStatus_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of MigrationStatus_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForMigrationStatus_STATUS, MigrationStatus_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForMigrationStatus_STATUS)
 }
 
 // RunJSONSerializationTestForMigrationStatus_STATUS runs a test to see if a specific instance of MigrationStatus_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForMigrationStatus_STATUS(subject MigrationStatus_STATUS) string {
+func RunJSONSerializationTestForMigrationStatus_STATUS(t *rapid.T) {
+	subject := MigrationStatus_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual MigrationStatus_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -850,47 +702,32 @@ func RunJSONSerializationTestForMigrationStatus_STATUS(subject MigrationStatus_S
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of MigrationStatus_STATUS instances for property testing - lazily instantiated by
 // MigrationStatus_STATUSGenerator()
-var migrationStatus_STATUSGenerator gopter.Gen
+var migrationStatus_STATUSGenerator *rapid.Generator[MigrationStatus_STATUS]
 
 // MigrationStatus_STATUSGenerator returns a generator of MigrationStatus_STATUS instances for property testing.
-// We first initialize migrationStatus_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func MigrationStatus_STATUSGenerator() gopter.Gen {
+func MigrationStatus_STATUSGenerator() *rapid.Generator[MigrationStatus_STATUS] {
 	if migrationStatus_STATUSGenerator != nil {
 		return migrationStatus_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForMigrationStatus_STATUS(generators)
-	migrationStatus_STATUSGenerator = gen.Struct(reflect.TypeOf(MigrationStatus_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	currentSubStateDetails := rapid.Ptr(MigrationSubstateDetails_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForMigrationStatus_STATUS(generators)
-	AddRelatedPropertyGeneratorsForMigrationStatus_STATUS(generators)
-	migrationStatus_STATUSGenerator = gen.Struct(reflect.TypeOf(MigrationStatus_STATUS{}), generators)
+	migrationStatus_STATUSGenerator = rapid.Custom(func(t *rapid.T) MigrationStatus_STATUS {
+		var result MigrationStatus_STATUS
+		result.CurrentSubStateDetails = currentSubStateDetails.Draw(t, "CurrentSubStateDetails")
+		result.Error = ptrString.Draw(t, "Error")
+		result.State = ptrString.Draw(t, "State")
+		return result
+	})
 
 	return migrationStatus_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForMigrationStatus_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForMigrationStatus_STATUS(gens map[string]gopter.Gen) {
-	gens["Error"] = gen.PtrOf(gen.AlphaString())
-	gens["State"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForMigrationStatus_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForMigrationStatus_STATUS(gens map[string]gopter.Gen) {
-	gens["CurrentSubStateDetails"] = gen.PtrOf(MigrationSubstateDetails_STATUSGenerator())
 }
 
 func Test_MigrationSubstateDetails_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -900,29 +737,23 @@ func Test_MigrationSubstateDetails_STATUS_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of MigrationSubstateDetails_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForMigrationSubstateDetails_STATUS, MigrationSubstateDetails_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForMigrationSubstateDetails_STATUS)
 }
 
 // RunJSONSerializationTestForMigrationSubstateDetails_STATUS runs a test to see if a specific instance of MigrationSubstateDetails_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForMigrationSubstateDetails_STATUS(subject MigrationSubstateDetails_STATUS) string {
+func RunJSONSerializationTestForMigrationSubstateDetails_STATUS(t *rapid.T) {
+	subject := MigrationSubstateDetails_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual MigrationSubstateDetails_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -931,49 +762,35 @@ func RunJSONSerializationTestForMigrationSubstateDetails_STATUS(subject Migratio
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of MigrationSubstateDetails_STATUS instances for property testing - lazily instantiated by
 // MigrationSubstateDetails_STATUSGenerator()
-var migrationSubstateDetails_STATUSGenerator gopter.Gen
+var migrationSubstateDetails_STATUSGenerator *rapid.Generator[MigrationSubstateDetails_STATUS]
 
 // MigrationSubstateDetails_STATUSGenerator returns a generator of MigrationSubstateDetails_STATUS instances for property testing.
-// We first initialize migrationSubstateDetails_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func MigrationSubstateDetails_STATUSGenerator() gopter.Gen {
+func MigrationSubstateDetails_STATUSGenerator() *rapid.Generator[MigrationSubstateDetails_STATUS] {
 	if migrationSubstateDetails_STATUSGenerator != nil {
 		return migrationSubstateDetails_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForMigrationSubstateDetails_STATUS(generators)
-	migrationSubstateDetails_STATUSGenerator = gen.Struct(reflect.TypeOf(MigrationSubstateDetails_STATUS{}), generators)
+	currentSubState := rapid.Ptr(rapid.String(), true)
+	dbDetails := rapid.MapOf(
+		rapid.String(),
+		DatabaseMigrationState_STATUSGenerator())
+	validationDetails := rapid.Ptr(ValidationDetails_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForMigrationSubstateDetails_STATUS(generators)
-	AddRelatedPropertyGeneratorsForMigrationSubstateDetails_STATUS(generators)
-	migrationSubstateDetails_STATUSGenerator = gen.Struct(reflect.TypeOf(MigrationSubstateDetails_STATUS{}), generators)
+	migrationSubstateDetails_STATUSGenerator = rapid.Custom(func(t *rapid.T) MigrationSubstateDetails_STATUS {
+		var result MigrationSubstateDetails_STATUS
+		result.CurrentSubState = currentSubState.Draw(t, "CurrentSubState")
+		result.DbDetails = dbDetails.Draw(t, "DbDetails")
+		result.ValidationDetails = validationDetails.Draw(t, "ValidationDetails")
+		return result
+	})
 
 	return migrationSubstateDetails_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForMigrationSubstateDetails_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForMigrationSubstateDetails_STATUS(gens map[string]gopter.Gen) {
-	gens["CurrentSubState"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForMigrationSubstateDetails_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForMigrationSubstateDetails_STATUS(gens map[string]gopter.Gen) {
-	gens["DbDetails"] = gen.MapOf(
-		gen.AlphaString(),
-		DatabaseMigrationState_STATUSGenerator())
-	gens["ValidationDetails"] = gen.PtrOf(ValidationDetails_STATUSGenerator())
 }
 
 func Test_ServerSku_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -983,29 +800,23 @@ func Test_ServerSku_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServerSku_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServerSku_STATUS, ServerSku_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServerSku_STATUS)
 }
 
 // RunJSONSerializationTestForServerSku_STATUS runs a test to see if a specific instance of ServerSku_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForServerSku_STATUS(subject ServerSku_STATUS) string {
+func RunJSONSerializationTestForServerSku_STATUS(t *rapid.T) {
+	subject := ServerSku_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServerSku_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1014,34 +825,32 @@ func RunJSONSerializationTestForServerSku_STATUS(subject ServerSku_STATUS) strin
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServerSku_STATUS instances for property testing - lazily instantiated by ServerSku_STATUSGenerator()
-var serverSku_STATUSGenerator gopter.Gen
+var serverSku_STATUSGenerator *rapid.Generator[ServerSku_STATUS]
 
 // ServerSku_STATUSGenerator returns a generator of ServerSku_STATUS instances for property testing.
-func ServerSku_STATUSGenerator() gopter.Gen {
+func ServerSku_STATUSGenerator() *rapid.Generator[ServerSku_STATUS] {
 	if serverSku_STATUSGenerator != nil {
 		return serverSku_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerSku_STATUS(generators)
-	serverSku_STATUSGenerator = gen.Struct(reflect.TypeOf(ServerSku_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	serverSku_STATUSGenerator = rapid.Custom(func(t *rapid.T) ServerSku_STATUS {
+		var result ServerSku_STATUS
+		result.Name = ptrString.Draw(t, "Name")
+		result.Tier = ptrString.Draw(t, "Tier")
+		return result
+	})
 
 	return serverSku_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForServerSku_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServerSku_STATUS(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Tier"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_SystemData_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of SystemData_STATUS can be assigned to storage and back losslessly
 func Test_SystemData_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1049,44 +858,34 @@ func Test_SystemData_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from SystemData_STATUS to SystemData_STATUS via AssignProperties_To_SystemData_STATUS & AssignProperties_From_SystemData_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForSystemData_STATUS, SystemData_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := SystemData_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForSystemData_STATUS tests if a specific instance of SystemData_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForSystemData_STATUS(subject SystemData_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.SystemData_STATUS
+		err := copied.AssignProperties_To_SystemData_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.SystemData_STATUS
-	err := copied.AssignProperties_To_SystemData_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual SystemData_STATUS
+		err = actual.AssignProperties_From_SystemData_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual SystemData_STATUS
-	err = actual.AssignProperties_From_SystemData_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_SystemData_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1096,29 +895,23 @@ func Test_SystemData_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SystemData_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSystemData_STATUS, SystemData_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSystemData_STATUS)
 }
 
 // RunJSONSerializationTestForSystemData_STATUS runs a test to see if a specific instance of SystemData_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForSystemData_STATUS(subject SystemData_STATUS) string {
+func RunJSONSerializationTestForSystemData_STATUS(t *rapid.T) {
+	subject := SystemData_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SystemData_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1127,36 +920,33 @@ func RunJSONSerializationTestForSystemData_STATUS(subject SystemData_STATUS) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SystemData_STATUS instances for property testing - lazily instantiated by SystemData_STATUSGenerator()
-var systemData_STATUSGenerator gopter.Gen
+var systemData_STATUSGenerator *rapid.Generator[SystemData_STATUS]
 
 // SystemData_STATUSGenerator returns a generator of SystemData_STATUS instances for property testing.
-func SystemData_STATUSGenerator() gopter.Gen {
+func SystemData_STATUSGenerator() *rapid.Generator[SystemData_STATUS] {
 	if systemData_STATUSGenerator != nil {
 		return systemData_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSystemData_STATUS(generators)
-	systemData_STATUSGenerator = gen.Struct(reflect.TypeOf(SystemData_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	systemData_STATUSGenerator = rapid.Custom(func(t *rapid.T) SystemData_STATUS {
+		var result SystemData_STATUS
+		result.CreatedAt = ptrString.Draw(t, "CreatedAt")
+		result.CreatedBy = ptrString.Draw(t, "CreatedBy")
+		result.CreatedByType = ptrString.Draw(t, "CreatedByType")
+		result.LastModifiedAt = ptrString.Draw(t, "LastModifiedAt")
+		result.LastModifiedBy = ptrString.Draw(t, "LastModifiedBy")
+		result.LastModifiedByType = ptrString.Draw(t, "LastModifiedByType")
+		return result
+	})
 
 	return systemData_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSystemData_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSystemData_STATUS(gens map[string]gopter.Gen) {
-	gens["CreatedAt"] = gen.PtrOf(gen.AlphaString())
-	gens["CreatedBy"] = gen.PtrOf(gen.AlphaString())
-	gens["CreatedByType"] = gen.PtrOf(gen.AlphaString())
-	gens["LastModifiedAt"] = gen.PtrOf(gen.AlphaString())
-	gens["LastModifiedBy"] = gen.PtrOf(gen.AlphaString())
-	gens["LastModifiedByType"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_ValidationDetails_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1166,29 +956,23 @@ func Test_ValidationDetails_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ValidationDetails_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForValidationDetails_STATUS, ValidationDetails_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForValidationDetails_STATUS)
 }
 
 // RunJSONSerializationTestForValidationDetails_STATUS runs a test to see if a specific instance of ValidationDetails_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForValidationDetails_STATUS(subject ValidationDetails_STATUS) string {
+func RunJSONSerializationTestForValidationDetails_STATUS(t *rapid.T) {
+	subject := ValidationDetails_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ValidationDetails_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1197,49 +981,35 @@ func RunJSONSerializationTestForValidationDetails_STATUS(subject ValidationDetai
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ValidationDetails_STATUS instances for property testing - lazily instantiated by
 // ValidationDetails_STATUSGenerator()
-var validationDetails_STATUSGenerator gopter.Gen
+var validationDetails_STATUSGenerator *rapid.Generator[ValidationDetails_STATUS]
 
 // ValidationDetails_STATUSGenerator returns a generator of ValidationDetails_STATUS instances for property testing.
-// We first initialize validationDetails_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ValidationDetails_STATUSGenerator() gopter.Gen {
+func ValidationDetails_STATUSGenerator() *rapid.Generator[ValidationDetails_STATUS] {
 	if validationDetails_STATUSGenerator != nil {
 		return validationDetails_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForValidationDetails_STATUS(generators)
-	validationDetails_STATUSGenerator = gen.Struct(reflect.TypeOf(ValidationDetails_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	dbLevelValidationDetails := rapid.SliceOf(DbLevelValidationStatus_STATUSGenerator())
+	serverLevelValidationDetails := rapid.SliceOf(ValidationSummaryItem_STATUSGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForValidationDetails_STATUS(generators)
-	AddRelatedPropertyGeneratorsForValidationDetails_STATUS(generators)
-	validationDetails_STATUSGenerator = gen.Struct(reflect.TypeOf(ValidationDetails_STATUS{}), generators)
+	validationDetails_STATUSGenerator = rapid.Custom(func(t *rapid.T) ValidationDetails_STATUS {
+		var result ValidationDetails_STATUS
+		result.DbLevelValidationDetails = dbLevelValidationDetails.Draw(t, "DbLevelValidationDetails")
+		result.ServerLevelValidationDetails = serverLevelValidationDetails.Draw(t, "ServerLevelValidationDetails")
+		result.Status = ptrString.Draw(t, "Status")
+		result.ValidationEndTimeInUtc = ptrString.Draw(t, "ValidationEndTimeInUtc")
+		result.ValidationStartTimeInUtc = ptrString.Draw(t, "ValidationStartTimeInUtc")
+		return result
+	})
 
 	return validationDetails_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForValidationDetails_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForValidationDetails_STATUS(gens map[string]gopter.Gen) {
-	gens["Status"] = gen.PtrOf(gen.AlphaString())
-	gens["ValidationEndTimeInUtc"] = gen.PtrOf(gen.AlphaString())
-	gens["ValidationStartTimeInUtc"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForValidationDetails_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForValidationDetails_STATUS(gens map[string]gopter.Gen) {
-	gens["DbLevelValidationDetails"] = gen.SliceOf(DbLevelValidationStatus_STATUSGenerator())
-	gens["ServerLevelValidationDetails"] = gen.SliceOf(ValidationSummaryItem_STATUSGenerator())
 }
 
 func Test_ValidationMessage_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1249,29 +1019,23 @@ func Test_ValidationMessage_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ValidationMessage_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForValidationMessage_STATUS, ValidationMessage_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForValidationMessage_STATUS)
 }
 
 // RunJSONSerializationTestForValidationMessage_STATUS runs a test to see if a specific instance of ValidationMessage_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForValidationMessage_STATUS(subject ValidationMessage_STATUS) string {
+func RunJSONSerializationTestForValidationMessage_STATUS(t *rapid.T) {
+	subject := ValidationMessage_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ValidationMessage_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1280,33 +1044,30 @@ func RunJSONSerializationTestForValidationMessage_STATUS(subject ValidationMessa
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ValidationMessage_STATUS instances for property testing - lazily instantiated by
 // ValidationMessage_STATUSGenerator()
-var validationMessage_STATUSGenerator gopter.Gen
+var validationMessage_STATUSGenerator *rapid.Generator[ValidationMessage_STATUS]
 
 // ValidationMessage_STATUSGenerator returns a generator of ValidationMessage_STATUS instances for property testing.
-func ValidationMessage_STATUSGenerator() gopter.Gen {
+func ValidationMessage_STATUSGenerator() *rapid.Generator[ValidationMessage_STATUS] {
 	if validationMessage_STATUSGenerator != nil {
 		return validationMessage_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForValidationMessage_STATUS(generators)
-	validationMessage_STATUSGenerator = gen.Struct(reflect.TypeOf(ValidationMessage_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	validationMessage_STATUSGenerator = rapid.Custom(func(t *rapid.T) ValidationMessage_STATUS {
+		var result ValidationMessage_STATUS
+		result.Message = ptrString.Draw(t, "Message")
+		result.State = ptrString.Draw(t, "State")
+		return result
+	})
 
 	return validationMessage_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForValidationMessage_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForValidationMessage_STATUS(gens map[string]gopter.Gen) {
-	gens["Message"] = gen.PtrOf(gen.AlphaString())
-	gens["State"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_ValidationSummaryItem_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1316,29 +1077,23 @@ func Test_ValidationSummaryItem_STATUS_WhenSerializedToJson_DeserializesAsEqual(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ValidationSummaryItem_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForValidationSummaryItem_STATUS, ValidationSummaryItem_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForValidationSummaryItem_STATUS)
 }
 
 // RunJSONSerializationTestForValidationSummaryItem_STATUS runs a test to see if a specific instance of ValidationSummaryItem_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForValidationSummaryItem_STATUS(subject ValidationSummaryItem_STATUS) string {
+func RunJSONSerializationTestForValidationSummaryItem_STATUS(t *rapid.T) {
+	subject := ValidationSummaryItem_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ValidationSummaryItem_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1347,45 +1102,30 @@ func RunJSONSerializationTestForValidationSummaryItem_STATUS(subject ValidationS
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ValidationSummaryItem_STATUS instances for property testing - lazily instantiated by
 // ValidationSummaryItem_STATUSGenerator()
-var validationSummaryItem_STATUSGenerator gopter.Gen
+var validationSummaryItem_STATUSGenerator *rapid.Generator[ValidationSummaryItem_STATUS]
 
 // ValidationSummaryItem_STATUSGenerator returns a generator of ValidationSummaryItem_STATUS instances for property testing.
-// We first initialize validationSummaryItem_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ValidationSummaryItem_STATUSGenerator() gopter.Gen {
+func ValidationSummaryItem_STATUSGenerator() *rapid.Generator[ValidationSummaryItem_STATUS] {
 	if validationSummaryItem_STATUSGenerator != nil {
 		return validationSummaryItem_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForValidationSummaryItem_STATUS(generators)
-	validationSummaryItem_STATUSGenerator = gen.Struct(reflect.TypeOf(ValidationSummaryItem_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	messages := rapid.SliceOf(ValidationMessage_STATUSGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForValidationSummaryItem_STATUS(generators)
-	AddRelatedPropertyGeneratorsForValidationSummaryItem_STATUS(generators)
-	validationSummaryItem_STATUSGenerator = gen.Struct(reflect.TypeOf(ValidationSummaryItem_STATUS{}), generators)
+	validationSummaryItem_STATUSGenerator = rapid.Custom(func(t *rapid.T) ValidationSummaryItem_STATUS {
+		var result ValidationSummaryItem_STATUS
+		result.Messages = messages.Draw(t, "Messages")
+		result.State = ptrString.Draw(t, "State")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return validationSummaryItem_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForValidationSummaryItem_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForValidationSummaryItem_STATUS(gens map[string]gopter.Gen) {
-	gens["State"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForValidationSummaryItem_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForValidationSummaryItem_STATUS(gens map[string]gopter.Gen) {
-	gens["Messages"] = gen.SliceOf(ValidationMessage_STATUSGenerator())
 }

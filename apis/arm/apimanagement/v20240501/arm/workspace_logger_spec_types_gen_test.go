@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_LoggerContractProperties_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of LoggerContractProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForLoggerContractProperties, LoggerContractPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForLoggerContractProperties)
 }
 
 // RunJSONSerializationTestForLoggerContractProperties runs a test to see if a specific instance of LoggerContractProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForLoggerContractProperties(subject LoggerContractProperties) string {
+func RunJSONSerializationTestForLoggerContractProperties(t *rapid.T) {
+	subject := LoggerContractPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual LoggerContractProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,38 +45,38 @@ func RunJSONSerializationTestForLoggerContractProperties(subject LoggerContractP
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of LoggerContractProperties instances for property testing - lazily instantiated by
 // LoggerContractPropertiesGenerator()
-var loggerContractPropertiesGenerator gopter.Gen
+var loggerContractPropertiesGenerator *rapid.Generator[LoggerContractProperties]
 
 // LoggerContractPropertiesGenerator returns a generator of LoggerContractProperties instances for property testing.
-func LoggerContractPropertiesGenerator() gopter.Gen {
+func LoggerContractPropertiesGenerator() *rapid.Generator[LoggerContractProperties] {
 	if loggerContractPropertiesGenerator != nil {
 		return loggerContractPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForLoggerContractProperties(generators)
-	loggerContractPropertiesGenerator = gen.Struct(reflect.TypeOf(LoggerContractProperties{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	credentials := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
+	isBuffered := rapid.Ptr(rapid.Bool(), true)
+	loggerType := rapid.Ptr(rapid.SampledFrom([]LoggerContractProperties_LoggerType{LoggerContractProperties_LoggerType_ApplicationInsights, LoggerContractProperties_LoggerType_AzureEventHub, LoggerContractProperties_LoggerType_AzureMonitor}), true)
+
+	loggerContractPropertiesGenerator = rapid.Custom(func(t *rapid.T) LoggerContractProperties {
+		var result LoggerContractProperties
+		result.Credentials = credentials.Draw(t, "Credentials")
+		result.Description = ptrString.Draw(t, "Description")
+		result.IsBuffered = isBuffered.Draw(t, "IsBuffered")
+		result.LoggerType = loggerType.Draw(t, "LoggerType")
+		result.ResourceId = ptrString.Draw(t, "ResourceId")
+		return result
+	})
 
 	return loggerContractPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForLoggerContractProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForLoggerContractProperties(gens map[string]gopter.Gen) {
-	gens["Credentials"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["IsBuffered"] = gen.PtrOf(gen.Bool())
-	gens["LoggerType"] = gen.PtrOf(gen.OneConstOf(LoggerContractProperties_LoggerType_ApplicationInsights, LoggerContractProperties_LoggerType_AzureEventHub, LoggerContractProperties_LoggerType_AzureMonitor))
-	gens["ResourceId"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_WorkspaceLogger_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -96,29 +86,23 @@ func Test_WorkspaceLogger_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceLogger_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceLogger_Spec, WorkspaceLogger_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceLogger_Spec)
 }
 
 // RunJSONSerializationTestForWorkspaceLogger_Spec runs a test to see if a specific instance of WorkspaceLogger_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceLogger_Spec(subject WorkspaceLogger_Spec) string {
+func RunJSONSerializationTestForWorkspaceLogger_Spec(t *rapid.T) {
+	subject := WorkspaceLogger_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceLogger_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -127,44 +111,29 @@ func RunJSONSerializationTestForWorkspaceLogger_Spec(subject WorkspaceLogger_Spe
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceLogger_Spec instances for property testing - lazily instantiated by
 // WorkspaceLogger_SpecGenerator()
-var workspaceLogger_SpecGenerator gopter.Gen
+var workspaceLogger_SpecGenerator *rapid.Generator[WorkspaceLogger_Spec]
 
 // WorkspaceLogger_SpecGenerator returns a generator of WorkspaceLogger_Spec instances for property testing.
-// We first initialize workspaceLogger_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkspaceLogger_SpecGenerator() gopter.Gen {
+func WorkspaceLogger_SpecGenerator() *rapid.Generator[WorkspaceLogger_Spec] {
 	if workspaceLogger_SpecGenerator != nil {
 		return workspaceLogger_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceLogger_Spec(generators)
-	workspaceLogger_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceLogger_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(LoggerContractPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceLogger_Spec(generators)
-	AddRelatedPropertyGeneratorsForWorkspaceLogger_Spec(generators)
-	workspaceLogger_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceLogger_Spec{}), generators)
+	workspaceLogger_SpecGenerator = rapid.Custom(func(t *rapid.T) WorkspaceLogger_Spec {
+		var result WorkspaceLogger_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return workspaceLogger_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkspaceLogger_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceLogger_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceLogger_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceLogger_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(LoggerContractPropertiesGenerator())
 }

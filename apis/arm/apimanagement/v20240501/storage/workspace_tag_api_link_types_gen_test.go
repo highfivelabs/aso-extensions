@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_WorkspaceTagApiLink_WhenSerializedToJson_DeserializesAsEqual(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceTagApiLink via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceTagApiLink, WorkspaceTagApiLinkGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceTagApiLink)
 }
 
 // RunJSONSerializationTestForWorkspaceTagApiLink runs a test to see if a specific instance of WorkspaceTagApiLink round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceTagApiLink(subject WorkspaceTagApiLink) string {
+func RunJSONSerializationTestForWorkspaceTagApiLink(t *rapid.T) {
+	subject := WorkspaceTagApiLinkGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceTagApiLink
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,33 +45,31 @@ func RunJSONSerializationTestForWorkspaceTagApiLink(subject WorkspaceTagApiLink)
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceTagApiLink instances for property testing - lazily instantiated by
 // WorkspaceTagApiLinkGenerator()
-var workspaceTagApiLinkGenerator gopter.Gen
+var workspaceTagApiLinkGenerator *rapid.Generator[WorkspaceTagApiLink]
 
 // WorkspaceTagApiLinkGenerator returns a generator of WorkspaceTagApiLink instances for property testing.
-func WorkspaceTagApiLinkGenerator() gopter.Gen {
+func WorkspaceTagApiLinkGenerator() *rapid.Generator[WorkspaceTagApiLink] {
 	if workspaceTagApiLinkGenerator != nil {
 		return workspaceTagApiLinkGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForWorkspaceTagApiLink(generators)
-	workspaceTagApiLinkGenerator = gen.Struct(reflect.TypeOf(WorkspaceTagApiLink{}), generators)
+	spec := WorkspaceTagApiLink_SpecGenerator()
+	status := WorkspaceTagApiLink_STATUSGenerator()
+
+	workspaceTagApiLinkGenerator = rapid.Custom(func(t *rapid.T) WorkspaceTagApiLink {
+		var result WorkspaceTagApiLink
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return workspaceTagApiLinkGenerator
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceTagApiLink is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceTagApiLink(gens map[string]gopter.Gen) {
-	gens["Spec"] = WorkspaceTagApiLink_SpecGenerator()
-	gens["Status"] = WorkspaceTagApiLink_STATUSGenerator()
 }
 
 func Test_WorkspaceTagApiLinkOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -91,29 +79,23 @@ func Test_WorkspaceTagApiLinkOperatorSpec_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceTagApiLinkOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceTagApiLinkOperatorSpec, WorkspaceTagApiLinkOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceTagApiLinkOperatorSpec)
 }
 
 // RunJSONSerializationTestForWorkspaceTagApiLinkOperatorSpec runs a test to see if a specific instance of WorkspaceTagApiLinkOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceTagApiLinkOperatorSpec(subject WorkspaceTagApiLinkOperatorSpec) string {
+func RunJSONSerializationTestForWorkspaceTagApiLinkOperatorSpec(t *rapid.T) {
+	subject := WorkspaceTagApiLinkOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceTagApiLinkOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -122,24 +104,21 @@ func RunJSONSerializationTestForWorkspaceTagApiLinkOperatorSpec(subject Workspac
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceTagApiLinkOperatorSpec instances for property testing - lazily instantiated by
 // WorkspaceTagApiLinkOperatorSpecGenerator()
-var workspaceTagApiLinkOperatorSpecGenerator gopter.Gen
+var workspaceTagApiLinkOperatorSpecGenerator *rapid.Generator[WorkspaceTagApiLinkOperatorSpec]
 
 // WorkspaceTagApiLinkOperatorSpecGenerator returns a generator of WorkspaceTagApiLinkOperatorSpec instances for property testing.
-func WorkspaceTagApiLinkOperatorSpecGenerator() gopter.Gen {
+func WorkspaceTagApiLinkOperatorSpecGenerator() *rapid.Generator[WorkspaceTagApiLinkOperatorSpec] {
 	if workspaceTagApiLinkOperatorSpecGenerator != nil {
 		return workspaceTagApiLinkOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	workspaceTagApiLinkOperatorSpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceTagApiLinkOperatorSpec{}), generators)
+	workspaceTagApiLinkOperatorSpecGenerator = rapid.Just(WorkspaceTagApiLinkOperatorSpec{})
 
 	return workspaceTagApiLinkOperatorSpecGenerator
 }
@@ -151,29 +130,23 @@ func Test_WorkspaceTagApiLink_STATUS_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceTagApiLink_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceTagApiLink_STATUS, WorkspaceTagApiLink_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceTagApiLink_STATUS)
 }
 
 // RunJSONSerializationTestForWorkspaceTagApiLink_STATUS runs a test to see if a specific instance of WorkspaceTagApiLink_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceTagApiLink_STATUS(subject WorkspaceTagApiLink_STATUS) string {
+func RunJSONSerializationTestForWorkspaceTagApiLink_STATUS(t *rapid.T) {
+	subject := WorkspaceTagApiLink_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceTagApiLink_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -182,35 +155,32 @@ func RunJSONSerializationTestForWorkspaceTagApiLink_STATUS(subject WorkspaceTagA
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceTagApiLink_STATUS instances for property testing - lazily instantiated by
 // WorkspaceTagApiLink_STATUSGenerator()
-var workspaceTagApiLink_STATUSGenerator gopter.Gen
+var workspaceTagApiLink_STATUSGenerator *rapid.Generator[WorkspaceTagApiLink_STATUS]
 
 // WorkspaceTagApiLink_STATUSGenerator returns a generator of WorkspaceTagApiLink_STATUS instances for property testing.
-func WorkspaceTagApiLink_STATUSGenerator() gopter.Gen {
+func WorkspaceTagApiLink_STATUSGenerator() *rapid.Generator[WorkspaceTagApiLink_STATUS] {
 	if workspaceTagApiLink_STATUSGenerator != nil {
 		return workspaceTagApiLink_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceTagApiLink_STATUS(generators)
-	workspaceTagApiLink_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkspaceTagApiLink_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	workspaceTagApiLink_STATUSGenerator = rapid.Custom(func(t *rapid.T) WorkspaceTagApiLink_STATUS {
+		var result WorkspaceTagApiLink_STATUS
+		result.ApiId = ptrString.Draw(t, "ApiId")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return workspaceTagApiLink_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkspaceTagApiLink_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceTagApiLink_STATUS(gens map[string]gopter.Gen) {
-	gens["ApiId"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_WorkspaceTagApiLink_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -220,29 +190,23 @@ func Test_WorkspaceTagApiLink_Spec_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceTagApiLink_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceTagApiLink_Spec, WorkspaceTagApiLink_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceTagApiLink_Spec)
 }
 
 // RunJSONSerializationTestForWorkspaceTagApiLink_Spec runs a test to see if a specific instance of WorkspaceTagApiLink_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceTagApiLink_Spec(subject WorkspaceTagApiLink_Spec) string {
+func RunJSONSerializationTestForWorkspaceTagApiLink_Spec(t *rapid.T) {
+	subject := WorkspaceTagApiLink_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceTagApiLink_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -251,45 +215,30 @@ func RunJSONSerializationTestForWorkspaceTagApiLink_Spec(subject WorkspaceTagApi
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceTagApiLink_Spec instances for property testing - lazily instantiated by
 // WorkspaceTagApiLink_SpecGenerator()
-var workspaceTagApiLink_SpecGenerator gopter.Gen
+var workspaceTagApiLink_SpecGenerator *rapid.Generator[WorkspaceTagApiLink_Spec]
 
 // WorkspaceTagApiLink_SpecGenerator returns a generator of WorkspaceTagApiLink_Spec instances for property testing.
-// We first initialize workspaceTagApiLink_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkspaceTagApiLink_SpecGenerator() gopter.Gen {
+func WorkspaceTagApiLink_SpecGenerator() *rapid.Generator[WorkspaceTagApiLink_Spec] {
 	if workspaceTagApiLink_SpecGenerator != nil {
 		return workspaceTagApiLink_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceTagApiLink_Spec(generators)
-	workspaceTagApiLink_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceTagApiLink_Spec{}), generators)
+	genString := rapid.String()
+	operatorSpec := rapid.Ptr(WorkspaceTagApiLinkOperatorSpecGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceTagApiLink_Spec(generators)
-	AddRelatedPropertyGeneratorsForWorkspaceTagApiLink_Spec(generators)
-	workspaceTagApiLink_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceTagApiLink_Spec{}), generators)
+	workspaceTagApiLink_SpecGenerator = rapid.Custom(func(t *rapid.T) WorkspaceTagApiLink_Spec {
+		var result WorkspaceTagApiLink_Spec
+		result.AzureName = genString.Draw(t, "AzureName")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
+		return result
+	})
 
 	return workspaceTagApiLink_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkspaceTagApiLink_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceTagApiLink_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["OriginalVersion"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceTagApiLink_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceTagApiLink_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(WorkspaceTagApiLinkOperatorSpecGenerator())
 }

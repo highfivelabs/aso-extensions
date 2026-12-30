@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ApiTag_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiTag_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiTag_STATUS, ApiTag_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiTag_STATUS)
 }
 
 // RunJSONSerializationTestForApiTag_STATUS runs a test to see if a specific instance of ApiTag_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiTag_STATUS(subject ApiTag_STATUS) string {
+func RunJSONSerializationTestForApiTag_STATUS(t *rapid.T) {
+	subject := ApiTag_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiTag_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,45 +45,30 @@ func RunJSONSerializationTestForApiTag_STATUS(subject ApiTag_STATUS) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiTag_STATUS instances for property testing - lazily instantiated by ApiTag_STATUSGenerator()
-var apiTag_STATUSGenerator gopter.Gen
+var apiTag_STATUSGenerator *rapid.Generator[ApiTag_STATUS]
 
 // ApiTag_STATUSGenerator returns a generator of ApiTag_STATUS instances for property testing.
-// We first initialize apiTag_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ApiTag_STATUSGenerator() gopter.Gen {
+func ApiTag_STATUSGenerator() *rapid.Generator[ApiTag_STATUS] {
 	if apiTag_STATUSGenerator != nil {
 		return apiTag_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiTag_STATUS(generators)
-	apiTag_STATUSGenerator = gen.Struct(reflect.TypeOf(ApiTag_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(TagContractProperties_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiTag_STATUS(generators)
-	AddRelatedPropertyGeneratorsForApiTag_STATUS(generators)
-	apiTag_STATUSGenerator = gen.Struct(reflect.TypeOf(ApiTag_STATUS{}), generators)
+	apiTag_STATUSGenerator = rapid.Custom(func(t *rapid.T) ApiTag_STATUS {
+		var result ApiTag_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return apiTag_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForApiTag_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForApiTag_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForApiTag_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForApiTag_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(TagContractProperties_STATUSGenerator())
 }

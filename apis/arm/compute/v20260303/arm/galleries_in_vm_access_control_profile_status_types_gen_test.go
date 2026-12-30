@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_GalleriesInVMAccessControlProfile_STATUS_WhenSerializedToJson_Deserial
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleriesInVMAccessControlProfile_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleriesInVMAccessControlProfile_STATUS, GalleriesInVMAccessControlProfile_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleriesInVMAccessControlProfile_STATUS)
 }
 
 // RunJSONSerializationTestForGalleriesInVMAccessControlProfile_STATUS runs a test to see if a specific instance of GalleriesInVMAccessControlProfile_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleriesInVMAccessControlProfile_STATUS(subject GalleriesInVMAccessControlProfile_STATUS) string {
+func RunJSONSerializationTestForGalleriesInVMAccessControlProfile_STATUS(t *rapid.T) {
+	subject := GalleriesInVMAccessControlProfile_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleriesInVMAccessControlProfile_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,53 +45,40 @@ func RunJSONSerializationTestForGalleriesInVMAccessControlProfile_STATUS(subject
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleriesInVMAccessControlProfile_STATUS instances for property testing - lazily instantiated by
 // GalleriesInVMAccessControlProfile_STATUSGenerator()
-var galleriesInVMAccessControlProfile_STATUSGenerator gopter.Gen
+var galleriesInVMAccessControlProfile_STATUSGenerator *rapid.Generator[GalleriesInVMAccessControlProfile_STATUS]
 
 // GalleriesInVMAccessControlProfile_STATUSGenerator returns a generator of GalleriesInVMAccessControlProfile_STATUS instances for property testing.
-// We first initialize galleriesInVMAccessControlProfile_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func GalleriesInVMAccessControlProfile_STATUSGenerator() gopter.Gen {
+func GalleriesInVMAccessControlProfile_STATUSGenerator() *rapid.Generator[GalleriesInVMAccessControlProfile_STATUS] {
 	if galleriesInVMAccessControlProfile_STATUSGenerator != nil {
 		return galleriesInVMAccessControlProfile_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleriesInVMAccessControlProfile_STATUS(generators)
-	galleriesInVMAccessControlProfile_STATUSGenerator = gen.Struct(reflect.TypeOf(GalleriesInVMAccessControlProfile_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(GalleryInVMAccessControlProfileProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleriesInVMAccessControlProfile_STATUS(generators)
-	AddRelatedPropertyGeneratorsForGalleriesInVMAccessControlProfile_STATUS(generators)
-	galleriesInVMAccessControlProfile_STATUSGenerator = gen.Struct(reflect.TypeOf(GalleriesInVMAccessControlProfile_STATUS{}), generators)
+	galleriesInVMAccessControlProfile_STATUSGenerator = rapid.Custom(func(t *rapid.T) GalleriesInVMAccessControlProfile_STATUS {
+		var result GalleriesInVMAccessControlProfile_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Location = ptrString.Draw(t, "Location")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Tags = tags.Draw(t, "Tags")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return galleriesInVMAccessControlProfile_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGalleriesInVMAccessControlProfile_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGalleriesInVMAccessControlProfile_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForGalleriesInVMAccessControlProfile_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGalleriesInVMAccessControlProfile_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(GalleryInVMAccessControlProfileProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }
 
 func Test_GalleryInVMAccessControlProfileProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -111,29 +88,23 @@ func Test_GalleryInVMAccessControlProfileProperties_STATUS_WhenSerializedToJson_
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleryInVMAccessControlProfileProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleryInVMAccessControlProfileProperties_STATUS, GalleryInVMAccessControlProfileProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleryInVMAccessControlProfileProperties_STATUS)
 }
 
 // RunJSONSerializationTestForGalleryInVMAccessControlProfileProperties_STATUS runs a test to see if a specific instance of GalleryInVMAccessControlProfileProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleryInVMAccessControlProfileProperties_STATUS(subject GalleryInVMAccessControlProfileProperties_STATUS) string {
+func RunJSONSerializationTestForGalleryInVMAccessControlProfileProperties_STATUS(t *rapid.T) {
+	subject := GalleryInVMAccessControlProfileProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleryInVMAccessControlProfileProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -142,39 +113,33 @@ func RunJSONSerializationTestForGalleryInVMAccessControlProfileProperties_STATUS
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleryInVMAccessControlProfileProperties_STATUS instances for property testing - lazily instantiated by
 // GalleryInVMAccessControlProfileProperties_STATUSGenerator()
-var galleryInVMAccessControlProfileProperties_STATUSGenerator gopter.Gen
+var galleryInVMAccessControlProfileProperties_STATUSGenerator *rapid.Generator[GalleryInVMAccessControlProfileProperties_STATUS]
 
 // GalleryInVMAccessControlProfileProperties_STATUSGenerator returns a generator of GalleryInVMAccessControlProfileProperties_STATUS instances for property testing.
-func GalleryInVMAccessControlProfileProperties_STATUSGenerator() gopter.Gen {
+func GalleryInVMAccessControlProfileProperties_STATUSGenerator() *rapid.Generator[GalleryInVMAccessControlProfileProperties_STATUS] {
 	if galleryInVMAccessControlProfileProperties_STATUSGenerator != nil {
 		return galleryInVMAccessControlProfileProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryInVMAccessControlProfileProperties_STATUS(generators)
-	galleryInVMAccessControlProfileProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(GalleryInVMAccessControlProfileProperties_STATUS{}), generators)
+	applicableHostEndpoint := rapid.Ptr(rapid.SampledFrom([]EndpointTypes_STATUS{EndpointTypes_STATUS_IMDS, EndpointTypes_STATUS_WireServer}), true)
+	description := rapid.Ptr(rapid.String(), true)
+	osType := rapid.Ptr(rapid.SampledFrom([]CommonOperatingSystemTypes_STATUS{CommonOperatingSystemTypes_STATUS_Linux, CommonOperatingSystemTypes_STATUS_Windows}), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]GalleryProvisioningState_STATUS{GalleryProvisioningState_STATUS_Creating, GalleryProvisioningState_STATUS_Deleting, GalleryProvisioningState_STATUS_Failed, GalleryProvisioningState_STATUS_Migrating, GalleryProvisioningState_STATUS_Succeeded, GalleryProvisioningState_STATUS_Updating}), true)
+
+	galleryInVMAccessControlProfileProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) GalleryInVMAccessControlProfileProperties_STATUS {
+		var result GalleryInVMAccessControlProfileProperties_STATUS
+		result.ApplicableHostEndpoint = applicableHostEndpoint.Draw(t, "ApplicableHostEndpoint")
+		result.Description = description.Draw(t, "Description")
+		result.OsType = osType.Draw(t, "OsType")
+		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
+		return result
+	})
 
 	return galleryInVMAccessControlProfileProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGalleryInVMAccessControlProfileProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGalleryInVMAccessControlProfileProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["ApplicableHostEndpoint"] = gen.PtrOf(gen.OneConstOf(EndpointTypes_STATUS_IMDS, EndpointTypes_STATUS_WireServer))
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["OsType"] = gen.PtrOf(gen.OneConstOf(CommonOperatingSystemTypes_STATUS_Linux, CommonOperatingSystemTypes_STATUS_Windows))
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		GalleryProvisioningState_STATUS_Creating,
-		GalleryProvisioningState_STATUS_Deleting,
-		GalleryProvisioningState_STATUS_Failed,
-		GalleryProvisioningState_STATUS_Migrating,
-		GalleryProvisioningState_STATUS_Succeeded,
-		GalleryProvisioningState_STATUS_Updating))
 }

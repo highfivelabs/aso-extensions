@@ -81,9 +81,9 @@ type Placement_STATUS struct {
 	// 'includeZones'. If 'includeZones' is not provided, all availability zones in region will be considered for selection.
 	IncludeZones []string `json:"includeZones,omitempty"`
 
-	// ZonePlacementPolicy: Specifies the policy for resource's placement in availability zone. Possible values are: Any (used
-	// for Virtual Machines), Auto (used for Virtual Machine Scale Sets) - An availability zone will be automatically picked by
-	// system as part of resource creation.
+	// ZonePlacementPolicy: Specifies the policy for the resource's placement in an availability zone. Use Auto for Virtual
+	// Machines and Virtual Machine Scale Sets to let the system automatically select an availability zone during resource
+	// creation. Any remains supported for Virtual Machines for backward compatibility.
 	ZonePlacementPolicy *ZonePlacementPolicyType_STATUS `json:"zonePlacementPolicy,omitempty"`
 }
 
@@ -497,8 +497,8 @@ type SecurityProfile_STATUS struct {
 // Specifies the storage settings for the virtual machine disks.
 type StorageProfile_STATUS struct {
 	// AlignRegionalDisksToVMZone: Specifies whether the regional disks should be aligned/moved to the VM zone. This is
-	// applicable only for VMs with placement property set. Please note that this change is irreversible. Minimum api-version:
-	// 2024-11-01.
+	// applicable only for VMs with placement.zonePlacementPolicy set to Any. Please note that this change is irreversible.
+	// Minimum api-version: 2024-11-01.
 	AlignRegionalDisksToVMZone *bool `json:"alignRegionalDisksToVMZone,omitempty"`
 
 	// DataDisks: Specifies the parameters that are used to add a data disk to a virtual machine. For more information about
@@ -663,9 +663,9 @@ var virtualMachinePriorityTypes_STATUS_Values = map[string]VirtualMachinePriorit
 	"spot":    VirtualMachinePriorityTypes_STATUS_Spot,
 }
 
-// Specifies the policy for resource's placement in availability zone. Possible values are: Any (used for Virtual
-// Machines), Auto (used for Virtual Machine Scale Sets) - An availability zone will be automatically picked by system
-// as part of resource creation.
+// Specifies the policy for the resource's placement in an availability zone. Use Auto for Virtual Machines and Virtual
+// Machine Scale Sets to let the system automatically select an availability zone during resource creation. Any remains
+// supported for Virtual Machines for backward compatibility.
 type ZonePlacementPolicyType_STATUS string
 
 const (

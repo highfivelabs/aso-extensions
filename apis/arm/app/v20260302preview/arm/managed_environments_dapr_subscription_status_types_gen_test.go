@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_DaprSubscriptionBulkSubscribeOptions_STATUS_WhenSerializedToJson_Deser
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DaprSubscriptionBulkSubscribeOptions_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDaprSubscriptionBulkSubscribeOptions_STATUS, DaprSubscriptionBulkSubscribeOptions_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDaprSubscriptionBulkSubscribeOptions_STATUS)
 }
 
 // RunJSONSerializationTestForDaprSubscriptionBulkSubscribeOptions_STATUS runs a test to see if a specific instance of DaprSubscriptionBulkSubscribeOptions_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDaprSubscriptionBulkSubscribeOptions_STATUS(subject DaprSubscriptionBulkSubscribeOptions_STATUS) string {
+func RunJSONSerializationTestForDaprSubscriptionBulkSubscribeOptions_STATUS(t *rapid.T) {
+	subject := DaprSubscriptionBulkSubscribeOptions_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DaprSubscriptionBulkSubscribeOptions_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,34 +45,32 @@ func RunJSONSerializationTestForDaprSubscriptionBulkSubscribeOptions_STATUS(subj
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DaprSubscriptionBulkSubscribeOptions_STATUS instances for property testing - lazily instantiated by
 // DaprSubscriptionBulkSubscribeOptions_STATUSGenerator()
-var daprSubscriptionBulkSubscribeOptions_STATUSGenerator gopter.Gen
+var daprSubscriptionBulkSubscribeOptions_STATUSGenerator *rapid.Generator[DaprSubscriptionBulkSubscribeOptions_STATUS]
 
 // DaprSubscriptionBulkSubscribeOptions_STATUSGenerator returns a generator of DaprSubscriptionBulkSubscribeOptions_STATUS instances for property testing.
-func DaprSubscriptionBulkSubscribeOptions_STATUSGenerator() gopter.Gen {
+func DaprSubscriptionBulkSubscribeOptions_STATUSGenerator() *rapid.Generator[DaprSubscriptionBulkSubscribeOptions_STATUS] {
 	if daprSubscriptionBulkSubscribeOptions_STATUSGenerator != nil {
 		return daprSubscriptionBulkSubscribeOptions_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDaprSubscriptionBulkSubscribeOptions_STATUS(generators)
-	daprSubscriptionBulkSubscribeOptions_STATUSGenerator = gen.Struct(reflect.TypeOf(DaprSubscriptionBulkSubscribeOptions_STATUS{}), generators)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+	enabled := rapid.Ptr(rapid.Bool(), true)
+
+	daprSubscriptionBulkSubscribeOptions_STATUSGenerator = rapid.Custom(func(t *rapid.T) DaprSubscriptionBulkSubscribeOptions_STATUS {
+		var result DaprSubscriptionBulkSubscribeOptions_STATUS
+		result.Enabled = enabled.Draw(t, "Enabled")
+		result.MaxAwaitDurationMs = ptrInt.Draw(t, "MaxAwaitDurationMs")
+		result.MaxMessagesCount = ptrInt.Draw(t, "MaxMessagesCount")
+		return result
+	})
 
 	return daprSubscriptionBulkSubscribeOptions_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDaprSubscriptionBulkSubscribeOptions_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDaprSubscriptionBulkSubscribeOptions_STATUS(gens map[string]gopter.Gen) {
-	gens["Enabled"] = gen.PtrOf(gen.Bool())
-	gens["MaxAwaitDurationMs"] = gen.PtrOf(gen.Int())
-	gens["MaxMessagesCount"] = gen.PtrOf(gen.Int())
 }
 
 func Test_DaprSubscriptionProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -92,29 +80,23 @@ func Test_DaprSubscriptionProperties_STATUS_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DaprSubscriptionProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDaprSubscriptionProperties_STATUS, DaprSubscriptionProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDaprSubscriptionProperties_STATUS)
 }
 
 // RunJSONSerializationTestForDaprSubscriptionProperties_STATUS runs a test to see if a specific instance of DaprSubscriptionProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDaprSubscriptionProperties_STATUS(subject DaprSubscriptionProperties_STATUS) string {
+func RunJSONSerializationTestForDaprSubscriptionProperties_STATUS(t *rapid.T) {
+	subject := DaprSubscriptionProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DaprSubscriptionProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -123,53 +105,41 @@ func RunJSONSerializationTestForDaprSubscriptionProperties_STATUS(subject DaprSu
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DaprSubscriptionProperties_STATUS instances for property testing - lazily instantiated by
 // DaprSubscriptionProperties_STATUSGenerator()
-var daprSubscriptionProperties_STATUSGenerator gopter.Gen
+var daprSubscriptionProperties_STATUSGenerator *rapid.Generator[DaprSubscriptionProperties_STATUS]
 
 // DaprSubscriptionProperties_STATUSGenerator returns a generator of DaprSubscriptionProperties_STATUS instances for property testing.
-// We first initialize daprSubscriptionProperties_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func DaprSubscriptionProperties_STATUSGenerator() gopter.Gen {
+func DaprSubscriptionProperties_STATUSGenerator() *rapid.Generator[DaprSubscriptionProperties_STATUS] {
 	if daprSubscriptionProperties_STATUSGenerator != nil {
 		return daprSubscriptionProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDaprSubscriptionProperties_STATUS(generators)
-	daprSubscriptionProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(DaprSubscriptionProperties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	bulkSubscribe := rapid.Ptr(DaprSubscriptionBulkSubscribeOptions_STATUSGenerator(), true)
+	metadata := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
+	routes := rapid.Ptr(DaprSubscriptionRoutes_STATUSGenerator(), true)
+	scopes := rapid.SliceOf(rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDaprSubscriptionProperties_STATUS(generators)
-	AddRelatedPropertyGeneratorsForDaprSubscriptionProperties_STATUS(generators)
-	daprSubscriptionProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(DaprSubscriptionProperties_STATUS{}), generators)
+	daprSubscriptionProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) DaprSubscriptionProperties_STATUS {
+		var result DaprSubscriptionProperties_STATUS
+		result.BulkSubscribe = bulkSubscribe.Draw(t, "BulkSubscribe")
+		result.DeadLetterTopic = ptrString.Draw(t, "DeadLetterTopic")
+		result.Metadata = metadata.Draw(t, "Metadata")
+		result.PubsubName = ptrString.Draw(t, "PubsubName")
+		result.Routes = routes.Draw(t, "Routes")
+		result.Scopes = scopes.Draw(t, "Scopes")
+		result.Topic = ptrString.Draw(t, "Topic")
+		return result
+	})
 
 	return daprSubscriptionProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDaprSubscriptionProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDaprSubscriptionProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["DeadLetterTopic"] = gen.PtrOf(gen.AlphaString())
-	gens["Metadata"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["PubsubName"] = gen.PtrOf(gen.AlphaString())
-	gens["Scopes"] = gen.SliceOf(gen.AlphaString())
-	gens["Topic"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForDaprSubscriptionProperties_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForDaprSubscriptionProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["BulkSubscribe"] = gen.PtrOf(DaprSubscriptionBulkSubscribeOptions_STATUSGenerator())
-	gens["Routes"] = gen.PtrOf(DaprSubscriptionRoutes_STATUSGenerator())
 }
 
 func Test_DaprSubscriptionRouteRule_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -179,29 +149,23 @@ func Test_DaprSubscriptionRouteRule_STATUS_WhenSerializedToJson_DeserializesAsEq
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DaprSubscriptionRouteRule_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDaprSubscriptionRouteRule_STATUS, DaprSubscriptionRouteRule_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDaprSubscriptionRouteRule_STATUS)
 }
 
 // RunJSONSerializationTestForDaprSubscriptionRouteRule_STATUS runs a test to see if a specific instance of DaprSubscriptionRouteRule_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDaprSubscriptionRouteRule_STATUS(subject DaprSubscriptionRouteRule_STATUS) string {
+func RunJSONSerializationTestForDaprSubscriptionRouteRule_STATUS(t *rapid.T) {
+	subject := DaprSubscriptionRouteRule_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DaprSubscriptionRouteRule_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -210,33 +174,30 @@ func RunJSONSerializationTestForDaprSubscriptionRouteRule_STATUS(subject DaprSub
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DaprSubscriptionRouteRule_STATUS instances for property testing - lazily instantiated by
 // DaprSubscriptionRouteRule_STATUSGenerator()
-var daprSubscriptionRouteRule_STATUSGenerator gopter.Gen
+var daprSubscriptionRouteRule_STATUSGenerator *rapid.Generator[DaprSubscriptionRouteRule_STATUS]
 
 // DaprSubscriptionRouteRule_STATUSGenerator returns a generator of DaprSubscriptionRouteRule_STATUS instances for property testing.
-func DaprSubscriptionRouteRule_STATUSGenerator() gopter.Gen {
+func DaprSubscriptionRouteRule_STATUSGenerator() *rapid.Generator[DaprSubscriptionRouteRule_STATUS] {
 	if daprSubscriptionRouteRule_STATUSGenerator != nil {
 		return daprSubscriptionRouteRule_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDaprSubscriptionRouteRule_STATUS(generators)
-	daprSubscriptionRouteRule_STATUSGenerator = gen.Struct(reflect.TypeOf(DaprSubscriptionRouteRule_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	daprSubscriptionRouteRule_STATUSGenerator = rapid.Custom(func(t *rapid.T) DaprSubscriptionRouteRule_STATUS {
+		var result DaprSubscriptionRouteRule_STATUS
+		result.Match = ptrString.Draw(t, "Match")
+		result.Path = ptrString.Draw(t, "Path")
+		return result
+	})
 
 	return daprSubscriptionRouteRule_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDaprSubscriptionRouteRule_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDaprSubscriptionRouteRule_STATUS(gens map[string]gopter.Gen) {
-	gens["Match"] = gen.PtrOf(gen.AlphaString())
-	gens["Path"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_DaprSubscriptionRoutes_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -246,29 +207,23 @@ func Test_DaprSubscriptionRoutes_STATUS_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DaprSubscriptionRoutes_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDaprSubscriptionRoutes_STATUS, DaprSubscriptionRoutes_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDaprSubscriptionRoutes_STATUS)
 }
 
 // RunJSONSerializationTestForDaprSubscriptionRoutes_STATUS runs a test to see if a specific instance of DaprSubscriptionRoutes_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDaprSubscriptionRoutes_STATUS(subject DaprSubscriptionRoutes_STATUS) string {
+func RunJSONSerializationTestForDaprSubscriptionRoutes_STATUS(t *rapid.T) {
+	subject := DaprSubscriptionRoutes_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DaprSubscriptionRoutes_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -277,46 +232,31 @@ func RunJSONSerializationTestForDaprSubscriptionRoutes_STATUS(subject DaprSubscr
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DaprSubscriptionRoutes_STATUS instances for property testing - lazily instantiated by
 // DaprSubscriptionRoutes_STATUSGenerator()
-var daprSubscriptionRoutes_STATUSGenerator gopter.Gen
+var daprSubscriptionRoutes_STATUSGenerator *rapid.Generator[DaprSubscriptionRoutes_STATUS]
 
 // DaprSubscriptionRoutes_STATUSGenerator returns a generator of DaprSubscriptionRoutes_STATUS instances for property testing.
-// We first initialize daprSubscriptionRoutes_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func DaprSubscriptionRoutes_STATUSGenerator() gopter.Gen {
+func DaprSubscriptionRoutes_STATUSGenerator() *rapid.Generator[DaprSubscriptionRoutes_STATUS] {
 	if daprSubscriptionRoutes_STATUSGenerator != nil {
 		return daprSubscriptionRoutes_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDaprSubscriptionRoutes_STATUS(generators)
-	daprSubscriptionRoutes_STATUSGenerator = gen.Struct(reflect.TypeOf(DaprSubscriptionRoutes_STATUS{}), generators)
+	def := rapid.Ptr(rapid.String(), true)
+	rules := rapid.SliceOf(DaprSubscriptionRouteRule_STATUSGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDaprSubscriptionRoutes_STATUS(generators)
-	AddRelatedPropertyGeneratorsForDaprSubscriptionRoutes_STATUS(generators)
-	daprSubscriptionRoutes_STATUSGenerator = gen.Struct(reflect.TypeOf(DaprSubscriptionRoutes_STATUS{}), generators)
+	daprSubscriptionRoutes_STATUSGenerator = rapid.Custom(func(t *rapid.T) DaprSubscriptionRoutes_STATUS {
+		var result DaprSubscriptionRoutes_STATUS
+		result.Default = def.Draw(t, "Default")
+		result.Rules = rules.Draw(t, "Rules")
+		return result
+	})
 
 	return daprSubscriptionRoutes_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDaprSubscriptionRoutes_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDaprSubscriptionRoutes_STATUS(gens map[string]gopter.Gen) {
-	gens["Default"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForDaprSubscriptionRoutes_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForDaprSubscriptionRoutes_STATUS(gens map[string]gopter.Gen) {
-	gens["Rules"] = gen.SliceOf(DaprSubscriptionRouteRule_STATUSGenerator())
 }
 
 func Test_ManagedEnvironmentsDaprSubscription_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -326,29 +266,23 @@ func Test_ManagedEnvironmentsDaprSubscription_STATUS_WhenSerializedToJson_Deseri
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironmentsDaprSubscription_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironmentsDaprSubscription_STATUS, ManagedEnvironmentsDaprSubscription_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironmentsDaprSubscription_STATUS)
 }
 
 // RunJSONSerializationTestForManagedEnvironmentsDaprSubscription_STATUS runs a test to see if a specific instance of ManagedEnvironmentsDaprSubscription_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironmentsDaprSubscription_STATUS(subject ManagedEnvironmentsDaprSubscription_STATUS) string {
+func RunJSONSerializationTestForManagedEnvironmentsDaprSubscription_STATUS(t *rapid.T) {
+	subject := ManagedEnvironmentsDaprSubscription_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironmentsDaprSubscription_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -357,47 +291,33 @@ func RunJSONSerializationTestForManagedEnvironmentsDaprSubscription_STATUS(subje
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironmentsDaprSubscription_STATUS instances for property testing - lazily instantiated by
 // ManagedEnvironmentsDaprSubscription_STATUSGenerator()
-var managedEnvironmentsDaprSubscription_STATUSGenerator gopter.Gen
+var managedEnvironmentsDaprSubscription_STATUSGenerator *rapid.Generator[ManagedEnvironmentsDaprSubscription_STATUS]
 
 // ManagedEnvironmentsDaprSubscription_STATUSGenerator returns a generator of ManagedEnvironmentsDaprSubscription_STATUS instances for property testing.
-// We first initialize managedEnvironmentsDaprSubscription_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ManagedEnvironmentsDaprSubscription_STATUSGenerator() gopter.Gen {
+func ManagedEnvironmentsDaprSubscription_STATUSGenerator() *rapid.Generator[ManagedEnvironmentsDaprSubscription_STATUS] {
 	if managedEnvironmentsDaprSubscription_STATUSGenerator != nil {
 		return managedEnvironmentsDaprSubscription_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsDaprSubscription_STATUS(generators)
-	managedEnvironmentsDaprSubscription_STATUSGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsDaprSubscription_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(DaprSubscriptionProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsDaprSubscription_STATUS(generators)
-	AddRelatedPropertyGeneratorsForManagedEnvironmentsDaprSubscription_STATUS(generators)
-	managedEnvironmentsDaprSubscription_STATUSGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsDaprSubscription_STATUS{}), generators)
+	managedEnvironmentsDaprSubscription_STATUSGenerator = rapid.Custom(func(t *rapid.T) ManagedEnvironmentsDaprSubscription_STATUS {
+		var result ManagedEnvironmentsDaprSubscription_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return managedEnvironmentsDaprSubscription_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForManagedEnvironmentsDaprSubscription_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedEnvironmentsDaprSubscription_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForManagedEnvironmentsDaprSubscription_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedEnvironmentsDaprSubscription_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(DaprSubscriptionProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }

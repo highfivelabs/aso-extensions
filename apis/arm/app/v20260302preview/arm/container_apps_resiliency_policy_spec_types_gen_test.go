@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_AppResiliencyProperties_WhenSerializedToJson_DeserializesAsEqual(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AppResiliencyProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAppResiliencyProperties, AppResiliencyPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAppResiliencyProperties)
 }
 
 // RunJSONSerializationTestForAppResiliencyProperties runs a test to see if a specific instance of AppResiliencyProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForAppResiliencyProperties(subject AppResiliencyProperties) string {
+func RunJSONSerializationTestForAppResiliencyProperties(t *rapid.T) {
+	subject := AppResiliencyPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AppResiliencyProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,37 +45,39 @@ func RunJSONSerializationTestForAppResiliencyProperties(subject AppResiliencyPro
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AppResiliencyProperties instances for property testing - lazily instantiated by
 // AppResiliencyPropertiesGenerator()
-var appResiliencyPropertiesGenerator gopter.Gen
+var appResiliencyPropertiesGenerator *rapid.Generator[AppResiliencyProperties]
 
 // AppResiliencyPropertiesGenerator returns a generator of AppResiliencyProperties instances for property testing.
-func AppResiliencyPropertiesGenerator() gopter.Gen {
+func AppResiliencyPropertiesGenerator() *rapid.Generator[AppResiliencyProperties] {
 	if appResiliencyPropertiesGenerator != nil {
 		return appResiliencyPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForAppResiliencyProperties(generators)
-	appResiliencyPropertiesGenerator = gen.Struct(reflect.TypeOf(AppResiliencyProperties{}), generators)
+	circuitBreakerPolicy := rapid.Ptr(CircuitBreakerPolicyGenerator(), true)
+	httpConnectionPool := rapid.Ptr(HttpConnectionPoolGenerator(), true)
+	httpRetryPolicy := rapid.Ptr(HttpRetryPolicyGenerator(), true)
+	tcpConnectionPool := rapid.Ptr(TcpConnectionPoolGenerator(), true)
+	tcpRetryPolicy := rapid.Ptr(TcpRetryPolicyGenerator(), true)
+	timeoutPolicy := rapid.Ptr(TimeoutPolicyGenerator(), true)
+
+	appResiliencyPropertiesGenerator = rapid.Custom(func(t *rapid.T) AppResiliencyProperties {
+		var result AppResiliencyProperties
+		result.CircuitBreakerPolicy = circuitBreakerPolicy.Draw(t, "CircuitBreakerPolicy")
+		result.HttpConnectionPool = httpConnectionPool.Draw(t, "HttpConnectionPool")
+		result.HttpRetryPolicy = httpRetryPolicy.Draw(t, "HttpRetryPolicy")
+		result.TcpConnectionPool = tcpConnectionPool.Draw(t, "TcpConnectionPool")
+		result.TcpRetryPolicy = tcpRetryPolicy.Draw(t, "TcpRetryPolicy")
+		result.TimeoutPolicy = timeoutPolicy.Draw(t, "TimeoutPolicy")
+		return result
+	})
 
 	return appResiliencyPropertiesGenerator
-}
-
-// AddRelatedPropertyGeneratorsForAppResiliencyProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAppResiliencyProperties(gens map[string]gopter.Gen) {
-	gens["CircuitBreakerPolicy"] = gen.PtrOf(CircuitBreakerPolicyGenerator())
-	gens["HttpConnectionPool"] = gen.PtrOf(HttpConnectionPoolGenerator())
-	gens["HttpRetryPolicy"] = gen.PtrOf(HttpRetryPolicyGenerator())
-	gens["TcpConnectionPool"] = gen.PtrOf(TcpConnectionPoolGenerator())
-	gens["TcpRetryPolicy"] = gen.PtrOf(TcpRetryPolicyGenerator())
-	gens["TimeoutPolicy"] = gen.PtrOf(TimeoutPolicyGenerator())
 }
 
 func Test_CircuitBreakerPolicy_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -95,29 +87,23 @@ func Test_CircuitBreakerPolicy_WhenSerializedToJson_DeserializesAsEqual(t *testi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of CircuitBreakerPolicy via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForCircuitBreakerPolicy, CircuitBreakerPolicyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForCircuitBreakerPolicy)
 }
 
 // RunJSONSerializationTestForCircuitBreakerPolicy runs a test to see if a specific instance of CircuitBreakerPolicy round trips to JSON and back losslessly
-func RunJSONSerializationTestForCircuitBreakerPolicy(subject CircuitBreakerPolicy) string {
+func RunJSONSerializationTestForCircuitBreakerPolicy(t *rapid.T) {
+	subject := CircuitBreakerPolicyGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual CircuitBreakerPolicy
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -126,34 +112,31 @@ func RunJSONSerializationTestForCircuitBreakerPolicy(subject CircuitBreakerPolic
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of CircuitBreakerPolicy instances for property testing - lazily instantiated by
 // CircuitBreakerPolicyGenerator()
-var circuitBreakerPolicyGenerator gopter.Gen
+var circuitBreakerPolicyGenerator *rapid.Generator[CircuitBreakerPolicy]
 
 // CircuitBreakerPolicyGenerator returns a generator of CircuitBreakerPolicy instances for property testing.
-func CircuitBreakerPolicyGenerator() gopter.Gen {
+func CircuitBreakerPolicyGenerator() *rapid.Generator[CircuitBreakerPolicy] {
 	if circuitBreakerPolicyGenerator != nil {
 		return circuitBreakerPolicyGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForCircuitBreakerPolicy(generators)
-	circuitBreakerPolicyGenerator = gen.Struct(reflect.TypeOf(CircuitBreakerPolicy{}), generators)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+
+	circuitBreakerPolicyGenerator = rapid.Custom(func(t *rapid.T) CircuitBreakerPolicy {
+		var result CircuitBreakerPolicy
+		result.ConsecutiveErrors = ptrInt.Draw(t, "ConsecutiveErrors")
+		result.IntervalInSeconds = ptrInt.Draw(t, "IntervalInSeconds")
+		result.MaxEjectionPercent = ptrInt.Draw(t, "MaxEjectionPercent")
+		return result
+	})
 
 	return circuitBreakerPolicyGenerator
-}
-
-// AddIndependentPropertyGeneratorsForCircuitBreakerPolicy is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForCircuitBreakerPolicy(gens map[string]gopter.Gen) {
-	gens["ConsecutiveErrors"] = gen.PtrOf(gen.Int())
-	gens["IntervalInSeconds"] = gen.PtrOf(gen.Int())
-	gens["MaxEjectionPercent"] = gen.PtrOf(gen.Int())
 }
 
 func Test_ContainerAppsResiliencyPolicy_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -163,29 +146,23 @@ func Test_ContainerAppsResiliencyPolicy_Spec_WhenSerializedToJson_DeserializesAs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ContainerAppsResiliencyPolicy_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForContainerAppsResiliencyPolicy_Spec, ContainerAppsResiliencyPolicy_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForContainerAppsResiliencyPolicy_Spec)
 }
 
 // RunJSONSerializationTestForContainerAppsResiliencyPolicy_Spec runs a test to see if a specific instance of ContainerAppsResiliencyPolicy_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForContainerAppsResiliencyPolicy_Spec(subject ContainerAppsResiliencyPolicy_Spec) string {
+func RunJSONSerializationTestForContainerAppsResiliencyPolicy_Spec(t *rapid.T) {
+	subject := ContainerAppsResiliencyPolicy_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ContainerAppsResiliencyPolicy_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -194,46 +171,31 @@ func RunJSONSerializationTestForContainerAppsResiliencyPolicy_Spec(subject Conta
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ContainerAppsResiliencyPolicy_Spec instances for property testing - lazily instantiated by
 // ContainerAppsResiliencyPolicy_SpecGenerator()
-var containerAppsResiliencyPolicy_SpecGenerator gopter.Gen
+var containerAppsResiliencyPolicy_SpecGenerator *rapid.Generator[ContainerAppsResiliencyPolicy_Spec]
 
 // ContainerAppsResiliencyPolicy_SpecGenerator returns a generator of ContainerAppsResiliencyPolicy_Spec instances for property testing.
-// We first initialize containerAppsResiliencyPolicy_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ContainerAppsResiliencyPolicy_SpecGenerator() gopter.Gen {
+func ContainerAppsResiliencyPolicy_SpecGenerator() *rapid.Generator[ContainerAppsResiliencyPolicy_Spec] {
 	if containerAppsResiliencyPolicy_SpecGenerator != nil {
 		return containerAppsResiliencyPolicy_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForContainerAppsResiliencyPolicy_Spec(generators)
-	containerAppsResiliencyPolicy_SpecGenerator = gen.Struct(reflect.TypeOf(ContainerAppsResiliencyPolicy_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(AppResiliencyPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForContainerAppsResiliencyPolicy_Spec(generators)
-	AddRelatedPropertyGeneratorsForContainerAppsResiliencyPolicy_Spec(generators)
-	containerAppsResiliencyPolicy_SpecGenerator = gen.Struct(reflect.TypeOf(ContainerAppsResiliencyPolicy_Spec{}), generators)
+	containerAppsResiliencyPolicy_SpecGenerator = rapid.Custom(func(t *rapid.T) ContainerAppsResiliencyPolicy_Spec {
+		var result ContainerAppsResiliencyPolicy_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return containerAppsResiliencyPolicy_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForContainerAppsResiliencyPolicy_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForContainerAppsResiliencyPolicy_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForContainerAppsResiliencyPolicy_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForContainerAppsResiliencyPolicy_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(AppResiliencyPropertiesGenerator())
 }
 
 func Test_HeaderMatch_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -243,29 +205,23 @@ func Test_HeaderMatch_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of HeaderMatch via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForHeaderMatch, HeaderMatchGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForHeaderMatch)
 }
 
 // RunJSONSerializationTestForHeaderMatch runs a test to see if a specific instance of HeaderMatch round trips to JSON and back losslessly
-func RunJSONSerializationTestForHeaderMatch(subject HeaderMatch) string {
+func RunJSONSerializationTestForHeaderMatch(t *rapid.T) {
+	subject := HeaderMatchGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual HeaderMatch
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -274,45 +230,30 @@ func RunJSONSerializationTestForHeaderMatch(subject HeaderMatch) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of HeaderMatch instances for property testing - lazily instantiated by HeaderMatchGenerator()
-var headerMatchGenerator gopter.Gen
+var headerMatchGenerator *rapid.Generator[HeaderMatch]
 
 // HeaderMatchGenerator returns a generator of HeaderMatch instances for property testing.
-// We first initialize headerMatchGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func HeaderMatchGenerator() gopter.Gen {
+func HeaderMatchGenerator() *rapid.Generator[HeaderMatch] {
 	if headerMatchGenerator != nil {
 		return headerMatchGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHeaderMatch(generators)
-	headerMatchGenerator = gen.Struct(reflect.TypeOf(HeaderMatch{}), generators)
+	header := rapid.Ptr(rapid.String(), true)
+	match := rapid.Ptr(HeaderMatchMatchGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHeaderMatch(generators)
-	AddRelatedPropertyGeneratorsForHeaderMatch(generators)
-	headerMatchGenerator = gen.Struct(reflect.TypeOf(HeaderMatch{}), generators)
+	headerMatchGenerator = rapid.Custom(func(t *rapid.T) HeaderMatch {
+		var result HeaderMatch
+		result.Header = header.Draw(t, "Header")
+		result.Match = match.Draw(t, "Match")
+		return result
+	})
 
 	return headerMatchGenerator
-}
-
-// AddIndependentPropertyGeneratorsForHeaderMatch is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForHeaderMatch(gens map[string]gopter.Gen) {
-	gens["Header"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForHeaderMatch is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForHeaderMatch(gens map[string]gopter.Gen) {
-	gens["Match"] = gen.PtrOf(HeaderMatchMatchGenerator())
 }
 
 func Test_HeaderMatchMatch_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -322,29 +263,23 @@ func Test_HeaderMatchMatch_WhenSerializedToJson_DeserializesAsEqual(t *testing.T
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of HeaderMatchMatch via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForHeaderMatchMatch, HeaderMatchMatchGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForHeaderMatchMatch)
 }
 
 // RunJSONSerializationTestForHeaderMatchMatch runs a test to see if a specific instance of HeaderMatchMatch round trips to JSON and back losslessly
-func RunJSONSerializationTestForHeaderMatchMatch(subject HeaderMatchMatch) string {
+func RunJSONSerializationTestForHeaderMatchMatch(t *rapid.T) {
+	subject := HeaderMatchMatchGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual HeaderMatchMatch
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -353,34 +288,31 @@ func RunJSONSerializationTestForHeaderMatchMatch(subject HeaderMatchMatch) strin
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of HeaderMatchMatch instances for property testing - lazily instantiated by HeaderMatchMatchGenerator()
-var headerMatchMatchGenerator gopter.Gen
+var headerMatchMatchGenerator *rapid.Generator[HeaderMatchMatch]
 
 // HeaderMatchMatchGenerator returns a generator of HeaderMatchMatch instances for property testing.
-func HeaderMatchMatchGenerator() gopter.Gen {
+func HeaderMatchMatchGenerator() *rapid.Generator[HeaderMatchMatch] {
 	if headerMatchMatchGenerator != nil {
 		return headerMatchMatchGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHeaderMatchMatch(generators)
-	headerMatchMatchGenerator = gen.Struct(reflect.TypeOf(HeaderMatchMatch{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	headerMatchMatchGenerator = rapid.Custom(func(t *rapid.T) HeaderMatchMatch {
+		var result HeaderMatchMatch
+		result.ExactMatch = ptrString.Draw(t, "ExactMatch")
+		result.PrefixMatch = ptrString.Draw(t, "PrefixMatch")
+		result.RegexMatch = ptrString.Draw(t, "RegexMatch")
+		result.SuffixMatch = ptrString.Draw(t, "SuffixMatch")
+		return result
+	})
 
 	return headerMatchMatchGenerator
-}
-
-// AddIndependentPropertyGeneratorsForHeaderMatchMatch is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForHeaderMatchMatch(gens map[string]gopter.Gen) {
-	gens["ExactMatch"] = gen.PtrOf(gen.AlphaString())
-	gens["PrefixMatch"] = gen.PtrOf(gen.AlphaString())
-	gens["RegexMatch"] = gen.PtrOf(gen.AlphaString())
-	gens["SuffixMatch"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_HttpConnectionPool_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -390,29 +322,23 @@ func Test_HttpConnectionPool_WhenSerializedToJson_DeserializesAsEqual(t *testing
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of HttpConnectionPool via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForHttpConnectionPool, HttpConnectionPoolGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForHttpConnectionPool)
 }
 
 // RunJSONSerializationTestForHttpConnectionPool runs a test to see if a specific instance of HttpConnectionPool round trips to JSON and back losslessly
-func RunJSONSerializationTestForHttpConnectionPool(subject HttpConnectionPool) string {
+func RunJSONSerializationTestForHttpConnectionPool(t *rapid.T) {
+	subject := HttpConnectionPoolGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual HttpConnectionPool
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -421,32 +347,29 @@ func RunJSONSerializationTestForHttpConnectionPool(subject HttpConnectionPool) s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of HttpConnectionPool instances for property testing - lazily instantiated by HttpConnectionPoolGenerator()
-var httpConnectionPoolGenerator gopter.Gen
+var httpConnectionPoolGenerator *rapid.Generator[HttpConnectionPool]
 
 // HttpConnectionPoolGenerator returns a generator of HttpConnectionPool instances for property testing.
-func HttpConnectionPoolGenerator() gopter.Gen {
+func HttpConnectionPoolGenerator() *rapid.Generator[HttpConnectionPool] {
 	if httpConnectionPoolGenerator != nil {
 		return httpConnectionPoolGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHttpConnectionPool(generators)
-	httpConnectionPoolGenerator = gen.Struct(reflect.TypeOf(HttpConnectionPool{}), generators)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+
+	httpConnectionPoolGenerator = rapid.Custom(func(t *rapid.T) HttpConnectionPool {
+		var result HttpConnectionPool
+		result.Http1MaxPendingRequests = ptrInt.Draw(t, "Http1MaxPendingRequests")
+		result.Http2MaxRequests = ptrInt.Draw(t, "Http2MaxRequests")
+		return result
+	})
 
 	return httpConnectionPoolGenerator
-}
-
-// AddIndependentPropertyGeneratorsForHttpConnectionPool is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForHttpConnectionPool(gens map[string]gopter.Gen) {
-	gens["Http1MaxPendingRequests"] = gen.PtrOf(gen.Int())
-	gens["Http2MaxRequests"] = gen.PtrOf(gen.Int())
 }
 
 func Test_HttpRetryPolicy_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -456,29 +379,23 @@ func Test_HttpRetryPolicy_WhenSerializedToJson_DeserializesAsEqual(t *testing.T)
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of HttpRetryPolicy via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForHttpRetryPolicy, HttpRetryPolicyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForHttpRetryPolicy)
 }
 
 // RunJSONSerializationTestForHttpRetryPolicy runs a test to see if a specific instance of HttpRetryPolicy round trips to JSON and back losslessly
-func RunJSONSerializationTestForHttpRetryPolicy(subject HttpRetryPolicy) string {
+func RunJSONSerializationTestForHttpRetryPolicy(t *rapid.T) {
+	subject := HttpRetryPolicyGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual HttpRetryPolicy
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -487,46 +404,32 @@ func RunJSONSerializationTestForHttpRetryPolicy(subject HttpRetryPolicy) string 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of HttpRetryPolicy instances for property testing - lazily instantiated by HttpRetryPolicyGenerator()
-var httpRetryPolicyGenerator gopter.Gen
+var httpRetryPolicyGenerator *rapid.Generator[HttpRetryPolicy]
 
 // HttpRetryPolicyGenerator returns a generator of HttpRetryPolicy instances for property testing.
-// We first initialize httpRetryPolicyGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func HttpRetryPolicyGenerator() gopter.Gen {
+func HttpRetryPolicyGenerator() *rapid.Generator[HttpRetryPolicy] {
 	if httpRetryPolicyGenerator != nil {
 		return httpRetryPolicyGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHttpRetryPolicy(generators)
-	httpRetryPolicyGenerator = gen.Struct(reflect.TypeOf(HttpRetryPolicy{}), generators)
+	matches := rapid.Ptr(HttpRetryPolicyMatchesGenerator(), true)
+	maxRetries := rapid.Ptr(rapid.Int(), true)
+	retryBackOff := rapid.Ptr(HttpRetryPolicyRetryBackOffGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHttpRetryPolicy(generators)
-	AddRelatedPropertyGeneratorsForHttpRetryPolicy(generators)
-	httpRetryPolicyGenerator = gen.Struct(reflect.TypeOf(HttpRetryPolicy{}), generators)
+	httpRetryPolicyGenerator = rapid.Custom(func(t *rapid.T) HttpRetryPolicy {
+		var result HttpRetryPolicy
+		result.Matches = matches.Draw(t, "Matches")
+		result.MaxRetries = maxRetries.Draw(t, "MaxRetries")
+		result.RetryBackOff = retryBackOff.Draw(t, "RetryBackOff")
+		return result
+	})
 
 	return httpRetryPolicyGenerator
-}
-
-// AddIndependentPropertyGeneratorsForHttpRetryPolicy is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForHttpRetryPolicy(gens map[string]gopter.Gen) {
-	gens["MaxRetries"] = gen.PtrOf(gen.Int())
-}
-
-// AddRelatedPropertyGeneratorsForHttpRetryPolicy is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForHttpRetryPolicy(gens map[string]gopter.Gen) {
-	gens["Matches"] = gen.PtrOf(HttpRetryPolicyMatchesGenerator())
-	gens["RetryBackOff"] = gen.PtrOf(HttpRetryPolicyRetryBackOffGenerator())
 }
 
 func Test_HttpRetryPolicyMatches_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -536,29 +439,23 @@ func Test_HttpRetryPolicyMatches_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of HttpRetryPolicyMatches via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForHttpRetryPolicyMatches, HttpRetryPolicyMatchesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForHttpRetryPolicyMatches)
 }
 
 // RunJSONSerializationTestForHttpRetryPolicyMatches runs a test to see if a specific instance of HttpRetryPolicyMatches round trips to JSON and back losslessly
-func RunJSONSerializationTestForHttpRetryPolicyMatches(subject HttpRetryPolicyMatches) string {
+func RunJSONSerializationTestForHttpRetryPolicyMatches(t *rapid.T) {
+	subject := HttpRetryPolicyMatchesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual HttpRetryPolicyMatches
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -567,47 +464,33 @@ func RunJSONSerializationTestForHttpRetryPolicyMatches(subject HttpRetryPolicyMa
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of HttpRetryPolicyMatches instances for property testing - lazily instantiated by
 // HttpRetryPolicyMatchesGenerator()
-var httpRetryPolicyMatchesGenerator gopter.Gen
+var httpRetryPolicyMatchesGenerator *rapid.Generator[HttpRetryPolicyMatches]
 
 // HttpRetryPolicyMatchesGenerator returns a generator of HttpRetryPolicyMatches instances for property testing.
-// We first initialize httpRetryPolicyMatchesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func HttpRetryPolicyMatchesGenerator() gopter.Gen {
+func HttpRetryPolicyMatchesGenerator() *rapid.Generator[HttpRetryPolicyMatches] {
 	if httpRetryPolicyMatchesGenerator != nil {
 		return httpRetryPolicyMatchesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHttpRetryPolicyMatches(generators)
-	httpRetryPolicyMatchesGenerator = gen.Struct(reflect.TypeOf(HttpRetryPolicyMatches{}), generators)
+	errors := rapid.SliceOf(rapid.String())
+	headers := rapid.SliceOf(HeaderMatchGenerator())
+	httpStatusCodes := rapid.SliceOf(rapid.Int())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHttpRetryPolicyMatches(generators)
-	AddRelatedPropertyGeneratorsForHttpRetryPolicyMatches(generators)
-	httpRetryPolicyMatchesGenerator = gen.Struct(reflect.TypeOf(HttpRetryPolicyMatches{}), generators)
+	httpRetryPolicyMatchesGenerator = rapid.Custom(func(t *rapid.T) HttpRetryPolicyMatches {
+		var result HttpRetryPolicyMatches
+		result.Errors = errors.Draw(t, "Errors")
+		result.Headers = headers.Draw(t, "Headers")
+		result.HttpStatusCodes = httpStatusCodes.Draw(t, "HttpStatusCodes")
+		return result
+	})
 
 	return httpRetryPolicyMatchesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForHttpRetryPolicyMatches is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForHttpRetryPolicyMatches(gens map[string]gopter.Gen) {
-	gens["Errors"] = gen.SliceOf(gen.AlphaString())
-	gens["HttpStatusCodes"] = gen.SliceOf(gen.Int())
-}
-
-// AddRelatedPropertyGeneratorsForHttpRetryPolicyMatches is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForHttpRetryPolicyMatches(gens map[string]gopter.Gen) {
-	gens["Headers"] = gen.SliceOf(HeaderMatchGenerator())
 }
 
 func Test_HttpRetryPolicyRetryBackOff_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -617,29 +500,23 @@ func Test_HttpRetryPolicyRetryBackOff_WhenSerializedToJson_DeserializesAsEqual(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of HttpRetryPolicyRetryBackOff via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForHttpRetryPolicyRetryBackOff, HttpRetryPolicyRetryBackOffGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForHttpRetryPolicyRetryBackOff)
 }
 
 // RunJSONSerializationTestForHttpRetryPolicyRetryBackOff runs a test to see if a specific instance of HttpRetryPolicyRetryBackOff round trips to JSON and back losslessly
-func RunJSONSerializationTestForHttpRetryPolicyRetryBackOff(subject HttpRetryPolicyRetryBackOff) string {
+func RunJSONSerializationTestForHttpRetryPolicyRetryBackOff(t *rapid.T) {
+	subject := HttpRetryPolicyRetryBackOffGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual HttpRetryPolicyRetryBackOff
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -648,33 +525,30 @@ func RunJSONSerializationTestForHttpRetryPolicyRetryBackOff(subject HttpRetryPol
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of HttpRetryPolicyRetryBackOff instances for property testing - lazily instantiated by
 // HttpRetryPolicyRetryBackOffGenerator()
-var httpRetryPolicyRetryBackOffGenerator gopter.Gen
+var httpRetryPolicyRetryBackOffGenerator *rapid.Generator[HttpRetryPolicyRetryBackOff]
 
 // HttpRetryPolicyRetryBackOffGenerator returns a generator of HttpRetryPolicyRetryBackOff instances for property testing.
-func HttpRetryPolicyRetryBackOffGenerator() gopter.Gen {
+func HttpRetryPolicyRetryBackOffGenerator() *rapid.Generator[HttpRetryPolicyRetryBackOff] {
 	if httpRetryPolicyRetryBackOffGenerator != nil {
 		return httpRetryPolicyRetryBackOffGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHttpRetryPolicyRetryBackOff(generators)
-	httpRetryPolicyRetryBackOffGenerator = gen.Struct(reflect.TypeOf(HttpRetryPolicyRetryBackOff{}), generators)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+
+	httpRetryPolicyRetryBackOffGenerator = rapid.Custom(func(t *rapid.T) HttpRetryPolicyRetryBackOff {
+		var result HttpRetryPolicyRetryBackOff
+		result.InitialDelayInMilliseconds = ptrInt.Draw(t, "InitialDelayInMilliseconds")
+		result.MaxIntervalInMilliseconds = ptrInt.Draw(t, "MaxIntervalInMilliseconds")
+		return result
+	})
 
 	return httpRetryPolicyRetryBackOffGenerator
-}
-
-// AddIndependentPropertyGeneratorsForHttpRetryPolicyRetryBackOff is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForHttpRetryPolicyRetryBackOff(gens map[string]gopter.Gen) {
-	gens["InitialDelayInMilliseconds"] = gen.PtrOf(gen.Int())
-	gens["MaxIntervalInMilliseconds"] = gen.PtrOf(gen.Int())
 }
 
 func Test_TcpConnectionPool_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -684,29 +558,23 @@ func Test_TcpConnectionPool_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TcpConnectionPool via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTcpConnectionPool, TcpConnectionPoolGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTcpConnectionPool)
 }
 
 // RunJSONSerializationTestForTcpConnectionPool runs a test to see if a specific instance of TcpConnectionPool round trips to JSON and back losslessly
-func RunJSONSerializationTestForTcpConnectionPool(subject TcpConnectionPool) string {
+func RunJSONSerializationTestForTcpConnectionPool(t *rapid.T) {
+	subject := TcpConnectionPoolGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TcpConnectionPool
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -715,31 +583,28 @@ func RunJSONSerializationTestForTcpConnectionPool(subject TcpConnectionPool) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TcpConnectionPool instances for property testing - lazily instantiated by TcpConnectionPoolGenerator()
-var tcpConnectionPoolGenerator gopter.Gen
+var tcpConnectionPoolGenerator *rapid.Generator[TcpConnectionPool]
 
 // TcpConnectionPoolGenerator returns a generator of TcpConnectionPool instances for property testing.
-func TcpConnectionPoolGenerator() gopter.Gen {
+func TcpConnectionPoolGenerator() *rapid.Generator[TcpConnectionPool] {
 	if tcpConnectionPoolGenerator != nil {
 		return tcpConnectionPoolGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTcpConnectionPool(generators)
-	tcpConnectionPoolGenerator = gen.Struct(reflect.TypeOf(TcpConnectionPool{}), generators)
+	maxConnections := rapid.Ptr(rapid.Int(), true)
+
+	tcpConnectionPoolGenerator = rapid.Custom(func(t *rapid.T) TcpConnectionPool {
+		var result TcpConnectionPool
+		result.MaxConnections = maxConnections.Draw(t, "MaxConnections")
+		return result
+	})
 
 	return tcpConnectionPoolGenerator
-}
-
-// AddIndependentPropertyGeneratorsForTcpConnectionPool is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForTcpConnectionPool(gens map[string]gopter.Gen) {
-	gens["MaxConnections"] = gen.PtrOf(gen.Int())
 }
 
 func Test_TcpRetryPolicy_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -749,29 +614,23 @@ func Test_TcpRetryPolicy_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TcpRetryPolicy via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTcpRetryPolicy, TcpRetryPolicyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTcpRetryPolicy)
 }
 
 // RunJSONSerializationTestForTcpRetryPolicy runs a test to see if a specific instance of TcpRetryPolicy round trips to JSON and back losslessly
-func RunJSONSerializationTestForTcpRetryPolicy(subject TcpRetryPolicy) string {
+func RunJSONSerializationTestForTcpRetryPolicy(t *rapid.T) {
+	subject := TcpRetryPolicyGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TcpRetryPolicy
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -780,31 +639,28 @@ func RunJSONSerializationTestForTcpRetryPolicy(subject TcpRetryPolicy) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TcpRetryPolicy instances for property testing - lazily instantiated by TcpRetryPolicyGenerator()
-var tcpRetryPolicyGenerator gopter.Gen
+var tcpRetryPolicyGenerator *rapid.Generator[TcpRetryPolicy]
 
 // TcpRetryPolicyGenerator returns a generator of TcpRetryPolicy instances for property testing.
-func TcpRetryPolicyGenerator() gopter.Gen {
+func TcpRetryPolicyGenerator() *rapid.Generator[TcpRetryPolicy] {
 	if tcpRetryPolicyGenerator != nil {
 		return tcpRetryPolicyGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTcpRetryPolicy(generators)
-	tcpRetryPolicyGenerator = gen.Struct(reflect.TypeOf(TcpRetryPolicy{}), generators)
+	maxConnectAttempts := rapid.Ptr(rapid.Int(), true)
+
+	tcpRetryPolicyGenerator = rapid.Custom(func(t *rapid.T) TcpRetryPolicy {
+		var result TcpRetryPolicy
+		result.MaxConnectAttempts = maxConnectAttempts.Draw(t, "MaxConnectAttempts")
+		return result
+	})
 
 	return tcpRetryPolicyGenerator
-}
-
-// AddIndependentPropertyGeneratorsForTcpRetryPolicy is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForTcpRetryPolicy(gens map[string]gopter.Gen) {
-	gens["MaxConnectAttempts"] = gen.PtrOf(gen.Int())
 }
 
 func Test_TimeoutPolicy_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -814,29 +670,23 @@ func Test_TimeoutPolicy_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TimeoutPolicy via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTimeoutPolicy, TimeoutPolicyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTimeoutPolicy)
 }
 
 // RunJSONSerializationTestForTimeoutPolicy runs a test to see if a specific instance of TimeoutPolicy round trips to JSON and back losslessly
-func RunJSONSerializationTestForTimeoutPolicy(subject TimeoutPolicy) string {
+func RunJSONSerializationTestForTimeoutPolicy(t *rapid.T) {
+	subject := TimeoutPolicyGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TimeoutPolicy
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -845,30 +695,27 @@ func RunJSONSerializationTestForTimeoutPolicy(subject TimeoutPolicy) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TimeoutPolicy instances for property testing - lazily instantiated by TimeoutPolicyGenerator()
-var timeoutPolicyGenerator gopter.Gen
+var timeoutPolicyGenerator *rapid.Generator[TimeoutPolicy]
 
 // TimeoutPolicyGenerator returns a generator of TimeoutPolicy instances for property testing.
-func TimeoutPolicyGenerator() gopter.Gen {
+func TimeoutPolicyGenerator() *rapid.Generator[TimeoutPolicy] {
 	if timeoutPolicyGenerator != nil {
 		return timeoutPolicyGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTimeoutPolicy(generators)
-	timeoutPolicyGenerator = gen.Struct(reflect.TypeOf(TimeoutPolicy{}), generators)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+
+	timeoutPolicyGenerator = rapid.Custom(func(t *rapid.T) TimeoutPolicy {
+		var result TimeoutPolicy
+		result.ConnectionTimeoutInSeconds = ptrInt.Draw(t, "ConnectionTimeoutInSeconds")
+		result.ResponseTimeoutInSeconds = ptrInt.Draw(t, "ResponseTimeoutInSeconds")
+		return result
+	})
 
 	return timeoutPolicyGenerator
-}
-
-// AddIndependentPropertyGeneratorsForTimeoutPolicy is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForTimeoutPolicy(gens map[string]gopter.Gen) {
-	gens["ConnectionTimeoutInSeconds"] = gen.PtrOf(gen.Int())
-	gens["ResponseTimeoutInSeconds"] = gen.PtrOf(gen.Int())
 }

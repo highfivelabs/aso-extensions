@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ProductApiLinkContractProperties_STATUS_WhenSerializedToJson_Deseriali
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ProductApiLinkContractProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForProductApiLinkContractProperties_STATUS, ProductApiLinkContractProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForProductApiLinkContractProperties_STATUS)
 }
 
 // RunJSONSerializationTestForProductApiLinkContractProperties_STATUS runs a test to see if a specific instance of ProductApiLinkContractProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForProductApiLinkContractProperties_STATUS(subject ProductApiLinkContractProperties_STATUS) string {
+func RunJSONSerializationTestForProductApiLinkContractProperties_STATUS(t *rapid.T) {
+	subject := ProductApiLinkContractProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ProductApiLinkContractProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,32 +45,29 @@ func RunJSONSerializationTestForProductApiLinkContractProperties_STATUS(subject 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ProductApiLinkContractProperties_STATUS instances for property testing - lazily instantiated by
 // ProductApiLinkContractProperties_STATUSGenerator()
-var productApiLinkContractProperties_STATUSGenerator gopter.Gen
+var productApiLinkContractProperties_STATUSGenerator *rapid.Generator[ProductApiLinkContractProperties_STATUS]
 
 // ProductApiLinkContractProperties_STATUSGenerator returns a generator of ProductApiLinkContractProperties_STATUS instances for property testing.
-func ProductApiLinkContractProperties_STATUSGenerator() gopter.Gen {
+func ProductApiLinkContractProperties_STATUSGenerator() *rapid.Generator[ProductApiLinkContractProperties_STATUS] {
 	if productApiLinkContractProperties_STATUSGenerator != nil {
 		return productApiLinkContractProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForProductApiLinkContractProperties_STATUS(generators)
-	productApiLinkContractProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(ProductApiLinkContractProperties_STATUS{}), generators)
+	apiId := rapid.Ptr(rapid.String(), true)
+
+	productApiLinkContractProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) ProductApiLinkContractProperties_STATUS {
+		var result ProductApiLinkContractProperties_STATUS
+		result.ApiId = apiId.Draw(t, "ApiId")
+		return result
+	})
 
 	return productApiLinkContractProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForProductApiLinkContractProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForProductApiLinkContractProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["ApiId"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_ProductApiLink_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -90,29 +77,23 @@ func Test_ProductApiLink_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ProductApiLink_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForProductApiLink_STATUS, ProductApiLink_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForProductApiLink_STATUS)
 }
 
 // RunJSONSerializationTestForProductApiLink_STATUS runs a test to see if a specific instance of ProductApiLink_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForProductApiLink_STATUS(subject ProductApiLink_STATUS) string {
+func RunJSONSerializationTestForProductApiLink_STATUS(t *rapid.T) {
+	subject := ProductApiLink_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ProductApiLink_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -121,46 +102,31 @@ func RunJSONSerializationTestForProductApiLink_STATUS(subject ProductApiLink_STA
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ProductApiLink_STATUS instances for property testing - lazily instantiated by
 // ProductApiLink_STATUSGenerator()
-var productApiLink_STATUSGenerator gopter.Gen
+var productApiLink_STATUSGenerator *rapid.Generator[ProductApiLink_STATUS]
 
 // ProductApiLink_STATUSGenerator returns a generator of ProductApiLink_STATUS instances for property testing.
-// We first initialize productApiLink_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ProductApiLink_STATUSGenerator() gopter.Gen {
+func ProductApiLink_STATUSGenerator() *rapid.Generator[ProductApiLink_STATUS] {
 	if productApiLink_STATUSGenerator != nil {
 		return productApiLink_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForProductApiLink_STATUS(generators)
-	productApiLink_STATUSGenerator = gen.Struct(reflect.TypeOf(ProductApiLink_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(ProductApiLinkContractProperties_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForProductApiLink_STATUS(generators)
-	AddRelatedPropertyGeneratorsForProductApiLink_STATUS(generators)
-	productApiLink_STATUSGenerator = gen.Struct(reflect.TypeOf(ProductApiLink_STATUS{}), generators)
+	productApiLink_STATUSGenerator = rapid.Custom(func(t *rapid.T) ProductApiLink_STATUS {
+		var result ProductApiLink_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return productApiLink_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForProductApiLink_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForProductApiLink_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForProductApiLink_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForProductApiLink_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(ProductApiLinkContractProperties_STATUSGenerator())
 }

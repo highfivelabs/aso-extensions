@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ManagedEnvironmentsManagedCertificate_STATUS_WhenSerializedToJson_Dese
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironmentsManagedCertificate_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironmentsManagedCertificate_STATUS, ManagedEnvironmentsManagedCertificate_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironmentsManagedCertificate_STATUS)
 }
 
 // RunJSONSerializationTestForManagedEnvironmentsManagedCertificate_STATUS runs a test to see if a specific instance of ManagedEnvironmentsManagedCertificate_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironmentsManagedCertificate_STATUS(subject ManagedEnvironmentsManagedCertificate_STATUS) string {
+func RunJSONSerializationTestForManagedEnvironmentsManagedCertificate_STATUS(t *rapid.T) {
+	subject := ManagedEnvironmentsManagedCertificate_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironmentsManagedCertificate_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,53 +45,40 @@ func RunJSONSerializationTestForManagedEnvironmentsManagedCertificate_STATUS(sub
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironmentsManagedCertificate_STATUS instances for property testing - lazily instantiated by
 // ManagedEnvironmentsManagedCertificate_STATUSGenerator()
-var managedEnvironmentsManagedCertificate_STATUSGenerator gopter.Gen
+var managedEnvironmentsManagedCertificate_STATUSGenerator *rapid.Generator[ManagedEnvironmentsManagedCertificate_STATUS]
 
 // ManagedEnvironmentsManagedCertificate_STATUSGenerator returns a generator of ManagedEnvironmentsManagedCertificate_STATUS instances for property testing.
-// We first initialize managedEnvironmentsManagedCertificate_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ManagedEnvironmentsManagedCertificate_STATUSGenerator() gopter.Gen {
+func ManagedEnvironmentsManagedCertificate_STATUSGenerator() *rapid.Generator[ManagedEnvironmentsManagedCertificate_STATUS] {
 	if managedEnvironmentsManagedCertificate_STATUSGenerator != nil {
 		return managedEnvironmentsManagedCertificate_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsManagedCertificate_STATUS(generators)
-	managedEnvironmentsManagedCertificate_STATUSGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsManagedCertificate_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(ManagedEnvironments_ManagedCertificate_Properties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsManagedCertificate_STATUS(generators)
-	AddRelatedPropertyGeneratorsForManagedEnvironmentsManagedCertificate_STATUS(generators)
-	managedEnvironmentsManagedCertificate_STATUSGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsManagedCertificate_STATUS{}), generators)
+	managedEnvironmentsManagedCertificate_STATUSGenerator = rapid.Custom(func(t *rapid.T) ManagedEnvironmentsManagedCertificate_STATUS {
+		var result ManagedEnvironmentsManagedCertificate_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Location = ptrString.Draw(t, "Location")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Tags = tags.Draw(t, "Tags")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return managedEnvironmentsManagedCertificate_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForManagedEnvironmentsManagedCertificate_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedEnvironmentsManagedCertificate_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForManagedEnvironmentsManagedCertificate_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedEnvironmentsManagedCertificate_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(ManagedEnvironments_ManagedCertificate_Properties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }
 
 func Test_ManagedEnvironments_ManagedCertificate_Properties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -111,29 +88,23 @@ func Test_ManagedEnvironments_ManagedCertificate_Properties_STATUS_WhenSerialize
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironments_ManagedCertificate_Properties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironments_ManagedCertificate_Properties_STATUS, ManagedEnvironments_ManagedCertificate_Properties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironments_ManagedCertificate_Properties_STATUS)
 }
 
 // RunJSONSerializationTestForManagedEnvironments_ManagedCertificate_Properties_STATUS runs a test to see if a specific instance of ManagedEnvironments_ManagedCertificate_Properties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironments_ManagedCertificate_Properties_STATUS(subject ManagedEnvironments_ManagedCertificate_Properties_STATUS) string {
+func RunJSONSerializationTestForManagedEnvironments_ManagedCertificate_Properties_STATUS(t *rapid.T) {
+	subject := ManagedEnvironments_ManagedCertificate_Properties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironments_ManagedCertificate_Properties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -142,39 +113,33 @@ func RunJSONSerializationTestForManagedEnvironments_ManagedCertificate_Propertie
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironments_ManagedCertificate_Properties_STATUS instances for property testing - lazily
 // instantiated by ManagedEnvironments_ManagedCertificate_Properties_STATUSGenerator()
-var managedEnvironments_ManagedCertificate_Properties_STATUSGenerator gopter.Gen
+var managedEnvironments_ManagedCertificate_Properties_STATUSGenerator *rapid.Generator[ManagedEnvironments_ManagedCertificate_Properties_STATUS]
 
 // ManagedEnvironments_ManagedCertificate_Properties_STATUSGenerator returns a generator of ManagedEnvironments_ManagedCertificate_Properties_STATUS instances for property testing.
-func ManagedEnvironments_ManagedCertificate_Properties_STATUSGenerator() gopter.Gen {
+func ManagedEnvironments_ManagedCertificate_Properties_STATUSGenerator() *rapid.Generator[ManagedEnvironments_ManagedCertificate_Properties_STATUS] {
 	if managedEnvironments_ManagedCertificate_Properties_STATUSGenerator != nil {
 		return managedEnvironments_ManagedCertificate_Properties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironments_ManagedCertificate_Properties_STATUS(generators)
-	managedEnvironments_ManagedCertificate_Properties_STATUSGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironments_ManagedCertificate_Properties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	domainControlValidation := rapid.Ptr(rapid.SampledFrom([]ManagedEnvironments_ManagedCertificate_Properties_DomainControlValidation_STATUS{ManagedEnvironments_ManagedCertificate_Properties_DomainControlValidation_STATUS_CNAME, ManagedEnvironments_ManagedCertificate_Properties_DomainControlValidation_STATUS_HTTP, ManagedEnvironments_ManagedCertificate_Properties_DomainControlValidation_STATUS_TXT}), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]ManagedEnvironments_ManagedCertificate_Properties_ProvisioningState_STATUS{ManagedEnvironments_ManagedCertificate_Properties_ProvisioningState_STATUS_Canceled, ManagedEnvironments_ManagedCertificate_Properties_ProvisioningState_STATUS_DeleteFailed, ManagedEnvironments_ManagedCertificate_Properties_ProvisioningState_STATUS_Failed, ManagedEnvironments_ManagedCertificate_Properties_ProvisioningState_STATUS_Pending, ManagedEnvironments_ManagedCertificate_Properties_ProvisioningState_STATUS_Succeeded}), true)
+
+	managedEnvironments_ManagedCertificate_Properties_STATUSGenerator = rapid.Custom(func(t *rapid.T) ManagedEnvironments_ManagedCertificate_Properties_STATUS {
+		var result ManagedEnvironments_ManagedCertificate_Properties_STATUS
+		result.DomainControlValidation = domainControlValidation.Draw(t, "DomainControlValidation")
+		result.Error = ptrString.Draw(t, "Error")
+		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
+		result.SubjectName = ptrString.Draw(t, "SubjectName")
+		result.ValidationToken = ptrString.Draw(t, "ValidationToken")
+		return result
+	})
 
 	return managedEnvironments_ManagedCertificate_Properties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForManagedEnvironments_ManagedCertificate_Properties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedEnvironments_ManagedCertificate_Properties_STATUS(gens map[string]gopter.Gen) {
-	gens["DomainControlValidation"] = gen.PtrOf(gen.OneConstOf(ManagedEnvironments_ManagedCertificate_Properties_DomainControlValidation_STATUS_CNAME, ManagedEnvironments_ManagedCertificate_Properties_DomainControlValidation_STATUS_HTTP, ManagedEnvironments_ManagedCertificate_Properties_DomainControlValidation_STATUS_TXT))
-	gens["Error"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		ManagedEnvironments_ManagedCertificate_Properties_ProvisioningState_STATUS_Canceled,
-		ManagedEnvironments_ManagedCertificate_Properties_ProvisioningState_STATUS_DeleteFailed,
-		ManagedEnvironments_ManagedCertificate_Properties_ProvisioningState_STATUS_Failed,
-		ManagedEnvironments_ManagedCertificate_Properties_ProvisioningState_STATUS_Pending,
-		ManagedEnvironments_ManagedCertificate_Properties_ProvisioningState_STATUS_Succeeded))
-	gens["SubjectName"] = gen.PtrOf(gen.AlphaString())
-	gens["ValidationToken"] = gen.PtrOf(gen.AlphaString())
 }

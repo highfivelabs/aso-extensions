@@ -10,11 +10,7 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/compute/v20260401/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -25,29 +21,23 @@ func Test_DedicatedHostAllocatableVM_STATUS_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DedicatedHostAllocatableVM_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDedicatedHostAllocatableVM_STATUS, DedicatedHostAllocatableVM_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDedicatedHostAllocatableVM_STATUS)
 }
 
 // RunJSONSerializationTestForDedicatedHostAllocatableVM_STATUS runs a test to see if a specific instance of DedicatedHostAllocatableVM_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDedicatedHostAllocatableVM_STATUS(subject DedicatedHostAllocatableVM_STATUS) string {
+func RunJSONSerializationTestForDedicatedHostAllocatableVM_STATUS(t *rapid.T) {
+	subject := DedicatedHostAllocatableVM_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DedicatedHostAllocatableVM_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -56,33 +46,31 @@ func RunJSONSerializationTestForDedicatedHostAllocatableVM_STATUS(subject Dedica
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DedicatedHostAllocatableVM_STATUS instances for property testing - lazily instantiated by
 // DedicatedHostAllocatableVM_STATUSGenerator()
-var dedicatedHostAllocatableVM_STATUSGenerator gopter.Gen
+var dedicatedHostAllocatableVM_STATUSGenerator *rapid.Generator[DedicatedHostAllocatableVM_STATUS]
 
 // DedicatedHostAllocatableVM_STATUSGenerator returns a generator of DedicatedHostAllocatableVM_STATUS instances for property testing.
-func DedicatedHostAllocatableVM_STATUSGenerator() gopter.Gen {
+func DedicatedHostAllocatableVM_STATUSGenerator() *rapid.Generator[DedicatedHostAllocatableVM_STATUS] {
 	if dedicatedHostAllocatableVM_STATUSGenerator != nil {
 		return dedicatedHostAllocatableVM_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDedicatedHostAllocatableVM_STATUS(generators)
-	dedicatedHostAllocatableVM_STATUSGenerator = gen.Struct(reflect.TypeOf(DedicatedHostAllocatableVM_STATUS{}), generators)
+	count := rapid.Ptr(rapid.Float64(), true)
+	vmSize := rapid.Ptr(rapid.String(), true)
+
+	dedicatedHostAllocatableVM_STATUSGenerator = rapid.Custom(func(t *rapid.T) DedicatedHostAllocatableVM_STATUS {
+		var result DedicatedHostAllocatableVM_STATUS
+		result.Count = count.Draw(t, "Count")
+		result.VmSize = vmSize.Draw(t, "VmSize")
+		return result
+	})
 
 	return dedicatedHostAllocatableVM_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDedicatedHostAllocatableVM_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDedicatedHostAllocatableVM_STATUS(gens map[string]gopter.Gen) {
-	gens["Count"] = gen.PtrOf(gen.Float64())
-	gens["VmSize"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_DedicatedHostAvailableCapacity_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -92,29 +80,23 @@ func Test_DedicatedHostAvailableCapacity_STATUS_WhenSerializedToJson_Deserialize
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DedicatedHostAvailableCapacity_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDedicatedHostAvailableCapacity_STATUS, DedicatedHostAvailableCapacity_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDedicatedHostAvailableCapacity_STATUS)
 }
 
 // RunJSONSerializationTestForDedicatedHostAvailableCapacity_STATUS runs a test to see if a specific instance of DedicatedHostAvailableCapacity_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDedicatedHostAvailableCapacity_STATUS(subject DedicatedHostAvailableCapacity_STATUS) string {
+func RunJSONSerializationTestForDedicatedHostAvailableCapacity_STATUS(t *rapid.T) {
+	subject := DedicatedHostAvailableCapacity_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DedicatedHostAvailableCapacity_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -123,32 +105,29 @@ func RunJSONSerializationTestForDedicatedHostAvailableCapacity_STATUS(subject De
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DedicatedHostAvailableCapacity_STATUS instances for property testing - lazily instantiated by
 // DedicatedHostAvailableCapacity_STATUSGenerator()
-var dedicatedHostAvailableCapacity_STATUSGenerator gopter.Gen
+var dedicatedHostAvailableCapacity_STATUSGenerator *rapid.Generator[DedicatedHostAvailableCapacity_STATUS]
 
 // DedicatedHostAvailableCapacity_STATUSGenerator returns a generator of DedicatedHostAvailableCapacity_STATUS instances for property testing.
-func DedicatedHostAvailableCapacity_STATUSGenerator() gopter.Gen {
+func DedicatedHostAvailableCapacity_STATUSGenerator() *rapid.Generator[DedicatedHostAvailableCapacity_STATUS] {
 	if dedicatedHostAvailableCapacity_STATUSGenerator != nil {
 		return dedicatedHostAvailableCapacity_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForDedicatedHostAvailableCapacity_STATUS(generators)
-	dedicatedHostAvailableCapacity_STATUSGenerator = gen.Struct(reflect.TypeOf(DedicatedHostAvailableCapacity_STATUS{}), generators)
+	allocatableVMs := rapid.SliceOf(DedicatedHostAllocatableVM_STATUSGenerator())
+
+	dedicatedHostAvailableCapacity_STATUSGenerator = rapid.Custom(func(t *rapid.T) DedicatedHostAvailableCapacity_STATUS {
+		var result DedicatedHostAvailableCapacity_STATUS
+		result.AllocatableVMs = allocatableVMs.Draw(t, "AllocatableVMs")
+		return result
+	})
 
 	return dedicatedHostAvailableCapacity_STATUSGenerator
-}
-
-// AddRelatedPropertyGeneratorsForDedicatedHostAvailableCapacity_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForDedicatedHostAvailableCapacity_STATUS(gens map[string]gopter.Gen) {
-	gens["AllocatableVMs"] = gen.SliceOf(DedicatedHostAllocatableVM_STATUSGenerator())
 }
 
 func Test_DedicatedHostInstanceView_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -158,29 +137,23 @@ func Test_DedicatedHostInstanceView_STATUS_WhenSerializedToJson_DeserializesAsEq
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DedicatedHostInstanceView_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDedicatedHostInstanceView_STATUS, DedicatedHostInstanceView_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDedicatedHostInstanceView_STATUS)
 }
 
 // RunJSONSerializationTestForDedicatedHostInstanceView_STATUS runs a test to see if a specific instance of DedicatedHostInstanceView_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDedicatedHostInstanceView_STATUS(subject DedicatedHostInstanceView_STATUS) string {
+func RunJSONSerializationTestForDedicatedHostInstanceView_STATUS(t *rapid.T) {
+	subject := DedicatedHostInstanceView_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DedicatedHostInstanceView_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -189,47 +162,33 @@ func RunJSONSerializationTestForDedicatedHostInstanceView_STATUS(subject Dedicat
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DedicatedHostInstanceView_STATUS instances for property testing - lazily instantiated by
 // DedicatedHostInstanceView_STATUSGenerator()
-var dedicatedHostInstanceView_STATUSGenerator gopter.Gen
+var dedicatedHostInstanceView_STATUSGenerator *rapid.Generator[DedicatedHostInstanceView_STATUS]
 
 // DedicatedHostInstanceView_STATUSGenerator returns a generator of DedicatedHostInstanceView_STATUS instances for property testing.
-// We first initialize dedicatedHostInstanceView_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func DedicatedHostInstanceView_STATUSGenerator() gopter.Gen {
+func DedicatedHostInstanceView_STATUSGenerator() *rapid.Generator[DedicatedHostInstanceView_STATUS] {
 	if dedicatedHostInstanceView_STATUSGenerator != nil {
 		return dedicatedHostInstanceView_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDedicatedHostInstanceView_STATUS(generators)
-	dedicatedHostInstanceView_STATUSGenerator = gen.Struct(reflect.TypeOf(DedicatedHostInstanceView_STATUS{}), generators)
+	assetId := rapid.Ptr(rapid.String(), true)
+	availableCapacity := rapid.Ptr(DedicatedHostAvailableCapacity_STATUSGenerator(), true)
+	statuses := rapid.SliceOf(InstanceViewStatus_STATUSGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDedicatedHostInstanceView_STATUS(generators)
-	AddRelatedPropertyGeneratorsForDedicatedHostInstanceView_STATUS(generators)
-	dedicatedHostInstanceView_STATUSGenerator = gen.Struct(reflect.TypeOf(DedicatedHostInstanceView_STATUS{}), generators)
+	dedicatedHostInstanceView_STATUSGenerator = rapid.Custom(func(t *rapid.T) DedicatedHostInstanceView_STATUS {
+		var result DedicatedHostInstanceView_STATUS
+		result.AssetId = assetId.Draw(t, "AssetId")
+		result.AvailableCapacity = availableCapacity.Draw(t, "AvailableCapacity")
+		result.Statuses = statuses.Draw(t, "Statuses")
+		return result
+	})
 
 	return dedicatedHostInstanceView_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDedicatedHostInstanceView_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDedicatedHostInstanceView_STATUS(gens map[string]gopter.Gen) {
-	gens["AssetId"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForDedicatedHostInstanceView_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForDedicatedHostInstanceView_STATUS(gens map[string]gopter.Gen) {
-	gens["AvailableCapacity"] = gen.PtrOf(DedicatedHostAvailableCapacity_STATUSGenerator())
-	gens["Statuses"] = gen.SliceOf(InstanceViewStatus_STATUSGenerator())
 }
 
 func Test_HostGroupsHost_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -239,29 +198,23 @@ func Test_HostGroupsHost_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of HostGroupsHost via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForHostGroupsHost, HostGroupsHostGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForHostGroupsHost)
 }
 
 // RunJSONSerializationTestForHostGroupsHost runs a test to see if a specific instance of HostGroupsHost round trips to JSON and back losslessly
-func RunJSONSerializationTestForHostGroupsHost(subject HostGroupsHost) string {
+func RunJSONSerializationTestForHostGroupsHost(t *rapid.T) {
+	subject := HostGroupsHostGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual HostGroupsHost
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -270,32 +223,30 @@ func RunJSONSerializationTestForHostGroupsHost(subject HostGroupsHost) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of HostGroupsHost instances for property testing - lazily instantiated by HostGroupsHostGenerator()
-var hostGroupsHostGenerator gopter.Gen
+var hostGroupsHostGenerator *rapid.Generator[HostGroupsHost]
 
 // HostGroupsHostGenerator returns a generator of HostGroupsHost instances for property testing.
-func HostGroupsHostGenerator() gopter.Gen {
+func HostGroupsHostGenerator() *rapid.Generator[HostGroupsHost] {
 	if hostGroupsHostGenerator != nil {
 		return hostGroupsHostGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForHostGroupsHost(generators)
-	hostGroupsHostGenerator = gen.Struct(reflect.TypeOf(HostGroupsHost{}), generators)
+	spec := HostGroupsHost_SpecGenerator()
+	status := HostGroupsHost_STATUSGenerator()
+
+	hostGroupsHostGenerator = rapid.Custom(func(t *rapid.T) HostGroupsHost {
+		var result HostGroupsHost
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return hostGroupsHostGenerator
-}
-
-// AddRelatedPropertyGeneratorsForHostGroupsHost is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForHostGroupsHost(gens map[string]gopter.Gen) {
-	gens["Spec"] = HostGroupsHost_SpecGenerator()
-	gens["Status"] = HostGroupsHost_STATUSGenerator()
 }
 
 func Test_HostGroupsHostOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -305,29 +256,23 @@ func Test_HostGroupsHostOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of HostGroupsHostOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForHostGroupsHostOperatorSpec, HostGroupsHostOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForHostGroupsHostOperatorSpec)
 }
 
 // RunJSONSerializationTestForHostGroupsHostOperatorSpec runs a test to see if a specific instance of HostGroupsHostOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForHostGroupsHostOperatorSpec(subject HostGroupsHostOperatorSpec) string {
+func RunJSONSerializationTestForHostGroupsHostOperatorSpec(t *rapid.T) {
+	subject := HostGroupsHostOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual HostGroupsHostOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -336,24 +281,21 @@ func RunJSONSerializationTestForHostGroupsHostOperatorSpec(subject HostGroupsHos
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of HostGroupsHostOperatorSpec instances for property testing - lazily instantiated by
 // HostGroupsHostOperatorSpecGenerator()
-var hostGroupsHostOperatorSpecGenerator gopter.Gen
+var hostGroupsHostOperatorSpecGenerator *rapid.Generator[HostGroupsHostOperatorSpec]
 
 // HostGroupsHostOperatorSpecGenerator returns a generator of HostGroupsHostOperatorSpec instances for property testing.
-func HostGroupsHostOperatorSpecGenerator() gopter.Gen {
+func HostGroupsHostOperatorSpecGenerator() *rapid.Generator[HostGroupsHostOperatorSpec] {
 	if hostGroupsHostOperatorSpecGenerator != nil {
 		return hostGroupsHostOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	hostGroupsHostOperatorSpecGenerator = gen.Struct(reflect.TypeOf(HostGroupsHostOperatorSpec{}), generators)
+	hostGroupsHostOperatorSpecGenerator = rapid.Just(HostGroupsHostOperatorSpec{})
 
 	return hostGroupsHostOperatorSpecGenerator
 }
@@ -365,29 +307,23 @@ func Test_HostGroupsHost_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of HostGroupsHost_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForHostGroupsHost_STATUS, HostGroupsHost_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForHostGroupsHost_STATUS)
 }
 
 // RunJSONSerializationTestForHostGroupsHost_STATUS runs a test to see if a specific instance of HostGroupsHost_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForHostGroupsHost_STATUS(subject HostGroupsHost_STATUS) string {
+func RunJSONSerializationTestForHostGroupsHost_STATUS(t *rapid.T) {
+	subject := HostGroupsHost_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual HostGroupsHost_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -396,62 +332,53 @@ func RunJSONSerializationTestForHostGroupsHost_STATUS(subject HostGroupsHost_STA
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of HostGroupsHost_STATUS instances for property testing - lazily instantiated by
 // HostGroupsHost_STATUSGenerator()
-var hostGroupsHost_STATUSGenerator gopter.Gen
+var hostGroupsHost_STATUSGenerator *rapid.Generator[HostGroupsHost_STATUS]
 
 // HostGroupsHost_STATUSGenerator returns a generator of HostGroupsHost_STATUS instances for property testing.
-// We first initialize hostGroupsHost_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func HostGroupsHost_STATUSGenerator() gopter.Gen {
+func HostGroupsHost_STATUSGenerator() *rapid.Generator[HostGroupsHost_STATUS] {
 	if hostGroupsHost_STATUSGenerator != nil {
 		return hostGroupsHost_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHostGroupsHost_STATUS(generators)
-	hostGroupsHost_STATUSGenerator = gen.Struct(reflect.TypeOf(HostGroupsHost_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	autoReplaceOnFailure := rapid.Ptr(rapid.Bool(), true)
+	instanceView := rapid.Ptr(DedicatedHostInstanceView_STATUSGenerator(), true)
+	platformFaultDomain := rapid.Ptr(rapid.Int(), true)
+	sku := rapid.Ptr(Sku_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
+	virtualMachines := rapid.SliceOf(SubResourceReadOnly_STATUSGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHostGroupsHost_STATUS(generators)
-	AddRelatedPropertyGeneratorsForHostGroupsHost_STATUS(generators)
-	hostGroupsHost_STATUSGenerator = gen.Struct(reflect.TypeOf(HostGroupsHost_STATUS{}), generators)
+	hostGroupsHost_STATUSGenerator = rapid.Custom(func(t *rapid.T) HostGroupsHost_STATUS {
+		var result HostGroupsHost_STATUS
+		result.AutoReplaceOnFailure = autoReplaceOnFailure.Draw(t, "AutoReplaceOnFailure")
+		result.HostId = ptrString.Draw(t, "HostId")
+		result.Id = ptrString.Draw(t, "Id")
+		result.InstanceView = instanceView.Draw(t, "InstanceView")
+		result.LicenseType = ptrString.Draw(t, "LicenseType")
+		result.Location = ptrString.Draw(t, "Location")
+		result.Name = ptrString.Draw(t, "Name")
+		result.PlatformFaultDomain = platformFaultDomain.Draw(t, "PlatformFaultDomain")
+		result.ProvisioningState = ptrString.Draw(t, "ProvisioningState")
+		result.ProvisioningTime = ptrString.Draw(t, "ProvisioningTime")
+		result.Sku = sku.Draw(t, "Sku")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Tags = tags.Draw(t, "Tags")
+		result.TimeCreated = ptrString.Draw(t, "TimeCreated")
+		result.Type = ptrString.Draw(t, "Type")
+		result.VirtualMachines = virtualMachines.Draw(t, "VirtualMachines")
+		return result
+	})
 
 	return hostGroupsHost_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForHostGroupsHost_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForHostGroupsHost_STATUS(gens map[string]gopter.Gen) {
-	gens["AutoReplaceOnFailure"] = gen.PtrOf(gen.Bool())
-	gens["HostId"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["LicenseType"] = gen.PtrOf(gen.AlphaString())
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["PlatformFaultDomain"] = gen.PtrOf(gen.Int())
-	gens["ProvisioningState"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningTime"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["TimeCreated"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForHostGroupsHost_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForHostGroupsHost_STATUS(gens map[string]gopter.Gen) {
-	gens["InstanceView"] = gen.PtrOf(DedicatedHostInstanceView_STATUSGenerator())
-	gens["Sku"] = gen.PtrOf(Sku_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
-	gens["VirtualMachines"] = gen.SliceOf(SubResourceReadOnly_STATUSGenerator())
 }
 
 func Test_HostGroupsHost_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -461,29 +388,23 @@ func Test_HostGroupsHost_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of HostGroupsHost_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForHostGroupsHost_Spec, HostGroupsHost_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForHostGroupsHost_Spec)
 }
 
 // RunJSONSerializationTestForHostGroupsHost_Spec runs a test to see if a specific instance of HostGroupsHost_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForHostGroupsHost_Spec(subject HostGroupsHost_Spec) string {
+func RunJSONSerializationTestForHostGroupsHost_Spec(t *rapid.T) {
+	subject := HostGroupsHost_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual HostGroupsHost_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -492,57 +413,48 @@ func RunJSONSerializationTestForHostGroupsHost_Spec(subject HostGroupsHost_Spec)
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of HostGroupsHost_Spec instances for property testing - lazily instantiated by
 // HostGroupsHost_SpecGenerator()
-var hostGroupsHost_SpecGenerator gopter.Gen
+var hostGroupsHost_SpecGenerator *rapid.Generator[HostGroupsHost_Spec]
 
 // HostGroupsHost_SpecGenerator returns a generator of HostGroupsHost_Spec instances for property testing.
-// We first initialize hostGroupsHost_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func HostGroupsHost_SpecGenerator() gopter.Gen {
+func HostGroupsHost_SpecGenerator() *rapid.Generator[HostGroupsHost_Spec] {
 	if hostGroupsHost_SpecGenerator != nil {
 		return hostGroupsHost_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHostGroupsHost_Spec(generators)
-	hostGroupsHost_SpecGenerator = gen.Struct(reflect.TypeOf(HostGroupsHost_Spec{}), generators)
+	genString := rapid.String()
+	ptrString := rapid.Ptr(rapid.String(), true)
+	autoReplaceOnFailure := rapid.Ptr(rapid.Bool(), true)
+	operatorSpec := rapid.Ptr(HostGroupsHostOperatorSpecGenerator(), true)
+	platformFaultDomain := rapid.Ptr(rapid.Int(), true)
+	sku := rapid.Ptr(SkuGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHostGroupsHost_Spec(generators)
-	AddRelatedPropertyGeneratorsForHostGroupsHost_Spec(generators)
-	hostGroupsHost_SpecGenerator = gen.Struct(reflect.TypeOf(HostGroupsHost_Spec{}), generators)
+	hostGroupsHost_SpecGenerator = rapid.Custom(func(t *rapid.T) HostGroupsHost_Spec {
+		var result HostGroupsHost_Spec
+		result.AutoReplaceOnFailure = autoReplaceOnFailure.Draw(t, "AutoReplaceOnFailure")
+		result.AzureName = genString.Draw(t, "AzureName")
+		result.LicenseType = ptrString.Draw(t, "LicenseType")
+		result.Location = ptrString.Draw(t, "Location")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
+		result.PlatformFaultDomain = platformFaultDomain.Draw(t, "PlatformFaultDomain")
+		result.Sku = sku.Draw(t, "Sku")
+		result.Tags = tags.Draw(t, "Tags")
+		return result
+	})
 
 	return hostGroupsHost_SpecGenerator
 }
 
-// AddIndependentPropertyGeneratorsForHostGroupsHost_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForHostGroupsHost_Spec(gens map[string]gopter.Gen) {
-	gens["AutoReplaceOnFailure"] = gen.PtrOf(gen.Bool())
-	gens["AzureName"] = gen.AlphaString()
-	gens["LicenseType"] = gen.PtrOf(gen.AlphaString())
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["OriginalVersion"] = gen.AlphaString()
-	gens["PlatformFaultDomain"] = gen.PtrOf(gen.Int())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForHostGroupsHost_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForHostGroupsHost_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(HostGroupsHostOperatorSpecGenerator())
-	gens["Sku"] = gen.PtrOf(SkuGenerator())
-}
-
+// Test_Sku_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of Sku can be assigned to storage and back losslessly
 func Test_Sku_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -550,44 +462,34 @@ func Test_Sku_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from Sku to Sku via AssignProperties_To_Sku & AssignProperties_From_Sku returns original",
-		prop.ForAll(RunPropertyAssignmentTestForSku, SkuGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := SkuGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForSku tests if a specific instance of Sku can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForSku(subject Sku) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.Sku
+		err := copied.AssignProperties_To_Sku(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.Sku
-	err := copied.AssignProperties_To_Sku(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual Sku
+		err = actual.AssignProperties_From_Sku(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual Sku
-	err = actual.AssignProperties_From_Sku(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_Sku_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -597,29 +499,23 @@ func Test_Sku_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of Sku via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSku, SkuGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSku)
 }
 
 // RunJSONSerializationTestForSku runs a test to see if a specific instance of Sku round trips to JSON and back losslessly
-func RunJSONSerializationTestForSku(subject Sku) string {
+func RunJSONSerializationTestForSku(t *rapid.T) {
+	subject := SkuGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual Sku
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -628,35 +524,34 @@ func RunJSONSerializationTestForSku(subject Sku) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of Sku instances for property testing - lazily instantiated by SkuGenerator()
-var skuGenerator gopter.Gen
+var skuGenerator *rapid.Generator[Sku]
 
 // SkuGenerator returns a generator of Sku instances for property testing.
-func SkuGenerator() gopter.Gen {
+func SkuGenerator() *rapid.Generator[Sku] {
 	if skuGenerator != nil {
 		return skuGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSku(generators)
-	skuGenerator = gen.Struct(reflect.TypeOf(Sku{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	capacity := rapid.Ptr(rapid.Int(), true)
+
+	skuGenerator = rapid.Custom(func(t *rapid.T) Sku {
+		var result Sku
+		result.Capacity = capacity.Draw(t, "Capacity")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Tier = ptrString.Draw(t, "Tier")
+		return result
+	})
 
 	return skuGenerator
 }
 
-// AddIndependentPropertyGeneratorsForSku is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSku(gens map[string]gopter.Gen) {
-	gens["Capacity"] = gen.PtrOf(gen.Int())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Tier"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_Sku_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of Sku_STATUS can be assigned to storage and back losslessly
 func Test_Sku_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -664,44 +559,34 @@ func Test_Sku_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T)
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from Sku_STATUS to Sku_STATUS via AssignProperties_To_Sku_STATUS & AssignProperties_From_Sku_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForSku_STATUS, Sku_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := Sku_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForSku_STATUS tests if a specific instance of Sku_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForSku_STATUS(subject Sku_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.Sku_STATUS
+		err := copied.AssignProperties_To_Sku_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.Sku_STATUS
-	err := copied.AssignProperties_To_Sku_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual Sku_STATUS
+		err = actual.AssignProperties_From_Sku_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual Sku_STATUS
-	err = actual.AssignProperties_From_Sku_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_Sku_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -711,29 +596,23 @@ func Test_Sku_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of Sku_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSku_STATUS, Sku_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSku_STATUS)
 }
 
 // RunJSONSerializationTestForSku_STATUS runs a test to see if a specific instance of Sku_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForSku_STATUS(subject Sku_STATUS) string {
+func RunJSONSerializationTestForSku_STATUS(t *rapid.T) {
+	subject := Sku_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual Sku_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -742,31 +621,29 @@ func RunJSONSerializationTestForSku_STATUS(subject Sku_STATUS) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of Sku_STATUS instances for property testing - lazily instantiated by Sku_STATUSGenerator()
-var sku_STATUSGenerator gopter.Gen
+var sku_STATUSGenerator *rapid.Generator[Sku_STATUS]
 
 // Sku_STATUSGenerator returns a generator of Sku_STATUS instances for property testing.
-func Sku_STATUSGenerator() gopter.Gen {
+func Sku_STATUSGenerator() *rapid.Generator[Sku_STATUS] {
 	if sku_STATUSGenerator != nil {
 		return sku_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSku_STATUS(generators)
-	sku_STATUSGenerator = gen.Struct(reflect.TypeOf(Sku_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	capacity := rapid.Ptr(rapid.Int(), true)
+
+	sku_STATUSGenerator = rapid.Custom(func(t *rapid.T) Sku_STATUS {
+		var result Sku_STATUS
+		result.Capacity = capacity.Draw(t, "Capacity")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Tier = ptrString.Draw(t, "Tier")
+		return result
+	})
 
 	return sku_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSku_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSku_STATUS(gens map[string]gopter.Gen) {
-	gens["Capacity"] = gen.PtrOf(gen.Int())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Tier"] = gen.PtrOf(gen.AlphaString())
 }

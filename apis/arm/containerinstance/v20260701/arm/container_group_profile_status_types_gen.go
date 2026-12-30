@@ -370,9 +370,8 @@ type AzureFileVolume_STATUS struct {
 	// StorageAccountName: The name of the storage account that contains the Azure File share.
 	StorageAccountName *string `json:"storageAccountName,omitempty"`
 
-	// UserAssignedIdentityClientId: The client id of the user-assigned managed identity that has access to the Azure File
-	// share.
-	UserAssignedIdentityClientId *string `json:"userAssignedIdentityClientId,omitempty"`
+	// UserManagedIdentityClientId: The client id of the user-assigned managed identity that has access to the Azure File share.
+	UserManagedIdentityClientId *string `json:"userManagedIdentityClientId,omitempty"`
 }
 
 // Specifies if the IP is exposed to the public internet or private VNET.

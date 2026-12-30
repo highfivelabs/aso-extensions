@@ -77,9 +77,9 @@ type Placement_STATUS struct {
 	// 'includeZones'. If 'includeZones' is not provided, all availability zones in region will be considered for selection.
 	IncludeZones []string `json:"includeZones,omitempty"`
 
-	// ZonePlacementPolicy: Specifies the policy for resource's placement in availability zone. Possible values are: Any (used
-	// for Virtual Machines), Auto (used for Virtual Machine Scale Sets) - An availability zone will be automatically picked by
-	// system as part of resource creation.
+	// ZonePlacementPolicy: Specifies the policy for the resource's placement in an availability zone. Use Auto for Virtual
+	// Machines and Virtual Machine Scale Sets to let the system automatically select an availability zone during resource
+	// creation. Any remains supported for Virtual Machines for backward compatibility.
 	ZonePlacementPolicy *ZonePlacementPolicyType_STATUS `json:"zonePlacementPolicy,omitempty"`
 }
 
@@ -174,9 +174,9 @@ var systemData_LastModifiedByType_STATUS_Values = map[string]SystemData_LastModi
 	"user":            SystemData_LastModifiedByType_STATUS_User,
 }
 
-// Specifies the policy for resource's placement in availability zone. Possible values are: Any (used for Virtual
-// Machines), Auto (used for Virtual Machine Scale Sets) - An availability zone will be automatically picked by system
-// as part of resource creation.
+// Specifies the policy for the resource's placement in an availability zone. Use Auto for Virtual Machines and Virtual
+// Machine Scale Sets to let the system automatically select an availability zone during resource creation. Any remains
+// supported for Virtual Machines for backward compatibility.
 type ZonePlacementPolicyType_STATUS string
 
 const (

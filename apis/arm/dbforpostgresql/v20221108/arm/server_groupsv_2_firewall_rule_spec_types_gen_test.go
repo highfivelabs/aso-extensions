@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_FirewallRuleProperties_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of FirewallRuleProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForFirewallRuleProperties, FirewallRulePropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForFirewallRuleProperties)
 }
 
 // RunJSONSerializationTestForFirewallRuleProperties runs a test to see if a specific instance of FirewallRuleProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForFirewallRuleProperties(subject FirewallRuleProperties) string {
+func RunJSONSerializationTestForFirewallRuleProperties(t *rapid.T) {
+	subject := FirewallRulePropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual FirewallRuleProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,33 +45,30 @@ func RunJSONSerializationTestForFirewallRuleProperties(subject FirewallRulePrope
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of FirewallRuleProperties instances for property testing - lazily instantiated by
 // FirewallRulePropertiesGenerator()
-var firewallRulePropertiesGenerator gopter.Gen
+var firewallRulePropertiesGenerator *rapid.Generator[FirewallRuleProperties]
 
 // FirewallRulePropertiesGenerator returns a generator of FirewallRuleProperties instances for property testing.
-func FirewallRulePropertiesGenerator() gopter.Gen {
+func FirewallRulePropertiesGenerator() *rapid.Generator[FirewallRuleProperties] {
 	if firewallRulePropertiesGenerator != nil {
 		return firewallRulePropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFirewallRuleProperties(generators)
-	firewallRulePropertiesGenerator = gen.Struct(reflect.TypeOf(FirewallRuleProperties{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	firewallRulePropertiesGenerator = rapid.Custom(func(t *rapid.T) FirewallRuleProperties {
+		var result FirewallRuleProperties
+		result.EndIpAddress = ptrString.Draw(t, "EndIpAddress")
+		result.StartIpAddress = ptrString.Draw(t, "StartIpAddress")
+		return result
+	})
 
 	return firewallRulePropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForFirewallRuleProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForFirewallRuleProperties(gens map[string]gopter.Gen) {
-	gens["EndIpAddress"] = gen.PtrOf(gen.AlphaString())
-	gens["StartIpAddress"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_ServerGroupsv2FirewallRule_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -91,29 +78,23 @@ func Test_ServerGroupsv2FirewallRule_Spec_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServerGroupsv2FirewallRule_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServerGroupsv2FirewallRule_Spec, ServerGroupsv2FirewallRule_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServerGroupsv2FirewallRule_Spec)
 }
 
 // RunJSONSerializationTestForServerGroupsv2FirewallRule_Spec runs a test to see if a specific instance of ServerGroupsv2FirewallRule_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServerGroupsv2FirewallRule_Spec(subject ServerGroupsv2FirewallRule_Spec) string {
+func RunJSONSerializationTestForServerGroupsv2FirewallRule_Spec(t *rapid.T) {
+	subject := ServerGroupsv2FirewallRule_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServerGroupsv2FirewallRule_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -122,44 +103,29 @@ func RunJSONSerializationTestForServerGroupsv2FirewallRule_Spec(subject ServerGr
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServerGroupsv2FirewallRule_Spec instances for property testing - lazily instantiated by
 // ServerGroupsv2FirewallRule_SpecGenerator()
-var serverGroupsv2FirewallRule_SpecGenerator gopter.Gen
+var serverGroupsv2FirewallRule_SpecGenerator *rapid.Generator[ServerGroupsv2FirewallRule_Spec]
 
 // ServerGroupsv2FirewallRule_SpecGenerator returns a generator of ServerGroupsv2FirewallRule_Spec instances for property testing.
-// We first initialize serverGroupsv2FirewallRule_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServerGroupsv2FirewallRule_SpecGenerator() gopter.Gen {
+func ServerGroupsv2FirewallRule_SpecGenerator() *rapid.Generator[ServerGroupsv2FirewallRule_Spec] {
 	if serverGroupsv2FirewallRule_SpecGenerator != nil {
 		return serverGroupsv2FirewallRule_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerGroupsv2FirewallRule_Spec(generators)
-	serverGroupsv2FirewallRule_SpecGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2FirewallRule_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(FirewallRulePropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerGroupsv2FirewallRule_Spec(generators)
-	AddRelatedPropertyGeneratorsForServerGroupsv2FirewallRule_Spec(generators)
-	serverGroupsv2FirewallRule_SpecGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2FirewallRule_Spec{}), generators)
+	serverGroupsv2FirewallRule_SpecGenerator = rapid.Custom(func(t *rapid.T) ServerGroupsv2FirewallRule_Spec {
+		var result ServerGroupsv2FirewallRule_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return serverGroupsv2FirewallRule_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServerGroupsv2FirewallRule_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServerGroupsv2FirewallRule_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForServerGroupsv2FirewallRule_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServerGroupsv2FirewallRule_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(FirewallRulePropertiesGenerator())
 }

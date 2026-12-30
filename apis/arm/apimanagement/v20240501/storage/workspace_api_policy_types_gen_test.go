@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_WorkspaceApiPolicy_WhenSerializedToJson_DeserializesAsEqual(t *testing
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceApiPolicy via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceApiPolicy, WorkspaceApiPolicyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceApiPolicy)
 }
 
 // RunJSONSerializationTestForWorkspaceApiPolicy runs a test to see if a specific instance of WorkspaceApiPolicy round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceApiPolicy(subject WorkspaceApiPolicy) string {
+func RunJSONSerializationTestForWorkspaceApiPolicy(t *rapid.T) {
+	subject := WorkspaceApiPolicyGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceApiPolicy
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,32 +45,30 @@ func RunJSONSerializationTestForWorkspaceApiPolicy(subject WorkspaceApiPolicy) s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceApiPolicy instances for property testing - lazily instantiated by WorkspaceApiPolicyGenerator()
-var workspaceApiPolicyGenerator gopter.Gen
+var workspaceApiPolicyGenerator *rapid.Generator[WorkspaceApiPolicy]
 
 // WorkspaceApiPolicyGenerator returns a generator of WorkspaceApiPolicy instances for property testing.
-func WorkspaceApiPolicyGenerator() gopter.Gen {
+func WorkspaceApiPolicyGenerator() *rapid.Generator[WorkspaceApiPolicy] {
 	if workspaceApiPolicyGenerator != nil {
 		return workspaceApiPolicyGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForWorkspaceApiPolicy(generators)
-	workspaceApiPolicyGenerator = gen.Struct(reflect.TypeOf(WorkspaceApiPolicy{}), generators)
+	spec := WorkspaceApiPolicy_SpecGenerator()
+	status := WorkspaceApiPolicy_STATUSGenerator()
+
+	workspaceApiPolicyGenerator = rapid.Custom(func(t *rapid.T) WorkspaceApiPolicy {
+		var result WorkspaceApiPolicy
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return workspaceApiPolicyGenerator
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceApiPolicy is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceApiPolicy(gens map[string]gopter.Gen) {
-	gens["Spec"] = WorkspaceApiPolicy_SpecGenerator()
-	gens["Status"] = WorkspaceApiPolicy_STATUSGenerator()
 }
 
 func Test_WorkspaceApiPolicyOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -90,29 +78,23 @@ func Test_WorkspaceApiPolicyOperatorSpec_WhenSerializedToJson_DeserializesAsEqua
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceApiPolicyOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceApiPolicyOperatorSpec, WorkspaceApiPolicyOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceApiPolicyOperatorSpec)
 }
 
 // RunJSONSerializationTestForWorkspaceApiPolicyOperatorSpec runs a test to see if a specific instance of WorkspaceApiPolicyOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceApiPolicyOperatorSpec(subject WorkspaceApiPolicyOperatorSpec) string {
+func RunJSONSerializationTestForWorkspaceApiPolicyOperatorSpec(t *rapid.T) {
+	subject := WorkspaceApiPolicyOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceApiPolicyOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -121,24 +103,21 @@ func RunJSONSerializationTestForWorkspaceApiPolicyOperatorSpec(subject Workspace
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceApiPolicyOperatorSpec instances for property testing - lazily instantiated by
 // WorkspaceApiPolicyOperatorSpecGenerator()
-var workspaceApiPolicyOperatorSpecGenerator gopter.Gen
+var workspaceApiPolicyOperatorSpecGenerator *rapid.Generator[WorkspaceApiPolicyOperatorSpec]
 
 // WorkspaceApiPolicyOperatorSpecGenerator returns a generator of WorkspaceApiPolicyOperatorSpec instances for property testing.
-func WorkspaceApiPolicyOperatorSpecGenerator() gopter.Gen {
+func WorkspaceApiPolicyOperatorSpecGenerator() *rapid.Generator[WorkspaceApiPolicyOperatorSpec] {
 	if workspaceApiPolicyOperatorSpecGenerator != nil {
 		return workspaceApiPolicyOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	workspaceApiPolicyOperatorSpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceApiPolicyOperatorSpec{}), generators)
+	workspaceApiPolicyOperatorSpecGenerator = rapid.Just(WorkspaceApiPolicyOperatorSpec{})
 
 	return workspaceApiPolicyOperatorSpecGenerator
 }
@@ -150,29 +129,23 @@ func Test_WorkspaceApiPolicy_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceApiPolicy_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceApiPolicy_STATUS, WorkspaceApiPolicy_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceApiPolicy_STATUS)
 }
 
 // RunJSONSerializationTestForWorkspaceApiPolicy_STATUS runs a test to see if a specific instance of WorkspaceApiPolicy_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceApiPolicy_STATUS(subject WorkspaceApiPolicy_STATUS) string {
+func RunJSONSerializationTestForWorkspaceApiPolicy_STATUS(t *rapid.T) {
+	subject := WorkspaceApiPolicy_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceApiPolicy_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -181,36 +154,33 @@ func RunJSONSerializationTestForWorkspaceApiPolicy_STATUS(subject WorkspaceApiPo
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceApiPolicy_STATUS instances for property testing - lazily instantiated by
 // WorkspaceApiPolicy_STATUSGenerator()
-var workspaceApiPolicy_STATUSGenerator gopter.Gen
+var workspaceApiPolicy_STATUSGenerator *rapid.Generator[WorkspaceApiPolicy_STATUS]
 
 // WorkspaceApiPolicy_STATUSGenerator returns a generator of WorkspaceApiPolicy_STATUS instances for property testing.
-func WorkspaceApiPolicy_STATUSGenerator() gopter.Gen {
+func WorkspaceApiPolicy_STATUSGenerator() *rapid.Generator[WorkspaceApiPolicy_STATUS] {
 	if workspaceApiPolicy_STATUSGenerator != nil {
 		return workspaceApiPolicy_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceApiPolicy_STATUS(generators)
-	workspaceApiPolicy_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkspaceApiPolicy_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	workspaceApiPolicy_STATUSGenerator = rapid.Custom(func(t *rapid.T) WorkspaceApiPolicy_STATUS {
+		var result WorkspaceApiPolicy_STATUS
+		result.Format = ptrString.Draw(t, "Format")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Type = ptrString.Draw(t, "Type")
+		result.Value = ptrString.Draw(t, "Value")
+		return result
+	})
 
 	return workspaceApiPolicy_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkspaceApiPolicy_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceApiPolicy_STATUS(gens map[string]gopter.Gen) {
-	gens["Format"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-	gens["Value"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_WorkspaceApiPolicy_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -220,29 +190,23 @@ func Test_WorkspaceApiPolicy_Spec_WhenSerializedToJson_DeserializesAsEqual(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceApiPolicy_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceApiPolicy_Spec, WorkspaceApiPolicy_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceApiPolicy_Spec)
 }
 
 // RunJSONSerializationTestForWorkspaceApiPolicy_Spec runs a test to see if a specific instance of WorkspaceApiPolicy_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceApiPolicy_Spec(subject WorkspaceApiPolicy_Spec) string {
+func RunJSONSerializationTestForWorkspaceApiPolicy_Spec(t *rapid.T) {
+	subject := WorkspaceApiPolicy_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceApiPolicy_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -251,46 +215,32 @@ func RunJSONSerializationTestForWorkspaceApiPolicy_Spec(subject WorkspaceApiPoli
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceApiPolicy_Spec instances for property testing - lazily instantiated by
 // WorkspaceApiPolicy_SpecGenerator()
-var workspaceApiPolicy_SpecGenerator gopter.Gen
+var workspaceApiPolicy_SpecGenerator *rapid.Generator[WorkspaceApiPolicy_Spec]
 
 // WorkspaceApiPolicy_SpecGenerator returns a generator of WorkspaceApiPolicy_Spec instances for property testing.
-// We first initialize workspaceApiPolicy_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkspaceApiPolicy_SpecGenerator() gopter.Gen {
+func WorkspaceApiPolicy_SpecGenerator() *rapid.Generator[WorkspaceApiPolicy_Spec] {
 	if workspaceApiPolicy_SpecGenerator != nil {
 		return workspaceApiPolicy_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceApiPolicy_Spec(generators)
-	workspaceApiPolicy_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceApiPolicy_Spec{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	operatorSpec := rapid.Ptr(WorkspaceApiPolicyOperatorSpecGenerator(), true)
+	originalVersion := rapid.String()
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceApiPolicy_Spec(generators)
-	AddRelatedPropertyGeneratorsForWorkspaceApiPolicy_Spec(generators)
-	workspaceApiPolicy_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceApiPolicy_Spec{}), generators)
+	workspaceApiPolicy_SpecGenerator = rapid.Custom(func(t *rapid.T) WorkspaceApiPolicy_Spec {
+		var result WorkspaceApiPolicy_Spec
+		result.Format = ptrString.Draw(t, "Format")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.OriginalVersion = originalVersion.Draw(t, "OriginalVersion")
+		result.Value = ptrString.Draw(t, "Value")
+		return result
+	})
 
 	return workspaceApiPolicy_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkspaceApiPolicy_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceApiPolicy_Spec(gens map[string]gopter.Gen) {
-	gens["Format"] = gen.PtrOf(gen.AlphaString())
-	gens["OriginalVersion"] = gen.AlphaString()
-	gens["Value"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceApiPolicy_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceApiPolicy_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(WorkspaceApiPolicyOperatorSpecGenerator())
 }

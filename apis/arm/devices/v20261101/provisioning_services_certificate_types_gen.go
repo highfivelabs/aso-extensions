@@ -267,7 +267,7 @@ type ProvisioningServicesCertificate_Spec struct {
 	Owner *genruntime.KnownResourceReference `group:"devices.azure.hfl.dev" json:"owner,omitempty" kind:"ProvisioningService"`
 
 	// Properties: properties of a certificate
-	Properties *CertificateProperties `json:"properties,omitempty"`
+	Properties *IotdpsCertificateProperties `json:"properties,omitempty"`
 }
 
 var _ genruntime.ARMTransformer = &ProvisioningServicesCertificate_Spec{}
@@ -288,7 +288,7 @@ func (certificate *ProvisioningServicesCertificate_Spec) ConvertToARM(resolved g
 		if err != nil {
 			return nil, err
 		}
-		properties := *properties_ARM.(*arm.CertificateProperties)
+		properties := *properties_ARM.(*arm.IotdpsCertificateProperties)
 		result.Properties = &properties
 	}
 	return result, nil
@@ -319,7 +319,7 @@ func (certificate *ProvisioningServicesCertificate_Spec) PopulateFromARM(owner g
 
 	// Set property "Properties":
 	if typedInput.Properties != nil {
-		var properties1 CertificateProperties
+		var properties1 IotdpsCertificateProperties
 		err := properties1.PopulateFromARM(owner, *typedInput.Properties)
 		if err != nil {
 			return err
@@ -410,10 +410,10 @@ func (certificate *ProvisioningServicesCertificate_Spec) AssignProperties_From_P
 
 	// Properties
 	if source.Properties != nil {
-		var property CertificateProperties
-		err := property.AssignProperties_From_CertificateProperties(source.Properties)
+		var property IotdpsCertificateProperties
+		err := property.AssignProperties_From_IotdpsCertificateProperties(source.Properties)
 		if err != nil {
-			return eris.Wrap(err, "calling AssignProperties_From_CertificateProperties() to populate field Properties")
+			return eris.Wrap(err, "calling AssignProperties_From_IotdpsCertificateProperties() to populate field Properties")
 		}
 		certificate.Properties = &property
 	} else {
@@ -457,10 +457,10 @@ func (certificate *ProvisioningServicesCertificate_Spec) AssignProperties_To_Pro
 
 	// Properties
 	if certificate.Properties != nil {
-		var property storage.CertificateProperties
-		err := certificate.Properties.AssignProperties_To_CertificateProperties(&property)
+		var property storage.IotdpsCertificateProperties
+		err := certificate.Properties.AssignProperties_To_IotdpsCertificateProperties(&property)
 		if err != nil {
-			return eris.Wrap(err, "calling AssignProperties_To_CertificateProperties() to populate field Properties")
+			return eris.Wrap(err, "calling AssignProperties_To_IotdpsCertificateProperties() to populate field Properties")
 		}
 		destination.Properties = &property
 	} else {
@@ -483,10 +483,10 @@ func (certificate *ProvisioningServicesCertificate_Spec) Initialize_From_Provisi
 
 	// Properties
 	if source.Properties != nil {
-		var property CertificateProperties
-		err := property.Initialize_From_CertificateProperties_STATUS(source.Properties)
+		var property IotdpsCertificateProperties
+		err := property.Initialize_From_IotdpsCertificateProperties_STATUS(source.Properties)
 		if err != nil {
-			return eris.Wrap(err, "calling Initialize_From_CertificateProperties_STATUS() to populate field Properties")
+			return eris.Wrap(err, "calling Initialize_From_IotdpsCertificateProperties_STATUS() to populate field Properties")
 		}
 		certificate.Properties = &property
 	} else {
@@ -522,7 +522,7 @@ type ProvisioningServicesCertificate_STATUS struct {
 	Name *string `json:"name,omitempty"`
 
 	// Properties: properties of a certificate
-	Properties *CertificateProperties_STATUS `json:"properties,omitempty"`
+	Properties *IotdpsCertificateProperties_STATUS `json:"properties,omitempty"`
 
 	// SystemData: Azure Resource Manager metadata containing createdBy and modifiedBy information.
 	SystemData *SystemData_STATUS `json:"systemData,omitempty"`
@@ -617,7 +617,7 @@ func (certificate *ProvisioningServicesCertificate_STATUS) PopulateFromARM(owner
 
 	// Set property "Properties":
 	if typedInput.Properties != nil {
-		var properties1 CertificateProperties_STATUS
+		var properties1 IotdpsCertificateProperties_STATUS
 		err := properties1.PopulateFromARM(owner, *typedInput.Properties)
 		if err != nil {
 			return err
@@ -664,10 +664,10 @@ func (certificate *ProvisioningServicesCertificate_STATUS) AssignProperties_From
 
 	// Properties
 	if source.Properties != nil {
-		var property CertificateProperties_STATUS
-		err := property.AssignProperties_From_CertificateProperties_STATUS(source.Properties)
+		var property IotdpsCertificateProperties_STATUS
+		err := property.AssignProperties_From_IotdpsCertificateProperties_STATUS(source.Properties)
 		if err != nil {
-			return eris.Wrap(err, "calling AssignProperties_From_CertificateProperties_STATUS() to populate field Properties")
+			return eris.Wrap(err, "calling AssignProperties_From_IotdpsCertificateProperties_STATUS() to populate field Properties")
 		}
 		certificate.Properties = &property
 	} else {
@@ -712,10 +712,10 @@ func (certificate *ProvisioningServicesCertificate_STATUS) AssignProperties_To_P
 
 	// Properties
 	if certificate.Properties != nil {
-		var property storage.CertificateProperties_STATUS
-		err := certificate.Properties.AssignProperties_To_CertificateProperties_STATUS(&property)
+		var property storage.IotdpsCertificateProperties_STATUS
+		err := certificate.Properties.AssignProperties_To_IotdpsCertificateProperties_STATUS(&property)
 		if err != nil {
-			return eris.Wrap(err, "calling AssignProperties_To_CertificateProperties_STATUS() to populate field Properties")
+			return eris.Wrap(err, "calling AssignProperties_To_IotdpsCertificateProperties_STATUS() to populate field Properties")
 		}
 		destination.Properties = &property
 	} else {
@@ -749,7 +749,7 @@ func (certificate *ProvisioningServicesCertificate_STATUS) AssignProperties_To_P
 }
 
 // The description of an X509 CA Certificate.
-type CertificateProperties struct {
+type IotdpsCertificateProperties struct {
 	// Certificate: base-64 representation of X509 certificate .cer file or just .pem file content.
 	Certificate *string `json:"certificate,omitempty"`
 
@@ -757,14 +757,14 @@ type CertificateProperties struct {
 	IsVerified *bool `json:"isVerified,omitempty"`
 }
 
-var _ genruntime.ARMTransformer = &CertificateProperties{}
+var _ genruntime.ARMTransformer = &IotdpsCertificateProperties{}
 
 // ConvertToARM converts from a Kubernetes CRD object to an ARM object
-func (properties *CertificateProperties) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
+func (properties *IotdpsCertificateProperties) ConvertToARM(resolved genruntime.ConvertToARMResolvedDetails) (interface{}, error) {
 	if properties == nil {
 		return nil, nil
 	}
-	result := &arm.CertificateProperties{}
+	result := &arm.IotdpsCertificateProperties{}
 
 	// Set property "Certificate":
 	if properties.Certificate != nil {
@@ -781,15 +781,15 @@ func (properties *CertificateProperties) ConvertToARM(resolved genruntime.Conver
 }
 
 // NewEmptyARMValue returns an empty ARM value suitable for deserializing into
-func (properties *CertificateProperties) NewEmptyARMValue() genruntime.ARMResourceStatus {
-	return &arm.CertificateProperties{}
+func (properties *IotdpsCertificateProperties) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.IotdpsCertificateProperties{}
 }
 
 // PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
-func (properties *CertificateProperties) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
-	typedInput, ok := armInput.(arm.CertificateProperties)
+func (properties *IotdpsCertificateProperties) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.IotdpsCertificateProperties)
 	if !ok {
-		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.CertificateProperties, got %T", armInput)
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.IotdpsCertificateProperties, got %T", armInput)
 	}
 
 	// Set property "Certificate":
@@ -808,8 +808,8 @@ func (properties *CertificateProperties) PopulateFromARM(owner genruntime.Arbitr
 	return nil
 }
 
-// AssignProperties_From_CertificateProperties populates our CertificateProperties from the provided source CertificateProperties
-func (properties *CertificateProperties) AssignProperties_From_CertificateProperties(source *storage.CertificateProperties) error {
+// AssignProperties_From_IotdpsCertificateProperties populates our IotdpsCertificateProperties from the provided source IotdpsCertificateProperties
+func (properties *IotdpsCertificateProperties) AssignProperties_From_IotdpsCertificateProperties(source *storage.IotdpsCertificateProperties) error {
 
 	// Certificate
 	properties.Certificate = genruntime.ClonePointerToString(source.Certificate)
@@ -826,8 +826,8 @@ func (properties *CertificateProperties) AssignProperties_From_CertificateProper
 	return nil
 }
 
-// AssignProperties_To_CertificateProperties populates the provided destination CertificateProperties from our CertificateProperties
-func (properties *CertificateProperties) AssignProperties_To_CertificateProperties(destination *storage.CertificateProperties) error {
+// AssignProperties_To_IotdpsCertificateProperties populates the provided destination IotdpsCertificateProperties from our IotdpsCertificateProperties
+func (properties *IotdpsCertificateProperties) AssignProperties_To_IotdpsCertificateProperties(destination *storage.IotdpsCertificateProperties) error {
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
 
@@ -853,8 +853,8 @@ func (properties *CertificateProperties) AssignProperties_To_CertificateProperti
 	return nil
 }
 
-// Initialize_From_CertificateProperties_STATUS populates our CertificateProperties from the provided source CertificateProperties_STATUS
-func (properties *CertificateProperties) Initialize_From_CertificateProperties_STATUS(source *CertificateProperties_STATUS) error {
+// Initialize_From_IotdpsCertificateProperties_STATUS populates our IotdpsCertificateProperties from the provided source IotdpsCertificateProperties_STATUS
+func (properties *IotdpsCertificateProperties) Initialize_From_IotdpsCertificateProperties_STATUS(source *IotdpsCertificateProperties_STATUS) error {
 
 	// Certificate
 	properties.Certificate = genruntime.ClonePointerToString(source.Certificate)
@@ -872,7 +872,7 @@ func (properties *CertificateProperties) Initialize_From_CertificateProperties_S
 }
 
 // The description of an X509 CA Certificate.
-type CertificateProperties_STATUS struct {
+type IotdpsCertificateProperties_STATUS struct {
 	// Certificate: base-64 representation of X509 certificate .cer file or just .pem file content.
 	Certificate *string `json:"certificate,omitempty"`
 
@@ -895,18 +895,18 @@ type CertificateProperties_STATUS struct {
 	Updated *string `json:"updated,omitempty"`
 }
 
-var _ genruntime.FromARMConverter = &CertificateProperties_STATUS{}
+var _ genruntime.FromARMConverter = &IotdpsCertificateProperties_STATUS{}
 
 // NewEmptyARMValue returns an empty ARM value suitable for deserializing into
-func (properties *CertificateProperties_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
-	return &arm.CertificateProperties_STATUS{}
+func (properties *IotdpsCertificateProperties_STATUS) NewEmptyARMValue() genruntime.ARMResourceStatus {
+	return &arm.IotdpsCertificateProperties_STATUS{}
 }
 
 // PopulateFromARM populates a Kubernetes CRD object from an Azure ARM object
-func (properties *CertificateProperties_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
-	typedInput, ok := armInput.(arm.CertificateProperties_STATUS)
+func (properties *IotdpsCertificateProperties_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwnerReference, armInput interface{}) error {
+	typedInput, ok := armInput.(arm.IotdpsCertificateProperties_STATUS)
 	if !ok {
-		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.CertificateProperties_STATUS, got %T", armInput)
+		return fmt.Errorf("unexpected type supplied for PopulateFromARM() function. Expected arm.IotdpsCertificateProperties_STATUS, got %T", armInput)
 	}
 
 	// Set property "Certificate":
@@ -955,8 +955,8 @@ func (properties *CertificateProperties_STATUS) PopulateFromARM(owner genruntime
 	return nil
 }
 
-// AssignProperties_From_CertificateProperties_STATUS populates our CertificateProperties_STATUS from the provided source CertificateProperties_STATUS
-func (properties *CertificateProperties_STATUS) AssignProperties_From_CertificateProperties_STATUS(source *storage.CertificateProperties_STATUS) error {
+// AssignProperties_From_IotdpsCertificateProperties_STATUS populates our IotdpsCertificateProperties_STATUS from the provided source IotdpsCertificateProperties_STATUS
+func (properties *IotdpsCertificateProperties_STATUS) AssignProperties_From_IotdpsCertificateProperties_STATUS(source *storage.IotdpsCertificateProperties_STATUS) error {
 
 	// Certificate
 	properties.Certificate = genruntime.ClonePointerToString(source.Certificate)
@@ -988,8 +988,8 @@ func (properties *CertificateProperties_STATUS) AssignProperties_From_Certificat
 	return nil
 }
 
-// AssignProperties_To_CertificateProperties_STATUS populates the provided destination CertificateProperties_STATUS from our CertificateProperties_STATUS
-func (properties *CertificateProperties_STATUS) AssignProperties_To_CertificateProperties_STATUS(destination *storage.CertificateProperties_STATUS) error {
+// AssignProperties_To_IotdpsCertificateProperties_STATUS populates the provided destination IotdpsCertificateProperties_STATUS from our IotdpsCertificateProperties_STATUS
+func (properties *IotdpsCertificateProperties_STATUS) AssignProperties_To_IotdpsCertificateProperties_STATUS(destination *storage.IotdpsCertificateProperties_STATUS) error {
 	// Create a new property bag
 	propertyBag := genruntime.NewPropertyBag()
 

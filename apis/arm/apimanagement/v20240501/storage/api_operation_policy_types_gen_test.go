@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ApiOperationPolicy_WhenSerializedToJson_DeserializesAsEqual(t *testing
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiOperationPolicy via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiOperationPolicy, ApiOperationPolicyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiOperationPolicy)
 }
 
 // RunJSONSerializationTestForApiOperationPolicy runs a test to see if a specific instance of ApiOperationPolicy round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiOperationPolicy(subject ApiOperationPolicy) string {
+func RunJSONSerializationTestForApiOperationPolicy(t *rapid.T) {
+	subject := ApiOperationPolicyGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiOperationPolicy
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,32 +45,30 @@ func RunJSONSerializationTestForApiOperationPolicy(subject ApiOperationPolicy) s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiOperationPolicy instances for property testing - lazily instantiated by ApiOperationPolicyGenerator()
-var apiOperationPolicyGenerator gopter.Gen
+var apiOperationPolicyGenerator *rapid.Generator[ApiOperationPolicy]
 
 // ApiOperationPolicyGenerator returns a generator of ApiOperationPolicy instances for property testing.
-func ApiOperationPolicyGenerator() gopter.Gen {
+func ApiOperationPolicyGenerator() *rapid.Generator[ApiOperationPolicy] {
 	if apiOperationPolicyGenerator != nil {
 		return apiOperationPolicyGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForApiOperationPolicy(generators)
-	apiOperationPolicyGenerator = gen.Struct(reflect.TypeOf(ApiOperationPolicy{}), generators)
+	spec := ApiOperationPolicy_SpecGenerator()
+	status := ApiOperationPolicy_STATUSGenerator()
+
+	apiOperationPolicyGenerator = rapid.Custom(func(t *rapid.T) ApiOperationPolicy {
+		var result ApiOperationPolicy
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return apiOperationPolicyGenerator
-}
-
-// AddRelatedPropertyGeneratorsForApiOperationPolicy is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForApiOperationPolicy(gens map[string]gopter.Gen) {
-	gens["Spec"] = ApiOperationPolicy_SpecGenerator()
-	gens["Status"] = ApiOperationPolicy_STATUSGenerator()
 }
 
 func Test_ApiOperationPolicyOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -90,29 +78,23 @@ func Test_ApiOperationPolicyOperatorSpec_WhenSerializedToJson_DeserializesAsEqua
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiOperationPolicyOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiOperationPolicyOperatorSpec, ApiOperationPolicyOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiOperationPolicyOperatorSpec)
 }
 
 // RunJSONSerializationTestForApiOperationPolicyOperatorSpec runs a test to see if a specific instance of ApiOperationPolicyOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiOperationPolicyOperatorSpec(subject ApiOperationPolicyOperatorSpec) string {
+func RunJSONSerializationTestForApiOperationPolicyOperatorSpec(t *rapid.T) {
+	subject := ApiOperationPolicyOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiOperationPolicyOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -121,24 +103,21 @@ func RunJSONSerializationTestForApiOperationPolicyOperatorSpec(subject ApiOperat
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiOperationPolicyOperatorSpec instances for property testing - lazily instantiated by
 // ApiOperationPolicyOperatorSpecGenerator()
-var apiOperationPolicyOperatorSpecGenerator gopter.Gen
+var apiOperationPolicyOperatorSpecGenerator *rapid.Generator[ApiOperationPolicyOperatorSpec]
 
 // ApiOperationPolicyOperatorSpecGenerator returns a generator of ApiOperationPolicyOperatorSpec instances for property testing.
-func ApiOperationPolicyOperatorSpecGenerator() gopter.Gen {
+func ApiOperationPolicyOperatorSpecGenerator() *rapid.Generator[ApiOperationPolicyOperatorSpec] {
 	if apiOperationPolicyOperatorSpecGenerator != nil {
 		return apiOperationPolicyOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	apiOperationPolicyOperatorSpecGenerator = gen.Struct(reflect.TypeOf(ApiOperationPolicyOperatorSpec{}), generators)
+	apiOperationPolicyOperatorSpecGenerator = rapid.Just(ApiOperationPolicyOperatorSpec{})
 
 	return apiOperationPolicyOperatorSpecGenerator
 }
@@ -150,29 +129,23 @@ func Test_ApiOperationPolicy_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiOperationPolicy_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiOperationPolicy_STATUS, ApiOperationPolicy_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiOperationPolicy_STATUS)
 }
 
 // RunJSONSerializationTestForApiOperationPolicy_STATUS runs a test to see if a specific instance of ApiOperationPolicy_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiOperationPolicy_STATUS(subject ApiOperationPolicy_STATUS) string {
+func RunJSONSerializationTestForApiOperationPolicy_STATUS(t *rapid.T) {
+	subject := ApiOperationPolicy_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiOperationPolicy_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -181,36 +154,33 @@ func RunJSONSerializationTestForApiOperationPolicy_STATUS(subject ApiOperationPo
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiOperationPolicy_STATUS instances for property testing - lazily instantiated by
 // ApiOperationPolicy_STATUSGenerator()
-var apiOperationPolicy_STATUSGenerator gopter.Gen
+var apiOperationPolicy_STATUSGenerator *rapid.Generator[ApiOperationPolicy_STATUS]
 
 // ApiOperationPolicy_STATUSGenerator returns a generator of ApiOperationPolicy_STATUS instances for property testing.
-func ApiOperationPolicy_STATUSGenerator() gopter.Gen {
+func ApiOperationPolicy_STATUSGenerator() *rapid.Generator[ApiOperationPolicy_STATUS] {
 	if apiOperationPolicy_STATUSGenerator != nil {
 		return apiOperationPolicy_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiOperationPolicy_STATUS(generators)
-	apiOperationPolicy_STATUSGenerator = gen.Struct(reflect.TypeOf(ApiOperationPolicy_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	apiOperationPolicy_STATUSGenerator = rapid.Custom(func(t *rapid.T) ApiOperationPolicy_STATUS {
+		var result ApiOperationPolicy_STATUS
+		result.Format = ptrString.Draw(t, "Format")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Type = ptrString.Draw(t, "Type")
+		result.Value = ptrString.Draw(t, "Value")
+		return result
+	})
 
 	return apiOperationPolicy_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForApiOperationPolicy_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForApiOperationPolicy_STATUS(gens map[string]gopter.Gen) {
-	gens["Format"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-	gens["Value"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_ApiOperationPolicy_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -220,29 +190,23 @@ func Test_ApiOperationPolicy_Spec_WhenSerializedToJson_DeserializesAsEqual(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiOperationPolicy_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiOperationPolicy_Spec, ApiOperationPolicy_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiOperationPolicy_Spec)
 }
 
 // RunJSONSerializationTestForApiOperationPolicy_Spec runs a test to see if a specific instance of ApiOperationPolicy_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiOperationPolicy_Spec(subject ApiOperationPolicy_Spec) string {
+func RunJSONSerializationTestForApiOperationPolicy_Spec(t *rapid.T) {
+	subject := ApiOperationPolicy_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiOperationPolicy_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -251,46 +215,32 @@ func RunJSONSerializationTestForApiOperationPolicy_Spec(subject ApiOperationPoli
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiOperationPolicy_Spec instances for property testing - lazily instantiated by
 // ApiOperationPolicy_SpecGenerator()
-var apiOperationPolicy_SpecGenerator gopter.Gen
+var apiOperationPolicy_SpecGenerator *rapid.Generator[ApiOperationPolicy_Spec]
 
 // ApiOperationPolicy_SpecGenerator returns a generator of ApiOperationPolicy_Spec instances for property testing.
-// We first initialize apiOperationPolicy_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ApiOperationPolicy_SpecGenerator() gopter.Gen {
+func ApiOperationPolicy_SpecGenerator() *rapid.Generator[ApiOperationPolicy_Spec] {
 	if apiOperationPolicy_SpecGenerator != nil {
 		return apiOperationPolicy_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiOperationPolicy_Spec(generators)
-	apiOperationPolicy_SpecGenerator = gen.Struct(reflect.TypeOf(ApiOperationPolicy_Spec{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	operatorSpec := rapid.Ptr(ApiOperationPolicyOperatorSpecGenerator(), true)
+	originalVersion := rapid.String()
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiOperationPolicy_Spec(generators)
-	AddRelatedPropertyGeneratorsForApiOperationPolicy_Spec(generators)
-	apiOperationPolicy_SpecGenerator = gen.Struct(reflect.TypeOf(ApiOperationPolicy_Spec{}), generators)
+	apiOperationPolicy_SpecGenerator = rapid.Custom(func(t *rapid.T) ApiOperationPolicy_Spec {
+		var result ApiOperationPolicy_Spec
+		result.Format = ptrString.Draw(t, "Format")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.OriginalVersion = originalVersion.Draw(t, "OriginalVersion")
+		result.Value = ptrString.Draw(t, "Value")
+		return result
+	})
 
 	return apiOperationPolicy_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForApiOperationPolicy_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForApiOperationPolicy_Spec(gens map[string]gopter.Gen) {
-	gens["Format"] = gen.PtrOf(gen.AlphaString())
-	gens["OriginalVersion"] = gen.AlphaString()
-	gens["Value"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForApiOperationPolicy_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForApiOperationPolicy_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(ApiOperationPolicyOperatorSpecGenerator())
 }

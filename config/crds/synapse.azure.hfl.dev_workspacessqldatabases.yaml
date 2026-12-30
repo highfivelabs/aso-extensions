@@ -35,7 +35,7 @@ spec:
       openAPIV3Schema:
         description: |-
           Generator information:
-          - Generated from: /synapse/resource-manager/Microsoft.Synapse/preview/2020-04-01-preview/sqlDatabase.json
+          - Generated from: /synapse/resource-manager/Microsoft.Synapse/Synapse/preview/2020-04-01-preview/sqlDatabase.json
           - ARM URI: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Synapse/workspaces/{workspaceName}/sqlDatabases/{sqlDatabaseName}
         properties:
           apiVersion:

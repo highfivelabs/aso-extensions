@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_PolicyRestrictionContractProperties_STATUS_WhenSerializedToJson_Deseri
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PolicyRestrictionContractProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPolicyRestrictionContractProperties_STATUS, PolicyRestrictionContractProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPolicyRestrictionContractProperties_STATUS)
 }
 
 // RunJSONSerializationTestForPolicyRestrictionContractProperties_STATUS runs a test to see if a specific instance of PolicyRestrictionContractProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForPolicyRestrictionContractProperties_STATUS(subject PolicyRestrictionContractProperties_STATUS) string {
+func RunJSONSerializationTestForPolicyRestrictionContractProperties_STATUS(t *rapid.T) {
+	subject := PolicyRestrictionContractProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PolicyRestrictionContractProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,33 +45,31 @@ func RunJSONSerializationTestForPolicyRestrictionContractProperties_STATUS(subje
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PolicyRestrictionContractProperties_STATUS instances for property testing - lazily instantiated by
 // PolicyRestrictionContractProperties_STATUSGenerator()
-var policyRestrictionContractProperties_STATUSGenerator gopter.Gen
+var policyRestrictionContractProperties_STATUSGenerator *rapid.Generator[PolicyRestrictionContractProperties_STATUS]
 
 // PolicyRestrictionContractProperties_STATUSGenerator returns a generator of PolicyRestrictionContractProperties_STATUS instances for property testing.
-func PolicyRestrictionContractProperties_STATUSGenerator() gopter.Gen {
+func PolicyRestrictionContractProperties_STATUSGenerator() *rapid.Generator[PolicyRestrictionContractProperties_STATUS] {
 	if policyRestrictionContractProperties_STATUSGenerator != nil {
 		return policyRestrictionContractProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPolicyRestrictionContractProperties_STATUS(generators)
-	policyRestrictionContractProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(PolicyRestrictionContractProperties_STATUS{}), generators)
+	requireBase := rapid.Ptr(rapid.SampledFrom([]PolicyRestrictionContractProperties_RequireBase_STATUS{PolicyRestrictionContractProperties_RequireBase_STATUS_False, PolicyRestrictionContractProperties_RequireBase_STATUS_True}), true)
+	scope := rapid.Ptr(rapid.String(), true)
+
+	policyRestrictionContractProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) PolicyRestrictionContractProperties_STATUS {
+		var result PolicyRestrictionContractProperties_STATUS
+		result.RequireBase = requireBase.Draw(t, "RequireBase")
+		result.Scope = scope.Draw(t, "Scope")
+		return result
+	})
 
 	return policyRestrictionContractProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForPolicyRestrictionContractProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForPolicyRestrictionContractProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["RequireBase"] = gen.PtrOf(gen.OneConstOf(PolicyRestrictionContractProperties_RequireBase_STATUS_False, PolicyRestrictionContractProperties_RequireBase_STATUS_True))
-	gens["Scope"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_PolicyRestriction_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -91,29 +79,23 @@ func Test_PolicyRestriction_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PolicyRestriction_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPolicyRestriction_STATUS, PolicyRestriction_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPolicyRestriction_STATUS)
 }
 
 // RunJSONSerializationTestForPolicyRestriction_STATUS runs a test to see if a specific instance of PolicyRestriction_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForPolicyRestriction_STATUS(subject PolicyRestriction_STATUS) string {
+func RunJSONSerializationTestForPolicyRestriction_STATUS(t *rapid.T) {
+	subject := PolicyRestriction_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PolicyRestriction_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -122,46 +104,31 @@ func RunJSONSerializationTestForPolicyRestriction_STATUS(subject PolicyRestricti
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PolicyRestriction_STATUS instances for property testing - lazily instantiated by
 // PolicyRestriction_STATUSGenerator()
-var policyRestriction_STATUSGenerator gopter.Gen
+var policyRestriction_STATUSGenerator *rapid.Generator[PolicyRestriction_STATUS]
 
 // PolicyRestriction_STATUSGenerator returns a generator of PolicyRestriction_STATUS instances for property testing.
-// We first initialize policyRestriction_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func PolicyRestriction_STATUSGenerator() gopter.Gen {
+func PolicyRestriction_STATUSGenerator() *rapid.Generator[PolicyRestriction_STATUS] {
 	if policyRestriction_STATUSGenerator != nil {
 		return policyRestriction_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPolicyRestriction_STATUS(generators)
-	policyRestriction_STATUSGenerator = gen.Struct(reflect.TypeOf(PolicyRestriction_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(PolicyRestrictionContractProperties_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPolicyRestriction_STATUS(generators)
-	AddRelatedPropertyGeneratorsForPolicyRestriction_STATUS(generators)
-	policyRestriction_STATUSGenerator = gen.Struct(reflect.TypeOf(PolicyRestriction_STATUS{}), generators)
+	policyRestriction_STATUSGenerator = rapid.Custom(func(t *rapid.T) PolicyRestriction_STATUS {
+		var result PolicyRestriction_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return policyRestriction_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForPolicyRestriction_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForPolicyRestriction_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForPolicyRestriction_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForPolicyRestriction_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(PolicyRestrictionContractProperties_STATUSGenerator())
 }

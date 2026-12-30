@@ -256,10 +256,6 @@ type WorkloadSpacesRuntimeLink_Spec struct {
 	// doesn't have to be.
 	AzureName string `json:"azureName,omitempty"`
 
-	// +kubebuilder:validation:Required
-	// Location: The geo-location where the resource lives
-	Location *string `json:"location,omitempty"`
-
 	// OperatorSpec: The specification for configuring operator behavior. This field is interpreted by the operator and not
 	// passed directly to Azure
 	OperatorSpec *WorkloadSpacesRuntimeLinkOperatorSpec `json:"operatorSpec,omitempty"`
@@ -270,11 +266,9 @@ type WorkloadSpacesRuntimeLink_Spec struct {
 	// reference to a compute.azure.hfl.dev/WorkloadSpace resource
 	Owner *genruntime.KnownResourceReference `group:"compute.azure.hfl.dev" json:"owner,omitempty" kind:"WorkloadSpace"`
 
+	// +kubebuilder:validation:Required
 	// Properties: The resource-specific properties for this resource.
 	Properties *RuntimeLinkProperties `json:"properties,omitempty"`
-
-	// Tags: Resource tags.
-	Tags map[string]string `json:"tags,omitempty"`
 }
 
 var _ genruntime.ARMTransformer = &WorkloadSpacesRuntimeLink_Spec{}
@@ -285,12 +279,6 @@ func (link *WorkloadSpacesRuntimeLink_Spec) ConvertToARM(resolved genruntime.Con
 		return nil, nil
 	}
 	result := &arm.WorkloadSpacesRuntimeLink_Spec{}
-
-	// Set property "Location":
-	if link.Location != nil {
-		location := *link.Location
-		result.Location = &location
-	}
 
 	// Set property "Name":
 	result.Name = resolved.Name
@@ -303,14 +291,6 @@ func (link *WorkloadSpacesRuntimeLink_Spec) ConvertToARM(resolved genruntime.Con
 		}
 		properties := *properties_ARM.(*arm.RuntimeLinkProperties)
 		result.Properties = &properties
-	}
-
-	// Set property "Tags":
-	if link.Tags != nil {
-		result.Tags = make(map[string]string, len(link.Tags))
-		for key, value := range link.Tags {
-			result.Tags[key] = value
-		}
 	}
 	return result, nil
 }
@@ -330,12 +310,6 @@ func (link *WorkloadSpacesRuntimeLink_Spec) PopulateFromARM(owner genruntime.Arb
 	// Set property "AzureName":
 	link.SetAzureName(genruntime.ExtractKubernetesResourceNameFromARMName(typedInput.Name))
 
-	// Set property "Location":
-	if typedInput.Location != nil {
-		location := *typedInput.Location
-		link.Location = &location
-	}
-
 	// no assignment for property "OperatorSpec"
 
 	// Set property "Owner":
@@ -353,14 +327,6 @@ func (link *WorkloadSpacesRuntimeLink_Spec) PopulateFromARM(owner genruntime.Arb
 		}
 		properties := properties1
 		link.Properties = &properties
-	}
-
-	// Set property "Tags":
-	if typedInput.Tags != nil {
-		link.Tags = make(map[string]string, len(typedInput.Tags))
-		for key, value := range typedInput.Tags {
-			link.Tags[key] = value
-		}
 	}
 
 	// No error
@@ -423,9 +389,6 @@ func (link *WorkloadSpacesRuntimeLink_Spec) AssignProperties_From_WorkloadSpaces
 	// AzureName
 	link.AzureName = source.AzureName
 
-	// Location
-	link.Location = genruntime.ClonePointerToString(source.Location)
-
 	// OperatorSpec
 	if source.OperatorSpec != nil {
 		var operatorSpec WorkloadSpacesRuntimeLinkOperatorSpec
@@ -458,9 +421,6 @@ func (link *WorkloadSpacesRuntimeLink_Spec) AssignProperties_From_WorkloadSpaces
 		link.Properties = nil
 	}
 
-	// Tags
-	link.Tags = genruntime.CloneMapOfStringToString(source.Tags)
-
 	// No error
 	return nil
 }
@@ -472,9 +432,6 @@ func (link *WorkloadSpacesRuntimeLink_Spec) AssignProperties_To_WorkloadSpacesRu
 
 	// AzureName
 	destination.AzureName = link.AzureName
-
-	// Location
-	destination.Location = genruntime.ClonePointerToString(link.Location)
 
 	// OperatorSpec
 	if link.OperatorSpec != nil {
@@ -511,9 +468,6 @@ func (link *WorkloadSpacesRuntimeLink_Spec) AssignProperties_To_WorkloadSpacesRu
 		destination.Properties = nil
 	}
 
-	// Tags
-	destination.Tags = genruntime.CloneMapOfStringToString(link.Tags)
-
 	// Update the property bag
 	if len(propertyBag) > 0 {
 		destination.PropertyBag = propertyBag
@@ -528,9 +482,6 @@ func (link *WorkloadSpacesRuntimeLink_Spec) AssignProperties_To_WorkloadSpacesRu
 // Initialize_From_WorkloadSpacesRuntimeLink_STATUS populates our WorkloadSpacesRuntimeLink_Spec from the provided source WorkloadSpacesRuntimeLink_STATUS
 func (link *WorkloadSpacesRuntimeLink_Spec) Initialize_From_WorkloadSpacesRuntimeLink_STATUS(source *WorkloadSpacesRuntimeLink_STATUS) error {
 
-	// Location
-	link.Location = genruntime.ClonePointerToString(source.Location)
-
 	// Properties
 	if source.Properties != nil {
 		var property RuntimeLinkProperties
@@ -542,9 +493,6 @@ func (link *WorkloadSpacesRuntimeLink_Spec) Initialize_From_WorkloadSpacesRuntim
 	} else {
 		link.Properties = nil
 	}
-
-	// Tags
-	link.Tags = genruntime.CloneMapOfStringToString(source.Tags)
 
 	// No error
 	return nil
@@ -568,9 +516,6 @@ type WorkloadSpacesRuntimeLink_STATUS struct {
 	// "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
 	Id *string `json:"id,omitempty"`
 
-	// Location: The geo-location where the resource lives
-	Location *string `json:"location,omitempty"`
-
 	// Name: The name of the resource
 	Name *string `json:"name,omitempty"`
 
@@ -579,9 +524,6 @@ type WorkloadSpacesRuntimeLink_STATUS struct {
 
 	// SystemData: Azure Resource Manager metadata containing createdBy and modifiedBy information.
 	SystemData *SystemData_STATUS `json:"systemData,omitempty"`
-
-	// Tags: Resource tags.
-	Tags map[string]string `json:"tags,omitempty"`
 
 	// Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 	Type *string `json:"type,omitempty"`
@@ -659,12 +601,6 @@ func (link *WorkloadSpacesRuntimeLink_STATUS) PopulateFromARM(owner genruntime.A
 		link.Id = &id
 	}
 
-	// Set property "Location":
-	if typedInput.Location != nil {
-		location := *typedInput.Location
-		link.Location = &location
-	}
-
 	// Set property "Name":
 	if typedInput.Name != nil {
 		name := *typedInput.Name
@@ -693,14 +629,6 @@ func (link *WorkloadSpacesRuntimeLink_STATUS) PopulateFromARM(owner genruntime.A
 		link.SystemData = &systemData
 	}
 
-	// Set property "Tags":
-	if typedInput.Tags != nil {
-		link.Tags = make(map[string]string, len(typedInput.Tags))
-		for key, value := range typedInput.Tags {
-			link.Tags[key] = value
-		}
-	}
-
 	// Set property "Type":
 	if typedInput.Type != nil {
 		typeVar := *typedInput.Type
@@ -719,9 +647,6 @@ func (link *WorkloadSpacesRuntimeLink_STATUS) AssignProperties_From_WorkloadSpac
 
 	// Id
 	link.Id = genruntime.ClonePointerToString(source.Id)
-
-	// Location
-	link.Location = genruntime.ClonePointerToString(source.Location)
 
 	// Name
 	link.Name = genruntime.ClonePointerToString(source.Name)
@@ -750,9 +675,6 @@ func (link *WorkloadSpacesRuntimeLink_STATUS) AssignProperties_From_WorkloadSpac
 		link.SystemData = nil
 	}
 
-	// Tags
-	link.Tags = genruntime.CloneMapOfStringToString(source.Tags)
-
 	// Type
 	link.Type = genruntime.ClonePointerToString(source.Type)
 
@@ -770,9 +692,6 @@ func (link *WorkloadSpacesRuntimeLink_STATUS) AssignProperties_To_WorkloadSpaces
 
 	// Id
 	destination.Id = genruntime.ClonePointerToString(link.Id)
-
-	// Location
-	destination.Location = genruntime.ClonePointerToString(link.Location)
 
 	// Name
 	destination.Name = genruntime.ClonePointerToString(link.Name)
@@ -801,9 +720,6 @@ func (link *WorkloadSpacesRuntimeLink_STATUS) AssignProperties_To_WorkloadSpaces
 		destination.SystemData = nil
 	}
 
-	// Tags
-	destination.Tags = genruntime.CloneMapOfStringToString(link.Tags)
-
 	// Type
 	destination.Type = genruntime.ClonePointerToString(link.Type)
 
@@ -820,7 +736,7 @@ func (link *WorkloadSpacesRuntimeLink_STATUS) AssignProperties_To_WorkloadSpaces
 
 // Properties of a relationship between runtime bindings.
 type RuntimeLinkProperties struct {
-	// CapacityProfile: The mutable capacity policy for the runtime composition.
+	// CapacityProfile: Accepted capacity intent only.
 	CapacityProfile *CapacityProfile `json:"capacityProfile,omitempty"`
 
 	// ExecutionBindingResourceReference: The optional sibling runtime binding that provides execution.
@@ -832,6 +748,10 @@ type RuntimeLinkProperties struct {
 	// +kubebuilder:validation:Required
 	// OrchestratorBindingResourceReference: The sibling runtime binding that provides orchestration.
 	OrchestratorBindingResourceReference *genruntime.ResourceReference `armReference:"OrchestratorBindingResourceId" json:"orchestratorBindingResourceReference,omitempty"`
+
+	// SubnetResourceReference: The dedicated managed virtual node pool subnet in the bindings' shared virtual network.
+	// Required for customer networks; otherwise uses the space-owned subnet. Immutable after creation.
+	SubnetResourceReference *genruntime.ResourceReference `armReference:"SubnetResourceId" json:"subnetResourceReference,omitempty"`
 }
 
 var _ genruntime.ARMTransformer = &RuntimeLinkProperties{}
@@ -882,6 +802,16 @@ func (properties *RuntimeLinkProperties) ConvertToARM(resolved genruntime.Conver
 		orchestratorBindingResourceReference := orchestratorBindingResourceReferenceARMID
 		result.OrchestratorBindingResourceId = &orchestratorBindingResourceReference
 	}
+
+	// Set property "SubnetResourceId":
+	if properties.SubnetResourceReference != nil {
+		subnetResourceReferenceARMID, err := resolved.ResolvedReferences.Lookup(*properties.SubnetResourceReference)
+		if err != nil {
+			return nil, err
+		}
+		subnetResourceReference := subnetResourceReferenceARMID
+		result.SubnetResourceId = &subnetResourceReference
+	}
 	return result, nil
 }
 
@@ -922,6 +852,8 @@ func (properties *RuntimeLinkProperties) PopulateFromARM(owner genruntime.Arbitr
 	}
 
 	// no assignment for property "OrchestratorBindingResourceReference"
+
+	// no assignment for property "SubnetResourceReference"
 
 	// No error
 	return nil
@@ -968,6 +900,14 @@ func (properties *RuntimeLinkProperties) AssignProperties_From_RuntimeLinkProper
 		properties.OrchestratorBindingResourceReference = &orchestratorBindingResourceReference
 	} else {
 		properties.OrchestratorBindingResourceReference = nil
+	}
+
+	// SubnetResourceReference
+	if source.SubnetResourceReference != nil {
+		subnetResourceReference := source.SubnetResourceReference.Copy()
+		properties.SubnetResourceReference = &subnetResourceReference
+	} else {
+		properties.SubnetResourceReference = nil
 	}
 
 	// No error
@@ -1017,6 +957,14 @@ func (properties *RuntimeLinkProperties) AssignProperties_To_RuntimeLinkProperti
 		destination.OrchestratorBindingResourceReference = &orchestratorBindingResourceReference
 	} else {
 		destination.OrchestratorBindingResourceReference = nil
+	}
+
+	// SubnetResourceReference
+	if properties.SubnetResourceReference != nil {
+		subnetResourceReference := properties.SubnetResourceReference.Copy()
+		destination.SubnetResourceReference = &subnetResourceReference
+	} else {
+		destination.SubnetResourceReference = nil
 	}
 
 	// Update the property bag
@@ -1073,13 +1021,21 @@ func (properties *RuntimeLinkProperties) Initialize_From_RuntimeLinkProperties_S
 		properties.OrchestratorBindingResourceReference = nil
 	}
 
+	// SubnetResourceReference
+	if source.SubnetResourceId != nil {
+		subnetResourceReference := genruntime.CreateResourceReferenceFromARMID(*source.SubnetResourceId)
+		properties.SubnetResourceReference = &subnetResourceReference
+	} else {
+		properties.SubnetResourceReference = nil
+	}
+
 	// No error
 	return nil
 }
 
 // Properties of a relationship between runtime bindings.
 type RuntimeLinkProperties_STATUS struct {
-	// CapacityProfile: The mutable capacity policy for the runtime composition.
+	// CapacityProfile: Accepted capacity intent only.
 	CapacityProfile *CapacityProfile_STATUS `json:"capacityProfile,omitempty"`
 
 	// ExecutionBindingResourceId: The optional sibling runtime binding that provides execution.
@@ -1087,6 +1043,9 @@ type RuntimeLinkProperties_STATUS struct {
 
 	// IntegrationProfile: The provider integration identity configuration.
 	IntegrationProfile *RuntimeLinkIntegrationProfile_STATUS `json:"integrationProfile,omitempty"`
+
+	// Message: Actionable detail when the link is not ready.
+	Message *string `json:"message,omitempty"`
 
 	// OrchestratorBindingResourceId: The sibling runtime binding that provides orchestration.
 	OrchestratorBindingResourceId *string `json:"orchestratorBindingResourceId,omitempty"`
@@ -1096,6 +1055,13 @@ type RuntimeLinkProperties_STATUS struct {
 
 	// ProvisioningState: The provisioning state of the runtime link.
 	ProvisioningState *ProvisioningState_STATUS `json:"provisioningState,omitempty"`
+
+	// State: Runtime-link readiness, independent of provisioning success.
+	State *RuntimeState_STATUS `json:"state,omitempty"`
+
+	// SubnetResourceId: The dedicated managed virtual node pool subnet in the bindings' shared virtual network. Required for
+	// customer networks; otherwise uses the space-owned subnet. Immutable after creation.
+	SubnetResourceId *string `json:"subnetResourceId,omitempty"`
 }
 
 var _ genruntime.FromARMConverter = &RuntimeLinkProperties_STATUS{}
@@ -1140,6 +1106,12 @@ func (properties *RuntimeLinkProperties_STATUS) PopulateFromARM(owner genruntime
 		properties.IntegrationProfile = &integrationProfile
 	}
 
+	// Set property "Message":
+	if typedInput.Message != nil {
+		message := *typedInput.Message
+		properties.Message = &message
+	}
+
 	// Set property "OrchestratorBindingResourceId":
 	if typedInput.OrchestratorBindingResourceId != nil {
 		orchestratorBindingResourceId := *typedInput.OrchestratorBindingResourceId
@@ -1158,6 +1130,20 @@ func (properties *RuntimeLinkProperties_STATUS) PopulateFromARM(owner genruntime
 		temp = string(*typedInput.ProvisioningState)
 		provisioningState := ProvisioningState_STATUS(temp)
 		properties.ProvisioningState = &provisioningState
+	}
+
+	// Set property "State":
+	if typedInput.State != nil {
+		var temp string
+		temp = string(*typedInput.State)
+		state := RuntimeState_STATUS(temp)
+		properties.State = &state
+	}
+
+	// Set property "SubnetResourceId":
+	if typedInput.SubnetResourceId != nil {
+		subnetResourceId := *typedInput.SubnetResourceId
+		properties.SubnetResourceId = &subnetResourceId
 	}
 
 	// No error
@@ -1194,6 +1180,9 @@ func (properties *RuntimeLinkProperties_STATUS) AssignProperties_From_RuntimeLin
 		properties.IntegrationProfile = nil
 	}
 
+	// Message
+	properties.Message = genruntime.ClonePointerToString(source.Message)
+
 	// OrchestratorBindingResourceId
 	properties.OrchestratorBindingResourceId = genruntime.ClonePointerToString(source.OrchestratorBindingResourceId)
 
@@ -1208,6 +1197,18 @@ func (properties *RuntimeLinkProperties_STATUS) AssignProperties_From_RuntimeLin
 	} else {
 		properties.ProvisioningState = nil
 	}
+
+	// State
+	if source.State != nil {
+		state := *source.State
+		stateTemp := genruntime.ToEnum(state, runtimeState_STATUS_Values)
+		properties.State = &stateTemp
+	} else {
+		properties.State = nil
+	}
+
+	// SubnetResourceId
+	properties.SubnetResourceId = genruntime.ClonePointerToString(source.SubnetResourceId)
 
 	// No error
 	return nil
@@ -1245,6 +1246,9 @@ func (properties *RuntimeLinkProperties_STATUS) AssignProperties_To_RuntimeLinkP
 		destination.IntegrationProfile = nil
 	}
 
+	// Message
+	destination.Message = genruntime.ClonePointerToString(properties.Message)
+
 	// OrchestratorBindingResourceId
 	destination.OrchestratorBindingResourceId = genruntime.ClonePointerToString(properties.OrchestratorBindingResourceId)
 
@@ -1258,6 +1262,17 @@ func (properties *RuntimeLinkProperties_STATUS) AssignProperties_To_RuntimeLinkP
 	} else {
 		destination.ProvisioningState = nil
 	}
+
+	// State
+	if properties.State != nil {
+		state := string(*properties.State)
+		destination.State = &state
+	} else {
+		destination.State = nil
+	}
+
+	// SubnetResourceId
+	destination.SubnetResourceId = genruntime.ClonePointerToString(properties.SubnetResourceId)
 
 	// Update the property bag
 	if len(propertyBag) > 0 {
@@ -1708,6 +1723,24 @@ func (profile *RuntimeLinkIntegrationProfile_STATUS) AssignProperties_To_Runtime
 
 	// No error
 	return nil
+}
+
+// The readiness of a runtime binding or link, separate from provisioning state.
+type RuntimeState_STATUS string
+
+const (
+	RuntimeState_STATUS_Failed       = RuntimeState_STATUS("Failed")
+	RuntimeState_STATUS_Pending      = RuntimeState_STATUS("Pending")
+	RuntimeState_STATUS_Provisioning = RuntimeState_STATUS("Provisioning")
+	RuntimeState_STATUS_Ready        = RuntimeState_STATUS("Ready")
+)
+
+// Mapping from string to RuntimeState_STATUS
+var runtimeState_STATUS_Values = map[string]RuntimeState_STATUS{
+	"failed":       RuntimeState_STATUS_Failed,
+	"pending":      RuntimeState_STATUS_Pending,
+	"provisioning": RuntimeState_STATUS_Provisioning,
+	"ready":        RuntimeState_STATUS_Ready,
 }
 
 func init() {

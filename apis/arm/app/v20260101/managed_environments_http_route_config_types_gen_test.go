@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/app/v20260101/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_CustomDomain_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of CustomDomain can be assigned to storage and back losslessly
 func Test_CustomDomain_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,44 +22,34 @@ func Test_CustomDomain_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from CustomDomain to CustomDomain via AssignProperties_To_CustomDomain & AssignProperties_From_CustomDomain returns original",
-		prop.ForAll(RunPropertyAssignmentTestForCustomDomain, CustomDomainGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := CustomDomainGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForCustomDomain tests if a specific instance of CustomDomain can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForCustomDomain(subject CustomDomain) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.CustomDomain
+		err := copied.AssignProperties_To_CustomDomain(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.CustomDomain
-	err := copied.AssignProperties_To_CustomDomain(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual CustomDomain
+		err = actual.AssignProperties_From_CustomDomain(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual CustomDomain
-	err = actual.AssignProperties_From_CustomDomain(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_CustomDomain_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -72,29 +59,23 @@ func Test_CustomDomain_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of CustomDomain via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForCustomDomain, CustomDomainGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForCustomDomain)
 }
 
 // RunJSONSerializationTestForCustomDomain runs a test to see if a specific instance of CustomDomain round trips to JSON and back losslessly
-func RunJSONSerializationTestForCustomDomain(subject CustomDomain) string {
+func RunJSONSerializationTestForCustomDomain(t *rapid.T) {
+	subject := CustomDomainGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual CustomDomain
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -103,34 +84,33 @@ func RunJSONSerializationTestForCustomDomain(subject CustomDomain) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of CustomDomain instances for property testing - lazily instantiated by CustomDomainGenerator()
-var customDomainGenerator gopter.Gen
+var customDomainGenerator *rapid.Generator[CustomDomain]
 
 // CustomDomainGenerator returns a generator of CustomDomain instances for property testing.
-func CustomDomainGenerator() gopter.Gen {
+func CustomDomainGenerator() *rapid.Generator[CustomDomain] {
 	if customDomainGenerator != nil {
 		return customDomainGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForCustomDomain(generators)
-	customDomainGenerator = gen.Struct(reflect.TypeOf(CustomDomain{}), generators)
+	bindingType := rapid.Ptr(rapid.SampledFrom([]BindingType{BindingType_Auto, BindingType_Disabled, BindingType_SniEnabled}), true)
+	name := rapid.Ptr(rapid.String(), true)
+
+	customDomainGenerator = rapid.Custom(func(t *rapid.T) CustomDomain {
+		var result CustomDomain
+		result.BindingType = bindingType.Draw(t, "BindingType")
+		result.Name = name.Draw(t, "Name")
+		return result
+	})
 
 	return customDomainGenerator
 }
 
-// AddIndependentPropertyGeneratorsForCustomDomain is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForCustomDomain(gens map[string]gopter.Gen) {
-	gens["BindingType"] = gen.PtrOf(gen.OneConstOf(BindingType_Auto, BindingType_Disabled, BindingType_SniEnabled))
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_CustomDomain_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of CustomDomain_STATUS can be assigned to storage and back losslessly
 func Test_CustomDomain_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -138,44 +118,34 @@ func Test_CustomDomain_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from CustomDomain_STATUS to CustomDomain_STATUS via AssignProperties_To_CustomDomain_STATUS & AssignProperties_From_CustomDomain_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForCustomDomain_STATUS, CustomDomain_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := CustomDomain_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForCustomDomain_STATUS tests if a specific instance of CustomDomain_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForCustomDomain_STATUS(subject CustomDomain_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.CustomDomain_STATUS
+		err := copied.AssignProperties_To_CustomDomain_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.CustomDomain_STATUS
-	err := copied.AssignProperties_To_CustomDomain_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual CustomDomain_STATUS
+		err = actual.AssignProperties_From_CustomDomain_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual CustomDomain_STATUS
-	err = actual.AssignProperties_From_CustomDomain_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_CustomDomain_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -185,29 +155,23 @@ func Test_CustomDomain_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of CustomDomain_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForCustomDomain_STATUS, CustomDomain_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForCustomDomain_STATUS)
 }
 
 // RunJSONSerializationTestForCustomDomain_STATUS runs a test to see if a specific instance of CustomDomain_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForCustomDomain_STATUS(subject CustomDomain_STATUS) string {
+func RunJSONSerializationTestForCustomDomain_STATUS(t *rapid.T) {
+	subject := CustomDomain_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual CustomDomain_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -216,36 +180,35 @@ func RunJSONSerializationTestForCustomDomain_STATUS(subject CustomDomain_STATUS)
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of CustomDomain_STATUS instances for property testing - lazily instantiated by
 // CustomDomain_STATUSGenerator()
-var customDomain_STATUSGenerator gopter.Gen
+var customDomain_STATUSGenerator *rapid.Generator[CustomDomain_STATUS]
 
 // CustomDomain_STATUSGenerator returns a generator of CustomDomain_STATUS instances for property testing.
-func CustomDomain_STATUSGenerator() gopter.Gen {
+func CustomDomain_STATUSGenerator() *rapid.Generator[CustomDomain_STATUS] {
 	if customDomain_STATUSGenerator != nil {
 		return customDomain_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForCustomDomain_STATUS(generators)
-	customDomain_STATUSGenerator = gen.Struct(reflect.TypeOf(CustomDomain_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	bindingType := rapid.Ptr(rapid.SampledFrom([]BindingType_STATUS{BindingType_STATUS_Auto, BindingType_STATUS_Disabled, BindingType_STATUS_SniEnabled}), true)
+
+	customDomain_STATUSGenerator = rapid.Custom(func(t *rapid.T) CustomDomain_STATUS {
+		var result CustomDomain_STATUS
+		result.BindingType = bindingType.Draw(t, "BindingType")
+		result.CertificateId = ptrString.Draw(t, "CertificateId")
+		result.Name = ptrString.Draw(t, "Name")
+		return result
+	})
 
 	return customDomain_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForCustomDomain_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForCustomDomain_STATUS(gens map[string]gopter.Gen) {
-	gens["BindingType"] = gen.PtrOf(gen.OneConstOf(BindingType_STATUS_Auto, BindingType_STATUS_Disabled, BindingType_STATUS_SniEnabled))
-	gens["CertificateId"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_HttpRoute_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of HttpRoute can be assigned to storage and back losslessly
 func Test_HttpRoute_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -253,44 +216,34 @@ func Test_HttpRoute_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from HttpRoute to HttpRoute via AssignProperties_To_HttpRoute & AssignProperties_From_HttpRoute returns original",
-		prop.ForAll(RunPropertyAssignmentTestForHttpRoute, HttpRouteGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := HttpRouteGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForHttpRoute tests if a specific instance of HttpRoute can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForHttpRoute(subject HttpRoute) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.HttpRoute
+		err := copied.AssignProperties_To_HttpRoute(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.HttpRoute
-	err := copied.AssignProperties_To_HttpRoute(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual HttpRoute
+		err = actual.AssignProperties_From_HttpRoute(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual HttpRoute
-	err = actual.AssignProperties_From_HttpRoute(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_HttpRoute_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -300,29 +253,23 @@ func Test_HttpRoute_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of HttpRoute via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForHttpRoute, HttpRouteGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForHttpRoute)
 }
 
 // RunJSONSerializationTestForHttpRoute runs a test to see if a specific instance of HttpRoute round trips to JSON and back losslessly
-func RunJSONSerializationTestForHttpRoute(subject HttpRoute) string {
+func RunJSONSerializationTestForHttpRoute(t *rapid.T) {
+	subject := HttpRouteGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual HttpRoute
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -331,34 +278,33 @@ func RunJSONSerializationTestForHttpRoute(subject HttpRoute) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of HttpRoute instances for property testing - lazily instantiated by HttpRouteGenerator()
-var httpRouteGenerator gopter.Gen
+var httpRouteGenerator *rapid.Generator[HttpRoute]
 
 // HttpRouteGenerator returns a generator of HttpRoute instances for property testing.
-func HttpRouteGenerator() gopter.Gen {
+func HttpRouteGenerator() *rapid.Generator[HttpRoute] {
 	if httpRouteGenerator != nil {
 		return httpRouteGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForHttpRoute(generators)
-	httpRouteGenerator = gen.Struct(reflect.TypeOf(HttpRoute{}), generators)
+	action := rapid.Ptr(HttpRouteActionGenerator(), true)
+	match := rapid.Ptr(HttpRouteMatchGenerator(), true)
+
+	httpRouteGenerator = rapid.Custom(func(t *rapid.T) HttpRoute {
+		var result HttpRoute
+		result.Action = action.Draw(t, "Action")
+		result.Match = match.Draw(t, "Match")
+		return result
+	})
 
 	return httpRouteGenerator
 }
 
-// AddRelatedPropertyGeneratorsForHttpRoute is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForHttpRoute(gens map[string]gopter.Gen) {
-	gens["Action"] = gen.PtrOf(HttpRouteActionGenerator())
-	gens["Match"] = gen.PtrOf(HttpRouteMatchGenerator())
-}
-
+// Test_HttpRouteAction_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of HttpRouteAction can be assigned to storage and back losslessly
 func Test_HttpRouteAction_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -366,44 +312,34 @@ func Test_HttpRouteAction_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from HttpRouteAction to HttpRouteAction via AssignProperties_To_HttpRouteAction & AssignProperties_From_HttpRouteAction returns original",
-		prop.ForAll(RunPropertyAssignmentTestForHttpRouteAction, HttpRouteActionGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := HttpRouteActionGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForHttpRouteAction tests if a specific instance of HttpRouteAction can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForHttpRouteAction(subject HttpRouteAction) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.HttpRouteAction
+		err := copied.AssignProperties_To_HttpRouteAction(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.HttpRouteAction
-	err := copied.AssignProperties_To_HttpRouteAction(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual HttpRouteAction
+		err = actual.AssignProperties_From_HttpRouteAction(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual HttpRouteAction
-	err = actual.AssignProperties_From_HttpRouteAction(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_HttpRouteAction_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -413,29 +349,23 @@ func Test_HttpRouteAction_WhenSerializedToJson_DeserializesAsEqual(t *testing.T)
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of HttpRouteAction via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForHttpRouteAction, HttpRouteActionGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForHttpRouteAction)
 }
 
 // RunJSONSerializationTestForHttpRouteAction runs a test to see if a specific instance of HttpRouteAction round trips to JSON and back losslessly
-func RunJSONSerializationTestForHttpRouteAction(subject HttpRouteAction) string {
+func RunJSONSerializationTestForHttpRouteAction(t *rapid.T) {
+	subject := HttpRouteActionGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual HttpRouteAction
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -444,33 +374,31 @@ func RunJSONSerializationTestForHttpRouteAction(subject HttpRouteAction) string 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of HttpRouteAction instances for property testing - lazily instantiated by HttpRouteActionGenerator()
-var httpRouteActionGenerator gopter.Gen
+var httpRouteActionGenerator *rapid.Generator[HttpRouteAction]
 
 // HttpRouteActionGenerator returns a generator of HttpRouteAction instances for property testing.
-func HttpRouteActionGenerator() gopter.Gen {
+func HttpRouteActionGenerator() *rapid.Generator[HttpRouteAction] {
 	if httpRouteActionGenerator != nil {
 		return httpRouteActionGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHttpRouteAction(generators)
-	httpRouteActionGenerator = gen.Struct(reflect.TypeOf(HttpRouteAction{}), generators)
+	prefixRewrite := rapid.Ptr(rapid.String(), true)
+
+	httpRouteActionGenerator = rapid.Custom(func(t *rapid.T) HttpRouteAction {
+		var result HttpRouteAction
+		result.PrefixRewrite = prefixRewrite.Draw(t, "PrefixRewrite")
+		return result
+	})
 
 	return httpRouteActionGenerator
 }
 
-// AddIndependentPropertyGeneratorsForHttpRouteAction is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForHttpRouteAction(gens map[string]gopter.Gen) {
-	gens["PrefixRewrite"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_HttpRouteAction_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of HttpRouteAction_STATUS can be assigned to storage and back losslessly
 func Test_HttpRouteAction_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -478,44 +406,34 @@ func Test_HttpRouteAction_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from HttpRouteAction_STATUS to HttpRouteAction_STATUS via AssignProperties_To_HttpRouteAction_STATUS & AssignProperties_From_HttpRouteAction_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForHttpRouteAction_STATUS, HttpRouteAction_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := HttpRouteAction_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForHttpRouteAction_STATUS tests if a specific instance of HttpRouteAction_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForHttpRouteAction_STATUS(subject HttpRouteAction_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.HttpRouteAction_STATUS
+		err := copied.AssignProperties_To_HttpRouteAction_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.HttpRouteAction_STATUS
-	err := copied.AssignProperties_To_HttpRouteAction_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual HttpRouteAction_STATUS
+		err = actual.AssignProperties_From_HttpRouteAction_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual HttpRouteAction_STATUS
-	err = actual.AssignProperties_From_HttpRouteAction_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_HttpRouteAction_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -525,29 +443,23 @@ func Test_HttpRouteAction_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of HttpRouteAction_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForHttpRouteAction_STATUS, HttpRouteAction_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForHttpRouteAction_STATUS)
 }
 
 // RunJSONSerializationTestForHttpRouteAction_STATUS runs a test to see if a specific instance of HttpRouteAction_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForHttpRouteAction_STATUS(subject HttpRouteAction_STATUS) string {
+func RunJSONSerializationTestForHttpRouteAction_STATUS(t *rapid.T) {
+	subject := HttpRouteAction_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual HttpRouteAction_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -556,34 +468,32 @@ func RunJSONSerializationTestForHttpRouteAction_STATUS(subject HttpRouteAction_S
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of HttpRouteAction_STATUS instances for property testing - lazily instantiated by
 // HttpRouteAction_STATUSGenerator()
-var httpRouteAction_STATUSGenerator gopter.Gen
+var httpRouteAction_STATUSGenerator *rapid.Generator[HttpRouteAction_STATUS]
 
 // HttpRouteAction_STATUSGenerator returns a generator of HttpRouteAction_STATUS instances for property testing.
-func HttpRouteAction_STATUSGenerator() gopter.Gen {
+func HttpRouteAction_STATUSGenerator() *rapid.Generator[HttpRouteAction_STATUS] {
 	if httpRouteAction_STATUSGenerator != nil {
 		return httpRouteAction_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHttpRouteAction_STATUS(generators)
-	httpRouteAction_STATUSGenerator = gen.Struct(reflect.TypeOf(HttpRouteAction_STATUS{}), generators)
+	prefixRewrite := rapid.Ptr(rapid.String(), true)
+
+	httpRouteAction_STATUSGenerator = rapid.Custom(func(t *rapid.T) HttpRouteAction_STATUS {
+		var result HttpRouteAction_STATUS
+		result.PrefixRewrite = prefixRewrite.Draw(t, "PrefixRewrite")
+		return result
+	})
 
 	return httpRouteAction_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForHttpRouteAction_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForHttpRouteAction_STATUS(gens map[string]gopter.Gen) {
-	gens["PrefixRewrite"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_HttpRouteConfigProperties_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of HttpRouteConfigProperties can be assigned to storage and back losslessly
 func Test_HttpRouteConfigProperties_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -591,44 +501,34 @@ func Test_HttpRouteConfigProperties_WhenPropertiesConverted_RoundTripsWithoutLos
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from HttpRouteConfigProperties to HttpRouteConfigProperties via AssignProperties_To_HttpRouteConfigProperties & AssignProperties_From_HttpRouteConfigProperties returns original",
-		prop.ForAll(RunPropertyAssignmentTestForHttpRouteConfigProperties, HttpRouteConfigPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := HttpRouteConfigPropertiesGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForHttpRouteConfigProperties tests if a specific instance of HttpRouteConfigProperties can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForHttpRouteConfigProperties(subject HttpRouteConfigProperties) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.HttpRouteConfigProperties
+		err := copied.AssignProperties_To_HttpRouteConfigProperties(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.HttpRouteConfigProperties
-	err := copied.AssignProperties_To_HttpRouteConfigProperties(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual HttpRouteConfigProperties
+		err = actual.AssignProperties_From_HttpRouteConfigProperties(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual HttpRouteConfigProperties
-	err = actual.AssignProperties_From_HttpRouteConfigProperties(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_HttpRouteConfigProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -638,29 +538,23 @@ func Test_HttpRouteConfigProperties_WhenSerializedToJson_DeserializesAsEqual(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of HttpRouteConfigProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForHttpRouteConfigProperties, HttpRouteConfigPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForHttpRouteConfigProperties)
 }
 
 // RunJSONSerializationTestForHttpRouteConfigProperties runs a test to see if a specific instance of HttpRouteConfigProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForHttpRouteConfigProperties(subject HttpRouteConfigProperties) string {
+func RunJSONSerializationTestForHttpRouteConfigProperties(t *rapid.T) {
+	subject := HttpRouteConfigPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual HttpRouteConfigProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -669,35 +563,34 @@ func RunJSONSerializationTestForHttpRouteConfigProperties(subject HttpRouteConfi
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of HttpRouteConfigProperties instances for property testing - lazily instantiated by
 // HttpRouteConfigPropertiesGenerator()
-var httpRouteConfigPropertiesGenerator gopter.Gen
+var httpRouteConfigPropertiesGenerator *rapid.Generator[HttpRouteConfigProperties]
 
 // HttpRouteConfigPropertiesGenerator returns a generator of HttpRouteConfigProperties instances for property testing.
-func HttpRouteConfigPropertiesGenerator() gopter.Gen {
+func HttpRouteConfigPropertiesGenerator() *rapid.Generator[HttpRouteConfigProperties] {
 	if httpRouteConfigPropertiesGenerator != nil {
 		return httpRouteConfigPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForHttpRouteConfigProperties(generators)
-	httpRouteConfigPropertiesGenerator = gen.Struct(reflect.TypeOf(HttpRouteConfigProperties{}), generators)
+	customDomains := rapid.SliceOf(CustomDomainGenerator())
+	rules := rapid.SliceOf(HttpRouteRuleGenerator())
+
+	httpRouteConfigPropertiesGenerator = rapid.Custom(func(t *rapid.T) HttpRouteConfigProperties {
+		var result HttpRouteConfigProperties
+		result.CustomDomains = customDomains.Draw(t, "CustomDomains")
+		result.Rules = rules.Draw(t, "Rules")
+		return result
+	})
 
 	return httpRouteConfigPropertiesGenerator
 }
 
-// AddRelatedPropertyGeneratorsForHttpRouteConfigProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForHttpRouteConfigProperties(gens map[string]gopter.Gen) {
-	gens["CustomDomains"] = gen.SliceOf(CustomDomainGenerator())
-	gens["Rules"] = gen.SliceOf(HttpRouteRuleGenerator())
-}
-
+// Test_HttpRouteConfigProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of HttpRouteConfigProperties_STATUS can be assigned to storage and back losslessly
 func Test_HttpRouteConfigProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -705,44 +598,34 @@ func Test_HttpRouteConfigProperties_STATUS_WhenPropertiesConverted_RoundTripsWit
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from HttpRouteConfigProperties_STATUS to HttpRouteConfigProperties_STATUS via AssignProperties_To_HttpRouteConfigProperties_STATUS & AssignProperties_From_HttpRouteConfigProperties_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForHttpRouteConfigProperties_STATUS, HttpRouteConfigProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := HttpRouteConfigProperties_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForHttpRouteConfigProperties_STATUS tests if a specific instance of HttpRouteConfigProperties_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForHttpRouteConfigProperties_STATUS(subject HttpRouteConfigProperties_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.HttpRouteConfigProperties_STATUS
+		err := copied.AssignProperties_To_HttpRouteConfigProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.HttpRouteConfigProperties_STATUS
-	err := copied.AssignProperties_To_HttpRouteConfigProperties_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual HttpRouteConfigProperties_STATUS
+		err = actual.AssignProperties_From_HttpRouteConfigProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual HttpRouteConfigProperties_STATUS
-	err = actual.AssignProperties_From_HttpRouteConfigProperties_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_HttpRouteConfigProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -752,29 +635,23 @@ func Test_HttpRouteConfigProperties_STATUS_WhenSerializedToJson_DeserializesAsEq
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of HttpRouteConfigProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForHttpRouteConfigProperties_STATUS, HttpRouteConfigProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForHttpRouteConfigProperties_STATUS)
 }
 
 // RunJSONSerializationTestForHttpRouteConfigProperties_STATUS runs a test to see if a specific instance of HttpRouteConfigProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForHttpRouteConfigProperties_STATUS(subject HttpRouteConfigProperties_STATUS) string {
+func RunJSONSerializationTestForHttpRouteConfigProperties_STATUS(t *rapid.T) {
+	subject := HttpRouteConfigProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual HttpRouteConfigProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -783,58 +660,40 @@ func RunJSONSerializationTestForHttpRouteConfigProperties_STATUS(subject HttpRou
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of HttpRouteConfigProperties_STATUS instances for property testing - lazily instantiated by
 // HttpRouteConfigProperties_STATUSGenerator()
-var httpRouteConfigProperties_STATUSGenerator gopter.Gen
+var httpRouteConfigProperties_STATUSGenerator *rapid.Generator[HttpRouteConfigProperties_STATUS]
 
 // HttpRouteConfigProperties_STATUSGenerator returns a generator of HttpRouteConfigProperties_STATUS instances for property testing.
-// We first initialize httpRouteConfigProperties_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func HttpRouteConfigProperties_STATUSGenerator() gopter.Gen {
+func HttpRouteConfigProperties_STATUSGenerator() *rapid.Generator[HttpRouteConfigProperties_STATUS] {
 	if httpRouteConfigProperties_STATUSGenerator != nil {
 		return httpRouteConfigProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHttpRouteConfigProperties_STATUS(generators)
-	httpRouteConfigProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(HttpRouteConfigProperties_STATUS{}), generators)
+	customDomains := rapid.SliceOf(CustomDomain_STATUSGenerator())
+	fqdn := rapid.Ptr(rapid.String(), true)
+	provisioningErrors := rapid.SliceOf(HttpRouteProvisioningErrors_STATUSGenerator())
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]HttpRouteProvisioningState_STATUS{HttpRouteProvisioningState_STATUS_Canceled, HttpRouteProvisioningState_STATUS_Deleting, HttpRouteProvisioningState_STATUS_Failed, HttpRouteProvisioningState_STATUS_Pending, HttpRouteProvisioningState_STATUS_Succeeded, HttpRouteProvisioningState_STATUS_Updating, HttpRouteProvisioningState_STATUS_Waiting}), true)
+	rules := rapid.SliceOf(HttpRouteRule_STATUSGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHttpRouteConfigProperties_STATUS(generators)
-	AddRelatedPropertyGeneratorsForHttpRouteConfigProperties_STATUS(generators)
-	httpRouteConfigProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(HttpRouteConfigProperties_STATUS{}), generators)
+	httpRouteConfigProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) HttpRouteConfigProperties_STATUS {
+		var result HttpRouteConfigProperties_STATUS
+		result.CustomDomains = customDomains.Draw(t, "CustomDomains")
+		result.Fqdn = fqdn.Draw(t, "Fqdn")
+		result.ProvisioningErrors = provisioningErrors.Draw(t, "ProvisioningErrors")
+		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
+		result.Rules = rules.Draw(t, "Rules")
+		return result
+	})
 
 	return httpRouteConfigProperties_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForHttpRouteConfigProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForHttpRouteConfigProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["Fqdn"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		HttpRouteProvisioningState_STATUS_Canceled,
-		HttpRouteProvisioningState_STATUS_Deleting,
-		HttpRouteProvisioningState_STATUS_Failed,
-		HttpRouteProvisioningState_STATUS_Pending,
-		HttpRouteProvisioningState_STATUS_Succeeded,
-		HttpRouteProvisioningState_STATUS_Updating,
-		HttpRouteProvisioningState_STATUS_Waiting))
-}
-
-// AddRelatedPropertyGeneratorsForHttpRouteConfigProperties_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForHttpRouteConfigProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["CustomDomains"] = gen.SliceOf(CustomDomain_STATUSGenerator())
-	gens["ProvisioningErrors"] = gen.SliceOf(HttpRouteProvisioningErrors_STATUSGenerator())
-	gens["Rules"] = gen.SliceOf(HttpRouteRule_STATUSGenerator())
-}
-
+// Test_HttpRouteMatch_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of HttpRouteMatch can be assigned to storage and back losslessly
 func Test_HttpRouteMatch_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -842,44 +701,34 @@ func Test_HttpRouteMatch_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from HttpRouteMatch to HttpRouteMatch via AssignProperties_To_HttpRouteMatch & AssignProperties_From_HttpRouteMatch returns original",
-		prop.ForAll(RunPropertyAssignmentTestForHttpRouteMatch, HttpRouteMatchGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := HttpRouteMatchGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForHttpRouteMatch tests if a specific instance of HttpRouteMatch can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForHttpRouteMatch(subject HttpRouteMatch) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.HttpRouteMatch
+		err := copied.AssignProperties_To_HttpRouteMatch(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.HttpRouteMatch
-	err := copied.AssignProperties_To_HttpRouteMatch(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual HttpRouteMatch
+		err = actual.AssignProperties_From_HttpRouteMatch(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual HttpRouteMatch
-	err = actual.AssignProperties_From_HttpRouteMatch(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_HttpRouteMatch_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -889,29 +738,23 @@ func Test_HttpRouteMatch_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of HttpRouteMatch via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForHttpRouteMatch, HttpRouteMatchGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForHttpRouteMatch)
 }
 
 // RunJSONSerializationTestForHttpRouteMatch runs a test to see if a specific instance of HttpRouteMatch round trips to JSON and back losslessly
-func RunJSONSerializationTestForHttpRouteMatch(subject HttpRouteMatch) string {
+func RunJSONSerializationTestForHttpRouteMatch(t *rapid.T) {
+	subject := HttpRouteMatchGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual HttpRouteMatch
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -920,36 +763,35 @@ func RunJSONSerializationTestForHttpRouteMatch(subject HttpRouteMatch) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of HttpRouteMatch instances for property testing - lazily instantiated by HttpRouteMatchGenerator()
-var httpRouteMatchGenerator gopter.Gen
+var httpRouteMatchGenerator *rapid.Generator[HttpRouteMatch]
 
 // HttpRouteMatchGenerator returns a generator of HttpRouteMatch instances for property testing.
-func HttpRouteMatchGenerator() gopter.Gen {
+func HttpRouteMatchGenerator() *rapid.Generator[HttpRouteMatch] {
 	if httpRouteMatchGenerator != nil {
 		return httpRouteMatchGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHttpRouteMatch(generators)
-	httpRouteMatchGenerator = gen.Struct(reflect.TypeOf(HttpRouteMatch{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	caseSensitive := rapid.Ptr(rapid.Bool(), true)
+
+	httpRouteMatchGenerator = rapid.Custom(func(t *rapid.T) HttpRouteMatch {
+		var result HttpRouteMatch
+		result.CaseSensitive = caseSensitive.Draw(t, "CaseSensitive")
+		result.Path = ptrString.Draw(t, "Path")
+		result.PathSeparatedPrefix = ptrString.Draw(t, "PathSeparatedPrefix")
+		result.Prefix = ptrString.Draw(t, "Prefix")
+		return result
+	})
 
 	return httpRouteMatchGenerator
 }
 
-// AddIndependentPropertyGeneratorsForHttpRouteMatch is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForHttpRouteMatch(gens map[string]gopter.Gen) {
-	gens["CaseSensitive"] = gen.PtrOf(gen.Bool())
-	gens["Path"] = gen.PtrOf(gen.AlphaString())
-	gens["PathSeparatedPrefix"] = gen.PtrOf(gen.AlphaString())
-	gens["Prefix"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_HttpRouteMatch_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of HttpRouteMatch_STATUS can be assigned to storage and back losslessly
 func Test_HttpRouteMatch_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -957,44 +799,34 @@ func Test_HttpRouteMatch_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from HttpRouteMatch_STATUS to HttpRouteMatch_STATUS via AssignProperties_To_HttpRouteMatch_STATUS & AssignProperties_From_HttpRouteMatch_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForHttpRouteMatch_STATUS, HttpRouteMatch_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := HttpRouteMatch_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForHttpRouteMatch_STATUS tests if a specific instance of HttpRouteMatch_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForHttpRouteMatch_STATUS(subject HttpRouteMatch_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.HttpRouteMatch_STATUS
+		err := copied.AssignProperties_To_HttpRouteMatch_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.HttpRouteMatch_STATUS
-	err := copied.AssignProperties_To_HttpRouteMatch_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual HttpRouteMatch_STATUS
+		err = actual.AssignProperties_From_HttpRouteMatch_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual HttpRouteMatch_STATUS
-	err = actual.AssignProperties_From_HttpRouteMatch_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_HttpRouteMatch_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1004,29 +836,23 @@ func Test_HttpRouteMatch_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of HttpRouteMatch_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForHttpRouteMatch_STATUS, HttpRouteMatch_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForHttpRouteMatch_STATUS)
 }
 
 // RunJSONSerializationTestForHttpRouteMatch_STATUS runs a test to see if a specific instance of HttpRouteMatch_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForHttpRouteMatch_STATUS(subject HttpRouteMatch_STATUS) string {
+func RunJSONSerializationTestForHttpRouteMatch_STATUS(t *rapid.T) {
+	subject := HttpRouteMatch_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual HttpRouteMatch_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1035,37 +861,36 @@ func RunJSONSerializationTestForHttpRouteMatch_STATUS(subject HttpRouteMatch_STA
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of HttpRouteMatch_STATUS instances for property testing - lazily instantiated by
 // HttpRouteMatch_STATUSGenerator()
-var httpRouteMatch_STATUSGenerator gopter.Gen
+var httpRouteMatch_STATUSGenerator *rapid.Generator[HttpRouteMatch_STATUS]
 
 // HttpRouteMatch_STATUSGenerator returns a generator of HttpRouteMatch_STATUS instances for property testing.
-func HttpRouteMatch_STATUSGenerator() gopter.Gen {
+func HttpRouteMatch_STATUSGenerator() *rapid.Generator[HttpRouteMatch_STATUS] {
 	if httpRouteMatch_STATUSGenerator != nil {
 		return httpRouteMatch_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHttpRouteMatch_STATUS(generators)
-	httpRouteMatch_STATUSGenerator = gen.Struct(reflect.TypeOf(HttpRouteMatch_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	caseSensitive := rapid.Ptr(rapid.Bool(), true)
+
+	httpRouteMatch_STATUSGenerator = rapid.Custom(func(t *rapid.T) HttpRouteMatch_STATUS {
+		var result HttpRouteMatch_STATUS
+		result.CaseSensitive = caseSensitive.Draw(t, "CaseSensitive")
+		result.Path = ptrString.Draw(t, "Path")
+		result.PathSeparatedPrefix = ptrString.Draw(t, "PathSeparatedPrefix")
+		result.Prefix = ptrString.Draw(t, "Prefix")
+		return result
+	})
 
 	return httpRouteMatch_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForHttpRouteMatch_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForHttpRouteMatch_STATUS(gens map[string]gopter.Gen) {
-	gens["CaseSensitive"] = gen.PtrOf(gen.Bool())
-	gens["Path"] = gen.PtrOf(gen.AlphaString())
-	gens["PathSeparatedPrefix"] = gen.PtrOf(gen.AlphaString())
-	gens["Prefix"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_HttpRouteProvisioningErrors_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of HttpRouteProvisioningErrors_STATUS can be assigned to storage and back losslessly
 func Test_HttpRouteProvisioningErrors_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1073,44 +898,34 @@ func Test_HttpRouteProvisioningErrors_STATUS_WhenPropertiesConverted_RoundTripsW
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from HttpRouteProvisioningErrors_STATUS to HttpRouteProvisioningErrors_STATUS via AssignProperties_To_HttpRouteProvisioningErrors_STATUS & AssignProperties_From_HttpRouteProvisioningErrors_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForHttpRouteProvisioningErrors_STATUS, HttpRouteProvisioningErrors_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := HttpRouteProvisioningErrors_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForHttpRouteProvisioningErrors_STATUS tests if a specific instance of HttpRouteProvisioningErrors_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForHttpRouteProvisioningErrors_STATUS(subject HttpRouteProvisioningErrors_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.HttpRouteProvisioningErrors_STATUS
+		err := copied.AssignProperties_To_HttpRouteProvisioningErrors_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.HttpRouteProvisioningErrors_STATUS
-	err := copied.AssignProperties_To_HttpRouteProvisioningErrors_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual HttpRouteProvisioningErrors_STATUS
+		err = actual.AssignProperties_From_HttpRouteProvisioningErrors_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual HttpRouteProvisioningErrors_STATUS
-	err = actual.AssignProperties_From_HttpRouteProvisioningErrors_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_HttpRouteProvisioningErrors_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1120,29 +935,23 @@ func Test_HttpRouteProvisioningErrors_STATUS_WhenSerializedToJson_DeserializesAs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of HttpRouteProvisioningErrors_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForHttpRouteProvisioningErrors_STATUS, HttpRouteProvisioningErrors_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForHttpRouteProvisioningErrors_STATUS)
 }
 
 // RunJSONSerializationTestForHttpRouteProvisioningErrors_STATUS runs a test to see if a specific instance of HttpRouteProvisioningErrors_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForHttpRouteProvisioningErrors_STATUS(subject HttpRouteProvisioningErrors_STATUS) string {
+func RunJSONSerializationTestForHttpRouteProvisioningErrors_STATUS(t *rapid.T) {
+	subject := HttpRouteProvisioningErrors_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual HttpRouteProvisioningErrors_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1151,35 +960,33 @@ func RunJSONSerializationTestForHttpRouteProvisioningErrors_STATUS(subject HttpR
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of HttpRouteProvisioningErrors_STATUS instances for property testing - lazily instantiated by
 // HttpRouteProvisioningErrors_STATUSGenerator()
-var httpRouteProvisioningErrors_STATUSGenerator gopter.Gen
+var httpRouteProvisioningErrors_STATUSGenerator *rapid.Generator[HttpRouteProvisioningErrors_STATUS]
 
 // HttpRouteProvisioningErrors_STATUSGenerator returns a generator of HttpRouteProvisioningErrors_STATUS instances for property testing.
-func HttpRouteProvisioningErrors_STATUSGenerator() gopter.Gen {
+func HttpRouteProvisioningErrors_STATUSGenerator() *rapid.Generator[HttpRouteProvisioningErrors_STATUS] {
 	if httpRouteProvisioningErrors_STATUSGenerator != nil {
 		return httpRouteProvisioningErrors_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHttpRouteProvisioningErrors_STATUS(generators)
-	httpRouteProvisioningErrors_STATUSGenerator = gen.Struct(reflect.TypeOf(HttpRouteProvisioningErrors_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	httpRouteProvisioningErrors_STATUSGenerator = rapid.Custom(func(t *rapid.T) HttpRouteProvisioningErrors_STATUS {
+		var result HttpRouteProvisioningErrors_STATUS
+		result.Message = ptrString.Draw(t, "Message")
+		result.Timestamp = ptrString.Draw(t, "Timestamp")
+		return result
+	})
 
 	return httpRouteProvisioningErrors_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForHttpRouteProvisioningErrors_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForHttpRouteProvisioningErrors_STATUS(gens map[string]gopter.Gen) {
-	gens["Message"] = gen.PtrOf(gen.AlphaString())
-	gens["Timestamp"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_HttpRouteRule_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of HttpRouteRule can be assigned to storage and back losslessly
 func Test_HttpRouteRule_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1187,44 +994,34 @@ func Test_HttpRouteRule_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from HttpRouteRule to HttpRouteRule via AssignProperties_To_HttpRouteRule & AssignProperties_From_HttpRouteRule returns original",
-		prop.ForAll(RunPropertyAssignmentTestForHttpRouteRule, HttpRouteRuleGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := HttpRouteRuleGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForHttpRouteRule tests if a specific instance of HttpRouteRule can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForHttpRouteRule(subject HttpRouteRule) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.HttpRouteRule
+		err := copied.AssignProperties_To_HttpRouteRule(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.HttpRouteRule
-	err := copied.AssignProperties_To_HttpRouteRule(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual HttpRouteRule
+		err = actual.AssignProperties_From_HttpRouteRule(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual HttpRouteRule
-	err = actual.AssignProperties_From_HttpRouteRule(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_HttpRouteRule_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1234,29 +1031,23 @@ func Test_HttpRouteRule_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of HttpRouteRule via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForHttpRouteRule, HttpRouteRuleGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForHttpRouteRule)
 }
 
 // RunJSONSerializationTestForHttpRouteRule runs a test to see if a specific instance of HttpRouteRule round trips to JSON and back losslessly
-func RunJSONSerializationTestForHttpRouteRule(subject HttpRouteRule) string {
+func RunJSONSerializationTestForHttpRouteRule(t *rapid.T) {
+	subject := HttpRouteRuleGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual HttpRouteRule
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1265,48 +1056,35 @@ func RunJSONSerializationTestForHttpRouteRule(subject HttpRouteRule) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of HttpRouteRule instances for property testing - lazily instantiated by HttpRouteRuleGenerator()
-var httpRouteRuleGenerator gopter.Gen
+var httpRouteRuleGenerator *rapid.Generator[HttpRouteRule]
 
 // HttpRouteRuleGenerator returns a generator of HttpRouteRule instances for property testing.
-// We first initialize httpRouteRuleGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func HttpRouteRuleGenerator() gopter.Gen {
+func HttpRouteRuleGenerator() *rapid.Generator[HttpRouteRule] {
 	if httpRouteRuleGenerator != nil {
 		return httpRouteRuleGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHttpRouteRule(generators)
-	httpRouteRuleGenerator = gen.Struct(reflect.TypeOf(HttpRouteRule{}), generators)
+	description := rapid.Ptr(rapid.String(), true)
+	routes := rapid.SliceOf(HttpRouteGenerator())
+	targets := rapid.SliceOf(HttpRouteTargetGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHttpRouteRule(generators)
-	AddRelatedPropertyGeneratorsForHttpRouteRule(generators)
-	httpRouteRuleGenerator = gen.Struct(reflect.TypeOf(HttpRouteRule{}), generators)
+	httpRouteRuleGenerator = rapid.Custom(func(t *rapid.T) HttpRouteRule {
+		var result HttpRouteRule
+		result.Description = description.Draw(t, "Description")
+		result.Routes = routes.Draw(t, "Routes")
+		result.Targets = targets.Draw(t, "Targets")
+		return result
+	})
 
 	return httpRouteRuleGenerator
 }
 
-// AddIndependentPropertyGeneratorsForHttpRouteRule is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForHttpRouteRule(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForHttpRouteRule is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForHttpRouteRule(gens map[string]gopter.Gen) {
-	gens["Routes"] = gen.SliceOf(HttpRouteGenerator())
-	gens["Targets"] = gen.SliceOf(HttpRouteTargetGenerator())
-}
-
+// Test_HttpRouteRule_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of HttpRouteRule_STATUS can be assigned to storage and back losslessly
 func Test_HttpRouteRule_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1314,44 +1092,34 @@ func Test_HttpRouteRule_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from HttpRouteRule_STATUS to HttpRouteRule_STATUS via AssignProperties_To_HttpRouteRule_STATUS & AssignProperties_From_HttpRouteRule_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForHttpRouteRule_STATUS, HttpRouteRule_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := HttpRouteRule_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForHttpRouteRule_STATUS tests if a specific instance of HttpRouteRule_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForHttpRouteRule_STATUS(subject HttpRouteRule_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.HttpRouteRule_STATUS
+		err := copied.AssignProperties_To_HttpRouteRule_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.HttpRouteRule_STATUS
-	err := copied.AssignProperties_To_HttpRouteRule_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual HttpRouteRule_STATUS
+		err = actual.AssignProperties_From_HttpRouteRule_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual HttpRouteRule_STATUS
-	err = actual.AssignProperties_From_HttpRouteRule_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_HttpRouteRule_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1361,29 +1129,23 @@ func Test_HttpRouteRule_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of HttpRouteRule_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForHttpRouteRule_STATUS, HttpRouteRule_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForHttpRouteRule_STATUS)
 }
 
 // RunJSONSerializationTestForHttpRouteRule_STATUS runs a test to see if a specific instance of HttpRouteRule_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForHttpRouteRule_STATUS(subject HttpRouteRule_STATUS) string {
+func RunJSONSerializationTestForHttpRouteRule_STATUS(t *rapid.T) {
+	subject := HttpRouteRule_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual HttpRouteRule_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1392,49 +1154,36 @@ func RunJSONSerializationTestForHttpRouteRule_STATUS(subject HttpRouteRule_STATU
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of HttpRouteRule_STATUS instances for property testing - lazily instantiated by
 // HttpRouteRule_STATUSGenerator()
-var httpRouteRule_STATUSGenerator gopter.Gen
+var httpRouteRule_STATUSGenerator *rapid.Generator[HttpRouteRule_STATUS]
 
 // HttpRouteRule_STATUSGenerator returns a generator of HttpRouteRule_STATUS instances for property testing.
-// We first initialize httpRouteRule_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func HttpRouteRule_STATUSGenerator() gopter.Gen {
+func HttpRouteRule_STATUSGenerator() *rapid.Generator[HttpRouteRule_STATUS] {
 	if httpRouteRule_STATUSGenerator != nil {
 		return httpRouteRule_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHttpRouteRule_STATUS(generators)
-	httpRouteRule_STATUSGenerator = gen.Struct(reflect.TypeOf(HttpRouteRule_STATUS{}), generators)
+	description := rapid.Ptr(rapid.String(), true)
+	routes := rapid.SliceOf(HttpRoute_STATUSGenerator())
+	targets := rapid.SliceOf(HttpRouteTarget_STATUSGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHttpRouteRule_STATUS(generators)
-	AddRelatedPropertyGeneratorsForHttpRouteRule_STATUS(generators)
-	httpRouteRule_STATUSGenerator = gen.Struct(reflect.TypeOf(HttpRouteRule_STATUS{}), generators)
+	httpRouteRule_STATUSGenerator = rapid.Custom(func(t *rapid.T) HttpRouteRule_STATUS {
+		var result HttpRouteRule_STATUS
+		result.Description = description.Draw(t, "Description")
+		result.Routes = routes.Draw(t, "Routes")
+		result.Targets = targets.Draw(t, "Targets")
+		return result
+	})
 
 	return httpRouteRule_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForHttpRouteRule_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForHttpRouteRule_STATUS(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForHttpRouteRule_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForHttpRouteRule_STATUS(gens map[string]gopter.Gen) {
-	gens["Routes"] = gen.SliceOf(HttpRoute_STATUSGenerator())
-	gens["Targets"] = gen.SliceOf(HttpRouteTarget_STATUSGenerator())
-}
-
+// Test_HttpRouteTarget_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of HttpRouteTarget can be assigned to storage and back losslessly
 func Test_HttpRouteTarget_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1442,44 +1191,34 @@ func Test_HttpRouteTarget_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from HttpRouteTarget to HttpRouteTarget via AssignProperties_To_HttpRouteTarget & AssignProperties_From_HttpRouteTarget returns original",
-		prop.ForAll(RunPropertyAssignmentTestForHttpRouteTarget, HttpRouteTargetGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := HttpRouteTargetGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForHttpRouteTarget tests if a specific instance of HttpRouteTarget can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForHttpRouteTarget(subject HttpRouteTarget) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.HttpRouteTarget
+		err := copied.AssignProperties_To_HttpRouteTarget(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.HttpRouteTarget
-	err := copied.AssignProperties_To_HttpRouteTarget(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual HttpRouteTarget
+		err = actual.AssignProperties_From_HttpRouteTarget(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual HttpRouteTarget
-	err = actual.AssignProperties_From_HttpRouteTarget(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_HttpRouteTarget_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1489,29 +1228,23 @@ func Test_HttpRouteTarget_WhenSerializedToJson_DeserializesAsEqual(t *testing.T)
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of HttpRouteTarget via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForHttpRouteTarget, HttpRouteTargetGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForHttpRouteTarget)
 }
 
 // RunJSONSerializationTestForHttpRouteTarget runs a test to see if a specific instance of HttpRouteTarget round trips to JSON and back losslessly
-func RunJSONSerializationTestForHttpRouteTarget(subject HttpRouteTarget) string {
+func RunJSONSerializationTestForHttpRouteTarget(t *rapid.T) {
+	subject := HttpRouteTargetGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual HttpRouteTarget
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1520,35 +1253,33 @@ func RunJSONSerializationTestForHttpRouteTarget(subject HttpRouteTarget) string 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of HttpRouteTarget instances for property testing - lazily instantiated by HttpRouteTargetGenerator()
-var httpRouteTargetGenerator gopter.Gen
+var httpRouteTargetGenerator *rapid.Generator[HttpRouteTarget]
 
 // HttpRouteTargetGenerator returns a generator of HttpRouteTarget instances for property testing.
-func HttpRouteTargetGenerator() gopter.Gen {
+func HttpRouteTargetGenerator() *rapid.Generator[HttpRouteTarget] {
 	if httpRouteTargetGenerator != nil {
 		return httpRouteTargetGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHttpRouteTarget(generators)
-	httpRouteTargetGenerator = gen.Struct(reflect.TypeOf(HttpRouteTarget{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	httpRouteTargetGenerator = rapid.Custom(func(t *rapid.T) HttpRouteTarget {
+		var result HttpRouteTarget
+		result.ContainerApp = ptrString.Draw(t, "ContainerApp")
+		result.Label = ptrString.Draw(t, "Label")
+		result.Revision = ptrString.Draw(t, "Revision")
+		return result
+	})
 
 	return httpRouteTargetGenerator
 }
 
-// AddIndependentPropertyGeneratorsForHttpRouteTarget is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForHttpRouteTarget(gens map[string]gopter.Gen) {
-	gens["ContainerApp"] = gen.PtrOf(gen.AlphaString())
-	gens["Label"] = gen.PtrOf(gen.AlphaString())
-	gens["Revision"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_HttpRouteTarget_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of HttpRouteTarget_STATUS can be assigned to storage and back losslessly
 func Test_HttpRouteTarget_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1556,44 +1287,34 @@ func Test_HttpRouteTarget_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from HttpRouteTarget_STATUS to HttpRouteTarget_STATUS via AssignProperties_To_HttpRouteTarget_STATUS & AssignProperties_From_HttpRouteTarget_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForHttpRouteTarget_STATUS, HttpRouteTarget_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := HttpRouteTarget_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForHttpRouteTarget_STATUS tests if a specific instance of HttpRouteTarget_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForHttpRouteTarget_STATUS(subject HttpRouteTarget_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.HttpRouteTarget_STATUS
+		err := copied.AssignProperties_To_HttpRouteTarget_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.HttpRouteTarget_STATUS
-	err := copied.AssignProperties_To_HttpRouteTarget_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual HttpRouteTarget_STATUS
+		err = actual.AssignProperties_From_HttpRouteTarget_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual HttpRouteTarget_STATUS
-	err = actual.AssignProperties_From_HttpRouteTarget_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_HttpRouteTarget_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1603,29 +1324,23 @@ func Test_HttpRouteTarget_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of HttpRouteTarget_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForHttpRouteTarget_STATUS, HttpRouteTarget_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForHttpRouteTarget_STATUS)
 }
 
 // RunJSONSerializationTestForHttpRouteTarget_STATUS runs a test to see if a specific instance of HttpRouteTarget_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForHttpRouteTarget_STATUS(subject HttpRouteTarget_STATUS) string {
+func RunJSONSerializationTestForHttpRouteTarget_STATUS(t *rapid.T) {
+	subject := HttpRouteTarget_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual HttpRouteTarget_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1634,36 +1349,34 @@ func RunJSONSerializationTestForHttpRouteTarget_STATUS(subject HttpRouteTarget_S
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of HttpRouteTarget_STATUS instances for property testing - lazily instantiated by
 // HttpRouteTarget_STATUSGenerator()
-var httpRouteTarget_STATUSGenerator gopter.Gen
+var httpRouteTarget_STATUSGenerator *rapid.Generator[HttpRouteTarget_STATUS]
 
 // HttpRouteTarget_STATUSGenerator returns a generator of HttpRouteTarget_STATUS instances for property testing.
-func HttpRouteTarget_STATUSGenerator() gopter.Gen {
+func HttpRouteTarget_STATUSGenerator() *rapid.Generator[HttpRouteTarget_STATUS] {
 	if httpRouteTarget_STATUSGenerator != nil {
 		return httpRouteTarget_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHttpRouteTarget_STATUS(generators)
-	httpRouteTarget_STATUSGenerator = gen.Struct(reflect.TypeOf(HttpRouteTarget_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	httpRouteTarget_STATUSGenerator = rapid.Custom(func(t *rapid.T) HttpRouteTarget_STATUS {
+		var result HttpRouteTarget_STATUS
+		result.ContainerApp = ptrString.Draw(t, "ContainerApp")
+		result.Label = ptrString.Draw(t, "Label")
+		result.Revision = ptrString.Draw(t, "Revision")
+		return result
+	})
 
 	return httpRouteTarget_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForHttpRouteTarget_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForHttpRouteTarget_STATUS(gens map[string]gopter.Gen) {
-	gens["ContainerApp"] = gen.PtrOf(gen.AlphaString())
-	gens["Label"] = gen.PtrOf(gen.AlphaString())
-	gens["Revision"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_HttpRoute_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of HttpRoute_STATUS can be assigned to storage and back losslessly
 func Test_HttpRoute_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1671,44 +1384,34 @@ func Test_HttpRoute_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from HttpRoute_STATUS to HttpRoute_STATUS via AssignProperties_To_HttpRoute_STATUS & AssignProperties_From_HttpRoute_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForHttpRoute_STATUS, HttpRoute_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := HttpRoute_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForHttpRoute_STATUS tests if a specific instance of HttpRoute_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForHttpRoute_STATUS(subject HttpRoute_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.HttpRoute_STATUS
+		err := copied.AssignProperties_To_HttpRoute_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.HttpRoute_STATUS
-	err := copied.AssignProperties_To_HttpRoute_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual HttpRoute_STATUS
+		err = actual.AssignProperties_From_HttpRoute_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual HttpRoute_STATUS
-	err = actual.AssignProperties_From_HttpRoute_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_HttpRoute_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1718,29 +1421,23 @@ func Test_HttpRoute_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of HttpRoute_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForHttpRoute_STATUS, HttpRoute_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForHttpRoute_STATUS)
 }
 
 // RunJSONSerializationTestForHttpRoute_STATUS runs a test to see if a specific instance of HttpRoute_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForHttpRoute_STATUS(subject HttpRoute_STATUS) string {
+func RunJSONSerializationTestForHttpRoute_STATUS(t *rapid.T) {
+	subject := HttpRoute_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual HttpRoute_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1749,34 +1446,33 @@ func RunJSONSerializationTestForHttpRoute_STATUS(subject HttpRoute_STATUS) strin
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of HttpRoute_STATUS instances for property testing - lazily instantiated by HttpRoute_STATUSGenerator()
-var httpRoute_STATUSGenerator gopter.Gen
+var httpRoute_STATUSGenerator *rapid.Generator[HttpRoute_STATUS]
 
 // HttpRoute_STATUSGenerator returns a generator of HttpRoute_STATUS instances for property testing.
-func HttpRoute_STATUSGenerator() gopter.Gen {
+func HttpRoute_STATUSGenerator() *rapid.Generator[HttpRoute_STATUS] {
 	if httpRoute_STATUSGenerator != nil {
 		return httpRoute_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForHttpRoute_STATUS(generators)
-	httpRoute_STATUSGenerator = gen.Struct(reflect.TypeOf(HttpRoute_STATUS{}), generators)
+	action := rapid.Ptr(HttpRouteAction_STATUSGenerator(), true)
+	match := rapid.Ptr(HttpRouteMatch_STATUSGenerator(), true)
+
+	httpRoute_STATUSGenerator = rapid.Custom(func(t *rapid.T) HttpRoute_STATUS {
+		var result HttpRoute_STATUS
+		result.Action = action.Draw(t, "Action")
+		result.Match = match.Draw(t, "Match")
+		return result
+	})
 
 	return httpRoute_STATUSGenerator
 }
 
-// AddRelatedPropertyGeneratorsForHttpRoute_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForHttpRoute_STATUS(gens map[string]gopter.Gen) {
-	gens["Action"] = gen.PtrOf(HttpRouteAction_STATUSGenerator())
-	gens["Match"] = gen.PtrOf(HttpRouteMatch_STATUSGenerator())
-}
-
+// Test_ManagedEnvironmentsHttpRouteConfig_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of ManagedEnvironmentsHttpRouteConfig round trips to the hub storage version and back losslessly
 func Test_ManagedEnvironmentsHttpRouteConfig_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1784,47 +1480,37 @@ func Test_ManagedEnvironmentsHttpRouteConfig_WhenConvertedToHub_RoundTripsWithou
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ManagedEnvironmentsHttpRouteConfig to hub returns original",
-		prop.ForAll(RunResourceConversionTestForManagedEnvironmentsHttpRouteConfig, ManagedEnvironmentsHttpRouteConfigGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ManagedEnvironmentsHttpRouteConfigGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.ManagedEnvironmentsHttpRouteConfig
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual ManagedEnvironmentsHttpRouteConfig
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForManagedEnvironmentsHttpRouteConfig tests if a specific instance of ManagedEnvironmentsHttpRouteConfig round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForManagedEnvironmentsHttpRouteConfig(subject ManagedEnvironmentsHttpRouteConfig) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.ManagedEnvironmentsHttpRouteConfig
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual ManagedEnvironmentsHttpRouteConfig
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_ManagedEnvironmentsHttpRouteConfig_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ManagedEnvironmentsHttpRouteConfig can be assigned to storage and back losslessly
 func Test_ManagedEnvironmentsHttpRouteConfig_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1832,44 +1518,34 @@ func Test_ManagedEnvironmentsHttpRouteConfig_WhenPropertiesConverted_RoundTripsW
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ManagedEnvironmentsHttpRouteConfig to ManagedEnvironmentsHttpRouteConfig via AssignProperties_To_ManagedEnvironmentsHttpRouteConfig & AssignProperties_From_ManagedEnvironmentsHttpRouteConfig returns original",
-		prop.ForAll(RunPropertyAssignmentTestForManagedEnvironmentsHttpRouteConfig, ManagedEnvironmentsHttpRouteConfigGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ManagedEnvironmentsHttpRouteConfigGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForManagedEnvironmentsHttpRouteConfig tests if a specific instance of ManagedEnvironmentsHttpRouteConfig can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForManagedEnvironmentsHttpRouteConfig(subject ManagedEnvironmentsHttpRouteConfig) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ManagedEnvironmentsHttpRouteConfig
+		err := copied.AssignProperties_To_ManagedEnvironmentsHttpRouteConfig(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ManagedEnvironmentsHttpRouteConfig
-	err := copied.AssignProperties_To_ManagedEnvironmentsHttpRouteConfig(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ManagedEnvironmentsHttpRouteConfig
+		err = actual.AssignProperties_From_ManagedEnvironmentsHttpRouteConfig(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ManagedEnvironmentsHttpRouteConfig
-	err = actual.AssignProperties_From_ManagedEnvironmentsHttpRouteConfig(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ManagedEnvironmentsHttpRouteConfig_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1879,29 +1555,23 @@ func Test_ManagedEnvironmentsHttpRouteConfig_WhenSerializedToJson_DeserializesAs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironmentsHttpRouteConfig via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironmentsHttpRouteConfig, ManagedEnvironmentsHttpRouteConfigGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironmentsHttpRouteConfig)
 }
 
 // RunJSONSerializationTestForManagedEnvironmentsHttpRouteConfig runs a test to see if a specific instance of ManagedEnvironmentsHttpRouteConfig round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironmentsHttpRouteConfig(subject ManagedEnvironmentsHttpRouteConfig) string {
+func RunJSONSerializationTestForManagedEnvironmentsHttpRouteConfig(t *rapid.T) {
+	subject := ManagedEnvironmentsHttpRouteConfigGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironmentsHttpRouteConfig
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1910,35 +1580,34 @@ func RunJSONSerializationTestForManagedEnvironmentsHttpRouteConfig(subject Manag
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironmentsHttpRouteConfig instances for property testing - lazily instantiated by
 // ManagedEnvironmentsHttpRouteConfigGenerator()
-var managedEnvironmentsHttpRouteConfigGenerator gopter.Gen
+var managedEnvironmentsHttpRouteConfigGenerator *rapid.Generator[ManagedEnvironmentsHttpRouteConfig]
 
 // ManagedEnvironmentsHttpRouteConfigGenerator returns a generator of ManagedEnvironmentsHttpRouteConfig instances for property testing.
-func ManagedEnvironmentsHttpRouteConfigGenerator() gopter.Gen {
+func ManagedEnvironmentsHttpRouteConfigGenerator() *rapid.Generator[ManagedEnvironmentsHttpRouteConfig] {
 	if managedEnvironmentsHttpRouteConfigGenerator != nil {
 		return managedEnvironmentsHttpRouteConfigGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForManagedEnvironmentsHttpRouteConfig(generators)
-	managedEnvironmentsHttpRouteConfigGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsHttpRouteConfig{}), generators)
+	spec := ManagedEnvironmentsHttpRouteConfig_SpecGenerator()
+	status := ManagedEnvironmentsHttpRouteConfig_STATUSGenerator()
+
+	managedEnvironmentsHttpRouteConfigGenerator = rapid.Custom(func(t *rapid.T) ManagedEnvironmentsHttpRouteConfig {
+		var result ManagedEnvironmentsHttpRouteConfig
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return managedEnvironmentsHttpRouteConfigGenerator
 }
 
-// AddRelatedPropertyGeneratorsForManagedEnvironmentsHttpRouteConfig is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedEnvironmentsHttpRouteConfig(gens map[string]gopter.Gen) {
-	gens["Spec"] = ManagedEnvironmentsHttpRouteConfig_SpecGenerator()
-	gens["Status"] = ManagedEnvironmentsHttpRouteConfig_STATUSGenerator()
-}
-
+// Test_ManagedEnvironmentsHttpRouteConfigOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ManagedEnvironmentsHttpRouteConfigOperatorSpec can be assigned to storage and back losslessly
 func Test_ManagedEnvironmentsHttpRouteConfigOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1946,44 +1615,34 @@ func Test_ManagedEnvironmentsHttpRouteConfigOperatorSpec_WhenPropertiesConverted
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ManagedEnvironmentsHttpRouteConfigOperatorSpec to ManagedEnvironmentsHttpRouteConfigOperatorSpec via AssignProperties_To_ManagedEnvironmentsHttpRouteConfigOperatorSpec & AssignProperties_From_ManagedEnvironmentsHttpRouteConfigOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForManagedEnvironmentsHttpRouteConfigOperatorSpec, ManagedEnvironmentsHttpRouteConfigOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ManagedEnvironmentsHttpRouteConfigOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForManagedEnvironmentsHttpRouteConfigOperatorSpec tests if a specific instance of ManagedEnvironmentsHttpRouteConfigOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForManagedEnvironmentsHttpRouteConfigOperatorSpec(subject ManagedEnvironmentsHttpRouteConfigOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ManagedEnvironmentsHttpRouteConfigOperatorSpec
+		err := copied.AssignProperties_To_ManagedEnvironmentsHttpRouteConfigOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ManagedEnvironmentsHttpRouteConfigOperatorSpec
-	err := copied.AssignProperties_To_ManagedEnvironmentsHttpRouteConfigOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ManagedEnvironmentsHttpRouteConfigOperatorSpec
+		err = actual.AssignProperties_From_ManagedEnvironmentsHttpRouteConfigOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ManagedEnvironmentsHttpRouteConfigOperatorSpec
-	err = actual.AssignProperties_From_ManagedEnvironmentsHttpRouteConfigOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ManagedEnvironmentsHttpRouteConfigOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1993,29 +1652,23 @@ func Test_ManagedEnvironmentsHttpRouteConfigOperatorSpec_WhenSerializedToJson_De
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironmentsHttpRouteConfigOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironmentsHttpRouteConfigOperatorSpec, ManagedEnvironmentsHttpRouteConfigOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironmentsHttpRouteConfigOperatorSpec)
 }
 
 // RunJSONSerializationTestForManagedEnvironmentsHttpRouteConfigOperatorSpec runs a test to see if a specific instance of ManagedEnvironmentsHttpRouteConfigOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironmentsHttpRouteConfigOperatorSpec(subject ManagedEnvironmentsHttpRouteConfigOperatorSpec) string {
+func RunJSONSerializationTestForManagedEnvironmentsHttpRouteConfigOperatorSpec(t *rapid.T) {
+	subject := ManagedEnvironmentsHttpRouteConfigOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironmentsHttpRouteConfigOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2024,28 +1677,26 @@ func RunJSONSerializationTestForManagedEnvironmentsHttpRouteConfigOperatorSpec(s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironmentsHttpRouteConfigOperatorSpec instances for property testing - lazily instantiated by
 // ManagedEnvironmentsHttpRouteConfigOperatorSpecGenerator()
-var managedEnvironmentsHttpRouteConfigOperatorSpecGenerator gopter.Gen
+var managedEnvironmentsHttpRouteConfigOperatorSpecGenerator *rapid.Generator[ManagedEnvironmentsHttpRouteConfigOperatorSpec]
 
 // ManagedEnvironmentsHttpRouteConfigOperatorSpecGenerator returns a generator of ManagedEnvironmentsHttpRouteConfigOperatorSpec instances for property testing.
-func ManagedEnvironmentsHttpRouteConfigOperatorSpecGenerator() gopter.Gen {
+func ManagedEnvironmentsHttpRouteConfigOperatorSpecGenerator() *rapid.Generator[ManagedEnvironmentsHttpRouteConfigOperatorSpec] {
 	if managedEnvironmentsHttpRouteConfigOperatorSpecGenerator != nil {
 		return managedEnvironmentsHttpRouteConfigOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	managedEnvironmentsHttpRouteConfigOperatorSpecGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsHttpRouteConfigOperatorSpec{}), generators)
+	managedEnvironmentsHttpRouteConfigOperatorSpecGenerator = rapid.Just(ManagedEnvironmentsHttpRouteConfigOperatorSpec{})
 
 	return managedEnvironmentsHttpRouteConfigOperatorSpecGenerator
 }
 
+// Test_ManagedEnvironmentsHttpRouteConfig_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ManagedEnvironmentsHttpRouteConfig_STATUS can be assigned to storage and back losslessly
 func Test_ManagedEnvironmentsHttpRouteConfig_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -2053,44 +1704,34 @@ func Test_ManagedEnvironmentsHttpRouteConfig_STATUS_WhenPropertiesConverted_Roun
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ManagedEnvironmentsHttpRouteConfig_STATUS to ManagedEnvironmentsHttpRouteConfig_STATUS via AssignProperties_To_ManagedEnvironmentsHttpRouteConfig_STATUS & AssignProperties_From_ManagedEnvironmentsHttpRouteConfig_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForManagedEnvironmentsHttpRouteConfig_STATUS, ManagedEnvironmentsHttpRouteConfig_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ManagedEnvironmentsHttpRouteConfig_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForManagedEnvironmentsHttpRouteConfig_STATUS tests if a specific instance of ManagedEnvironmentsHttpRouteConfig_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForManagedEnvironmentsHttpRouteConfig_STATUS(subject ManagedEnvironmentsHttpRouteConfig_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ManagedEnvironmentsHttpRouteConfig_STATUS
+		err := copied.AssignProperties_To_ManagedEnvironmentsHttpRouteConfig_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ManagedEnvironmentsHttpRouteConfig_STATUS
-	err := copied.AssignProperties_To_ManagedEnvironmentsHttpRouteConfig_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ManagedEnvironmentsHttpRouteConfig_STATUS
+		err = actual.AssignProperties_From_ManagedEnvironmentsHttpRouteConfig_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ManagedEnvironmentsHttpRouteConfig_STATUS
-	err = actual.AssignProperties_From_ManagedEnvironmentsHttpRouteConfig_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ManagedEnvironmentsHttpRouteConfig_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2100,29 +1741,23 @@ func Test_ManagedEnvironmentsHttpRouteConfig_STATUS_WhenSerializedToJson_Deseria
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironmentsHttpRouteConfig_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironmentsHttpRouteConfig_STATUS, ManagedEnvironmentsHttpRouteConfig_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironmentsHttpRouteConfig_STATUS)
 }
 
 // RunJSONSerializationTestForManagedEnvironmentsHttpRouteConfig_STATUS runs a test to see if a specific instance of ManagedEnvironmentsHttpRouteConfig_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironmentsHttpRouteConfig_STATUS(subject ManagedEnvironmentsHttpRouteConfig_STATUS) string {
+func RunJSONSerializationTestForManagedEnvironmentsHttpRouteConfig_STATUS(t *rapid.T) {
+	subject := ManagedEnvironmentsHttpRouteConfig_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironmentsHttpRouteConfig_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2131,51 +1766,38 @@ func RunJSONSerializationTestForManagedEnvironmentsHttpRouteConfig_STATUS(subjec
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironmentsHttpRouteConfig_STATUS instances for property testing - lazily instantiated by
 // ManagedEnvironmentsHttpRouteConfig_STATUSGenerator()
-var managedEnvironmentsHttpRouteConfig_STATUSGenerator gopter.Gen
+var managedEnvironmentsHttpRouteConfig_STATUSGenerator *rapid.Generator[ManagedEnvironmentsHttpRouteConfig_STATUS]
 
 // ManagedEnvironmentsHttpRouteConfig_STATUSGenerator returns a generator of ManagedEnvironmentsHttpRouteConfig_STATUS instances for property testing.
-// We first initialize managedEnvironmentsHttpRouteConfig_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ManagedEnvironmentsHttpRouteConfig_STATUSGenerator() gopter.Gen {
+func ManagedEnvironmentsHttpRouteConfig_STATUSGenerator() *rapid.Generator[ManagedEnvironmentsHttpRouteConfig_STATUS] {
 	if managedEnvironmentsHttpRouteConfig_STATUSGenerator != nil {
 		return managedEnvironmentsHttpRouteConfig_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsHttpRouteConfig_STATUS(generators)
-	managedEnvironmentsHttpRouteConfig_STATUSGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsHttpRouteConfig_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(HttpRouteConfigProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsHttpRouteConfig_STATUS(generators)
-	AddRelatedPropertyGeneratorsForManagedEnvironmentsHttpRouteConfig_STATUS(generators)
-	managedEnvironmentsHttpRouteConfig_STATUSGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsHttpRouteConfig_STATUS{}), generators)
+	managedEnvironmentsHttpRouteConfig_STATUSGenerator = rapid.Custom(func(t *rapid.T) ManagedEnvironmentsHttpRouteConfig_STATUS {
+		var result ManagedEnvironmentsHttpRouteConfig_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return managedEnvironmentsHttpRouteConfig_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForManagedEnvironmentsHttpRouteConfig_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedEnvironmentsHttpRouteConfig_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForManagedEnvironmentsHttpRouteConfig_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedEnvironmentsHttpRouteConfig_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(HttpRouteConfigProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
-}
-
+// Test_ManagedEnvironmentsHttpRouteConfig_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ManagedEnvironmentsHttpRouteConfig_Spec can be assigned to storage and back losslessly
 func Test_ManagedEnvironmentsHttpRouteConfig_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -2183,44 +1805,34 @@ func Test_ManagedEnvironmentsHttpRouteConfig_Spec_WhenPropertiesConverted_RoundT
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ManagedEnvironmentsHttpRouteConfig_Spec to ManagedEnvironmentsHttpRouteConfig_Spec via AssignProperties_To_ManagedEnvironmentsHttpRouteConfig_Spec & AssignProperties_From_ManagedEnvironmentsHttpRouteConfig_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForManagedEnvironmentsHttpRouteConfig_Spec, ManagedEnvironmentsHttpRouteConfig_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ManagedEnvironmentsHttpRouteConfig_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForManagedEnvironmentsHttpRouteConfig_Spec tests if a specific instance of ManagedEnvironmentsHttpRouteConfig_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForManagedEnvironmentsHttpRouteConfig_Spec(subject ManagedEnvironmentsHttpRouteConfig_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ManagedEnvironmentsHttpRouteConfig_Spec
+		err := copied.AssignProperties_To_ManagedEnvironmentsHttpRouteConfig_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ManagedEnvironmentsHttpRouteConfig_Spec
-	err := copied.AssignProperties_To_ManagedEnvironmentsHttpRouteConfig_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ManagedEnvironmentsHttpRouteConfig_Spec
+		err = actual.AssignProperties_From_ManagedEnvironmentsHttpRouteConfig_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ManagedEnvironmentsHttpRouteConfig_Spec
-	err = actual.AssignProperties_From_ManagedEnvironmentsHttpRouteConfig_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ManagedEnvironmentsHttpRouteConfig_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2230,29 +1842,23 @@ func Test_ManagedEnvironmentsHttpRouteConfig_Spec_WhenSerializedToJson_Deseriali
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedEnvironmentsHttpRouteConfig_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedEnvironmentsHttpRouteConfig_Spec, ManagedEnvironmentsHttpRouteConfig_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedEnvironmentsHttpRouteConfig_Spec)
 }
 
 // RunJSONSerializationTestForManagedEnvironmentsHttpRouteConfig_Spec runs a test to see if a specific instance of ManagedEnvironmentsHttpRouteConfig_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedEnvironmentsHttpRouteConfig_Spec(subject ManagedEnvironmentsHttpRouteConfig_Spec) string {
+func RunJSONSerializationTestForManagedEnvironmentsHttpRouteConfig_Spec(t *rapid.T) {
+	subject := ManagedEnvironmentsHttpRouteConfig_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedEnvironmentsHttpRouteConfig_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2261,45 +1867,31 @@ func RunJSONSerializationTestForManagedEnvironmentsHttpRouteConfig_Spec(subject 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedEnvironmentsHttpRouteConfig_Spec instances for property testing - lazily instantiated by
 // ManagedEnvironmentsHttpRouteConfig_SpecGenerator()
-var managedEnvironmentsHttpRouteConfig_SpecGenerator gopter.Gen
+var managedEnvironmentsHttpRouteConfig_SpecGenerator *rapid.Generator[ManagedEnvironmentsHttpRouteConfig_Spec]
 
 // ManagedEnvironmentsHttpRouteConfig_SpecGenerator returns a generator of ManagedEnvironmentsHttpRouteConfig_Spec instances for property testing.
-// We first initialize managedEnvironmentsHttpRouteConfig_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ManagedEnvironmentsHttpRouteConfig_SpecGenerator() gopter.Gen {
+func ManagedEnvironmentsHttpRouteConfig_SpecGenerator() *rapid.Generator[ManagedEnvironmentsHttpRouteConfig_Spec] {
 	if managedEnvironmentsHttpRouteConfig_SpecGenerator != nil {
 		return managedEnvironmentsHttpRouteConfig_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsHttpRouteConfig_Spec(generators)
-	managedEnvironmentsHttpRouteConfig_SpecGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsHttpRouteConfig_Spec{}), generators)
+	azureName := rapid.String()
+	operatorSpec := rapid.Ptr(ManagedEnvironmentsHttpRouteConfigOperatorSpecGenerator(), true)
+	properties := rapid.Ptr(HttpRouteConfigPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedEnvironmentsHttpRouteConfig_Spec(generators)
-	AddRelatedPropertyGeneratorsForManagedEnvironmentsHttpRouteConfig_Spec(generators)
-	managedEnvironmentsHttpRouteConfig_SpecGenerator = gen.Struct(reflect.TypeOf(ManagedEnvironmentsHttpRouteConfig_Spec{}), generators)
+	managedEnvironmentsHttpRouteConfig_SpecGenerator = rapid.Custom(func(t *rapid.T) ManagedEnvironmentsHttpRouteConfig_Spec {
+		var result ManagedEnvironmentsHttpRouteConfig_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return managedEnvironmentsHttpRouteConfig_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForManagedEnvironmentsHttpRouteConfig_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedEnvironmentsHttpRouteConfig_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForManagedEnvironmentsHttpRouteConfig_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedEnvironmentsHttpRouteConfig_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(ManagedEnvironmentsHttpRouteConfigOperatorSpecGenerator())
-	gens["Properties"] = gen.PtrOf(HttpRouteConfigPropertiesGenerator())
 }

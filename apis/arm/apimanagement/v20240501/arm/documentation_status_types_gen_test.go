@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_DocumentationContractProperties_STATUS_WhenSerializedToJson_Deserializ
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DocumentationContractProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDocumentationContractProperties_STATUS, DocumentationContractProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDocumentationContractProperties_STATUS)
 }
 
 // RunJSONSerializationTestForDocumentationContractProperties_STATUS runs a test to see if a specific instance of DocumentationContractProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDocumentationContractProperties_STATUS(subject DocumentationContractProperties_STATUS) string {
+func RunJSONSerializationTestForDocumentationContractProperties_STATUS(t *rapid.T) {
+	subject := DocumentationContractProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DocumentationContractProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,33 +45,30 @@ func RunJSONSerializationTestForDocumentationContractProperties_STATUS(subject D
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DocumentationContractProperties_STATUS instances for property testing - lazily instantiated by
 // DocumentationContractProperties_STATUSGenerator()
-var documentationContractProperties_STATUSGenerator gopter.Gen
+var documentationContractProperties_STATUSGenerator *rapid.Generator[DocumentationContractProperties_STATUS]
 
 // DocumentationContractProperties_STATUSGenerator returns a generator of DocumentationContractProperties_STATUS instances for property testing.
-func DocumentationContractProperties_STATUSGenerator() gopter.Gen {
+func DocumentationContractProperties_STATUSGenerator() *rapid.Generator[DocumentationContractProperties_STATUS] {
 	if documentationContractProperties_STATUSGenerator != nil {
 		return documentationContractProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDocumentationContractProperties_STATUS(generators)
-	documentationContractProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(DocumentationContractProperties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	documentationContractProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) DocumentationContractProperties_STATUS {
+		var result DocumentationContractProperties_STATUS
+		result.Content = ptrString.Draw(t, "Content")
+		result.Title = ptrString.Draw(t, "Title")
+		return result
+	})
 
 	return documentationContractProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDocumentationContractProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDocumentationContractProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["Content"] = gen.PtrOf(gen.AlphaString())
-	gens["Title"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_Documentation_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -91,29 +78,23 @@ func Test_Documentation_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of Documentation_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDocumentation_STATUS, Documentation_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDocumentation_STATUS)
 }
 
 // RunJSONSerializationTestForDocumentation_STATUS runs a test to see if a specific instance of Documentation_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForDocumentation_STATUS(subject Documentation_STATUS) string {
+func RunJSONSerializationTestForDocumentation_STATUS(t *rapid.T) {
+	subject := Documentation_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual Documentation_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -122,46 +103,31 @@ func RunJSONSerializationTestForDocumentation_STATUS(subject Documentation_STATU
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of Documentation_STATUS instances for property testing - lazily instantiated by
 // Documentation_STATUSGenerator()
-var documentation_STATUSGenerator gopter.Gen
+var documentation_STATUSGenerator *rapid.Generator[Documentation_STATUS]
 
 // Documentation_STATUSGenerator returns a generator of Documentation_STATUS instances for property testing.
-// We first initialize documentation_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func Documentation_STATUSGenerator() gopter.Gen {
+func Documentation_STATUSGenerator() *rapid.Generator[Documentation_STATUS] {
 	if documentation_STATUSGenerator != nil {
 		return documentation_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDocumentation_STATUS(generators)
-	documentation_STATUSGenerator = gen.Struct(reflect.TypeOf(Documentation_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(DocumentationContractProperties_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDocumentation_STATUS(generators)
-	AddRelatedPropertyGeneratorsForDocumentation_STATUS(generators)
-	documentation_STATUSGenerator = gen.Struct(reflect.TypeOf(Documentation_STATUS{}), generators)
+	documentation_STATUSGenerator = rapid.Custom(func(t *rapid.T) Documentation_STATUS {
+		var result Documentation_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return documentation_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDocumentation_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDocumentation_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForDocumentation_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForDocumentation_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(DocumentationContractProperties_STATUSGenerator())
 }

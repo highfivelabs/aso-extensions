@@ -177,7 +177,6 @@ type WorkloadSpacesRuntimeBinding_Spec struct {
 	// doesn't have to be.
 	AzureName       string                                    `json:"azureName,omitempty"`
 	Kind            *string                                   `json:"kind,omitempty"`
-	Location        *string                                   `json:"location,omitempty"`
 	OperatorSpec    *WorkloadSpacesRuntimeBindingOperatorSpec `json:"operatorSpec,omitempty"`
 	OriginalVersion string                                    `json:"originalVersion,omitempty"`
 
@@ -188,7 +187,6 @@ type WorkloadSpacesRuntimeBinding_Spec struct {
 	Owner       *genruntime.KnownResourceReference `group:"compute.azure.hfl.dev" json:"owner,omitempty" kind:"WorkloadSpace"`
 	Properties  *RuntimeBindingProperties          `json:"properties,omitempty"`
 	PropertyBag genruntime.PropertyBag             `json:"$propertyBag,omitempty"`
-	Tags        map[string]string                  `json:"tags,omitempty"`
 }
 
 var _ genruntime.ConvertibleSpec = &WorkloadSpacesRuntimeBinding_Spec{}
@@ -216,12 +214,10 @@ type WorkloadSpacesRuntimeBinding_STATUS struct {
 	Conditions  []conditions.Condition           `json:"conditions,omitempty"`
 	Id          *string                          `json:"id,omitempty"`
 	Kind        *string                          `json:"kind,omitempty"`
-	Location    *string                          `json:"location,omitempty"`
 	Name        *string                          `json:"name,omitempty"`
 	Properties  *RuntimeBindingProperties_STATUS `json:"properties,omitempty"`
 	PropertyBag genruntime.PropertyBag           `json:"$propertyBag,omitempty"`
 	SystemData  *SystemData_STATUS               `json:"systemData,omitempty"`
-	Tags        map[string]string                `json:"tags,omitempty"`
 	Type        *string                          `json:"type,omitempty"`
 }
 
@@ -280,11 +276,14 @@ type ManagedRuntimeBindingProperties struct {
 type ManagedRuntimeBindingProperties_STATUS struct {
 	IdentityProfile    *RuntimeIdentityProfile_STATUS `json:"identityProfile,omitempty"`
 	ManagedProfile     *ManagedRuntimeProfile_STATUS  `json:"managedProfile,omitempty"`
+	Message            *string                        `json:"message,omitempty"`
 	NetworkProfile     *RuntimeNetworkProfile_STATUS  `json:"networkProfile,omitempty"`
+	Ownership          *string                        `json:"ownership,omitempty"`
 	PropertyBag        genruntime.PropertyBag         `json:"$propertyBag,omitempty"`
 	ProviderResourceId *string                        `json:"providerResourceId,omitempty"`
 	ProvisioningMode   *string                        `json:"provisioningMode,omitempty"`
 	ProvisioningState  *string                        `json:"provisioningState,omitempty"`
+	State              *string                        `json:"state,omitempty"`
 }
 
 // Storage version of v20261101preview.ReferencedRuntimeBindingProperties
@@ -302,12 +301,15 @@ type ReferencedRuntimeBindingProperties struct {
 // Storage version of v20261101preview.ReferencedRuntimeBindingProperties_STATUS
 type ReferencedRuntimeBindingProperties_STATUS struct {
 	IdentityProfile    *RuntimeIdentityProfile_STATUS `json:"identityProfile,omitempty"`
+	Message            *string                        `json:"message,omitempty"`
 	NetworkProfile     *RuntimeNetworkProfile_STATUS  `json:"networkProfile,omitempty"`
+	Ownership          *string                        `json:"ownership,omitempty"`
 	PropertyBag        genruntime.PropertyBag         `json:"$propertyBag,omitempty"`
 	ProviderResourceId *string                        `json:"providerResourceId,omitempty"`
 	ProvisioningMode   *string                        `json:"provisioningMode,omitempty"`
 	ProvisioningState  *string                        `json:"provisioningState,omitempty"`
 	ResourceId         *string                        `json:"resourceId,omitempty"`
+	State              *string                        `json:"state,omitempty"`
 }
 
 // Storage version of v20261101preview.ManagedRuntimeProfile

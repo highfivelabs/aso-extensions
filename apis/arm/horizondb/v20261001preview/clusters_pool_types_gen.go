@@ -271,9 +271,6 @@ type ClustersPool_Spec struct {
 
 	// Properties: The resource-specific properties for this resource.
 	Properties *PoolProperties `json:"properties,omitempty"`
-
-	// Tags: Resource tags.
-	Tags map[string]string `json:"tags,omitempty"`
 }
 
 var _ genruntime.ARMTransformer = &ClustersPool_Spec{}
@@ -296,14 +293,6 @@ func (pool *ClustersPool_Spec) ConvertToARM(resolved genruntime.ConvertToARMReso
 		}
 		properties := *properties_ARM.(*arm.PoolProperties)
 		result.Properties = &properties
-	}
-
-	// Set property "Tags":
-	if pool.Tags != nil {
-		result.Tags = make(map[string]string, len(pool.Tags))
-		for key, value := range pool.Tags {
-			result.Tags[key] = value
-		}
 	}
 	return result, nil
 }
@@ -340,14 +329,6 @@ func (pool *ClustersPool_Spec) PopulateFromARM(owner genruntime.ArbitraryOwnerRe
 		}
 		properties := properties1
 		pool.Properties = &properties
-	}
-
-	// Set property "Tags":
-	if typedInput.Tags != nil {
-		pool.Tags = make(map[string]string, len(typedInput.Tags))
-		for key, value := range typedInput.Tags {
-			pool.Tags[key] = value
-		}
 	}
 
 	// No error
@@ -442,9 +423,6 @@ func (pool *ClustersPool_Spec) AssignProperties_From_ClustersPool_Spec(source *s
 		pool.Properties = nil
 	}
 
-	// Tags
-	pool.Tags = genruntime.CloneMapOfStringToString(source.Tags)
-
 	// No error
 	return nil
 }
@@ -492,9 +470,6 @@ func (pool *ClustersPool_Spec) AssignProperties_To_ClustersPool_Spec(destination
 		destination.Properties = nil
 	}
 
-	// Tags
-	destination.Tags = genruntime.CloneMapOfStringToString(pool.Tags)
-
 	// Update the property bag
 	if len(propertyBag) > 0 {
 		destination.PropertyBag = propertyBag
@@ -520,9 +495,6 @@ func (pool *ClustersPool_Spec) Initialize_From_ClustersPool_STATUS(source *Clust
 	} else {
 		pool.Properties = nil
 	}
-
-	// Tags
-	pool.Tags = genruntime.CloneMapOfStringToString(source.Tags)
 
 	// No error
 	return nil
@@ -552,9 +524,6 @@ type ClustersPool_STATUS struct {
 
 	// SystemData: Azure Resource Manager metadata containing createdBy and modifiedBy information.
 	SystemData *SystemData_STATUS `json:"systemData,omitempty"`
-
-	// Tags: Resource tags.
-	Tags map[string]string `json:"tags,omitempty"`
 
 	// Type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 	Type *string `json:"type,omitempty"`
@@ -660,14 +629,6 @@ func (pool *ClustersPool_STATUS) PopulateFromARM(owner genruntime.ArbitraryOwner
 		pool.SystemData = &systemData
 	}
 
-	// Set property "Tags":
-	if typedInput.Tags != nil {
-		pool.Tags = make(map[string]string, len(typedInput.Tags))
-		for key, value := range typedInput.Tags {
-			pool.Tags[key] = value
-		}
-	}
-
 	// Set property "Type":
 	if typedInput.Type != nil {
 		typeVar := *typedInput.Type
@@ -714,9 +675,6 @@ func (pool *ClustersPool_STATUS) AssignProperties_From_ClustersPool_STATUS(sourc
 		pool.SystemData = nil
 	}
 
-	// Tags
-	pool.Tags = genruntime.CloneMapOfStringToString(source.Tags)
-
 	// Type
 	pool.Type = genruntime.ClonePointerToString(source.Type)
 
@@ -761,9 +719,6 @@ func (pool *ClustersPool_STATUS) AssignProperties_To_ClustersPool_STATUS(destina
 	} else {
 		destination.SystemData = nil
 	}
-
-	// Tags
-	destination.Tags = genruntime.CloneMapOfStringToString(pool.Tags)
 
 	// Type
 	destination.Type = genruntime.ClonePointerToString(pool.Type)
@@ -891,12 +846,12 @@ type PoolProperties struct {
 	// deallocate runtime compute without changing the configured node count, stop the pool.
 	NodeCount *PoolNodeCount `json:"nodeCount,omitempty"`
 
-	// +kubebuilder:validation:Required
-	// ParameterGroup: The required parameter group associated with the pool. When creating a new pool in this API version, the
-	// caller must supply the corresponding default parameter group; customer-created parameter groups are not accepted during
-	// creation. For an existing pool, PUT or PATCH can associate either the corresponding default parameter group or a
-	// customer-created parameter group. The create-visible shape intentionally supports both resource ID forms so a future API
-	// version can allow customer-created parameter groups during creation without a breaking schema change.
+	// ParameterGroup: The parameter group associated with the pool. When omitted during creation, the service applies the
+	// default parameter group compatible with the parent cluster's PostgreSQL version. When supplied during creation in this
+	// API version, it must reference the corresponding default parameter group; customer-created parameter groups are not
+	// accepted during creation. For an existing pool, PUT or PATCH can associate either the corresponding default parameter
+	// group or a customer-created parameter group. The create-visible shape intentionally supports both resource ID forms so a
+	// future API version can allow customer-created parameter groups during creation without a breaking schema change.
 	ParameterGroup *PoolParameterGroupReference `json:"parameterGroup,omitempty"`
 
 	// ScheduledMaintenance: The scheduled maintenance configuration for the pool. The properties available depend on the
@@ -1238,11 +1193,12 @@ type PoolProperties_STATUS struct {
 	// deallocate runtime compute without changing the configured node count, stop the pool.
 	NodeCount *int `json:"nodeCount,omitempty"`
 
-	// ParameterGroup: The required parameter group associated with the pool. When creating a new pool in this API version, the
-	// caller must supply the corresponding default parameter group; customer-created parameter groups are not accepted during
-	// creation. For an existing pool, PUT or PATCH can associate either the corresponding default parameter group or a
-	// customer-created parameter group. The create-visible shape intentionally supports both resource ID forms so a future API
-	// version can allow customer-created parameter groups during creation without a breaking schema change.
+	// ParameterGroup: The parameter group associated with the pool. When omitted during creation, the service applies the
+	// default parameter group compatible with the parent cluster's PostgreSQL version. When supplied during creation in this
+	// API version, it must reference the corresponding default parameter group; customer-created parameter groups are not
+	// accepted during creation. For an existing pool, PUT or PATCH can associate either the corresponding default parameter
+	// group or a customer-created parameter group. The create-visible shape intentionally supports both resource ID forms so a
+	// future API version can allow customer-created parameter groups during creation without a breaking schema change.
 	ParameterGroup *PoolParameterGroupReference_STATUS `json:"parameterGroup,omitempty"`
 
 	// ProvisioningState: The provisioning state of the pool.
@@ -2039,9 +1995,10 @@ type PoolParameterGroupReference struct {
 	ApplyMethod *ParameterApplyMethod `json:"applyMethod,omitempty"`
 
 	// +kubebuilder:validation:Required
-	// ParameterGroupResourceReference: The Azure resource ID of the associated parameter group. Initial pool creation in this
-	// API version requires the corresponding Microsoft.HorizonDb/locations/parameterGroups resource. For an existing pool, PUT
-	// can specify either the corresponding default group or a customer-created Microsoft.HorizonDb/parameterGroups resource.
+	// ParameterGroupResourceReference: The Azure resource ID of the associated parameter group. When the parameter group is
+	// supplied during initial pool creation in this API version, the ID must identify the corresponding
+	// Microsoft.HorizonDb/locations/parameterGroups resource. For an existing pool, PUT can specify either the corresponding
+	// default group or a customer-created Microsoft.HorizonDb/parameterGroups resource.
 	ParameterGroupResourceReference *genruntime.ResourceReference `armReference:"ParameterGroupResourceId" json:"parameterGroupResourceReference,omitempty"`
 }
 
@@ -2188,9 +2145,10 @@ type PoolParameterGroupReference_STATUS struct {
 	// scheduled maintenance do not apply pending parameter changes.
 	ApplyMethod *ParameterApplyMethod_STATUS `json:"applyMethod,omitempty"`
 
-	// ParameterGroupResourceId: The Azure resource ID of the associated parameter group. Initial pool creation in this API
-	// version requires the corresponding Microsoft.HorizonDb/locations/parameterGroups resource. For an existing pool, PUT can
-	// specify either the corresponding default group or a customer-created Microsoft.HorizonDb/parameterGroups resource.
+	// ParameterGroupResourceId: The Azure resource ID of the associated parameter group. When the parameter group is supplied
+	// during initial pool creation in this API version, the ID must identify the corresponding
+	// Microsoft.HorizonDb/locations/parameterGroups resource. For an existing pool, PUT can specify either the corresponding
+	// default group or a customer-created Microsoft.HorizonDb/parameterGroups resource.
 	ParameterGroupResourceId *string `json:"parameterGroupResourceId,omitempty"`
 
 	// SyncStatus: The synchronization status between the pool and its parameter group. PendingReboot changes remain pending

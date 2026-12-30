@@ -62,9 +62,6 @@ func ClustersPool_STATUSGenerator() *rapid.Generator[ClustersPool_STATUS] {
 	ptrString := rapid.Ptr(rapid.String(), true)
 	properties := rapid.Ptr(PoolProperties_STATUSGenerator(), true)
 	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
-	tags := rapid.MapOf(
-		rapid.String(),
-		rapid.String())
 
 	clustersPool_STATUSGenerator = rapid.Custom(func(t *rapid.T) ClustersPool_STATUS {
 		var result ClustersPool_STATUS
@@ -72,7 +69,6 @@ func ClustersPool_STATUSGenerator() *rapid.Generator[ClustersPool_STATUS] {
 		result.Name = ptrString.Draw(t, "Name")
 		result.Properties = properties.Draw(t, "Properties")
 		result.SystemData = systemData.Draw(t, "SystemData")
-		result.Tags = tags.Draw(t, "Tags")
 		result.Type = ptrString.Draw(t, "Type")
 		return result
 	})
@@ -310,7 +306,7 @@ func PoolProperties_STATUSGenerator() *rapid.Generator[PoolProperties_STATUS] {
 	highAvailability := rapid.Ptr(PoolHighAvailability_STATUSGenerator(), true)
 	nodeCount := rapid.Ptr(rapid.Int(), true)
 	parameterGroup := rapid.Ptr(PoolParameterGroupReference_STATUSGenerator(), true)
-	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_InProgress, ProvisioningState_STATUS_Provisioning, ProvisioningState_STATUS_Succeeded}), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_InProgress, ProvisioningState_STATUS_Provisioning, ProvisioningState_STATUS_Succeeded, ProvisioningState_STATUS_Updating}), true)
 	scheduledMaintenance := rapid.Ptr(ScheduledMaintenanceProperties_STATUSGenerator(), true)
 	state := rapid.Ptr(rapid.SampledFrom([]PoolState_STATUS{PoolState_STATUS_Deleting, PoolState_STATUS_Inaccessible, PoolState_STATUS_Provisioning, PoolState_STATUS_Ready, PoolState_STATUS_Restarting, PoolState_STATUS_Starting, PoolState_STATUS_Stopped, PoolState_STATUS_Stopping, PoolState_STATUS_Updating}), true)
 

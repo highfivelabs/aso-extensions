@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_AiManagersNamespacesModelDeployment_Spec_WhenSerializedToJson_Deserial
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AiManagersNamespacesModelDeployment_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAiManagersNamespacesModelDeployment_Spec, AiManagersNamespacesModelDeployment_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAiManagersNamespacesModelDeployment_Spec)
 }
 
 // RunJSONSerializationTestForAiManagersNamespacesModelDeployment_Spec runs a test to see if a specific instance of AiManagersNamespacesModelDeployment_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForAiManagersNamespacesModelDeployment_Spec(subject AiManagersNamespacesModelDeployment_Spec) string {
+func RunJSONSerializationTestForAiManagersNamespacesModelDeployment_Spec(t *rapid.T) {
+	subject := AiManagersNamespacesModelDeployment_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AiManagersNamespacesModelDeployment_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,46 +45,31 @@ func RunJSONSerializationTestForAiManagersNamespacesModelDeployment_Spec(subject
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AiManagersNamespacesModelDeployment_Spec instances for property testing - lazily instantiated by
 // AiManagersNamespacesModelDeployment_SpecGenerator()
-var aiManagersNamespacesModelDeployment_SpecGenerator gopter.Gen
+var aiManagersNamespacesModelDeployment_SpecGenerator *rapid.Generator[AiManagersNamespacesModelDeployment_Spec]
 
 // AiManagersNamespacesModelDeployment_SpecGenerator returns a generator of AiManagersNamespacesModelDeployment_Spec instances for property testing.
-// We first initialize aiManagersNamespacesModelDeployment_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func AiManagersNamespacesModelDeployment_SpecGenerator() gopter.Gen {
+func AiManagersNamespacesModelDeployment_SpecGenerator() *rapid.Generator[AiManagersNamespacesModelDeployment_Spec] {
 	if aiManagersNamespacesModelDeployment_SpecGenerator != nil {
 		return aiManagersNamespacesModelDeployment_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiManagersNamespacesModelDeployment_Spec(generators)
-	aiManagersNamespacesModelDeployment_SpecGenerator = gen.Struct(reflect.TypeOf(AiManagersNamespacesModelDeployment_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(ModelDeploymentPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAiManagersNamespacesModelDeployment_Spec(generators)
-	AddRelatedPropertyGeneratorsForAiManagersNamespacesModelDeployment_Spec(generators)
-	aiManagersNamespacesModelDeployment_SpecGenerator = gen.Struct(reflect.TypeOf(AiManagersNamespacesModelDeployment_Spec{}), generators)
+	aiManagersNamespacesModelDeployment_SpecGenerator = rapid.Custom(func(t *rapid.T) AiManagersNamespacesModelDeployment_Spec {
+		var result AiManagersNamespacesModelDeployment_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return aiManagersNamespacesModelDeployment_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAiManagersNamespacesModelDeployment_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAiManagersNamespacesModelDeployment_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForAiManagersNamespacesModelDeployment_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAiManagersNamespacesModelDeployment_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(ModelDeploymentPropertiesGenerator())
 }
 
 func Test_AutoscaleProfile_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -104,29 +79,23 @@ func Test_AutoscaleProfile_WhenSerializedToJson_DeserializesAsEqual(t *testing.T
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AutoscaleProfile via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAutoscaleProfile, AutoscaleProfileGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAutoscaleProfile)
 }
 
 // RunJSONSerializationTestForAutoscaleProfile runs a test to see if a specific instance of AutoscaleProfile round trips to JSON and back losslessly
-func RunJSONSerializationTestForAutoscaleProfile(subject AutoscaleProfile) string {
+func RunJSONSerializationTestForAutoscaleProfile(t *rapid.T) {
+	subject := AutoscaleProfileGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AutoscaleProfile
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -135,32 +104,29 @@ func RunJSONSerializationTestForAutoscaleProfile(subject AutoscaleProfile) strin
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AutoscaleProfile instances for property testing - lazily instantiated by AutoscaleProfileGenerator()
-var autoscaleProfileGenerator gopter.Gen
+var autoscaleProfileGenerator *rapid.Generator[AutoscaleProfile]
 
 // AutoscaleProfileGenerator returns a generator of AutoscaleProfile instances for property testing.
-func AutoscaleProfileGenerator() gopter.Gen {
+func AutoscaleProfileGenerator() *rapid.Generator[AutoscaleProfile] {
 	if autoscaleProfileGenerator != nil {
 		return autoscaleProfileGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAutoscaleProfile(generators)
-	autoscaleProfileGenerator = gen.Struct(reflect.TypeOf(AutoscaleProfile{}), generators)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+
+	autoscaleProfileGenerator = rapid.Custom(func(t *rapid.T) AutoscaleProfile {
+		var result AutoscaleProfile
+		result.MaxReplicas = ptrInt.Draw(t, "MaxReplicas")
+		result.MinReplicas = ptrInt.Draw(t, "MinReplicas")
+		return result
+	})
 
 	return autoscaleProfileGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAutoscaleProfile is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAutoscaleProfile(gens map[string]gopter.Gen) {
-	gens["MaxReplicas"] = gen.PtrOf(gen.Int())
-	gens["MinReplicas"] = gen.PtrOf(gen.Int())
 }
 
 func Test_ManualScalingProfile_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -170,29 +136,23 @@ func Test_ManualScalingProfile_WhenSerializedToJson_DeserializesAsEqual(t *testi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManualScalingProfile via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManualScalingProfile, ManualScalingProfileGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManualScalingProfile)
 }
 
 // RunJSONSerializationTestForManualScalingProfile runs a test to see if a specific instance of ManualScalingProfile round trips to JSON and back losslessly
-func RunJSONSerializationTestForManualScalingProfile(subject ManualScalingProfile) string {
+func RunJSONSerializationTestForManualScalingProfile(t *rapid.T) {
+	subject := ManualScalingProfileGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManualScalingProfile
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -201,32 +161,29 @@ func RunJSONSerializationTestForManualScalingProfile(subject ManualScalingProfil
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManualScalingProfile instances for property testing - lazily instantiated by
 // ManualScalingProfileGenerator()
-var manualScalingProfileGenerator gopter.Gen
+var manualScalingProfileGenerator *rapid.Generator[ManualScalingProfile]
 
 // ManualScalingProfileGenerator returns a generator of ManualScalingProfile instances for property testing.
-func ManualScalingProfileGenerator() gopter.Gen {
+func ManualScalingProfileGenerator() *rapid.Generator[ManualScalingProfile] {
 	if manualScalingProfileGenerator != nil {
 		return manualScalingProfileGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManualScalingProfile(generators)
-	manualScalingProfileGenerator = gen.Struct(reflect.TypeOf(ManualScalingProfile{}), generators)
+	replicas := rapid.Ptr(rapid.Int(), true)
+
+	manualScalingProfileGenerator = rapid.Custom(func(t *rapid.T) ManualScalingProfile {
+		var result ManualScalingProfile
+		result.Replicas = replicas.Draw(t, "Replicas")
+		return result
+	})
 
 	return manualScalingProfileGenerator
-}
-
-// AddIndependentPropertyGeneratorsForManualScalingProfile is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManualScalingProfile(gens map[string]gopter.Gen) {
-	gens["Replicas"] = gen.PtrOf(gen.Int())
 }
 
 func Test_ModelDeploymentOverrides_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -236,29 +193,23 @@ func Test_ModelDeploymentOverrides_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ModelDeploymentOverrides via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForModelDeploymentOverrides, ModelDeploymentOverridesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForModelDeploymentOverrides)
 }
 
 // RunJSONSerializationTestForModelDeploymentOverrides runs a test to see if a specific instance of ModelDeploymentOverrides round trips to JSON and back losslessly
-func RunJSONSerializationTestForModelDeploymentOverrides(subject ModelDeploymentOverrides) string {
+func RunJSONSerializationTestForModelDeploymentOverrides(t *rapid.T) {
+	subject := ModelDeploymentOverridesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ModelDeploymentOverrides
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -267,34 +218,31 @@ func RunJSONSerializationTestForModelDeploymentOverrides(subject ModelDeployment
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ModelDeploymentOverrides instances for property testing - lazily instantiated by
 // ModelDeploymentOverridesGenerator()
-var modelDeploymentOverridesGenerator gopter.Gen
+var modelDeploymentOverridesGenerator *rapid.Generator[ModelDeploymentOverrides]
 
 // ModelDeploymentOverridesGenerator returns a generator of ModelDeploymentOverrides instances for property testing.
-func ModelDeploymentOverridesGenerator() gopter.Gen {
+func ModelDeploymentOverridesGenerator() *rapid.Generator[ModelDeploymentOverrides] {
 	if modelDeploymentOverridesGenerator != nil {
 		return modelDeploymentOverridesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForModelDeploymentOverrides(generators)
-	modelDeploymentOverridesGenerator = gen.Struct(reflect.TypeOf(ModelDeploymentOverrides{}), generators)
+	values := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
+
+	modelDeploymentOverridesGenerator = rapid.Custom(func(t *rapid.T) ModelDeploymentOverrides {
+		var result ModelDeploymentOverrides
+		result.Values = values.Draw(t, "Values")
+		return result
+	})
 
 	return modelDeploymentOverridesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForModelDeploymentOverrides is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForModelDeploymentOverrides(gens map[string]gopter.Gen) {
-	gens["Values"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
 }
 
 func Test_ModelDeploymentProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -304,29 +252,23 @@ func Test_ModelDeploymentProperties_WhenSerializedToJson_DeserializesAsEqual(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ModelDeploymentProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForModelDeploymentProperties, ModelDeploymentPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForModelDeploymentProperties)
 }
 
 // RunJSONSerializationTestForModelDeploymentProperties runs a test to see if a specific instance of ModelDeploymentProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForModelDeploymentProperties(subject ModelDeploymentProperties) string {
+func RunJSONSerializationTestForModelDeploymentProperties(t *rapid.T) {
+	subject := ModelDeploymentPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ModelDeploymentProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -335,50 +277,37 @@ func RunJSONSerializationTestForModelDeploymentProperties(subject ModelDeploymen
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ModelDeploymentProperties instances for property testing - lazily instantiated by
 // ModelDeploymentPropertiesGenerator()
-var modelDeploymentPropertiesGenerator gopter.Gen
+var modelDeploymentPropertiesGenerator *rapid.Generator[ModelDeploymentProperties]
 
 // ModelDeploymentPropertiesGenerator returns a generator of ModelDeploymentProperties instances for property testing.
-// We first initialize modelDeploymentPropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ModelDeploymentPropertiesGenerator() gopter.Gen {
+func ModelDeploymentPropertiesGenerator() *rapid.Generator[ModelDeploymentProperties] {
 	if modelDeploymentPropertiesGenerator != nil {
 		return modelDeploymentPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForModelDeploymentProperties(generators)
-	modelDeploymentPropertiesGenerator = gen.Struct(reflect.TypeOf(ModelDeploymentProperties{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	overrides := rapid.Ptr(ModelDeploymentOverridesGenerator(), true)
+	performanceMode := rapid.Ptr(rapid.SampledFrom([]ModelDeploymentPerformanceMode{ModelDeploymentPerformanceMode_Balanced, ModelDeploymentPerformanceMode_Latency, ModelDeploymentPerformanceMode_Throughput}), true)
+	scale := rapid.Ptr(ScalingProfileGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForModelDeploymentProperties(generators)
-	AddRelatedPropertyGeneratorsForModelDeploymentProperties(generators)
-	modelDeploymentPropertiesGenerator = gen.Struct(reflect.TypeOf(ModelDeploymentProperties{}), generators)
+	modelDeploymentPropertiesGenerator = rapid.Custom(func(t *rapid.T) ModelDeploymentProperties {
+		var result ModelDeploymentProperties
+		result.ModelResourceId = ptrString.Draw(t, "ModelResourceId")
+		result.ModelSourceResourceId = ptrString.Draw(t, "ModelSourceResourceId")
+		result.Overrides = overrides.Draw(t, "Overrides")
+		result.PerformanceMode = performanceMode.Draw(t, "PerformanceMode")
+		result.Scale = scale.Draw(t, "Scale")
+		result.VmSize = ptrString.Draw(t, "VmSize")
+		return result
+	})
 
 	return modelDeploymentPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForModelDeploymentProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForModelDeploymentProperties(gens map[string]gopter.Gen) {
-	gens["ModelResourceId"] = gen.PtrOf(gen.AlphaString())
-	gens["ModelSourceResourceId"] = gen.PtrOf(gen.AlphaString())
-	gens["PerformanceMode"] = gen.PtrOf(gen.OneConstOf(ModelDeploymentPerformanceMode_Balanced, ModelDeploymentPerformanceMode_Latency, ModelDeploymentPerformanceMode_Throughput))
-	gens["VmSize"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForModelDeploymentProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForModelDeploymentProperties(gens map[string]gopter.Gen) {
-	gens["Overrides"] = gen.PtrOf(ModelDeploymentOverridesGenerator())
-	gens["Scale"] = gen.PtrOf(ScalingProfileGenerator())
 }
 
 func Test_ScalingProfile_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -388,29 +317,23 @@ func Test_ScalingProfile_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ScalingProfile via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForScalingProfile, ScalingProfileGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForScalingProfile)
 }
 
 // RunJSONSerializationTestForScalingProfile runs a test to see if a specific instance of ScalingProfile round trips to JSON and back losslessly
-func RunJSONSerializationTestForScalingProfile(subject ScalingProfile) string {
+func RunJSONSerializationTestForScalingProfile(t *rapid.T) {
+	subject := ScalingProfileGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ScalingProfile
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -419,30 +342,28 @@ func RunJSONSerializationTestForScalingProfile(subject ScalingProfile) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ScalingProfile instances for property testing - lazily instantiated by ScalingProfileGenerator()
-var scalingProfileGenerator gopter.Gen
+var scalingProfileGenerator *rapid.Generator[ScalingProfile]
 
 // ScalingProfileGenerator returns a generator of ScalingProfile instances for property testing.
-func ScalingProfileGenerator() gopter.Gen {
+func ScalingProfileGenerator() *rapid.Generator[ScalingProfile] {
 	if scalingProfileGenerator != nil {
 		return scalingProfileGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForScalingProfile(generators)
-	scalingProfileGenerator = gen.Struct(reflect.TypeOf(ScalingProfile{}), generators)
+	autoscale := rapid.Ptr(AutoscaleProfileGenerator(), true)
+	manual := rapid.Ptr(ManualScalingProfileGenerator(), true)
+
+	scalingProfileGenerator = rapid.Custom(func(t *rapid.T) ScalingProfile {
+		var result ScalingProfile
+		result.Autoscale = autoscale.Draw(t, "Autoscale")
+		result.Manual = manual.Draw(t, "Manual")
+		return result
+	})
 
 	return scalingProfileGenerator
-}
-
-// AddRelatedPropertyGeneratorsForScalingProfile is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForScalingProfile(gens map[string]gopter.Gen) {
-	gens["Autoscale"] = gen.PtrOf(AutoscaleProfileGenerator())
-	gens["Manual"] = gen.PtrOf(ManualScalingProfileGenerator())
 }

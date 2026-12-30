@@ -201,7 +201,7 @@ func ChangeDataCaptureCapabilityProperties_STATUSGenerator() *rapid.Generator[Ch
 	effectiveState := rapid.Ptr(rapid.SampledFrom([]ChangeDataCaptureEffectiveState_STATUS{ChangeDataCaptureEffectiveState_STATUS_Degraded, ChangeDataCaptureEffectiveState_STATUS_Disabled, ChangeDataCaptureEffectiveState_STATUS_Disabling, ChangeDataCaptureEffectiveState_STATUS_Enabled, ChangeDataCaptureEffectiveState_STATUS_Enabling, ChangeDataCaptureEffectiveState_STATUS_Failed}), true)
 	extension := rapid.Ptr(ChangeDataCaptureExtensionStatus_STATUSGenerator(), true)
 	prerequisites := rapid.Ptr(ChangeDataCapturePrerequisiteStatus_STATUSGenerator(), true)
-	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_InProgress, ProvisioningState_STATUS_Provisioning, ProvisioningState_STATUS_Succeeded}), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_InProgress, ProvisioningState_STATUS_Provisioning, ProvisioningState_STATUS_Succeeded, ProvisioningState_STATUS_Updating}), true)
 	replicationArchitecture := rapid.Ptr(rapid.SampledFrom([]ChangeDataCaptureReplicationArchitecture_STATUS{ChangeDataCaptureReplicationArchitecture_STATUS_ComputeBased, ChangeDataCaptureReplicationArchitecture_STATUS_Hybrid, ChangeDataCaptureReplicationArchitecture_STATUS_StorageBased}), true)
 	status := rapid.Ptr(ChangeDataCaptureStatus_STATUSGenerator(), true)
 

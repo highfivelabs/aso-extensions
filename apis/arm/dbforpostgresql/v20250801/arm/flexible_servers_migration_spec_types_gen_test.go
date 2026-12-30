@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_AdminCredentials_WhenSerializedToJson_DeserializesAsEqual(t *testing.T
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AdminCredentials via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAdminCredentials, AdminCredentialsGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAdminCredentials)
 }
 
 // RunJSONSerializationTestForAdminCredentials runs a test to see if a specific instance of AdminCredentials round trips to JSON and back losslessly
-func RunJSONSerializationTestForAdminCredentials(subject AdminCredentials) string {
+func RunJSONSerializationTestForAdminCredentials(t *rapid.T) {
+	subject := AdminCredentialsGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AdminCredentials
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,32 +45,29 @@ func RunJSONSerializationTestForAdminCredentials(subject AdminCredentials) strin
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AdminCredentials instances for property testing - lazily instantiated by AdminCredentialsGenerator()
-var adminCredentialsGenerator gopter.Gen
+var adminCredentialsGenerator *rapid.Generator[AdminCredentials]
 
 // AdminCredentialsGenerator returns a generator of AdminCredentials instances for property testing.
-func AdminCredentialsGenerator() gopter.Gen {
+func AdminCredentialsGenerator() *rapid.Generator[AdminCredentials] {
 	if adminCredentialsGenerator != nil {
 		return adminCredentialsGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAdminCredentials(generators)
-	adminCredentialsGenerator = gen.Struct(reflect.TypeOf(AdminCredentials{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	adminCredentialsGenerator = rapid.Custom(func(t *rapid.T) AdminCredentials {
+		var result AdminCredentials
+		result.SourceServerPassword = ptrString.Draw(t, "SourceServerPassword")
+		result.TargetServerPassword = ptrString.Draw(t, "TargetServerPassword")
+		return result
+	})
 
 	return adminCredentialsGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAdminCredentials is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAdminCredentials(gens map[string]gopter.Gen) {
-	gens["SourceServerPassword"] = gen.PtrOf(gen.AlphaString())
-	gens["TargetServerPassword"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_FlexibleServersMigration_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -90,29 +77,23 @@ func Test_FlexibleServersMigration_Spec_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of FlexibleServersMigration_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForFlexibleServersMigration_Spec, FlexibleServersMigration_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForFlexibleServersMigration_Spec)
 }
 
 // RunJSONSerializationTestForFlexibleServersMigration_Spec runs a test to see if a specific instance of FlexibleServersMigration_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForFlexibleServersMigration_Spec(subject FlexibleServersMigration_Spec) string {
+func RunJSONSerializationTestForFlexibleServersMigration_Spec(t *rapid.T) {
+	subject := FlexibleServersMigration_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual FlexibleServersMigration_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -121,50 +102,37 @@ func RunJSONSerializationTestForFlexibleServersMigration_Spec(subject FlexibleSe
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of FlexibleServersMigration_Spec instances for property testing - lazily instantiated by
 // FlexibleServersMigration_SpecGenerator()
-var flexibleServersMigration_SpecGenerator gopter.Gen
+var flexibleServersMigration_SpecGenerator *rapid.Generator[FlexibleServersMigration_Spec]
 
 // FlexibleServersMigration_SpecGenerator returns a generator of FlexibleServersMigration_Spec instances for property testing.
-// We first initialize flexibleServersMigration_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func FlexibleServersMigration_SpecGenerator() gopter.Gen {
+func FlexibleServersMigration_SpecGenerator() *rapid.Generator[FlexibleServersMigration_Spec] {
 	if flexibleServersMigration_SpecGenerator != nil {
 		return flexibleServersMigration_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFlexibleServersMigration_Spec(generators)
-	flexibleServersMigration_SpecGenerator = gen.Struct(reflect.TypeOf(FlexibleServersMigration_Spec{}), generators)
+	location := rapid.Ptr(rapid.String(), true)
+	name := rapid.String()
+	properties := rapid.Ptr(MigrationPropertiesGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFlexibleServersMigration_Spec(generators)
-	AddRelatedPropertyGeneratorsForFlexibleServersMigration_Spec(generators)
-	flexibleServersMigration_SpecGenerator = gen.Struct(reflect.TypeOf(FlexibleServersMigration_Spec{}), generators)
+	flexibleServersMigration_SpecGenerator = rapid.Custom(func(t *rapid.T) FlexibleServersMigration_Spec {
+		var result FlexibleServersMigration_Spec
+		result.Location = location.Draw(t, "Location")
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Tags = tags.Draw(t, "Tags")
+		return result
+	})
 
 	return flexibleServersMigration_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForFlexibleServersMigration_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForFlexibleServersMigration_Spec(gens map[string]gopter.Gen) {
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.AlphaString()
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForFlexibleServersMigration_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForFlexibleServersMigration_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(MigrationPropertiesGenerator())
 }
 
 func Test_MigrationProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -174,29 +142,23 @@ func Test_MigrationProperties_WhenSerializedToJson_DeserializesAsEqual(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of MigrationProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForMigrationProperties, MigrationPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForMigrationProperties)
 }
 
 // RunJSONSerializationTestForMigrationProperties runs a test to see if a specific instance of MigrationProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForMigrationProperties(subject MigrationProperties) string {
+func RunJSONSerializationTestForMigrationProperties(t *rapid.T) {
+	subject := MigrationPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual MigrationProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -205,92 +167,60 @@ func RunJSONSerializationTestForMigrationProperties(subject MigrationProperties)
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of MigrationProperties instances for property testing - lazily instantiated by
 // MigrationPropertiesGenerator()
-var migrationPropertiesGenerator gopter.Gen
+var migrationPropertiesGenerator *rapid.Generator[MigrationProperties]
 
 // MigrationPropertiesGenerator returns a generator of MigrationProperties instances for property testing.
-// We first initialize migrationPropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func MigrationPropertiesGenerator() gopter.Gen {
+func MigrationPropertiesGenerator() *rapid.Generator[MigrationProperties] {
 	if migrationPropertiesGenerator != nil {
 		return migrationPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForMigrationProperties(generators)
-	migrationPropertiesGenerator = gen.Struct(reflect.TypeOf(MigrationProperties{}), generators)
+	sliceOfString := rapid.SliceOf(rapid.String())
+	ptrString := rapid.Ptr(rapid.String(), true)
+	cancel := rapid.Ptr(rapid.SampledFrom([]Cancel{Cancel_False, Cancel_True}), true)
+	migrateRoles := rapid.Ptr(rapid.SampledFrom([]MigrateRolesAndPermissions{MigrateRolesAndPermissions_False, MigrateRolesAndPermissions_True}), true)
+	migrationMode := rapid.Ptr(rapid.SampledFrom([]MigrationMode{MigrationMode_Offline, MigrationMode_Online}), true)
+	migrationOption := rapid.Ptr(rapid.SampledFrom([]MigrationOption{MigrationOption_Migrate, MigrationOption_Validate, MigrationOption_ValidateAndMigrate}), true)
+	overwriteDbsInTarget := rapid.Ptr(rapid.SampledFrom([]OverwriteDatabasesOnTargetServer{OverwriteDatabasesOnTargetServer_False, OverwriteDatabasesOnTargetServer_True}), true)
+	secretParameters := rapid.Ptr(MigrationSecretParametersGenerator(), true)
+	setupLogicalReplicationOnSourceDbIfNeeded := rapid.Ptr(rapid.SampledFrom([]LogicalReplicationOnSourceServer{LogicalReplicationOnSourceServer_False, LogicalReplicationOnSourceServer_True}), true)
+	sourceType := rapid.Ptr(rapid.SampledFrom([]SourceType{SourceType_AWS, SourceType_AWS_AURORA, SourceType_AWS_EC2, SourceType_AWS_RDS, SourceType_ApsaraDB_RDS, SourceType_AzureVM, SourceType_Crunchy_PostgreSQL, SourceType_Digital_Ocean_Droplets, SourceType_Digital_Ocean_PostgreSQL, SourceType_EDB, SourceType_EDB_Oracle_Server, SourceType_EDB_PostgreSQL, SourceType_GCP, SourceType_GCP_AlloyDB, SourceType_GCP_CloudSQL, SourceType_GCP_Compute, SourceType_Heroku_PostgreSQL, SourceType_Huawei_Compute, SourceType_Huawei_RDS, SourceType_OnPremises, SourceType_PostgreSQLCosmosDB, SourceType_PostgreSQLFlexibleServer, SourceType_PostgreSQLSingleServer, SourceType_Supabase_PostgreSQL}), true)
+	sslMode := rapid.Ptr(rapid.SampledFrom([]SslMode{SslMode_Prefer, SslMode_Require, SslMode_VerifyCA, SslMode_VerifyFull}), true)
+	startDataMigration := rapid.Ptr(rapid.SampledFrom([]StartDataMigration{StartDataMigration_False, StartDataMigration_True}), true)
+	triggerCutover := rapid.Ptr(rapid.SampledFrom([]TriggerCutover{TriggerCutover_False, TriggerCutover_True}), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForMigrationProperties(generators)
-	AddRelatedPropertyGeneratorsForMigrationProperties(generators)
-	migrationPropertiesGenerator = gen.Struct(reflect.TypeOf(MigrationProperties{}), generators)
+	migrationPropertiesGenerator = rapid.Custom(func(t *rapid.T) MigrationProperties {
+		var result MigrationProperties
+		result.Cancel = cancel.Draw(t, "Cancel")
+		result.DbsToCancelMigrationOn = sliceOfString.Draw(t, "DbsToCancelMigrationOn")
+		result.DbsToMigrate = sliceOfString.Draw(t, "DbsToMigrate")
+		result.DbsToTriggerCutoverOn = sliceOfString.Draw(t, "DbsToTriggerCutoverOn")
+		result.MigrateRoles = migrateRoles.Draw(t, "MigrateRoles")
+		result.MigrationInstanceResourceId = ptrString.Draw(t, "MigrationInstanceResourceId")
+		result.MigrationMode = migrationMode.Draw(t, "MigrationMode")
+		result.MigrationOption = migrationOption.Draw(t, "MigrationOption")
+		result.MigrationWindowEndTimeInUtc = ptrString.Draw(t, "MigrationWindowEndTimeInUtc")
+		result.MigrationWindowStartTimeInUtc = ptrString.Draw(t, "MigrationWindowStartTimeInUtc")
+		result.OverwriteDbsInTarget = overwriteDbsInTarget.Draw(t, "OverwriteDbsInTarget")
+		result.SecretParameters = secretParameters.Draw(t, "SecretParameters")
+		result.SetupLogicalReplicationOnSourceDbIfNeeded = setupLogicalReplicationOnSourceDbIfNeeded.Draw(t, "SetupLogicalReplicationOnSourceDbIfNeeded")
+		result.SourceDbServerFullyQualifiedDomainName = ptrString.Draw(t, "SourceDbServerFullyQualifiedDomainName")
+		result.SourceDbServerResourceId = ptrString.Draw(t, "SourceDbServerResourceId")
+		result.SourceType = sourceType.Draw(t, "SourceType")
+		result.SslMode = sslMode.Draw(t, "SslMode")
+		result.StartDataMigration = startDataMigration.Draw(t, "StartDataMigration")
+		result.TargetDbServerFullyQualifiedDomainName = ptrString.Draw(t, "TargetDbServerFullyQualifiedDomainName")
+		result.TriggerCutover = triggerCutover.Draw(t, "TriggerCutover")
+		return result
+	})
 
 	return migrationPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForMigrationProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForMigrationProperties(gens map[string]gopter.Gen) {
-	gens["Cancel"] = gen.PtrOf(gen.OneConstOf(Cancel_False, Cancel_True))
-	gens["DbsToCancelMigrationOn"] = gen.SliceOf(gen.AlphaString())
-	gens["DbsToMigrate"] = gen.SliceOf(gen.AlphaString())
-	gens["DbsToTriggerCutoverOn"] = gen.SliceOf(gen.AlphaString())
-	gens["MigrateRoles"] = gen.PtrOf(gen.OneConstOf(MigrateRolesAndPermissions_False, MigrateRolesAndPermissions_True))
-	gens["MigrationInstanceResourceId"] = gen.PtrOf(gen.AlphaString())
-	gens["MigrationMode"] = gen.PtrOf(gen.OneConstOf(MigrationMode_Offline, MigrationMode_Online))
-	gens["MigrationOption"] = gen.PtrOf(gen.OneConstOf(MigrationOption_Migrate, MigrationOption_Validate, MigrationOption_ValidateAndMigrate))
-	gens["MigrationWindowEndTimeInUtc"] = gen.PtrOf(gen.AlphaString())
-	gens["MigrationWindowStartTimeInUtc"] = gen.PtrOf(gen.AlphaString())
-	gens["OverwriteDbsInTarget"] = gen.PtrOf(gen.OneConstOf(OverwriteDatabasesOnTargetServer_False, OverwriteDatabasesOnTargetServer_True))
-	gens["SetupLogicalReplicationOnSourceDbIfNeeded"] = gen.PtrOf(gen.OneConstOf(LogicalReplicationOnSourceServer_False, LogicalReplicationOnSourceServer_True))
-	gens["SourceDbServerFullyQualifiedDomainName"] = gen.PtrOf(gen.AlphaString())
-	gens["SourceDbServerResourceId"] = gen.PtrOf(gen.AlphaString())
-	gens["SourceType"] = gen.PtrOf(gen.OneConstOf(
-		SourceType_AWS,
-		SourceType_AWS_AURORA,
-		SourceType_AWS_EC2,
-		SourceType_AWS_RDS,
-		SourceType_ApsaraDB_RDS,
-		SourceType_AzureVM,
-		SourceType_Crunchy_PostgreSQL,
-		SourceType_Digital_Ocean_Droplets,
-		SourceType_Digital_Ocean_PostgreSQL,
-		SourceType_EDB,
-		SourceType_EDB_Oracle_Server,
-		SourceType_EDB_PostgreSQL,
-		SourceType_GCP,
-		SourceType_GCP_AlloyDB,
-		SourceType_GCP_CloudSQL,
-		SourceType_GCP_Compute,
-		SourceType_Heroku_PostgreSQL,
-		SourceType_Huawei_Compute,
-		SourceType_Huawei_RDS,
-		SourceType_OnPremises,
-		SourceType_PostgreSQLCosmosDB,
-		SourceType_PostgreSQLFlexibleServer,
-		SourceType_PostgreSQLSingleServer,
-		SourceType_Supabase_PostgreSQL))
-	gens["SslMode"] = gen.PtrOf(gen.OneConstOf(
-		SslMode_Prefer,
-		SslMode_Require,
-		SslMode_VerifyCA,
-		SslMode_VerifyFull))
-	gens["StartDataMigration"] = gen.PtrOf(gen.OneConstOf(StartDataMigration_False, StartDataMigration_True))
-	gens["TargetDbServerFullyQualifiedDomainName"] = gen.PtrOf(gen.AlphaString())
-	gens["TriggerCutover"] = gen.PtrOf(gen.OneConstOf(TriggerCutover_False, TriggerCutover_True))
-}
-
-// AddRelatedPropertyGeneratorsForMigrationProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForMigrationProperties(gens map[string]gopter.Gen) {
-	gens["SecretParameters"] = gen.PtrOf(MigrationSecretParametersGenerator())
 }
 
 func Test_MigrationSecretParameters_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -300,29 +230,23 @@ func Test_MigrationSecretParameters_WhenSerializedToJson_DeserializesAsEqual(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of MigrationSecretParameters via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForMigrationSecretParameters, MigrationSecretParametersGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForMigrationSecretParameters)
 }
 
 // RunJSONSerializationTestForMigrationSecretParameters runs a test to see if a specific instance of MigrationSecretParameters round trips to JSON and back losslessly
-func RunJSONSerializationTestForMigrationSecretParameters(subject MigrationSecretParameters) string {
+func RunJSONSerializationTestForMigrationSecretParameters(t *rapid.T) {
+	subject := MigrationSecretParametersGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual MigrationSecretParameters
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -331,45 +255,30 @@ func RunJSONSerializationTestForMigrationSecretParameters(subject MigrationSecre
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of MigrationSecretParameters instances for property testing - lazily instantiated by
 // MigrationSecretParametersGenerator()
-var migrationSecretParametersGenerator gopter.Gen
+var migrationSecretParametersGenerator *rapid.Generator[MigrationSecretParameters]
 
 // MigrationSecretParametersGenerator returns a generator of MigrationSecretParameters instances for property testing.
-// We first initialize migrationSecretParametersGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func MigrationSecretParametersGenerator() gopter.Gen {
+func MigrationSecretParametersGenerator() *rapid.Generator[MigrationSecretParameters] {
 	if migrationSecretParametersGenerator != nil {
 		return migrationSecretParametersGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForMigrationSecretParameters(generators)
-	migrationSecretParametersGenerator = gen.Struct(reflect.TypeOf(MigrationSecretParameters{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	adminCredentials := rapid.Ptr(AdminCredentialsGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForMigrationSecretParameters(generators)
-	AddRelatedPropertyGeneratorsForMigrationSecretParameters(generators)
-	migrationSecretParametersGenerator = gen.Struct(reflect.TypeOf(MigrationSecretParameters{}), generators)
+	migrationSecretParametersGenerator = rapid.Custom(func(t *rapid.T) MigrationSecretParameters {
+		var result MigrationSecretParameters
+		result.AdminCredentials = adminCredentials.Draw(t, "AdminCredentials")
+		result.SourceServerUsername = ptrString.Draw(t, "SourceServerUsername")
+		result.TargetServerUsername = ptrString.Draw(t, "TargetServerUsername")
+		return result
+	})
 
 	return migrationSecretParametersGenerator
-}
-
-// AddIndependentPropertyGeneratorsForMigrationSecretParameters is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForMigrationSecretParameters(gens map[string]gopter.Gen) {
-	gens["SourceServerUsername"] = gen.PtrOf(gen.AlphaString())
-	gens["TargetServerUsername"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForMigrationSecretParameters is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForMigrationSecretParameters(gens map[string]gopter.Gen) {
-	gens["AdminCredentials"] = gen.PtrOf(AdminCredentialsGenerator())
 }

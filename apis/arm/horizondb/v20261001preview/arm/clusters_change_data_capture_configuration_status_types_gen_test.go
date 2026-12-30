@@ -63,7 +63,7 @@ func ChangeDataCaptureConfigurationProperties_STATUSGenerator() *rapid.Generator
 	desiredState := rapid.Ptr(rapid.SampledFrom([]ChangeDataCaptureDesiredState_STATUS{ChangeDataCaptureDesiredState_STATUS_Disabled, ChangeDataCaptureDesiredState_STATUS_Enabled}), true)
 	effectiveState := rapid.Ptr(rapid.SampledFrom([]ChangeDataCaptureEffectiveState_STATUS{ChangeDataCaptureEffectiveState_STATUS_Degraded, ChangeDataCaptureEffectiveState_STATUS_Disabled, ChangeDataCaptureEffectiveState_STATUS_Disabling, ChangeDataCaptureEffectiveState_STATUS_Enabled, ChangeDataCaptureEffectiveState_STATUS_Enabling, ChangeDataCaptureEffectiveState_STATUS_Failed}), true)
 	extension := rapid.Ptr(ChangeDataCaptureExtensionStatus_STATUSGenerator(), true)
-	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_InProgress, ProvisioningState_STATUS_Provisioning, ProvisioningState_STATUS_Succeeded}), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_InProgress, ProvisioningState_STATUS_Provisioning, ProvisioningState_STATUS_Succeeded, ProvisioningState_STATUS_Updating}), true)
 	replication := rapid.Ptr(ChangeDataCaptureReplicationStatus_STATUSGenerator(), true)
 	status := rapid.Ptr(ChangeDataCaptureStatus_STATUSGenerator(), true)
 	topology := rapid.Ptr(ChangeDataCaptureTopologyBindingStatus_STATUSGenerator(), true)

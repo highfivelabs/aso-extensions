@@ -479,10 +479,14 @@ LabsFormula: Resource
 │   ├── Tags: map[string]string
 │   └── Vm: *Object (1 property)
 │       └── LabVmReference: *genruntime.ResourceReference
-└── Status: Object (15 properties)
+└── Status: Object (16 properties)
     ├── Author: *string
     ├── Conditions: conditions.Condition[]
     ├── CreationDate: *string
+    ├── CredentialState: *Enum (3 values)
+    │   ├── "NotConfigured"
+    │   ├── "PasswordConfigured"
+    │   └── "SshKeyConfigured"
     ├── Description: *string
     ├── FormulaContent: *Object (25 properties)
     │   ├── AllowClaim: *bool

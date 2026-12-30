@@ -357,9 +357,13 @@ LabsFormula_STATUS: Object (7 properties)
 ├── Id: *string
 ├── Location: *string
 ├── Name: *string
-├── Properties: *Object (8 properties)
+├── Properties: *Object (9 properties)
 │   ├── Author: *string
 │   ├── CreationDate: *string
+│   ├── CredentialState: *Enum (3 values)
+│   │   ├── "NotConfigured"
+│   │   ├── "PasswordConfigured"
+│   │   └── "SshKeyConfigured"
 │   ├── Description: *string
 │   ├── FormulaContent: *Object (4 properties)
 │   │   ├── Location: *string

@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_AzureFileProperties_WhenSerializedToJson_DeserializesAsEqual(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AzureFileProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAzureFileProperties, AzureFilePropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAzureFileProperties)
 }
 
 // RunJSONSerializationTestForAzureFileProperties runs a test to see if a specific instance of AzureFileProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForAzureFileProperties(subject AzureFileProperties) string {
+func RunJSONSerializationTestForAzureFileProperties(t *rapid.T) {
+	subject := AzureFilePropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AzureFileProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,48 +45,33 @@ func RunJSONSerializationTestForAzureFileProperties(subject AzureFileProperties)
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AzureFileProperties instances for property testing - lazily instantiated by
 // AzureFilePropertiesGenerator()
-var azureFilePropertiesGenerator gopter.Gen
+var azureFilePropertiesGenerator *rapid.Generator[AzureFileProperties]
 
 // AzureFilePropertiesGenerator returns a generator of AzureFileProperties instances for property testing.
-// We first initialize azureFilePropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func AzureFilePropertiesGenerator() gopter.Gen {
+func AzureFilePropertiesGenerator() *rapid.Generator[AzureFileProperties] {
 	if azureFilePropertiesGenerator != nil {
 		return azureFilePropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAzureFileProperties(generators)
-	azureFilePropertiesGenerator = gen.Struct(reflect.TypeOf(AzureFileProperties{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	accountKeyVaultProperties := rapid.Ptr(SecretKeyVaultPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAzureFileProperties(generators)
-	AddRelatedPropertyGeneratorsForAzureFileProperties(generators)
-	azureFilePropertiesGenerator = gen.Struct(reflect.TypeOf(AzureFileProperties{}), generators)
+	azureFilePropertiesGenerator = rapid.Custom(func(t *rapid.T) AzureFileProperties {
+		var result AzureFileProperties
+		result.AccessMode = ptrString.Draw(t, "AccessMode")
+		result.AccountKeyVaultProperties = accountKeyVaultProperties.Draw(t, "AccountKeyVaultProperties")
+		result.AccountName = ptrString.Draw(t, "AccountName")
+		result.ShareName = ptrString.Draw(t, "ShareName")
+		return result
+	})
 
 	return azureFilePropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAzureFileProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAzureFileProperties(gens map[string]gopter.Gen) {
-	gens["AccessMode"] = gen.PtrOf(gen.AlphaString())
-	gens["AccountName"] = gen.PtrOf(gen.AlphaString())
-	gens["ShareName"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForAzureFileProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAzureFileProperties(gens map[string]gopter.Gen) {
-	gens["AccountKeyVaultProperties"] = gen.PtrOf(SecretKeyVaultPropertiesGenerator())
 }
 
 func Test_AzureFileProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -106,29 +81,23 @@ func Test_AzureFileProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of AzureFileProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForAzureFileProperties_STATUS, AzureFileProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForAzureFileProperties_STATUS)
 }
 
 // RunJSONSerializationTestForAzureFileProperties_STATUS runs a test to see if a specific instance of AzureFileProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForAzureFileProperties_STATUS(subject AzureFileProperties_STATUS) string {
+func RunJSONSerializationTestForAzureFileProperties_STATUS(t *rapid.T) {
+	subject := AzureFileProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual AzureFileProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -137,48 +106,33 @@ func RunJSONSerializationTestForAzureFileProperties_STATUS(subject AzureFileProp
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of AzureFileProperties_STATUS instances for property testing - lazily instantiated by
 // AzureFileProperties_STATUSGenerator()
-var azureFileProperties_STATUSGenerator gopter.Gen
+var azureFileProperties_STATUSGenerator *rapid.Generator[AzureFileProperties_STATUS]
 
 // AzureFileProperties_STATUSGenerator returns a generator of AzureFileProperties_STATUS instances for property testing.
-// We first initialize azureFileProperties_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func AzureFileProperties_STATUSGenerator() gopter.Gen {
+func AzureFileProperties_STATUSGenerator() *rapid.Generator[AzureFileProperties_STATUS] {
 	if azureFileProperties_STATUSGenerator != nil {
 		return azureFileProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAzureFileProperties_STATUS(generators)
-	azureFileProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(AzureFileProperties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	accountKeyVaultProperties := rapid.Ptr(SecretKeyVaultProperties_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForAzureFileProperties_STATUS(generators)
-	AddRelatedPropertyGeneratorsForAzureFileProperties_STATUS(generators)
-	azureFileProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(AzureFileProperties_STATUS{}), generators)
+	azureFileProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) AzureFileProperties_STATUS {
+		var result AzureFileProperties_STATUS
+		result.AccessMode = ptrString.Draw(t, "AccessMode")
+		result.AccountKeyVaultProperties = accountKeyVaultProperties.Draw(t, "AccountKeyVaultProperties")
+		result.AccountName = ptrString.Draw(t, "AccountName")
+		result.ShareName = ptrString.Draw(t, "ShareName")
+		return result
+	})
 
 	return azureFileProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForAzureFileProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForAzureFileProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["AccessMode"] = gen.PtrOf(gen.AlphaString())
-	gens["AccountName"] = gen.PtrOf(gen.AlphaString())
-	gens["ShareName"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForAzureFileProperties_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForAzureFileProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["AccountKeyVaultProperties"] = gen.PtrOf(SecretKeyVaultProperties_STATUSGenerator())
 }
 
 func Test_ConnectedEnvironmentStorageProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -188,29 +142,23 @@ func Test_ConnectedEnvironmentStorageProperties_WhenSerializedToJson_Deserialize
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ConnectedEnvironmentStorageProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForConnectedEnvironmentStorageProperties, ConnectedEnvironmentStoragePropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForConnectedEnvironmentStorageProperties)
 }
 
 // RunJSONSerializationTestForConnectedEnvironmentStorageProperties runs a test to see if a specific instance of ConnectedEnvironmentStorageProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForConnectedEnvironmentStorageProperties(subject ConnectedEnvironmentStorageProperties) string {
+func RunJSONSerializationTestForConnectedEnvironmentStorageProperties(t *rapid.T) {
+	subject := ConnectedEnvironmentStoragePropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ConnectedEnvironmentStorageProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -219,32 +167,29 @@ func RunJSONSerializationTestForConnectedEnvironmentStorageProperties(subject Co
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ConnectedEnvironmentStorageProperties instances for property testing - lazily instantiated by
 // ConnectedEnvironmentStoragePropertiesGenerator()
-var connectedEnvironmentStoragePropertiesGenerator gopter.Gen
+var connectedEnvironmentStoragePropertiesGenerator *rapid.Generator[ConnectedEnvironmentStorageProperties]
 
 // ConnectedEnvironmentStoragePropertiesGenerator returns a generator of ConnectedEnvironmentStorageProperties instances for property testing.
-func ConnectedEnvironmentStoragePropertiesGenerator() gopter.Gen {
+func ConnectedEnvironmentStoragePropertiesGenerator() *rapid.Generator[ConnectedEnvironmentStorageProperties] {
 	if connectedEnvironmentStoragePropertiesGenerator != nil {
 		return connectedEnvironmentStoragePropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForConnectedEnvironmentStorageProperties(generators)
-	connectedEnvironmentStoragePropertiesGenerator = gen.Struct(reflect.TypeOf(ConnectedEnvironmentStorageProperties{}), generators)
+	azureFile := rapid.Ptr(AzureFilePropertiesGenerator(), true)
+
+	connectedEnvironmentStoragePropertiesGenerator = rapid.Custom(func(t *rapid.T) ConnectedEnvironmentStorageProperties {
+		var result ConnectedEnvironmentStorageProperties
+		result.AzureFile = azureFile.Draw(t, "AzureFile")
+		return result
+	})
 
 	return connectedEnvironmentStoragePropertiesGenerator
-}
-
-// AddRelatedPropertyGeneratorsForConnectedEnvironmentStorageProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForConnectedEnvironmentStorageProperties(gens map[string]gopter.Gen) {
-	gens["AzureFile"] = gen.PtrOf(AzureFilePropertiesGenerator())
 }
 
 func Test_ConnectedEnvironmentStorageProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -254,29 +199,23 @@ func Test_ConnectedEnvironmentStorageProperties_STATUS_WhenSerializedToJson_Dese
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ConnectedEnvironmentStorageProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForConnectedEnvironmentStorageProperties_STATUS, ConnectedEnvironmentStorageProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForConnectedEnvironmentStorageProperties_STATUS)
 }
 
 // RunJSONSerializationTestForConnectedEnvironmentStorageProperties_STATUS runs a test to see if a specific instance of ConnectedEnvironmentStorageProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForConnectedEnvironmentStorageProperties_STATUS(subject ConnectedEnvironmentStorageProperties_STATUS) string {
+func RunJSONSerializationTestForConnectedEnvironmentStorageProperties_STATUS(t *rapid.T) {
+	subject := ConnectedEnvironmentStorageProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ConnectedEnvironmentStorageProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -285,47 +224,32 @@ func RunJSONSerializationTestForConnectedEnvironmentStorageProperties_STATUS(sub
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ConnectedEnvironmentStorageProperties_STATUS instances for property testing - lazily instantiated by
 // ConnectedEnvironmentStorageProperties_STATUSGenerator()
-var connectedEnvironmentStorageProperties_STATUSGenerator gopter.Gen
+var connectedEnvironmentStorageProperties_STATUSGenerator *rapid.Generator[ConnectedEnvironmentStorageProperties_STATUS]
 
 // ConnectedEnvironmentStorageProperties_STATUSGenerator returns a generator of ConnectedEnvironmentStorageProperties_STATUS instances for property testing.
-// We first initialize connectedEnvironmentStorageProperties_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ConnectedEnvironmentStorageProperties_STATUSGenerator() gopter.Gen {
+func ConnectedEnvironmentStorageProperties_STATUSGenerator() *rapid.Generator[ConnectedEnvironmentStorageProperties_STATUS] {
 	if connectedEnvironmentStorageProperties_STATUSGenerator != nil {
 		return connectedEnvironmentStorageProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForConnectedEnvironmentStorageProperties_STATUS(generators)
-	connectedEnvironmentStorageProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(ConnectedEnvironmentStorageProperties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	azureFile := rapid.Ptr(AzureFileProperties_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForConnectedEnvironmentStorageProperties_STATUS(generators)
-	AddRelatedPropertyGeneratorsForConnectedEnvironmentStorageProperties_STATUS(generators)
-	connectedEnvironmentStorageProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(ConnectedEnvironmentStorageProperties_STATUS{}), generators)
+	connectedEnvironmentStorageProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) ConnectedEnvironmentStorageProperties_STATUS {
+		var result ConnectedEnvironmentStorageProperties_STATUS
+		result.AzureFile = azureFile.Draw(t, "AzureFile")
+		result.DeploymentErrors = ptrString.Draw(t, "DeploymentErrors")
+		result.ProvisioningState = ptrString.Draw(t, "ProvisioningState")
+		return result
+	})
 
 	return connectedEnvironmentStorageProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForConnectedEnvironmentStorageProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForConnectedEnvironmentStorageProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["DeploymentErrors"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForConnectedEnvironmentStorageProperties_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForConnectedEnvironmentStorageProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["AzureFile"] = gen.PtrOf(AzureFileProperties_STATUSGenerator())
 }
 
 func Test_ConnectedEnvironmentsStorage_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -335,29 +259,23 @@ func Test_ConnectedEnvironmentsStorage_WhenSerializedToJson_DeserializesAsEqual(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ConnectedEnvironmentsStorage via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForConnectedEnvironmentsStorage, ConnectedEnvironmentsStorageGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForConnectedEnvironmentsStorage)
 }
 
 // RunJSONSerializationTestForConnectedEnvironmentsStorage runs a test to see if a specific instance of ConnectedEnvironmentsStorage round trips to JSON and back losslessly
-func RunJSONSerializationTestForConnectedEnvironmentsStorage(subject ConnectedEnvironmentsStorage) string {
+func RunJSONSerializationTestForConnectedEnvironmentsStorage(t *rapid.T) {
+	subject := ConnectedEnvironmentsStorageGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ConnectedEnvironmentsStorage
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -366,33 +284,31 @@ func RunJSONSerializationTestForConnectedEnvironmentsStorage(subject ConnectedEn
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ConnectedEnvironmentsStorage instances for property testing - lazily instantiated by
 // ConnectedEnvironmentsStorageGenerator()
-var connectedEnvironmentsStorageGenerator gopter.Gen
+var connectedEnvironmentsStorageGenerator *rapid.Generator[ConnectedEnvironmentsStorage]
 
 // ConnectedEnvironmentsStorageGenerator returns a generator of ConnectedEnvironmentsStorage instances for property testing.
-func ConnectedEnvironmentsStorageGenerator() gopter.Gen {
+func ConnectedEnvironmentsStorageGenerator() *rapid.Generator[ConnectedEnvironmentsStorage] {
 	if connectedEnvironmentsStorageGenerator != nil {
 		return connectedEnvironmentsStorageGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForConnectedEnvironmentsStorage(generators)
-	connectedEnvironmentsStorageGenerator = gen.Struct(reflect.TypeOf(ConnectedEnvironmentsStorage{}), generators)
+	spec := ConnectedEnvironmentsStorage_SpecGenerator()
+	status := ConnectedEnvironmentsStorage_STATUSGenerator()
+
+	connectedEnvironmentsStorageGenerator = rapid.Custom(func(t *rapid.T) ConnectedEnvironmentsStorage {
+		var result ConnectedEnvironmentsStorage
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return connectedEnvironmentsStorageGenerator
-}
-
-// AddRelatedPropertyGeneratorsForConnectedEnvironmentsStorage is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForConnectedEnvironmentsStorage(gens map[string]gopter.Gen) {
-	gens["Spec"] = ConnectedEnvironmentsStorage_SpecGenerator()
-	gens["Status"] = ConnectedEnvironmentsStorage_STATUSGenerator()
 }
 
 func Test_ConnectedEnvironmentsStorageOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -402,29 +318,23 @@ func Test_ConnectedEnvironmentsStorageOperatorSpec_WhenSerializedToJson_Deserial
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ConnectedEnvironmentsStorageOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForConnectedEnvironmentsStorageOperatorSpec, ConnectedEnvironmentsStorageOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForConnectedEnvironmentsStorageOperatorSpec)
 }
 
 // RunJSONSerializationTestForConnectedEnvironmentsStorageOperatorSpec runs a test to see if a specific instance of ConnectedEnvironmentsStorageOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForConnectedEnvironmentsStorageOperatorSpec(subject ConnectedEnvironmentsStorageOperatorSpec) string {
+func RunJSONSerializationTestForConnectedEnvironmentsStorageOperatorSpec(t *rapid.T) {
+	subject := ConnectedEnvironmentsStorageOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ConnectedEnvironmentsStorageOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -433,24 +343,21 @@ func RunJSONSerializationTestForConnectedEnvironmentsStorageOperatorSpec(subject
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ConnectedEnvironmentsStorageOperatorSpec instances for property testing - lazily instantiated by
 // ConnectedEnvironmentsStorageOperatorSpecGenerator()
-var connectedEnvironmentsStorageOperatorSpecGenerator gopter.Gen
+var connectedEnvironmentsStorageOperatorSpecGenerator *rapid.Generator[ConnectedEnvironmentsStorageOperatorSpec]
 
 // ConnectedEnvironmentsStorageOperatorSpecGenerator returns a generator of ConnectedEnvironmentsStorageOperatorSpec instances for property testing.
-func ConnectedEnvironmentsStorageOperatorSpecGenerator() gopter.Gen {
+func ConnectedEnvironmentsStorageOperatorSpecGenerator() *rapid.Generator[ConnectedEnvironmentsStorageOperatorSpec] {
 	if connectedEnvironmentsStorageOperatorSpecGenerator != nil {
 		return connectedEnvironmentsStorageOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	connectedEnvironmentsStorageOperatorSpecGenerator = gen.Struct(reflect.TypeOf(ConnectedEnvironmentsStorageOperatorSpec{}), generators)
+	connectedEnvironmentsStorageOperatorSpecGenerator = rapid.Just(ConnectedEnvironmentsStorageOperatorSpec{})
 
 	return connectedEnvironmentsStorageOperatorSpecGenerator
 }
@@ -462,29 +369,23 @@ func Test_ConnectedEnvironmentsStorage_STATUS_WhenSerializedToJson_DeserializesA
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ConnectedEnvironmentsStorage_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForConnectedEnvironmentsStorage_STATUS, ConnectedEnvironmentsStorage_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForConnectedEnvironmentsStorage_STATUS)
 }
 
 // RunJSONSerializationTestForConnectedEnvironmentsStorage_STATUS runs a test to see if a specific instance of ConnectedEnvironmentsStorage_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForConnectedEnvironmentsStorage_STATUS(subject ConnectedEnvironmentsStorage_STATUS) string {
+func RunJSONSerializationTestForConnectedEnvironmentsStorage_STATUS(t *rapid.T) {
+	subject := ConnectedEnvironmentsStorage_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ConnectedEnvironmentsStorage_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -493,49 +394,35 @@ func RunJSONSerializationTestForConnectedEnvironmentsStorage_STATUS(subject Conn
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ConnectedEnvironmentsStorage_STATUS instances for property testing - lazily instantiated by
 // ConnectedEnvironmentsStorage_STATUSGenerator()
-var connectedEnvironmentsStorage_STATUSGenerator gopter.Gen
+var connectedEnvironmentsStorage_STATUSGenerator *rapid.Generator[ConnectedEnvironmentsStorage_STATUS]
 
 // ConnectedEnvironmentsStorage_STATUSGenerator returns a generator of ConnectedEnvironmentsStorage_STATUS instances for property testing.
-// We first initialize connectedEnvironmentsStorage_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ConnectedEnvironmentsStorage_STATUSGenerator() gopter.Gen {
+func ConnectedEnvironmentsStorage_STATUSGenerator() *rapid.Generator[ConnectedEnvironmentsStorage_STATUS] {
 	if connectedEnvironmentsStorage_STATUSGenerator != nil {
 		return connectedEnvironmentsStorage_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForConnectedEnvironmentsStorage_STATUS(generators)
-	connectedEnvironmentsStorage_STATUSGenerator = gen.Struct(reflect.TypeOf(ConnectedEnvironmentsStorage_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(ConnectedEnvironmentStorageProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForConnectedEnvironmentsStorage_STATUS(generators)
-	AddRelatedPropertyGeneratorsForConnectedEnvironmentsStorage_STATUS(generators)
-	connectedEnvironmentsStorage_STATUSGenerator = gen.Struct(reflect.TypeOf(ConnectedEnvironmentsStorage_STATUS{}), generators)
+	connectedEnvironmentsStorage_STATUSGenerator = rapid.Custom(func(t *rapid.T) ConnectedEnvironmentsStorage_STATUS {
+		var result ConnectedEnvironmentsStorage_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return connectedEnvironmentsStorage_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForConnectedEnvironmentsStorage_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForConnectedEnvironmentsStorage_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForConnectedEnvironmentsStorage_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForConnectedEnvironmentsStorage_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(ConnectedEnvironmentStorageProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }
 
 func Test_ConnectedEnvironmentsStorage_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -545,29 +432,23 @@ func Test_ConnectedEnvironmentsStorage_Spec_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ConnectedEnvironmentsStorage_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForConnectedEnvironmentsStorage_Spec, ConnectedEnvironmentsStorage_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForConnectedEnvironmentsStorage_Spec)
 }
 
 // RunJSONSerializationTestForConnectedEnvironmentsStorage_Spec runs a test to see if a specific instance of ConnectedEnvironmentsStorage_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForConnectedEnvironmentsStorage_Spec(subject ConnectedEnvironmentsStorage_Spec) string {
+func RunJSONSerializationTestForConnectedEnvironmentsStorage_Spec(t *rapid.T) {
+	subject := ConnectedEnvironmentsStorage_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ConnectedEnvironmentsStorage_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -576,48 +457,34 @@ func RunJSONSerializationTestForConnectedEnvironmentsStorage_Spec(subject Connec
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ConnectedEnvironmentsStorage_Spec instances for property testing - lazily instantiated by
 // ConnectedEnvironmentsStorage_SpecGenerator()
-var connectedEnvironmentsStorage_SpecGenerator gopter.Gen
+var connectedEnvironmentsStorage_SpecGenerator *rapid.Generator[ConnectedEnvironmentsStorage_Spec]
 
 // ConnectedEnvironmentsStorage_SpecGenerator returns a generator of ConnectedEnvironmentsStorage_Spec instances for property testing.
-// We first initialize connectedEnvironmentsStorage_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ConnectedEnvironmentsStorage_SpecGenerator() gopter.Gen {
+func ConnectedEnvironmentsStorage_SpecGenerator() *rapid.Generator[ConnectedEnvironmentsStorage_Spec] {
 	if connectedEnvironmentsStorage_SpecGenerator != nil {
 		return connectedEnvironmentsStorage_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForConnectedEnvironmentsStorage_Spec(generators)
-	connectedEnvironmentsStorage_SpecGenerator = gen.Struct(reflect.TypeOf(ConnectedEnvironmentsStorage_Spec{}), generators)
+	genString := rapid.String()
+	operatorSpec := rapid.Ptr(ConnectedEnvironmentsStorageOperatorSpecGenerator(), true)
+	properties := rapid.Ptr(ConnectedEnvironmentStoragePropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForConnectedEnvironmentsStorage_Spec(generators)
-	AddRelatedPropertyGeneratorsForConnectedEnvironmentsStorage_Spec(generators)
-	connectedEnvironmentsStorage_SpecGenerator = gen.Struct(reflect.TypeOf(ConnectedEnvironmentsStorage_Spec{}), generators)
+	connectedEnvironmentsStorage_SpecGenerator = rapid.Custom(func(t *rapid.T) ConnectedEnvironmentsStorage_Spec {
+		var result ConnectedEnvironmentsStorage_Spec
+		result.AzureName = genString.Draw(t, "AzureName")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return connectedEnvironmentsStorage_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForConnectedEnvironmentsStorage_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForConnectedEnvironmentsStorage_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["OriginalVersion"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForConnectedEnvironmentsStorage_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForConnectedEnvironmentsStorage_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(ConnectedEnvironmentsStorageOperatorSpecGenerator())
-	gens["Properties"] = gen.PtrOf(ConnectedEnvironmentStoragePropertiesGenerator())
 }
 
 func Test_SecretKeyVaultProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -627,29 +494,23 @@ func Test_SecretKeyVaultProperties_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SecretKeyVaultProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSecretKeyVaultProperties, SecretKeyVaultPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSecretKeyVaultProperties)
 }
 
 // RunJSONSerializationTestForSecretKeyVaultProperties runs a test to see if a specific instance of SecretKeyVaultProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForSecretKeyVaultProperties(subject SecretKeyVaultProperties) string {
+func RunJSONSerializationTestForSecretKeyVaultProperties(t *rapid.T) {
+	subject := SecretKeyVaultPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SecretKeyVaultProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -658,32 +519,29 @@ func RunJSONSerializationTestForSecretKeyVaultProperties(subject SecretKeyVaultP
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SecretKeyVaultProperties instances for property testing - lazily instantiated by
 // SecretKeyVaultPropertiesGenerator()
-var secretKeyVaultPropertiesGenerator gopter.Gen
+var secretKeyVaultPropertiesGenerator *rapid.Generator[SecretKeyVaultProperties]
 
 // SecretKeyVaultPropertiesGenerator returns a generator of SecretKeyVaultProperties instances for property testing.
-func SecretKeyVaultPropertiesGenerator() gopter.Gen {
+func SecretKeyVaultPropertiesGenerator() *rapid.Generator[SecretKeyVaultProperties] {
 	if secretKeyVaultPropertiesGenerator != nil {
 		return secretKeyVaultPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSecretKeyVaultProperties(generators)
-	secretKeyVaultPropertiesGenerator = gen.Struct(reflect.TypeOf(SecretKeyVaultProperties{}), generators)
+	keyVaultUrl := rapid.Ptr(rapid.String(), true)
+
+	secretKeyVaultPropertiesGenerator = rapid.Custom(func(t *rapid.T) SecretKeyVaultProperties {
+		var result SecretKeyVaultProperties
+		result.KeyVaultUrl = keyVaultUrl.Draw(t, "KeyVaultUrl")
+		return result
+	})
 
 	return secretKeyVaultPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSecretKeyVaultProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSecretKeyVaultProperties(gens map[string]gopter.Gen) {
-	gens["KeyVaultUrl"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_SecretKeyVaultProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -693,29 +551,23 @@ func Test_SecretKeyVaultProperties_STATUS_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SecretKeyVaultProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSecretKeyVaultProperties_STATUS, SecretKeyVaultProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSecretKeyVaultProperties_STATUS)
 }
 
 // RunJSONSerializationTestForSecretKeyVaultProperties_STATUS runs a test to see if a specific instance of SecretKeyVaultProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForSecretKeyVaultProperties_STATUS(subject SecretKeyVaultProperties_STATUS) string {
+func RunJSONSerializationTestForSecretKeyVaultProperties_STATUS(t *rapid.T) {
+	subject := SecretKeyVaultProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SecretKeyVaultProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -724,31 +576,28 @@ func RunJSONSerializationTestForSecretKeyVaultProperties_STATUS(subject SecretKe
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SecretKeyVaultProperties_STATUS instances for property testing - lazily instantiated by
 // SecretKeyVaultProperties_STATUSGenerator()
-var secretKeyVaultProperties_STATUSGenerator gopter.Gen
+var secretKeyVaultProperties_STATUSGenerator *rapid.Generator[SecretKeyVaultProperties_STATUS]
 
 // SecretKeyVaultProperties_STATUSGenerator returns a generator of SecretKeyVaultProperties_STATUS instances for property testing.
-func SecretKeyVaultProperties_STATUSGenerator() gopter.Gen {
+func SecretKeyVaultProperties_STATUSGenerator() *rapid.Generator[SecretKeyVaultProperties_STATUS] {
 	if secretKeyVaultProperties_STATUSGenerator != nil {
 		return secretKeyVaultProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSecretKeyVaultProperties_STATUS(generators)
-	secretKeyVaultProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(SecretKeyVaultProperties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	secretKeyVaultProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) SecretKeyVaultProperties_STATUS {
+		var result SecretKeyVaultProperties_STATUS
+		result.Identity = ptrString.Draw(t, "Identity")
+		result.KeyVaultUrl = ptrString.Draw(t, "KeyVaultUrl")
+		return result
+	})
 
 	return secretKeyVaultProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSecretKeyVaultProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSecretKeyVaultProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["Identity"] = gen.PtrOf(gen.AlphaString())
-	gens["KeyVaultUrl"] = gen.PtrOf(gen.AlphaString())
 }

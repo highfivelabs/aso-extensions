@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_TagOperationLink_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of TagOperationLink round trips to the hub storage version and back losslessly
 func Test_TagOperationLink_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_TagOperationLink_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from TagOperationLink to hub returns original",
-		prop.ForAll(RunResourceConversionTestForTagOperationLink, TagOperationLinkGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := TagOperationLinkGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.TagOperationLink
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual TagOperationLink
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForTagOperationLink tests if a specific instance of TagOperationLink round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForTagOperationLink(subject TagOperationLink) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.TagOperationLink
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual TagOperationLink
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_TagOperationLink_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of TagOperationLink can be assigned to storage and back losslessly
 func Test_TagOperationLink_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_TagOperationLink_WhenPropertiesConverted_RoundTripsWithoutLoss(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from TagOperationLink to TagOperationLink via AssignProperties_To_TagOperationLink & AssignProperties_From_TagOperationLink returns original",
-		prop.ForAll(RunPropertyAssignmentTestForTagOperationLink, TagOperationLinkGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := TagOperationLinkGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForTagOperationLink tests if a specific instance of TagOperationLink can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForTagOperationLink(subject TagOperationLink) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.TagOperationLink
+		err := copied.AssignProperties_To_TagOperationLink(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.TagOperationLink
-	err := copied.AssignProperties_To_TagOperationLink(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual TagOperationLink
+		err = actual.AssignProperties_From_TagOperationLink(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual TagOperationLink
-	err = actual.AssignProperties_From_TagOperationLink(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_TagOperationLink_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_TagOperationLink_WhenSerializedToJson_DeserializesAsEqual(t *testing.T
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TagOperationLink via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTagOperationLink, TagOperationLinkGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTagOperationLink)
 }
 
 // RunJSONSerializationTestForTagOperationLink runs a test to see if a specific instance of TagOperationLink round trips to JSON and back losslessly
-func RunJSONSerializationTestForTagOperationLink(subject TagOperationLink) string {
+func RunJSONSerializationTestForTagOperationLink(t *rapid.T) {
+	subject := TagOperationLinkGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TagOperationLink
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,34 +122,33 @@ func RunJSONSerializationTestForTagOperationLink(subject TagOperationLink) strin
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TagOperationLink instances for property testing - lazily instantiated by TagOperationLinkGenerator()
-var tagOperationLinkGenerator gopter.Gen
+var tagOperationLinkGenerator *rapid.Generator[TagOperationLink]
 
 // TagOperationLinkGenerator returns a generator of TagOperationLink instances for property testing.
-func TagOperationLinkGenerator() gopter.Gen {
+func TagOperationLinkGenerator() *rapid.Generator[TagOperationLink] {
 	if tagOperationLinkGenerator != nil {
 		return tagOperationLinkGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForTagOperationLink(generators)
-	tagOperationLinkGenerator = gen.Struct(reflect.TypeOf(TagOperationLink{}), generators)
+	spec := TagOperationLink_SpecGenerator()
+	status := TagOperationLink_STATUSGenerator()
+
+	tagOperationLinkGenerator = rapid.Custom(func(t *rapid.T) TagOperationLink {
+		var result TagOperationLink
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return tagOperationLinkGenerator
 }
 
-// AddRelatedPropertyGeneratorsForTagOperationLink is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForTagOperationLink(gens map[string]gopter.Gen) {
-	gens["Spec"] = TagOperationLink_SpecGenerator()
-	gens["Status"] = TagOperationLink_STATUSGenerator()
-}
-
+// Test_TagOperationLinkOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of TagOperationLinkOperatorSpec can be assigned to storage and back losslessly
 func Test_TagOperationLinkOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -186,44 +156,34 @@ func Test_TagOperationLinkOperatorSpec_WhenPropertiesConverted_RoundTripsWithout
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from TagOperationLinkOperatorSpec to TagOperationLinkOperatorSpec via AssignProperties_To_TagOperationLinkOperatorSpec & AssignProperties_From_TagOperationLinkOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForTagOperationLinkOperatorSpec, TagOperationLinkOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := TagOperationLinkOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForTagOperationLinkOperatorSpec tests if a specific instance of TagOperationLinkOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForTagOperationLinkOperatorSpec(subject TagOperationLinkOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.TagOperationLinkOperatorSpec
+		err := copied.AssignProperties_To_TagOperationLinkOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.TagOperationLinkOperatorSpec
-	err := copied.AssignProperties_To_TagOperationLinkOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual TagOperationLinkOperatorSpec
+		err = actual.AssignProperties_From_TagOperationLinkOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual TagOperationLinkOperatorSpec
-	err = actual.AssignProperties_From_TagOperationLinkOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_TagOperationLinkOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -233,29 +193,23 @@ func Test_TagOperationLinkOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TagOperationLinkOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTagOperationLinkOperatorSpec, TagOperationLinkOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTagOperationLinkOperatorSpec)
 }
 
 // RunJSONSerializationTestForTagOperationLinkOperatorSpec runs a test to see if a specific instance of TagOperationLinkOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForTagOperationLinkOperatorSpec(subject TagOperationLinkOperatorSpec) string {
+func RunJSONSerializationTestForTagOperationLinkOperatorSpec(t *rapid.T) {
+	subject := TagOperationLinkOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TagOperationLinkOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -264,28 +218,26 @@ func RunJSONSerializationTestForTagOperationLinkOperatorSpec(subject TagOperatio
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TagOperationLinkOperatorSpec instances for property testing - lazily instantiated by
 // TagOperationLinkOperatorSpecGenerator()
-var tagOperationLinkOperatorSpecGenerator gopter.Gen
+var tagOperationLinkOperatorSpecGenerator *rapid.Generator[TagOperationLinkOperatorSpec]
 
 // TagOperationLinkOperatorSpecGenerator returns a generator of TagOperationLinkOperatorSpec instances for property testing.
-func TagOperationLinkOperatorSpecGenerator() gopter.Gen {
+func TagOperationLinkOperatorSpecGenerator() *rapid.Generator[TagOperationLinkOperatorSpec] {
 	if tagOperationLinkOperatorSpecGenerator != nil {
 		return tagOperationLinkOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	tagOperationLinkOperatorSpecGenerator = gen.Struct(reflect.TypeOf(TagOperationLinkOperatorSpec{}), generators)
+	tagOperationLinkOperatorSpecGenerator = rapid.Just(TagOperationLinkOperatorSpec{})
 
 	return tagOperationLinkOperatorSpecGenerator
 }
 
+// Test_TagOperationLink_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of TagOperationLink_STATUS can be assigned to storage and back losslessly
 func Test_TagOperationLink_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -293,44 +245,34 @@ func Test_TagOperationLink_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from TagOperationLink_STATUS to TagOperationLink_STATUS via AssignProperties_To_TagOperationLink_STATUS & AssignProperties_From_TagOperationLink_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForTagOperationLink_STATUS, TagOperationLink_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := TagOperationLink_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForTagOperationLink_STATUS tests if a specific instance of TagOperationLink_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForTagOperationLink_STATUS(subject TagOperationLink_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.TagOperationLink_STATUS
+		err := copied.AssignProperties_To_TagOperationLink_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.TagOperationLink_STATUS
-	err := copied.AssignProperties_To_TagOperationLink_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual TagOperationLink_STATUS
+		err = actual.AssignProperties_From_TagOperationLink_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual TagOperationLink_STATUS
-	err = actual.AssignProperties_From_TagOperationLink_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_TagOperationLink_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -340,29 +282,23 @@ func Test_TagOperationLink_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TagOperationLink_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTagOperationLink_STATUS, TagOperationLink_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTagOperationLink_STATUS)
 }
 
 // RunJSONSerializationTestForTagOperationLink_STATUS runs a test to see if a specific instance of TagOperationLink_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForTagOperationLink_STATUS(subject TagOperationLink_STATUS) string {
+func RunJSONSerializationTestForTagOperationLink_STATUS(t *rapid.T) {
+	subject := TagOperationLink_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TagOperationLink_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -371,37 +307,35 @@ func RunJSONSerializationTestForTagOperationLink_STATUS(subject TagOperationLink
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TagOperationLink_STATUS instances for property testing - lazily instantiated by
 // TagOperationLink_STATUSGenerator()
-var tagOperationLink_STATUSGenerator gopter.Gen
+var tagOperationLink_STATUSGenerator *rapid.Generator[TagOperationLink_STATUS]
 
 // TagOperationLink_STATUSGenerator returns a generator of TagOperationLink_STATUS instances for property testing.
-func TagOperationLink_STATUSGenerator() gopter.Gen {
+func TagOperationLink_STATUSGenerator() *rapid.Generator[TagOperationLink_STATUS] {
 	if tagOperationLink_STATUSGenerator != nil {
 		return tagOperationLink_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTagOperationLink_STATUS(generators)
-	tagOperationLink_STATUSGenerator = gen.Struct(reflect.TypeOf(TagOperationLink_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	tagOperationLink_STATUSGenerator = rapid.Custom(func(t *rapid.T) TagOperationLink_STATUS {
+		var result TagOperationLink_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.OperationId = ptrString.Draw(t, "OperationId")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return tagOperationLink_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForTagOperationLink_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForTagOperationLink_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["OperationId"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_TagOperationLink_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of TagOperationLink_Spec can be assigned to storage and back losslessly
 func Test_TagOperationLink_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -409,44 +343,34 @@ func Test_TagOperationLink_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from TagOperationLink_Spec to TagOperationLink_Spec via AssignProperties_To_TagOperationLink_Spec & AssignProperties_From_TagOperationLink_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForTagOperationLink_Spec, TagOperationLink_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := TagOperationLink_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForTagOperationLink_Spec tests if a specific instance of TagOperationLink_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForTagOperationLink_Spec(subject TagOperationLink_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.TagOperationLink_Spec
+		err := copied.AssignProperties_To_TagOperationLink_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.TagOperationLink_Spec
-	err := copied.AssignProperties_To_TagOperationLink_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual TagOperationLink_Spec
+		err = actual.AssignProperties_From_TagOperationLink_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual TagOperationLink_Spec
-	err = actual.AssignProperties_From_TagOperationLink_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_TagOperationLink_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -456,29 +380,23 @@ func Test_TagOperationLink_Spec_WhenSerializedToJson_DeserializesAsEqual(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TagOperationLink_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTagOperationLink_Spec, TagOperationLink_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTagOperationLink_Spec)
 }
 
 // RunJSONSerializationTestForTagOperationLink_Spec runs a test to see if a specific instance of TagOperationLink_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForTagOperationLink_Spec(subject TagOperationLink_Spec) string {
+func RunJSONSerializationTestForTagOperationLink_Spec(t *rapid.T) {
+	subject := TagOperationLink_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TagOperationLink_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -487,44 +405,29 @@ func RunJSONSerializationTestForTagOperationLink_Spec(subject TagOperationLink_S
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TagOperationLink_Spec instances for property testing - lazily instantiated by
 // TagOperationLink_SpecGenerator()
-var tagOperationLink_SpecGenerator gopter.Gen
+var tagOperationLink_SpecGenerator *rapid.Generator[TagOperationLink_Spec]
 
 // TagOperationLink_SpecGenerator returns a generator of TagOperationLink_Spec instances for property testing.
-// We first initialize tagOperationLink_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func TagOperationLink_SpecGenerator() gopter.Gen {
+func TagOperationLink_SpecGenerator() *rapid.Generator[TagOperationLink_Spec] {
 	if tagOperationLink_SpecGenerator != nil {
 		return tagOperationLink_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTagOperationLink_Spec(generators)
-	tagOperationLink_SpecGenerator = gen.Struct(reflect.TypeOf(TagOperationLink_Spec{}), generators)
+	azureName := rapid.String()
+	operatorSpec := rapid.Ptr(TagOperationLinkOperatorSpecGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTagOperationLink_Spec(generators)
-	AddRelatedPropertyGeneratorsForTagOperationLink_Spec(generators)
-	tagOperationLink_SpecGenerator = gen.Struct(reflect.TypeOf(TagOperationLink_Spec{}), generators)
+	tagOperationLink_SpecGenerator = rapid.Custom(func(t *rapid.T) TagOperationLink_Spec {
+		var result TagOperationLink_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		return result
+	})
 
 	return tagOperationLink_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForTagOperationLink_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForTagOperationLink_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForTagOperationLink_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForTagOperationLink_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(TagOperationLinkOperatorSpecGenerator())
 }

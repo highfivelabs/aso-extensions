@@ -30,18 +30,18 @@ type PlaywrightWorkspace_STATUS struct {
 
 // Playwright workspace resource properties.
 type PlaywrightWorkspaceProperties_STATUS struct {
-	// DataplaneUri: The workspace data plane service API URI.
+	// DataplaneUri: The API endpoint for workspace data plane operations.
 	DataplaneUri *string `json:"dataplaneUri,omitempty"`
 
-	// LocalAuth: Enables the workspace to use local authentication through service access tokens for operations.
+	// LocalAuth: Specifies whether service access tokens can be used to authenticate workspace operations.
 	LocalAuth *PlaywrightWorkspaceProperties_LocalAuth_STATUS `json:"localAuth,omitempty"`
 
 	// ProvisioningState: The status of the last resource operation.
 	ProvisioningState *ProvisioningState_STATUS `json:"provisioningState,omitempty"`
 
-	// RegionalAffinity: Controls the connection region for client workers to cloud-hosted browsers. When enabled, workers
-	// connect to browsers in the closest Azure region for lower latency. When disabled, workers connect to browsers in the
-	// Azure region where the workspace was created.
+	// RegionalAffinity: Specifies where client workers connect to cloud-hosted browsers. When Enabled, workers connect to
+	// browsers in the nearest Azure region to reduce latency. When Disabled, workers connect to browsers in the workspace's
+	// Azure region.
 	RegionalAffinity *PlaywrightWorkspaceProperties_RegionalAffinity_STATUS `json:"regionalAffinity,omitempty"`
 
 	// WorkspaceId: The workspace ID in GUID format.

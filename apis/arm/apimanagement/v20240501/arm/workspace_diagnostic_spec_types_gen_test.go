@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_WorkspaceDiagnostic_Spec_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceDiagnostic_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceDiagnostic_Spec, WorkspaceDiagnostic_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceDiagnostic_Spec)
 }
 
 // RunJSONSerializationTestForWorkspaceDiagnostic_Spec runs a test to see if a specific instance of WorkspaceDiagnostic_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceDiagnostic_Spec(subject WorkspaceDiagnostic_Spec) string {
+func RunJSONSerializationTestForWorkspaceDiagnostic_Spec(t *rapid.T) {
+	subject := WorkspaceDiagnostic_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceDiagnostic_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,44 +45,29 @@ func RunJSONSerializationTestForWorkspaceDiagnostic_Spec(subject WorkspaceDiagno
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceDiagnostic_Spec instances for property testing - lazily instantiated by
 // WorkspaceDiagnostic_SpecGenerator()
-var workspaceDiagnostic_SpecGenerator gopter.Gen
+var workspaceDiagnostic_SpecGenerator *rapid.Generator[WorkspaceDiagnostic_Spec]
 
 // WorkspaceDiagnostic_SpecGenerator returns a generator of WorkspaceDiagnostic_Spec instances for property testing.
-// We first initialize workspaceDiagnostic_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkspaceDiagnostic_SpecGenerator() gopter.Gen {
+func WorkspaceDiagnostic_SpecGenerator() *rapid.Generator[WorkspaceDiagnostic_Spec] {
 	if workspaceDiagnostic_SpecGenerator != nil {
 		return workspaceDiagnostic_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceDiagnostic_Spec(generators)
-	workspaceDiagnostic_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceDiagnostic_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(DiagnosticContractPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceDiagnostic_Spec(generators)
-	AddRelatedPropertyGeneratorsForWorkspaceDiagnostic_Spec(generators)
-	workspaceDiagnostic_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceDiagnostic_Spec{}), generators)
+	workspaceDiagnostic_SpecGenerator = rapid.Custom(func(t *rapid.T) WorkspaceDiagnostic_Spec {
+		var result WorkspaceDiagnostic_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return workspaceDiagnostic_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkspaceDiagnostic_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceDiagnostic_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceDiagnostic_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceDiagnostic_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(DiagnosticContractPropertiesGenerator())
 }

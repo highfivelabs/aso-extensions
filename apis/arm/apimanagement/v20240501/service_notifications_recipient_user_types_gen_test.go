@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_ServiceNotificationsRecipientUser_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of ServiceNotificationsRecipientUser round trips to the hub storage version and back losslessly
 func Test_ServiceNotificationsRecipientUser_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_ServiceNotificationsRecipientUser_WhenConvertedToHub_RoundTripsWithout
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServiceNotificationsRecipientUser to hub returns original",
-		prop.ForAll(RunResourceConversionTestForServiceNotificationsRecipientUser, ServiceNotificationsRecipientUserGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServiceNotificationsRecipientUserGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.ServiceNotificationsRecipientUser
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual ServiceNotificationsRecipientUser
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForServiceNotificationsRecipientUser tests if a specific instance of ServiceNotificationsRecipientUser round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForServiceNotificationsRecipientUser(subject ServiceNotificationsRecipientUser) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.ServiceNotificationsRecipientUser
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual ServiceNotificationsRecipientUser
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_ServiceNotificationsRecipientUser_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServiceNotificationsRecipientUser can be assigned to storage and back losslessly
 func Test_ServiceNotificationsRecipientUser_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_ServiceNotificationsRecipientUser_WhenPropertiesConverted_RoundTripsWi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServiceNotificationsRecipientUser to ServiceNotificationsRecipientUser via AssignProperties_To_ServiceNotificationsRecipientUser & AssignProperties_From_ServiceNotificationsRecipientUser returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServiceNotificationsRecipientUser, ServiceNotificationsRecipientUserGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServiceNotificationsRecipientUserGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServiceNotificationsRecipientUser tests if a specific instance of ServiceNotificationsRecipientUser can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServiceNotificationsRecipientUser(subject ServiceNotificationsRecipientUser) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServiceNotificationsRecipientUser
+		err := copied.AssignProperties_To_ServiceNotificationsRecipientUser(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServiceNotificationsRecipientUser
-	err := copied.AssignProperties_To_ServiceNotificationsRecipientUser(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServiceNotificationsRecipientUser
+		err = actual.AssignProperties_From_ServiceNotificationsRecipientUser(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServiceNotificationsRecipientUser
-	err = actual.AssignProperties_From_ServiceNotificationsRecipientUser(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServiceNotificationsRecipientUser_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_ServiceNotificationsRecipientUser_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceNotificationsRecipientUser via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceNotificationsRecipientUser, ServiceNotificationsRecipientUserGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceNotificationsRecipientUser)
 }
 
 // RunJSONSerializationTestForServiceNotificationsRecipientUser runs a test to see if a specific instance of ServiceNotificationsRecipientUser round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceNotificationsRecipientUser(subject ServiceNotificationsRecipientUser) string {
+func RunJSONSerializationTestForServiceNotificationsRecipientUser(t *rapid.T) {
+	subject := ServiceNotificationsRecipientUserGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceNotificationsRecipientUser
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,35 +122,34 @@ func RunJSONSerializationTestForServiceNotificationsRecipientUser(subject Servic
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceNotificationsRecipientUser instances for property testing - lazily instantiated by
 // ServiceNotificationsRecipientUserGenerator()
-var serviceNotificationsRecipientUserGenerator gopter.Gen
+var serviceNotificationsRecipientUserGenerator *rapid.Generator[ServiceNotificationsRecipientUser]
 
 // ServiceNotificationsRecipientUserGenerator returns a generator of ServiceNotificationsRecipientUser instances for property testing.
-func ServiceNotificationsRecipientUserGenerator() gopter.Gen {
+func ServiceNotificationsRecipientUserGenerator() *rapid.Generator[ServiceNotificationsRecipientUser] {
 	if serviceNotificationsRecipientUserGenerator != nil {
 		return serviceNotificationsRecipientUserGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForServiceNotificationsRecipientUser(generators)
-	serviceNotificationsRecipientUserGenerator = gen.Struct(reflect.TypeOf(ServiceNotificationsRecipientUser{}), generators)
+	spec := ServiceNotificationsRecipientUser_SpecGenerator()
+	status := ServiceNotificationsRecipientUser_STATUSGenerator()
+
+	serviceNotificationsRecipientUserGenerator = rapid.Custom(func(t *rapid.T) ServiceNotificationsRecipientUser {
+		var result ServiceNotificationsRecipientUser
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return serviceNotificationsRecipientUserGenerator
 }
 
-// AddRelatedPropertyGeneratorsForServiceNotificationsRecipientUser is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServiceNotificationsRecipientUser(gens map[string]gopter.Gen) {
-	gens["Spec"] = ServiceNotificationsRecipientUser_SpecGenerator()
-	gens["Status"] = ServiceNotificationsRecipientUser_STATUSGenerator()
-}
-
+// Test_ServiceNotificationsRecipientUserOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServiceNotificationsRecipientUserOperatorSpec can be assigned to storage and back losslessly
 func Test_ServiceNotificationsRecipientUserOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -187,44 +157,34 @@ func Test_ServiceNotificationsRecipientUserOperatorSpec_WhenPropertiesConverted_
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServiceNotificationsRecipientUserOperatorSpec to ServiceNotificationsRecipientUserOperatorSpec via AssignProperties_To_ServiceNotificationsRecipientUserOperatorSpec & AssignProperties_From_ServiceNotificationsRecipientUserOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServiceNotificationsRecipientUserOperatorSpec, ServiceNotificationsRecipientUserOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServiceNotificationsRecipientUserOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServiceNotificationsRecipientUserOperatorSpec tests if a specific instance of ServiceNotificationsRecipientUserOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServiceNotificationsRecipientUserOperatorSpec(subject ServiceNotificationsRecipientUserOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServiceNotificationsRecipientUserOperatorSpec
+		err := copied.AssignProperties_To_ServiceNotificationsRecipientUserOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServiceNotificationsRecipientUserOperatorSpec
-	err := copied.AssignProperties_To_ServiceNotificationsRecipientUserOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServiceNotificationsRecipientUserOperatorSpec
+		err = actual.AssignProperties_From_ServiceNotificationsRecipientUserOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServiceNotificationsRecipientUserOperatorSpec
-	err = actual.AssignProperties_From_ServiceNotificationsRecipientUserOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServiceNotificationsRecipientUserOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -234,29 +194,23 @@ func Test_ServiceNotificationsRecipientUserOperatorSpec_WhenSerializedToJson_Des
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceNotificationsRecipientUserOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceNotificationsRecipientUserOperatorSpec, ServiceNotificationsRecipientUserOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceNotificationsRecipientUserOperatorSpec)
 }
 
 // RunJSONSerializationTestForServiceNotificationsRecipientUserOperatorSpec runs a test to see if a specific instance of ServiceNotificationsRecipientUserOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceNotificationsRecipientUserOperatorSpec(subject ServiceNotificationsRecipientUserOperatorSpec) string {
+func RunJSONSerializationTestForServiceNotificationsRecipientUserOperatorSpec(t *rapid.T) {
+	subject := ServiceNotificationsRecipientUserOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceNotificationsRecipientUserOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -265,34 +219,32 @@ func RunJSONSerializationTestForServiceNotificationsRecipientUserOperatorSpec(su
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceNotificationsRecipientUserOperatorSpec instances for property testing - lazily instantiated by
 // ServiceNotificationsRecipientUserOperatorSpecGenerator()
-var serviceNotificationsRecipientUserOperatorSpecGenerator gopter.Gen
+var serviceNotificationsRecipientUserOperatorSpecGenerator *rapid.Generator[ServiceNotificationsRecipientUserOperatorSpec]
 
 // ServiceNotificationsRecipientUserOperatorSpecGenerator returns a generator of ServiceNotificationsRecipientUserOperatorSpec instances for property testing.
-func ServiceNotificationsRecipientUserOperatorSpecGenerator() gopter.Gen {
+func ServiceNotificationsRecipientUserOperatorSpecGenerator() *rapid.Generator[ServiceNotificationsRecipientUserOperatorSpec] {
 	if serviceNotificationsRecipientUserOperatorSpecGenerator != nil {
 		return serviceNotificationsRecipientUserOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceNotificationsRecipientUserOperatorSpec(generators)
-	serviceNotificationsRecipientUserOperatorSpecGenerator = gen.Struct(reflect.TypeOf(ServiceNotificationsRecipientUserOperatorSpec{}), generators)
+	notificationName := rapid.Ptr(rapid.String(), true)
+
+	serviceNotificationsRecipientUserOperatorSpecGenerator = rapid.Custom(func(t *rapid.T) ServiceNotificationsRecipientUserOperatorSpec {
+		var result ServiceNotificationsRecipientUserOperatorSpec
+		result.NotificationName = notificationName.Draw(t, "NotificationName")
+		return result
+	})
 
 	return serviceNotificationsRecipientUserOperatorSpecGenerator
 }
 
-// AddIndependentPropertyGeneratorsForServiceNotificationsRecipientUserOperatorSpec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServiceNotificationsRecipientUserOperatorSpec(gens map[string]gopter.Gen) {
-	gens["NotificationName"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_ServiceNotificationsRecipientUser_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServiceNotificationsRecipientUser_STATUS can be assigned to storage and back losslessly
 func Test_ServiceNotificationsRecipientUser_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -300,44 +252,34 @@ func Test_ServiceNotificationsRecipientUser_STATUS_WhenPropertiesConverted_Round
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServiceNotificationsRecipientUser_STATUS to ServiceNotificationsRecipientUser_STATUS via AssignProperties_To_ServiceNotificationsRecipientUser_STATUS & AssignProperties_From_ServiceNotificationsRecipientUser_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServiceNotificationsRecipientUser_STATUS, ServiceNotificationsRecipientUser_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServiceNotificationsRecipientUser_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServiceNotificationsRecipientUser_STATUS tests if a specific instance of ServiceNotificationsRecipientUser_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServiceNotificationsRecipientUser_STATUS(subject ServiceNotificationsRecipientUser_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServiceNotificationsRecipientUser_STATUS
+		err := copied.AssignProperties_To_ServiceNotificationsRecipientUser_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServiceNotificationsRecipientUser_STATUS
-	err := copied.AssignProperties_To_ServiceNotificationsRecipientUser_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServiceNotificationsRecipientUser_STATUS
+		err = actual.AssignProperties_From_ServiceNotificationsRecipientUser_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServiceNotificationsRecipientUser_STATUS
-	err = actual.AssignProperties_From_ServiceNotificationsRecipientUser_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServiceNotificationsRecipientUser_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -347,29 +289,23 @@ func Test_ServiceNotificationsRecipientUser_STATUS_WhenSerializedToJson_Deserial
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceNotificationsRecipientUser_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceNotificationsRecipientUser_STATUS, ServiceNotificationsRecipientUser_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceNotificationsRecipientUser_STATUS)
 }
 
 // RunJSONSerializationTestForServiceNotificationsRecipientUser_STATUS runs a test to see if a specific instance of ServiceNotificationsRecipientUser_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceNotificationsRecipientUser_STATUS(subject ServiceNotificationsRecipientUser_STATUS) string {
+func RunJSONSerializationTestForServiceNotificationsRecipientUser_STATUS(t *rapid.T) {
+	subject := ServiceNotificationsRecipientUser_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceNotificationsRecipientUser_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -378,28 +314,26 @@ func RunJSONSerializationTestForServiceNotificationsRecipientUser_STATUS(subject
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceNotificationsRecipientUser_STATUS instances for property testing - lazily instantiated by
 // ServiceNotificationsRecipientUser_STATUSGenerator()
-var serviceNotificationsRecipientUser_STATUSGenerator gopter.Gen
+var serviceNotificationsRecipientUser_STATUSGenerator *rapid.Generator[ServiceNotificationsRecipientUser_STATUS]
 
 // ServiceNotificationsRecipientUser_STATUSGenerator returns a generator of ServiceNotificationsRecipientUser_STATUS instances for property testing.
-func ServiceNotificationsRecipientUser_STATUSGenerator() gopter.Gen {
+func ServiceNotificationsRecipientUser_STATUSGenerator() *rapid.Generator[ServiceNotificationsRecipientUser_STATUS] {
 	if serviceNotificationsRecipientUser_STATUSGenerator != nil {
 		return serviceNotificationsRecipientUser_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	serviceNotificationsRecipientUser_STATUSGenerator = gen.Struct(reflect.TypeOf(ServiceNotificationsRecipientUser_STATUS{}), generators)
+	serviceNotificationsRecipientUser_STATUSGenerator = rapid.Just(ServiceNotificationsRecipientUser_STATUS{})
 
 	return serviceNotificationsRecipientUser_STATUSGenerator
 }
 
+// Test_ServiceNotificationsRecipientUser_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServiceNotificationsRecipientUser_Spec can be assigned to storage and back losslessly
 func Test_ServiceNotificationsRecipientUser_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -407,44 +341,34 @@ func Test_ServiceNotificationsRecipientUser_Spec_WhenPropertiesConverted_RoundTr
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServiceNotificationsRecipientUser_Spec to ServiceNotificationsRecipientUser_Spec via AssignProperties_To_ServiceNotificationsRecipientUser_Spec & AssignProperties_From_ServiceNotificationsRecipientUser_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServiceNotificationsRecipientUser_Spec, ServiceNotificationsRecipientUser_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServiceNotificationsRecipientUser_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServiceNotificationsRecipientUser_Spec tests if a specific instance of ServiceNotificationsRecipientUser_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServiceNotificationsRecipientUser_Spec(subject ServiceNotificationsRecipientUser_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServiceNotificationsRecipientUser_Spec
+		err := copied.AssignProperties_To_ServiceNotificationsRecipientUser_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServiceNotificationsRecipientUser_Spec
-	err := copied.AssignProperties_To_ServiceNotificationsRecipientUser_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServiceNotificationsRecipientUser_Spec
+		err = actual.AssignProperties_From_ServiceNotificationsRecipientUser_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServiceNotificationsRecipientUser_Spec
-	err = actual.AssignProperties_From_ServiceNotificationsRecipientUser_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServiceNotificationsRecipientUser_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -454,29 +378,23 @@ func Test_ServiceNotificationsRecipientUser_Spec_WhenSerializedToJson_Deserializ
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceNotificationsRecipientUser_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceNotificationsRecipientUser_Spec, ServiceNotificationsRecipientUser_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceNotificationsRecipientUser_Spec)
 }
 
 // RunJSONSerializationTestForServiceNotificationsRecipientUser_Spec runs a test to see if a specific instance of ServiceNotificationsRecipientUser_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceNotificationsRecipientUser_Spec(subject ServiceNotificationsRecipientUser_Spec) string {
+func RunJSONSerializationTestForServiceNotificationsRecipientUser_Spec(t *rapid.T) {
+	subject := ServiceNotificationsRecipientUser_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceNotificationsRecipientUser_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -485,44 +403,29 @@ func RunJSONSerializationTestForServiceNotificationsRecipientUser_Spec(subject S
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceNotificationsRecipientUser_Spec instances for property testing - lazily instantiated by
 // ServiceNotificationsRecipientUser_SpecGenerator()
-var serviceNotificationsRecipientUser_SpecGenerator gopter.Gen
+var serviceNotificationsRecipientUser_SpecGenerator *rapid.Generator[ServiceNotificationsRecipientUser_Spec]
 
 // ServiceNotificationsRecipientUser_SpecGenerator returns a generator of ServiceNotificationsRecipientUser_Spec instances for property testing.
-// We first initialize serviceNotificationsRecipientUser_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServiceNotificationsRecipientUser_SpecGenerator() gopter.Gen {
+func ServiceNotificationsRecipientUser_SpecGenerator() *rapid.Generator[ServiceNotificationsRecipientUser_Spec] {
 	if serviceNotificationsRecipientUser_SpecGenerator != nil {
 		return serviceNotificationsRecipientUser_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceNotificationsRecipientUser_Spec(generators)
-	serviceNotificationsRecipientUser_SpecGenerator = gen.Struct(reflect.TypeOf(ServiceNotificationsRecipientUser_Spec{}), generators)
+	azureName := rapid.String()
+	operatorSpec := rapid.Ptr(ServiceNotificationsRecipientUserOperatorSpecGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceNotificationsRecipientUser_Spec(generators)
-	AddRelatedPropertyGeneratorsForServiceNotificationsRecipientUser_Spec(generators)
-	serviceNotificationsRecipientUser_SpecGenerator = gen.Struct(reflect.TypeOf(ServiceNotificationsRecipientUser_Spec{}), generators)
+	serviceNotificationsRecipientUser_SpecGenerator = rapid.Custom(func(t *rapid.T) ServiceNotificationsRecipientUser_Spec {
+		var result ServiceNotificationsRecipientUser_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		return result
+	})
 
 	return serviceNotificationsRecipientUser_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServiceNotificationsRecipientUser_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServiceNotificationsRecipientUser_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForServiceNotificationsRecipientUser_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServiceNotificationsRecipientUser_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(ServiceNotificationsRecipientUserOperatorSpecGenerator())
 }

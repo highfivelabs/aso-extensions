@@ -126,7 +126,7 @@ func IotDpsPropertiesDescriptionGenerator() *rapid.Generator[IotDpsPropertiesDes
 	ptrBool := rapid.Ptr(rapid.Bool(), true)
 	authorizationPolicies := rapid.SliceOf(SharedAccessSignatureAuthorizationRuleAccessRightsDescriptionGenerator())
 	iotHubs := rapid.SliceOf(IotHubDefinitionDescriptionGenerator())
-	ipFilterRules := rapid.SliceOf(IpFilterRuleGenerator())
+	ipFilterRules := rapid.SliceOf(IotdpsIpFilterRuleGenerator())
 
 	iotDpsPropertiesDescriptionGenerator = rapid.Custom(func(t *rapid.T) IotDpsPropertiesDescription {
 		var result IotDpsPropertiesDescription
@@ -197,8 +197,8 @@ func IotDpsPropertiesDescription_STATUSGenerator() *rapid.Generator[IotDpsProper
 	authorizationPolicies := rapid.SliceOf(SharedAccessSignatureAuthorizationRuleAccessRightsDescription_STATUSGenerator())
 	deviceRegistryNamespaces := rapid.SliceOf(DeviceRegistryNamespaceDescription_STATUSGenerator())
 	iotHubs := rapid.SliceOf(IotHubDefinitionDescription_STATUSGenerator())
-	ipFilterRules := rapid.SliceOf(IpFilterRule_STATUSGenerator())
-	privateEndpointConnections := rapid.SliceOf(PrivateEndpointConnection_STATUSGenerator())
+	ipFilterRules := rapid.SliceOf(IotdpsIpFilterRule_STATUSGenerator())
+	privateEndpointConnections := rapid.SliceOf(IotdpsPrivateEndpointConnection_STATUSGenerator())
 
 	iotDpsPropertiesDescription_STATUSGenerator = rapid.Custom(func(t *rapid.T) IotDpsPropertiesDescription_STATUS {
 		var result IotDpsPropertiesDescription_STATUS
@@ -469,19 +469,19 @@ func IotHubDefinitionDescription_STATUSGenerator() *rapid.Generator[IotHubDefini
 	return iotHubDefinitionDescription_STATUSGenerator
 }
 
-func Test_IpFilterRule_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+func Test_IotdpsIpFilterRule_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 	t.Parallel()
 
 	if testing.Short() {
 		return
 	}
 
-	rapid.Check(t, RunJSONSerializationTestForIpFilterRule)
+	rapid.Check(t, RunJSONSerializationTestForIotdpsIpFilterRule)
 }
 
-// RunJSONSerializationTestForIpFilterRule runs a test to see if a specific instance of IpFilterRule round trips to JSON and back losslessly
-func RunJSONSerializationTestForIpFilterRule(t *rapid.T) {
-	subject := IpFilterRuleGenerator().Draw(t, "subject")
+// RunJSONSerializationTestForIotdpsIpFilterRule runs a test to see if a specific instance of IotdpsIpFilterRule round trips to JSON and back losslessly
+func RunJSONSerializationTestForIotdpsIpFilterRule(t *rapid.T) {
+	subject := IotdpsIpFilterRuleGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
@@ -489,7 +489,7 @@ func RunJSONSerializationTestForIpFilterRule(t *rapid.T) {
 	}
 
 	// Deserialize back into memory
-	var actual IpFilterRule
+	var actual IotdpsIpFilterRule
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
 		t.Fatal(err)
@@ -505,19 +505,19 @@ func RunJSONSerializationTestForIpFilterRule(t *rapid.T) {
 	}
 }
 
-// Generator of IpFilterRule instances for property testing - lazily instantiated by IpFilterRuleGenerator()
-var ipFilterRuleGenerator *rapid.Generator[IpFilterRule]
+// Generator of IotdpsIpFilterRule instances for property testing - lazily instantiated by IotdpsIpFilterRuleGenerator()
+var iotdpsIpFilterRuleGenerator *rapid.Generator[IotdpsIpFilterRule]
 
-// IpFilterRuleGenerator returns a generator of IpFilterRule instances for property testing.
-func IpFilterRuleGenerator() *rapid.Generator[IpFilterRule] {
-	if ipFilterRuleGenerator != nil {
-		return ipFilterRuleGenerator
+// IotdpsIpFilterRuleGenerator returns a generator of IotdpsIpFilterRule instances for property testing.
+func IotdpsIpFilterRuleGenerator() *rapid.Generator[IotdpsIpFilterRule] {
+	if iotdpsIpFilterRuleGenerator != nil {
+		return iotdpsIpFilterRuleGenerator
 	}
 
 	ptrString := rapid.Ptr(rapid.String(), true)
 
-	ipFilterRuleGenerator = rapid.Custom(func(t *rapid.T) IpFilterRule {
-		var result IpFilterRule
+	iotdpsIpFilterRuleGenerator = rapid.Custom(func(t *rapid.T) IotdpsIpFilterRule {
+		var result IotdpsIpFilterRule
 		result.Action = ptrString.Draw(t, "Action")
 		result.FilterName = ptrString.Draw(t, "FilterName")
 		result.IpMask = ptrString.Draw(t, "IpMask")
@@ -525,22 +525,22 @@ func IpFilterRuleGenerator() *rapid.Generator[IpFilterRule] {
 		return result
 	})
 
-	return ipFilterRuleGenerator
+	return iotdpsIpFilterRuleGenerator
 }
 
-func Test_IpFilterRule_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+func Test_IotdpsIpFilterRule_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 	t.Parallel()
 
 	if testing.Short() {
 		return
 	}
 
-	rapid.Check(t, RunJSONSerializationTestForIpFilterRule_STATUS)
+	rapid.Check(t, RunJSONSerializationTestForIotdpsIpFilterRule_STATUS)
 }
 
-// RunJSONSerializationTestForIpFilterRule_STATUS runs a test to see if a specific instance of IpFilterRule_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForIpFilterRule_STATUS(t *rapid.T) {
-	subject := IpFilterRule_STATUSGenerator().Draw(t, "subject")
+// RunJSONSerializationTestForIotdpsIpFilterRule_STATUS runs a test to see if a specific instance of IotdpsIpFilterRule_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForIotdpsIpFilterRule_STATUS(t *rapid.T) {
+	subject := IotdpsIpFilterRule_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
@@ -548,7 +548,7 @@ func RunJSONSerializationTestForIpFilterRule_STATUS(t *rapid.T) {
 	}
 
 	// Deserialize back into memory
-	var actual IpFilterRule_STATUS
+	var actual IotdpsIpFilterRule_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
 		t.Fatal(err)
@@ -564,20 +564,20 @@ func RunJSONSerializationTestForIpFilterRule_STATUS(t *rapid.T) {
 	}
 }
 
-// Generator of IpFilterRule_STATUS instances for property testing - lazily instantiated by
-// IpFilterRule_STATUSGenerator()
-var ipFilterRule_STATUSGenerator *rapid.Generator[IpFilterRule_STATUS]
+// Generator of IotdpsIpFilterRule_STATUS instances for property testing - lazily instantiated by
+// IotdpsIpFilterRule_STATUSGenerator()
+var iotdpsIpFilterRule_STATUSGenerator *rapid.Generator[IotdpsIpFilterRule_STATUS]
 
-// IpFilterRule_STATUSGenerator returns a generator of IpFilterRule_STATUS instances for property testing.
-func IpFilterRule_STATUSGenerator() *rapid.Generator[IpFilterRule_STATUS] {
-	if ipFilterRule_STATUSGenerator != nil {
-		return ipFilterRule_STATUSGenerator
+// IotdpsIpFilterRule_STATUSGenerator returns a generator of IotdpsIpFilterRule_STATUS instances for property testing.
+func IotdpsIpFilterRule_STATUSGenerator() *rapid.Generator[IotdpsIpFilterRule_STATUS] {
+	if iotdpsIpFilterRule_STATUSGenerator != nil {
+		return iotdpsIpFilterRule_STATUSGenerator
 	}
 
 	ptrString := rapid.Ptr(rapid.String(), true)
 
-	ipFilterRule_STATUSGenerator = rapid.Custom(func(t *rapid.T) IpFilterRule_STATUS {
-		var result IpFilterRule_STATUS
+	iotdpsIpFilterRule_STATUSGenerator = rapid.Custom(func(t *rapid.T) IotdpsIpFilterRule_STATUS {
+		var result IotdpsIpFilterRule_STATUS
 		result.Action = ptrString.Draw(t, "Action")
 		result.FilterName = ptrString.Draw(t, "FilterName")
 		result.IpMask = ptrString.Draw(t, "IpMask")
@@ -585,7 +585,64 @@ func IpFilterRule_STATUSGenerator() *rapid.Generator[IpFilterRule_STATUS] {
 		return result
 	})
 
-	return ipFilterRule_STATUSGenerator
+	return iotdpsIpFilterRule_STATUSGenerator
+}
+
+func Test_IotdpsPrivateEndpointConnection_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
+	t.Parallel()
+
+	if testing.Short() {
+		return
+	}
+
+	rapid.Check(t, RunJSONSerializationTestForIotdpsPrivateEndpointConnection_STATUS)
+}
+
+// RunJSONSerializationTestForIotdpsPrivateEndpointConnection_STATUS runs a test to see if a specific instance of IotdpsPrivateEndpointConnection_STATUS round trips to JSON and back losslessly
+func RunJSONSerializationTestForIotdpsPrivateEndpointConnection_STATUS(t *rapid.T) {
+	subject := IotdpsPrivateEndpointConnection_STATUSGenerator().Draw(t, "subject")
+	// Serialize to JSON
+	bin, err := json.Marshal(subject)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Deserialize back into memory
+	var actual IotdpsPrivateEndpointConnection_STATUS
+	err = json.Unmarshal(bin, &actual)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Check for outcome
+	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+	if !match {
+		actualFmt := pretty.Sprint(actual)
+		subjectFmt := pretty.Sprint(subject)
+		result := diff.Diff(subjectFmt, actualFmt)
+		t.Error(result)
+	}
+}
+
+// Generator of IotdpsPrivateEndpointConnection_STATUS instances for property testing - lazily instantiated by
+// IotdpsPrivateEndpointConnection_STATUSGenerator()
+var iotdpsPrivateEndpointConnection_STATUSGenerator *rapid.Generator[IotdpsPrivateEndpointConnection_STATUS]
+
+// IotdpsPrivateEndpointConnection_STATUSGenerator returns a generator of IotdpsPrivateEndpointConnection_STATUS instances for property testing.
+func IotdpsPrivateEndpointConnection_STATUSGenerator() *rapid.Generator[IotdpsPrivateEndpointConnection_STATUS] {
+	if iotdpsPrivateEndpointConnection_STATUSGenerator != nil {
+		return iotdpsPrivateEndpointConnection_STATUSGenerator
+	}
+
+	id := rapid.Ptr(rapid.String(), true)
+
+	iotdpsPrivateEndpointConnection_STATUSGenerator = rapid.Custom(func(t *rapid.T) IotdpsPrivateEndpointConnection_STATUS {
+		var result IotdpsPrivateEndpointConnection_STATUS
+		result.Id = id.Draw(t, "Id")
+		return result
+	})
+
+	return iotdpsPrivateEndpointConnection_STATUSGenerator
 }
 
 func Test_ManagedServiceIdentity_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -708,63 +765,6 @@ func ManagedServiceIdentity_STATUSGenerator() *rapid.Generator[ManagedServiceIde
 	})
 
 	return managedServiceIdentity_STATUSGenerator
-}
-
-func Test_PrivateEndpointConnection_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
-	t.Parallel()
-
-	if testing.Short() {
-		return
-	}
-
-	rapid.Check(t, RunJSONSerializationTestForPrivateEndpointConnection_STATUS)
-}
-
-// RunJSONSerializationTestForPrivateEndpointConnection_STATUS runs a test to see if a specific instance of PrivateEndpointConnection_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForPrivateEndpointConnection_STATUS(t *rapid.T) {
-	subject := PrivateEndpointConnection_STATUSGenerator().Draw(t, "subject")
-	// Serialize to JSON
-	bin, err := json.Marshal(subject)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Deserialize back into memory
-	var actual PrivateEndpointConnection_STATUS
-	err = json.Unmarshal(bin, &actual)
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	// Check for outcome
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		t.Error(result)
-	}
-}
-
-// Generator of PrivateEndpointConnection_STATUS instances for property testing - lazily instantiated by
-// PrivateEndpointConnection_STATUSGenerator()
-var privateEndpointConnection_STATUSGenerator *rapid.Generator[PrivateEndpointConnection_STATUS]
-
-// PrivateEndpointConnection_STATUSGenerator returns a generator of PrivateEndpointConnection_STATUS instances for property testing.
-func PrivateEndpointConnection_STATUSGenerator() *rapid.Generator[PrivateEndpointConnection_STATUS] {
-	if privateEndpointConnection_STATUSGenerator != nil {
-		return privateEndpointConnection_STATUSGenerator
-	}
-
-	id := rapid.Ptr(rapid.String(), true)
-
-	privateEndpointConnection_STATUSGenerator = rapid.Custom(func(t *rapid.T) PrivateEndpointConnection_STATUS {
-		var result PrivateEndpointConnection_STATUS
-		result.Id = id.Draw(t, "Id")
-		return result
-	})
-
-	return privateEndpointConnection_STATUSGenerator
 }
 
 func Test_ProvisioningService_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {

@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/app/v20260101/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_CertificateProperties_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of CertificateProperties can be assigned to storage and back losslessly
 func Test_CertificateProperties_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,44 +22,34 @@ func Test_CertificateProperties_WhenPropertiesConverted_RoundTripsWithoutLoss(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from CertificateProperties to CertificateProperties via AssignProperties_To_CertificateProperties & AssignProperties_From_CertificateProperties returns original",
-		prop.ForAll(RunPropertyAssignmentTestForCertificateProperties, CertificatePropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := CertificatePropertiesGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForCertificateProperties tests if a specific instance of CertificateProperties can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForCertificateProperties(subject CertificateProperties) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.CertificateProperties
+		err := copied.AssignProperties_To_CertificateProperties(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.CertificateProperties
-	err := copied.AssignProperties_To_CertificateProperties(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual CertificateProperties
+		err = actual.AssignProperties_From_CertificateProperties(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual CertificateProperties
-	err = actual.AssignProperties_From_CertificateProperties(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_CertificateProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -72,29 +59,23 @@ func Test_CertificateProperties_WhenSerializedToJson_DeserializesAsEqual(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of CertificateProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForCertificateProperties, CertificatePropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForCertificateProperties)
 }
 
 // RunJSONSerializationTestForCertificateProperties runs a test to see if a specific instance of CertificateProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForCertificateProperties(subject CertificateProperties) string {
+func RunJSONSerializationTestForCertificateProperties(t *rapid.T) {
+	subject := CertificatePropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual CertificateProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -103,34 +84,32 @@ func RunJSONSerializationTestForCertificateProperties(subject CertificatePropert
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of CertificateProperties instances for property testing - lazily instantiated by
 // CertificatePropertiesGenerator()
-var certificatePropertiesGenerator gopter.Gen
+var certificatePropertiesGenerator *rapid.Generator[CertificateProperties]
 
 // CertificatePropertiesGenerator returns a generator of CertificateProperties instances for property testing.
-func CertificatePropertiesGenerator() gopter.Gen {
+func CertificatePropertiesGenerator() *rapid.Generator[CertificateProperties] {
 	if certificatePropertiesGenerator != nil {
 		return certificatePropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForCertificateProperties(generators)
-	certificatePropertiesGenerator = gen.Struct(reflect.TypeOf(CertificateProperties{}), generators)
+	certificateKeyVaultProperties := rapid.Ptr(CertificateKeyVaultPropertiesGenerator(), true)
+
+	certificatePropertiesGenerator = rapid.Custom(func(t *rapid.T) CertificateProperties {
+		var result CertificateProperties
+		result.CertificateKeyVaultProperties = certificateKeyVaultProperties.Draw(t, "CertificateKeyVaultProperties")
+		return result
+	})
 
 	return certificatePropertiesGenerator
 }
 
-// AddRelatedPropertyGeneratorsForCertificateProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForCertificateProperties(gens map[string]gopter.Gen) {
-	gens["CertificateKeyVaultProperties"] = gen.PtrOf(CertificateKeyVaultPropertiesGenerator())
-}
-
+// Test_CertificateProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of CertificateProperties_STATUS can be assigned to storage and back losslessly
 func Test_CertificateProperties_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -138,44 +117,34 @@ func Test_CertificateProperties_STATUS_WhenPropertiesConverted_RoundTripsWithout
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from CertificateProperties_STATUS to CertificateProperties_STATUS via AssignProperties_To_CertificateProperties_STATUS & AssignProperties_From_CertificateProperties_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForCertificateProperties_STATUS, CertificateProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := CertificateProperties_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForCertificateProperties_STATUS tests if a specific instance of CertificateProperties_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForCertificateProperties_STATUS(subject CertificateProperties_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.CertificateProperties_STATUS
+		err := copied.AssignProperties_To_CertificateProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.CertificateProperties_STATUS
-	err := copied.AssignProperties_To_CertificateProperties_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual CertificateProperties_STATUS
+		err = actual.AssignProperties_From_CertificateProperties_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual CertificateProperties_STATUS
-	err = actual.AssignProperties_From_CertificateProperties_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_CertificateProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -185,29 +154,23 @@ func Test_CertificateProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of CertificateProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForCertificateProperties_STATUS, CertificateProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForCertificateProperties_STATUS)
 }
 
 // RunJSONSerializationTestForCertificateProperties_STATUS runs a test to see if a specific instance of CertificateProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForCertificateProperties_STATUS(subject CertificateProperties_STATUS) string {
+func RunJSONSerializationTestForCertificateProperties_STATUS(t *rapid.T) {
+	subject := CertificateProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual CertificateProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -216,63 +179,46 @@ func RunJSONSerializationTestForCertificateProperties_STATUS(subject Certificate
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of CertificateProperties_STATUS instances for property testing - lazily instantiated by
 // CertificateProperties_STATUSGenerator()
-var certificateProperties_STATUSGenerator gopter.Gen
+var certificateProperties_STATUSGenerator *rapid.Generator[CertificateProperties_STATUS]
 
 // CertificateProperties_STATUSGenerator returns a generator of CertificateProperties_STATUS instances for property testing.
-// We first initialize certificateProperties_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func CertificateProperties_STATUSGenerator() gopter.Gen {
+func CertificateProperties_STATUSGenerator() *rapid.Generator[CertificateProperties_STATUS] {
 	if certificateProperties_STATUSGenerator != nil {
 		return certificateProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForCertificateProperties_STATUS(generators)
-	certificateProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(CertificateProperties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	certificateKeyVaultProperties := rapid.Ptr(CertificateKeyVaultProperties_STATUSGenerator(), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]CertificateProvisioningState_STATUS{CertificateProvisioningState_STATUS_Canceled, CertificateProvisioningState_STATUS_DeleteFailed, CertificateProvisioningState_STATUS_Deleting, CertificateProvisioningState_STATUS_Failed, CertificateProvisioningState_STATUS_Pending, CertificateProvisioningState_STATUS_Succeeded}), true)
+	subjectAlternativeNames := rapid.SliceOf(rapid.String())
+	valid := rapid.Ptr(rapid.Bool(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForCertificateProperties_STATUS(generators)
-	AddRelatedPropertyGeneratorsForCertificateProperties_STATUS(generators)
-	certificateProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(CertificateProperties_STATUS{}), generators)
+	certificateProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) CertificateProperties_STATUS {
+		var result CertificateProperties_STATUS
+		result.CertificateKeyVaultProperties = certificateKeyVaultProperties.Draw(t, "CertificateKeyVaultProperties")
+		result.DeploymentErrors = ptrString.Draw(t, "DeploymentErrors")
+		result.ExpirationDate = ptrString.Draw(t, "ExpirationDate")
+		result.IssueDate = ptrString.Draw(t, "IssueDate")
+		result.Issuer = ptrString.Draw(t, "Issuer")
+		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
+		result.PublicKeyHash = ptrString.Draw(t, "PublicKeyHash")
+		result.SubjectAlternativeNames = subjectAlternativeNames.Draw(t, "SubjectAlternativeNames")
+		result.SubjectName = ptrString.Draw(t, "SubjectName")
+		result.Thumbprint = ptrString.Draw(t, "Thumbprint")
+		result.Valid = valid.Draw(t, "Valid")
+		return result
+	})
 
 	return certificateProperties_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForCertificateProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForCertificateProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["DeploymentErrors"] = gen.PtrOf(gen.AlphaString())
-	gens["ExpirationDate"] = gen.PtrOf(gen.AlphaString())
-	gens["IssueDate"] = gen.PtrOf(gen.AlphaString())
-	gens["Issuer"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		CertificateProvisioningState_STATUS_Canceled,
-		CertificateProvisioningState_STATUS_DeleteFailed,
-		CertificateProvisioningState_STATUS_Deleting,
-		CertificateProvisioningState_STATUS_Failed,
-		CertificateProvisioningState_STATUS_Pending,
-		CertificateProvisioningState_STATUS_Succeeded))
-	gens["PublicKeyHash"] = gen.PtrOf(gen.AlphaString())
-	gens["SubjectAlternativeNames"] = gen.SliceOf(gen.AlphaString())
-	gens["SubjectName"] = gen.PtrOf(gen.AlphaString())
-	gens["Thumbprint"] = gen.PtrOf(gen.AlphaString())
-	gens["Valid"] = gen.PtrOf(gen.Bool())
-}
-
-// AddRelatedPropertyGeneratorsForCertificateProperties_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForCertificateProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["CertificateKeyVaultProperties"] = gen.PtrOf(CertificateKeyVaultProperties_STATUSGenerator())
-}
-
+// Test_ConnectedEnvironmentsCertificate_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of ConnectedEnvironmentsCertificate round trips to the hub storage version and back losslessly
 func Test_ConnectedEnvironmentsCertificate_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -280,47 +226,37 @@ func Test_ConnectedEnvironmentsCertificate_WhenConvertedToHub_RoundTripsWithoutL
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ConnectedEnvironmentsCertificate to hub returns original",
-		prop.ForAll(RunResourceConversionTestForConnectedEnvironmentsCertificate, ConnectedEnvironmentsCertificateGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ConnectedEnvironmentsCertificateGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.ConnectedEnvironmentsCertificate
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual ConnectedEnvironmentsCertificate
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForConnectedEnvironmentsCertificate tests if a specific instance of ConnectedEnvironmentsCertificate round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForConnectedEnvironmentsCertificate(subject ConnectedEnvironmentsCertificate) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.ConnectedEnvironmentsCertificate
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual ConnectedEnvironmentsCertificate
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_ConnectedEnvironmentsCertificate_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ConnectedEnvironmentsCertificate can be assigned to storage and back losslessly
 func Test_ConnectedEnvironmentsCertificate_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -328,44 +264,34 @@ func Test_ConnectedEnvironmentsCertificate_WhenPropertiesConverted_RoundTripsWit
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ConnectedEnvironmentsCertificate to ConnectedEnvironmentsCertificate via AssignProperties_To_ConnectedEnvironmentsCertificate & AssignProperties_From_ConnectedEnvironmentsCertificate returns original",
-		prop.ForAll(RunPropertyAssignmentTestForConnectedEnvironmentsCertificate, ConnectedEnvironmentsCertificateGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ConnectedEnvironmentsCertificateGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForConnectedEnvironmentsCertificate tests if a specific instance of ConnectedEnvironmentsCertificate can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForConnectedEnvironmentsCertificate(subject ConnectedEnvironmentsCertificate) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ConnectedEnvironmentsCertificate
+		err := copied.AssignProperties_To_ConnectedEnvironmentsCertificate(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ConnectedEnvironmentsCertificate
-	err := copied.AssignProperties_To_ConnectedEnvironmentsCertificate(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ConnectedEnvironmentsCertificate
+		err = actual.AssignProperties_From_ConnectedEnvironmentsCertificate(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ConnectedEnvironmentsCertificate
-	err = actual.AssignProperties_From_ConnectedEnvironmentsCertificate(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ConnectedEnvironmentsCertificate_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -375,29 +301,23 @@ func Test_ConnectedEnvironmentsCertificate_WhenSerializedToJson_DeserializesAsEq
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ConnectedEnvironmentsCertificate via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForConnectedEnvironmentsCertificate, ConnectedEnvironmentsCertificateGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForConnectedEnvironmentsCertificate)
 }
 
 // RunJSONSerializationTestForConnectedEnvironmentsCertificate runs a test to see if a specific instance of ConnectedEnvironmentsCertificate round trips to JSON and back losslessly
-func RunJSONSerializationTestForConnectedEnvironmentsCertificate(subject ConnectedEnvironmentsCertificate) string {
+func RunJSONSerializationTestForConnectedEnvironmentsCertificate(t *rapid.T) {
+	subject := ConnectedEnvironmentsCertificateGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ConnectedEnvironmentsCertificate
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -406,35 +326,34 @@ func RunJSONSerializationTestForConnectedEnvironmentsCertificate(subject Connect
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ConnectedEnvironmentsCertificate instances for property testing - lazily instantiated by
 // ConnectedEnvironmentsCertificateGenerator()
-var connectedEnvironmentsCertificateGenerator gopter.Gen
+var connectedEnvironmentsCertificateGenerator *rapid.Generator[ConnectedEnvironmentsCertificate]
 
 // ConnectedEnvironmentsCertificateGenerator returns a generator of ConnectedEnvironmentsCertificate instances for property testing.
-func ConnectedEnvironmentsCertificateGenerator() gopter.Gen {
+func ConnectedEnvironmentsCertificateGenerator() *rapid.Generator[ConnectedEnvironmentsCertificate] {
 	if connectedEnvironmentsCertificateGenerator != nil {
 		return connectedEnvironmentsCertificateGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForConnectedEnvironmentsCertificate(generators)
-	connectedEnvironmentsCertificateGenerator = gen.Struct(reflect.TypeOf(ConnectedEnvironmentsCertificate{}), generators)
+	spec := ConnectedEnvironmentsCertificate_SpecGenerator()
+	status := ConnectedEnvironmentsCertificate_STATUSGenerator()
+
+	connectedEnvironmentsCertificateGenerator = rapid.Custom(func(t *rapid.T) ConnectedEnvironmentsCertificate {
+		var result ConnectedEnvironmentsCertificate
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return connectedEnvironmentsCertificateGenerator
 }
 
-// AddRelatedPropertyGeneratorsForConnectedEnvironmentsCertificate is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForConnectedEnvironmentsCertificate(gens map[string]gopter.Gen) {
-	gens["Spec"] = ConnectedEnvironmentsCertificate_SpecGenerator()
-	gens["Status"] = ConnectedEnvironmentsCertificate_STATUSGenerator()
-}
-
+// Test_ConnectedEnvironmentsCertificateOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ConnectedEnvironmentsCertificateOperatorSpec can be assigned to storage and back losslessly
 func Test_ConnectedEnvironmentsCertificateOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -442,44 +361,34 @@ func Test_ConnectedEnvironmentsCertificateOperatorSpec_WhenPropertiesConverted_R
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ConnectedEnvironmentsCertificateOperatorSpec to ConnectedEnvironmentsCertificateOperatorSpec via AssignProperties_To_ConnectedEnvironmentsCertificateOperatorSpec & AssignProperties_From_ConnectedEnvironmentsCertificateOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForConnectedEnvironmentsCertificateOperatorSpec, ConnectedEnvironmentsCertificateOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ConnectedEnvironmentsCertificateOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForConnectedEnvironmentsCertificateOperatorSpec tests if a specific instance of ConnectedEnvironmentsCertificateOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForConnectedEnvironmentsCertificateOperatorSpec(subject ConnectedEnvironmentsCertificateOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ConnectedEnvironmentsCertificateOperatorSpec
+		err := copied.AssignProperties_To_ConnectedEnvironmentsCertificateOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ConnectedEnvironmentsCertificateOperatorSpec
-	err := copied.AssignProperties_To_ConnectedEnvironmentsCertificateOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ConnectedEnvironmentsCertificateOperatorSpec
+		err = actual.AssignProperties_From_ConnectedEnvironmentsCertificateOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ConnectedEnvironmentsCertificateOperatorSpec
-	err = actual.AssignProperties_From_ConnectedEnvironmentsCertificateOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ConnectedEnvironmentsCertificateOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -489,29 +398,23 @@ func Test_ConnectedEnvironmentsCertificateOperatorSpec_WhenSerializedToJson_Dese
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ConnectedEnvironmentsCertificateOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForConnectedEnvironmentsCertificateOperatorSpec, ConnectedEnvironmentsCertificateOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForConnectedEnvironmentsCertificateOperatorSpec)
 }
 
 // RunJSONSerializationTestForConnectedEnvironmentsCertificateOperatorSpec runs a test to see if a specific instance of ConnectedEnvironmentsCertificateOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForConnectedEnvironmentsCertificateOperatorSpec(subject ConnectedEnvironmentsCertificateOperatorSpec) string {
+func RunJSONSerializationTestForConnectedEnvironmentsCertificateOperatorSpec(t *rapid.T) {
+	subject := ConnectedEnvironmentsCertificateOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ConnectedEnvironmentsCertificateOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -520,28 +423,26 @@ func RunJSONSerializationTestForConnectedEnvironmentsCertificateOperatorSpec(sub
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ConnectedEnvironmentsCertificateOperatorSpec instances for property testing - lazily instantiated by
 // ConnectedEnvironmentsCertificateOperatorSpecGenerator()
-var connectedEnvironmentsCertificateOperatorSpecGenerator gopter.Gen
+var connectedEnvironmentsCertificateOperatorSpecGenerator *rapid.Generator[ConnectedEnvironmentsCertificateOperatorSpec]
 
 // ConnectedEnvironmentsCertificateOperatorSpecGenerator returns a generator of ConnectedEnvironmentsCertificateOperatorSpec instances for property testing.
-func ConnectedEnvironmentsCertificateOperatorSpecGenerator() gopter.Gen {
+func ConnectedEnvironmentsCertificateOperatorSpecGenerator() *rapid.Generator[ConnectedEnvironmentsCertificateOperatorSpec] {
 	if connectedEnvironmentsCertificateOperatorSpecGenerator != nil {
 		return connectedEnvironmentsCertificateOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	connectedEnvironmentsCertificateOperatorSpecGenerator = gen.Struct(reflect.TypeOf(ConnectedEnvironmentsCertificateOperatorSpec{}), generators)
+	connectedEnvironmentsCertificateOperatorSpecGenerator = rapid.Just(ConnectedEnvironmentsCertificateOperatorSpec{})
 
 	return connectedEnvironmentsCertificateOperatorSpecGenerator
 }
 
+// Test_ConnectedEnvironmentsCertificate_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ConnectedEnvironmentsCertificate_STATUS can be assigned to storage and back losslessly
 func Test_ConnectedEnvironmentsCertificate_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -549,44 +450,34 @@ func Test_ConnectedEnvironmentsCertificate_STATUS_WhenPropertiesConverted_RoundT
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ConnectedEnvironmentsCertificate_STATUS to ConnectedEnvironmentsCertificate_STATUS via AssignProperties_To_ConnectedEnvironmentsCertificate_STATUS & AssignProperties_From_ConnectedEnvironmentsCertificate_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForConnectedEnvironmentsCertificate_STATUS, ConnectedEnvironmentsCertificate_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ConnectedEnvironmentsCertificate_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForConnectedEnvironmentsCertificate_STATUS tests if a specific instance of ConnectedEnvironmentsCertificate_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForConnectedEnvironmentsCertificate_STATUS(subject ConnectedEnvironmentsCertificate_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ConnectedEnvironmentsCertificate_STATUS
+		err := copied.AssignProperties_To_ConnectedEnvironmentsCertificate_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ConnectedEnvironmentsCertificate_STATUS
-	err := copied.AssignProperties_To_ConnectedEnvironmentsCertificate_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ConnectedEnvironmentsCertificate_STATUS
+		err = actual.AssignProperties_From_ConnectedEnvironmentsCertificate_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ConnectedEnvironmentsCertificate_STATUS
-	err = actual.AssignProperties_From_ConnectedEnvironmentsCertificate_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ConnectedEnvironmentsCertificate_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -596,29 +487,23 @@ func Test_ConnectedEnvironmentsCertificate_STATUS_WhenSerializedToJson_Deseriali
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ConnectedEnvironmentsCertificate_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForConnectedEnvironmentsCertificate_STATUS, ConnectedEnvironmentsCertificate_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForConnectedEnvironmentsCertificate_STATUS)
 }
 
 // RunJSONSerializationTestForConnectedEnvironmentsCertificate_STATUS runs a test to see if a specific instance of ConnectedEnvironmentsCertificate_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForConnectedEnvironmentsCertificate_STATUS(subject ConnectedEnvironmentsCertificate_STATUS) string {
+func RunJSONSerializationTestForConnectedEnvironmentsCertificate_STATUS(t *rapid.T) {
+	subject := ConnectedEnvironmentsCertificate_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ConnectedEnvironmentsCertificate_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -627,55 +512,43 @@ func RunJSONSerializationTestForConnectedEnvironmentsCertificate_STATUS(subject 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ConnectedEnvironmentsCertificate_STATUS instances for property testing - lazily instantiated by
 // ConnectedEnvironmentsCertificate_STATUSGenerator()
-var connectedEnvironmentsCertificate_STATUSGenerator gopter.Gen
+var connectedEnvironmentsCertificate_STATUSGenerator *rapid.Generator[ConnectedEnvironmentsCertificate_STATUS]
 
 // ConnectedEnvironmentsCertificate_STATUSGenerator returns a generator of ConnectedEnvironmentsCertificate_STATUS instances for property testing.
-// We first initialize connectedEnvironmentsCertificate_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ConnectedEnvironmentsCertificate_STATUSGenerator() gopter.Gen {
+func ConnectedEnvironmentsCertificate_STATUSGenerator() *rapid.Generator[ConnectedEnvironmentsCertificate_STATUS] {
 	if connectedEnvironmentsCertificate_STATUSGenerator != nil {
 		return connectedEnvironmentsCertificate_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForConnectedEnvironmentsCertificate_STATUS(generators)
-	connectedEnvironmentsCertificate_STATUSGenerator = gen.Struct(reflect.TypeOf(ConnectedEnvironmentsCertificate_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(CertificateProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForConnectedEnvironmentsCertificate_STATUS(generators)
-	AddRelatedPropertyGeneratorsForConnectedEnvironmentsCertificate_STATUS(generators)
-	connectedEnvironmentsCertificate_STATUSGenerator = gen.Struct(reflect.TypeOf(ConnectedEnvironmentsCertificate_STATUS{}), generators)
+	connectedEnvironmentsCertificate_STATUSGenerator = rapid.Custom(func(t *rapid.T) ConnectedEnvironmentsCertificate_STATUS {
+		var result ConnectedEnvironmentsCertificate_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Location = ptrString.Draw(t, "Location")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Tags = tags.Draw(t, "Tags")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return connectedEnvironmentsCertificate_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForConnectedEnvironmentsCertificate_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForConnectedEnvironmentsCertificate_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForConnectedEnvironmentsCertificate_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForConnectedEnvironmentsCertificate_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(CertificateProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
-}
-
+// Test_ConnectedEnvironmentsCertificate_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ConnectedEnvironmentsCertificate_Spec can be assigned to storage and back losslessly
 func Test_ConnectedEnvironmentsCertificate_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -683,44 +556,34 @@ func Test_ConnectedEnvironmentsCertificate_Spec_WhenPropertiesConverted_RoundTri
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ConnectedEnvironmentsCertificate_Spec to ConnectedEnvironmentsCertificate_Spec via AssignProperties_To_ConnectedEnvironmentsCertificate_Spec & AssignProperties_From_ConnectedEnvironmentsCertificate_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForConnectedEnvironmentsCertificate_Spec, ConnectedEnvironmentsCertificate_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ConnectedEnvironmentsCertificate_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForConnectedEnvironmentsCertificate_Spec tests if a specific instance of ConnectedEnvironmentsCertificate_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForConnectedEnvironmentsCertificate_Spec(subject ConnectedEnvironmentsCertificate_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ConnectedEnvironmentsCertificate_Spec
+		err := copied.AssignProperties_To_ConnectedEnvironmentsCertificate_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ConnectedEnvironmentsCertificate_Spec
-	err := copied.AssignProperties_To_ConnectedEnvironmentsCertificate_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ConnectedEnvironmentsCertificate_Spec
+		err = actual.AssignProperties_From_ConnectedEnvironmentsCertificate_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ConnectedEnvironmentsCertificate_Spec
-	err = actual.AssignProperties_From_ConnectedEnvironmentsCertificate_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ConnectedEnvironmentsCertificate_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -730,29 +593,23 @@ func Test_ConnectedEnvironmentsCertificate_Spec_WhenSerializedToJson_Deserialize
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ConnectedEnvironmentsCertificate_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForConnectedEnvironmentsCertificate_Spec, ConnectedEnvironmentsCertificate_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForConnectedEnvironmentsCertificate_Spec)
 }
 
 // RunJSONSerializationTestForConnectedEnvironmentsCertificate_Spec runs a test to see if a specific instance of ConnectedEnvironmentsCertificate_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForConnectedEnvironmentsCertificate_Spec(subject ConnectedEnvironmentsCertificate_Spec) string {
+func RunJSONSerializationTestForConnectedEnvironmentsCertificate_Spec(t *rapid.T) {
+	subject := ConnectedEnvironmentsCertificate_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ConnectedEnvironmentsCertificate_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -761,49 +618,37 @@ func RunJSONSerializationTestForConnectedEnvironmentsCertificate_Spec(subject Co
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ConnectedEnvironmentsCertificate_Spec instances for property testing - lazily instantiated by
 // ConnectedEnvironmentsCertificate_SpecGenerator()
-var connectedEnvironmentsCertificate_SpecGenerator gopter.Gen
+var connectedEnvironmentsCertificate_SpecGenerator *rapid.Generator[ConnectedEnvironmentsCertificate_Spec]
 
 // ConnectedEnvironmentsCertificate_SpecGenerator returns a generator of ConnectedEnvironmentsCertificate_Spec instances for property testing.
-// We first initialize connectedEnvironmentsCertificate_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ConnectedEnvironmentsCertificate_SpecGenerator() gopter.Gen {
+func ConnectedEnvironmentsCertificate_SpecGenerator() *rapid.Generator[ConnectedEnvironmentsCertificate_Spec] {
 	if connectedEnvironmentsCertificate_SpecGenerator != nil {
 		return connectedEnvironmentsCertificate_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForConnectedEnvironmentsCertificate_Spec(generators)
-	connectedEnvironmentsCertificate_SpecGenerator = gen.Struct(reflect.TypeOf(ConnectedEnvironmentsCertificate_Spec{}), generators)
+	azureName := rapid.String()
+	location := rapid.Ptr(rapid.String(), true)
+	operatorSpec := rapid.Ptr(ConnectedEnvironmentsCertificateOperatorSpecGenerator(), true)
+	properties := rapid.Ptr(CertificatePropertiesGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForConnectedEnvironmentsCertificate_Spec(generators)
-	AddRelatedPropertyGeneratorsForConnectedEnvironmentsCertificate_Spec(generators)
-	connectedEnvironmentsCertificate_SpecGenerator = gen.Struct(reflect.TypeOf(ConnectedEnvironmentsCertificate_Spec{}), generators)
+	connectedEnvironmentsCertificate_SpecGenerator = rapid.Custom(func(t *rapid.T) ConnectedEnvironmentsCertificate_Spec {
+		var result ConnectedEnvironmentsCertificate_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.Location = location.Draw(t, "Location")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Tags = tags.Draw(t, "Tags")
+		return result
+	})
 
 	return connectedEnvironmentsCertificate_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForConnectedEnvironmentsCertificate_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForConnectedEnvironmentsCertificate_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForConnectedEnvironmentsCertificate_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForConnectedEnvironmentsCertificate_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(ConnectedEnvironmentsCertificateOperatorSpecGenerator())
-	gens["Properties"] = gen.PtrOf(CertificatePropertiesGenerator())
 }

@@ -218,6 +218,7 @@ type LabsFormula_STATUS struct {
 	Author            *string                                    `json:"author,omitempty"`
 	Conditions        []conditions.Condition                     `json:"conditions,omitempty"`
 	CreationDate      *string                                    `json:"creationDate,omitempty"`
+	CredentialState   *string                                    `json:"credentialState,omitempty"`
 	Description       *string                                    `json:"description,omitempty"`
 	FormulaContent    *LabVirtualMachineCreationParameter_STATUS `json:"formulaContent,omitempty"`
 	Id                *string                                    `json:"id,omitempty"`

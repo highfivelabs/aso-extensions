@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_CapacityProfile_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of CapacityProfile_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForCapacityProfile_STATUS, CapacityProfile_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForCapacityProfile_STATUS)
 }
 
 // RunJSONSerializationTestForCapacityProfile_STATUS runs a test to see if a specific instance of CapacityProfile_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForCapacityProfile_STATUS(subject CapacityProfile_STATUS) string {
+func RunJSONSerializationTestForCapacityProfile_STATUS(t *rapid.T) {
+	subject := CapacityProfile_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual CapacityProfile_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,33 +45,30 @@ func RunJSONSerializationTestForCapacityProfile_STATUS(subject CapacityProfile_S
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of CapacityProfile_STATUS instances for property testing - lazily instantiated by
 // CapacityProfile_STATUSGenerator()
-var capacityProfile_STATUSGenerator gopter.Gen
+var capacityProfile_STATUSGenerator *rapid.Generator[CapacityProfile_STATUS]
 
 // CapacityProfile_STATUSGenerator returns a generator of CapacityProfile_STATUS instances for property testing.
-func CapacityProfile_STATUSGenerator() gopter.Gen {
+func CapacityProfile_STATUSGenerator() *rapid.Generator[CapacityProfile_STATUS] {
 	if capacityProfile_STATUSGenerator != nil {
 		return capacityProfile_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForCapacityProfile_STATUS(generators)
-	capacityProfile_STATUSGenerator = gen.Struct(reflect.TypeOf(CapacityProfile_STATUS{}), generators)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+
+	capacityProfile_STATUSGenerator = rapid.Custom(func(t *rapid.T) CapacityProfile_STATUS {
+		var result CapacityProfile_STATUS
+		result.MaximumNodes = ptrInt.Draw(t, "MaximumNodes")
+		result.MinimumNodes = ptrInt.Draw(t, "MinimumNodes")
+		return result
+	})
 
 	return capacityProfile_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForCapacityProfile_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForCapacityProfile_STATUS(gens map[string]gopter.Gen) {
-	gens["MaximumNodes"] = gen.PtrOf(gen.Int())
-	gens["MinimumNodes"] = gen.PtrOf(gen.Int())
 }
 
 func Test_RuntimeLinkIntegrationProfile_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -91,29 +78,23 @@ func Test_RuntimeLinkIntegrationProfile_STATUS_WhenSerializedToJson_Deserializes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RuntimeLinkIntegrationProfile_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRuntimeLinkIntegrationProfile_STATUS, RuntimeLinkIntegrationProfile_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRuntimeLinkIntegrationProfile_STATUS)
 }
 
 // RunJSONSerializationTestForRuntimeLinkIntegrationProfile_STATUS runs a test to see if a specific instance of RuntimeLinkIntegrationProfile_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForRuntimeLinkIntegrationProfile_STATUS(subject RuntimeLinkIntegrationProfile_STATUS) string {
+func RunJSONSerializationTestForRuntimeLinkIntegrationProfile_STATUS(t *rapid.T) {
+	subject := RuntimeLinkIntegrationProfile_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RuntimeLinkIntegrationProfile_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -122,32 +103,29 @@ func RunJSONSerializationTestForRuntimeLinkIntegrationProfile_STATUS(subject Run
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RuntimeLinkIntegrationProfile_STATUS instances for property testing - lazily instantiated by
 // RuntimeLinkIntegrationProfile_STATUSGenerator()
-var runtimeLinkIntegrationProfile_STATUSGenerator gopter.Gen
+var runtimeLinkIntegrationProfile_STATUSGenerator *rapid.Generator[RuntimeLinkIntegrationProfile_STATUS]
 
 // RuntimeLinkIntegrationProfile_STATUSGenerator returns a generator of RuntimeLinkIntegrationProfile_STATUS instances for property testing.
-func RuntimeLinkIntegrationProfile_STATUSGenerator() gopter.Gen {
+func RuntimeLinkIntegrationProfile_STATUSGenerator() *rapid.Generator[RuntimeLinkIntegrationProfile_STATUS] {
 	if runtimeLinkIntegrationProfile_STATUSGenerator != nil {
 		return runtimeLinkIntegrationProfile_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRuntimeLinkIntegrationProfile_STATUS(generators)
-	runtimeLinkIntegrationProfile_STATUSGenerator = gen.Struct(reflect.TypeOf(RuntimeLinkIntegrationProfile_STATUS{}), generators)
+	managedIdentityResourceId := rapid.Ptr(rapid.String(), true)
+
+	runtimeLinkIntegrationProfile_STATUSGenerator = rapid.Custom(func(t *rapid.T) RuntimeLinkIntegrationProfile_STATUS {
+		var result RuntimeLinkIntegrationProfile_STATUS
+		result.ManagedIdentityResourceId = managedIdentityResourceId.Draw(t, "ManagedIdentityResourceId")
+		return result
+	})
 
 	return runtimeLinkIntegrationProfile_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForRuntimeLinkIntegrationProfile_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRuntimeLinkIntegrationProfile_STATUS(gens map[string]gopter.Gen) {
-	gens["ManagedIdentityResourceId"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_RuntimeLinkProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -157,29 +135,23 @@ func Test_RuntimeLinkProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RuntimeLinkProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRuntimeLinkProperties_STATUS, RuntimeLinkProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRuntimeLinkProperties_STATUS)
 }
 
 // RunJSONSerializationTestForRuntimeLinkProperties_STATUS runs a test to see if a specific instance of RuntimeLinkProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForRuntimeLinkProperties_STATUS(subject RuntimeLinkProperties_STATUS) string {
+func RunJSONSerializationTestForRuntimeLinkProperties_STATUS(t *rapid.T) {
+	subject := RuntimeLinkProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RuntimeLinkProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -188,57 +160,41 @@ func RunJSONSerializationTestForRuntimeLinkProperties_STATUS(subject RuntimeLink
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RuntimeLinkProperties_STATUS instances for property testing - lazily instantiated by
 // RuntimeLinkProperties_STATUSGenerator()
-var runtimeLinkProperties_STATUSGenerator gopter.Gen
+var runtimeLinkProperties_STATUSGenerator *rapid.Generator[RuntimeLinkProperties_STATUS]
 
 // RuntimeLinkProperties_STATUSGenerator returns a generator of RuntimeLinkProperties_STATUS instances for property testing.
-// We first initialize runtimeLinkProperties_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func RuntimeLinkProperties_STATUSGenerator() gopter.Gen {
+func RuntimeLinkProperties_STATUSGenerator() *rapid.Generator[RuntimeLinkProperties_STATUS] {
 	if runtimeLinkProperties_STATUSGenerator != nil {
 		return runtimeLinkProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRuntimeLinkProperties_STATUS(generators)
-	runtimeLinkProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(RuntimeLinkProperties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	capacityProfile := rapid.Ptr(CapacityProfile_STATUSGenerator(), true)
+	integrationProfile := rapid.Ptr(RuntimeLinkIntegrationProfile_STATUSGenerator(), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Accepted, ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Deleting, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_Provisioning, ProvisioningState_STATUS_Succeeded, ProvisioningState_STATUS_Updating}), true)
+	state := rapid.Ptr(rapid.SampledFrom([]RuntimeState_STATUS{RuntimeState_STATUS_Failed, RuntimeState_STATUS_Pending, RuntimeState_STATUS_Provisioning, RuntimeState_STATUS_Ready}), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRuntimeLinkProperties_STATUS(generators)
-	AddRelatedPropertyGeneratorsForRuntimeLinkProperties_STATUS(generators)
-	runtimeLinkProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(RuntimeLinkProperties_STATUS{}), generators)
+	runtimeLinkProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) RuntimeLinkProperties_STATUS {
+		var result RuntimeLinkProperties_STATUS
+		result.CapacityProfile = capacityProfile.Draw(t, "CapacityProfile")
+		result.ExecutionBindingResourceId = ptrString.Draw(t, "ExecutionBindingResourceId")
+		result.IntegrationProfile = integrationProfile.Draw(t, "IntegrationProfile")
+		result.Message = ptrString.Draw(t, "Message")
+		result.OrchestratorBindingResourceId = ptrString.Draw(t, "OrchestratorBindingResourceId")
+		result.ProviderResourceId = ptrString.Draw(t, "ProviderResourceId")
+		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
+		result.State = state.Draw(t, "State")
+		result.SubnetResourceId = ptrString.Draw(t, "SubnetResourceId")
+		return result
+	})
 
 	return runtimeLinkProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForRuntimeLinkProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRuntimeLinkProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["ExecutionBindingResourceId"] = gen.PtrOf(gen.AlphaString())
-	gens["OrchestratorBindingResourceId"] = gen.PtrOf(gen.AlphaString())
-	gens["ProviderResourceId"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		ProvisioningState_STATUS_Accepted,
-		ProvisioningState_STATUS_Canceled,
-		ProvisioningState_STATUS_Deleting,
-		ProvisioningState_STATUS_Failed,
-		ProvisioningState_STATUS_Provisioning,
-		ProvisioningState_STATUS_Succeeded,
-		ProvisioningState_STATUS_Updating))
-}
-
-// AddRelatedPropertyGeneratorsForRuntimeLinkProperties_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForRuntimeLinkProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["CapacityProfile"] = gen.PtrOf(CapacityProfile_STATUSGenerator())
-	gens["IntegrationProfile"] = gen.PtrOf(RuntimeLinkIntegrationProfile_STATUSGenerator())
 }
 
 func Test_WorkloadSpacesRuntimeLink_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -248,29 +204,23 @@ func Test_WorkloadSpacesRuntimeLink_STATUS_WhenSerializedToJson_DeserializesAsEq
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkloadSpacesRuntimeLink_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkloadSpacesRuntimeLink_STATUS, WorkloadSpacesRuntimeLink_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkloadSpacesRuntimeLink_STATUS)
 }
 
 // RunJSONSerializationTestForWorkloadSpacesRuntimeLink_STATUS runs a test to see if a specific instance of WorkloadSpacesRuntimeLink_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkloadSpacesRuntimeLink_STATUS(subject WorkloadSpacesRuntimeLink_STATUS) string {
+func RunJSONSerializationTestForWorkloadSpacesRuntimeLink_STATUS(t *rapid.T) {
+	subject := WorkloadSpacesRuntimeLink_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkloadSpacesRuntimeLink_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -279,51 +229,33 @@ func RunJSONSerializationTestForWorkloadSpacesRuntimeLink_STATUS(subject Workloa
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkloadSpacesRuntimeLink_STATUS instances for property testing - lazily instantiated by
 // WorkloadSpacesRuntimeLink_STATUSGenerator()
-var workloadSpacesRuntimeLink_STATUSGenerator gopter.Gen
+var workloadSpacesRuntimeLink_STATUSGenerator *rapid.Generator[WorkloadSpacesRuntimeLink_STATUS]
 
 // WorkloadSpacesRuntimeLink_STATUSGenerator returns a generator of WorkloadSpacesRuntimeLink_STATUS instances for property testing.
-// We first initialize workloadSpacesRuntimeLink_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkloadSpacesRuntimeLink_STATUSGenerator() gopter.Gen {
+func WorkloadSpacesRuntimeLink_STATUSGenerator() *rapid.Generator[WorkloadSpacesRuntimeLink_STATUS] {
 	if workloadSpacesRuntimeLink_STATUSGenerator != nil {
 		return workloadSpacesRuntimeLink_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkloadSpacesRuntimeLink_STATUS(generators)
-	workloadSpacesRuntimeLink_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkloadSpacesRuntimeLink_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(RuntimeLinkProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkloadSpacesRuntimeLink_STATUS(generators)
-	AddRelatedPropertyGeneratorsForWorkloadSpacesRuntimeLink_STATUS(generators)
-	workloadSpacesRuntimeLink_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkloadSpacesRuntimeLink_STATUS{}), generators)
+	workloadSpacesRuntimeLink_STATUSGenerator = rapid.Custom(func(t *rapid.T) WorkloadSpacesRuntimeLink_STATUS {
+		var result WorkloadSpacesRuntimeLink_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return workloadSpacesRuntimeLink_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkloadSpacesRuntimeLink_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkloadSpacesRuntimeLink_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForWorkloadSpacesRuntimeLink_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkloadSpacesRuntimeLink_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(RuntimeLinkProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }

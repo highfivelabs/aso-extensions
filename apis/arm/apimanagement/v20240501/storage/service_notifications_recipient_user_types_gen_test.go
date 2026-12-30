@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ServiceNotificationsRecipientUser_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceNotificationsRecipientUser via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceNotificationsRecipientUser, ServiceNotificationsRecipientUserGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceNotificationsRecipientUser)
 }
 
 // RunJSONSerializationTestForServiceNotificationsRecipientUser runs a test to see if a specific instance of ServiceNotificationsRecipientUser round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceNotificationsRecipientUser(subject ServiceNotificationsRecipientUser) string {
+func RunJSONSerializationTestForServiceNotificationsRecipientUser(t *rapid.T) {
+	subject := ServiceNotificationsRecipientUserGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceNotificationsRecipientUser
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,33 +45,31 @@ func RunJSONSerializationTestForServiceNotificationsRecipientUser(subject Servic
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceNotificationsRecipientUser instances for property testing - lazily instantiated by
 // ServiceNotificationsRecipientUserGenerator()
-var serviceNotificationsRecipientUserGenerator gopter.Gen
+var serviceNotificationsRecipientUserGenerator *rapid.Generator[ServiceNotificationsRecipientUser]
 
 // ServiceNotificationsRecipientUserGenerator returns a generator of ServiceNotificationsRecipientUser instances for property testing.
-func ServiceNotificationsRecipientUserGenerator() gopter.Gen {
+func ServiceNotificationsRecipientUserGenerator() *rapid.Generator[ServiceNotificationsRecipientUser] {
 	if serviceNotificationsRecipientUserGenerator != nil {
 		return serviceNotificationsRecipientUserGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForServiceNotificationsRecipientUser(generators)
-	serviceNotificationsRecipientUserGenerator = gen.Struct(reflect.TypeOf(ServiceNotificationsRecipientUser{}), generators)
+	spec := ServiceNotificationsRecipientUser_SpecGenerator()
+	status := ServiceNotificationsRecipientUser_STATUSGenerator()
+
+	serviceNotificationsRecipientUserGenerator = rapid.Custom(func(t *rapid.T) ServiceNotificationsRecipientUser {
+		var result ServiceNotificationsRecipientUser
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return serviceNotificationsRecipientUserGenerator
-}
-
-// AddRelatedPropertyGeneratorsForServiceNotificationsRecipientUser is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServiceNotificationsRecipientUser(gens map[string]gopter.Gen) {
-	gens["Spec"] = ServiceNotificationsRecipientUser_SpecGenerator()
-	gens["Status"] = ServiceNotificationsRecipientUser_STATUSGenerator()
 }
 
 func Test_ServiceNotificationsRecipientUserOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -91,29 +79,23 @@ func Test_ServiceNotificationsRecipientUserOperatorSpec_WhenSerializedToJson_Des
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceNotificationsRecipientUserOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceNotificationsRecipientUserOperatorSpec, ServiceNotificationsRecipientUserOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceNotificationsRecipientUserOperatorSpec)
 }
 
 // RunJSONSerializationTestForServiceNotificationsRecipientUserOperatorSpec runs a test to see if a specific instance of ServiceNotificationsRecipientUserOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceNotificationsRecipientUserOperatorSpec(subject ServiceNotificationsRecipientUserOperatorSpec) string {
+func RunJSONSerializationTestForServiceNotificationsRecipientUserOperatorSpec(t *rapid.T) {
+	subject := ServiceNotificationsRecipientUserOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceNotificationsRecipientUserOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -122,32 +104,29 @@ func RunJSONSerializationTestForServiceNotificationsRecipientUserOperatorSpec(su
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceNotificationsRecipientUserOperatorSpec instances for property testing - lazily instantiated by
 // ServiceNotificationsRecipientUserOperatorSpecGenerator()
-var serviceNotificationsRecipientUserOperatorSpecGenerator gopter.Gen
+var serviceNotificationsRecipientUserOperatorSpecGenerator *rapid.Generator[ServiceNotificationsRecipientUserOperatorSpec]
 
 // ServiceNotificationsRecipientUserOperatorSpecGenerator returns a generator of ServiceNotificationsRecipientUserOperatorSpec instances for property testing.
-func ServiceNotificationsRecipientUserOperatorSpecGenerator() gopter.Gen {
+func ServiceNotificationsRecipientUserOperatorSpecGenerator() *rapid.Generator[ServiceNotificationsRecipientUserOperatorSpec] {
 	if serviceNotificationsRecipientUserOperatorSpecGenerator != nil {
 		return serviceNotificationsRecipientUserOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceNotificationsRecipientUserOperatorSpec(generators)
-	serviceNotificationsRecipientUserOperatorSpecGenerator = gen.Struct(reflect.TypeOf(ServiceNotificationsRecipientUserOperatorSpec{}), generators)
+	notificationName := rapid.Ptr(rapid.String(), true)
+
+	serviceNotificationsRecipientUserOperatorSpecGenerator = rapid.Custom(func(t *rapid.T) ServiceNotificationsRecipientUserOperatorSpec {
+		var result ServiceNotificationsRecipientUserOperatorSpec
+		result.NotificationName = notificationName.Draw(t, "NotificationName")
+		return result
+	})
 
 	return serviceNotificationsRecipientUserOperatorSpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServiceNotificationsRecipientUserOperatorSpec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServiceNotificationsRecipientUserOperatorSpec(gens map[string]gopter.Gen) {
-	gens["NotificationName"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_ServiceNotificationsRecipientUser_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -157,29 +136,23 @@ func Test_ServiceNotificationsRecipientUser_STATUS_WhenSerializedToJson_Deserial
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceNotificationsRecipientUser_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceNotificationsRecipientUser_STATUS, ServiceNotificationsRecipientUser_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceNotificationsRecipientUser_STATUS)
 }
 
 // RunJSONSerializationTestForServiceNotificationsRecipientUser_STATUS runs a test to see if a specific instance of ServiceNotificationsRecipientUser_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceNotificationsRecipientUser_STATUS(subject ServiceNotificationsRecipientUser_STATUS) string {
+func RunJSONSerializationTestForServiceNotificationsRecipientUser_STATUS(t *rapid.T) {
+	subject := ServiceNotificationsRecipientUser_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceNotificationsRecipientUser_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -188,24 +161,21 @@ func RunJSONSerializationTestForServiceNotificationsRecipientUser_STATUS(subject
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceNotificationsRecipientUser_STATUS instances for property testing - lazily instantiated by
 // ServiceNotificationsRecipientUser_STATUSGenerator()
-var serviceNotificationsRecipientUser_STATUSGenerator gopter.Gen
+var serviceNotificationsRecipientUser_STATUSGenerator *rapid.Generator[ServiceNotificationsRecipientUser_STATUS]
 
 // ServiceNotificationsRecipientUser_STATUSGenerator returns a generator of ServiceNotificationsRecipientUser_STATUS instances for property testing.
-func ServiceNotificationsRecipientUser_STATUSGenerator() gopter.Gen {
+func ServiceNotificationsRecipientUser_STATUSGenerator() *rapid.Generator[ServiceNotificationsRecipientUser_STATUS] {
 	if serviceNotificationsRecipientUser_STATUSGenerator != nil {
 		return serviceNotificationsRecipientUser_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	serviceNotificationsRecipientUser_STATUSGenerator = gen.Struct(reflect.TypeOf(ServiceNotificationsRecipientUser_STATUS{}), generators)
+	serviceNotificationsRecipientUser_STATUSGenerator = rapid.Just(ServiceNotificationsRecipientUser_STATUS{})
 
 	return serviceNotificationsRecipientUser_STATUSGenerator
 }
@@ -217,29 +187,23 @@ func Test_ServiceNotificationsRecipientUser_Spec_WhenSerializedToJson_Deserializ
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceNotificationsRecipientUser_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceNotificationsRecipientUser_Spec, ServiceNotificationsRecipientUser_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceNotificationsRecipientUser_Spec)
 }
 
 // RunJSONSerializationTestForServiceNotificationsRecipientUser_Spec runs a test to see if a specific instance of ServiceNotificationsRecipientUser_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceNotificationsRecipientUser_Spec(subject ServiceNotificationsRecipientUser_Spec) string {
+func RunJSONSerializationTestForServiceNotificationsRecipientUser_Spec(t *rapid.T) {
+	subject := ServiceNotificationsRecipientUser_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceNotificationsRecipientUser_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -248,45 +212,30 @@ func RunJSONSerializationTestForServiceNotificationsRecipientUser_Spec(subject S
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceNotificationsRecipientUser_Spec instances for property testing - lazily instantiated by
 // ServiceNotificationsRecipientUser_SpecGenerator()
-var serviceNotificationsRecipientUser_SpecGenerator gopter.Gen
+var serviceNotificationsRecipientUser_SpecGenerator *rapid.Generator[ServiceNotificationsRecipientUser_Spec]
 
 // ServiceNotificationsRecipientUser_SpecGenerator returns a generator of ServiceNotificationsRecipientUser_Spec instances for property testing.
-// We first initialize serviceNotificationsRecipientUser_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServiceNotificationsRecipientUser_SpecGenerator() gopter.Gen {
+func ServiceNotificationsRecipientUser_SpecGenerator() *rapid.Generator[ServiceNotificationsRecipientUser_Spec] {
 	if serviceNotificationsRecipientUser_SpecGenerator != nil {
 		return serviceNotificationsRecipientUser_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceNotificationsRecipientUser_Spec(generators)
-	serviceNotificationsRecipientUser_SpecGenerator = gen.Struct(reflect.TypeOf(ServiceNotificationsRecipientUser_Spec{}), generators)
+	genString := rapid.String()
+	operatorSpec := rapid.Ptr(ServiceNotificationsRecipientUserOperatorSpecGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceNotificationsRecipientUser_Spec(generators)
-	AddRelatedPropertyGeneratorsForServiceNotificationsRecipientUser_Spec(generators)
-	serviceNotificationsRecipientUser_SpecGenerator = gen.Struct(reflect.TypeOf(ServiceNotificationsRecipientUser_Spec{}), generators)
+	serviceNotificationsRecipientUser_SpecGenerator = rapid.Custom(func(t *rapid.T) ServiceNotificationsRecipientUser_Spec {
+		var result ServiceNotificationsRecipientUser_Spec
+		result.AzureName = genString.Draw(t, "AzureName")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
+		return result
+	})
 
 	return serviceNotificationsRecipientUser_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServiceNotificationsRecipientUser_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServiceNotificationsRecipientUser_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["OriginalVersion"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForServiceNotificationsRecipientUser_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServiceNotificationsRecipientUser_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(ServiceNotificationsRecipientUserOperatorSpecGenerator())
 }

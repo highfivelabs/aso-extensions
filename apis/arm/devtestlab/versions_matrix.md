@@ -53,6 +53,7 @@
 | Event                                                                  | v20180915 |
 | Event_STATUS                                                           | v20180915 |
 | ExternalSubnet_STATUS                                                  | v20180915 |
+| FormulaCredentialState_STATUS                                          | v20180915 |
 | FormulaProperties                                                      | v20180915 |
 | FormulaPropertiesFromVm                                                | v20180915 |
 | FormulaPropertiesFromVm_STATUS                                         | v20180915 |

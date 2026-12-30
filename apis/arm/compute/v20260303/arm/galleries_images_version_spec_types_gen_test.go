@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_GalleriesImagesVersion_Spec_WhenSerializedToJson_DeserializesAsEqual(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleriesImagesVersion_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleriesImagesVersion_Spec, GalleriesImagesVersion_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleriesImagesVersion_Spec)
 }
 
 // RunJSONSerializationTestForGalleriesImagesVersion_Spec runs a test to see if a specific instance of GalleriesImagesVersion_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleriesImagesVersion_Spec(subject GalleriesImagesVersion_Spec) string {
+func RunJSONSerializationTestForGalleriesImagesVersion_Spec(t *rapid.T) {
+	subject := GalleriesImagesVersion_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleriesImagesVersion_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,50 +45,37 @@ func RunJSONSerializationTestForGalleriesImagesVersion_Spec(subject GalleriesIma
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleriesImagesVersion_Spec instances for property testing - lazily instantiated by
 // GalleriesImagesVersion_SpecGenerator()
-var galleriesImagesVersion_SpecGenerator gopter.Gen
+var galleriesImagesVersion_SpecGenerator *rapid.Generator[GalleriesImagesVersion_Spec]
 
 // GalleriesImagesVersion_SpecGenerator returns a generator of GalleriesImagesVersion_Spec instances for property testing.
-// We first initialize galleriesImagesVersion_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func GalleriesImagesVersion_SpecGenerator() gopter.Gen {
+func GalleriesImagesVersion_SpecGenerator() *rapid.Generator[GalleriesImagesVersion_Spec] {
 	if galleriesImagesVersion_SpecGenerator != nil {
 		return galleriesImagesVersion_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleriesImagesVersion_Spec(generators)
-	galleriesImagesVersion_SpecGenerator = gen.Struct(reflect.TypeOf(GalleriesImagesVersion_Spec{}), generators)
+	location := rapid.Ptr(rapid.String(), true)
+	name := rapid.String()
+	properties := rapid.Ptr(GalleryImageVersionPropertiesGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleriesImagesVersion_Spec(generators)
-	AddRelatedPropertyGeneratorsForGalleriesImagesVersion_Spec(generators)
-	galleriesImagesVersion_SpecGenerator = gen.Struct(reflect.TypeOf(GalleriesImagesVersion_Spec{}), generators)
+	galleriesImagesVersion_SpecGenerator = rapid.Custom(func(t *rapid.T) GalleriesImagesVersion_Spec {
+		var result GalleriesImagesVersion_Spec
+		result.Location = location.Draw(t, "Location")
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Tags = tags.Draw(t, "Tags")
+		return result
+	})
 
 	return galleriesImagesVersion_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGalleriesImagesVersion_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGalleriesImagesVersion_Spec(gens map[string]gopter.Gen) {
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.AlphaString()
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForGalleriesImagesVersion_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGalleriesImagesVersion_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(GalleryImageVersionPropertiesGenerator())
 }
 
 func Test_GalleryArtifactPublishingProfileBase_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -108,29 +85,23 @@ func Test_GalleryArtifactPublishingProfileBase_WhenSerializedToJson_Deserializes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleryArtifactPublishingProfileBase via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleryArtifactPublishingProfileBase, GalleryArtifactPublishingProfileBaseGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleryArtifactPublishingProfileBase)
 }
 
 // RunJSONSerializationTestForGalleryArtifactPublishingProfileBase runs a test to see if a specific instance of GalleryArtifactPublishingProfileBase round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleryArtifactPublishingProfileBase(subject GalleryArtifactPublishingProfileBase) string {
+func RunJSONSerializationTestForGalleryArtifactPublishingProfileBase(t *rapid.T) {
+	subject := GalleryArtifactPublishingProfileBaseGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleryArtifactPublishingProfileBase
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -139,56 +110,43 @@ func RunJSONSerializationTestForGalleryArtifactPublishingProfileBase(subject Gal
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleryArtifactPublishingProfileBase instances for property testing - lazily instantiated by
 // GalleryArtifactPublishingProfileBaseGenerator()
-var galleryArtifactPublishingProfileBaseGenerator gopter.Gen
+var galleryArtifactPublishingProfileBaseGenerator *rapid.Generator[GalleryArtifactPublishingProfileBase]
 
 // GalleryArtifactPublishingProfileBaseGenerator returns a generator of GalleryArtifactPublishingProfileBase instances for property testing.
-// We first initialize galleryArtifactPublishingProfileBaseGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func GalleryArtifactPublishingProfileBaseGenerator() gopter.Gen {
+func GalleryArtifactPublishingProfileBaseGenerator() *rapid.Generator[GalleryArtifactPublishingProfileBase] {
 	if galleryArtifactPublishingProfileBaseGenerator != nil {
 		return galleryArtifactPublishingProfileBaseGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryArtifactPublishingProfileBase(generators)
-	galleryArtifactPublishingProfileBaseGenerator = gen.Struct(reflect.TypeOf(GalleryArtifactPublishingProfileBase{}), generators)
+	endOfLifeDate := rapid.Ptr(rapid.String(), true)
+	excludeFromLatest := rapid.Ptr(rapid.Bool(), true)
+	replicaCount := rapid.Ptr(rapid.Int(), true)
+	replicationMode := rapid.Ptr(rapid.SampledFrom([]ReplicationMode{ReplicationMode_Full, ReplicationMode_Shallow}), true)
+	storageAccountStrategy := rapid.Ptr(rapid.SampledFrom([]StorageAccountStrategy{StorageAccountStrategy_DefaultStandard_LRS, StorageAccountStrategy_PreferStandard_ZRS}), true)
+	storageAccountType := rapid.Ptr(rapid.SampledFrom([]StorageAccountType{StorageAccountType_PremiumV2_LRS, StorageAccountType_Premium_LRS, StorageAccountType_Standard_LRS, StorageAccountType_Standard_ZRS}), true)
+	targetExtendedLocations := rapid.SliceOf(GalleryTargetExtendedLocationGenerator())
+	targetRegions := rapid.SliceOf(TargetRegionGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryArtifactPublishingProfileBase(generators)
-	AddRelatedPropertyGeneratorsForGalleryArtifactPublishingProfileBase(generators)
-	galleryArtifactPublishingProfileBaseGenerator = gen.Struct(reflect.TypeOf(GalleryArtifactPublishingProfileBase{}), generators)
+	galleryArtifactPublishingProfileBaseGenerator = rapid.Custom(func(t *rapid.T) GalleryArtifactPublishingProfileBase {
+		var result GalleryArtifactPublishingProfileBase
+		result.EndOfLifeDate = endOfLifeDate.Draw(t, "EndOfLifeDate")
+		result.ExcludeFromLatest = excludeFromLatest.Draw(t, "ExcludeFromLatest")
+		result.ReplicaCount = replicaCount.Draw(t, "ReplicaCount")
+		result.ReplicationMode = replicationMode.Draw(t, "ReplicationMode")
+		result.StorageAccountStrategy = storageAccountStrategy.Draw(t, "StorageAccountStrategy")
+		result.StorageAccountType = storageAccountType.Draw(t, "StorageAccountType")
+		result.TargetExtendedLocations = targetExtendedLocations.Draw(t, "TargetExtendedLocations")
+		result.TargetRegions = targetRegions.Draw(t, "TargetRegions")
+		return result
+	})
 
 	return galleryArtifactPublishingProfileBaseGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGalleryArtifactPublishingProfileBase is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGalleryArtifactPublishingProfileBase(gens map[string]gopter.Gen) {
-	gens["EndOfLifeDate"] = gen.PtrOf(gen.AlphaString())
-	gens["ExcludeFromLatest"] = gen.PtrOf(gen.Bool())
-	gens["ReplicaCount"] = gen.PtrOf(gen.Int())
-	gens["ReplicationMode"] = gen.PtrOf(gen.OneConstOf(ReplicationMode_Full, ReplicationMode_Shallow))
-	gens["StorageAccountStrategy"] = gen.PtrOf(gen.OneConstOf(StorageAccountStrategy_DefaultStandard_LRS, StorageAccountStrategy_PreferStandard_ZRS))
-	gens["StorageAccountType"] = gen.PtrOf(gen.OneConstOf(
-		StorageAccountType_PremiumV2_LRS,
-		StorageAccountType_Premium_LRS,
-		StorageAccountType_Standard_LRS,
-		StorageAccountType_Standard_ZRS))
-}
-
-// AddRelatedPropertyGeneratorsForGalleryArtifactPublishingProfileBase is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGalleryArtifactPublishingProfileBase(gens map[string]gopter.Gen) {
-	gens["TargetExtendedLocations"] = gen.SliceOf(GalleryTargetExtendedLocationGenerator())
-	gens["TargetRegions"] = gen.SliceOf(TargetRegionGenerator())
 }
 
 func Test_GalleryArtifactVersionFullSource_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -198,29 +156,23 @@ func Test_GalleryArtifactVersionFullSource_WhenSerializedToJson_DeserializesAsEq
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleryArtifactVersionFullSource via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleryArtifactVersionFullSource, GalleryArtifactVersionFullSourceGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleryArtifactVersionFullSource)
 }
 
 // RunJSONSerializationTestForGalleryArtifactVersionFullSource runs a test to see if a specific instance of GalleryArtifactVersionFullSource round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleryArtifactVersionFullSource(subject GalleryArtifactVersionFullSource) string {
+func RunJSONSerializationTestForGalleryArtifactVersionFullSource(t *rapid.T) {
+	subject := GalleryArtifactVersionFullSourceGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleryArtifactVersionFullSource
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -229,34 +181,31 @@ func RunJSONSerializationTestForGalleryArtifactVersionFullSource(subject Gallery
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleryArtifactVersionFullSource instances for property testing - lazily instantiated by
 // GalleryArtifactVersionFullSourceGenerator()
-var galleryArtifactVersionFullSourceGenerator gopter.Gen
+var galleryArtifactVersionFullSourceGenerator *rapid.Generator[GalleryArtifactVersionFullSource]
 
 // GalleryArtifactVersionFullSourceGenerator returns a generator of GalleryArtifactVersionFullSource instances for property testing.
-func GalleryArtifactVersionFullSourceGenerator() gopter.Gen {
+func GalleryArtifactVersionFullSourceGenerator() *rapid.Generator[GalleryArtifactVersionFullSource] {
 	if galleryArtifactVersionFullSourceGenerator != nil {
 		return galleryArtifactVersionFullSourceGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryArtifactVersionFullSource(generators)
-	galleryArtifactVersionFullSourceGenerator = gen.Struct(reflect.TypeOf(GalleryArtifactVersionFullSource{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	galleryArtifactVersionFullSourceGenerator = rapid.Custom(func(t *rapid.T) GalleryArtifactVersionFullSource {
+		var result GalleryArtifactVersionFullSource
+		result.CommunityGalleryImageId = ptrString.Draw(t, "CommunityGalleryImageId")
+		result.Id = ptrString.Draw(t, "Id")
+		result.VirtualMachineId = ptrString.Draw(t, "VirtualMachineId")
+		return result
+	})
 
 	return galleryArtifactVersionFullSourceGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGalleryArtifactVersionFullSource is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGalleryArtifactVersionFullSource(gens map[string]gopter.Gen) {
-	gens["CommunityGalleryImageId"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["VirtualMachineId"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_GalleryDataDiskImage_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -266,29 +215,23 @@ func Test_GalleryDataDiskImage_WhenSerializedToJson_DeserializesAsEqual(t *testi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleryDataDiskImage via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleryDataDiskImage, GalleryDataDiskImageGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleryDataDiskImage)
 }
 
 // RunJSONSerializationTestForGalleryDataDiskImage runs a test to see if a specific instance of GalleryDataDiskImage round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleryDataDiskImage(subject GalleryDataDiskImage) string {
+func RunJSONSerializationTestForGalleryDataDiskImage(t *rapid.T) {
+	subject := GalleryDataDiskImageGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleryDataDiskImage
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -297,47 +240,33 @@ func RunJSONSerializationTestForGalleryDataDiskImage(subject GalleryDataDiskImag
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleryDataDiskImage instances for property testing - lazily instantiated by
 // GalleryDataDiskImageGenerator()
-var galleryDataDiskImageGenerator gopter.Gen
+var galleryDataDiskImageGenerator *rapid.Generator[GalleryDataDiskImage]
 
 // GalleryDataDiskImageGenerator returns a generator of GalleryDataDiskImage instances for property testing.
-// We first initialize galleryDataDiskImageGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func GalleryDataDiskImageGenerator() gopter.Gen {
+func GalleryDataDiskImageGenerator() *rapid.Generator[GalleryDataDiskImage] {
 	if galleryDataDiskImageGenerator != nil {
 		return galleryDataDiskImageGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryDataDiskImage(generators)
-	galleryDataDiskImageGenerator = gen.Struct(reflect.TypeOf(GalleryDataDiskImage{}), generators)
+	hostCaching := rapid.Ptr(rapid.SampledFrom([]HostCaching{HostCaching_None, HostCaching_ReadOnly, HostCaching_ReadWrite}), true)
+	lun := rapid.Ptr(rapid.Int(), true)
+	source := rapid.Ptr(GalleryDiskImageSourceGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryDataDiskImage(generators)
-	AddRelatedPropertyGeneratorsForGalleryDataDiskImage(generators)
-	galleryDataDiskImageGenerator = gen.Struct(reflect.TypeOf(GalleryDataDiskImage{}), generators)
+	galleryDataDiskImageGenerator = rapid.Custom(func(t *rapid.T) GalleryDataDiskImage {
+		var result GalleryDataDiskImage
+		result.HostCaching = hostCaching.Draw(t, "HostCaching")
+		result.Lun = lun.Draw(t, "Lun")
+		result.Source = source.Draw(t, "Source")
+		return result
+	})
 
 	return galleryDataDiskImageGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGalleryDataDiskImage is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGalleryDataDiskImage(gens map[string]gopter.Gen) {
-	gens["HostCaching"] = gen.PtrOf(gen.OneConstOf(HostCaching_None, HostCaching_ReadOnly, HostCaching_ReadWrite))
-	gens["Lun"] = gen.PtrOf(gen.Int())
-}
-
-// AddRelatedPropertyGeneratorsForGalleryDataDiskImage is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGalleryDataDiskImage(gens map[string]gopter.Gen) {
-	gens["Source"] = gen.PtrOf(GalleryDiskImageSourceGenerator())
 }
 
 func Test_GalleryDiskImage_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -347,29 +276,23 @@ func Test_GalleryDiskImage_WhenSerializedToJson_DeserializesAsEqual(t *testing.T
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleryDiskImage via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleryDiskImage, GalleryDiskImageGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleryDiskImage)
 }
 
 // RunJSONSerializationTestForGalleryDiskImage runs a test to see if a specific instance of GalleryDiskImage round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleryDiskImage(subject GalleryDiskImage) string {
+func RunJSONSerializationTestForGalleryDiskImage(t *rapid.T) {
+	subject := GalleryDiskImageGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleryDiskImage
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -378,45 +301,30 @@ func RunJSONSerializationTestForGalleryDiskImage(subject GalleryDiskImage) strin
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleryDiskImage instances for property testing - lazily instantiated by GalleryDiskImageGenerator()
-var galleryDiskImageGenerator gopter.Gen
+var galleryDiskImageGenerator *rapid.Generator[GalleryDiskImage]
 
 // GalleryDiskImageGenerator returns a generator of GalleryDiskImage instances for property testing.
-// We first initialize galleryDiskImageGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func GalleryDiskImageGenerator() gopter.Gen {
+func GalleryDiskImageGenerator() *rapid.Generator[GalleryDiskImage] {
 	if galleryDiskImageGenerator != nil {
 		return galleryDiskImageGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryDiskImage(generators)
-	galleryDiskImageGenerator = gen.Struct(reflect.TypeOf(GalleryDiskImage{}), generators)
+	hostCaching := rapid.Ptr(rapid.SampledFrom([]HostCaching{HostCaching_None, HostCaching_ReadOnly, HostCaching_ReadWrite}), true)
+	source := rapid.Ptr(GalleryDiskImageSourceGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryDiskImage(generators)
-	AddRelatedPropertyGeneratorsForGalleryDiskImage(generators)
-	galleryDiskImageGenerator = gen.Struct(reflect.TypeOf(GalleryDiskImage{}), generators)
+	galleryDiskImageGenerator = rapid.Custom(func(t *rapid.T) GalleryDiskImage {
+		var result GalleryDiskImage
+		result.HostCaching = hostCaching.Draw(t, "HostCaching")
+		result.Source = source.Draw(t, "Source")
+		return result
+	})
 
 	return galleryDiskImageGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGalleryDiskImage is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGalleryDiskImage(gens map[string]gopter.Gen) {
-	gens["HostCaching"] = gen.PtrOf(gen.OneConstOf(HostCaching_None, HostCaching_ReadOnly, HostCaching_ReadWrite))
-}
-
-// AddRelatedPropertyGeneratorsForGalleryDiskImage is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGalleryDiskImage(gens map[string]gopter.Gen) {
-	gens["Source"] = gen.PtrOf(GalleryDiskImageSourceGenerator())
 }
 
 func Test_GalleryDiskImageSource_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -426,29 +334,23 @@ func Test_GalleryDiskImageSource_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleryDiskImageSource via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleryDiskImageSource, GalleryDiskImageSourceGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleryDiskImageSource)
 }
 
 // RunJSONSerializationTestForGalleryDiskImageSource runs a test to see if a specific instance of GalleryDiskImageSource round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleryDiskImageSource(subject GalleryDiskImageSource) string {
+func RunJSONSerializationTestForGalleryDiskImageSource(t *rapid.T) {
+	subject := GalleryDiskImageSourceGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleryDiskImageSource
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -457,34 +359,31 @@ func RunJSONSerializationTestForGalleryDiskImageSource(subject GalleryDiskImageS
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleryDiskImageSource instances for property testing - lazily instantiated by
 // GalleryDiskImageSourceGenerator()
-var galleryDiskImageSourceGenerator gopter.Gen
+var galleryDiskImageSourceGenerator *rapid.Generator[GalleryDiskImageSource]
 
 // GalleryDiskImageSourceGenerator returns a generator of GalleryDiskImageSource instances for property testing.
-func GalleryDiskImageSourceGenerator() gopter.Gen {
+func GalleryDiskImageSourceGenerator() *rapid.Generator[GalleryDiskImageSource] {
 	if galleryDiskImageSourceGenerator != nil {
 		return galleryDiskImageSourceGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryDiskImageSource(generators)
-	galleryDiskImageSourceGenerator = gen.Struct(reflect.TypeOf(GalleryDiskImageSource{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	galleryDiskImageSourceGenerator = rapid.Custom(func(t *rapid.T) GalleryDiskImageSource {
+		var result GalleryDiskImageSource
+		result.Id = ptrString.Draw(t, "Id")
+		result.StorageAccountId = ptrString.Draw(t, "StorageAccountId")
+		result.Uri = ptrString.Draw(t, "Uri")
+		return result
+	})
 
 	return galleryDiskImageSourceGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGalleryDiskImageSource is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGalleryDiskImageSource(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["StorageAccountId"] = gen.PtrOf(gen.AlphaString())
-	gens["Uri"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_GalleryImageVersionProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -494,29 +393,23 @@ func Test_GalleryImageVersionProperties_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleryImageVersionProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleryImageVersionProperties, GalleryImageVersionPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleryImageVersionProperties)
 }
 
 // RunJSONSerializationTestForGalleryImageVersionProperties runs a test to see if a specific instance of GalleryImageVersionProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleryImageVersionProperties(subject GalleryImageVersionProperties) string {
+func RunJSONSerializationTestForGalleryImageVersionProperties(t *rapid.T) {
+	subject := GalleryImageVersionPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleryImageVersionProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -525,49 +418,37 @@ func RunJSONSerializationTestForGalleryImageVersionProperties(subject GalleryIma
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleryImageVersionProperties instances for property testing - lazily instantiated by
 // GalleryImageVersionPropertiesGenerator()
-var galleryImageVersionPropertiesGenerator gopter.Gen
+var galleryImageVersionPropertiesGenerator *rapid.Generator[GalleryImageVersionProperties]
 
 // GalleryImageVersionPropertiesGenerator returns a generator of GalleryImageVersionProperties instances for property testing.
-// We first initialize galleryImageVersionPropertiesGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func GalleryImageVersionPropertiesGenerator() gopter.Gen {
+func GalleryImageVersionPropertiesGenerator() *rapid.Generator[GalleryImageVersionProperties] {
 	if galleryImageVersionPropertiesGenerator != nil {
 		return galleryImageVersionPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryImageVersionProperties(generators)
-	galleryImageVersionPropertiesGenerator = gen.Struct(reflect.TypeOf(GalleryImageVersionProperties{}), generators)
+	publishingProfile := rapid.Ptr(GalleryArtifactPublishingProfileBaseGenerator(), true)
+	restore := rapid.Ptr(rapid.Bool(), true)
+	safetyProfile := rapid.Ptr(GalleryImageVersionSafetyProfileGenerator(), true)
+	securityProfile := rapid.Ptr(ImageVersionSecurityProfileGenerator(), true)
+	storageProfile := rapid.Ptr(GalleryImageVersionStorageProfileGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryImageVersionProperties(generators)
-	AddRelatedPropertyGeneratorsForGalleryImageVersionProperties(generators)
-	galleryImageVersionPropertiesGenerator = gen.Struct(reflect.TypeOf(GalleryImageVersionProperties{}), generators)
+	galleryImageVersionPropertiesGenerator = rapid.Custom(func(t *rapid.T) GalleryImageVersionProperties {
+		var result GalleryImageVersionProperties
+		result.PublishingProfile = publishingProfile.Draw(t, "PublishingProfile")
+		result.Restore = restore.Draw(t, "Restore")
+		result.SafetyProfile = safetyProfile.Draw(t, "SafetyProfile")
+		result.SecurityProfile = securityProfile.Draw(t, "SecurityProfile")
+		result.StorageProfile = storageProfile.Draw(t, "StorageProfile")
+		return result
+	})
 
 	return galleryImageVersionPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGalleryImageVersionProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGalleryImageVersionProperties(gens map[string]gopter.Gen) {
-	gens["Restore"] = gen.PtrOf(gen.Bool())
-}
-
-// AddRelatedPropertyGeneratorsForGalleryImageVersionProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGalleryImageVersionProperties(gens map[string]gopter.Gen) {
-	gens["PublishingProfile"] = gen.PtrOf(GalleryArtifactPublishingProfileBaseGenerator())
-	gens["SafetyProfile"] = gen.PtrOf(GalleryImageVersionSafetyProfileGenerator())
-	gens["SecurityProfile"] = gen.PtrOf(ImageVersionSecurityProfileGenerator())
-	gens["StorageProfile"] = gen.PtrOf(GalleryImageVersionStorageProfileGenerator())
 }
 
 func Test_GalleryImageVersionSafetyProfile_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -577,29 +458,23 @@ func Test_GalleryImageVersionSafetyProfile_WhenSerializedToJson_DeserializesAsEq
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleryImageVersionSafetyProfile via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleryImageVersionSafetyProfile, GalleryImageVersionSafetyProfileGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleryImageVersionSafetyProfile)
 }
 
 // RunJSONSerializationTestForGalleryImageVersionSafetyProfile runs a test to see if a specific instance of GalleryImageVersionSafetyProfile round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleryImageVersionSafetyProfile(subject GalleryImageVersionSafetyProfile) string {
+func RunJSONSerializationTestForGalleryImageVersionSafetyProfile(t *rapid.T) {
+	subject := GalleryImageVersionSafetyProfileGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleryImageVersionSafetyProfile
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -608,33 +483,30 @@ func RunJSONSerializationTestForGalleryImageVersionSafetyProfile(subject Gallery
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleryImageVersionSafetyProfile instances for property testing - lazily instantiated by
 // GalleryImageVersionSafetyProfileGenerator()
-var galleryImageVersionSafetyProfileGenerator gopter.Gen
+var galleryImageVersionSafetyProfileGenerator *rapid.Generator[GalleryImageVersionSafetyProfile]
 
 // GalleryImageVersionSafetyProfileGenerator returns a generator of GalleryImageVersionSafetyProfile instances for property testing.
-func GalleryImageVersionSafetyProfileGenerator() gopter.Gen {
+func GalleryImageVersionSafetyProfileGenerator() *rapid.Generator[GalleryImageVersionSafetyProfile] {
 	if galleryImageVersionSafetyProfileGenerator != nil {
 		return galleryImageVersionSafetyProfileGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryImageVersionSafetyProfile(generators)
-	galleryImageVersionSafetyProfileGenerator = gen.Struct(reflect.TypeOf(GalleryImageVersionSafetyProfile{}), generators)
+	ptrBool := rapid.Ptr(rapid.Bool(), true)
+
+	galleryImageVersionSafetyProfileGenerator = rapid.Custom(func(t *rapid.T) GalleryImageVersionSafetyProfile {
+		var result GalleryImageVersionSafetyProfile
+		result.AllowDeletionOfReplicatedLocations = ptrBool.Draw(t, "AllowDeletionOfReplicatedLocations")
+		result.BlockDeletionBeforeEndOfLife = ptrBool.Draw(t, "BlockDeletionBeforeEndOfLife")
+		return result
+	})
 
 	return galleryImageVersionSafetyProfileGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGalleryImageVersionSafetyProfile is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGalleryImageVersionSafetyProfile(gens map[string]gopter.Gen) {
-	gens["AllowDeletionOfReplicatedLocations"] = gen.PtrOf(gen.Bool())
-	gens["BlockDeletionBeforeEndOfLife"] = gen.PtrOf(gen.Bool())
 }
 
 func Test_GalleryImageVersionStorageProfile_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -644,29 +516,23 @@ func Test_GalleryImageVersionStorageProfile_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleryImageVersionStorageProfile via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleryImageVersionStorageProfile, GalleryImageVersionStorageProfileGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleryImageVersionStorageProfile)
 }
 
 // RunJSONSerializationTestForGalleryImageVersionStorageProfile runs a test to see if a specific instance of GalleryImageVersionStorageProfile round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleryImageVersionStorageProfile(subject GalleryImageVersionStorageProfile) string {
+func RunJSONSerializationTestForGalleryImageVersionStorageProfile(t *rapid.T) {
+	subject := GalleryImageVersionStorageProfileGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleryImageVersionStorageProfile
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -675,34 +541,33 @@ func RunJSONSerializationTestForGalleryImageVersionStorageProfile(subject Galler
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleryImageVersionStorageProfile instances for property testing - lazily instantiated by
 // GalleryImageVersionStorageProfileGenerator()
-var galleryImageVersionStorageProfileGenerator gopter.Gen
+var galleryImageVersionStorageProfileGenerator *rapid.Generator[GalleryImageVersionStorageProfile]
 
 // GalleryImageVersionStorageProfileGenerator returns a generator of GalleryImageVersionStorageProfile instances for property testing.
-func GalleryImageVersionStorageProfileGenerator() gopter.Gen {
+func GalleryImageVersionStorageProfileGenerator() *rapid.Generator[GalleryImageVersionStorageProfile] {
 	if galleryImageVersionStorageProfileGenerator != nil {
 		return galleryImageVersionStorageProfileGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForGalleryImageVersionStorageProfile(generators)
-	galleryImageVersionStorageProfileGenerator = gen.Struct(reflect.TypeOf(GalleryImageVersionStorageProfile{}), generators)
+	dataDiskImages := rapid.SliceOf(GalleryDataDiskImageGenerator())
+	osDiskImage := rapid.Ptr(GalleryDiskImageGenerator(), true)
+	source := rapid.Ptr(GalleryArtifactVersionFullSourceGenerator(), true)
+
+	galleryImageVersionStorageProfileGenerator = rapid.Custom(func(t *rapid.T) GalleryImageVersionStorageProfile {
+		var result GalleryImageVersionStorageProfile
+		result.DataDiskImages = dataDiskImages.Draw(t, "DataDiskImages")
+		result.OsDiskImage = osDiskImage.Draw(t, "OsDiskImage")
+		result.Source = source.Draw(t, "Source")
+		return result
+	})
 
 	return galleryImageVersionStorageProfileGenerator
-}
-
-// AddRelatedPropertyGeneratorsForGalleryImageVersionStorageProfile is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGalleryImageVersionStorageProfile(gens map[string]gopter.Gen) {
-	gens["DataDiskImages"] = gen.SliceOf(GalleryDataDiskImageGenerator())
-	gens["OsDiskImage"] = gen.PtrOf(GalleryDiskImageGenerator())
-	gens["Source"] = gen.PtrOf(GalleryArtifactVersionFullSourceGenerator())
 }
 
 func Test_GalleryImageVersionUefiSettings_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -712,29 +577,23 @@ func Test_GalleryImageVersionUefiSettings_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of GalleryImageVersionUefiSettings via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForGalleryImageVersionUefiSettings, GalleryImageVersionUefiSettingsGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForGalleryImageVersionUefiSettings)
 }
 
 // RunJSONSerializationTestForGalleryImageVersionUefiSettings runs a test to see if a specific instance of GalleryImageVersionUefiSettings round trips to JSON and back losslessly
-func RunJSONSerializationTestForGalleryImageVersionUefiSettings(subject GalleryImageVersionUefiSettings) string {
+func RunJSONSerializationTestForGalleryImageVersionUefiSettings(t *rapid.T) {
+	subject := GalleryImageVersionUefiSettingsGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual GalleryImageVersionUefiSettings
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -743,46 +602,31 @@ func RunJSONSerializationTestForGalleryImageVersionUefiSettings(subject GalleryI
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of GalleryImageVersionUefiSettings instances for property testing - lazily instantiated by
 // GalleryImageVersionUefiSettingsGenerator()
-var galleryImageVersionUefiSettingsGenerator gopter.Gen
+var galleryImageVersionUefiSettingsGenerator *rapid.Generator[GalleryImageVersionUefiSettings]
 
 // GalleryImageVersionUefiSettingsGenerator returns a generator of GalleryImageVersionUefiSettings instances for property testing.
-// We first initialize galleryImageVersionUefiSettingsGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func GalleryImageVersionUefiSettingsGenerator() gopter.Gen {
+func GalleryImageVersionUefiSettingsGenerator() *rapid.Generator[GalleryImageVersionUefiSettings] {
 	if galleryImageVersionUefiSettingsGenerator != nil {
 		return galleryImageVersionUefiSettingsGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryImageVersionUefiSettings(generators)
-	galleryImageVersionUefiSettingsGenerator = gen.Struct(reflect.TypeOf(GalleryImageVersionUefiSettings{}), generators)
+	additionalSignatures := rapid.Ptr(UefiKeySignaturesGenerator(), true)
+	signatureTemplateNames := rapid.SliceOf(rapid.SampledFrom([]UefiSignatureTemplateName{UefiSignatureTemplateName_MicrosoftUefiCertificateAuthorityTemplate, UefiSignatureTemplateName_MicrosoftWindowsTemplate, UefiSignatureTemplateName_NoSignatureTemplate}))
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForGalleryImageVersionUefiSettings(generators)
-	AddRelatedPropertyGeneratorsForGalleryImageVersionUefiSettings(generators)
-	galleryImageVersionUefiSettingsGenerator = gen.Struct(reflect.TypeOf(GalleryImageVersionUefiSettings{}), generators)
+	galleryImageVersionUefiSettingsGenerator = rapid.Custom(func(t *rapid.T) GalleryImageVersionUefiSettings {
+		var result GalleryImageVersionUefiSettings
+		result.AdditionalSignatures = additionalSignatures.Draw(t, "AdditionalSignatures")
+		result.SignatureTemplateNames = signatureTemplateNames.Draw(t, "SignatureTemplateNames")
+		return result
+	})
 
 	return galleryImageVersionUefiSettingsGenerator
-}
-
-// AddIndependentPropertyGeneratorsForGalleryImageVersionUefiSettings is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForGalleryImageVersionUefiSettings(gens map[string]gopter.Gen) {
-	gens["SignatureTemplateNames"] = gen.SliceOf(gen.OneConstOf(UefiSignatureTemplateName_MicrosoftUefiCertificateAuthorityTemplate, UefiSignatureTemplateName_MicrosoftWindowsTemplate, UefiSignatureTemplateName_NoSignatureTemplate))
-}
-
-// AddRelatedPropertyGeneratorsForGalleryImageVersionUefiSettings is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForGalleryImageVersionUefiSettings(gens map[string]gopter.Gen) {
-	gens["AdditionalSignatures"] = gen.PtrOf(UefiKeySignaturesGenerator())
 }
 
 func Test_ImageVersionSecurityProfile_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -792,29 +636,23 @@ func Test_ImageVersionSecurityProfile_WhenSerializedToJson_DeserializesAsEqual(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ImageVersionSecurityProfile via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForImageVersionSecurityProfile, ImageVersionSecurityProfileGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForImageVersionSecurityProfile)
 }
 
 // RunJSONSerializationTestForImageVersionSecurityProfile runs a test to see if a specific instance of ImageVersionSecurityProfile round trips to JSON and back losslessly
-func RunJSONSerializationTestForImageVersionSecurityProfile(subject ImageVersionSecurityProfile) string {
+func RunJSONSerializationTestForImageVersionSecurityProfile(t *rapid.T) {
+	subject := ImageVersionSecurityProfileGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ImageVersionSecurityProfile
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -823,33 +661,31 @@ func RunJSONSerializationTestForImageVersionSecurityProfile(subject ImageVersion
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ImageVersionSecurityProfile instances for property testing - lazily instantiated by
 // ImageVersionSecurityProfileGenerator()
-var imageVersionSecurityProfileGenerator gopter.Gen
+var imageVersionSecurityProfileGenerator *rapid.Generator[ImageVersionSecurityProfile]
 
 // ImageVersionSecurityProfileGenerator returns a generator of ImageVersionSecurityProfile instances for property testing.
-func ImageVersionSecurityProfileGenerator() gopter.Gen {
+func ImageVersionSecurityProfileGenerator() *rapid.Generator[ImageVersionSecurityProfile] {
 	if imageVersionSecurityProfileGenerator != nil {
 		return imageVersionSecurityProfileGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForImageVersionSecurityProfile(generators)
-	imageVersionSecurityProfileGenerator = gen.Struct(reflect.TypeOf(ImageVersionSecurityProfile{}), generators)
+	secretsProvisioningSettings := rapid.Ptr(SecretsProvisioningSettingsGenerator(), true)
+	uefiSettings := rapid.Ptr(GalleryImageVersionUefiSettingsGenerator(), true)
+
+	imageVersionSecurityProfileGenerator = rapid.Custom(func(t *rapid.T) ImageVersionSecurityProfile {
+		var result ImageVersionSecurityProfile
+		result.SecretsProvisioningSettings = secretsProvisioningSettings.Draw(t, "SecretsProvisioningSettings")
+		result.UefiSettings = uefiSettings.Draw(t, "UefiSettings")
+		return result
+	})
 
 	return imageVersionSecurityProfileGenerator
-}
-
-// AddRelatedPropertyGeneratorsForImageVersionSecurityProfile is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForImageVersionSecurityProfile(gens map[string]gopter.Gen) {
-	gens["SecretsProvisioningSettings"] = gen.PtrOf(SecretsProvisioningSettingsGenerator())
-	gens["UefiSettings"] = gen.PtrOf(GalleryImageVersionUefiSettingsGenerator())
 }
 
 func Test_SecretsProvisioningComponent_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -859,29 +695,23 @@ func Test_SecretsProvisioningComponent_WhenSerializedToJson_DeserializesAsEqual(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SecretsProvisioningComponent via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSecretsProvisioningComponent, SecretsProvisioningComponentGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSecretsProvisioningComponent)
 }
 
 // RunJSONSerializationTestForSecretsProvisioningComponent runs a test to see if a specific instance of SecretsProvisioningComponent round trips to JSON and back losslessly
-func RunJSONSerializationTestForSecretsProvisioningComponent(subject SecretsProvisioningComponent) string {
+func RunJSONSerializationTestForSecretsProvisioningComponent(t *rapid.T) {
+	subject := SecretsProvisioningComponentGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SecretsProvisioningComponent
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -890,37 +720,31 @@ func RunJSONSerializationTestForSecretsProvisioningComponent(subject SecretsProv
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SecretsProvisioningComponent instances for property testing - lazily instantiated by
 // SecretsProvisioningComponentGenerator()
-var secretsProvisioningComponentGenerator gopter.Gen
+var secretsProvisioningComponentGenerator *rapid.Generator[SecretsProvisioningComponent]
 
 // SecretsProvisioningComponentGenerator returns a generator of SecretsProvisioningComponent instances for property testing.
-func SecretsProvisioningComponentGenerator() gopter.Gen {
+func SecretsProvisioningComponentGenerator() *rapid.Generator[SecretsProvisioningComponent] {
 	if secretsProvisioningComponentGenerator != nil {
 		return secretsProvisioningComponentGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSecretsProvisioningComponent(generators)
-	secretsProvisioningComponentGenerator = gen.Struct(reflect.TypeOf(SecretsProvisioningComponent{}), generators)
+	name := rapid.Ptr(rapid.SampledFrom([]SecretsProvisioningComponentName{SecretsProvisioningComponentName_AzureGuestAgent, SecretsProvisioningComponentName_CloudInit, SecretsProvisioningComponentName_OS, SecretsProvisioningComponentName_SecretsProvisioningLibrary}), true)
+	version := rapid.Ptr(rapid.String(), true)
+
+	secretsProvisioningComponentGenerator = rapid.Custom(func(t *rapid.T) SecretsProvisioningComponent {
+		var result SecretsProvisioningComponent
+		result.Name = name.Draw(t, "Name")
+		result.Version = version.Draw(t, "Version")
+		return result
+	})
 
 	return secretsProvisioningComponentGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSecretsProvisioningComponent is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSecretsProvisioningComponent(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.PtrOf(gen.OneConstOf(
-		SecretsProvisioningComponentName_AzureGuestAgent,
-		SecretsProvisioningComponentName_CloudInit,
-		SecretsProvisioningComponentName_OS,
-		SecretsProvisioningComponentName_SecretsProvisioningLibrary))
-	gens["Version"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_SecretsProvisioningSettings_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -930,29 +754,23 @@ func Test_SecretsProvisioningSettings_WhenSerializedToJson_DeserializesAsEqual(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SecretsProvisioningSettings via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSecretsProvisioningSettings, SecretsProvisioningSettingsGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSecretsProvisioningSettings)
 }
 
 // RunJSONSerializationTestForSecretsProvisioningSettings runs a test to see if a specific instance of SecretsProvisioningSettings round trips to JSON and back losslessly
-func RunJSONSerializationTestForSecretsProvisioningSettings(subject SecretsProvisioningSettings) string {
+func RunJSONSerializationTestForSecretsProvisioningSettings(t *rapid.T) {
+	subject := SecretsProvisioningSettingsGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SecretsProvisioningSettings
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -961,47 +779,33 @@ func RunJSONSerializationTestForSecretsProvisioningSettings(subject SecretsProvi
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SecretsProvisioningSettings instances for property testing - lazily instantiated by
 // SecretsProvisioningSettingsGenerator()
-var secretsProvisioningSettingsGenerator gopter.Gen
+var secretsProvisioningSettingsGenerator *rapid.Generator[SecretsProvisioningSettings]
 
 // SecretsProvisioningSettingsGenerator returns a generator of SecretsProvisioningSettings instances for property testing.
-// We first initialize secretsProvisioningSettingsGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func SecretsProvisioningSettingsGenerator() gopter.Gen {
+func SecretsProvisioningSettingsGenerator() *rapid.Generator[SecretsProvisioningSettings] {
 	if secretsProvisioningSettingsGenerator != nil {
 		return secretsProvisioningSettingsGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSecretsProvisioningSettings(generators)
-	secretsProvisioningSettingsGenerator = gen.Struct(reflect.TypeOf(SecretsProvisioningSettings{}), generators)
+	components := rapid.SliceOf(SecretsProvisioningComponentGenerator())
+	isSupported := rapid.Ptr(rapid.Bool(), true)
+	osName := rapid.Ptr(rapid.String(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSecretsProvisioningSettings(generators)
-	AddRelatedPropertyGeneratorsForSecretsProvisioningSettings(generators)
-	secretsProvisioningSettingsGenerator = gen.Struct(reflect.TypeOf(SecretsProvisioningSettings{}), generators)
+	secretsProvisioningSettingsGenerator = rapid.Custom(func(t *rapid.T) SecretsProvisioningSettings {
+		var result SecretsProvisioningSettings
+		result.Components = components.Draw(t, "Components")
+		result.IsSupported = isSupported.Draw(t, "IsSupported")
+		result.OsName = osName.Draw(t, "OsName")
+		return result
+	})
 
 	return secretsProvisioningSettingsGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSecretsProvisioningSettings is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSecretsProvisioningSettings(gens map[string]gopter.Gen) {
-	gens["IsSupported"] = gen.PtrOf(gen.Bool())
-	gens["OsName"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForSecretsProvisioningSettings is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForSecretsProvisioningSettings(gens map[string]gopter.Gen) {
-	gens["Components"] = gen.SliceOf(SecretsProvisioningComponentGenerator())
 }
 
 func Test_UefiKey_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1011,29 +815,23 @@ func Test_UefiKey_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of UefiKey via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForUefiKey, UefiKeyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForUefiKey)
 }
 
 // RunJSONSerializationTestForUefiKey runs a test to see if a specific instance of UefiKey round trips to JSON and back losslessly
-func RunJSONSerializationTestForUefiKey(subject UefiKey) string {
+func RunJSONSerializationTestForUefiKey(t *rapid.T) {
+	subject := UefiKeyGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual UefiKey
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1042,32 +840,30 @@ func RunJSONSerializationTestForUefiKey(subject UefiKey) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of UefiKey instances for property testing - lazily instantiated by UefiKeyGenerator()
-var uefiKeyGenerator gopter.Gen
+var uefiKeyGenerator *rapid.Generator[UefiKey]
 
 // UefiKeyGenerator returns a generator of UefiKey instances for property testing.
-func UefiKeyGenerator() gopter.Gen {
+func UefiKeyGenerator() *rapid.Generator[UefiKey] {
 	if uefiKeyGenerator != nil {
 		return uefiKeyGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForUefiKey(generators)
-	uefiKeyGenerator = gen.Struct(reflect.TypeOf(UefiKey{}), generators)
+	typeVar := rapid.Ptr(rapid.SampledFrom([]UefiKeyType{UefiKeyType_Sha256, UefiKeyType_X509}), true)
+	value := rapid.SliceOf(rapid.String())
+
+	uefiKeyGenerator = rapid.Custom(func(t *rapid.T) UefiKey {
+		var result UefiKey
+		result.Type = typeVar.Draw(t, "Type")
+		result.Value = value.Draw(t, "Value")
+		return result
+	})
 
 	return uefiKeyGenerator
-}
-
-// AddIndependentPropertyGeneratorsForUefiKey is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForUefiKey(gens map[string]gopter.Gen) {
-	gens["Type"] = gen.PtrOf(gen.OneConstOf(UefiKeyType_Sha256, UefiKeyType_X509))
-	gens["Value"] = gen.SliceOf(gen.AlphaString())
 }
 
 func Test_UefiKeySignatures_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1077,29 +873,23 @@ func Test_UefiKeySignatures_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of UefiKeySignatures via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForUefiKeySignatures, UefiKeySignaturesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForUefiKeySignatures)
 }
 
 // RunJSONSerializationTestForUefiKeySignatures runs a test to see if a specific instance of UefiKeySignatures round trips to JSON and back losslessly
-func RunJSONSerializationTestForUefiKeySignatures(subject UefiKeySignatures) string {
+func RunJSONSerializationTestForUefiKeySignatures(t *rapid.T) {
+	subject := UefiKeySignaturesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual UefiKeySignatures
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1108,32 +898,30 @@ func RunJSONSerializationTestForUefiKeySignatures(subject UefiKeySignatures) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of UefiKeySignatures instances for property testing - lazily instantiated by UefiKeySignaturesGenerator()
-var uefiKeySignaturesGenerator gopter.Gen
+var uefiKeySignaturesGenerator *rapid.Generator[UefiKeySignatures]
 
 // UefiKeySignaturesGenerator returns a generator of UefiKeySignatures instances for property testing.
-func UefiKeySignaturesGenerator() gopter.Gen {
+func UefiKeySignaturesGenerator() *rapid.Generator[UefiKeySignatures] {
 	if uefiKeySignaturesGenerator != nil {
 		return uefiKeySignaturesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForUefiKeySignatures(generators)
-	uefiKeySignaturesGenerator = gen.Struct(reflect.TypeOf(UefiKeySignatures{}), generators)
+	sliceOfUefiKey := rapid.SliceOf(UefiKeyGenerator())
+	pk := rapid.Ptr(UefiKeyGenerator(), true)
+
+	uefiKeySignaturesGenerator = rapid.Custom(func(t *rapid.T) UefiKeySignatures {
+		var result UefiKeySignatures
+		result.Db = sliceOfUefiKey.Draw(t, "Db")
+		result.Dbx = sliceOfUefiKey.Draw(t, "Dbx")
+		result.Kek = sliceOfUefiKey.Draw(t, "Kek")
+		result.Pk = pk.Draw(t, "Pk")
+		return result
+	})
 
 	return uefiKeySignaturesGenerator
-}
-
-// AddRelatedPropertyGeneratorsForUefiKeySignatures is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForUefiKeySignatures(gens map[string]gopter.Gen) {
-	gens["Db"] = gen.SliceOf(UefiKeyGenerator())
-	gens["Dbx"] = gen.SliceOf(UefiKeyGenerator())
-	gens["Kek"] = gen.SliceOf(UefiKeyGenerator())
-	gens["Pk"] = gen.PtrOf(UefiKeyGenerator())
 }

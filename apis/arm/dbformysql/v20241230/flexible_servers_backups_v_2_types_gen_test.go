@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/dbformysql/v20241230/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_FlexibleServersBackupsV2_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of FlexibleServersBackupsV2 round trips to the hub storage version and back losslessly
 func Test_FlexibleServersBackupsV2_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_FlexibleServersBackupsV2_WhenConvertedToHub_RoundTripsWithoutLoss(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from FlexibleServersBackupsV2 to hub returns original",
-		prop.ForAll(RunResourceConversionTestForFlexibleServersBackupsV2, FlexibleServersBackupsV2Generator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := FlexibleServersBackupsV2Generator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.FlexibleServersBackupsV2
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual FlexibleServersBackupsV2
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForFlexibleServersBackupsV2 tests if a specific instance of FlexibleServersBackupsV2 round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForFlexibleServersBackupsV2(subject FlexibleServersBackupsV2) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.FlexibleServersBackupsV2
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual FlexibleServersBackupsV2
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_FlexibleServersBackupsV2_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of FlexibleServersBackupsV2 can be assigned to storage and back losslessly
 func Test_FlexibleServersBackupsV2_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_FlexibleServersBackupsV2_WhenPropertiesConverted_RoundTripsWithoutLoss
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from FlexibleServersBackupsV2 to FlexibleServersBackupsV2 via AssignProperties_To_FlexibleServersBackupsV2 & AssignProperties_From_FlexibleServersBackupsV2 returns original",
-		prop.ForAll(RunPropertyAssignmentTestForFlexibleServersBackupsV2, FlexibleServersBackupsV2Generator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := FlexibleServersBackupsV2Generator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForFlexibleServersBackupsV2 tests if a specific instance of FlexibleServersBackupsV2 can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForFlexibleServersBackupsV2(subject FlexibleServersBackupsV2) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.FlexibleServersBackupsV2
+		err := copied.AssignProperties_To_FlexibleServersBackupsV2(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.FlexibleServersBackupsV2
-	err := copied.AssignProperties_To_FlexibleServersBackupsV2(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual FlexibleServersBackupsV2
+		err = actual.AssignProperties_From_FlexibleServersBackupsV2(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual FlexibleServersBackupsV2
-	err = actual.AssignProperties_From_FlexibleServersBackupsV2(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_FlexibleServersBackupsV2_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_FlexibleServersBackupsV2_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of FlexibleServersBackupsV2 via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForFlexibleServersBackupsV2, FlexibleServersBackupsV2Generator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForFlexibleServersBackupsV2)
 }
 
 // RunJSONSerializationTestForFlexibleServersBackupsV2 runs a test to see if a specific instance of FlexibleServersBackupsV2 round trips to JSON and back losslessly
-func RunJSONSerializationTestForFlexibleServersBackupsV2(subject FlexibleServersBackupsV2) string {
+func RunJSONSerializationTestForFlexibleServersBackupsV2(t *rapid.T) {
+	subject := FlexibleServersBackupsV2Generator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual FlexibleServersBackupsV2
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,35 +122,34 @@ func RunJSONSerializationTestForFlexibleServersBackupsV2(subject FlexibleServers
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of FlexibleServersBackupsV2 instances for property testing - lazily instantiated by
 // FlexibleServersBackupsV2Generator()
-var flexibleServersBackupsV2Generator gopter.Gen
+var flexibleServersBackupsV2Generator *rapid.Generator[FlexibleServersBackupsV2]
 
 // FlexibleServersBackupsV2Generator returns a generator of FlexibleServersBackupsV2 instances for property testing.
-func FlexibleServersBackupsV2Generator() gopter.Gen {
+func FlexibleServersBackupsV2Generator() *rapid.Generator[FlexibleServersBackupsV2] {
 	if flexibleServersBackupsV2Generator != nil {
 		return flexibleServersBackupsV2Generator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForFlexibleServersBackupsV2(generators)
-	flexibleServersBackupsV2Generator = gen.Struct(reflect.TypeOf(FlexibleServersBackupsV2{}), generators)
+	spec := FlexibleServersBackupsV2_SpecGenerator()
+	status := FlexibleServersBackupsV2_STATUSGenerator()
+
+	flexibleServersBackupsV2Generator = rapid.Custom(func(t *rapid.T) FlexibleServersBackupsV2 {
+		var result FlexibleServersBackupsV2
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return flexibleServersBackupsV2Generator
 }
 
-// AddRelatedPropertyGeneratorsForFlexibleServersBackupsV2 is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForFlexibleServersBackupsV2(gens map[string]gopter.Gen) {
-	gens["Spec"] = FlexibleServersBackupsV2_SpecGenerator()
-	gens["Status"] = FlexibleServersBackupsV2_STATUSGenerator()
-}
-
+// Test_FlexibleServersBackupsV2OperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of FlexibleServersBackupsV2OperatorSpec can be assigned to storage and back losslessly
 func Test_FlexibleServersBackupsV2OperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -187,44 +157,34 @@ func Test_FlexibleServersBackupsV2OperatorSpec_WhenPropertiesConverted_RoundTrip
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from FlexibleServersBackupsV2OperatorSpec to FlexibleServersBackupsV2OperatorSpec via AssignProperties_To_FlexibleServersBackupsV2OperatorSpec & AssignProperties_From_FlexibleServersBackupsV2OperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForFlexibleServersBackupsV2OperatorSpec, FlexibleServersBackupsV2OperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := FlexibleServersBackupsV2OperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForFlexibleServersBackupsV2OperatorSpec tests if a specific instance of FlexibleServersBackupsV2OperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForFlexibleServersBackupsV2OperatorSpec(subject FlexibleServersBackupsV2OperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.FlexibleServersBackupsV2OperatorSpec
+		err := copied.AssignProperties_To_FlexibleServersBackupsV2OperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.FlexibleServersBackupsV2OperatorSpec
-	err := copied.AssignProperties_To_FlexibleServersBackupsV2OperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual FlexibleServersBackupsV2OperatorSpec
+		err = actual.AssignProperties_From_FlexibleServersBackupsV2OperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual FlexibleServersBackupsV2OperatorSpec
-	err = actual.AssignProperties_From_FlexibleServersBackupsV2OperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_FlexibleServersBackupsV2OperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -234,29 +194,23 @@ func Test_FlexibleServersBackupsV2OperatorSpec_WhenSerializedToJson_Deserializes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of FlexibleServersBackupsV2OperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForFlexibleServersBackupsV2OperatorSpec, FlexibleServersBackupsV2OperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForFlexibleServersBackupsV2OperatorSpec)
 }
 
 // RunJSONSerializationTestForFlexibleServersBackupsV2OperatorSpec runs a test to see if a specific instance of FlexibleServersBackupsV2OperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForFlexibleServersBackupsV2OperatorSpec(subject FlexibleServersBackupsV2OperatorSpec) string {
+func RunJSONSerializationTestForFlexibleServersBackupsV2OperatorSpec(t *rapid.T) {
+	subject := FlexibleServersBackupsV2OperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual FlexibleServersBackupsV2OperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -265,28 +219,26 @@ func RunJSONSerializationTestForFlexibleServersBackupsV2OperatorSpec(subject Fle
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of FlexibleServersBackupsV2OperatorSpec instances for property testing - lazily instantiated by
 // FlexibleServersBackupsV2OperatorSpecGenerator()
-var flexibleServersBackupsV2OperatorSpecGenerator gopter.Gen
+var flexibleServersBackupsV2OperatorSpecGenerator *rapid.Generator[FlexibleServersBackupsV2OperatorSpec]
 
 // FlexibleServersBackupsV2OperatorSpecGenerator returns a generator of FlexibleServersBackupsV2OperatorSpec instances for property testing.
-func FlexibleServersBackupsV2OperatorSpecGenerator() gopter.Gen {
+func FlexibleServersBackupsV2OperatorSpecGenerator() *rapid.Generator[FlexibleServersBackupsV2OperatorSpec] {
 	if flexibleServersBackupsV2OperatorSpecGenerator != nil {
 		return flexibleServersBackupsV2OperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	flexibleServersBackupsV2OperatorSpecGenerator = gen.Struct(reflect.TypeOf(FlexibleServersBackupsV2OperatorSpec{}), generators)
+	flexibleServersBackupsV2OperatorSpecGenerator = rapid.Just(FlexibleServersBackupsV2OperatorSpec{})
 
 	return flexibleServersBackupsV2OperatorSpecGenerator
 }
 
+// Test_FlexibleServersBackupsV2_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of FlexibleServersBackupsV2_STATUS can be assigned to storage and back losslessly
 func Test_FlexibleServersBackupsV2_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -294,44 +246,34 @@ func Test_FlexibleServersBackupsV2_STATUS_WhenPropertiesConverted_RoundTripsWith
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from FlexibleServersBackupsV2_STATUS to FlexibleServersBackupsV2_STATUS via AssignProperties_To_FlexibleServersBackupsV2_STATUS & AssignProperties_From_FlexibleServersBackupsV2_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForFlexibleServersBackupsV2_STATUS, FlexibleServersBackupsV2_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := FlexibleServersBackupsV2_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForFlexibleServersBackupsV2_STATUS tests if a specific instance of FlexibleServersBackupsV2_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForFlexibleServersBackupsV2_STATUS(subject FlexibleServersBackupsV2_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.FlexibleServersBackupsV2_STATUS
+		err := copied.AssignProperties_To_FlexibleServersBackupsV2_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.FlexibleServersBackupsV2_STATUS
-	err := copied.AssignProperties_To_FlexibleServersBackupsV2_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual FlexibleServersBackupsV2_STATUS
+		err = actual.AssignProperties_From_FlexibleServersBackupsV2_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual FlexibleServersBackupsV2_STATUS
-	err = actual.AssignProperties_From_FlexibleServersBackupsV2_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_FlexibleServersBackupsV2_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -341,29 +283,23 @@ func Test_FlexibleServersBackupsV2_STATUS_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of FlexibleServersBackupsV2_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForFlexibleServersBackupsV2_STATUS, FlexibleServersBackupsV2_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForFlexibleServersBackupsV2_STATUS)
 }
 
 // RunJSONSerializationTestForFlexibleServersBackupsV2_STATUS runs a test to see if a specific instance of FlexibleServersBackupsV2_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForFlexibleServersBackupsV2_STATUS(subject FlexibleServersBackupsV2_STATUS) string {
+func RunJSONSerializationTestForFlexibleServersBackupsV2_STATUS(t *rapid.T) {
+	subject := FlexibleServersBackupsV2_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual FlexibleServersBackupsV2_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -372,60 +308,43 @@ func RunJSONSerializationTestForFlexibleServersBackupsV2_STATUS(subject Flexible
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of FlexibleServersBackupsV2_STATUS instances for property testing - lazily instantiated by
 // FlexibleServersBackupsV2_STATUSGenerator()
-var flexibleServersBackupsV2_STATUSGenerator gopter.Gen
+var flexibleServersBackupsV2_STATUSGenerator *rapid.Generator[FlexibleServersBackupsV2_STATUS]
 
 // FlexibleServersBackupsV2_STATUSGenerator returns a generator of FlexibleServersBackupsV2_STATUS instances for property testing.
-// We first initialize flexibleServersBackupsV2_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func FlexibleServersBackupsV2_STATUSGenerator() gopter.Gen {
+func FlexibleServersBackupsV2_STATUSGenerator() *rapid.Generator[FlexibleServersBackupsV2_STATUS] {
 	if flexibleServersBackupsV2_STATUSGenerator != nil {
 		return flexibleServersBackupsV2_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFlexibleServersBackupsV2_STATUS(generators)
-	flexibleServersBackupsV2_STATUSGenerator = gen.Struct(reflect.TypeOf(FlexibleServersBackupsV2_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	backupType := rapid.Ptr(rapid.SampledFrom([]BackupType_STATUS{BackupType_STATUS_FULL}), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Creating, ProvisioningState_STATUS_Deleting, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_Succeeded}), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFlexibleServersBackupsV2_STATUS(generators)
-	AddRelatedPropertyGeneratorsForFlexibleServersBackupsV2_STATUS(generators)
-	flexibleServersBackupsV2_STATUSGenerator = gen.Struct(reflect.TypeOf(FlexibleServersBackupsV2_STATUS{}), generators)
+	flexibleServersBackupsV2_STATUSGenerator = rapid.Custom(func(t *rapid.T) FlexibleServersBackupsV2_STATUS {
+		var result FlexibleServersBackupsV2_STATUS
+		result.BackupNameV2 = ptrString.Draw(t, "BackupNameV2")
+		result.BackupType = backupType.Draw(t, "BackupType")
+		result.CompletedTime = ptrString.Draw(t, "CompletedTime")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
+		result.Source = ptrString.Draw(t, "Source")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return flexibleServersBackupsV2_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForFlexibleServersBackupsV2_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForFlexibleServersBackupsV2_STATUS(gens map[string]gopter.Gen) {
-	gens["BackupNameV2"] = gen.PtrOf(gen.AlphaString())
-	gens["BackupType"] = gen.PtrOf(gen.OneConstOf(BackupType_STATUS_FULL))
-	gens["CompletedTime"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		ProvisioningState_STATUS_Canceled,
-		ProvisioningState_STATUS_Creating,
-		ProvisioningState_STATUS_Deleting,
-		ProvisioningState_STATUS_Failed,
-		ProvisioningState_STATUS_Succeeded))
-	gens["Source"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForFlexibleServersBackupsV2_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForFlexibleServersBackupsV2_STATUS(gens map[string]gopter.Gen) {
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
-}
-
+// Test_FlexibleServersBackupsV2_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of FlexibleServersBackupsV2_Spec can be assigned to storage and back losslessly
 func Test_FlexibleServersBackupsV2_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -433,44 +352,34 @@ func Test_FlexibleServersBackupsV2_Spec_WhenPropertiesConverted_RoundTripsWithou
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from FlexibleServersBackupsV2_Spec to FlexibleServersBackupsV2_Spec via AssignProperties_To_FlexibleServersBackupsV2_Spec & AssignProperties_From_FlexibleServersBackupsV2_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForFlexibleServersBackupsV2_Spec, FlexibleServersBackupsV2_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := FlexibleServersBackupsV2_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForFlexibleServersBackupsV2_Spec tests if a specific instance of FlexibleServersBackupsV2_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForFlexibleServersBackupsV2_Spec(subject FlexibleServersBackupsV2_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.FlexibleServersBackupsV2_Spec
+		err := copied.AssignProperties_To_FlexibleServersBackupsV2_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.FlexibleServersBackupsV2_Spec
-	err := copied.AssignProperties_To_FlexibleServersBackupsV2_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual FlexibleServersBackupsV2_Spec
+		err = actual.AssignProperties_From_FlexibleServersBackupsV2_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual FlexibleServersBackupsV2_Spec
-	err = actual.AssignProperties_From_FlexibleServersBackupsV2_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_FlexibleServersBackupsV2_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -480,29 +389,23 @@ func Test_FlexibleServersBackupsV2_Spec_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of FlexibleServersBackupsV2_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForFlexibleServersBackupsV2_Spec, FlexibleServersBackupsV2_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForFlexibleServersBackupsV2_Spec)
 }
 
 // RunJSONSerializationTestForFlexibleServersBackupsV2_Spec runs a test to see if a specific instance of FlexibleServersBackupsV2_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForFlexibleServersBackupsV2_Spec(subject FlexibleServersBackupsV2_Spec) string {
+func RunJSONSerializationTestForFlexibleServersBackupsV2_Spec(t *rapid.T) {
+	subject := FlexibleServersBackupsV2_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual FlexibleServersBackupsV2_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -511,47 +414,34 @@ func RunJSONSerializationTestForFlexibleServersBackupsV2_Spec(subject FlexibleSe
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of FlexibleServersBackupsV2_Spec instances for property testing - lazily instantiated by
 // FlexibleServersBackupsV2_SpecGenerator()
-var flexibleServersBackupsV2_SpecGenerator gopter.Gen
+var flexibleServersBackupsV2_SpecGenerator *rapid.Generator[FlexibleServersBackupsV2_Spec]
 
 // FlexibleServersBackupsV2_SpecGenerator returns a generator of FlexibleServersBackupsV2_Spec instances for property testing.
-// We first initialize flexibleServersBackupsV2_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func FlexibleServersBackupsV2_SpecGenerator() gopter.Gen {
+func FlexibleServersBackupsV2_SpecGenerator() *rapid.Generator[FlexibleServersBackupsV2_Spec] {
 	if flexibleServersBackupsV2_SpecGenerator != nil {
 		return flexibleServersBackupsV2_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFlexibleServersBackupsV2_Spec(generators)
-	flexibleServersBackupsV2_SpecGenerator = gen.Struct(reflect.TypeOf(FlexibleServersBackupsV2_Spec{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	azureName := rapid.String()
+	backupType := rapid.Ptr(rapid.SampledFrom([]BackupType{BackupType_FULL}), true)
+	operatorSpec := rapid.Ptr(FlexibleServersBackupsV2OperatorSpecGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForFlexibleServersBackupsV2_Spec(generators)
-	AddRelatedPropertyGeneratorsForFlexibleServersBackupsV2_Spec(generators)
-	flexibleServersBackupsV2_SpecGenerator = gen.Struct(reflect.TypeOf(FlexibleServersBackupsV2_Spec{}), generators)
+	flexibleServersBackupsV2_SpecGenerator = rapid.Custom(func(t *rapid.T) FlexibleServersBackupsV2_Spec {
+		var result FlexibleServersBackupsV2_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.BackupNameV2 = ptrString.Draw(t, "BackupNameV2")
+		result.BackupType = backupType.Draw(t, "BackupType")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.Source = ptrString.Draw(t, "Source")
+		return result
+	})
 
 	return flexibleServersBackupsV2_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForFlexibleServersBackupsV2_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForFlexibleServersBackupsV2_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["BackupNameV2"] = gen.PtrOf(gen.AlphaString())
-	gens["BackupType"] = gen.PtrOf(gen.OneConstOf(BackupType_FULL))
-	gens["Source"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForFlexibleServersBackupsV2_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForFlexibleServersBackupsV2_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(FlexibleServersBackupsV2OperatorSpecGenerator())
 }

@@ -265,7 +265,7 @@ type IotDpsPropertiesDescription struct {
 	DisableLocalAuth         *bool                                                           `json:"disableLocalAuth,omitempty"`
 	EnableDataResidency      *bool                                                           `json:"enableDataResidency,omitempty"`
 	IotHubs                  []IotHubDefinitionDescription                                   `json:"iotHubs,omitempty"`
-	IpFilterRules            []IpFilterRule                                                  `json:"ipFilterRules,omitempty"`
+	IpFilterRules            []IotdpsIpFilterRule                                            `json:"ipFilterRules,omitempty"`
 	PortalOperationsHostName *string                                                         `json:"portalOperationsHostName,omitempty"`
 	PropertyBag              genruntime.PropertyBag                                          `json:"$propertyBag,omitempty"`
 	ProvisioningState        *string                                                         `json:"provisioningState,omitempty"`
@@ -285,9 +285,9 @@ type IotDpsPropertiesDescription_STATUS struct {
 	EnableDataResidency        *bool                                                                  `json:"enableDataResidency,omitempty"`
 	IdScope                    *string                                                                `json:"idScope,omitempty"`
 	IotHubs                    []IotHubDefinitionDescription_STATUS                                   `json:"iotHubs,omitempty"`
-	IpFilterRules              []IpFilterRule_STATUS                                                  `json:"ipFilterRules,omitempty"`
+	IpFilterRules              []IotdpsIpFilterRule_STATUS                                            `json:"ipFilterRules,omitempty"`
 	PortalOperationsHostName   *string                                                                `json:"portalOperationsHostName,omitempty"`
-	PrivateEndpointConnections []PrivateEndpointConnection_STATUS                                     `json:"privateEndpointConnections,omitempty"`
+	PrivateEndpointConnections []IotdpsPrivateEndpointConnection_STATUS                               `json:"privateEndpointConnections,omitempty"`
 	PropertyBag                genruntime.PropertyBag                                                 `json:"$propertyBag,omitempty"`
 	ProvisioningState          *string                                                                `json:"provisioningState,omitempty"`
 	PublicNetworkAccess        *string                                                                `json:"publicNetworkAccess,omitempty"`
@@ -363,6 +363,33 @@ type DeviceRegistryNamespaceDescription_STATUS struct {
 	SelectedUserAssignedIdentityResourceId *string                `json:"selectedUserAssignedIdentityResourceId,omitempty"`
 }
 
+// Storage version of v20261101.IotdpsIpFilterRule
+// The IP filter rules for a provisioning Service.
+type IotdpsIpFilterRule struct {
+	Action      *string                `json:"action,omitempty"`
+	FilterName  *string                `json:"filterName,omitempty"`
+	IpMask      *string                `json:"ipMask,omitempty"`
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	Target      *string                `json:"target,omitempty"`
+}
+
+// Storage version of v20261101.IotdpsIpFilterRule_STATUS
+// The IP filter rules for a provisioning Service.
+type IotdpsIpFilterRule_STATUS struct {
+	Action      *string                `json:"action,omitempty"`
+	FilterName  *string                `json:"filterName,omitempty"`
+	IpMask      *string                `json:"ipMask,omitempty"`
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+	Target      *string                `json:"target,omitempty"`
+}
+
+// Storage version of v20261101.IotdpsPrivateEndpointConnection_STATUS
+// The private endpoint connection of a provisioning service
+type IotdpsPrivateEndpointConnection_STATUS struct {
+	Id          *string                `json:"id,omitempty"`
+	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
+}
+
 // Storage version of v20261101.IotHubDefinitionDescription
 // Description of the IoT hub.
 type IotHubDefinitionDescription struct {
@@ -390,33 +417,6 @@ type IotHubDefinitionDescription_STATUS struct {
 	Name                                   *string                `json:"name,omitempty"`
 	PropertyBag                            genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 	SelectedUserAssignedIdentityResourceId *string                `json:"selectedUserAssignedIdentityResourceId,omitempty"`
-}
-
-// Storage version of v20261101.IpFilterRule
-// The IP filter rules for a provisioning Service.
-type IpFilterRule struct {
-	Action      *string                `json:"action,omitempty"`
-	FilterName  *string                `json:"filterName,omitempty"`
-	IpMask      *string                `json:"ipMask,omitempty"`
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Target      *string                `json:"target,omitempty"`
-}
-
-// Storage version of v20261101.IpFilterRule_STATUS
-// The IP filter rules for a provisioning Service.
-type IpFilterRule_STATUS struct {
-	Action      *string                `json:"action,omitempty"`
-	FilterName  *string                `json:"filterName,omitempty"`
-	IpMask      *string                `json:"ipMask,omitempty"`
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
-	Target      *string                `json:"target,omitempty"`
-}
-
-// Storage version of v20261101.PrivateEndpointConnection_STATUS
-// The private endpoint connection of a provisioning service
-type PrivateEndpointConnection_STATUS struct {
-	Id          *string                `json:"id,omitempty"`
-	PropertyBag genruntime.PropertyBag `json:"$propertyBag,omitempty"`
 }
 
 // Storage version of v20261101.SharedAccessSignatureAuthorizationRuleAccessRightsDescription

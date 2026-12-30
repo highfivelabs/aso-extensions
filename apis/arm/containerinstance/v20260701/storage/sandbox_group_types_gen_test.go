@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ManagedServiceIdentity_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedServiceIdentity via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedServiceIdentity, ManagedServiceIdentityGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedServiceIdentity)
 }
 
 // RunJSONSerializationTestForManagedServiceIdentity runs a test to see if a specific instance of ManagedServiceIdentity round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedServiceIdentity(subject ManagedServiceIdentity) string {
+func RunJSONSerializationTestForManagedServiceIdentity(t *rapid.T) {
+	subject := ManagedServiceIdentityGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedServiceIdentity
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,46 +45,31 @@ func RunJSONSerializationTestForManagedServiceIdentity(subject ManagedServiceIde
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedServiceIdentity instances for property testing - lazily instantiated by
 // ManagedServiceIdentityGenerator()
-var managedServiceIdentityGenerator gopter.Gen
+var managedServiceIdentityGenerator *rapid.Generator[ManagedServiceIdentity]
 
 // ManagedServiceIdentityGenerator returns a generator of ManagedServiceIdentity instances for property testing.
-// We first initialize managedServiceIdentityGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ManagedServiceIdentityGenerator() gopter.Gen {
+func ManagedServiceIdentityGenerator() *rapid.Generator[ManagedServiceIdentity] {
 	if managedServiceIdentityGenerator != nil {
 		return managedServiceIdentityGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedServiceIdentity(generators)
-	managedServiceIdentityGenerator = gen.Struct(reflect.TypeOf(ManagedServiceIdentity{}), generators)
+	typeVar := rapid.Ptr(rapid.String(), true)
+	userAssignedIdentities := rapid.SliceOf(UserAssignedIdentityDetailsGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedServiceIdentity(generators)
-	AddRelatedPropertyGeneratorsForManagedServiceIdentity(generators)
-	managedServiceIdentityGenerator = gen.Struct(reflect.TypeOf(ManagedServiceIdentity{}), generators)
+	managedServiceIdentityGenerator = rapid.Custom(func(t *rapid.T) ManagedServiceIdentity {
+		var result ManagedServiceIdentity
+		result.Type = typeVar.Draw(t, "Type")
+		result.UserAssignedIdentities = userAssignedIdentities.Draw(t, "UserAssignedIdentities")
+		return result
+	})
 
 	return managedServiceIdentityGenerator
-}
-
-// AddIndependentPropertyGeneratorsForManagedServiceIdentity is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedServiceIdentity(gens map[string]gopter.Gen) {
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForManagedServiceIdentity is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedServiceIdentity(gens map[string]gopter.Gen) {
-	gens["UserAssignedIdentities"] = gen.SliceOf(UserAssignedIdentityDetailsGenerator())
 }
 
 func Test_ManagedServiceIdentity_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -104,29 +79,23 @@ func Test_ManagedServiceIdentity_STATUS_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ManagedServiceIdentity_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForManagedServiceIdentity_STATUS, ManagedServiceIdentity_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForManagedServiceIdentity_STATUS)
 }
 
 // RunJSONSerializationTestForManagedServiceIdentity_STATUS runs a test to see if a specific instance of ManagedServiceIdentity_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForManagedServiceIdentity_STATUS(subject ManagedServiceIdentity_STATUS) string {
+func RunJSONSerializationTestForManagedServiceIdentity_STATUS(t *rapid.T) {
+	subject := ManagedServiceIdentity_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ManagedServiceIdentity_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -135,50 +104,35 @@ func RunJSONSerializationTestForManagedServiceIdentity_STATUS(subject ManagedSer
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ManagedServiceIdentity_STATUS instances for property testing - lazily instantiated by
 // ManagedServiceIdentity_STATUSGenerator()
-var managedServiceIdentity_STATUSGenerator gopter.Gen
+var managedServiceIdentity_STATUSGenerator *rapid.Generator[ManagedServiceIdentity_STATUS]
 
 // ManagedServiceIdentity_STATUSGenerator returns a generator of ManagedServiceIdentity_STATUS instances for property testing.
-// We first initialize managedServiceIdentity_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ManagedServiceIdentity_STATUSGenerator() gopter.Gen {
+func ManagedServiceIdentity_STATUSGenerator() *rapid.Generator[ManagedServiceIdentity_STATUS] {
 	if managedServiceIdentity_STATUSGenerator != nil {
 		return managedServiceIdentity_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedServiceIdentity_STATUS(generators)
-	managedServiceIdentity_STATUSGenerator = gen.Struct(reflect.TypeOf(ManagedServiceIdentity_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	userAssignedIdentities := rapid.MapOf(
+		rapid.String(),
+		UserAssignedIdentity_STATUSGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForManagedServiceIdentity_STATUS(generators)
-	AddRelatedPropertyGeneratorsForManagedServiceIdentity_STATUS(generators)
-	managedServiceIdentity_STATUSGenerator = gen.Struct(reflect.TypeOf(ManagedServiceIdentity_STATUS{}), generators)
+	managedServiceIdentity_STATUSGenerator = rapid.Custom(func(t *rapid.T) ManagedServiceIdentity_STATUS {
+		var result ManagedServiceIdentity_STATUS
+		result.PrincipalId = ptrString.Draw(t, "PrincipalId")
+		result.TenantId = ptrString.Draw(t, "TenantId")
+		result.Type = ptrString.Draw(t, "Type")
+		result.UserAssignedIdentities = userAssignedIdentities.Draw(t, "UserAssignedIdentities")
+		return result
+	})
 
 	return managedServiceIdentity_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForManagedServiceIdentity_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForManagedServiceIdentity_STATUS(gens map[string]gopter.Gen) {
-	gens["PrincipalId"] = gen.PtrOf(gen.AlphaString())
-	gens["TenantId"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForManagedServiceIdentity_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForManagedServiceIdentity_STATUS(gens map[string]gopter.Gen) {
-	gens["UserAssignedIdentities"] = gen.MapOf(
-		gen.AlphaString(),
-		UserAssignedIdentity_STATUSGenerator())
 }
 
 func Test_SandboxGroup_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -188,29 +142,23 @@ func Test_SandboxGroup_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SandboxGroup via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSandboxGroup, SandboxGroupGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSandboxGroup)
 }
 
 // RunJSONSerializationTestForSandboxGroup runs a test to see if a specific instance of SandboxGroup round trips to JSON and back losslessly
-func RunJSONSerializationTestForSandboxGroup(subject SandboxGroup) string {
+func RunJSONSerializationTestForSandboxGroup(t *rapid.T) {
+	subject := SandboxGroupGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SandboxGroup
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -219,32 +167,30 @@ func RunJSONSerializationTestForSandboxGroup(subject SandboxGroup) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SandboxGroup instances for property testing - lazily instantiated by SandboxGroupGenerator()
-var sandboxGroupGenerator gopter.Gen
+var sandboxGroupGenerator *rapid.Generator[SandboxGroup]
 
 // SandboxGroupGenerator returns a generator of SandboxGroup instances for property testing.
-func SandboxGroupGenerator() gopter.Gen {
+func SandboxGroupGenerator() *rapid.Generator[SandboxGroup] {
 	if sandboxGroupGenerator != nil {
 		return sandboxGroupGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForSandboxGroup(generators)
-	sandboxGroupGenerator = gen.Struct(reflect.TypeOf(SandboxGroup{}), generators)
+	spec := SandboxGroup_SpecGenerator()
+	status := SandboxGroup_STATUSGenerator()
+
+	sandboxGroupGenerator = rapid.Custom(func(t *rapid.T) SandboxGroup {
+		var result SandboxGroup
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return sandboxGroupGenerator
-}
-
-// AddRelatedPropertyGeneratorsForSandboxGroup is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForSandboxGroup(gens map[string]gopter.Gen) {
-	gens["Spec"] = SandboxGroup_SpecGenerator()
-	gens["Status"] = SandboxGroup_STATUSGenerator()
 }
 
 func Test_SandboxGroupNetworkProfile_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -254,29 +200,23 @@ func Test_SandboxGroupNetworkProfile_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SandboxGroupNetworkProfile via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSandboxGroupNetworkProfile, SandboxGroupNetworkProfileGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSandboxGroupNetworkProfile)
 }
 
 // RunJSONSerializationTestForSandboxGroupNetworkProfile runs a test to see if a specific instance of SandboxGroupNetworkProfile round trips to JSON and back losslessly
-func RunJSONSerializationTestForSandboxGroupNetworkProfile(subject SandboxGroupNetworkProfile) string {
+func RunJSONSerializationTestForSandboxGroupNetworkProfile(t *rapid.T) {
+	subject := SandboxGroupNetworkProfileGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SandboxGroupNetworkProfile
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -285,32 +225,29 @@ func RunJSONSerializationTestForSandboxGroupNetworkProfile(subject SandboxGroupN
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SandboxGroupNetworkProfile instances for property testing - lazily instantiated by
 // SandboxGroupNetworkProfileGenerator()
-var sandboxGroupNetworkProfileGenerator gopter.Gen
+var sandboxGroupNetworkProfileGenerator *rapid.Generator[SandboxGroupNetworkProfile]
 
 // SandboxGroupNetworkProfileGenerator returns a generator of SandboxGroupNetworkProfile instances for property testing.
-func SandboxGroupNetworkProfileGenerator() gopter.Gen {
+func SandboxGroupNetworkProfileGenerator() *rapid.Generator[SandboxGroupNetworkProfile] {
 	if sandboxGroupNetworkProfileGenerator != nil {
 		return sandboxGroupNetworkProfileGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForSandboxGroupNetworkProfile(generators)
-	sandboxGroupNetworkProfileGenerator = gen.Struct(reflect.TypeOf(SandboxGroupNetworkProfile{}), generators)
+	subnets := rapid.SliceOf(SubnetReferenceGenerator())
+
+	sandboxGroupNetworkProfileGenerator = rapid.Custom(func(t *rapid.T) SandboxGroupNetworkProfile {
+		var result SandboxGroupNetworkProfile
+		result.Subnets = subnets.Draw(t, "Subnets")
+		return result
+	})
 
 	return sandboxGroupNetworkProfileGenerator
-}
-
-// AddRelatedPropertyGeneratorsForSandboxGroupNetworkProfile is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForSandboxGroupNetworkProfile(gens map[string]gopter.Gen) {
-	gens["Subnets"] = gen.SliceOf(SubnetReferenceGenerator())
 }
 
 func Test_SandboxGroupNetworkProfile_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -320,29 +257,23 @@ func Test_SandboxGroupNetworkProfile_STATUS_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SandboxGroupNetworkProfile_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSandboxGroupNetworkProfile_STATUS, SandboxGroupNetworkProfile_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSandboxGroupNetworkProfile_STATUS)
 }
 
 // RunJSONSerializationTestForSandboxGroupNetworkProfile_STATUS runs a test to see if a specific instance of SandboxGroupNetworkProfile_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForSandboxGroupNetworkProfile_STATUS(subject SandboxGroupNetworkProfile_STATUS) string {
+func RunJSONSerializationTestForSandboxGroupNetworkProfile_STATUS(t *rapid.T) {
+	subject := SandboxGroupNetworkProfile_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SandboxGroupNetworkProfile_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -351,32 +282,29 @@ func RunJSONSerializationTestForSandboxGroupNetworkProfile_STATUS(subject Sandbo
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SandboxGroupNetworkProfile_STATUS instances for property testing - lazily instantiated by
 // SandboxGroupNetworkProfile_STATUSGenerator()
-var sandboxGroupNetworkProfile_STATUSGenerator gopter.Gen
+var sandboxGroupNetworkProfile_STATUSGenerator *rapid.Generator[SandboxGroupNetworkProfile_STATUS]
 
 // SandboxGroupNetworkProfile_STATUSGenerator returns a generator of SandboxGroupNetworkProfile_STATUS instances for property testing.
-func SandboxGroupNetworkProfile_STATUSGenerator() gopter.Gen {
+func SandboxGroupNetworkProfile_STATUSGenerator() *rapid.Generator[SandboxGroupNetworkProfile_STATUS] {
 	if sandboxGroupNetworkProfile_STATUSGenerator != nil {
 		return sandboxGroupNetworkProfile_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForSandboxGroupNetworkProfile_STATUS(generators)
-	sandboxGroupNetworkProfile_STATUSGenerator = gen.Struct(reflect.TypeOf(SandboxGroupNetworkProfile_STATUS{}), generators)
+	subnets := rapid.SliceOf(SubnetReference_STATUSGenerator())
+
+	sandboxGroupNetworkProfile_STATUSGenerator = rapid.Custom(func(t *rapid.T) SandboxGroupNetworkProfile_STATUS {
+		var result SandboxGroupNetworkProfile_STATUS
+		result.Subnets = subnets.Draw(t, "Subnets")
+		return result
+	})
 
 	return sandboxGroupNetworkProfile_STATUSGenerator
-}
-
-// AddRelatedPropertyGeneratorsForSandboxGroupNetworkProfile_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForSandboxGroupNetworkProfile_STATUS(gens map[string]gopter.Gen) {
-	gens["Subnets"] = gen.SliceOf(SubnetReference_STATUSGenerator())
 }
 
 func Test_SandboxGroupOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -386,29 +314,23 @@ func Test_SandboxGroupOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SandboxGroupOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSandboxGroupOperatorSpec, SandboxGroupOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSandboxGroupOperatorSpec)
 }
 
 // RunJSONSerializationTestForSandboxGroupOperatorSpec runs a test to see if a specific instance of SandboxGroupOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForSandboxGroupOperatorSpec(subject SandboxGroupOperatorSpec) string {
+func RunJSONSerializationTestForSandboxGroupOperatorSpec(t *rapid.T) {
+	subject := SandboxGroupOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SandboxGroupOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -417,24 +339,21 @@ func RunJSONSerializationTestForSandboxGroupOperatorSpec(subject SandboxGroupOpe
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SandboxGroupOperatorSpec instances for property testing - lazily instantiated by
 // SandboxGroupOperatorSpecGenerator()
-var sandboxGroupOperatorSpecGenerator gopter.Gen
+var sandboxGroupOperatorSpecGenerator *rapid.Generator[SandboxGroupOperatorSpec]
 
 // SandboxGroupOperatorSpecGenerator returns a generator of SandboxGroupOperatorSpec instances for property testing.
-func SandboxGroupOperatorSpecGenerator() gopter.Gen {
+func SandboxGroupOperatorSpecGenerator() *rapid.Generator[SandboxGroupOperatorSpec] {
 	if sandboxGroupOperatorSpecGenerator != nil {
 		return sandboxGroupOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	sandboxGroupOperatorSpecGenerator = gen.Struct(reflect.TypeOf(SandboxGroupOperatorSpec{}), generators)
+	sandboxGroupOperatorSpecGenerator = rapid.Just(SandboxGroupOperatorSpec{})
 
 	return sandboxGroupOperatorSpecGenerator
 }
@@ -446,29 +365,23 @@ func Test_SandboxGroupProperties_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SandboxGroupProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSandboxGroupProperties, SandboxGroupPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSandboxGroupProperties)
 }
 
 // RunJSONSerializationTestForSandboxGroupProperties runs a test to see if a specific instance of SandboxGroupProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForSandboxGroupProperties(subject SandboxGroupProperties) string {
+func RunJSONSerializationTestForSandboxGroupProperties(t *rapid.T) {
+	subject := SandboxGroupPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SandboxGroupProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -477,32 +390,29 @@ func RunJSONSerializationTestForSandboxGroupProperties(subject SandboxGroupPrope
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SandboxGroupProperties instances for property testing - lazily instantiated by
 // SandboxGroupPropertiesGenerator()
-var sandboxGroupPropertiesGenerator gopter.Gen
+var sandboxGroupPropertiesGenerator *rapid.Generator[SandboxGroupProperties]
 
 // SandboxGroupPropertiesGenerator returns a generator of SandboxGroupProperties instances for property testing.
-func SandboxGroupPropertiesGenerator() gopter.Gen {
+func SandboxGroupPropertiesGenerator() *rapid.Generator[SandboxGroupProperties] {
 	if sandboxGroupPropertiesGenerator != nil {
 		return sandboxGroupPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForSandboxGroupProperties(generators)
-	sandboxGroupPropertiesGenerator = gen.Struct(reflect.TypeOf(SandboxGroupProperties{}), generators)
+	networkProfile := rapid.Ptr(SandboxGroupNetworkProfileGenerator(), true)
+
+	sandboxGroupPropertiesGenerator = rapid.Custom(func(t *rapid.T) SandboxGroupProperties {
+		var result SandboxGroupProperties
+		result.NetworkProfile = networkProfile.Draw(t, "NetworkProfile")
+		return result
+	})
 
 	return sandboxGroupPropertiesGenerator
-}
-
-// AddRelatedPropertyGeneratorsForSandboxGroupProperties is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForSandboxGroupProperties(gens map[string]gopter.Gen) {
-	gens["NetworkProfile"] = gen.PtrOf(SandboxGroupNetworkProfileGenerator())
 }
 
 func Test_SandboxGroupProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -512,29 +422,23 @@ func Test_SandboxGroupProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SandboxGroupProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSandboxGroupProperties_STATUS, SandboxGroupProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSandboxGroupProperties_STATUS)
 }
 
 // RunJSONSerializationTestForSandboxGroupProperties_STATUS runs a test to see if a specific instance of SandboxGroupProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForSandboxGroupProperties_STATUS(subject SandboxGroupProperties_STATUS) string {
+func RunJSONSerializationTestForSandboxGroupProperties_STATUS(t *rapid.T) {
+	subject := SandboxGroupProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SandboxGroupProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -543,47 +447,32 @@ func RunJSONSerializationTestForSandboxGroupProperties_STATUS(subject SandboxGro
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SandboxGroupProperties_STATUS instances for property testing - lazily instantiated by
 // SandboxGroupProperties_STATUSGenerator()
-var sandboxGroupProperties_STATUSGenerator gopter.Gen
+var sandboxGroupProperties_STATUSGenerator *rapid.Generator[SandboxGroupProperties_STATUS]
 
 // SandboxGroupProperties_STATUSGenerator returns a generator of SandboxGroupProperties_STATUS instances for property testing.
-// We first initialize sandboxGroupProperties_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func SandboxGroupProperties_STATUSGenerator() gopter.Gen {
+func SandboxGroupProperties_STATUSGenerator() *rapid.Generator[SandboxGroupProperties_STATUS] {
 	if sandboxGroupProperties_STATUSGenerator != nil {
 		return sandboxGroupProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSandboxGroupProperties_STATUS(generators)
-	sandboxGroupProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(SandboxGroupProperties_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	networkProfile := rapid.Ptr(SandboxGroupNetworkProfile_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSandboxGroupProperties_STATUS(generators)
-	AddRelatedPropertyGeneratorsForSandboxGroupProperties_STATUS(generators)
-	sandboxGroupProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(SandboxGroupProperties_STATUS{}), generators)
+	sandboxGroupProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) SandboxGroupProperties_STATUS {
+		var result SandboxGroupProperties_STATUS
+		result.ManagementResourceGroupId = ptrString.Draw(t, "ManagementResourceGroupId")
+		result.NetworkProfile = networkProfile.Draw(t, "NetworkProfile")
+		result.ProvisioningState = ptrString.Draw(t, "ProvisioningState")
+		return result
+	})
 
 	return sandboxGroupProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSandboxGroupProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSandboxGroupProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["ManagementResourceGroupId"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForSandboxGroupProperties_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForSandboxGroupProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["NetworkProfile"] = gen.PtrOf(SandboxGroupNetworkProfile_STATUSGenerator())
 }
 
 func Test_SandboxGroup_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -593,29 +482,23 @@ func Test_SandboxGroup_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SandboxGroup_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSandboxGroup_STATUS, SandboxGroup_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSandboxGroup_STATUS)
 }
 
 // RunJSONSerializationTestForSandboxGroup_STATUS runs a test to see if a specific instance of SandboxGroup_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForSandboxGroup_STATUS(subject SandboxGroup_STATUS) string {
+func RunJSONSerializationTestForSandboxGroup_STATUS(t *rapid.T) {
+	subject := SandboxGroup_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SandboxGroup_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -624,54 +507,42 @@ func RunJSONSerializationTestForSandboxGroup_STATUS(subject SandboxGroup_STATUS)
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SandboxGroup_STATUS instances for property testing - lazily instantiated by
 // SandboxGroup_STATUSGenerator()
-var sandboxGroup_STATUSGenerator gopter.Gen
+var sandboxGroup_STATUSGenerator *rapid.Generator[SandboxGroup_STATUS]
 
 // SandboxGroup_STATUSGenerator returns a generator of SandboxGroup_STATUS instances for property testing.
-// We first initialize sandboxGroup_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func SandboxGroup_STATUSGenerator() gopter.Gen {
+func SandboxGroup_STATUSGenerator() *rapid.Generator[SandboxGroup_STATUS] {
 	if sandboxGroup_STATUSGenerator != nil {
 		return sandboxGroup_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSandboxGroup_STATUS(generators)
-	sandboxGroup_STATUSGenerator = gen.Struct(reflect.TypeOf(SandboxGroup_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	identity := rapid.Ptr(ManagedServiceIdentity_STATUSGenerator(), true)
+	properties := rapid.Ptr(SandboxGroupProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSandboxGroup_STATUS(generators)
-	AddRelatedPropertyGeneratorsForSandboxGroup_STATUS(generators)
-	sandboxGroup_STATUSGenerator = gen.Struct(reflect.TypeOf(SandboxGroup_STATUS{}), generators)
+	sandboxGroup_STATUSGenerator = rapid.Custom(func(t *rapid.T) SandboxGroup_STATUS {
+		var result SandboxGroup_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Identity = identity.Draw(t, "Identity")
+		result.Location = ptrString.Draw(t, "Location")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Tags = tags.Draw(t, "Tags")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return sandboxGroup_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSandboxGroup_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSandboxGroup_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForSandboxGroup_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForSandboxGroup_STATUS(gens map[string]gopter.Gen) {
-	gens["Identity"] = gen.PtrOf(ManagedServiceIdentity_STATUSGenerator())
-	gens["Properties"] = gen.PtrOf(SandboxGroupProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }
 
 func Test_SandboxGroup_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -681,29 +552,23 @@ func Test_SandboxGroup_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SandboxGroup_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSandboxGroup_Spec, SandboxGroup_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSandboxGroup_Spec)
 }
 
 // RunJSONSerializationTestForSandboxGroup_Spec runs a test to see if a specific instance of SandboxGroup_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForSandboxGroup_Spec(subject SandboxGroup_Spec) string {
+func RunJSONSerializationTestForSandboxGroup_Spec(t *rapid.T) {
+	subject := SandboxGroup_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SandboxGroup_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -712,52 +577,41 @@ func RunJSONSerializationTestForSandboxGroup_Spec(subject SandboxGroup_Spec) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SandboxGroup_Spec instances for property testing - lazily instantiated by SandboxGroup_SpecGenerator()
-var sandboxGroup_SpecGenerator gopter.Gen
+var sandboxGroup_SpecGenerator *rapid.Generator[SandboxGroup_Spec]
 
 // SandboxGroup_SpecGenerator returns a generator of SandboxGroup_Spec instances for property testing.
-// We first initialize sandboxGroup_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func SandboxGroup_SpecGenerator() gopter.Gen {
+func SandboxGroup_SpecGenerator() *rapid.Generator[SandboxGroup_Spec] {
 	if sandboxGroup_SpecGenerator != nil {
 		return sandboxGroup_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSandboxGroup_Spec(generators)
-	sandboxGroup_SpecGenerator = gen.Struct(reflect.TypeOf(SandboxGroup_Spec{}), generators)
+	genString := rapid.String()
+	identity := rapid.Ptr(ManagedServiceIdentityGenerator(), true)
+	location := rapid.Ptr(rapid.String(), true)
+	operatorSpec := rapid.Ptr(SandboxGroupOperatorSpecGenerator(), true)
+	properties := rapid.Ptr(SandboxGroupPropertiesGenerator(), true)
+	tags := rapid.MapOf(
+		rapid.String(),
+		rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSandboxGroup_Spec(generators)
-	AddRelatedPropertyGeneratorsForSandboxGroup_Spec(generators)
-	sandboxGroup_SpecGenerator = gen.Struct(reflect.TypeOf(SandboxGroup_Spec{}), generators)
+	sandboxGroup_SpecGenerator = rapid.Custom(func(t *rapid.T) SandboxGroup_Spec {
+		var result SandboxGroup_Spec
+		result.AzureName = genString.Draw(t, "AzureName")
+		result.Identity = identity.Draw(t, "Identity")
+		result.Location = location.Draw(t, "Location")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Tags = tags.Draw(t, "Tags")
+		return result
+	})
 
 	return sandboxGroup_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSandboxGroup_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSandboxGroup_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["Location"] = gen.PtrOf(gen.AlphaString())
-	gens["OriginalVersion"] = gen.AlphaString()
-	gens["Tags"] = gen.MapOf(
-		gen.AlphaString(),
-		gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForSandboxGroup_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForSandboxGroup_Spec(gens map[string]gopter.Gen) {
-	gens["Identity"] = gen.PtrOf(ManagedServiceIdentityGenerator())
-	gens["OperatorSpec"] = gen.PtrOf(SandboxGroupOperatorSpecGenerator())
-	gens["Properties"] = gen.PtrOf(SandboxGroupPropertiesGenerator())
 }
 
 func Test_SubnetReference_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -767,29 +621,23 @@ func Test_SubnetReference_WhenSerializedToJson_DeserializesAsEqual(t *testing.T)
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SubnetReference via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSubnetReference, SubnetReferenceGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSubnetReference)
 }
 
 // RunJSONSerializationTestForSubnetReference runs a test to see if a specific instance of SubnetReference round trips to JSON and back losslessly
-func RunJSONSerializationTestForSubnetReference(subject SubnetReference) string {
+func RunJSONSerializationTestForSubnetReference(t *rapid.T) {
+	subject := SubnetReferenceGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SubnetReference
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -798,23 +646,20 @@ func RunJSONSerializationTestForSubnetReference(subject SubnetReference) string 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SubnetReference instances for property testing - lazily instantiated by SubnetReferenceGenerator()
-var subnetReferenceGenerator gopter.Gen
+var subnetReferenceGenerator *rapid.Generator[SubnetReference]
 
 // SubnetReferenceGenerator returns a generator of SubnetReference instances for property testing.
-func SubnetReferenceGenerator() gopter.Gen {
+func SubnetReferenceGenerator() *rapid.Generator[SubnetReference] {
 	if subnetReferenceGenerator != nil {
 		return subnetReferenceGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	subnetReferenceGenerator = gen.Struct(reflect.TypeOf(SubnetReference{}), generators)
+	subnetReferenceGenerator = rapid.Just(SubnetReference{})
 
 	return subnetReferenceGenerator
 }
@@ -826,29 +671,23 @@ func Test_SubnetReference_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SubnetReference_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSubnetReference_STATUS, SubnetReference_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSubnetReference_STATUS)
 }
 
 // RunJSONSerializationTestForSubnetReference_STATUS runs a test to see if a specific instance of SubnetReference_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForSubnetReference_STATUS(subject SubnetReference_STATUS) string {
+func RunJSONSerializationTestForSubnetReference_STATUS(t *rapid.T) {
+	subject := SubnetReference_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SubnetReference_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -857,32 +696,29 @@ func RunJSONSerializationTestForSubnetReference_STATUS(subject SubnetReference_S
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SubnetReference_STATUS instances for property testing - lazily instantiated by
 // SubnetReference_STATUSGenerator()
-var subnetReference_STATUSGenerator gopter.Gen
+var subnetReference_STATUSGenerator *rapid.Generator[SubnetReference_STATUS]
 
 // SubnetReference_STATUSGenerator returns a generator of SubnetReference_STATUS instances for property testing.
-func SubnetReference_STATUSGenerator() gopter.Gen {
+func SubnetReference_STATUSGenerator() *rapid.Generator[SubnetReference_STATUS] {
 	if subnetReference_STATUSGenerator != nil {
 		return subnetReference_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSubnetReference_STATUS(generators)
-	subnetReference_STATUSGenerator = gen.Struct(reflect.TypeOf(SubnetReference_STATUS{}), generators)
+	id := rapid.Ptr(rapid.String(), true)
+
+	subnetReference_STATUSGenerator = rapid.Custom(func(t *rapid.T) SubnetReference_STATUS {
+		var result SubnetReference_STATUS
+		result.Id = id.Draw(t, "Id")
+		return result
+	})
 
 	return subnetReference_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSubnetReference_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSubnetReference_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
 }
 
 func Test_UserAssignedIdentity_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -892,29 +728,23 @@ func Test_UserAssignedIdentity_STATUS_WhenSerializedToJson_DeserializesAsEqual(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of UserAssignedIdentity_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForUserAssignedIdentity_STATUS, UserAssignedIdentity_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForUserAssignedIdentity_STATUS)
 }
 
 // RunJSONSerializationTestForUserAssignedIdentity_STATUS runs a test to see if a specific instance of UserAssignedIdentity_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForUserAssignedIdentity_STATUS(subject UserAssignedIdentity_STATUS) string {
+func RunJSONSerializationTestForUserAssignedIdentity_STATUS(t *rapid.T) {
+	subject := UserAssignedIdentity_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual UserAssignedIdentity_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -923,31 +753,28 @@ func RunJSONSerializationTestForUserAssignedIdentity_STATUS(subject UserAssigned
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of UserAssignedIdentity_STATUS instances for property testing - lazily instantiated by
 // UserAssignedIdentity_STATUSGenerator()
-var userAssignedIdentity_STATUSGenerator gopter.Gen
+var userAssignedIdentity_STATUSGenerator *rapid.Generator[UserAssignedIdentity_STATUS]
 
 // UserAssignedIdentity_STATUSGenerator returns a generator of UserAssignedIdentity_STATUS instances for property testing.
-func UserAssignedIdentity_STATUSGenerator() gopter.Gen {
+func UserAssignedIdentity_STATUSGenerator() *rapid.Generator[UserAssignedIdentity_STATUS] {
 	if userAssignedIdentity_STATUSGenerator != nil {
 		return userAssignedIdentity_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForUserAssignedIdentity_STATUS(generators)
-	userAssignedIdentity_STATUSGenerator = gen.Struct(reflect.TypeOf(UserAssignedIdentity_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	userAssignedIdentity_STATUSGenerator = rapid.Custom(func(t *rapid.T) UserAssignedIdentity_STATUS {
+		var result UserAssignedIdentity_STATUS
+		result.ClientId = ptrString.Draw(t, "ClientId")
+		result.PrincipalId = ptrString.Draw(t, "PrincipalId")
+		return result
+	})
 
 	return userAssignedIdentity_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForUserAssignedIdentity_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForUserAssignedIdentity_STATUS(gens map[string]gopter.Gen) {
-	gens["ClientId"] = gen.PtrOf(gen.AlphaString())
-	gens["PrincipalId"] = gen.PtrOf(gen.AlphaString())
 }

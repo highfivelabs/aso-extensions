@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_WorkspaceProductGroupLink_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of WorkspaceProductGroupLink round trips to the hub storage version and back losslessly
 func Test_WorkspaceProductGroupLink_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_WorkspaceProductGroupLink_WhenConvertedToHub_RoundTripsWithoutLoss(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceProductGroupLink to hub returns original",
-		prop.ForAll(RunResourceConversionTestForWorkspaceProductGroupLink, WorkspaceProductGroupLinkGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceProductGroupLinkGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.WorkspaceProductGroupLink
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual WorkspaceProductGroupLink
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForWorkspaceProductGroupLink tests if a specific instance of WorkspaceProductGroupLink round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForWorkspaceProductGroupLink(subject WorkspaceProductGroupLink) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.WorkspaceProductGroupLink
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual WorkspaceProductGroupLink
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_WorkspaceProductGroupLink_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceProductGroupLink can be assigned to storage and back losslessly
 func Test_WorkspaceProductGroupLink_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_WorkspaceProductGroupLink_WhenPropertiesConverted_RoundTripsWithoutLos
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceProductGroupLink to WorkspaceProductGroupLink via AssignProperties_To_WorkspaceProductGroupLink & AssignProperties_From_WorkspaceProductGroupLink returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceProductGroupLink, WorkspaceProductGroupLinkGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceProductGroupLinkGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceProductGroupLink tests if a specific instance of WorkspaceProductGroupLink can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceProductGroupLink(subject WorkspaceProductGroupLink) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceProductGroupLink
+		err := copied.AssignProperties_To_WorkspaceProductGroupLink(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceProductGroupLink
-	err := copied.AssignProperties_To_WorkspaceProductGroupLink(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceProductGroupLink
+		err = actual.AssignProperties_From_WorkspaceProductGroupLink(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceProductGroupLink
-	err = actual.AssignProperties_From_WorkspaceProductGroupLink(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceProductGroupLink_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_WorkspaceProductGroupLink_WhenSerializedToJson_DeserializesAsEqual(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceProductGroupLink via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceProductGroupLink, WorkspaceProductGroupLinkGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceProductGroupLink)
 }
 
 // RunJSONSerializationTestForWorkspaceProductGroupLink runs a test to see if a specific instance of WorkspaceProductGroupLink round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceProductGroupLink(subject WorkspaceProductGroupLink) string {
+func RunJSONSerializationTestForWorkspaceProductGroupLink(t *rapid.T) {
+	subject := WorkspaceProductGroupLinkGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceProductGroupLink
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,35 +122,34 @@ func RunJSONSerializationTestForWorkspaceProductGroupLink(subject WorkspaceProdu
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceProductGroupLink instances for property testing - lazily instantiated by
 // WorkspaceProductGroupLinkGenerator()
-var workspaceProductGroupLinkGenerator gopter.Gen
+var workspaceProductGroupLinkGenerator *rapid.Generator[WorkspaceProductGroupLink]
 
 // WorkspaceProductGroupLinkGenerator returns a generator of WorkspaceProductGroupLink instances for property testing.
-func WorkspaceProductGroupLinkGenerator() gopter.Gen {
+func WorkspaceProductGroupLinkGenerator() *rapid.Generator[WorkspaceProductGroupLink] {
 	if workspaceProductGroupLinkGenerator != nil {
 		return workspaceProductGroupLinkGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForWorkspaceProductGroupLink(generators)
-	workspaceProductGroupLinkGenerator = gen.Struct(reflect.TypeOf(WorkspaceProductGroupLink{}), generators)
+	spec := WorkspaceProductGroupLink_SpecGenerator()
+	status := WorkspaceProductGroupLink_STATUSGenerator()
+
+	workspaceProductGroupLinkGenerator = rapid.Custom(func(t *rapid.T) WorkspaceProductGroupLink {
+		var result WorkspaceProductGroupLink
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return workspaceProductGroupLinkGenerator
 }
 
-// AddRelatedPropertyGeneratorsForWorkspaceProductGroupLink is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceProductGroupLink(gens map[string]gopter.Gen) {
-	gens["Spec"] = WorkspaceProductGroupLink_SpecGenerator()
-	gens["Status"] = WorkspaceProductGroupLink_STATUSGenerator()
-}
-
+// Test_WorkspaceProductGroupLinkOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceProductGroupLinkOperatorSpec can be assigned to storage and back losslessly
 func Test_WorkspaceProductGroupLinkOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -187,44 +157,34 @@ func Test_WorkspaceProductGroupLinkOperatorSpec_WhenPropertiesConverted_RoundTri
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceProductGroupLinkOperatorSpec to WorkspaceProductGroupLinkOperatorSpec via AssignProperties_To_WorkspaceProductGroupLinkOperatorSpec & AssignProperties_From_WorkspaceProductGroupLinkOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceProductGroupLinkOperatorSpec, WorkspaceProductGroupLinkOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceProductGroupLinkOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceProductGroupLinkOperatorSpec tests if a specific instance of WorkspaceProductGroupLinkOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceProductGroupLinkOperatorSpec(subject WorkspaceProductGroupLinkOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceProductGroupLinkOperatorSpec
+		err := copied.AssignProperties_To_WorkspaceProductGroupLinkOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceProductGroupLinkOperatorSpec
-	err := copied.AssignProperties_To_WorkspaceProductGroupLinkOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceProductGroupLinkOperatorSpec
+		err = actual.AssignProperties_From_WorkspaceProductGroupLinkOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceProductGroupLinkOperatorSpec
-	err = actual.AssignProperties_From_WorkspaceProductGroupLinkOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceProductGroupLinkOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -234,29 +194,23 @@ func Test_WorkspaceProductGroupLinkOperatorSpec_WhenSerializedToJson_Deserialize
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceProductGroupLinkOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceProductGroupLinkOperatorSpec, WorkspaceProductGroupLinkOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceProductGroupLinkOperatorSpec)
 }
 
 // RunJSONSerializationTestForWorkspaceProductGroupLinkOperatorSpec runs a test to see if a specific instance of WorkspaceProductGroupLinkOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceProductGroupLinkOperatorSpec(subject WorkspaceProductGroupLinkOperatorSpec) string {
+func RunJSONSerializationTestForWorkspaceProductGroupLinkOperatorSpec(t *rapid.T) {
+	subject := WorkspaceProductGroupLinkOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceProductGroupLinkOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -265,28 +219,26 @@ func RunJSONSerializationTestForWorkspaceProductGroupLinkOperatorSpec(subject Wo
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceProductGroupLinkOperatorSpec instances for property testing - lazily instantiated by
 // WorkspaceProductGroupLinkOperatorSpecGenerator()
-var workspaceProductGroupLinkOperatorSpecGenerator gopter.Gen
+var workspaceProductGroupLinkOperatorSpecGenerator *rapid.Generator[WorkspaceProductGroupLinkOperatorSpec]
 
 // WorkspaceProductGroupLinkOperatorSpecGenerator returns a generator of WorkspaceProductGroupLinkOperatorSpec instances for property testing.
-func WorkspaceProductGroupLinkOperatorSpecGenerator() gopter.Gen {
+func WorkspaceProductGroupLinkOperatorSpecGenerator() *rapid.Generator[WorkspaceProductGroupLinkOperatorSpec] {
 	if workspaceProductGroupLinkOperatorSpecGenerator != nil {
 		return workspaceProductGroupLinkOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	workspaceProductGroupLinkOperatorSpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceProductGroupLinkOperatorSpec{}), generators)
+	workspaceProductGroupLinkOperatorSpecGenerator = rapid.Just(WorkspaceProductGroupLinkOperatorSpec{})
 
 	return workspaceProductGroupLinkOperatorSpecGenerator
 }
 
+// Test_WorkspaceProductGroupLink_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceProductGroupLink_STATUS can be assigned to storage and back losslessly
 func Test_WorkspaceProductGroupLink_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -294,44 +246,34 @@ func Test_WorkspaceProductGroupLink_STATUS_WhenPropertiesConverted_RoundTripsWit
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceProductGroupLink_STATUS to WorkspaceProductGroupLink_STATUS via AssignProperties_To_WorkspaceProductGroupLink_STATUS & AssignProperties_From_WorkspaceProductGroupLink_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceProductGroupLink_STATUS, WorkspaceProductGroupLink_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceProductGroupLink_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceProductGroupLink_STATUS tests if a specific instance of WorkspaceProductGroupLink_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceProductGroupLink_STATUS(subject WorkspaceProductGroupLink_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceProductGroupLink_STATUS
+		err := copied.AssignProperties_To_WorkspaceProductGroupLink_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceProductGroupLink_STATUS
-	err := copied.AssignProperties_To_WorkspaceProductGroupLink_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceProductGroupLink_STATUS
+		err = actual.AssignProperties_From_WorkspaceProductGroupLink_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceProductGroupLink_STATUS
-	err = actual.AssignProperties_From_WorkspaceProductGroupLink_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceProductGroupLink_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -341,29 +283,23 @@ func Test_WorkspaceProductGroupLink_STATUS_WhenSerializedToJson_DeserializesAsEq
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceProductGroupLink_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceProductGroupLink_STATUS, WorkspaceProductGroupLink_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceProductGroupLink_STATUS)
 }
 
 // RunJSONSerializationTestForWorkspaceProductGroupLink_STATUS runs a test to see if a specific instance of WorkspaceProductGroupLink_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceProductGroupLink_STATUS(subject WorkspaceProductGroupLink_STATUS) string {
+func RunJSONSerializationTestForWorkspaceProductGroupLink_STATUS(t *rapid.T) {
+	subject := WorkspaceProductGroupLink_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceProductGroupLink_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -372,37 +308,35 @@ func RunJSONSerializationTestForWorkspaceProductGroupLink_STATUS(subject Workspa
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceProductGroupLink_STATUS instances for property testing - lazily instantiated by
 // WorkspaceProductGroupLink_STATUSGenerator()
-var workspaceProductGroupLink_STATUSGenerator gopter.Gen
+var workspaceProductGroupLink_STATUSGenerator *rapid.Generator[WorkspaceProductGroupLink_STATUS]
 
 // WorkspaceProductGroupLink_STATUSGenerator returns a generator of WorkspaceProductGroupLink_STATUS instances for property testing.
-func WorkspaceProductGroupLink_STATUSGenerator() gopter.Gen {
+func WorkspaceProductGroupLink_STATUSGenerator() *rapid.Generator[WorkspaceProductGroupLink_STATUS] {
 	if workspaceProductGroupLink_STATUSGenerator != nil {
 		return workspaceProductGroupLink_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceProductGroupLink_STATUS(generators)
-	workspaceProductGroupLink_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkspaceProductGroupLink_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	workspaceProductGroupLink_STATUSGenerator = rapid.Custom(func(t *rapid.T) WorkspaceProductGroupLink_STATUS {
+		var result WorkspaceProductGroupLink_STATUS
+		result.GroupId = ptrString.Draw(t, "GroupId")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return workspaceProductGroupLink_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForWorkspaceProductGroupLink_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceProductGroupLink_STATUS(gens map[string]gopter.Gen) {
-	gens["GroupId"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_WorkspaceProductGroupLink_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceProductGroupLink_Spec can be assigned to storage and back losslessly
 func Test_WorkspaceProductGroupLink_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -410,44 +344,34 @@ func Test_WorkspaceProductGroupLink_Spec_WhenPropertiesConverted_RoundTripsWitho
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceProductGroupLink_Spec to WorkspaceProductGroupLink_Spec via AssignProperties_To_WorkspaceProductGroupLink_Spec & AssignProperties_From_WorkspaceProductGroupLink_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceProductGroupLink_Spec, WorkspaceProductGroupLink_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceProductGroupLink_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceProductGroupLink_Spec tests if a specific instance of WorkspaceProductGroupLink_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceProductGroupLink_Spec(subject WorkspaceProductGroupLink_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceProductGroupLink_Spec
+		err := copied.AssignProperties_To_WorkspaceProductGroupLink_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceProductGroupLink_Spec
-	err := copied.AssignProperties_To_WorkspaceProductGroupLink_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceProductGroupLink_Spec
+		err = actual.AssignProperties_From_WorkspaceProductGroupLink_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceProductGroupLink_Spec
-	err = actual.AssignProperties_From_WorkspaceProductGroupLink_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceProductGroupLink_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -457,29 +381,23 @@ func Test_WorkspaceProductGroupLink_Spec_WhenSerializedToJson_DeserializesAsEqua
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceProductGroupLink_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceProductGroupLink_Spec, WorkspaceProductGroupLink_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceProductGroupLink_Spec)
 }
 
 // RunJSONSerializationTestForWorkspaceProductGroupLink_Spec runs a test to see if a specific instance of WorkspaceProductGroupLink_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceProductGroupLink_Spec(subject WorkspaceProductGroupLink_Spec) string {
+func RunJSONSerializationTestForWorkspaceProductGroupLink_Spec(t *rapid.T) {
+	subject := WorkspaceProductGroupLink_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceProductGroupLink_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -488,44 +406,29 @@ func RunJSONSerializationTestForWorkspaceProductGroupLink_Spec(subject Workspace
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceProductGroupLink_Spec instances for property testing - lazily instantiated by
 // WorkspaceProductGroupLink_SpecGenerator()
-var workspaceProductGroupLink_SpecGenerator gopter.Gen
+var workspaceProductGroupLink_SpecGenerator *rapid.Generator[WorkspaceProductGroupLink_Spec]
 
 // WorkspaceProductGroupLink_SpecGenerator returns a generator of WorkspaceProductGroupLink_Spec instances for property testing.
-// We first initialize workspaceProductGroupLink_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkspaceProductGroupLink_SpecGenerator() gopter.Gen {
+func WorkspaceProductGroupLink_SpecGenerator() *rapid.Generator[WorkspaceProductGroupLink_Spec] {
 	if workspaceProductGroupLink_SpecGenerator != nil {
 		return workspaceProductGroupLink_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceProductGroupLink_Spec(generators)
-	workspaceProductGroupLink_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceProductGroupLink_Spec{}), generators)
+	azureName := rapid.String()
+	operatorSpec := rapid.Ptr(WorkspaceProductGroupLinkOperatorSpecGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceProductGroupLink_Spec(generators)
-	AddRelatedPropertyGeneratorsForWorkspaceProductGroupLink_Spec(generators)
-	workspaceProductGroupLink_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceProductGroupLink_Spec{}), generators)
+	workspaceProductGroupLink_SpecGenerator = rapid.Custom(func(t *rapid.T) WorkspaceProductGroupLink_Spec {
+		var result WorkspaceProductGroupLink_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		return result
+	})
 
 	return workspaceProductGroupLink_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkspaceProductGroupLink_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceProductGroupLink_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceProductGroupLink_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceProductGroupLink_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(WorkspaceProductGroupLinkOperatorSpecGenerator())
 }

@@ -810,13 +810,14 @@ func (operator *ClustersPasswordAuthenticationOperatorSpec) AssignProperties_To_
 type PasswordAuthenticationProperties struct {
 	// +kubebuilder:validation:MaxLength=63
 	// +kubebuilder:validation:MinLength=1
-	// AdministratorLogin: The PostgreSQL administrator login name. This value is not returned in responses. After it is set,
-	// renaming is not supported. Setting the login requires password authentication state to be Enabled in the same request.
+	// AdministratorLogin: The PostgreSQL administrator login name. This value is returned in responses after it is set. After
+	// it is set, renaming is not supported. Setting the login requires password authentication state to be Enabled in the same
+	// request.
 	AdministratorLogin *string `json:"administratorLogin,omitempty" optionalSecretPair:"AdministratorLogin"`
 
-	// AdministratorLoginFromSecret: The PostgreSQL administrator login name. This value is not returned in responses. After it
-	// is set, renaming is not supported. Setting the login requires password authentication state to be Enabled in the same
-	// request.
+	// AdministratorLoginFromSecret: The PostgreSQL administrator login name. This value is returned in responses after it is
+	// set. After it is set, renaming is not supported. Setting the login requires password authentication state to be Enabled
+	// in the same request.
 	AdministratorLoginFromSecret *genruntime.SecretReference `json:"administratorLoginFromSecret,omitempty" optionalSecretPair:"AdministratorLogin"`
 
 	// AdministratorLoginPassword: The PostgreSQL administrator password. Setting the password requires password authentication

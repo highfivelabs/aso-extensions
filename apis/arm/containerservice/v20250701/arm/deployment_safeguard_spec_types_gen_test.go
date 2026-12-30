@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_DeploymentSafeguard_Spec_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DeploymentSafeguard_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDeploymentSafeguard_Spec, DeploymentSafeguard_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDeploymentSafeguard_Spec)
 }
 
 // RunJSONSerializationTestForDeploymentSafeguard_Spec runs a test to see if a specific instance of DeploymentSafeguard_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForDeploymentSafeguard_Spec(subject DeploymentSafeguard_Spec) string {
+func RunJSONSerializationTestForDeploymentSafeguard_Spec(t *rapid.T) {
+	subject := DeploymentSafeguard_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DeploymentSafeguard_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,46 +45,31 @@ func RunJSONSerializationTestForDeploymentSafeguard_Spec(subject DeploymentSafeg
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DeploymentSafeguard_Spec instances for property testing - lazily instantiated by
 // DeploymentSafeguard_SpecGenerator()
-var deploymentSafeguard_SpecGenerator gopter.Gen
+var deploymentSafeguard_SpecGenerator *rapid.Generator[DeploymentSafeguard_Spec]
 
 // DeploymentSafeguard_SpecGenerator returns a generator of DeploymentSafeguard_Spec instances for property testing.
-// We first initialize deploymentSafeguard_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func DeploymentSafeguard_SpecGenerator() gopter.Gen {
+func DeploymentSafeguard_SpecGenerator() *rapid.Generator[DeploymentSafeguard_Spec] {
 	if deploymentSafeguard_SpecGenerator != nil {
 		return deploymentSafeguard_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDeploymentSafeguard_Spec(generators)
-	deploymentSafeguard_SpecGenerator = gen.Struct(reflect.TypeOf(DeploymentSafeguard_Spec{}), generators)
+	name := rapid.String()
+	properties := rapid.Ptr(DeploymentSafeguardsPropertiesGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDeploymentSafeguard_Spec(generators)
-	AddRelatedPropertyGeneratorsForDeploymentSafeguard_Spec(generators)
-	deploymentSafeguard_SpecGenerator = gen.Struct(reflect.TypeOf(DeploymentSafeguard_Spec{}), generators)
+	deploymentSafeguard_SpecGenerator = rapid.Custom(func(t *rapid.T) DeploymentSafeguard_Spec {
+		var result DeploymentSafeguard_Spec
+		result.Name = name.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		return result
+	})
 
 	return deploymentSafeguard_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDeploymentSafeguard_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDeploymentSafeguard_Spec(gens map[string]gopter.Gen) {
-	gens["Name"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForDeploymentSafeguard_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForDeploymentSafeguard_Spec(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(DeploymentSafeguardsPropertiesGenerator())
 }
 
 func Test_DeploymentSafeguardsProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -104,29 +79,23 @@ func Test_DeploymentSafeguardsProperties_WhenSerializedToJson_DeserializesAsEqua
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of DeploymentSafeguardsProperties via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForDeploymentSafeguardsProperties, DeploymentSafeguardsPropertiesGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForDeploymentSafeguardsProperties)
 }
 
 // RunJSONSerializationTestForDeploymentSafeguardsProperties runs a test to see if a specific instance of DeploymentSafeguardsProperties round trips to JSON and back losslessly
-func RunJSONSerializationTestForDeploymentSafeguardsProperties(subject DeploymentSafeguardsProperties) string {
+func RunJSONSerializationTestForDeploymentSafeguardsProperties(t *rapid.T) {
+	subject := DeploymentSafeguardsPropertiesGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual DeploymentSafeguardsProperties
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -135,32 +104,31 @@ func RunJSONSerializationTestForDeploymentSafeguardsProperties(subject Deploymen
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of DeploymentSafeguardsProperties instances for property testing - lazily instantiated by
 // DeploymentSafeguardsPropertiesGenerator()
-var deploymentSafeguardsPropertiesGenerator gopter.Gen
+var deploymentSafeguardsPropertiesGenerator *rapid.Generator[DeploymentSafeguardsProperties]
 
 // DeploymentSafeguardsPropertiesGenerator returns a generator of DeploymentSafeguardsProperties instances for property testing.
-func DeploymentSafeguardsPropertiesGenerator() gopter.Gen {
+func DeploymentSafeguardsPropertiesGenerator() *rapid.Generator[DeploymentSafeguardsProperties] {
 	if deploymentSafeguardsPropertiesGenerator != nil {
 		return deploymentSafeguardsPropertiesGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForDeploymentSafeguardsProperties(generators)
-	deploymentSafeguardsPropertiesGenerator = gen.Struct(reflect.TypeOf(DeploymentSafeguardsProperties{}), generators)
+	excludedNamespaces := rapid.SliceOf(rapid.String())
+	level := rapid.Ptr(rapid.SampledFrom([]DeploymentSafeguardsLevel{DeploymentSafeguardsLevel_Enforce, DeploymentSafeguardsLevel_Warn}), true)
+	podSecurityStandardsLevel := rapid.Ptr(rapid.SampledFrom([]PodSecurityStandardsLevel{PodSecurityStandardsLevel_Baseline, PodSecurityStandardsLevel_Privileged, PodSecurityStandardsLevel_Restricted}), true)
+
+	deploymentSafeguardsPropertiesGenerator = rapid.Custom(func(t *rapid.T) DeploymentSafeguardsProperties {
+		var result DeploymentSafeguardsProperties
+		result.ExcludedNamespaces = excludedNamespaces.Draw(t, "ExcludedNamespaces")
+		result.Level = level.Draw(t, "Level")
+		result.PodSecurityStandardsLevel = podSecurityStandardsLevel.Draw(t, "PodSecurityStandardsLevel")
+		return result
+	})
 
 	return deploymentSafeguardsPropertiesGenerator
-}
-
-// AddIndependentPropertyGeneratorsForDeploymentSafeguardsProperties is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForDeploymentSafeguardsProperties(gens map[string]gopter.Gen) {
-	gens["ExcludedNamespaces"] = gen.SliceOf(gen.AlphaString())
-	gens["Level"] = gen.PtrOf(gen.OneConstOf(DeploymentSafeguardsLevel_Enforce, DeploymentSafeguardsLevel_Warn))
-	gens["PodSecurityStandardsLevel"] = gen.PtrOf(gen.OneConstOf(PodSecurityStandardsLevel_Baseline, PodSecurityStandardsLevel_Privileged, PodSecurityStandardsLevel_Restricted))
 }

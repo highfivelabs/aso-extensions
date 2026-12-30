@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/dbforpostgresql/v20221108/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_ServerGroupsv2CoordinatorConfiguration_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of ServerGroupsv2CoordinatorConfiguration round trips to the hub storage version and back losslessly
 func Test_ServerGroupsv2CoordinatorConfiguration_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_ServerGroupsv2CoordinatorConfiguration_WhenConvertedToHub_RoundTripsWi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServerGroupsv2CoordinatorConfiguration to hub returns original",
-		prop.ForAll(RunResourceConversionTestForServerGroupsv2CoordinatorConfiguration, ServerGroupsv2CoordinatorConfigurationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServerGroupsv2CoordinatorConfigurationGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.ServerGroupsv2CoordinatorConfiguration
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual ServerGroupsv2CoordinatorConfiguration
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForServerGroupsv2CoordinatorConfiguration tests if a specific instance of ServerGroupsv2CoordinatorConfiguration round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForServerGroupsv2CoordinatorConfiguration(subject ServerGroupsv2CoordinatorConfiguration) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.ServerGroupsv2CoordinatorConfiguration
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual ServerGroupsv2CoordinatorConfiguration
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_ServerGroupsv2CoordinatorConfiguration_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServerGroupsv2CoordinatorConfiguration can be assigned to storage and back losslessly
 func Test_ServerGroupsv2CoordinatorConfiguration_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_ServerGroupsv2CoordinatorConfiguration_WhenPropertiesConverted_RoundTr
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServerGroupsv2CoordinatorConfiguration to ServerGroupsv2CoordinatorConfiguration via AssignProperties_To_ServerGroupsv2CoordinatorConfiguration & AssignProperties_From_ServerGroupsv2CoordinatorConfiguration returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServerGroupsv2CoordinatorConfiguration, ServerGroupsv2CoordinatorConfigurationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServerGroupsv2CoordinatorConfigurationGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServerGroupsv2CoordinatorConfiguration tests if a specific instance of ServerGroupsv2CoordinatorConfiguration can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServerGroupsv2CoordinatorConfiguration(subject ServerGroupsv2CoordinatorConfiguration) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServerGroupsv2CoordinatorConfiguration
+		err := copied.AssignProperties_To_ServerGroupsv2CoordinatorConfiguration(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServerGroupsv2CoordinatorConfiguration
-	err := copied.AssignProperties_To_ServerGroupsv2CoordinatorConfiguration(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServerGroupsv2CoordinatorConfiguration
+		err = actual.AssignProperties_From_ServerGroupsv2CoordinatorConfiguration(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServerGroupsv2CoordinatorConfiguration
-	err = actual.AssignProperties_From_ServerGroupsv2CoordinatorConfiguration(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServerGroupsv2CoordinatorConfiguration_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_ServerGroupsv2CoordinatorConfiguration_WhenSerializedToJson_Deserializ
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServerGroupsv2CoordinatorConfiguration via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServerGroupsv2CoordinatorConfiguration, ServerGroupsv2CoordinatorConfigurationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServerGroupsv2CoordinatorConfiguration)
 }
 
 // RunJSONSerializationTestForServerGroupsv2CoordinatorConfiguration runs a test to see if a specific instance of ServerGroupsv2CoordinatorConfiguration round trips to JSON and back losslessly
-func RunJSONSerializationTestForServerGroupsv2CoordinatorConfiguration(subject ServerGroupsv2CoordinatorConfiguration) string {
+func RunJSONSerializationTestForServerGroupsv2CoordinatorConfiguration(t *rapid.T) {
+	subject := ServerGroupsv2CoordinatorConfigurationGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServerGroupsv2CoordinatorConfiguration
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,35 +122,34 @@ func RunJSONSerializationTestForServerGroupsv2CoordinatorConfiguration(subject S
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServerGroupsv2CoordinatorConfiguration instances for property testing - lazily instantiated by
 // ServerGroupsv2CoordinatorConfigurationGenerator()
-var serverGroupsv2CoordinatorConfigurationGenerator gopter.Gen
+var serverGroupsv2CoordinatorConfigurationGenerator *rapid.Generator[ServerGroupsv2CoordinatorConfiguration]
 
 // ServerGroupsv2CoordinatorConfigurationGenerator returns a generator of ServerGroupsv2CoordinatorConfiguration instances for property testing.
-func ServerGroupsv2CoordinatorConfigurationGenerator() gopter.Gen {
+func ServerGroupsv2CoordinatorConfigurationGenerator() *rapid.Generator[ServerGroupsv2CoordinatorConfiguration] {
 	if serverGroupsv2CoordinatorConfigurationGenerator != nil {
 		return serverGroupsv2CoordinatorConfigurationGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForServerGroupsv2CoordinatorConfiguration(generators)
-	serverGroupsv2CoordinatorConfigurationGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2CoordinatorConfiguration{}), generators)
+	spec := ServerGroupsv2CoordinatorConfiguration_SpecGenerator()
+	status := ServerGroupsv2CoordinatorConfiguration_STATUSGenerator()
+
+	serverGroupsv2CoordinatorConfigurationGenerator = rapid.Custom(func(t *rapid.T) ServerGroupsv2CoordinatorConfiguration {
+		var result ServerGroupsv2CoordinatorConfiguration
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return serverGroupsv2CoordinatorConfigurationGenerator
 }
 
-// AddRelatedPropertyGeneratorsForServerGroupsv2CoordinatorConfiguration is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServerGroupsv2CoordinatorConfiguration(gens map[string]gopter.Gen) {
-	gens["Spec"] = ServerGroupsv2CoordinatorConfiguration_SpecGenerator()
-	gens["Status"] = ServerGroupsv2CoordinatorConfiguration_STATUSGenerator()
-}
-
+// Test_ServerGroupsv2CoordinatorConfigurationOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServerGroupsv2CoordinatorConfigurationOperatorSpec can be assigned to storage and back losslessly
 func Test_ServerGroupsv2CoordinatorConfigurationOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -187,44 +157,34 @@ func Test_ServerGroupsv2CoordinatorConfigurationOperatorSpec_WhenPropertiesConve
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServerGroupsv2CoordinatorConfigurationOperatorSpec to ServerGroupsv2CoordinatorConfigurationOperatorSpec via AssignProperties_To_ServerGroupsv2CoordinatorConfigurationOperatorSpec & AssignProperties_From_ServerGroupsv2CoordinatorConfigurationOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServerGroupsv2CoordinatorConfigurationOperatorSpec, ServerGroupsv2CoordinatorConfigurationOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServerGroupsv2CoordinatorConfigurationOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServerGroupsv2CoordinatorConfigurationOperatorSpec tests if a specific instance of ServerGroupsv2CoordinatorConfigurationOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServerGroupsv2CoordinatorConfigurationOperatorSpec(subject ServerGroupsv2CoordinatorConfigurationOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServerGroupsv2CoordinatorConfigurationOperatorSpec
+		err := copied.AssignProperties_To_ServerGroupsv2CoordinatorConfigurationOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServerGroupsv2CoordinatorConfigurationOperatorSpec
-	err := copied.AssignProperties_To_ServerGroupsv2CoordinatorConfigurationOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServerGroupsv2CoordinatorConfigurationOperatorSpec
+		err = actual.AssignProperties_From_ServerGroupsv2CoordinatorConfigurationOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServerGroupsv2CoordinatorConfigurationOperatorSpec
-	err = actual.AssignProperties_From_ServerGroupsv2CoordinatorConfigurationOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServerGroupsv2CoordinatorConfigurationOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -234,29 +194,23 @@ func Test_ServerGroupsv2CoordinatorConfigurationOperatorSpec_WhenSerializedToJso
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServerGroupsv2CoordinatorConfigurationOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServerGroupsv2CoordinatorConfigurationOperatorSpec, ServerGroupsv2CoordinatorConfigurationOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServerGroupsv2CoordinatorConfigurationOperatorSpec)
 }
 
 // RunJSONSerializationTestForServerGroupsv2CoordinatorConfigurationOperatorSpec runs a test to see if a specific instance of ServerGroupsv2CoordinatorConfigurationOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServerGroupsv2CoordinatorConfigurationOperatorSpec(subject ServerGroupsv2CoordinatorConfigurationOperatorSpec) string {
+func RunJSONSerializationTestForServerGroupsv2CoordinatorConfigurationOperatorSpec(t *rapid.T) {
+	subject := ServerGroupsv2CoordinatorConfigurationOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServerGroupsv2CoordinatorConfigurationOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -265,28 +219,26 @@ func RunJSONSerializationTestForServerGroupsv2CoordinatorConfigurationOperatorSp
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServerGroupsv2CoordinatorConfigurationOperatorSpec instances for property testing - lazily instantiated
 // by ServerGroupsv2CoordinatorConfigurationOperatorSpecGenerator()
-var serverGroupsv2CoordinatorConfigurationOperatorSpecGenerator gopter.Gen
+var serverGroupsv2CoordinatorConfigurationOperatorSpecGenerator *rapid.Generator[ServerGroupsv2CoordinatorConfigurationOperatorSpec]
 
 // ServerGroupsv2CoordinatorConfigurationOperatorSpecGenerator returns a generator of ServerGroupsv2CoordinatorConfigurationOperatorSpec instances for property testing.
-func ServerGroupsv2CoordinatorConfigurationOperatorSpecGenerator() gopter.Gen {
+func ServerGroupsv2CoordinatorConfigurationOperatorSpecGenerator() *rapid.Generator[ServerGroupsv2CoordinatorConfigurationOperatorSpec] {
 	if serverGroupsv2CoordinatorConfigurationOperatorSpecGenerator != nil {
 		return serverGroupsv2CoordinatorConfigurationOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	serverGroupsv2CoordinatorConfigurationOperatorSpecGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2CoordinatorConfigurationOperatorSpec{}), generators)
+	serverGroupsv2CoordinatorConfigurationOperatorSpecGenerator = rapid.Just(ServerGroupsv2CoordinatorConfigurationOperatorSpec{})
 
 	return serverGroupsv2CoordinatorConfigurationOperatorSpecGenerator
 }
 
+// Test_ServerGroupsv2CoordinatorConfiguration_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServerGroupsv2CoordinatorConfiguration_STATUS can be assigned to storage and back losslessly
 func Test_ServerGroupsv2CoordinatorConfiguration_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -294,44 +246,34 @@ func Test_ServerGroupsv2CoordinatorConfiguration_STATUS_WhenPropertiesConverted_
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServerGroupsv2CoordinatorConfiguration_STATUS to ServerGroupsv2CoordinatorConfiguration_STATUS via AssignProperties_To_ServerGroupsv2CoordinatorConfiguration_STATUS & AssignProperties_From_ServerGroupsv2CoordinatorConfiguration_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServerGroupsv2CoordinatorConfiguration_STATUS, ServerGroupsv2CoordinatorConfiguration_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServerGroupsv2CoordinatorConfiguration_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServerGroupsv2CoordinatorConfiguration_STATUS tests if a specific instance of ServerGroupsv2CoordinatorConfiguration_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServerGroupsv2CoordinatorConfiguration_STATUS(subject ServerGroupsv2CoordinatorConfiguration_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServerGroupsv2CoordinatorConfiguration_STATUS
+		err := copied.AssignProperties_To_ServerGroupsv2CoordinatorConfiguration_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServerGroupsv2CoordinatorConfiguration_STATUS
-	err := copied.AssignProperties_To_ServerGroupsv2CoordinatorConfiguration_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServerGroupsv2CoordinatorConfiguration_STATUS
+		err = actual.AssignProperties_From_ServerGroupsv2CoordinatorConfiguration_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServerGroupsv2CoordinatorConfiguration_STATUS
-	err = actual.AssignProperties_From_ServerGroupsv2CoordinatorConfiguration_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServerGroupsv2CoordinatorConfiguration_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -341,29 +283,23 @@ func Test_ServerGroupsv2CoordinatorConfiguration_STATUS_WhenSerializedToJson_Des
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServerGroupsv2CoordinatorConfiguration_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServerGroupsv2CoordinatorConfiguration_STATUS, ServerGroupsv2CoordinatorConfiguration_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServerGroupsv2CoordinatorConfiguration_STATUS)
 }
 
 // RunJSONSerializationTestForServerGroupsv2CoordinatorConfiguration_STATUS runs a test to see if a specific instance of ServerGroupsv2CoordinatorConfiguration_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForServerGroupsv2CoordinatorConfiguration_STATUS(subject ServerGroupsv2CoordinatorConfiguration_STATUS) string {
+func RunJSONSerializationTestForServerGroupsv2CoordinatorConfiguration_STATUS(t *rapid.T) {
+	subject := ServerGroupsv2CoordinatorConfiguration_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServerGroupsv2CoordinatorConfiguration_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -372,66 +308,47 @@ func RunJSONSerializationTestForServerGroupsv2CoordinatorConfiguration_STATUS(su
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServerGroupsv2CoordinatorConfiguration_STATUS instances for property testing - lazily instantiated by
 // ServerGroupsv2CoordinatorConfiguration_STATUSGenerator()
-var serverGroupsv2CoordinatorConfiguration_STATUSGenerator gopter.Gen
+var serverGroupsv2CoordinatorConfiguration_STATUSGenerator *rapid.Generator[ServerGroupsv2CoordinatorConfiguration_STATUS]
 
 // ServerGroupsv2CoordinatorConfiguration_STATUSGenerator returns a generator of ServerGroupsv2CoordinatorConfiguration_STATUS instances for property testing.
-// We first initialize serverGroupsv2CoordinatorConfiguration_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServerGroupsv2CoordinatorConfiguration_STATUSGenerator() gopter.Gen {
+func ServerGroupsv2CoordinatorConfiguration_STATUSGenerator() *rapid.Generator[ServerGroupsv2CoordinatorConfiguration_STATUS] {
 	if serverGroupsv2CoordinatorConfiguration_STATUSGenerator != nil {
 		return serverGroupsv2CoordinatorConfiguration_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerGroupsv2CoordinatorConfiguration_STATUS(generators)
-	serverGroupsv2CoordinatorConfiguration_STATUSGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2CoordinatorConfiguration_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	dataType := rapid.Ptr(rapid.SampledFrom([]ServerConfigurationProperties_DataType_STATUS{ServerConfigurationProperties_DataType_STATUS_Boolean, ServerConfigurationProperties_DataType_STATUS_Enumeration, ServerConfigurationProperties_DataType_STATUS_Integer, ServerConfigurationProperties_DataType_STATUS_Numeric}), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_InProgress, ProvisioningState_STATUS_Succeeded}), true)
+	requiresRestart := rapid.Ptr(rapid.Bool(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerGroupsv2CoordinatorConfiguration_STATUS(generators)
-	AddRelatedPropertyGeneratorsForServerGroupsv2CoordinatorConfiguration_STATUS(generators)
-	serverGroupsv2CoordinatorConfiguration_STATUSGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2CoordinatorConfiguration_STATUS{}), generators)
+	serverGroupsv2CoordinatorConfiguration_STATUSGenerator = rapid.Custom(func(t *rapid.T) ServerGroupsv2CoordinatorConfiguration_STATUS {
+		var result ServerGroupsv2CoordinatorConfiguration_STATUS
+		result.AllowedValues = ptrString.Draw(t, "AllowedValues")
+		result.DataType = dataType.Draw(t, "DataType")
+		result.DefaultValue = ptrString.Draw(t, "DefaultValue")
+		result.Description = ptrString.Draw(t, "Description")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
+		result.RequiresRestart = requiresRestart.Draw(t, "RequiresRestart")
+		result.Source = ptrString.Draw(t, "Source")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
+		result.Value = ptrString.Draw(t, "Value")
+		return result
+	})
 
 	return serverGroupsv2CoordinatorConfiguration_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForServerGroupsv2CoordinatorConfiguration_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServerGroupsv2CoordinatorConfiguration_STATUS(gens map[string]gopter.Gen) {
-	gens["AllowedValues"] = gen.PtrOf(gen.AlphaString())
-	gens["DataType"] = gen.PtrOf(gen.OneConstOf(
-		ServerConfigurationProperties_DataType_STATUS_Boolean,
-		ServerConfigurationProperties_DataType_STATUS_Enumeration,
-		ServerConfigurationProperties_DataType_STATUS_Integer,
-		ServerConfigurationProperties_DataType_STATUS_Numeric))
-	gens["DefaultValue"] = gen.PtrOf(gen.AlphaString())
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		ProvisioningState_STATUS_Canceled,
-		ProvisioningState_STATUS_Failed,
-		ProvisioningState_STATUS_InProgress,
-		ProvisioningState_STATUS_Succeeded))
-	gens["RequiresRestart"] = gen.PtrOf(gen.Bool())
-	gens["Source"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-	gens["Value"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForServerGroupsv2CoordinatorConfiguration_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServerGroupsv2CoordinatorConfiguration_STATUS(gens map[string]gopter.Gen) {
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
-}
-
+// Test_ServerGroupsv2CoordinatorConfiguration_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServerGroupsv2CoordinatorConfiguration_Spec can be assigned to storage and back losslessly
 func Test_ServerGroupsv2CoordinatorConfiguration_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -439,44 +356,34 @@ func Test_ServerGroupsv2CoordinatorConfiguration_Spec_WhenPropertiesConverted_Ro
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServerGroupsv2CoordinatorConfiguration_Spec to ServerGroupsv2CoordinatorConfiguration_Spec via AssignProperties_To_ServerGroupsv2CoordinatorConfiguration_Spec & AssignProperties_From_ServerGroupsv2CoordinatorConfiguration_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServerGroupsv2CoordinatorConfiguration_Spec, ServerGroupsv2CoordinatorConfiguration_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServerGroupsv2CoordinatorConfiguration_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServerGroupsv2CoordinatorConfiguration_Spec tests if a specific instance of ServerGroupsv2CoordinatorConfiguration_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServerGroupsv2CoordinatorConfiguration_Spec(subject ServerGroupsv2CoordinatorConfiguration_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServerGroupsv2CoordinatorConfiguration_Spec
+		err := copied.AssignProperties_To_ServerGroupsv2CoordinatorConfiguration_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServerGroupsv2CoordinatorConfiguration_Spec
-	err := copied.AssignProperties_To_ServerGroupsv2CoordinatorConfiguration_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServerGroupsv2CoordinatorConfiguration_Spec
+		err = actual.AssignProperties_From_ServerGroupsv2CoordinatorConfiguration_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServerGroupsv2CoordinatorConfiguration_Spec
-	err = actual.AssignProperties_From_ServerGroupsv2CoordinatorConfiguration_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServerGroupsv2CoordinatorConfiguration_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -486,29 +393,23 @@ func Test_ServerGroupsv2CoordinatorConfiguration_Spec_WhenSerializedToJson_Deser
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServerGroupsv2CoordinatorConfiguration_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServerGroupsv2CoordinatorConfiguration_Spec, ServerGroupsv2CoordinatorConfiguration_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServerGroupsv2CoordinatorConfiguration_Spec)
 }
 
 // RunJSONSerializationTestForServerGroupsv2CoordinatorConfiguration_Spec runs a test to see if a specific instance of ServerGroupsv2CoordinatorConfiguration_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServerGroupsv2CoordinatorConfiguration_Spec(subject ServerGroupsv2CoordinatorConfiguration_Spec) string {
+func RunJSONSerializationTestForServerGroupsv2CoordinatorConfiguration_Spec(t *rapid.T) {
+	subject := ServerGroupsv2CoordinatorConfiguration_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServerGroupsv2CoordinatorConfiguration_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -517,45 +418,31 @@ func RunJSONSerializationTestForServerGroupsv2CoordinatorConfiguration_Spec(subj
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServerGroupsv2CoordinatorConfiguration_Spec instances for property testing - lazily instantiated by
 // ServerGroupsv2CoordinatorConfiguration_SpecGenerator()
-var serverGroupsv2CoordinatorConfiguration_SpecGenerator gopter.Gen
+var serverGroupsv2CoordinatorConfiguration_SpecGenerator *rapid.Generator[ServerGroupsv2CoordinatorConfiguration_Spec]
 
 // ServerGroupsv2CoordinatorConfiguration_SpecGenerator returns a generator of ServerGroupsv2CoordinatorConfiguration_Spec instances for property testing.
-// We first initialize serverGroupsv2CoordinatorConfiguration_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServerGroupsv2CoordinatorConfiguration_SpecGenerator() gopter.Gen {
+func ServerGroupsv2CoordinatorConfiguration_SpecGenerator() *rapid.Generator[ServerGroupsv2CoordinatorConfiguration_Spec] {
 	if serverGroupsv2CoordinatorConfiguration_SpecGenerator != nil {
 		return serverGroupsv2CoordinatorConfiguration_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerGroupsv2CoordinatorConfiguration_Spec(generators)
-	serverGroupsv2CoordinatorConfiguration_SpecGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2CoordinatorConfiguration_Spec{}), generators)
+	azureName := rapid.String()
+	operatorSpec := rapid.Ptr(ServerGroupsv2CoordinatorConfigurationOperatorSpecGenerator(), true)
+	value := rapid.Ptr(rapid.String(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServerGroupsv2CoordinatorConfiguration_Spec(generators)
-	AddRelatedPropertyGeneratorsForServerGroupsv2CoordinatorConfiguration_Spec(generators)
-	serverGroupsv2CoordinatorConfiguration_SpecGenerator = gen.Struct(reflect.TypeOf(ServerGroupsv2CoordinatorConfiguration_Spec{}), generators)
+	serverGroupsv2CoordinatorConfiguration_SpecGenerator = rapid.Custom(func(t *rapid.T) ServerGroupsv2CoordinatorConfiguration_Spec {
+		var result ServerGroupsv2CoordinatorConfiguration_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.Value = value.Draw(t, "Value")
+		return result
+	})
 
 	return serverGroupsv2CoordinatorConfiguration_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServerGroupsv2CoordinatorConfiguration_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServerGroupsv2CoordinatorConfiguration_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["Value"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForServerGroupsv2CoordinatorConfiguration_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServerGroupsv2CoordinatorConfiguration_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(ServerGroupsv2CoordinatorConfigurationOperatorSpecGenerator())
 }

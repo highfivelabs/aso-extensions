@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_ServiceContentType_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of ServiceContentType round trips to the hub storage version and back losslessly
 func Test_ServiceContentType_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_ServiceContentType_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServiceContentType to hub returns original",
-		prop.ForAll(RunResourceConversionTestForServiceContentType, ServiceContentTypeGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServiceContentTypeGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.ServiceContentType
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual ServiceContentType
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForServiceContentType tests if a specific instance of ServiceContentType round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForServiceContentType(subject ServiceContentType) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.ServiceContentType
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual ServiceContentType
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_ServiceContentType_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServiceContentType can be assigned to storage and back losslessly
 func Test_ServiceContentType_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_ServiceContentType_WhenPropertiesConverted_RoundTripsWithoutLoss(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServiceContentType to ServiceContentType via AssignProperties_To_ServiceContentType & AssignProperties_From_ServiceContentType returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServiceContentType, ServiceContentTypeGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServiceContentTypeGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServiceContentType tests if a specific instance of ServiceContentType can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServiceContentType(subject ServiceContentType) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServiceContentType
+		err := copied.AssignProperties_To_ServiceContentType(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServiceContentType
-	err := copied.AssignProperties_To_ServiceContentType(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServiceContentType
+		err = actual.AssignProperties_From_ServiceContentType(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServiceContentType
-	err = actual.AssignProperties_From_ServiceContentType(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServiceContentType_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_ServiceContentType_WhenSerializedToJson_DeserializesAsEqual(t *testing
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceContentType via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceContentType, ServiceContentTypeGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceContentType)
 }
 
 // RunJSONSerializationTestForServiceContentType runs a test to see if a specific instance of ServiceContentType round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceContentType(subject ServiceContentType) string {
+func RunJSONSerializationTestForServiceContentType(t *rapid.T) {
+	subject := ServiceContentTypeGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceContentType
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,34 +122,33 @@ func RunJSONSerializationTestForServiceContentType(subject ServiceContentType) s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceContentType instances for property testing - lazily instantiated by ServiceContentTypeGenerator()
-var serviceContentTypeGenerator gopter.Gen
+var serviceContentTypeGenerator *rapid.Generator[ServiceContentType]
 
 // ServiceContentTypeGenerator returns a generator of ServiceContentType instances for property testing.
-func ServiceContentTypeGenerator() gopter.Gen {
+func ServiceContentTypeGenerator() *rapid.Generator[ServiceContentType] {
 	if serviceContentTypeGenerator != nil {
 		return serviceContentTypeGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForServiceContentType(generators)
-	serviceContentTypeGenerator = gen.Struct(reflect.TypeOf(ServiceContentType{}), generators)
+	spec := ServiceContentType_SpecGenerator()
+	status := ServiceContentType_STATUSGenerator()
+
+	serviceContentTypeGenerator = rapid.Custom(func(t *rapid.T) ServiceContentType {
+		var result ServiceContentType
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return serviceContentTypeGenerator
 }
 
-// AddRelatedPropertyGeneratorsForServiceContentType is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServiceContentType(gens map[string]gopter.Gen) {
-	gens["Spec"] = ServiceContentType_SpecGenerator()
-	gens["Status"] = ServiceContentType_STATUSGenerator()
-}
-
+// Test_ServiceContentTypeOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServiceContentTypeOperatorSpec can be assigned to storage and back losslessly
 func Test_ServiceContentTypeOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -186,44 +156,34 @@ func Test_ServiceContentTypeOperatorSpec_WhenPropertiesConverted_RoundTripsWitho
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServiceContentTypeOperatorSpec to ServiceContentTypeOperatorSpec via AssignProperties_To_ServiceContentTypeOperatorSpec & AssignProperties_From_ServiceContentTypeOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServiceContentTypeOperatorSpec, ServiceContentTypeOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServiceContentTypeOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServiceContentTypeOperatorSpec tests if a specific instance of ServiceContentTypeOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServiceContentTypeOperatorSpec(subject ServiceContentTypeOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServiceContentTypeOperatorSpec
+		err := copied.AssignProperties_To_ServiceContentTypeOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServiceContentTypeOperatorSpec
-	err := copied.AssignProperties_To_ServiceContentTypeOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServiceContentTypeOperatorSpec
+		err = actual.AssignProperties_From_ServiceContentTypeOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServiceContentTypeOperatorSpec
-	err = actual.AssignProperties_From_ServiceContentTypeOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServiceContentTypeOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -233,29 +193,23 @@ func Test_ServiceContentTypeOperatorSpec_WhenSerializedToJson_DeserializesAsEqua
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceContentTypeOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceContentTypeOperatorSpec, ServiceContentTypeOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceContentTypeOperatorSpec)
 }
 
 // RunJSONSerializationTestForServiceContentTypeOperatorSpec runs a test to see if a specific instance of ServiceContentTypeOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceContentTypeOperatorSpec(subject ServiceContentTypeOperatorSpec) string {
+func RunJSONSerializationTestForServiceContentTypeOperatorSpec(t *rapid.T) {
+	subject := ServiceContentTypeOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceContentTypeOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -264,28 +218,26 @@ func RunJSONSerializationTestForServiceContentTypeOperatorSpec(subject ServiceCo
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceContentTypeOperatorSpec instances for property testing - lazily instantiated by
 // ServiceContentTypeOperatorSpecGenerator()
-var serviceContentTypeOperatorSpecGenerator gopter.Gen
+var serviceContentTypeOperatorSpecGenerator *rapid.Generator[ServiceContentTypeOperatorSpec]
 
 // ServiceContentTypeOperatorSpecGenerator returns a generator of ServiceContentTypeOperatorSpec instances for property testing.
-func ServiceContentTypeOperatorSpecGenerator() gopter.Gen {
+func ServiceContentTypeOperatorSpecGenerator() *rapid.Generator[ServiceContentTypeOperatorSpec] {
 	if serviceContentTypeOperatorSpecGenerator != nil {
 		return serviceContentTypeOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	serviceContentTypeOperatorSpecGenerator = gen.Struct(reflect.TypeOf(ServiceContentTypeOperatorSpec{}), generators)
+	serviceContentTypeOperatorSpecGenerator = rapid.Just(ServiceContentTypeOperatorSpec{})
 
 	return serviceContentTypeOperatorSpecGenerator
 }
 
+// Test_ServiceContentType_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServiceContentType_STATUS can be assigned to storage and back losslessly
 func Test_ServiceContentType_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -293,44 +245,34 @@ func Test_ServiceContentType_STATUS_WhenPropertiesConverted_RoundTripsWithoutLos
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServiceContentType_STATUS to ServiceContentType_STATUS via AssignProperties_To_ServiceContentType_STATUS & AssignProperties_From_ServiceContentType_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServiceContentType_STATUS, ServiceContentType_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServiceContentType_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServiceContentType_STATUS tests if a specific instance of ServiceContentType_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServiceContentType_STATUS(subject ServiceContentType_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServiceContentType_STATUS
+		err := copied.AssignProperties_To_ServiceContentType_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServiceContentType_STATUS
-	err := copied.AssignProperties_To_ServiceContentType_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServiceContentType_STATUS
+		err = actual.AssignProperties_From_ServiceContentType_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServiceContentType_STATUS
-	err = actual.AssignProperties_From_ServiceContentType_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServiceContentType_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -340,29 +282,23 @@ func Test_ServiceContentType_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceContentType_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceContentType_STATUS, ServiceContentType_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceContentType_STATUS)
 }
 
 // RunJSONSerializationTestForServiceContentType_STATUS runs a test to see if a specific instance of ServiceContentType_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceContentType_STATUS(subject ServiceContentType_STATUS) string {
+func RunJSONSerializationTestForServiceContentType_STATUS(t *rapid.T) {
+	subject := ServiceContentType_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceContentType_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -371,40 +307,38 @@ func RunJSONSerializationTestForServiceContentType_STATUS(subject ServiceContent
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceContentType_STATUS instances for property testing - lazily instantiated by
 // ServiceContentType_STATUSGenerator()
-var serviceContentType_STATUSGenerator gopter.Gen
+var serviceContentType_STATUSGenerator *rapid.Generator[ServiceContentType_STATUS]
 
 // ServiceContentType_STATUSGenerator returns a generator of ServiceContentType_STATUS instances for property testing.
-func ServiceContentType_STATUSGenerator() gopter.Gen {
+func ServiceContentType_STATUSGenerator() *rapid.Generator[ServiceContentType_STATUS] {
 	if serviceContentType_STATUSGenerator != nil {
 		return serviceContentType_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceContentType_STATUS(generators)
-	serviceContentType_STATUSGenerator = gen.Struct(reflect.TypeOf(ServiceContentType_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	serviceContentType_STATUSGenerator = rapid.Custom(func(t *rapid.T) ServiceContentType_STATUS {
+		var result ServiceContentType_STATUS
+		result.Description = ptrString.Draw(t, "Description")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.PropertiesId = ptrString.Draw(t, "PropertiesId")
+		result.PropertiesName = ptrString.Draw(t, "PropertiesName")
+		result.Type = ptrString.Draw(t, "Type")
+		result.Version = ptrString.Draw(t, "Version")
+		return result
+	})
 
 	return serviceContentType_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForServiceContentType_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServiceContentType_STATUS(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["PropertiesId"] = gen.PtrOf(gen.AlphaString())
-	gens["PropertiesName"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-	gens["Version"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_ServiceContentType_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ServiceContentType_Spec can be assigned to storage and back losslessly
 func Test_ServiceContentType_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -412,44 +346,34 @@ func Test_ServiceContentType_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ServiceContentType_Spec to ServiceContentType_Spec via AssignProperties_To_ServiceContentType_Spec & AssignProperties_From_ServiceContentType_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForServiceContentType_Spec, ServiceContentType_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ServiceContentType_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForServiceContentType_Spec tests if a specific instance of ServiceContentType_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForServiceContentType_Spec(subject ServiceContentType_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ServiceContentType_Spec
+		err := copied.AssignProperties_To_ServiceContentType_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ServiceContentType_Spec
-	err := copied.AssignProperties_To_ServiceContentType_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ServiceContentType_Spec
+		err = actual.AssignProperties_From_ServiceContentType_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ServiceContentType_Spec
-	err = actual.AssignProperties_From_ServiceContentType_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ServiceContentType_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -459,29 +383,23 @@ func Test_ServiceContentType_Spec_WhenSerializedToJson_DeserializesAsEqual(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServiceContentType_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServiceContentType_Spec, ServiceContentType_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServiceContentType_Spec)
 }
 
 // RunJSONSerializationTestForServiceContentType_Spec runs a test to see if a specific instance of ServiceContentType_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForServiceContentType_Spec(subject ServiceContentType_Spec) string {
+func RunJSONSerializationTestForServiceContentType_Spec(t *rapid.T) {
+	subject := ServiceContentType_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServiceContentType_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -490,48 +408,34 @@ func RunJSONSerializationTestForServiceContentType_Spec(subject ServiceContentTy
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServiceContentType_Spec instances for property testing - lazily instantiated by
 // ServiceContentType_SpecGenerator()
-var serviceContentType_SpecGenerator gopter.Gen
+var serviceContentType_SpecGenerator *rapid.Generator[ServiceContentType_Spec]
 
 // ServiceContentType_SpecGenerator returns a generator of ServiceContentType_Spec instances for property testing.
-// We first initialize serviceContentType_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServiceContentType_SpecGenerator() gopter.Gen {
+func ServiceContentType_SpecGenerator() *rapid.Generator[ServiceContentType_Spec] {
 	if serviceContentType_SpecGenerator != nil {
 		return serviceContentType_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceContentType_Spec(generators)
-	serviceContentType_SpecGenerator = gen.Struct(reflect.TypeOf(ServiceContentType_Spec{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	azureName := rapid.String()
+	operatorSpec := rapid.Ptr(ServiceContentTypeOperatorSpecGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServiceContentType_Spec(generators)
-	AddRelatedPropertyGeneratorsForServiceContentType_Spec(generators)
-	serviceContentType_SpecGenerator = gen.Struct(reflect.TypeOf(ServiceContentType_Spec{}), generators)
+	serviceContentType_SpecGenerator = rapid.Custom(func(t *rapid.T) ServiceContentType_Spec {
+		var result ServiceContentType_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.Description = ptrString.Draw(t, "Description")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.Version = ptrString.Draw(t, "Version")
+		return result
+	})
 
 	return serviceContentType_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServiceContentType_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServiceContentType_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Version"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForServiceContentType_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServiceContentType_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(ServiceContentTypeOperatorSpecGenerator())
 }

@@ -62,7 +62,7 @@ func ParameterGroupProperties_STATUSGenerator() *rapid.Generator[ParameterGroupP
 	description := rapid.Ptr(rapid.String(), true)
 	parameters := rapid.SliceOf(ParameterProperties_STATUSGenerator())
 	postgreSqlVersion := rapid.Ptr(rapid.SampledFrom([]PostgreSqlVersion_STATUS{PostgreSqlVersion_STATUS_17, PostgreSqlVersion_STATUS_18}), true)
-	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_InProgress, ProvisioningState_STATUS_Provisioning, ProvisioningState_STATUS_Succeeded}), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_InProgress, ProvisioningState_STATUS_Provisioning, ProvisioningState_STATUS_Succeeded, ProvisioningState_STATUS_Updating}), true)
 
 	parameterGroupProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) ParameterGroupProperties_STATUS {
 		var result ParameterGroupProperties_STATUS

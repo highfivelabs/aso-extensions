@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/app/v20260302preview/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_CircuitBreakerPolicy_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of CircuitBreakerPolicy can be assigned to storage and back losslessly
 func Test_CircuitBreakerPolicy_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,44 +22,34 @@ func Test_CircuitBreakerPolicy_WhenPropertiesConverted_RoundTripsWithoutLoss(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from CircuitBreakerPolicy to CircuitBreakerPolicy via AssignProperties_To_CircuitBreakerPolicy & AssignProperties_From_CircuitBreakerPolicy returns original",
-		prop.ForAll(RunPropertyAssignmentTestForCircuitBreakerPolicy, CircuitBreakerPolicyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := CircuitBreakerPolicyGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForCircuitBreakerPolicy tests if a specific instance of CircuitBreakerPolicy can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForCircuitBreakerPolicy(subject CircuitBreakerPolicy) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.CircuitBreakerPolicy
+		err := copied.AssignProperties_To_CircuitBreakerPolicy(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.CircuitBreakerPolicy
-	err := copied.AssignProperties_To_CircuitBreakerPolicy(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual CircuitBreakerPolicy
+		err = actual.AssignProperties_From_CircuitBreakerPolicy(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual CircuitBreakerPolicy
-	err = actual.AssignProperties_From_CircuitBreakerPolicy(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_CircuitBreakerPolicy_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -72,29 +59,23 @@ func Test_CircuitBreakerPolicy_WhenSerializedToJson_DeserializesAsEqual(t *testi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of CircuitBreakerPolicy via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForCircuitBreakerPolicy, CircuitBreakerPolicyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForCircuitBreakerPolicy)
 }
 
 // RunJSONSerializationTestForCircuitBreakerPolicy runs a test to see if a specific instance of CircuitBreakerPolicy round trips to JSON and back losslessly
-func RunJSONSerializationTestForCircuitBreakerPolicy(subject CircuitBreakerPolicy) string {
+func RunJSONSerializationTestForCircuitBreakerPolicy(t *rapid.T) {
+	subject := CircuitBreakerPolicyGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual CircuitBreakerPolicy
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -103,36 +84,34 @@ func RunJSONSerializationTestForCircuitBreakerPolicy(subject CircuitBreakerPolic
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of CircuitBreakerPolicy instances for property testing - lazily instantiated by
 // CircuitBreakerPolicyGenerator()
-var circuitBreakerPolicyGenerator gopter.Gen
+var circuitBreakerPolicyGenerator *rapid.Generator[CircuitBreakerPolicy]
 
 // CircuitBreakerPolicyGenerator returns a generator of CircuitBreakerPolicy instances for property testing.
-func CircuitBreakerPolicyGenerator() gopter.Gen {
+func CircuitBreakerPolicyGenerator() *rapid.Generator[CircuitBreakerPolicy] {
 	if circuitBreakerPolicyGenerator != nil {
 		return circuitBreakerPolicyGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForCircuitBreakerPolicy(generators)
-	circuitBreakerPolicyGenerator = gen.Struct(reflect.TypeOf(CircuitBreakerPolicy{}), generators)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+
+	circuitBreakerPolicyGenerator = rapid.Custom(func(t *rapid.T) CircuitBreakerPolicy {
+		var result CircuitBreakerPolicy
+		result.ConsecutiveErrors = ptrInt.Draw(t, "ConsecutiveErrors")
+		result.IntervalInSeconds = ptrInt.Draw(t, "IntervalInSeconds")
+		result.MaxEjectionPercent = ptrInt.Draw(t, "MaxEjectionPercent")
+		return result
+	})
 
 	return circuitBreakerPolicyGenerator
 }
 
-// AddIndependentPropertyGeneratorsForCircuitBreakerPolicy is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForCircuitBreakerPolicy(gens map[string]gopter.Gen) {
-	gens["ConsecutiveErrors"] = gen.PtrOf(gen.Int())
-	gens["IntervalInSeconds"] = gen.PtrOf(gen.Int())
-	gens["MaxEjectionPercent"] = gen.PtrOf(gen.Int())
-}
-
+// Test_CircuitBreakerPolicy_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of CircuitBreakerPolicy_STATUS can be assigned to storage and back losslessly
 func Test_CircuitBreakerPolicy_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -140,44 +119,34 @@ func Test_CircuitBreakerPolicy_STATUS_WhenPropertiesConverted_RoundTripsWithoutL
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from CircuitBreakerPolicy_STATUS to CircuitBreakerPolicy_STATUS via AssignProperties_To_CircuitBreakerPolicy_STATUS & AssignProperties_From_CircuitBreakerPolicy_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForCircuitBreakerPolicy_STATUS, CircuitBreakerPolicy_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := CircuitBreakerPolicy_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForCircuitBreakerPolicy_STATUS tests if a specific instance of CircuitBreakerPolicy_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForCircuitBreakerPolicy_STATUS(subject CircuitBreakerPolicy_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.CircuitBreakerPolicy_STATUS
+		err := copied.AssignProperties_To_CircuitBreakerPolicy_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.CircuitBreakerPolicy_STATUS
-	err := copied.AssignProperties_To_CircuitBreakerPolicy_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual CircuitBreakerPolicy_STATUS
+		err = actual.AssignProperties_From_CircuitBreakerPolicy_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual CircuitBreakerPolicy_STATUS
-	err = actual.AssignProperties_From_CircuitBreakerPolicy_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_CircuitBreakerPolicy_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -187,29 +156,23 @@ func Test_CircuitBreakerPolicy_STATUS_WhenSerializedToJson_DeserializesAsEqual(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of CircuitBreakerPolicy_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForCircuitBreakerPolicy_STATUS, CircuitBreakerPolicy_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForCircuitBreakerPolicy_STATUS)
 }
 
 // RunJSONSerializationTestForCircuitBreakerPolicy_STATUS runs a test to see if a specific instance of CircuitBreakerPolicy_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForCircuitBreakerPolicy_STATUS(subject CircuitBreakerPolicy_STATUS) string {
+func RunJSONSerializationTestForCircuitBreakerPolicy_STATUS(t *rapid.T) {
+	subject := CircuitBreakerPolicy_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual CircuitBreakerPolicy_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -218,36 +181,34 @@ func RunJSONSerializationTestForCircuitBreakerPolicy_STATUS(subject CircuitBreak
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of CircuitBreakerPolicy_STATUS instances for property testing - lazily instantiated by
 // CircuitBreakerPolicy_STATUSGenerator()
-var circuitBreakerPolicy_STATUSGenerator gopter.Gen
+var circuitBreakerPolicy_STATUSGenerator *rapid.Generator[CircuitBreakerPolicy_STATUS]
 
 // CircuitBreakerPolicy_STATUSGenerator returns a generator of CircuitBreakerPolicy_STATUS instances for property testing.
-func CircuitBreakerPolicy_STATUSGenerator() gopter.Gen {
+func CircuitBreakerPolicy_STATUSGenerator() *rapid.Generator[CircuitBreakerPolicy_STATUS] {
 	if circuitBreakerPolicy_STATUSGenerator != nil {
 		return circuitBreakerPolicy_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForCircuitBreakerPolicy_STATUS(generators)
-	circuitBreakerPolicy_STATUSGenerator = gen.Struct(reflect.TypeOf(CircuitBreakerPolicy_STATUS{}), generators)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+
+	circuitBreakerPolicy_STATUSGenerator = rapid.Custom(func(t *rapid.T) CircuitBreakerPolicy_STATUS {
+		var result CircuitBreakerPolicy_STATUS
+		result.ConsecutiveErrors = ptrInt.Draw(t, "ConsecutiveErrors")
+		result.IntervalInSeconds = ptrInt.Draw(t, "IntervalInSeconds")
+		result.MaxEjectionPercent = ptrInt.Draw(t, "MaxEjectionPercent")
+		return result
+	})
 
 	return circuitBreakerPolicy_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForCircuitBreakerPolicy_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForCircuitBreakerPolicy_STATUS(gens map[string]gopter.Gen) {
-	gens["ConsecutiveErrors"] = gen.PtrOf(gen.Int())
-	gens["IntervalInSeconds"] = gen.PtrOf(gen.Int())
-	gens["MaxEjectionPercent"] = gen.PtrOf(gen.Int())
-}
-
+// Test_ContainerAppsResiliencyPolicy_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of ContainerAppsResiliencyPolicy round trips to the hub storage version and back losslessly
 func Test_ContainerAppsResiliencyPolicy_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -255,47 +216,37 @@ func Test_ContainerAppsResiliencyPolicy_WhenConvertedToHub_RoundTripsWithoutLoss
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ContainerAppsResiliencyPolicy to hub returns original",
-		prop.ForAll(RunResourceConversionTestForContainerAppsResiliencyPolicy, ContainerAppsResiliencyPolicyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ContainerAppsResiliencyPolicyGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.ContainerAppsResiliencyPolicy
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual ContainerAppsResiliencyPolicy
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForContainerAppsResiliencyPolicy tests if a specific instance of ContainerAppsResiliencyPolicy round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForContainerAppsResiliencyPolicy(subject ContainerAppsResiliencyPolicy) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.ContainerAppsResiliencyPolicy
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual ContainerAppsResiliencyPolicy
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_ContainerAppsResiliencyPolicy_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ContainerAppsResiliencyPolicy can be assigned to storage and back losslessly
 func Test_ContainerAppsResiliencyPolicy_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -303,44 +254,34 @@ func Test_ContainerAppsResiliencyPolicy_WhenPropertiesConverted_RoundTripsWithou
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ContainerAppsResiliencyPolicy to ContainerAppsResiliencyPolicy via AssignProperties_To_ContainerAppsResiliencyPolicy & AssignProperties_From_ContainerAppsResiliencyPolicy returns original",
-		prop.ForAll(RunPropertyAssignmentTestForContainerAppsResiliencyPolicy, ContainerAppsResiliencyPolicyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ContainerAppsResiliencyPolicyGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForContainerAppsResiliencyPolicy tests if a specific instance of ContainerAppsResiliencyPolicy can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForContainerAppsResiliencyPolicy(subject ContainerAppsResiliencyPolicy) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ContainerAppsResiliencyPolicy
+		err := copied.AssignProperties_To_ContainerAppsResiliencyPolicy(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ContainerAppsResiliencyPolicy
-	err := copied.AssignProperties_To_ContainerAppsResiliencyPolicy(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ContainerAppsResiliencyPolicy
+		err = actual.AssignProperties_From_ContainerAppsResiliencyPolicy(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ContainerAppsResiliencyPolicy
-	err = actual.AssignProperties_From_ContainerAppsResiliencyPolicy(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ContainerAppsResiliencyPolicy_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -350,29 +291,23 @@ func Test_ContainerAppsResiliencyPolicy_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ContainerAppsResiliencyPolicy via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForContainerAppsResiliencyPolicy, ContainerAppsResiliencyPolicyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForContainerAppsResiliencyPolicy)
 }
 
 // RunJSONSerializationTestForContainerAppsResiliencyPolicy runs a test to see if a specific instance of ContainerAppsResiliencyPolicy round trips to JSON and back losslessly
-func RunJSONSerializationTestForContainerAppsResiliencyPolicy(subject ContainerAppsResiliencyPolicy) string {
+func RunJSONSerializationTestForContainerAppsResiliencyPolicy(t *rapid.T) {
+	subject := ContainerAppsResiliencyPolicyGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ContainerAppsResiliencyPolicy
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -381,35 +316,34 @@ func RunJSONSerializationTestForContainerAppsResiliencyPolicy(subject ContainerA
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ContainerAppsResiliencyPolicy instances for property testing - lazily instantiated by
 // ContainerAppsResiliencyPolicyGenerator()
-var containerAppsResiliencyPolicyGenerator gopter.Gen
+var containerAppsResiliencyPolicyGenerator *rapid.Generator[ContainerAppsResiliencyPolicy]
 
 // ContainerAppsResiliencyPolicyGenerator returns a generator of ContainerAppsResiliencyPolicy instances for property testing.
-func ContainerAppsResiliencyPolicyGenerator() gopter.Gen {
+func ContainerAppsResiliencyPolicyGenerator() *rapid.Generator[ContainerAppsResiliencyPolicy] {
 	if containerAppsResiliencyPolicyGenerator != nil {
 		return containerAppsResiliencyPolicyGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForContainerAppsResiliencyPolicy(generators)
-	containerAppsResiliencyPolicyGenerator = gen.Struct(reflect.TypeOf(ContainerAppsResiliencyPolicy{}), generators)
+	spec := ContainerAppsResiliencyPolicy_SpecGenerator()
+	status := ContainerAppsResiliencyPolicy_STATUSGenerator()
+
+	containerAppsResiliencyPolicyGenerator = rapid.Custom(func(t *rapid.T) ContainerAppsResiliencyPolicy {
+		var result ContainerAppsResiliencyPolicy
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return containerAppsResiliencyPolicyGenerator
 }
 
-// AddRelatedPropertyGeneratorsForContainerAppsResiliencyPolicy is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForContainerAppsResiliencyPolicy(gens map[string]gopter.Gen) {
-	gens["Spec"] = ContainerAppsResiliencyPolicy_SpecGenerator()
-	gens["Status"] = ContainerAppsResiliencyPolicy_STATUSGenerator()
-}
-
+// Test_ContainerAppsResiliencyPolicyOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ContainerAppsResiliencyPolicyOperatorSpec can be assigned to storage and back losslessly
 func Test_ContainerAppsResiliencyPolicyOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -417,44 +351,34 @@ func Test_ContainerAppsResiliencyPolicyOperatorSpec_WhenPropertiesConverted_Roun
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ContainerAppsResiliencyPolicyOperatorSpec to ContainerAppsResiliencyPolicyOperatorSpec via AssignProperties_To_ContainerAppsResiliencyPolicyOperatorSpec & AssignProperties_From_ContainerAppsResiliencyPolicyOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForContainerAppsResiliencyPolicyOperatorSpec, ContainerAppsResiliencyPolicyOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ContainerAppsResiliencyPolicyOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForContainerAppsResiliencyPolicyOperatorSpec tests if a specific instance of ContainerAppsResiliencyPolicyOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForContainerAppsResiliencyPolicyOperatorSpec(subject ContainerAppsResiliencyPolicyOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ContainerAppsResiliencyPolicyOperatorSpec
+		err := copied.AssignProperties_To_ContainerAppsResiliencyPolicyOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ContainerAppsResiliencyPolicyOperatorSpec
-	err := copied.AssignProperties_To_ContainerAppsResiliencyPolicyOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ContainerAppsResiliencyPolicyOperatorSpec
+		err = actual.AssignProperties_From_ContainerAppsResiliencyPolicyOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ContainerAppsResiliencyPolicyOperatorSpec
-	err = actual.AssignProperties_From_ContainerAppsResiliencyPolicyOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ContainerAppsResiliencyPolicyOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -464,29 +388,23 @@ func Test_ContainerAppsResiliencyPolicyOperatorSpec_WhenSerializedToJson_Deseria
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ContainerAppsResiliencyPolicyOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForContainerAppsResiliencyPolicyOperatorSpec, ContainerAppsResiliencyPolicyOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForContainerAppsResiliencyPolicyOperatorSpec)
 }
 
 // RunJSONSerializationTestForContainerAppsResiliencyPolicyOperatorSpec runs a test to see if a specific instance of ContainerAppsResiliencyPolicyOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForContainerAppsResiliencyPolicyOperatorSpec(subject ContainerAppsResiliencyPolicyOperatorSpec) string {
+func RunJSONSerializationTestForContainerAppsResiliencyPolicyOperatorSpec(t *rapid.T) {
+	subject := ContainerAppsResiliencyPolicyOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ContainerAppsResiliencyPolicyOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -495,28 +413,26 @@ func RunJSONSerializationTestForContainerAppsResiliencyPolicyOperatorSpec(subjec
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ContainerAppsResiliencyPolicyOperatorSpec instances for property testing - lazily instantiated by
 // ContainerAppsResiliencyPolicyOperatorSpecGenerator()
-var containerAppsResiliencyPolicyOperatorSpecGenerator gopter.Gen
+var containerAppsResiliencyPolicyOperatorSpecGenerator *rapid.Generator[ContainerAppsResiliencyPolicyOperatorSpec]
 
 // ContainerAppsResiliencyPolicyOperatorSpecGenerator returns a generator of ContainerAppsResiliencyPolicyOperatorSpec instances for property testing.
-func ContainerAppsResiliencyPolicyOperatorSpecGenerator() gopter.Gen {
+func ContainerAppsResiliencyPolicyOperatorSpecGenerator() *rapid.Generator[ContainerAppsResiliencyPolicyOperatorSpec] {
 	if containerAppsResiliencyPolicyOperatorSpecGenerator != nil {
 		return containerAppsResiliencyPolicyOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	containerAppsResiliencyPolicyOperatorSpecGenerator = gen.Struct(reflect.TypeOf(ContainerAppsResiliencyPolicyOperatorSpec{}), generators)
+	containerAppsResiliencyPolicyOperatorSpecGenerator = rapid.Just(ContainerAppsResiliencyPolicyOperatorSpec{})
 
 	return containerAppsResiliencyPolicyOperatorSpecGenerator
 }
 
+// Test_ContainerAppsResiliencyPolicy_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ContainerAppsResiliencyPolicy_STATUS can be assigned to storage and back losslessly
 func Test_ContainerAppsResiliencyPolicy_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -524,44 +440,34 @@ func Test_ContainerAppsResiliencyPolicy_STATUS_WhenPropertiesConverted_RoundTrip
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ContainerAppsResiliencyPolicy_STATUS to ContainerAppsResiliencyPolicy_STATUS via AssignProperties_To_ContainerAppsResiliencyPolicy_STATUS & AssignProperties_From_ContainerAppsResiliencyPolicy_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForContainerAppsResiliencyPolicy_STATUS, ContainerAppsResiliencyPolicy_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ContainerAppsResiliencyPolicy_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForContainerAppsResiliencyPolicy_STATUS tests if a specific instance of ContainerAppsResiliencyPolicy_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForContainerAppsResiliencyPolicy_STATUS(subject ContainerAppsResiliencyPolicy_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ContainerAppsResiliencyPolicy_STATUS
+		err := copied.AssignProperties_To_ContainerAppsResiliencyPolicy_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ContainerAppsResiliencyPolicy_STATUS
-	err := copied.AssignProperties_To_ContainerAppsResiliencyPolicy_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ContainerAppsResiliencyPolicy_STATUS
+		err = actual.AssignProperties_From_ContainerAppsResiliencyPolicy_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ContainerAppsResiliencyPolicy_STATUS
-	err = actual.AssignProperties_From_ContainerAppsResiliencyPolicy_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ContainerAppsResiliencyPolicy_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -571,29 +477,23 @@ func Test_ContainerAppsResiliencyPolicy_STATUS_WhenSerializedToJson_Deserializes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ContainerAppsResiliencyPolicy_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForContainerAppsResiliencyPolicy_STATUS, ContainerAppsResiliencyPolicy_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForContainerAppsResiliencyPolicy_STATUS)
 }
 
 // RunJSONSerializationTestForContainerAppsResiliencyPolicy_STATUS runs a test to see if a specific instance of ContainerAppsResiliencyPolicy_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForContainerAppsResiliencyPolicy_STATUS(subject ContainerAppsResiliencyPolicy_STATUS) string {
+func RunJSONSerializationTestForContainerAppsResiliencyPolicy_STATUS(t *rapid.T) {
+	subject := ContainerAppsResiliencyPolicy_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ContainerAppsResiliencyPolicy_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -602,56 +502,48 @@ func RunJSONSerializationTestForContainerAppsResiliencyPolicy_STATUS(subject Con
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ContainerAppsResiliencyPolicy_STATUS instances for property testing - lazily instantiated by
 // ContainerAppsResiliencyPolicy_STATUSGenerator()
-var containerAppsResiliencyPolicy_STATUSGenerator gopter.Gen
+var containerAppsResiliencyPolicy_STATUSGenerator *rapid.Generator[ContainerAppsResiliencyPolicy_STATUS]
 
 // ContainerAppsResiliencyPolicy_STATUSGenerator returns a generator of ContainerAppsResiliencyPolicy_STATUS instances for property testing.
-// We first initialize containerAppsResiliencyPolicy_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ContainerAppsResiliencyPolicy_STATUSGenerator() gopter.Gen {
+func ContainerAppsResiliencyPolicy_STATUSGenerator() *rapid.Generator[ContainerAppsResiliencyPolicy_STATUS] {
 	if containerAppsResiliencyPolicy_STATUSGenerator != nil {
 		return containerAppsResiliencyPolicy_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForContainerAppsResiliencyPolicy_STATUS(generators)
-	containerAppsResiliencyPolicy_STATUSGenerator = gen.Struct(reflect.TypeOf(ContainerAppsResiliencyPolicy_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	circuitBreakerPolicy := rapid.Ptr(CircuitBreakerPolicy_STATUSGenerator(), true)
+	httpConnectionPool := rapid.Ptr(HttpConnectionPool_STATUSGenerator(), true)
+	httpRetryPolicy := rapid.Ptr(HttpRetryPolicy_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
+	tcpConnectionPool := rapid.Ptr(TcpConnectionPool_STATUSGenerator(), true)
+	tcpRetryPolicy := rapid.Ptr(TcpRetryPolicy_STATUSGenerator(), true)
+	timeoutPolicy := rapid.Ptr(TimeoutPolicy_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForContainerAppsResiliencyPolicy_STATUS(generators)
-	AddRelatedPropertyGeneratorsForContainerAppsResiliencyPolicy_STATUS(generators)
-	containerAppsResiliencyPolicy_STATUSGenerator = gen.Struct(reflect.TypeOf(ContainerAppsResiliencyPolicy_STATUS{}), generators)
+	containerAppsResiliencyPolicy_STATUSGenerator = rapid.Custom(func(t *rapid.T) ContainerAppsResiliencyPolicy_STATUS {
+		var result ContainerAppsResiliencyPolicy_STATUS
+		result.CircuitBreakerPolicy = circuitBreakerPolicy.Draw(t, "CircuitBreakerPolicy")
+		result.HttpConnectionPool = httpConnectionPool.Draw(t, "HttpConnectionPool")
+		result.HttpRetryPolicy = httpRetryPolicy.Draw(t, "HttpRetryPolicy")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.TcpConnectionPool = tcpConnectionPool.Draw(t, "TcpConnectionPool")
+		result.TcpRetryPolicy = tcpRetryPolicy.Draw(t, "TcpRetryPolicy")
+		result.TimeoutPolicy = timeoutPolicy.Draw(t, "TimeoutPolicy")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return containerAppsResiliencyPolicy_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForContainerAppsResiliencyPolicy_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForContainerAppsResiliencyPolicy_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForContainerAppsResiliencyPolicy_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForContainerAppsResiliencyPolicy_STATUS(gens map[string]gopter.Gen) {
-	gens["CircuitBreakerPolicy"] = gen.PtrOf(CircuitBreakerPolicy_STATUSGenerator())
-	gens["HttpConnectionPool"] = gen.PtrOf(HttpConnectionPool_STATUSGenerator())
-	gens["HttpRetryPolicy"] = gen.PtrOf(HttpRetryPolicy_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
-	gens["TcpConnectionPool"] = gen.PtrOf(TcpConnectionPool_STATUSGenerator())
-	gens["TcpRetryPolicy"] = gen.PtrOf(TcpRetryPolicy_STATUSGenerator())
-	gens["TimeoutPolicy"] = gen.PtrOf(TimeoutPolicy_STATUSGenerator())
-}
-
+// Test_ContainerAppsResiliencyPolicy_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ContainerAppsResiliencyPolicy_Spec can be assigned to storage and back losslessly
 func Test_ContainerAppsResiliencyPolicy_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -659,44 +551,34 @@ func Test_ContainerAppsResiliencyPolicy_Spec_WhenPropertiesConverted_RoundTripsW
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ContainerAppsResiliencyPolicy_Spec to ContainerAppsResiliencyPolicy_Spec via AssignProperties_To_ContainerAppsResiliencyPolicy_Spec & AssignProperties_From_ContainerAppsResiliencyPolicy_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForContainerAppsResiliencyPolicy_Spec, ContainerAppsResiliencyPolicy_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ContainerAppsResiliencyPolicy_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForContainerAppsResiliencyPolicy_Spec tests if a specific instance of ContainerAppsResiliencyPolicy_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForContainerAppsResiliencyPolicy_Spec(subject ContainerAppsResiliencyPolicy_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ContainerAppsResiliencyPolicy_Spec
+		err := copied.AssignProperties_To_ContainerAppsResiliencyPolicy_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ContainerAppsResiliencyPolicy_Spec
-	err := copied.AssignProperties_To_ContainerAppsResiliencyPolicy_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ContainerAppsResiliencyPolicy_Spec
+		err = actual.AssignProperties_From_ContainerAppsResiliencyPolicy_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ContainerAppsResiliencyPolicy_Spec
-	err = actual.AssignProperties_From_ContainerAppsResiliencyPolicy_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ContainerAppsResiliencyPolicy_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -706,29 +588,23 @@ func Test_ContainerAppsResiliencyPolicy_Spec_WhenSerializedToJson_DeserializesAs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ContainerAppsResiliencyPolicy_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForContainerAppsResiliencyPolicy_Spec, ContainerAppsResiliencyPolicy_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForContainerAppsResiliencyPolicy_Spec)
 }
 
 // RunJSONSerializationTestForContainerAppsResiliencyPolicy_Spec runs a test to see if a specific instance of ContainerAppsResiliencyPolicy_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForContainerAppsResiliencyPolicy_Spec(subject ContainerAppsResiliencyPolicy_Spec) string {
+func RunJSONSerializationTestForContainerAppsResiliencyPolicy_Spec(t *rapid.T) {
+	subject := ContainerAppsResiliencyPolicy_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ContainerAppsResiliencyPolicy_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -737,54 +613,46 @@ func RunJSONSerializationTestForContainerAppsResiliencyPolicy_Spec(subject Conta
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ContainerAppsResiliencyPolicy_Spec instances for property testing - lazily instantiated by
 // ContainerAppsResiliencyPolicy_SpecGenerator()
-var containerAppsResiliencyPolicy_SpecGenerator gopter.Gen
+var containerAppsResiliencyPolicy_SpecGenerator *rapid.Generator[ContainerAppsResiliencyPolicy_Spec]
 
 // ContainerAppsResiliencyPolicy_SpecGenerator returns a generator of ContainerAppsResiliencyPolicy_Spec instances for property testing.
-// We first initialize containerAppsResiliencyPolicy_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ContainerAppsResiliencyPolicy_SpecGenerator() gopter.Gen {
+func ContainerAppsResiliencyPolicy_SpecGenerator() *rapid.Generator[ContainerAppsResiliencyPolicy_Spec] {
 	if containerAppsResiliencyPolicy_SpecGenerator != nil {
 		return containerAppsResiliencyPolicy_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForContainerAppsResiliencyPolicy_Spec(generators)
-	containerAppsResiliencyPolicy_SpecGenerator = gen.Struct(reflect.TypeOf(ContainerAppsResiliencyPolicy_Spec{}), generators)
+	azureName := rapid.String()
+	circuitBreakerPolicy := rapid.Ptr(CircuitBreakerPolicyGenerator(), true)
+	httpConnectionPool := rapid.Ptr(HttpConnectionPoolGenerator(), true)
+	httpRetryPolicy := rapid.Ptr(HttpRetryPolicyGenerator(), true)
+	operatorSpec := rapid.Ptr(ContainerAppsResiliencyPolicyOperatorSpecGenerator(), true)
+	tcpConnectionPool := rapid.Ptr(TcpConnectionPoolGenerator(), true)
+	tcpRetryPolicy := rapid.Ptr(TcpRetryPolicyGenerator(), true)
+	timeoutPolicy := rapid.Ptr(TimeoutPolicyGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForContainerAppsResiliencyPolicy_Spec(generators)
-	AddRelatedPropertyGeneratorsForContainerAppsResiliencyPolicy_Spec(generators)
-	containerAppsResiliencyPolicy_SpecGenerator = gen.Struct(reflect.TypeOf(ContainerAppsResiliencyPolicy_Spec{}), generators)
+	containerAppsResiliencyPolicy_SpecGenerator = rapid.Custom(func(t *rapid.T) ContainerAppsResiliencyPolicy_Spec {
+		var result ContainerAppsResiliencyPolicy_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.CircuitBreakerPolicy = circuitBreakerPolicy.Draw(t, "CircuitBreakerPolicy")
+		result.HttpConnectionPool = httpConnectionPool.Draw(t, "HttpConnectionPool")
+		result.HttpRetryPolicy = httpRetryPolicy.Draw(t, "HttpRetryPolicy")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.TcpConnectionPool = tcpConnectionPool.Draw(t, "TcpConnectionPool")
+		result.TcpRetryPolicy = tcpRetryPolicy.Draw(t, "TcpRetryPolicy")
+		result.TimeoutPolicy = timeoutPolicy.Draw(t, "TimeoutPolicy")
+		return result
+	})
 
 	return containerAppsResiliencyPolicy_SpecGenerator
 }
 
-// AddIndependentPropertyGeneratorsForContainerAppsResiliencyPolicy_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForContainerAppsResiliencyPolicy_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForContainerAppsResiliencyPolicy_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForContainerAppsResiliencyPolicy_Spec(gens map[string]gopter.Gen) {
-	gens["CircuitBreakerPolicy"] = gen.PtrOf(CircuitBreakerPolicyGenerator())
-	gens["HttpConnectionPool"] = gen.PtrOf(HttpConnectionPoolGenerator())
-	gens["HttpRetryPolicy"] = gen.PtrOf(HttpRetryPolicyGenerator())
-	gens["OperatorSpec"] = gen.PtrOf(ContainerAppsResiliencyPolicyOperatorSpecGenerator())
-	gens["TcpConnectionPool"] = gen.PtrOf(TcpConnectionPoolGenerator())
-	gens["TcpRetryPolicy"] = gen.PtrOf(TcpRetryPolicyGenerator())
-	gens["TimeoutPolicy"] = gen.PtrOf(TimeoutPolicyGenerator())
-}
-
+// Test_HeaderMatch_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of HeaderMatch can be assigned to storage and back losslessly
 func Test_HeaderMatch_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -792,44 +660,34 @@ func Test_HeaderMatch_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from HeaderMatch to HeaderMatch via AssignProperties_To_HeaderMatch & AssignProperties_From_HeaderMatch returns original",
-		prop.ForAll(RunPropertyAssignmentTestForHeaderMatch, HeaderMatchGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := HeaderMatchGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForHeaderMatch tests if a specific instance of HeaderMatch can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForHeaderMatch(subject HeaderMatch) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.HeaderMatch
+		err := copied.AssignProperties_To_HeaderMatch(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.HeaderMatch
-	err := copied.AssignProperties_To_HeaderMatch(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual HeaderMatch
+		err = actual.AssignProperties_From_HeaderMatch(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual HeaderMatch
-	err = actual.AssignProperties_From_HeaderMatch(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_HeaderMatch_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -839,29 +697,23 @@ func Test_HeaderMatch_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of HeaderMatch via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForHeaderMatch, HeaderMatchGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForHeaderMatch)
 }
 
 // RunJSONSerializationTestForHeaderMatch runs a test to see if a specific instance of HeaderMatch round trips to JSON and back losslessly
-func RunJSONSerializationTestForHeaderMatch(subject HeaderMatch) string {
+func RunJSONSerializationTestForHeaderMatch(t *rapid.T) {
+	subject := HeaderMatchGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual HeaderMatch
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -870,37 +722,35 @@ func RunJSONSerializationTestForHeaderMatch(subject HeaderMatch) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of HeaderMatch instances for property testing - lazily instantiated by HeaderMatchGenerator()
-var headerMatchGenerator gopter.Gen
+var headerMatchGenerator *rapid.Generator[HeaderMatch]
 
 // HeaderMatchGenerator returns a generator of HeaderMatch instances for property testing.
-func HeaderMatchGenerator() gopter.Gen {
+func HeaderMatchGenerator() *rapid.Generator[HeaderMatch] {
 	if headerMatchGenerator != nil {
 		return headerMatchGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHeaderMatch(generators)
-	headerMatchGenerator = gen.Struct(reflect.TypeOf(HeaderMatch{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	headerMatchGenerator = rapid.Custom(func(t *rapid.T) HeaderMatch {
+		var result HeaderMatch
+		result.ExactMatch = ptrString.Draw(t, "ExactMatch")
+		result.Header = ptrString.Draw(t, "Header")
+		result.PrefixMatch = ptrString.Draw(t, "PrefixMatch")
+		result.RegexMatch = ptrString.Draw(t, "RegexMatch")
+		result.SuffixMatch = ptrString.Draw(t, "SuffixMatch")
+		return result
+	})
 
 	return headerMatchGenerator
 }
 
-// AddIndependentPropertyGeneratorsForHeaderMatch is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForHeaderMatch(gens map[string]gopter.Gen) {
-	gens["ExactMatch"] = gen.PtrOf(gen.AlphaString())
-	gens["Header"] = gen.PtrOf(gen.AlphaString())
-	gens["PrefixMatch"] = gen.PtrOf(gen.AlphaString())
-	gens["RegexMatch"] = gen.PtrOf(gen.AlphaString())
-	gens["SuffixMatch"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_HeaderMatch_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of HeaderMatch_STATUS can be assigned to storage and back losslessly
 func Test_HeaderMatch_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -908,44 +758,34 @@ func Test_HeaderMatch_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from HeaderMatch_STATUS to HeaderMatch_STATUS via AssignProperties_To_HeaderMatch_STATUS & AssignProperties_From_HeaderMatch_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForHeaderMatch_STATUS, HeaderMatch_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := HeaderMatch_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForHeaderMatch_STATUS tests if a specific instance of HeaderMatch_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForHeaderMatch_STATUS(subject HeaderMatch_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.HeaderMatch_STATUS
+		err := copied.AssignProperties_To_HeaderMatch_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.HeaderMatch_STATUS
-	err := copied.AssignProperties_To_HeaderMatch_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual HeaderMatch_STATUS
+		err = actual.AssignProperties_From_HeaderMatch_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual HeaderMatch_STATUS
-	err = actual.AssignProperties_From_HeaderMatch_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_HeaderMatch_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -955,29 +795,23 @@ func Test_HeaderMatch_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of HeaderMatch_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForHeaderMatch_STATUS, HeaderMatch_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForHeaderMatch_STATUS)
 }
 
 // RunJSONSerializationTestForHeaderMatch_STATUS runs a test to see if a specific instance of HeaderMatch_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForHeaderMatch_STATUS(subject HeaderMatch_STATUS) string {
+func RunJSONSerializationTestForHeaderMatch_STATUS(t *rapid.T) {
+	subject := HeaderMatch_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual HeaderMatch_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -986,37 +820,35 @@ func RunJSONSerializationTestForHeaderMatch_STATUS(subject HeaderMatch_STATUS) s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of HeaderMatch_STATUS instances for property testing - lazily instantiated by HeaderMatch_STATUSGenerator()
-var headerMatch_STATUSGenerator gopter.Gen
+var headerMatch_STATUSGenerator *rapid.Generator[HeaderMatch_STATUS]
 
 // HeaderMatch_STATUSGenerator returns a generator of HeaderMatch_STATUS instances for property testing.
-func HeaderMatch_STATUSGenerator() gopter.Gen {
+func HeaderMatch_STATUSGenerator() *rapid.Generator[HeaderMatch_STATUS] {
 	if headerMatch_STATUSGenerator != nil {
 		return headerMatch_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHeaderMatch_STATUS(generators)
-	headerMatch_STATUSGenerator = gen.Struct(reflect.TypeOf(HeaderMatch_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	headerMatch_STATUSGenerator = rapid.Custom(func(t *rapid.T) HeaderMatch_STATUS {
+		var result HeaderMatch_STATUS
+		result.ExactMatch = ptrString.Draw(t, "ExactMatch")
+		result.Header = ptrString.Draw(t, "Header")
+		result.PrefixMatch = ptrString.Draw(t, "PrefixMatch")
+		result.RegexMatch = ptrString.Draw(t, "RegexMatch")
+		result.SuffixMatch = ptrString.Draw(t, "SuffixMatch")
+		return result
+	})
 
 	return headerMatch_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForHeaderMatch_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForHeaderMatch_STATUS(gens map[string]gopter.Gen) {
-	gens["ExactMatch"] = gen.PtrOf(gen.AlphaString())
-	gens["Header"] = gen.PtrOf(gen.AlphaString())
-	gens["PrefixMatch"] = gen.PtrOf(gen.AlphaString())
-	gens["RegexMatch"] = gen.PtrOf(gen.AlphaString())
-	gens["SuffixMatch"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_HttpConnectionPool_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of HttpConnectionPool can be assigned to storage and back losslessly
 func Test_HttpConnectionPool_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1024,44 +856,34 @@ func Test_HttpConnectionPool_WhenPropertiesConverted_RoundTripsWithoutLoss(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from HttpConnectionPool to HttpConnectionPool via AssignProperties_To_HttpConnectionPool & AssignProperties_From_HttpConnectionPool returns original",
-		prop.ForAll(RunPropertyAssignmentTestForHttpConnectionPool, HttpConnectionPoolGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := HttpConnectionPoolGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForHttpConnectionPool tests if a specific instance of HttpConnectionPool can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForHttpConnectionPool(subject HttpConnectionPool) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.HttpConnectionPool
+		err := copied.AssignProperties_To_HttpConnectionPool(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.HttpConnectionPool
-	err := copied.AssignProperties_To_HttpConnectionPool(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual HttpConnectionPool
+		err = actual.AssignProperties_From_HttpConnectionPool(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual HttpConnectionPool
-	err = actual.AssignProperties_From_HttpConnectionPool(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_HttpConnectionPool_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1071,29 +893,23 @@ func Test_HttpConnectionPool_WhenSerializedToJson_DeserializesAsEqual(t *testing
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of HttpConnectionPool via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForHttpConnectionPool, HttpConnectionPoolGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForHttpConnectionPool)
 }
 
 // RunJSONSerializationTestForHttpConnectionPool runs a test to see if a specific instance of HttpConnectionPool round trips to JSON and back losslessly
-func RunJSONSerializationTestForHttpConnectionPool(subject HttpConnectionPool) string {
+func RunJSONSerializationTestForHttpConnectionPool(t *rapid.T) {
+	subject := HttpConnectionPoolGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual HttpConnectionPool
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1102,34 +918,32 @@ func RunJSONSerializationTestForHttpConnectionPool(subject HttpConnectionPool) s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of HttpConnectionPool instances for property testing - lazily instantiated by HttpConnectionPoolGenerator()
-var httpConnectionPoolGenerator gopter.Gen
+var httpConnectionPoolGenerator *rapid.Generator[HttpConnectionPool]
 
 // HttpConnectionPoolGenerator returns a generator of HttpConnectionPool instances for property testing.
-func HttpConnectionPoolGenerator() gopter.Gen {
+func HttpConnectionPoolGenerator() *rapid.Generator[HttpConnectionPool] {
 	if httpConnectionPoolGenerator != nil {
 		return httpConnectionPoolGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHttpConnectionPool(generators)
-	httpConnectionPoolGenerator = gen.Struct(reflect.TypeOf(HttpConnectionPool{}), generators)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+
+	httpConnectionPoolGenerator = rapid.Custom(func(t *rapid.T) HttpConnectionPool {
+		var result HttpConnectionPool
+		result.Http1MaxPendingRequests = ptrInt.Draw(t, "Http1MaxPendingRequests")
+		result.Http2MaxRequests = ptrInt.Draw(t, "Http2MaxRequests")
+		return result
+	})
 
 	return httpConnectionPoolGenerator
 }
 
-// AddIndependentPropertyGeneratorsForHttpConnectionPool is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForHttpConnectionPool(gens map[string]gopter.Gen) {
-	gens["Http1MaxPendingRequests"] = gen.PtrOf(gen.Int())
-	gens["Http2MaxRequests"] = gen.PtrOf(gen.Int())
-}
-
+// Test_HttpConnectionPool_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of HttpConnectionPool_STATUS can be assigned to storage and back losslessly
 func Test_HttpConnectionPool_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1137,44 +951,34 @@ func Test_HttpConnectionPool_STATUS_WhenPropertiesConverted_RoundTripsWithoutLos
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from HttpConnectionPool_STATUS to HttpConnectionPool_STATUS via AssignProperties_To_HttpConnectionPool_STATUS & AssignProperties_From_HttpConnectionPool_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForHttpConnectionPool_STATUS, HttpConnectionPool_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := HttpConnectionPool_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForHttpConnectionPool_STATUS tests if a specific instance of HttpConnectionPool_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForHttpConnectionPool_STATUS(subject HttpConnectionPool_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.HttpConnectionPool_STATUS
+		err := copied.AssignProperties_To_HttpConnectionPool_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.HttpConnectionPool_STATUS
-	err := copied.AssignProperties_To_HttpConnectionPool_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual HttpConnectionPool_STATUS
+		err = actual.AssignProperties_From_HttpConnectionPool_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual HttpConnectionPool_STATUS
-	err = actual.AssignProperties_From_HttpConnectionPool_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_HttpConnectionPool_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1184,29 +988,23 @@ func Test_HttpConnectionPool_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of HttpConnectionPool_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForHttpConnectionPool_STATUS, HttpConnectionPool_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForHttpConnectionPool_STATUS)
 }
 
 // RunJSONSerializationTestForHttpConnectionPool_STATUS runs a test to see if a specific instance of HttpConnectionPool_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForHttpConnectionPool_STATUS(subject HttpConnectionPool_STATUS) string {
+func RunJSONSerializationTestForHttpConnectionPool_STATUS(t *rapid.T) {
+	subject := HttpConnectionPool_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual HttpConnectionPool_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1215,35 +1013,33 @@ func RunJSONSerializationTestForHttpConnectionPool_STATUS(subject HttpConnection
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of HttpConnectionPool_STATUS instances for property testing - lazily instantiated by
 // HttpConnectionPool_STATUSGenerator()
-var httpConnectionPool_STATUSGenerator gopter.Gen
+var httpConnectionPool_STATUSGenerator *rapid.Generator[HttpConnectionPool_STATUS]
 
 // HttpConnectionPool_STATUSGenerator returns a generator of HttpConnectionPool_STATUS instances for property testing.
-func HttpConnectionPool_STATUSGenerator() gopter.Gen {
+func HttpConnectionPool_STATUSGenerator() *rapid.Generator[HttpConnectionPool_STATUS] {
 	if httpConnectionPool_STATUSGenerator != nil {
 		return httpConnectionPool_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHttpConnectionPool_STATUS(generators)
-	httpConnectionPool_STATUSGenerator = gen.Struct(reflect.TypeOf(HttpConnectionPool_STATUS{}), generators)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+
+	httpConnectionPool_STATUSGenerator = rapid.Custom(func(t *rapid.T) HttpConnectionPool_STATUS {
+		var result HttpConnectionPool_STATUS
+		result.Http1MaxPendingRequests = ptrInt.Draw(t, "Http1MaxPendingRequests")
+		result.Http2MaxRequests = ptrInt.Draw(t, "Http2MaxRequests")
+		return result
+	})
 
 	return httpConnectionPool_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForHttpConnectionPool_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForHttpConnectionPool_STATUS(gens map[string]gopter.Gen) {
-	gens["Http1MaxPendingRequests"] = gen.PtrOf(gen.Int())
-	gens["Http2MaxRequests"] = gen.PtrOf(gen.Int())
-}
-
+// Test_HttpRetryPolicy_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of HttpRetryPolicy can be assigned to storage and back losslessly
 func Test_HttpRetryPolicy_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1251,44 +1047,34 @@ func Test_HttpRetryPolicy_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from HttpRetryPolicy to HttpRetryPolicy via AssignProperties_To_HttpRetryPolicy & AssignProperties_From_HttpRetryPolicy returns original",
-		prop.ForAll(RunPropertyAssignmentTestForHttpRetryPolicy, HttpRetryPolicyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := HttpRetryPolicyGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForHttpRetryPolicy tests if a specific instance of HttpRetryPolicy can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForHttpRetryPolicy(subject HttpRetryPolicy) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.HttpRetryPolicy
+		err := copied.AssignProperties_To_HttpRetryPolicy(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.HttpRetryPolicy
-	err := copied.AssignProperties_To_HttpRetryPolicy(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual HttpRetryPolicy
+		err = actual.AssignProperties_From_HttpRetryPolicy(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual HttpRetryPolicy
-	err = actual.AssignProperties_From_HttpRetryPolicy(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_HttpRetryPolicy_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1298,29 +1084,23 @@ func Test_HttpRetryPolicy_WhenSerializedToJson_DeserializesAsEqual(t *testing.T)
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of HttpRetryPolicy via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForHttpRetryPolicy, HttpRetryPolicyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForHttpRetryPolicy)
 }
 
 // RunJSONSerializationTestForHttpRetryPolicy runs a test to see if a specific instance of HttpRetryPolicy round trips to JSON and back losslessly
-func RunJSONSerializationTestForHttpRetryPolicy(subject HttpRetryPolicy) string {
+func RunJSONSerializationTestForHttpRetryPolicy(t *rapid.T) {
+	subject := HttpRetryPolicyGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual HttpRetryPolicy
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1329,51 +1109,39 @@ func RunJSONSerializationTestForHttpRetryPolicy(subject HttpRetryPolicy) string 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of HttpRetryPolicy instances for property testing - lazily instantiated by HttpRetryPolicyGenerator()
-var httpRetryPolicyGenerator gopter.Gen
+var httpRetryPolicyGenerator *rapid.Generator[HttpRetryPolicy]
 
 // HttpRetryPolicyGenerator returns a generator of HttpRetryPolicy instances for property testing.
-// We first initialize httpRetryPolicyGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func HttpRetryPolicyGenerator() gopter.Gen {
+func HttpRetryPolicyGenerator() *rapid.Generator[HttpRetryPolicy] {
 	if httpRetryPolicyGenerator != nil {
 		return httpRetryPolicyGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHttpRetryPolicy(generators)
-	httpRetryPolicyGenerator = gen.Struct(reflect.TypeOf(HttpRetryPolicy{}), generators)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+	errors := rapid.SliceOf(rapid.String())
+	headers := rapid.SliceOf(HeaderMatchGenerator())
+	httpStatusCodes := rapid.SliceOf(rapid.Int())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHttpRetryPolicy(generators)
-	AddRelatedPropertyGeneratorsForHttpRetryPolicy(generators)
-	httpRetryPolicyGenerator = gen.Struct(reflect.TypeOf(HttpRetryPolicy{}), generators)
+	httpRetryPolicyGenerator = rapid.Custom(func(t *rapid.T) HttpRetryPolicy {
+		var result HttpRetryPolicy
+		result.Errors = errors.Draw(t, "Errors")
+		result.Headers = headers.Draw(t, "Headers")
+		result.HttpStatusCodes = httpStatusCodes.Draw(t, "HttpStatusCodes")
+		result.InitialDelayInMilliseconds = ptrInt.Draw(t, "InitialDelayInMilliseconds")
+		result.MaxIntervalInMilliseconds = ptrInt.Draw(t, "MaxIntervalInMilliseconds")
+		result.MaxRetries = ptrInt.Draw(t, "MaxRetries")
+		return result
+	})
 
 	return httpRetryPolicyGenerator
 }
 
-// AddIndependentPropertyGeneratorsForHttpRetryPolicy is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForHttpRetryPolicy(gens map[string]gopter.Gen) {
-	gens["Errors"] = gen.SliceOf(gen.AlphaString())
-	gens["HttpStatusCodes"] = gen.SliceOf(gen.Int())
-	gens["InitialDelayInMilliseconds"] = gen.PtrOf(gen.Int())
-	gens["MaxIntervalInMilliseconds"] = gen.PtrOf(gen.Int())
-	gens["MaxRetries"] = gen.PtrOf(gen.Int())
-}
-
-// AddRelatedPropertyGeneratorsForHttpRetryPolicy is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForHttpRetryPolicy(gens map[string]gopter.Gen) {
-	gens["Headers"] = gen.SliceOf(HeaderMatchGenerator())
-}
-
+// Test_HttpRetryPolicy_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of HttpRetryPolicy_STATUS can be assigned to storage and back losslessly
 func Test_HttpRetryPolicy_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1381,44 +1149,34 @@ func Test_HttpRetryPolicy_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from HttpRetryPolicy_STATUS to HttpRetryPolicy_STATUS via AssignProperties_To_HttpRetryPolicy_STATUS & AssignProperties_From_HttpRetryPolicy_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForHttpRetryPolicy_STATUS, HttpRetryPolicy_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := HttpRetryPolicy_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForHttpRetryPolicy_STATUS tests if a specific instance of HttpRetryPolicy_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForHttpRetryPolicy_STATUS(subject HttpRetryPolicy_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.HttpRetryPolicy_STATUS
+		err := copied.AssignProperties_To_HttpRetryPolicy_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.HttpRetryPolicy_STATUS
-	err := copied.AssignProperties_To_HttpRetryPolicy_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual HttpRetryPolicy_STATUS
+		err = actual.AssignProperties_From_HttpRetryPolicy_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual HttpRetryPolicy_STATUS
-	err = actual.AssignProperties_From_HttpRetryPolicy_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_HttpRetryPolicy_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1428,29 +1186,23 @@ func Test_HttpRetryPolicy_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of HttpRetryPolicy_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForHttpRetryPolicy_STATUS, HttpRetryPolicy_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForHttpRetryPolicy_STATUS)
 }
 
 // RunJSONSerializationTestForHttpRetryPolicy_STATUS runs a test to see if a specific instance of HttpRetryPolicy_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForHttpRetryPolicy_STATUS(subject HttpRetryPolicy_STATUS) string {
+func RunJSONSerializationTestForHttpRetryPolicy_STATUS(t *rapid.T) {
+	subject := HttpRetryPolicy_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual HttpRetryPolicy_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1459,52 +1211,40 @@ func RunJSONSerializationTestForHttpRetryPolicy_STATUS(subject HttpRetryPolicy_S
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of HttpRetryPolicy_STATUS instances for property testing - lazily instantiated by
 // HttpRetryPolicy_STATUSGenerator()
-var httpRetryPolicy_STATUSGenerator gopter.Gen
+var httpRetryPolicy_STATUSGenerator *rapid.Generator[HttpRetryPolicy_STATUS]
 
 // HttpRetryPolicy_STATUSGenerator returns a generator of HttpRetryPolicy_STATUS instances for property testing.
-// We first initialize httpRetryPolicy_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func HttpRetryPolicy_STATUSGenerator() gopter.Gen {
+func HttpRetryPolicy_STATUSGenerator() *rapid.Generator[HttpRetryPolicy_STATUS] {
 	if httpRetryPolicy_STATUSGenerator != nil {
 		return httpRetryPolicy_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHttpRetryPolicy_STATUS(generators)
-	httpRetryPolicy_STATUSGenerator = gen.Struct(reflect.TypeOf(HttpRetryPolicy_STATUS{}), generators)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+	errors := rapid.SliceOf(rapid.String())
+	headers := rapid.SliceOf(HeaderMatch_STATUSGenerator())
+	httpStatusCodes := rapid.SliceOf(rapid.Int())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForHttpRetryPolicy_STATUS(generators)
-	AddRelatedPropertyGeneratorsForHttpRetryPolicy_STATUS(generators)
-	httpRetryPolicy_STATUSGenerator = gen.Struct(reflect.TypeOf(HttpRetryPolicy_STATUS{}), generators)
+	httpRetryPolicy_STATUSGenerator = rapid.Custom(func(t *rapid.T) HttpRetryPolicy_STATUS {
+		var result HttpRetryPolicy_STATUS
+		result.Errors = errors.Draw(t, "Errors")
+		result.Headers = headers.Draw(t, "Headers")
+		result.HttpStatusCodes = httpStatusCodes.Draw(t, "HttpStatusCodes")
+		result.InitialDelayInMilliseconds = ptrInt.Draw(t, "InitialDelayInMilliseconds")
+		result.MaxIntervalInMilliseconds = ptrInt.Draw(t, "MaxIntervalInMilliseconds")
+		result.MaxRetries = ptrInt.Draw(t, "MaxRetries")
+		return result
+	})
 
 	return httpRetryPolicy_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForHttpRetryPolicy_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForHttpRetryPolicy_STATUS(gens map[string]gopter.Gen) {
-	gens["Errors"] = gen.SliceOf(gen.AlphaString())
-	gens["HttpStatusCodes"] = gen.SliceOf(gen.Int())
-	gens["InitialDelayInMilliseconds"] = gen.PtrOf(gen.Int())
-	gens["MaxIntervalInMilliseconds"] = gen.PtrOf(gen.Int())
-	gens["MaxRetries"] = gen.PtrOf(gen.Int())
-}
-
-// AddRelatedPropertyGeneratorsForHttpRetryPolicy_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForHttpRetryPolicy_STATUS(gens map[string]gopter.Gen) {
-	gens["Headers"] = gen.SliceOf(HeaderMatch_STATUSGenerator())
-}
-
+// Test_TcpConnectionPool_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of TcpConnectionPool can be assigned to storage and back losslessly
 func Test_TcpConnectionPool_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1512,44 +1252,34 @@ func Test_TcpConnectionPool_WhenPropertiesConverted_RoundTripsWithoutLoss(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from TcpConnectionPool to TcpConnectionPool via AssignProperties_To_TcpConnectionPool & AssignProperties_From_TcpConnectionPool returns original",
-		prop.ForAll(RunPropertyAssignmentTestForTcpConnectionPool, TcpConnectionPoolGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := TcpConnectionPoolGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForTcpConnectionPool tests if a specific instance of TcpConnectionPool can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForTcpConnectionPool(subject TcpConnectionPool) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.TcpConnectionPool
+		err := copied.AssignProperties_To_TcpConnectionPool(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.TcpConnectionPool
-	err := copied.AssignProperties_To_TcpConnectionPool(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual TcpConnectionPool
+		err = actual.AssignProperties_From_TcpConnectionPool(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual TcpConnectionPool
-	err = actual.AssignProperties_From_TcpConnectionPool(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_TcpConnectionPool_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1559,29 +1289,23 @@ func Test_TcpConnectionPool_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TcpConnectionPool via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTcpConnectionPool, TcpConnectionPoolGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTcpConnectionPool)
 }
 
 // RunJSONSerializationTestForTcpConnectionPool runs a test to see if a specific instance of TcpConnectionPool round trips to JSON and back losslessly
-func RunJSONSerializationTestForTcpConnectionPool(subject TcpConnectionPool) string {
+func RunJSONSerializationTestForTcpConnectionPool(t *rapid.T) {
+	subject := TcpConnectionPoolGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TcpConnectionPool
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1590,33 +1314,31 @@ func RunJSONSerializationTestForTcpConnectionPool(subject TcpConnectionPool) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TcpConnectionPool instances for property testing - lazily instantiated by TcpConnectionPoolGenerator()
-var tcpConnectionPoolGenerator gopter.Gen
+var tcpConnectionPoolGenerator *rapid.Generator[TcpConnectionPool]
 
 // TcpConnectionPoolGenerator returns a generator of TcpConnectionPool instances for property testing.
-func TcpConnectionPoolGenerator() gopter.Gen {
+func TcpConnectionPoolGenerator() *rapid.Generator[TcpConnectionPool] {
 	if tcpConnectionPoolGenerator != nil {
 		return tcpConnectionPoolGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTcpConnectionPool(generators)
-	tcpConnectionPoolGenerator = gen.Struct(reflect.TypeOf(TcpConnectionPool{}), generators)
+	maxConnections := rapid.Ptr(rapid.Int(), true)
+
+	tcpConnectionPoolGenerator = rapid.Custom(func(t *rapid.T) TcpConnectionPool {
+		var result TcpConnectionPool
+		result.MaxConnections = maxConnections.Draw(t, "MaxConnections")
+		return result
+	})
 
 	return tcpConnectionPoolGenerator
 }
 
-// AddIndependentPropertyGeneratorsForTcpConnectionPool is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForTcpConnectionPool(gens map[string]gopter.Gen) {
-	gens["MaxConnections"] = gen.PtrOf(gen.Int())
-}
-
+// Test_TcpConnectionPool_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of TcpConnectionPool_STATUS can be assigned to storage and back losslessly
 func Test_TcpConnectionPool_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1624,44 +1346,34 @@ func Test_TcpConnectionPool_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from TcpConnectionPool_STATUS to TcpConnectionPool_STATUS via AssignProperties_To_TcpConnectionPool_STATUS & AssignProperties_From_TcpConnectionPool_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForTcpConnectionPool_STATUS, TcpConnectionPool_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := TcpConnectionPool_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForTcpConnectionPool_STATUS tests if a specific instance of TcpConnectionPool_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForTcpConnectionPool_STATUS(subject TcpConnectionPool_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.TcpConnectionPool_STATUS
+		err := copied.AssignProperties_To_TcpConnectionPool_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.TcpConnectionPool_STATUS
-	err := copied.AssignProperties_To_TcpConnectionPool_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual TcpConnectionPool_STATUS
+		err = actual.AssignProperties_From_TcpConnectionPool_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual TcpConnectionPool_STATUS
-	err = actual.AssignProperties_From_TcpConnectionPool_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_TcpConnectionPool_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1671,29 +1383,23 @@ func Test_TcpConnectionPool_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TcpConnectionPool_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTcpConnectionPool_STATUS, TcpConnectionPool_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTcpConnectionPool_STATUS)
 }
 
 // RunJSONSerializationTestForTcpConnectionPool_STATUS runs a test to see if a specific instance of TcpConnectionPool_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForTcpConnectionPool_STATUS(subject TcpConnectionPool_STATUS) string {
+func RunJSONSerializationTestForTcpConnectionPool_STATUS(t *rapid.T) {
+	subject := TcpConnectionPool_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TcpConnectionPool_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1702,34 +1408,32 @@ func RunJSONSerializationTestForTcpConnectionPool_STATUS(subject TcpConnectionPo
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TcpConnectionPool_STATUS instances for property testing - lazily instantiated by
 // TcpConnectionPool_STATUSGenerator()
-var tcpConnectionPool_STATUSGenerator gopter.Gen
+var tcpConnectionPool_STATUSGenerator *rapid.Generator[TcpConnectionPool_STATUS]
 
 // TcpConnectionPool_STATUSGenerator returns a generator of TcpConnectionPool_STATUS instances for property testing.
-func TcpConnectionPool_STATUSGenerator() gopter.Gen {
+func TcpConnectionPool_STATUSGenerator() *rapid.Generator[TcpConnectionPool_STATUS] {
 	if tcpConnectionPool_STATUSGenerator != nil {
 		return tcpConnectionPool_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTcpConnectionPool_STATUS(generators)
-	tcpConnectionPool_STATUSGenerator = gen.Struct(reflect.TypeOf(TcpConnectionPool_STATUS{}), generators)
+	maxConnections := rapid.Ptr(rapid.Int(), true)
+
+	tcpConnectionPool_STATUSGenerator = rapid.Custom(func(t *rapid.T) TcpConnectionPool_STATUS {
+		var result TcpConnectionPool_STATUS
+		result.MaxConnections = maxConnections.Draw(t, "MaxConnections")
+		return result
+	})
 
 	return tcpConnectionPool_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForTcpConnectionPool_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForTcpConnectionPool_STATUS(gens map[string]gopter.Gen) {
-	gens["MaxConnections"] = gen.PtrOf(gen.Int())
-}
-
+// Test_TcpRetryPolicy_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of TcpRetryPolicy can be assigned to storage and back losslessly
 func Test_TcpRetryPolicy_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1737,44 +1441,34 @@ func Test_TcpRetryPolicy_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from TcpRetryPolicy to TcpRetryPolicy via AssignProperties_To_TcpRetryPolicy & AssignProperties_From_TcpRetryPolicy returns original",
-		prop.ForAll(RunPropertyAssignmentTestForTcpRetryPolicy, TcpRetryPolicyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := TcpRetryPolicyGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForTcpRetryPolicy tests if a specific instance of TcpRetryPolicy can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForTcpRetryPolicy(subject TcpRetryPolicy) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.TcpRetryPolicy
+		err := copied.AssignProperties_To_TcpRetryPolicy(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.TcpRetryPolicy
-	err := copied.AssignProperties_To_TcpRetryPolicy(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual TcpRetryPolicy
+		err = actual.AssignProperties_From_TcpRetryPolicy(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual TcpRetryPolicy
-	err = actual.AssignProperties_From_TcpRetryPolicy(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_TcpRetryPolicy_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1784,29 +1478,23 @@ func Test_TcpRetryPolicy_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TcpRetryPolicy via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTcpRetryPolicy, TcpRetryPolicyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTcpRetryPolicy)
 }
 
 // RunJSONSerializationTestForTcpRetryPolicy runs a test to see if a specific instance of TcpRetryPolicy round trips to JSON and back losslessly
-func RunJSONSerializationTestForTcpRetryPolicy(subject TcpRetryPolicy) string {
+func RunJSONSerializationTestForTcpRetryPolicy(t *rapid.T) {
+	subject := TcpRetryPolicyGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TcpRetryPolicy
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1815,33 +1503,31 @@ func RunJSONSerializationTestForTcpRetryPolicy(subject TcpRetryPolicy) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TcpRetryPolicy instances for property testing - lazily instantiated by TcpRetryPolicyGenerator()
-var tcpRetryPolicyGenerator gopter.Gen
+var tcpRetryPolicyGenerator *rapid.Generator[TcpRetryPolicy]
 
 // TcpRetryPolicyGenerator returns a generator of TcpRetryPolicy instances for property testing.
-func TcpRetryPolicyGenerator() gopter.Gen {
+func TcpRetryPolicyGenerator() *rapid.Generator[TcpRetryPolicy] {
 	if tcpRetryPolicyGenerator != nil {
 		return tcpRetryPolicyGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTcpRetryPolicy(generators)
-	tcpRetryPolicyGenerator = gen.Struct(reflect.TypeOf(TcpRetryPolicy{}), generators)
+	maxConnectAttempts := rapid.Ptr(rapid.Int(), true)
+
+	tcpRetryPolicyGenerator = rapid.Custom(func(t *rapid.T) TcpRetryPolicy {
+		var result TcpRetryPolicy
+		result.MaxConnectAttempts = maxConnectAttempts.Draw(t, "MaxConnectAttempts")
+		return result
+	})
 
 	return tcpRetryPolicyGenerator
 }
 
-// AddIndependentPropertyGeneratorsForTcpRetryPolicy is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForTcpRetryPolicy(gens map[string]gopter.Gen) {
-	gens["MaxConnectAttempts"] = gen.PtrOf(gen.Int())
-}
-
+// Test_TcpRetryPolicy_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of TcpRetryPolicy_STATUS can be assigned to storage and back losslessly
 func Test_TcpRetryPolicy_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1849,44 +1535,34 @@ func Test_TcpRetryPolicy_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from TcpRetryPolicy_STATUS to TcpRetryPolicy_STATUS via AssignProperties_To_TcpRetryPolicy_STATUS & AssignProperties_From_TcpRetryPolicy_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForTcpRetryPolicy_STATUS, TcpRetryPolicy_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := TcpRetryPolicy_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForTcpRetryPolicy_STATUS tests if a specific instance of TcpRetryPolicy_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForTcpRetryPolicy_STATUS(subject TcpRetryPolicy_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.TcpRetryPolicy_STATUS
+		err := copied.AssignProperties_To_TcpRetryPolicy_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.TcpRetryPolicy_STATUS
-	err := copied.AssignProperties_To_TcpRetryPolicy_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual TcpRetryPolicy_STATUS
+		err = actual.AssignProperties_From_TcpRetryPolicy_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual TcpRetryPolicy_STATUS
-	err = actual.AssignProperties_From_TcpRetryPolicy_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_TcpRetryPolicy_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1896,29 +1572,23 @@ func Test_TcpRetryPolicy_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TcpRetryPolicy_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTcpRetryPolicy_STATUS, TcpRetryPolicy_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTcpRetryPolicy_STATUS)
 }
 
 // RunJSONSerializationTestForTcpRetryPolicy_STATUS runs a test to see if a specific instance of TcpRetryPolicy_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForTcpRetryPolicy_STATUS(subject TcpRetryPolicy_STATUS) string {
+func RunJSONSerializationTestForTcpRetryPolicy_STATUS(t *rapid.T) {
+	subject := TcpRetryPolicy_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TcpRetryPolicy_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1927,34 +1597,32 @@ func RunJSONSerializationTestForTcpRetryPolicy_STATUS(subject TcpRetryPolicy_STA
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TcpRetryPolicy_STATUS instances for property testing - lazily instantiated by
 // TcpRetryPolicy_STATUSGenerator()
-var tcpRetryPolicy_STATUSGenerator gopter.Gen
+var tcpRetryPolicy_STATUSGenerator *rapid.Generator[TcpRetryPolicy_STATUS]
 
 // TcpRetryPolicy_STATUSGenerator returns a generator of TcpRetryPolicy_STATUS instances for property testing.
-func TcpRetryPolicy_STATUSGenerator() gopter.Gen {
+func TcpRetryPolicy_STATUSGenerator() *rapid.Generator[TcpRetryPolicy_STATUS] {
 	if tcpRetryPolicy_STATUSGenerator != nil {
 		return tcpRetryPolicy_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTcpRetryPolicy_STATUS(generators)
-	tcpRetryPolicy_STATUSGenerator = gen.Struct(reflect.TypeOf(TcpRetryPolicy_STATUS{}), generators)
+	maxConnectAttempts := rapid.Ptr(rapid.Int(), true)
+
+	tcpRetryPolicy_STATUSGenerator = rapid.Custom(func(t *rapid.T) TcpRetryPolicy_STATUS {
+		var result TcpRetryPolicy_STATUS
+		result.MaxConnectAttempts = maxConnectAttempts.Draw(t, "MaxConnectAttempts")
+		return result
+	})
 
 	return tcpRetryPolicy_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForTcpRetryPolicy_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForTcpRetryPolicy_STATUS(gens map[string]gopter.Gen) {
-	gens["MaxConnectAttempts"] = gen.PtrOf(gen.Int())
-}
-
+// Test_TimeoutPolicy_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of TimeoutPolicy can be assigned to storage and back losslessly
 func Test_TimeoutPolicy_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1962,44 +1630,34 @@ func Test_TimeoutPolicy_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from TimeoutPolicy to TimeoutPolicy via AssignProperties_To_TimeoutPolicy & AssignProperties_From_TimeoutPolicy returns original",
-		prop.ForAll(RunPropertyAssignmentTestForTimeoutPolicy, TimeoutPolicyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := TimeoutPolicyGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForTimeoutPolicy tests if a specific instance of TimeoutPolicy can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForTimeoutPolicy(subject TimeoutPolicy) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.TimeoutPolicy
+		err := copied.AssignProperties_To_TimeoutPolicy(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.TimeoutPolicy
-	err := copied.AssignProperties_To_TimeoutPolicy(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual TimeoutPolicy
+		err = actual.AssignProperties_From_TimeoutPolicy(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual TimeoutPolicy
-	err = actual.AssignProperties_From_TimeoutPolicy(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_TimeoutPolicy_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2009,29 +1667,23 @@ func Test_TimeoutPolicy_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TimeoutPolicy via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTimeoutPolicy, TimeoutPolicyGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTimeoutPolicy)
 }
 
 // RunJSONSerializationTestForTimeoutPolicy runs a test to see if a specific instance of TimeoutPolicy round trips to JSON and back losslessly
-func RunJSONSerializationTestForTimeoutPolicy(subject TimeoutPolicy) string {
+func RunJSONSerializationTestForTimeoutPolicy(t *rapid.T) {
+	subject := TimeoutPolicyGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TimeoutPolicy
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2040,34 +1692,32 @@ func RunJSONSerializationTestForTimeoutPolicy(subject TimeoutPolicy) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TimeoutPolicy instances for property testing - lazily instantiated by TimeoutPolicyGenerator()
-var timeoutPolicyGenerator gopter.Gen
+var timeoutPolicyGenerator *rapid.Generator[TimeoutPolicy]
 
 // TimeoutPolicyGenerator returns a generator of TimeoutPolicy instances for property testing.
-func TimeoutPolicyGenerator() gopter.Gen {
+func TimeoutPolicyGenerator() *rapid.Generator[TimeoutPolicy] {
 	if timeoutPolicyGenerator != nil {
 		return timeoutPolicyGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTimeoutPolicy(generators)
-	timeoutPolicyGenerator = gen.Struct(reflect.TypeOf(TimeoutPolicy{}), generators)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+
+	timeoutPolicyGenerator = rapid.Custom(func(t *rapid.T) TimeoutPolicy {
+		var result TimeoutPolicy
+		result.ConnectionTimeoutInSeconds = ptrInt.Draw(t, "ConnectionTimeoutInSeconds")
+		result.ResponseTimeoutInSeconds = ptrInt.Draw(t, "ResponseTimeoutInSeconds")
+		return result
+	})
 
 	return timeoutPolicyGenerator
 }
 
-// AddIndependentPropertyGeneratorsForTimeoutPolicy is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForTimeoutPolicy(gens map[string]gopter.Gen) {
-	gens["ConnectionTimeoutInSeconds"] = gen.PtrOf(gen.Int())
-	gens["ResponseTimeoutInSeconds"] = gen.PtrOf(gen.Int())
-}
-
+// Test_TimeoutPolicy_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of TimeoutPolicy_STATUS can be assigned to storage and back losslessly
 func Test_TimeoutPolicy_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -2075,44 +1725,34 @@ func Test_TimeoutPolicy_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from TimeoutPolicy_STATUS to TimeoutPolicy_STATUS via AssignProperties_To_TimeoutPolicy_STATUS & AssignProperties_From_TimeoutPolicy_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForTimeoutPolicy_STATUS, TimeoutPolicy_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := TimeoutPolicy_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForTimeoutPolicy_STATUS tests if a specific instance of TimeoutPolicy_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForTimeoutPolicy_STATUS(subject TimeoutPolicy_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.TimeoutPolicy_STATUS
+		err := copied.AssignProperties_To_TimeoutPolicy_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.TimeoutPolicy_STATUS
-	err := copied.AssignProperties_To_TimeoutPolicy_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual TimeoutPolicy_STATUS
+		err = actual.AssignProperties_From_TimeoutPolicy_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual TimeoutPolicy_STATUS
-	err = actual.AssignProperties_From_TimeoutPolicy_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_TimeoutPolicy_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2122,29 +1762,23 @@ func Test_TimeoutPolicy_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of TimeoutPolicy_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForTimeoutPolicy_STATUS, TimeoutPolicy_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForTimeoutPolicy_STATUS)
 }
 
 // RunJSONSerializationTestForTimeoutPolicy_STATUS runs a test to see if a specific instance of TimeoutPolicy_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForTimeoutPolicy_STATUS(subject TimeoutPolicy_STATUS) string {
+func RunJSONSerializationTestForTimeoutPolicy_STATUS(t *rapid.T) {
+	subject := TimeoutPolicy_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual TimeoutPolicy_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -2153,31 +1787,28 @@ func RunJSONSerializationTestForTimeoutPolicy_STATUS(subject TimeoutPolicy_STATU
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of TimeoutPolicy_STATUS instances for property testing - lazily instantiated by
 // TimeoutPolicy_STATUSGenerator()
-var timeoutPolicy_STATUSGenerator gopter.Gen
+var timeoutPolicy_STATUSGenerator *rapid.Generator[TimeoutPolicy_STATUS]
 
 // TimeoutPolicy_STATUSGenerator returns a generator of TimeoutPolicy_STATUS instances for property testing.
-func TimeoutPolicy_STATUSGenerator() gopter.Gen {
+func TimeoutPolicy_STATUSGenerator() *rapid.Generator[TimeoutPolicy_STATUS] {
 	if timeoutPolicy_STATUSGenerator != nil {
 		return timeoutPolicy_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForTimeoutPolicy_STATUS(generators)
-	timeoutPolicy_STATUSGenerator = gen.Struct(reflect.TypeOf(TimeoutPolicy_STATUS{}), generators)
+	ptrInt := rapid.Ptr(rapid.Int(), true)
+
+	timeoutPolicy_STATUSGenerator = rapid.Custom(func(t *rapid.T) TimeoutPolicy_STATUS {
+		var result TimeoutPolicy_STATUS
+		result.ConnectionTimeoutInSeconds = ptrInt.Draw(t, "ConnectionTimeoutInSeconds")
+		result.ResponseTimeoutInSeconds = ptrInt.Draw(t, "ResponseTimeoutInSeconds")
+		return result
+	})
 
 	return timeoutPolicy_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForTimeoutPolicy_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForTimeoutPolicy_STATUS(gens map[string]gopter.Gen) {
-	gens["ConnectionTimeoutInSeconds"] = gen.PtrOf(gen.Int())
-	gens["ResponseTimeoutInSeconds"] = gen.PtrOf(gen.Int())
 }

@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_ContainerAppsLogicApp_WhenSerializedToJson_DeserializesAsEqual(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ContainerAppsLogicApp via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForContainerAppsLogicApp, ContainerAppsLogicAppGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForContainerAppsLogicApp)
 }
 
 // RunJSONSerializationTestForContainerAppsLogicApp runs a test to see if a specific instance of ContainerAppsLogicApp round trips to JSON and back losslessly
-func RunJSONSerializationTestForContainerAppsLogicApp(subject ContainerAppsLogicApp) string {
+func RunJSONSerializationTestForContainerAppsLogicApp(t *rapid.T) {
+	subject := ContainerAppsLogicAppGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ContainerAppsLogicApp
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,33 +45,31 @@ func RunJSONSerializationTestForContainerAppsLogicApp(subject ContainerAppsLogic
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ContainerAppsLogicApp instances for property testing - lazily instantiated by
 // ContainerAppsLogicAppGenerator()
-var containerAppsLogicAppGenerator gopter.Gen
+var containerAppsLogicAppGenerator *rapid.Generator[ContainerAppsLogicApp]
 
 // ContainerAppsLogicAppGenerator returns a generator of ContainerAppsLogicApp instances for property testing.
-func ContainerAppsLogicAppGenerator() gopter.Gen {
+func ContainerAppsLogicAppGenerator() *rapid.Generator[ContainerAppsLogicApp] {
 	if containerAppsLogicAppGenerator != nil {
 		return containerAppsLogicAppGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForContainerAppsLogicApp(generators)
-	containerAppsLogicAppGenerator = gen.Struct(reflect.TypeOf(ContainerAppsLogicApp{}), generators)
+	spec := ContainerAppsLogicApp_SpecGenerator()
+	status := ContainerAppsLogicApp_STATUSGenerator()
+
+	containerAppsLogicAppGenerator = rapid.Custom(func(t *rapid.T) ContainerAppsLogicApp {
+		var result ContainerAppsLogicApp
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return containerAppsLogicAppGenerator
-}
-
-// AddRelatedPropertyGeneratorsForContainerAppsLogicApp is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForContainerAppsLogicApp(gens map[string]gopter.Gen) {
-	gens["Spec"] = ContainerAppsLogicApp_SpecGenerator()
-	gens["Status"] = ContainerAppsLogicApp_STATUSGenerator()
 }
 
 func Test_ContainerAppsLogicAppOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -91,29 +79,23 @@ func Test_ContainerAppsLogicAppOperatorSpec_WhenSerializedToJson_DeserializesAsE
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ContainerAppsLogicAppOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForContainerAppsLogicAppOperatorSpec, ContainerAppsLogicAppOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForContainerAppsLogicAppOperatorSpec)
 }
 
 // RunJSONSerializationTestForContainerAppsLogicAppOperatorSpec runs a test to see if a specific instance of ContainerAppsLogicAppOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForContainerAppsLogicAppOperatorSpec(subject ContainerAppsLogicAppOperatorSpec) string {
+func RunJSONSerializationTestForContainerAppsLogicAppOperatorSpec(t *rapid.T) {
+	subject := ContainerAppsLogicAppOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ContainerAppsLogicAppOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -122,24 +104,21 @@ func RunJSONSerializationTestForContainerAppsLogicAppOperatorSpec(subject Contai
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ContainerAppsLogicAppOperatorSpec instances for property testing - lazily instantiated by
 // ContainerAppsLogicAppOperatorSpecGenerator()
-var containerAppsLogicAppOperatorSpecGenerator gopter.Gen
+var containerAppsLogicAppOperatorSpecGenerator *rapid.Generator[ContainerAppsLogicAppOperatorSpec]
 
 // ContainerAppsLogicAppOperatorSpecGenerator returns a generator of ContainerAppsLogicAppOperatorSpec instances for property testing.
-func ContainerAppsLogicAppOperatorSpecGenerator() gopter.Gen {
+func ContainerAppsLogicAppOperatorSpecGenerator() *rapid.Generator[ContainerAppsLogicAppOperatorSpec] {
 	if containerAppsLogicAppOperatorSpecGenerator != nil {
 		return containerAppsLogicAppOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	containerAppsLogicAppOperatorSpecGenerator = gen.Struct(reflect.TypeOf(ContainerAppsLogicAppOperatorSpec{}), generators)
+	containerAppsLogicAppOperatorSpecGenerator = rapid.Just(ContainerAppsLogicAppOperatorSpec{})
 
 	return containerAppsLogicAppOperatorSpecGenerator
 }
@@ -151,29 +130,23 @@ func Test_ContainerAppsLogicApp_STATUS_WhenSerializedToJson_DeserializesAsEqual(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ContainerAppsLogicApp_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForContainerAppsLogicApp_STATUS, ContainerAppsLogicApp_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForContainerAppsLogicApp_STATUS)
 }
 
 // RunJSONSerializationTestForContainerAppsLogicApp_STATUS runs a test to see if a specific instance of ContainerAppsLogicApp_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForContainerAppsLogicApp_STATUS(subject ContainerAppsLogicApp_STATUS) string {
+func RunJSONSerializationTestForContainerAppsLogicApp_STATUS(t *rapid.T) {
+	subject := ContainerAppsLogicApp_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ContainerAppsLogicApp_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -182,48 +155,33 @@ func RunJSONSerializationTestForContainerAppsLogicApp_STATUS(subject ContainerAp
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ContainerAppsLogicApp_STATUS instances for property testing - lazily instantiated by
 // ContainerAppsLogicApp_STATUSGenerator()
-var containerAppsLogicApp_STATUSGenerator gopter.Gen
+var containerAppsLogicApp_STATUSGenerator *rapid.Generator[ContainerAppsLogicApp_STATUS]
 
 // ContainerAppsLogicApp_STATUSGenerator returns a generator of ContainerAppsLogicApp_STATUS instances for property testing.
-// We first initialize containerAppsLogicApp_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ContainerAppsLogicApp_STATUSGenerator() gopter.Gen {
+func ContainerAppsLogicApp_STATUSGenerator() *rapid.Generator[ContainerAppsLogicApp_STATUS] {
 	if containerAppsLogicApp_STATUSGenerator != nil {
 		return containerAppsLogicApp_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForContainerAppsLogicApp_STATUS(generators)
-	containerAppsLogicApp_STATUSGenerator = gen.Struct(reflect.TypeOf(ContainerAppsLogicApp_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForContainerAppsLogicApp_STATUS(generators)
-	AddRelatedPropertyGeneratorsForContainerAppsLogicApp_STATUS(generators)
-	containerAppsLogicApp_STATUSGenerator = gen.Struct(reflect.TypeOf(ContainerAppsLogicApp_STATUS{}), generators)
+	containerAppsLogicApp_STATUSGenerator = rapid.Custom(func(t *rapid.T) ContainerAppsLogicApp_STATUS {
+		var result ContainerAppsLogicApp_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return containerAppsLogicApp_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForContainerAppsLogicApp_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForContainerAppsLogicApp_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForContainerAppsLogicApp_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForContainerAppsLogicApp_STATUS(gens map[string]gopter.Gen) {
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }
 
 func Test_ContainerAppsLogicApp_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -233,29 +191,23 @@ func Test_ContainerAppsLogicApp_Spec_WhenSerializedToJson_DeserializesAsEqual(t 
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ContainerAppsLogicApp_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForContainerAppsLogicApp_Spec, ContainerAppsLogicApp_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForContainerAppsLogicApp_Spec)
 }
 
 // RunJSONSerializationTestForContainerAppsLogicApp_Spec runs a test to see if a specific instance of ContainerAppsLogicApp_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForContainerAppsLogicApp_Spec(subject ContainerAppsLogicApp_Spec) string {
+func RunJSONSerializationTestForContainerAppsLogicApp_Spec(t *rapid.T) {
+	subject := ContainerAppsLogicApp_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ContainerAppsLogicApp_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -264,45 +216,30 @@ func RunJSONSerializationTestForContainerAppsLogicApp_Spec(subject ContainerApps
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ContainerAppsLogicApp_Spec instances for property testing - lazily instantiated by
 // ContainerAppsLogicApp_SpecGenerator()
-var containerAppsLogicApp_SpecGenerator gopter.Gen
+var containerAppsLogicApp_SpecGenerator *rapid.Generator[ContainerAppsLogicApp_Spec]
 
 // ContainerAppsLogicApp_SpecGenerator returns a generator of ContainerAppsLogicApp_Spec instances for property testing.
-// We first initialize containerAppsLogicApp_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ContainerAppsLogicApp_SpecGenerator() gopter.Gen {
+func ContainerAppsLogicApp_SpecGenerator() *rapid.Generator[ContainerAppsLogicApp_Spec] {
 	if containerAppsLogicApp_SpecGenerator != nil {
 		return containerAppsLogicApp_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForContainerAppsLogicApp_Spec(generators)
-	containerAppsLogicApp_SpecGenerator = gen.Struct(reflect.TypeOf(ContainerAppsLogicApp_Spec{}), generators)
+	genString := rapid.String()
+	operatorSpec := rapid.Ptr(ContainerAppsLogicAppOperatorSpecGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForContainerAppsLogicApp_Spec(generators)
-	AddRelatedPropertyGeneratorsForContainerAppsLogicApp_Spec(generators)
-	containerAppsLogicApp_SpecGenerator = gen.Struct(reflect.TypeOf(ContainerAppsLogicApp_Spec{}), generators)
+	containerAppsLogicApp_SpecGenerator = rapid.Custom(func(t *rapid.T) ContainerAppsLogicApp_Spec {
+		var result ContainerAppsLogicApp_Spec
+		result.AzureName = genString.Draw(t, "AzureName")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.OriginalVersion = genString.Draw(t, "OriginalVersion")
+		return result
+	})
 
 	return containerAppsLogicApp_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForContainerAppsLogicApp_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForContainerAppsLogicApp_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["OriginalVersion"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForContainerAppsLogicApp_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForContainerAppsLogicApp_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(ContainerAppsLogicAppOperatorSpecGenerator())
 }

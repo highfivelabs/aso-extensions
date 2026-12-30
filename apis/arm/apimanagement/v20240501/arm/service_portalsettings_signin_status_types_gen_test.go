@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_PortalSigninSettingProperties_STATUS_WhenSerializedToJson_Deserializes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of PortalSigninSettingProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForPortalSigninSettingProperties_STATUS, PortalSigninSettingProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForPortalSigninSettingProperties_STATUS)
 }
 
 // RunJSONSerializationTestForPortalSigninSettingProperties_STATUS runs a test to see if a specific instance of PortalSigninSettingProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForPortalSigninSettingProperties_STATUS(subject PortalSigninSettingProperties_STATUS) string {
+func RunJSONSerializationTestForPortalSigninSettingProperties_STATUS(t *rapid.T) {
+	subject := PortalSigninSettingProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual PortalSigninSettingProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,32 +45,29 @@ func RunJSONSerializationTestForPortalSigninSettingProperties_STATUS(subject Por
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of PortalSigninSettingProperties_STATUS instances for property testing - lazily instantiated by
 // PortalSigninSettingProperties_STATUSGenerator()
-var portalSigninSettingProperties_STATUSGenerator gopter.Gen
+var portalSigninSettingProperties_STATUSGenerator *rapid.Generator[PortalSigninSettingProperties_STATUS]
 
 // PortalSigninSettingProperties_STATUSGenerator returns a generator of PortalSigninSettingProperties_STATUS instances for property testing.
-func PortalSigninSettingProperties_STATUSGenerator() gopter.Gen {
+func PortalSigninSettingProperties_STATUSGenerator() *rapid.Generator[PortalSigninSettingProperties_STATUS] {
 	if portalSigninSettingProperties_STATUSGenerator != nil {
 		return portalSigninSettingProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForPortalSigninSettingProperties_STATUS(generators)
-	portalSigninSettingProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(PortalSigninSettingProperties_STATUS{}), generators)
+	enabled := rapid.Ptr(rapid.Bool(), true)
+
+	portalSigninSettingProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) PortalSigninSettingProperties_STATUS {
+		var result PortalSigninSettingProperties_STATUS
+		result.Enabled = enabled.Draw(t, "Enabled")
+		return result
+	})
 
 	return portalSigninSettingProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForPortalSigninSettingProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForPortalSigninSettingProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["Enabled"] = gen.PtrOf(gen.Bool())
 }
 
 func Test_ServicePortalsettingsSignin_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -90,29 +77,23 @@ func Test_ServicePortalsettingsSignin_STATUS_WhenSerializedToJson_DeserializesAs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ServicePortalsettingsSignin_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForServicePortalsettingsSignin_STATUS, ServicePortalsettingsSignin_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForServicePortalsettingsSignin_STATUS)
 }
 
 // RunJSONSerializationTestForServicePortalsettingsSignin_STATUS runs a test to see if a specific instance of ServicePortalsettingsSignin_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForServicePortalsettingsSignin_STATUS(subject ServicePortalsettingsSignin_STATUS) string {
+func RunJSONSerializationTestForServicePortalsettingsSignin_STATUS(t *rapid.T) {
+	subject := ServicePortalsettingsSignin_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ServicePortalsettingsSignin_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -121,46 +102,31 @@ func RunJSONSerializationTestForServicePortalsettingsSignin_STATUS(subject Servi
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ServicePortalsettingsSignin_STATUS instances for property testing - lazily instantiated by
 // ServicePortalsettingsSignin_STATUSGenerator()
-var servicePortalsettingsSignin_STATUSGenerator gopter.Gen
+var servicePortalsettingsSignin_STATUSGenerator *rapid.Generator[ServicePortalsettingsSignin_STATUS]
 
 // ServicePortalsettingsSignin_STATUSGenerator returns a generator of ServicePortalsettingsSignin_STATUS instances for property testing.
-// We first initialize servicePortalsettingsSignin_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ServicePortalsettingsSignin_STATUSGenerator() gopter.Gen {
+func ServicePortalsettingsSignin_STATUSGenerator() *rapid.Generator[ServicePortalsettingsSignin_STATUS] {
 	if servicePortalsettingsSignin_STATUSGenerator != nil {
 		return servicePortalsettingsSignin_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServicePortalsettingsSignin_STATUS(generators)
-	servicePortalsettingsSignin_STATUSGenerator = gen.Struct(reflect.TypeOf(ServicePortalsettingsSignin_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(PortalSigninSettingProperties_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForServicePortalsettingsSignin_STATUS(generators)
-	AddRelatedPropertyGeneratorsForServicePortalsettingsSignin_STATUS(generators)
-	servicePortalsettingsSignin_STATUSGenerator = gen.Struct(reflect.TypeOf(ServicePortalsettingsSignin_STATUS{}), generators)
+	servicePortalsettingsSignin_STATUSGenerator = rapid.Custom(func(t *rapid.T) ServicePortalsettingsSignin_STATUS {
+		var result ServicePortalsettingsSignin_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return servicePortalsettingsSignin_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForServicePortalsettingsSignin_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForServicePortalsettingsSignin_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForServicePortalsettingsSignin_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForServicePortalsettingsSignin_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(PortalSigninSettingProperties_STATUSGenerator())
 }

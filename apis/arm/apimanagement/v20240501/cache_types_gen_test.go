@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_Cache_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of Cache round trips to the hub storage version and back losslessly
 func Test_Cache_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_Cache_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from Cache to hub returns original",
-		prop.ForAll(RunResourceConversionTestForCache, CacheGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := CacheGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.Cache
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual Cache
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForCache tests if a specific instance of Cache round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForCache(subject Cache) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.Cache
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual Cache
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_Cache_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of Cache can be assigned to storage and back losslessly
 func Test_Cache_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_Cache_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from Cache to Cache via AssignProperties_To_Cache & AssignProperties_From_Cache returns original",
-		prop.ForAll(RunPropertyAssignmentTestForCache, CacheGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := CacheGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForCache tests if a specific instance of Cache can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForCache(subject Cache) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.Cache
+		err := copied.AssignProperties_To_Cache(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.Cache
-	err := copied.AssignProperties_To_Cache(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual Cache
+		err = actual.AssignProperties_From_Cache(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual Cache
-	err = actual.AssignProperties_From_Cache(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_Cache_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_Cache_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of Cache via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForCache, CacheGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForCache)
 }
 
 // RunJSONSerializationTestForCache runs a test to see if a specific instance of Cache round trips to JSON and back losslessly
-func RunJSONSerializationTestForCache(subject Cache) string {
+func RunJSONSerializationTestForCache(t *rapid.T) {
+	subject := CacheGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual Cache
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,34 +122,33 @@ func RunJSONSerializationTestForCache(subject Cache) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of Cache instances for property testing - lazily instantiated by CacheGenerator()
-var cacheGenerator gopter.Gen
+var cacheGenerator *rapid.Generator[Cache]
 
 // CacheGenerator returns a generator of Cache instances for property testing.
-func CacheGenerator() gopter.Gen {
+func CacheGenerator() *rapid.Generator[Cache] {
 	if cacheGenerator != nil {
 		return cacheGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForCache(generators)
-	cacheGenerator = gen.Struct(reflect.TypeOf(Cache{}), generators)
+	spec := Cache_SpecGenerator()
+	status := Cache_STATUSGenerator()
+
+	cacheGenerator = rapid.Custom(func(t *rapid.T) Cache {
+		var result Cache
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return cacheGenerator
 }
 
-// AddRelatedPropertyGeneratorsForCache is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForCache(gens map[string]gopter.Gen) {
-	gens["Spec"] = Cache_SpecGenerator()
-	gens["Status"] = Cache_STATUSGenerator()
-}
-
+// Test_CacheOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of CacheOperatorSpec can be assigned to storage and back losslessly
 func Test_CacheOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -186,44 +156,34 @@ func Test_CacheOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from CacheOperatorSpec to CacheOperatorSpec via AssignProperties_To_CacheOperatorSpec & AssignProperties_From_CacheOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForCacheOperatorSpec, CacheOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := CacheOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForCacheOperatorSpec tests if a specific instance of CacheOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForCacheOperatorSpec(subject CacheOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.CacheOperatorSpec
+		err := copied.AssignProperties_To_CacheOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.CacheOperatorSpec
-	err := copied.AssignProperties_To_CacheOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual CacheOperatorSpec
+		err = actual.AssignProperties_From_CacheOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual CacheOperatorSpec
-	err = actual.AssignProperties_From_CacheOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_CacheOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -233,29 +193,23 @@ func Test_CacheOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of CacheOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForCacheOperatorSpec, CacheOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForCacheOperatorSpec)
 }
 
 // RunJSONSerializationTestForCacheOperatorSpec runs a test to see if a specific instance of CacheOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForCacheOperatorSpec(subject CacheOperatorSpec) string {
+func RunJSONSerializationTestForCacheOperatorSpec(t *rapid.T) {
+	subject := CacheOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual CacheOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -264,27 +218,25 @@ func RunJSONSerializationTestForCacheOperatorSpec(subject CacheOperatorSpec) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of CacheOperatorSpec instances for property testing - lazily instantiated by CacheOperatorSpecGenerator()
-var cacheOperatorSpecGenerator gopter.Gen
+var cacheOperatorSpecGenerator *rapid.Generator[CacheOperatorSpec]
 
 // CacheOperatorSpecGenerator returns a generator of CacheOperatorSpec instances for property testing.
-func CacheOperatorSpecGenerator() gopter.Gen {
+func CacheOperatorSpecGenerator() *rapid.Generator[CacheOperatorSpec] {
 	if cacheOperatorSpecGenerator != nil {
 		return cacheOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	cacheOperatorSpecGenerator = gen.Struct(reflect.TypeOf(CacheOperatorSpec{}), generators)
+	cacheOperatorSpecGenerator = rapid.Just(CacheOperatorSpec{})
 
 	return cacheOperatorSpecGenerator
 }
 
+// Test_Cache_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of Cache_STATUS can be assigned to storage and back losslessly
 func Test_Cache_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -292,44 +244,34 @@ func Test_Cache_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from Cache_STATUS to Cache_STATUS via AssignProperties_To_Cache_STATUS & AssignProperties_From_Cache_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForCache_STATUS, Cache_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := Cache_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForCache_STATUS tests if a specific instance of Cache_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForCache_STATUS(subject Cache_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.Cache_STATUS
+		err := copied.AssignProperties_To_Cache_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.Cache_STATUS
-	err := copied.AssignProperties_To_Cache_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual Cache_STATUS
+		err = actual.AssignProperties_From_Cache_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual Cache_STATUS
-	err = actual.AssignProperties_From_Cache_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_Cache_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -339,29 +281,23 @@ func Test_Cache_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of Cache_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForCache_STATUS, Cache_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForCache_STATUS)
 }
 
 // RunJSONSerializationTestForCache_STATUS runs a test to see if a specific instance of Cache_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForCache_STATUS(subject Cache_STATUS) string {
+func RunJSONSerializationTestForCache_STATUS(t *rapid.T) {
+	subject := Cache_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual Cache_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -370,38 +306,36 @@ func RunJSONSerializationTestForCache_STATUS(subject Cache_STATUS) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of Cache_STATUS instances for property testing - lazily instantiated by Cache_STATUSGenerator()
-var cache_STATUSGenerator gopter.Gen
+var cache_STATUSGenerator *rapid.Generator[Cache_STATUS]
 
 // Cache_STATUSGenerator returns a generator of Cache_STATUS instances for property testing.
-func Cache_STATUSGenerator() gopter.Gen {
+func Cache_STATUSGenerator() *rapid.Generator[Cache_STATUS] {
 	if cache_STATUSGenerator != nil {
 		return cache_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForCache_STATUS(generators)
-	cache_STATUSGenerator = gen.Struct(reflect.TypeOf(Cache_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	cache_STATUSGenerator = rapid.Custom(func(t *rapid.T) Cache_STATUS {
+		var result Cache_STATUS
+		result.Description = ptrString.Draw(t, "Description")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.ResourceId = ptrString.Draw(t, "ResourceId")
+		result.Type = ptrString.Draw(t, "Type")
+		result.UseFromLocation = ptrString.Draw(t, "UseFromLocation")
+		return result
+	})
 
 	return cache_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForCache_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForCache_STATUS(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["ResourceId"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-	gens["UseFromLocation"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_Cache_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of Cache_Spec can be assigned to storage and back losslessly
 func Test_Cache_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -409,44 +343,34 @@ func Test_Cache_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T)
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from Cache_Spec to Cache_Spec via AssignProperties_To_Cache_Spec & AssignProperties_From_Cache_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForCache_Spec, Cache_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := Cache_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForCache_Spec tests if a specific instance of Cache_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForCache_Spec(subject Cache_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.Cache_Spec
+		err := copied.AssignProperties_To_Cache_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.Cache_Spec
-	err := copied.AssignProperties_To_Cache_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual Cache_Spec
+		err = actual.AssignProperties_From_Cache_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual Cache_Spec
-	err = actual.AssignProperties_From_Cache_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_Cache_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -456,29 +380,23 @@ func Test_Cache_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of Cache_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForCache_Spec, Cache_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForCache_Spec)
 }
 
 // RunJSONSerializationTestForCache_Spec runs a test to see if a specific instance of Cache_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForCache_Spec(subject Cache_Spec) string {
+func RunJSONSerializationTestForCache_Spec(t *rapid.T) {
+	subject := Cache_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual Cache_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -487,45 +405,31 @@ func RunJSONSerializationTestForCache_Spec(subject Cache_Spec) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of Cache_Spec instances for property testing - lazily instantiated by Cache_SpecGenerator()
-var cache_SpecGenerator gopter.Gen
+var cache_SpecGenerator *rapid.Generator[Cache_Spec]
 
 // Cache_SpecGenerator returns a generator of Cache_Spec instances for property testing.
-// We first initialize cache_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func Cache_SpecGenerator() gopter.Gen {
+func Cache_SpecGenerator() *rapid.Generator[Cache_Spec] {
 	if cache_SpecGenerator != nil {
 		return cache_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForCache_Spec(generators)
-	cache_SpecGenerator = gen.Struct(reflect.TypeOf(Cache_Spec{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	azureName := rapid.String()
+	operatorSpec := rapid.Ptr(CacheOperatorSpecGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForCache_Spec(generators)
-	AddRelatedPropertyGeneratorsForCache_Spec(generators)
-	cache_SpecGenerator = gen.Struct(reflect.TypeOf(Cache_Spec{}), generators)
+	cache_SpecGenerator = rapid.Custom(func(t *rapid.T) Cache_Spec {
+		var result Cache_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.Description = ptrString.Draw(t, "Description")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.UseFromLocation = ptrString.Draw(t, "UseFromLocation")
+		return result
+	})
 
 	return cache_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForCache_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForCache_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["UseFromLocation"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForCache_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForCache_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(CacheOperatorSpecGenerator())
 }

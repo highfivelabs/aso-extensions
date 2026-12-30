@@ -625,7 +625,7 @@ func FirewallRuleProperties_STATUSGenerator() *rapid.Generator[FirewallRulePrope
 	}
 
 	ptrString := rapid.Ptr(rapid.String(), true)
-	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_InProgress, ProvisioningState_STATUS_Provisioning, ProvisioningState_STATUS_Succeeded}), true)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]ProvisioningState_STATUS{ProvisioningState_STATUS_Canceled, ProvisioningState_STATUS_Failed, ProvisioningState_STATUS_InProgress, ProvisioningState_STATUS_Provisioning, ProvisioningState_STATUS_Succeeded, ProvisioningState_STATUS_Updating}), true)
 
 	firewallRuleProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) FirewallRuleProperties_STATUS {
 		var result FirewallRuleProperties_STATUS

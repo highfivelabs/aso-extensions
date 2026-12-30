@@ -9,11 +9,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
@@ -24,29 +20,23 @@ func Test_SandboxGroupsVnetConnection_STATUS_WhenSerializedToJson_DeserializesAs
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of SandboxGroupsVnetConnection_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForSandboxGroupsVnetConnection_STATUS, SandboxGroupsVnetConnection_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForSandboxGroupsVnetConnection_STATUS)
 }
 
 // RunJSONSerializationTestForSandboxGroupsVnetConnection_STATUS runs a test to see if a specific instance of SandboxGroupsVnetConnection_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForSandboxGroupsVnetConnection_STATUS(subject SandboxGroupsVnetConnection_STATUS) string {
+func RunJSONSerializationTestForSandboxGroupsVnetConnection_STATUS(t *rapid.T) {
+	subject := SandboxGroupsVnetConnection_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual SandboxGroupsVnetConnection_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -55,49 +45,35 @@ func RunJSONSerializationTestForSandboxGroupsVnetConnection_STATUS(subject Sandb
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of SandboxGroupsVnetConnection_STATUS instances for property testing - lazily instantiated by
 // SandboxGroupsVnetConnection_STATUSGenerator()
-var sandboxGroupsVnetConnection_STATUSGenerator gopter.Gen
+var sandboxGroupsVnetConnection_STATUSGenerator *rapid.Generator[SandboxGroupsVnetConnection_STATUS]
 
 // SandboxGroupsVnetConnection_STATUSGenerator returns a generator of SandboxGroupsVnetConnection_STATUS instances for property testing.
-// We first initialize sandboxGroupsVnetConnection_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func SandboxGroupsVnetConnection_STATUSGenerator() gopter.Gen {
+func SandboxGroupsVnetConnection_STATUSGenerator() *rapid.Generator[SandboxGroupsVnetConnection_STATUS] {
 	if sandboxGroupsVnetConnection_STATUSGenerator != nil {
 		return sandboxGroupsVnetConnection_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSandboxGroupsVnetConnection_STATUS(generators)
-	sandboxGroupsVnetConnection_STATUSGenerator = gen.Struct(reflect.TypeOf(SandboxGroupsVnetConnection_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	properties := rapid.Ptr(VnetConnectionProperties_STATUSGenerator(), true)
+	systemData := rapid.Ptr(SystemData_STATUSGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForSandboxGroupsVnetConnection_STATUS(generators)
-	AddRelatedPropertyGeneratorsForSandboxGroupsVnetConnection_STATUS(generators)
-	sandboxGroupsVnetConnection_STATUSGenerator = gen.Struct(reflect.TypeOf(SandboxGroupsVnetConnection_STATUS{}), generators)
+	sandboxGroupsVnetConnection_STATUSGenerator = rapid.Custom(func(t *rapid.T) SandboxGroupsVnetConnection_STATUS {
+		var result SandboxGroupsVnetConnection_STATUS
+		result.Id = ptrString.Draw(t, "Id")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Properties = properties.Draw(t, "Properties")
+		result.SystemData = systemData.Draw(t, "SystemData")
+		result.Type = ptrString.Draw(t, "Type")
+		return result
+	})
 
 	return sandboxGroupsVnetConnection_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForSandboxGroupsVnetConnection_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForSandboxGroupsVnetConnection_STATUS(gens map[string]gopter.Gen) {
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForSandboxGroupsVnetConnection_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForSandboxGroupsVnetConnection_STATUS(gens map[string]gopter.Gen) {
-	gens["Properties"] = gen.PtrOf(VnetConnectionProperties_STATUSGenerator())
-	gens["SystemData"] = gen.PtrOf(SystemData_STATUSGenerator())
 }
 
 func Test_VnetConnectionProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -107,29 +83,23 @@ func Test_VnetConnectionProperties_STATUS_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of VnetConnectionProperties_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForVnetConnectionProperties_STATUS, VnetConnectionProperties_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForVnetConnectionProperties_STATUS)
 }
 
 // RunJSONSerializationTestForVnetConnectionProperties_STATUS runs a test to see if a specific instance of VnetConnectionProperties_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForVnetConnectionProperties_STATUS(subject VnetConnectionProperties_STATUS) string {
+func RunJSONSerializationTestForVnetConnectionProperties_STATUS(t *rapid.T) {
+	subject := VnetConnectionProperties_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual VnetConnectionProperties_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -138,37 +108,29 @@ func RunJSONSerializationTestForVnetConnectionProperties_STATUS(subject VnetConn
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of VnetConnectionProperties_STATUS instances for property testing - lazily instantiated by
 // VnetConnectionProperties_STATUSGenerator()
-var vnetConnectionProperties_STATUSGenerator gopter.Gen
+var vnetConnectionProperties_STATUSGenerator *rapid.Generator[VnetConnectionProperties_STATUS]
 
 // VnetConnectionProperties_STATUSGenerator returns a generator of VnetConnectionProperties_STATUS instances for property testing.
-func VnetConnectionProperties_STATUSGenerator() gopter.Gen {
+func VnetConnectionProperties_STATUSGenerator() *rapid.Generator[VnetConnectionProperties_STATUS] {
 	if vnetConnectionProperties_STATUSGenerator != nil {
 		return vnetConnectionProperties_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForVnetConnectionProperties_STATUS(generators)
-	vnetConnectionProperties_STATUSGenerator = gen.Struct(reflect.TypeOf(VnetConnectionProperties_STATUS{}), generators)
+	provisioningState := rapid.Ptr(rapid.SampledFrom([]VnetConnectionProvisioningState_STATUS{VnetConnectionProvisioningState_STATUS_Canceled, VnetConnectionProvisioningState_STATUS_Deleting, VnetConnectionProvisioningState_STATUS_Failed, VnetConnectionProvisioningState_STATUS_InProgress, VnetConnectionProvisioningState_STATUS_Succeeded, VnetConnectionProvisioningState_STATUS_Updating}), true)
+	subnetId := rapid.Ptr(rapid.String(), true)
+
+	vnetConnectionProperties_STATUSGenerator = rapid.Custom(func(t *rapid.T) VnetConnectionProperties_STATUS {
+		var result VnetConnectionProperties_STATUS
+		result.ProvisioningState = provisioningState.Draw(t, "ProvisioningState")
+		result.SubnetId = subnetId.Draw(t, "SubnetId")
+		return result
+	})
 
 	return vnetConnectionProperties_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForVnetConnectionProperties_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForVnetConnectionProperties_STATUS(gens map[string]gopter.Gen) {
-	gens["ProvisioningState"] = gen.PtrOf(gen.OneConstOf(
-		VnetConnectionProvisioningState_STATUS_Canceled,
-		VnetConnectionProvisioningState_STATUS_Deleting,
-		VnetConnectionProvisioningState_STATUS_Failed,
-		VnetConnectionProvisioningState_STATUS_InProgress,
-		VnetConnectionProvisioningState_STATUS_Succeeded,
-		VnetConnectionProvisioningState_STATUS_Updating))
-	gens["SubnetId"] = gen.PtrOf(gen.AlphaString())
 }

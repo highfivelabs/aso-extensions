@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_WorkspaceGroupUser_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of WorkspaceGroupUser round trips to the hub storage version and back losslessly
 func Test_WorkspaceGroupUser_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_WorkspaceGroupUser_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceGroupUser to hub returns original",
-		prop.ForAll(RunResourceConversionTestForWorkspaceGroupUser, WorkspaceGroupUserGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceGroupUserGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.WorkspaceGroupUser
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual WorkspaceGroupUser
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForWorkspaceGroupUser tests if a specific instance of WorkspaceGroupUser round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForWorkspaceGroupUser(subject WorkspaceGroupUser) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.WorkspaceGroupUser
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual WorkspaceGroupUser
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_WorkspaceGroupUser_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceGroupUser can be assigned to storage and back losslessly
 func Test_WorkspaceGroupUser_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_WorkspaceGroupUser_WhenPropertiesConverted_RoundTripsWithoutLoss(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceGroupUser to WorkspaceGroupUser via AssignProperties_To_WorkspaceGroupUser & AssignProperties_From_WorkspaceGroupUser returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceGroupUser, WorkspaceGroupUserGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceGroupUserGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceGroupUser tests if a specific instance of WorkspaceGroupUser can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceGroupUser(subject WorkspaceGroupUser) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceGroupUser
+		err := copied.AssignProperties_To_WorkspaceGroupUser(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceGroupUser
-	err := copied.AssignProperties_To_WorkspaceGroupUser(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceGroupUser
+		err = actual.AssignProperties_From_WorkspaceGroupUser(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceGroupUser
-	err = actual.AssignProperties_From_WorkspaceGroupUser(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceGroupUser_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_WorkspaceGroupUser_WhenSerializedToJson_DeserializesAsEqual(t *testing
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceGroupUser via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceGroupUser, WorkspaceGroupUserGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceGroupUser)
 }
 
 // RunJSONSerializationTestForWorkspaceGroupUser runs a test to see if a specific instance of WorkspaceGroupUser round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceGroupUser(subject WorkspaceGroupUser) string {
+func RunJSONSerializationTestForWorkspaceGroupUser(t *rapid.T) {
+	subject := WorkspaceGroupUserGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceGroupUser
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,34 +122,33 @@ func RunJSONSerializationTestForWorkspaceGroupUser(subject WorkspaceGroupUser) s
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceGroupUser instances for property testing - lazily instantiated by WorkspaceGroupUserGenerator()
-var workspaceGroupUserGenerator gopter.Gen
+var workspaceGroupUserGenerator *rapid.Generator[WorkspaceGroupUser]
 
 // WorkspaceGroupUserGenerator returns a generator of WorkspaceGroupUser instances for property testing.
-func WorkspaceGroupUserGenerator() gopter.Gen {
+func WorkspaceGroupUserGenerator() *rapid.Generator[WorkspaceGroupUser] {
 	if workspaceGroupUserGenerator != nil {
 		return workspaceGroupUserGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForWorkspaceGroupUser(generators)
-	workspaceGroupUserGenerator = gen.Struct(reflect.TypeOf(WorkspaceGroupUser{}), generators)
+	spec := WorkspaceGroupUser_SpecGenerator()
+	status := WorkspaceGroupUser_STATUSGenerator()
+
+	workspaceGroupUserGenerator = rapid.Custom(func(t *rapid.T) WorkspaceGroupUser {
+		var result WorkspaceGroupUser
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return workspaceGroupUserGenerator
 }
 
-// AddRelatedPropertyGeneratorsForWorkspaceGroupUser is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceGroupUser(gens map[string]gopter.Gen) {
-	gens["Spec"] = WorkspaceGroupUser_SpecGenerator()
-	gens["Status"] = WorkspaceGroupUser_STATUSGenerator()
-}
-
+// Test_WorkspaceGroupUserOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceGroupUserOperatorSpec can be assigned to storage and back losslessly
 func Test_WorkspaceGroupUserOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -186,44 +156,34 @@ func Test_WorkspaceGroupUserOperatorSpec_WhenPropertiesConverted_RoundTripsWitho
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceGroupUserOperatorSpec to WorkspaceGroupUserOperatorSpec via AssignProperties_To_WorkspaceGroupUserOperatorSpec & AssignProperties_From_WorkspaceGroupUserOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceGroupUserOperatorSpec, WorkspaceGroupUserOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceGroupUserOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceGroupUserOperatorSpec tests if a specific instance of WorkspaceGroupUserOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceGroupUserOperatorSpec(subject WorkspaceGroupUserOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceGroupUserOperatorSpec
+		err := copied.AssignProperties_To_WorkspaceGroupUserOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceGroupUserOperatorSpec
-	err := copied.AssignProperties_To_WorkspaceGroupUserOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceGroupUserOperatorSpec
+		err = actual.AssignProperties_From_WorkspaceGroupUserOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceGroupUserOperatorSpec
-	err = actual.AssignProperties_From_WorkspaceGroupUserOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceGroupUserOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -233,29 +193,23 @@ func Test_WorkspaceGroupUserOperatorSpec_WhenSerializedToJson_DeserializesAsEqua
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceGroupUserOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceGroupUserOperatorSpec, WorkspaceGroupUserOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceGroupUserOperatorSpec)
 }
 
 // RunJSONSerializationTestForWorkspaceGroupUserOperatorSpec runs a test to see if a specific instance of WorkspaceGroupUserOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceGroupUserOperatorSpec(subject WorkspaceGroupUserOperatorSpec) string {
+func RunJSONSerializationTestForWorkspaceGroupUserOperatorSpec(t *rapid.T) {
+	subject := WorkspaceGroupUserOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceGroupUserOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -264,28 +218,26 @@ func RunJSONSerializationTestForWorkspaceGroupUserOperatorSpec(subject Workspace
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceGroupUserOperatorSpec instances for property testing - lazily instantiated by
 // WorkspaceGroupUserOperatorSpecGenerator()
-var workspaceGroupUserOperatorSpecGenerator gopter.Gen
+var workspaceGroupUserOperatorSpecGenerator *rapid.Generator[WorkspaceGroupUserOperatorSpec]
 
 // WorkspaceGroupUserOperatorSpecGenerator returns a generator of WorkspaceGroupUserOperatorSpec instances for property testing.
-func WorkspaceGroupUserOperatorSpecGenerator() gopter.Gen {
+func WorkspaceGroupUserOperatorSpecGenerator() *rapid.Generator[WorkspaceGroupUserOperatorSpec] {
 	if workspaceGroupUserOperatorSpecGenerator != nil {
 		return workspaceGroupUserOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	workspaceGroupUserOperatorSpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceGroupUserOperatorSpec{}), generators)
+	workspaceGroupUserOperatorSpecGenerator = rapid.Just(WorkspaceGroupUserOperatorSpec{})
 
 	return workspaceGroupUserOperatorSpecGenerator
 }
 
+// Test_WorkspaceGroupUser_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceGroupUser_STATUS can be assigned to storage and back losslessly
 func Test_WorkspaceGroupUser_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -293,44 +245,34 @@ func Test_WorkspaceGroupUser_STATUS_WhenPropertiesConverted_RoundTripsWithoutLos
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceGroupUser_STATUS to WorkspaceGroupUser_STATUS via AssignProperties_To_WorkspaceGroupUser_STATUS & AssignProperties_From_WorkspaceGroupUser_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceGroupUser_STATUS, WorkspaceGroupUser_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceGroupUser_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceGroupUser_STATUS tests if a specific instance of WorkspaceGroupUser_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceGroupUser_STATUS(subject WorkspaceGroupUser_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceGroupUser_STATUS
+		err := copied.AssignProperties_To_WorkspaceGroupUser_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceGroupUser_STATUS
-	err := copied.AssignProperties_To_WorkspaceGroupUser_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceGroupUser_STATUS
+		err = actual.AssignProperties_From_WorkspaceGroupUser_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceGroupUser_STATUS
-	err = actual.AssignProperties_From_WorkspaceGroupUser_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceGroupUser_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -340,29 +282,23 @@ func Test_WorkspaceGroupUser_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceGroupUser_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceGroupUser_STATUS, WorkspaceGroupUser_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceGroupUser_STATUS)
 }
 
 // RunJSONSerializationTestForWorkspaceGroupUser_STATUS runs a test to see if a specific instance of WorkspaceGroupUser_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceGroupUser_STATUS(subject WorkspaceGroupUser_STATUS) string {
+func RunJSONSerializationTestForWorkspaceGroupUser_STATUS(t *rapid.T) {
+	subject := WorkspaceGroupUser_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceGroupUser_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -371,28 +307,26 @@ func RunJSONSerializationTestForWorkspaceGroupUser_STATUS(subject WorkspaceGroup
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceGroupUser_STATUS instances for property testing - lazily instantiated by
 // WorkspaceGroupUser_STATUSGenerator()
-var workspaceGroupUser_STATUSGenerator gopter.Gen
+var workspaceGroupUser_STATUSGenerator *rapid.Generator[WorkspaceGroupUser_STATUS]
 
 // WorkspaceGroupUser_STATUSGenerator returns a generator of WorkspaceGroupUser_STATUS instances for property testing.
-func WorkspaceGroupUser_STATUSGenerator() gopter.Gen {
+func WorkspaceGroupUser_STATUSGenerator() *rapid.Generator[WorkspaceGroupUser_STATUS] {
 	if workspaceGroupUser_STATUSGenerator != nil {
 		return workspaceGroupUser_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	workspaceGroupUser_STATUSGenerator = gen.Struct(reflect.TypeOf(WorkspaceGroupUser_STATUS{}), generators)
+	workspaceGroupUser_STATUSGenerator = rapid.Just(WorkspaceGroupUser_STATUS{})
 
 	return workspaceGroupUser_STATUSGenerator
 }
 
+// Test_WorkspaceGroupUser_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of WorkspaceGroupUser_Spec can be assigned to storage and back losslessly
 func Test_WorkspaceGroupUser_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -400,44 +334,34 @@ func Test_WorkspaceGroupUser_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from WorkspaceGroupUser_Spec to WorkspaceGroupUser_Spec via AssignProperties_To_WorkspaceGroupUser_Spec & AssignProperties_From_WorkspaceGroupUser_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForWorkspaceGroupUser_Spec, WorkspaceGroupUser_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := WorkspaceGroupUser_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForWorkspaceGroupUser_Spec tests if a specific instance of WorkspaceGroupUser_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForWorkspaceGroupUser_Spec(subject WorkspaceGroupUser_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.WorkspaceGroupUser_Spec
+		err := copied.AssignProperties_To_WorkspaceGroupUser_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.WorkspaceGroupUser_Spec
-	err := copied.AssignProperties_To_WorkspaceGroupUser_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual WorkspaceGroupUser_Spec
+		err = actual.AssignProperties_From_WorkspaceGroupUser_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual WorkspaceGroupUser_Spec
-	err = actual.AssignProperties_From_WorkspaceGroupUser_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_WorkspaceGroupUser_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -447,29 +371,23 @@ func Test_WorkspaceGroupUser_Spec_WhenSerializedToJson_DeserializesAsEqual(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of WorkspaceGroupUser_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForWorkspaceGroupUser_Spec, WorkspaceGroupUser_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForWorkspaceGroupUser_Spec)
 }
 
 // RunJSONSerializationTestForWorkspaceGroupUser_Spec runs a test to see if a specific instance of WorkspaceGroupUser_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForWorkspaceGroupUser_Spec(subject WorkspaceGroupUser_Spec) string {
+func RunJSONSerializationTestForWorkspaceGroupUser_Spec(t *rapid.T) {
+	subject := WorkspaceGroupUser_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual WorkspaceGroupUser_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -478,44 +396,29 @@ func RunJSONSerializationTestForWorkspaceGroupUser_Spec(subject WorkspaceGroupUs
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of WorkspaceGroupUser_Spec instances for property testing - lazily instantiated by
 // WorkspaceGroupUser_SpecGenerator()
-var workspaceGroupUser_SpecGenerator gopter.Gen
+var workspaceGroupUser_SpecGenerator *rapid.Generator[WorkspaceGroupUser_Spec]
 
 // WorkspaceGroupUser_SpecGenerator returns a generator of WorkspaceGroupUser_Spec instances for property testing.
-// We first initialize workspaceGroupUser_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func WorkspaceGroupUser_SpecGenerator() gopter.Gen {
+func WorkspaceGroupUser_SpecGenerator() *rapid.Generator[WorkspaceGroupUser_Spec] {
 	if workspaceGroupUser_SpecGenerator != nil {
 		return workspaceGroupUser_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceGroupUser_Spec(generators)
-	workspaceGroupUser_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceGroupUser_Spec{}), generators)
+	azureName := rapid.String()
+	operatorSpec := rapid.Ptr(WorkspaceGroupUserOperatorSpecGenerator(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForWorkspaceGroupUser_Spec(generators)
-	AddRelatedPropertyGeneratorsForWorkspaceGroupUser_Spec(generators)
-	workspaceGroupUser_SpecGenerator = gen.Struct(reflect.TypeOf(WorkspaceGroupUser_Spec{}), generators)
+	workspaceGroupUser_SpecGenerator = rapid.Custom(func(t *rapid.T) WorkspaceGroupUser_Spec {
+		var result WorkspaceGroupUser_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		return result
+	})
 
 	return workspaceGroupUser_SpecGenerator
-}
-
-// AddIndependentPropertyGeneratorsForWorkspaceGroupUser_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForWorkspaceGroupUser_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-}
-
-// AddRelatedPropertyGeneratorsForWorkspaceGroupUser_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForWorkspaceGroupUser_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(WorkspaceGroupUserOperatorSpecGenerator())
 }

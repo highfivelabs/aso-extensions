@@ -10,14 +10,11 @@ import (
 	storage "github.com/highfivelabs/aso-extensions/apis/arm/apimanagement/v20240501/storage"
 	"github.com/kr/pretty"
 	"github.com/kylelemons/godebug/diff"
-	"github.com/leanovate/gopter"
-	"github.com/leanovate/gopter/gen"
-	"github.com/leanovate/gopter/prop"
-	"os"
-	"reflect"
+	"pgregory.net/rapid"
 	"testing"
 )
 
+// Test_ApiOperation_WhenConvertedToHub_RoundTripsWithoutLoss tests if a specific instance of ApiOperation round trips to the hub storage version and back losslessly
 func Test_ApiOperation_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -25,47 +22,37 @@ func Test_ApiOperation_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	parameters.MinSuccessfulTests = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ApiOperation to hub returns original",
-		prop.ForAll(RunResourceConversionTestForApiOperation, ApiOperationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ApiOperationGenerator().Draw(t, "subject")
+		// Copy subject to make sure conversion doesn't modify it
+		copied := subject.DeepCopy()
+
+		// Convert to our hub version
+		var hub storage.ApiOperation
+		err := copied.ConvertTo(&hub)
+		if err != nil {
+			t.Fatal("ConvertTo: " + err.Error())
+		}
+
+		// Convert from our hub version
+		var actual ApiOperation
+		err = actual.ConvertFrom(&hub)
+		if err != nil {
+			t.Fatal("ConvertFrom: " + err.Error())
+		}
+
+		// Compare actual with what we started with
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
-// RunResourceConversionTestForApiOperation tests if a specific instance of ApiOperation round trips to the hub storage version and back losslessly
-func RunResourceConversionTestForApiOperation(subject ApiOperation) string {
-	// Copy subject to make sure conversion doesn't modify it
-	copied := subject.DeepCopy()
-
-	// Convert to our hub version
-	var hub storage.ApiOperation
-	err := copied.ConvertTo(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Convert from our hub version
-	var actual ApiOperation
-	err = actual.ConvertFrom(&hub)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Compare actual with what we started with
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
-}
-
+// Test_ApiOperation_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ApiOperation can be assigned to storage and back losslessly
 func Test_ApiOperation_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -73,44 +60,34 @@ func Test_ApiOperation_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ApiOperation to ApiOperation via AssignProperties_To_ApiOperation & AssignProperties_From_ApiOperation returns original",
-		prop.ForAll(RunPropertyAssignmentTestForApiOperation, ApiOperationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ApiOperationGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForApiOperation tests if a specific instance of ApiOperation can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForApiOperation(subject ApiOperation) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ApiOperation
+		err := copied.AssignProperties_To_ApiOperation(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ApiOperation
-	err := copied.AssignProperties_To_ApiOperation(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ApiOperation
+		err = actual.AssignProperties_From_ApiOperation(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ApiOperation
-	err = actual.AssignProperties_From_ApiOperation(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ApiOperation_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,29 +97,23 @@ func Test_ApiOperation_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 20
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiOperation via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiOperation, ApiOperationGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiOperation)
 }
 
 // RunJSONSerializationTestForApiOperation runs a test to see if a specific instance of ApiOperation round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiOperation(subject ApiOperation) string {
+func RunJSONSerializationTestForApiOperation(t *rapid.T) {
+	subject := ApiOperationGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiOperation
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -151,34 +122,33 @@ func RunJSONSerializationTestForApiOperation(subject ApiOperation) string {
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiOperation instances for property testing - lazily instantiated by ApiOperationGenerator()
-var apiOperationGenerator gopter.Gen
+var apiOperationGenerator *rapid.Generator[ApiOperation]
 
 // ApiOperationGenerator returns a generator of ApiOperation instances for property testing.
-func ApiOperationGenerator() gopter.Gen {
+func ApiOperationGenerator() *rapid.Generator[ApiOperation] {
 	if apiOperationGenerator != nil {
 		return apiOperationGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddRelatedPropertyGeneratorsForApiOperation(generators)
-	apiOperationGenerator = gen.Struct(reflect.TypeOf(ApiOperation{}), generators)
+	spec := ApiOperation_SpecGenerator()
+	status := ApiOperation_STATUSGenerator()
+
+	apiOperationGenerator = rapid.Custom(func(t *rapid.T) ApiOperation {
+		var result ApiOperation
+		result.Spec = spec.Draw(t, "Spec")
+		result.Status = status.Draw(t, "Status")
+		return result
+	})
 
 	return apiOperationGenerator
 }
 
-// AddRelatedPropertyGeneratorsForApiOperation is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForApiOperation(gens map[string]gopter.Gen) {
-	gens["Spec"] = ApiOperation_SpecGenerator()
-	gens["Status"] = ApiOperation_STATUSGenerator()
-}
-
+// Test_ApiOperationOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ApiOperationOperatorSpec can be assigned to storage and back losslessly
 func Test_ApiOperationOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -186,44 +156,34 @@ func Test_ApiOperationOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ApiOperationOperatorSpec to ApiOperationOperatorSpec via AssignProperties_To_ApiOperationOperatorSpec & AssignProperties_From_ApiOperationOperatorSpec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForApiOperationOperatorSpec, ApiOperationOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ApiOperationOperatorSpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForApiOperationOperatorSpec tests if a specific instance of ApiOperationOperatorSpec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForApiOperationOperatorSpec(subject ApiOperationOperatorSpec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ApiOperationOperatorSpec
+		err := copied.AssignProperties_To_ApiOperationOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ApiOperationOperatorSpec
-	err := copied.AssignProperties_To_ApiOperationOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ApiOperationOperatorSpec
+		err = actual.AssignProperties_From_ApiOperationOperatorSpec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ApiOperationOperatorSpec
-	err = actual.AssignProperties_From_ApiOperationOperatorSpec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ApiOperationOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -233,29 +193,23 @@ func Test_ApiOperationOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiOperationOperatorSpec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiOperationOperatorSpec, ApiOperationOperatorSpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiOperationOperatorSpec)
 }
 
 // RunJSONSerializationTestForApiOperationOperatorSpec runs a test to see if a specific instance of ApiOperationOperatorSpec round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiOperationOperatorSpec(subject ApiOperationOperatorSpec) string {
+func RunJSONSerializationTestForApiOperationOperatorSpec(t *rapid.T) {
+	subject := ApiOperationOperatorSpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiOperationOperatorSpec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -264,28 +218,26 @@ func RunJSONSerializationTestForApiOperationOperatorSpec(subject ApiOperationOpe
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiOperationOperatorSpec instances for property testing - lazily instantiated by
 // ApiOperationOperatorSpecGenerator()
-var apiOperationOperatorSpecGenerator gopter.Gen
+var apiOperationOperatorSpecGenerator *rapid.Generator[ApiOperationOperatorSpec]
 
 // ApiOperationOperatorSpecGenerator returns a generator of ApiOperationOperatorSpec instances for property testing.
-func ApiOperationOperatorSpecGenerator() gopter.Gen {
+func ApiOperationOperatorSpecGenerator() *rapid.Generator[ApiOperationOperatorSpec] {
 	if apiOperationOperatorSpecGenerator != nil {
 		return apiOperationOperatorSpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	apiOperationOperatorSpecGenerator = gen.Struct(reflect.TypeOf(ApiOperationOperatorSpec{}), generators)
+	apiOperationOperatorSpecGenerator = rapid.Just(ApiOperationOperatorSpec{})
 
 	return apiOperationOperatorSpecGenerator
 }
 
+// Test_ApiOperation_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ApiOperation_STATUS can be assigned to storage and back losslessly
 func Test_ApiOperation_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -293,44 +245,34 @@ func Test_ApiOperation_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ApiOperation_STATUS to ApiOperation_STATUS via AssignProperties_To_ApiOperation_STATUS & AssignProperties_From_ApiOperation_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForApiOperation_STATUS, ApiOperation_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ApiOperation_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForApiOperation_STATUS tests if a specific instance of ApiOperation_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForApiOperation_STATUS(subject ApiOperation_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ApiOperation_STATUS
+		err := copied.AssignProperties_To_ApiOperation_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ApiOperation_STATUS
-	err := copied.AssignProperties_To_ApiOperation_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ApiOperation_STATUS
+		err = actual.AssignProperties_From_ApiOperation_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ApiOperation_STATUS
-	err = actual.AssignProperties_From_ApiOperation_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ApiOperation_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -340,29 +282,23 @@ func Test_ApiOperation_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testin
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiOperation_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiOperation_STATUS, ApiOperation_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiOperation_STATUS)
 }
 
 // RunJSONSerializationTestForApiOperation_STATUS runs a test to see if a specific instance of ApiOperation_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiOperation_STATUS(subject ApiOperation_STATUS) string {
+func RunJSONSerializationTestForApiOperation_STATUS(t *rapid.T) {
+	subject := ApiOperation_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiOperation_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -371,57 +307,45 @@ func RunJSONSerializationTestForApiOperation_STATUS(subject ApiOperation_STATUS)
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiOperation_STATUS instances for property testing - lazily instantiated by
 // ApiOperation_STATUSGenerator()
-var apiOperation_STATUSGenerator gopter.Gen
+var apiOperation_STATUSGenerator *rapid.Generator[ApiOperation_STATUS]
 
 // ApiOperation_STATUSGenerator returns a generator of ApiOperation_STATUS instances for property testing.
-// We first initialize apiOperation_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ApiOperation_STATUSGenerator() gopter.Gen {
+func ApiOperation_STATUSGenerator() *rapid.Generator[ApiOperation_STATUS] {
 	if apiOperation_STATUSGenerator != nil {
 		return apiOperation_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiOperation_STATUS(generators)
-	apiOperation_STATUSGenerator = gen.Struct(reflect.TypeOf(ApiOperation_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	request := rapid.Ptr(RequestContract_STATUSGenerator(), true)
+	responses := rapid.SliceOf(ResponseContract_STATUSGenerator())
+	templateParameters := rapid.SliceOf(ParameterContract_STATUSGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiOperation_STATUS(generators)
-	AddRelatedPropertyGeneratorsForApiOperation_STATUS(generators)
-	apiOperation_STATUSGenerator = gen.Struct(reflect.TypeOf(ApiOperation_STATUS{}), generators)
+	apiOperation_STATUSGenerator = rapid.Custom(func(t *rapid.T) ApiOperation_STATUS {
+		var result ApiOperation_STATUS
+		result.Description = ptrString.Draw(t, "Description")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.Id = ptrString.Draw(t, "Id")
+		result.Method = ptrString.Draw(t, "Method")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Policies = ptrString.Draw(t, "Policies")
+		result.Request = request.Draw(t, "Request")
+		result.Responses = responses.Draw(t, "Responses")
+		result.TemplateParameters = templateParameters.Draw(t, "TemplateParameters")
+		result.Type = ptrString.Draw(t, "Type")
+		result.UrlTemplate = ptrString.Draw(t, "UrlTemplate")
+		return result
+	})
 
 	return apiOperation_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForApiOperation_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForApiOperation_STATUS(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["DisplayName"] = gen.PtrOf(gen.AlphaString())
-	gens["Id"] = gen.PtrOf(gen.AlphaString())
-	gens["Method"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Policies"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-	gens["UrlTemplate"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForApiOperation_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForApiOperation_STATUS(gens map[string]gopter.Gen) {
-	gens["Request"] = gen.PtrOf(RequestContract_STATUSGenerator())
-	gens["Responses"] = gen.SliceOf(ResponseContract_STATUSGenerator())
-	gens["TemplateParameters"] = gen.SliceOf(ParameterContract_STATUSGenerator())
-}
-
+// Test_ApiOperation_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ApiOperation_Spec can be assigned to storage and back losslessly
 func Test_ApiOperation_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -429,44 +353,34 @@ func Test_ApiOperation_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ApiOperation_Spec to ApiOperation_Spec via AssignProperties_To_ApiOperation_Spec & AssignProperties_From_ApiOperation_Spec returns original",
-		prop.ForAll(RunPropertyAssignmentTestForApiOperation_Spec, ApiOperation_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ApiOperation_SpecGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForApiOperation_Spec tests if a specific instance of ApiOperation_Spec can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForApiOperation_Spec(subject ApiOperation_Spec) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ApiOperation_Spec
+		err := copied.AssignProperties_To_ApiOperation_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ApiOperation_Spec
-	err := copied.AssignProperties_To_ApiOperation_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ApiOperation_Spec
+		err = actual.AssignProperties_From_ApiOperation_Spec(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ApiOperation_Spec
-	err = actual.AssignProperties_From_ApiOperation_Spec(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ApiOperation_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -476,29 +390,23 @@ func Test_ApiOperation_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ApiOperation_Spec via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForApiOperation_Spec, ApiOperation_SpecGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForApiOperation_Spec)
 }
 
 // RunJSONSerializationTestForApiOperation_Spec runs a test to see if a specific instance of ApiOperation_Spec round trips to JSON and back losslessly
-func RunJSONSerializationTestForApiOperation_Spec(subject ApiOperation_Spec) string {
+func RunJSONSerializationTestForApiOperation_Spec(t *rapid.T) {
+	subject := ApiOperation_SpecGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ApiOperation_Spec
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -507,55 +415,46 @@ func RunJSONSerializationTestForApiOperation_Spec(subject ApiOperation_Spec) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ApiOperation_Spec instances for property testing - lazily instantiated by ApiOperation_SpecGenerator()
-var apiOperation_SpecGenerator gopter.Gen
+var apiOperation_SpecGenerator *rapid.Generator[ApiOperation_Spec]
 
 // ApiOperation_SpecGenerator returns a generator of ApiOperation_Spec instances for property testing.
-// We first initialize apiOperation_SpecGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ApiOperation_SpecGenerator() gopter.Gen {
+func ApiOperation_SpecGenerator() *rapid.Generator[ApiOperation_Spec] {
 	if apiOperation_SpecGenerator != nil {
 		return apiOperation_SpecGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiOperation_Spec(generators)
-	apiOperation_SpecGenerator = gen.Struct(reflect.TypeOf(ApiOperation_Spec{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	ptrString1 := rapid.Ptr(rapid.String(), true)
+	azureName := rapid.String()
+	operatorSpec := rapid.Ptr(ApiOperationOperatorSpecGenerator(), true)
+	request := rapid.Ptr(RequestContractGenerator(), true)
+	responses := rapid.SliceOf(ResponseContractGenerator())
+	templateParameters := rapid.SliceOf(ParameterContractGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForApiOperation_Spec(generators)
-	AddRelatedPropertyGeneratorsForApiOperation_Spec(generators)
-	apiOperation_SpecGenerator = gen.Struct(reflect.TypeOf(ApiOperation_Spec{}), generators)
+	apiOperation_SpecGenerator = rapid.Custom(func(t *rapid.T) ApiOperation_Spec {
+		var result ApiOperation_Spec
+		result.AzureName = azureName.Draw(t, "AzureName")
+		result.Description = ptrString.Draw(t, "Description")
+		result.DisplayName = ptrString.Draw(t, "DisplayName")
+		result.Method = ptrString1.Draw(t, "Method")
+		result.OperatorSpec = operatorSpec.Draw(t, "OperatorSpec")
+		result.Policies = ptrString1.Draw(t, "Policies")
+		result.Request = request.Draw(t, "Request")
+		result.Responses = responses.Draw(t, "Responses")
+		result.TemplateParameters = templateParameters.Draw(t, "TemplateParameters")
+		result.UrlTemplate = ptrString.Draw(t, "UrlTemplate")
+		return result
+	})
 
 	return apiOperation_SpecGenerator
 }
 
-// AddIndependentPropertyGeneratorsForApiOperation_Spec is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForApiOperation_Spec(gens map[string]gopter.Gen) {
-	gens["AzureName"] = gen.AlphaString()
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["DisplayName"] = gen.PtrOf(gen.AlphaString())
-	gens["Method"] = gen.PtrOf(gen.AlphaString())
-	gens["Policies"] = gen.PtrOf(gen.AlphaString())
-	gens["UrlTemplate"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForApiOperation_Spec is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForApiOperation_Spec(gens map[string]gopter.Gen) {
-	gens["OperatorSpec"] = gen.PtrOf(ApiOperationOperatorSpecGenerator())
-	gens["Request"] = gen.PtrOf(RequestContractGenerator())
-	gens["Responses"] = gen.SliceOf(ResponseContractGenerator())
-	gens["TemplateParameters"] = gen.SliceOf(ParameterContractGenerator())
-}
-
+// Test_ParameterContract_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ParameterContract can be assigned to storage and back losslessly
 func Test_ParameterContract_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -563,44 +462,34 @@ func Test_ParameterContract_WhenPropertiesConverted_RoundTripsWithoutLoss(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ParameterContract to ParameterContract via AssignProperties_To_ParameterContract & AssignProperties_From_ParameterContract returns original",
-		prop.ForAll(RunPropertyAssignmentTestForParameterContract, ParameterContractGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ParameterContractGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForParameterContract tests if a specific instance of ParameterContract can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForParameterContract(subject ParameterContract) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ParameterContract
+		err := copied.AssignProperties_To_ParameterContract(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ParameterContract
-	err := copied.AssignProperties_To_ParameterContract(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ParameterContract
+		err = actual.AssignProperties_From_ParameterContract(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ParameterContract
-	err = actual.AssignProperties_From_ParameterContract(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ParameterContract_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -610,29 +499,23 @@ func Test_ParameterContract_WhenSerializedToJson_DeserializesAsEqual(t *testing.
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ParameterContract via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForParameterContract, ParameterContractGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForParameterContract)
 }
 
 // RunJSONSerializationTestForParameterContract runs a test to see if a specific instance of ParameterContract round trips to JSON and back losslessly
-func RunJSONSerializationTestForParameterContract(subject ParameterContract) string {
+func RunJSONSerializationTestForParameterContract(t *rapid.T) {
+	subject := ParameterContractGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ParameterContract
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -641,56 +524,44 @@ func RunJSONSerializationTestForParameterContract(subject ParameterContract) str
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ParameterContract instances for property testing - lazily instantiated by ParameterContractGenerator()
-var parameterContractGenerator gopter.Gen
+var parameterContractGenerator *rapid.Generator[ParameterContract]
 
 // ParameterContractGenerator returns a generator of ParameterContract instances for property testing.
-// We first initialize parameterContractGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ParameterContractGenerator() gopter.Gen {
+func ParameterContractGenerator() *rapid.Generator[ParameterContract] {
 	if parameterContractGenerator != nil {
 		return parameterContractGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForParameterContract(generators)
-	parameterContractGenerator = gen.Struct(reflect.TypeOf(ParameterContract{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	examples := rapid.MapOf(
+		rapid.String(),
+		ParameterExampleContractGenerator())
+	required := rapid.Ptr(rapid.Bool(), true)
+	values := rapid.SliceOf(rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForParameterContract(generators)
-	AddRelatedPropertyGeneratorsForParameterContract(generators)
-	parameterContractGenerator = gen.Struct(reflect.TypeOf(ParameterContract{}), generators)
+	parameterContractGenerator = rapid.Custom(func(t *rapid.T) ParameterContract {
+		var result ParameterContract
+		result.DefaultValue = ptrString.Draw(t, "DefaultValue")
+		result.Description = ptrString.Draw(t, "Description")
+		result.Examples = examples.Draw(t, "Examples")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Required = required.Draw(t, "Required")
+		result.SchemaId = ptrString.Draw(t, "SchemaId")
+		result.Type = ptrString.Draw(t, "Type")
+		result.TypeName = ptrString.Draw(t, "TypeName")
+		result.Values = values.Draw(t, "Values")
+		return result
+	})
 
 	return parameterContractGenerator
 }
 
-// AddIndependentPropertyGeneratorsForParameterContract is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForParameterContract(gens map[string]gopter.Gen) {
-	gens["DefaultValue"] = gen.PtrOf(gen.AlphaString())
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Required"] = gen.PtrOf(gen.Bool())
-	gens["SchemaId"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-	gens["TypeName"] = gen.PtrOf(gen.AlphaString())
-	gens["Values"] = gen.SliceOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForParameterContract is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForParameterContract(gens map[string]gopter.Gen) {
-	gens["Examples"] = gen.MapOf(
-		gen.AlphaString(),
-		ParameterExampleContractGenerator())
-}
-
+// Test_ParameterContract_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ParameterContract_STATUS can be assigned to storage and back losslessly
 func Test_ParameterContract_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -698,44 +569,34 @@ func Test_ParameterContract_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ParameterContract_STATUS to ParameterContract_STATUS via AssignProperties_To_ParameterContract_STATUS & AssignProperties_From_ParameterContract_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForParameterContract_STATUS, ParameterContract_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ParameterContract_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForParameterContract_STATUS tests if a specific instance of ParameterContract_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForParameterContract_STATUS(subject ParameterContract_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ParameterContract_STATUS
+		err := copied.AssignProperties_To_ParameterContract_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ParameterContract_STATUS
-	err := copied.AssignProperties_To_ParameterContract_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ParameterContract_STATUS
+		err = actual.AssignProperties_From_ParameterContract_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ParameterContract_STATUS
-	err = actual.AssignProperties_From_ParameterContract_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ParameterContract_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -745,29 +606,23 @@ func Test_ParameterContract_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ParameterContract_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForParameterContract_STATUS, ParameterContract_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForParameterContract_STATUS)
 }
 
 // RunJSONSerializationTestForParameterContract_STATUS runs a test to see if a specific instance of ParameterContract_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForParameterContract_STATUS(subject ParameterContract_STATUS) string {
+func RunJSONSerializationTestForParameterContract_STATUS(t *rapid.T) {
+	subject := ParameterContract_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ParameterContract_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -776,57 +631,45 @@ func RunJSONSerializationTestForParameterContract_STATUS(subject ParameterContra
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ParameterContract_STATUS instances for property testing - lazily instantiated by
 // ParameterContract_STATUSGenerator()
-var parameterContract_STATUSGenerator gopter.Gen
+var parameterContract_STATUSGenerator *rapid.Generator[ParameterContract_STATUS]
 
 // ParameterContract_STATUSGenerator returns a generator of ParameterContract_STATUS instances for property testing.
-// We first initialize parameterContract_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ParameterContract_STATUSGenerator() gopter.Gen {
+func ParameterContract_STATUSGenerator() *rapid.Generator[ParameterContract_STATUS] {
 	if parameterContract_STATUSGenerator != nil {
 		return parameterContract_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForParameterContract_STATUS(generators)
-	parameterContract_STATUSGenerator = gen.Struct(reflect.TypeOf(ParameterContract_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	examples := rapid.MapOf(
+		rapid.String(),
+		ParameterExampleContract_STATUSGenerator())
+	required := rapid.Ptr(rapid.Bool(), true)
+	values := rapid.SliceOf(rapid.String())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForParameterContract_STATUS(generators)
-	AddRelatedPropertyGeneratorsForParameterContract_STATUS(generators)
-	parameterContract_STATUSGenerator = gen.Struct(reflect.TypeOf(ParameterContract_STATUS{}), generators)
+	parameterContract_STATUSGenerator = rapid.Custom(func(t *rapid.T) ParameterContract_STATUS {
+		var result ParameterContract_STATUS
+		result.DefaultValue = ptrString.Draw(t, "DefaultValue")
+		result.Description = ptrString.Draw(t, "Description")
+		result.Examples = examples.Draw(t, "Examples")
+		result.Name = ptrString.Draw(t, "Name")
+		result.Required = required.Draw(t, "Required")
+		result.SchemaId = ptrString.Draw(t, "SchemaId")
+		result.Type = ptrString.Draw(t, "Type")
+		result.TypeName = ptrString.Draw(t, "TypeName")
+		result.Values = values.Draw(t, "Values")
+		return result
+	})
 
 	return parameterContract_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForParameterContract_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForParameterContract_STATUS(gens map[string]gopter.Gen) {
-	gens["DefaultValue"] = gen.PtrOf(gen.AlphaString())
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["Name"] = gen.PtrOf(gen.AlphaString())
-	gens["Required"] = gen.PtrOf(gen.Bool())
-	gens["SchemaId"] = gen.PtrOf(gen.AlphaString())
-	gens["Type"] = gen.PtrOf(gen.AlphaString())
-	gens["TypeName"] = gen.PtrOf(gen.AlphaString())
-	gens["Values"] = gen.SliceOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForParameterContract_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForParameterContract_STATUS(gens map[string]gopter.Gen) {
-	gens["Examples"] = gen.MapOf(
-		gen.AlphaString(),
-		ParameterExampleContract_STATUSGenerator())
-}
-
+// Test_ParameterExampleContract_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ParameterExampleContract can be assigned to storage and back losslessly
 func Test_ParameterExampleContract_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -834,44 +677,34 @@ func Test_ParameterExampleContract_WhenPropertiesConverted_RoundTripsWithoutLoss
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ParameterExampleContract to ParameterExampleContract via AssignProperties_To_ParameterExampleContract & AssignProperties_From_ParameterExampleContract returns original",
-		prop.ForAll(RunPropertyAssignmentTestForParameterExampleContract, ParameterExampleContractGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ParameterExampleContractGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForParameterExampleContract tests if a specific instance of ParameterExampleContract can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForParameterExampleContract(subject ParameterExampleContract) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ParameterExampleContract
+		err := copied.AssignProperties_To_ParameterExampleContract(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ParameterExampleContract
-	err := copied.AssignProperties_To_ParameterExampleContract(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ParameterExampleContract
+		err = actual.AssignProperties_From_ParameterExampleContract(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ParameterExampleContract
-	err = actual.AssignProperties_From_ParameterExampleContract(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ParameterExampleContract_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -881,29 +714,23 @@ func Test_ParameterExampleContract_WhenSerializedToJson_DeserializesAsEqual(t *t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ParameterExampleContract via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForParameterExampleContract, ParameterExampleContractGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForParameterExampleContract)
 }
 
 // RunJSONSerializationTestForParameterExampleContract runs a test to see if a specific instance of ParameterExampleContract round trips to JSON and back losslessly
-func RunJSONSerializationTestForParameterExampleContract(subject ParameterExampleContract) string {
+func RunJSONSerializationTestForParameterExampleContract(t *rapid.T) {
+	subject := ParameterExampleContractGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ParameterExampleContract
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -912,36 +739,34 @@ func RunJSONSerializationTestForParameterExampleContract(subject ParameterExampl
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ParameterExampleContract instances for property testing - lazily instantiated by
 // ParameterExampleContractGenerator()
-var parameterExampleContractGenerator gopter.Gen
+var parameterExampleContractGenerator *rapid.Generator[ParameterExampleContract]
 
 // ParameterExampleContractGenerator returns a generator of ParameterExampleContract instances for property testing.
-func ParameterExampleContractGenerator() gopter.Gen {
+func ParameterExampleContractGenerator() *rapid.Generator[ParameterExampleContract] {
 	if parameterExampleContractGenerator != nil {
 		return parameterExampleContractGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForParameterExampleContract(generators)
-	parameterExampleContractGenerator = gen.Struct(reflect.TypeOf(ParameterExampleContract{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	parameterExampleContractGenerator = rapid.Custom(func(t *rapid.T) ParameterExampleContract {
+		var result ParameterExampleContract
+		result.Description = ptrString.Draw(t, "Description")
+		result.ExternalValue = ptrString.Draw(t, "ExternalValue")
+		result.Summary = ptrString.Draw(t, "Summary")
+		return result
+	})
 
 	return parameterExampleContractGenerator
 }
 
-// AddIndependentPropertyGeneratorsForParameterExampleContract is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForParameterExampleContract(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["ExternalValue"] = gen.PtrOf(gen.AlphaString())
-	gens["Summary"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_ParameterExampleContract_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ParameterExampleContract_STATUS can be assigned to storage and back losslessly
 func Test_ParameterExampleContract_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -949,44 +774,34 @@ func Test_ParameterExampleContract_STATUS_WhenPropertiesConverted_RoundTripsWith
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ParameterExampleContract_STATUS to ParameterExampleContract_STATUS via AssignProperties_To_ParameterExampleContract_STATUS & AssignProperties_From_ParameterExampleContract_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForParameterExampleContract_STATUS, ParameterExampleContract_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ParameterExampleContract_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForParameterExampleContract_STATUS tests if a specific instance of ParameterExampleContract_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForParameterExampleContract_STATUS(subject ParameterExampleContract_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ParameterExampleContract_STATUS
+		err := copied.AssignProperties_To_ParameterExampleContract_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ParameterExampleContract_STATUS
-	err := copied.AssignProperties_To_ParameterExampleContract_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ParameterExampleContract_STATUS
+		err = actual.AssignProperties_From_ParameterExampleContract_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ParameterExampleContract_STATUS
-	err = actual.AssignProperties_From_ParameterExampleContract_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ParameterExampleContract_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -996,29 +811,23 @@ func Test_ParameterExampleContract_STATUS_WhenSerializedToJson_DeserializesAsEqu
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ParameterExampleContract_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForParameterExampleContract_STATUS, ParameterExampleContract_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForParameterExampleContract_STATUS)
 }
 
 // RunJSONSerializationTestForParameterExampleContract_STATUS runs a test to see if a specific instance of ParameterExampleContract_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForParameterExampleContract_STATUS(subject ParameterExampleContract_STATUS) string {
+func RunJSONSerializationTestForParameterExampleContract_STATUS(t *rapid.T) {
+	subject := ParameterExampleContract_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ParameterExampleContract_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1027,36 +836,34 @@ func RunJSONSerializationTestForParameterExampleContract_STATUS(subject Paramete
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ParameterExampleContract_STATUS instances for property testing - lazily instantiated by
 // ParameterExampleContract_STATUSGenerator()
-var parameterExampleContract_STATUSGenerator gopter.Gen
+var parameterExampleContract_STATUSGenerator *rapid.Generator[ParameterExampleContract_STATUS]
 
 // ParameterExampleContract_STATUSGenerator returns a generator of ParameterExampleContract_STATUS instances for property testing.
-func ParameterExampleContract_STATUSGenerator() gopter.Gen {
+func ParameterExampleContract_STATUSGenerator() *rapid.Generator[ParameterExampleContract_STATUS] {
 	if parameterExampleContract_STATUSGenerator != nil {
 		return parameterExampleContract_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForParameterExampleContract_STATUS(generators)
-	parameterExampleContract_STATUSGenerator = gen.Struct(reflect.TypeOf(ParameterExampleContract_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+
+	parameterExampleContract_STATUSGenerator = rapid.Custom(func(t *rapid.T) ParameterExampleContract_STATUS {
+		var result ParameterExampleContract_STATUS
+		result.Description = ptrString.Draw(t, "Description")
+		result.ExternalValue = ptrString.Draw(t, "ExternalValue")
+		result.Summary = ptrString.Draw(t, "Summary")
+		return result
+	})
 
 	return parameterExampleContract_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForParameterExampleContract_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForParameterExampleContract_STATUS(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["ExternalValue"] = gen.PtrOf(gen.AlphaString())
-	gens["Summary"] = gen.PtrOf(gen.AlphaString())
-}
-
+// Test_RepresentationContract_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of RepresentationContract can be assigned to storage and back losslessly
 func Test_RepresentationContract_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1064,44 +871,34 @@ func Test_RepresentationContract_WhenPropertiesConverted_RoundTripsWithoutLoss(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from RepresentationContract to RepresentationContract via AssignProperties_To_RepresentationContract & AssignProperties_From_RepresentationContract returns original",
-		prop.ForAll(RunPropertyAssignmentTestForRepresentationContract, RepresentationContractGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := RepresentationContractGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForRepresentationContract tests if a specific instance of RepresentationContract can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForRepresentationContract(subject RepresentationContract) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.RepresentationContract
+		err := copied.AssignProperties_To_RepresentationContract(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.RepresentationContract
-	err := copied.AssignProperties_To_RepresentationContract(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual RepresentationContract
+		err = actual.AssignProperties_From_RepresentationContract(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual RepresentationContract
-	err = actual.AssignProperties_From_RepresentationContract(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_RepresentationContract_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1111,29 +908,23 @@ func Test_RepresentationContract_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RepresentationContract via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRepresentationContract, RepresentationContractGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRepresentationContract)
 }
 
 // RunJSONSerializationTestForRepresentationContract runs a test to see if a specific instance of RepresentationContract round trips to JSON and back losslessly
-func RunJSONSerializationTestForRepresentationContract(subject RepresentationContract) string {
+func RunJSONSerializationTestForRepresentationContract(t *rapid.T) {
+	subject := RepresentationContractGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RepresentationContract
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1142,53 +933,40 @@ func RunJSONSerializationTestForRepresentationContract(subject RepresentationCon
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RepresentationContract instances for property testing - lazily instantiated by
 // RepresentationContractGenerator()
-var representationContractGenerator gopter.Gen
+var representationContractGenerator *rapid.Generator[RepresentationContract]
 
 // RepresentationContractGenerator returns a generator of RepresentationContract instances for property testing.
-// We first initialize representationContractGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func RepresentationContractGenerator() gopter.Gen {
+func RepresentationContractGenerator() *rapid.Generator[RepresentationContract] {
 	if representationContractGenerator != nil {
 		return representationContractGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRepresentationContract(generators)
-	representationContractGenerator = gen.Struct(reflect.TypeOf(RepresentationContract{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	examples := rapid.MapOf(
+		rapid.String(),
+		ParameterExampleContractGenerator())
+	formParameters := rapid.SliceOf(ParameterContractGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRepresentationContract(generators)
-	AddRelatedPropertyGeneratorsForRepresentationContract(generators)
-	representationContractGenerator = gen.Struct(reflect.TypeOf(RepresentationContract{}), generators)
+	representationContractGenerator = rapid.Custom(func(t *rapid.T) RepresentationContract {
+		var result RepresentationContract
+		result.ContentType = ptrString.Draw(t, "ContentType")
+		result.Examples = examples.Draw(t, "Examples")
+		result.FormParameters = formParameters.Draw(t, "FormParameters")
+		result.SchemaId = ptrString.Draw(t, "SchemaId")
+		result.TypeName = ptrString.Draw(t, "TypeName")
+		return result
+	})
 
 	return representationContractGenerator
 }
 
-// AddIndependentPropertyGeneratorsForRepresentationContract is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRepresentationContract(gens map[string]gopter.Gen) {
-	gens["ContentType"] = gen.PtrOf(gen.AlphaString())
-	gens["SchemaId"] = gen.PtrOf(gen.AlphaString())
-	gens["TypeName"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForRepresentationContract is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForRepresentationContract(gens map[string]gopter.Gen) {
-	gens["Examples"] = gen.MapOf(
-		gen.AlphaString(),
-		ParameterExampleContractGenerator())
-	gens["FormParameters"] = gen.SliceOf(ParameterContractGenerator())
-}
-
+// Test_RepresentationContract_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of RepresentationContract_STATUS can be assigned to storage and back losslessly
 func Test_RepresentationContract_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1196,44 +974,34 @@ func Test_RepresentationContract_STATUS_WhenPropertiesConverted_RoundTripsWithou
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from RepresentationContract_STATUS to RepresentationContract_STATUS via AssignProperties_To_RepresentationContract_STATUS & AssignProperties_From_RepresentationContract_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForRepresentationContract_STATUS, RepresentationContract_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := RepresentationContract_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForRepresentationContract_STATUS tests if a specific instance of RepresentationContract_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForRepresentationContract_STATUS(subject RepresentationContract_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.RepresentationContract_STATUS
+		err := copied.AssignProperties_To_RepresentationContract_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.RepresentationContract_STATUS
-	err := copied.AssignProperties_To_RepresentationContract_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual RepresentationContract_STATUS
+		err = actual.AssignProperties_From_RepresentationContract_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual RepresentationContract_STATUS
-	err = actual.AssignProperties_From_RepresentationContract_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_RepresentationContract_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1243,29 +1011,23 @@ func Test_RepresentationContract_STATUS_WhenSerializedToJson_DeserializesAsEqual
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RepresentationContract_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRepresentationContract_STATUS, RepresentationContract_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRepresentationContract_STATUS)
 }
 
 // RunJSONSerializationTestForRepresentationContract_STATUS runs a test to see if a specific instance of RepresentationContract_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForRepresentationContract_STATUS(subject RepresentationContract_STATUS) string {
+func RunJSONSerializationTestForRepresentationContract_STATUS(t *rapid.T) {
+	subject := RepresentationContract_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RepresentationContract_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1274,53 +1036,40 @@ func RunJSONSerializationTestForRepresentationContract_STATUS(subject Representa
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RepresentationContract_STATUS instances for property testing - lazily instantiated by
 // RepresentationContract_STATUSGenerator()
-var representationContract_STATUSGenerator gopter.Gen
+var representationContract_STATUSGenerator *rapid.Generator[RepresentationContract_STATUS]
 
 // RepresentationContract_STATUSGenerator returns a generator of RepresentationContract_STATUS instances for property testing.
-// We first initialize representationContract_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func RepresentationContract_STATUSGenerator() gopter.Gen {
+func RepresentationContract_STATUSGenerator() *rapid.Generator[RepresentationContract_STATUS] {
 	if representationContract_STATUSGenerator != nil {
 		return representationContract_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRepresentationContract_STATUS(generators)
-	representationContract_STATUSGenerator = gen.Struct(reflect.TypeOf(RepresentationContract_STATUS{}), generators)
+	ptrString := rapid.Ptr(rapid.String(), true)
+	examples := rapid.MapOf(
+		rapid.String(),
+		ParameterExampleContract_STATUSGenerator())
+	formParameters := rapid.SliceOf(ParameterContract_STATUSGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRepresentationContract_STATUS(generators)
-	AddRelatedPropertyGeneratorsForRepresentationContract_STATUS(generators)
-	representationContract_STATUSGenerator = gen.Struct(reflect.TypeOf(RepresentationContract_STATUS{}), generators)
+	representationContract_STATUSGenerator = rapid.Custom(func(t *rapid.T) RepresentationContract_STATUS {
+		var result RepresentationContract_STATUS
+		result.ContentType = ptrString.Draw(t, "ContentType")
+		result.Examples = examples.Draw(t, "Examples")
+		result.FormParameters = formParameters.Draw(t, "FormParameters")
+		result.SchemaId = ptrString.Draw(t, "SchemaId")
+		result.TypeName = ptrString.Draw(t, "TypeName")
+		return result
+	})
 
 	return representationContract_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForRepresentationContract_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRepresentationContract_STATUS(gens map[string]gopter.Gen) {
-	gens["ContentType"] = gen.PtrOf(gen.AlphaString())
-	gens["SchemaId"] = gen.PtrOf(gen.AlphaString())
-	gens["TypeName"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForRepresentationContract_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForRepresentationContract_STATUS(gens map[string]gopter.Gen) {
-	gens["Examples"] = gen.MapOf(
-		gen.AlphaString(),
-		ParameterExampleContract_STATUSGenerator())
-	gens["FormParameters"] = gen.SliceOf(ParameterContract_STATUSGenerator())
-}
-
+// Test_RequestContract_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of RequestContract can be assigned to storage and back losslessly
 func Test_RequestContract_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1328,44 +1077,34 @@ func Test_RequestContract_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testi
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from RequestContract to RequestContract via AssignProperties_To_RequestContract & AssignProperties_From_RequestContract returns original",
-		prop.ForAll(RunPropertyAssignmentTestForRequestContract, RequestContractGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := RequestContractGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForRequestContract tests if a specific instance of RequestContract can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForRequestContract(subject RequestContract) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.RequestContract
+		err := copied.AssignProperties_To_RequestContract(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.RequestContract
-	err := copied.AssignProperties_To_RequestContract(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual RequestContract
+		err = actual.AssignProperties_From_RequestContract(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual RequestContract
-	err = actual.AssignProperties_From_RequestContract(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_RequestContract_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1375,29 +1114,23 @@ func Test_RequestContract_WhenSerializedToJson_DeserializesAsEqual(t *testing.T)
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RequestContract via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRequestContract, RequestContractGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRequestContract)
 }
 
 // RunJSONSerializationTestForRequestContract runs a test to see if a specific instance of RequestContract round trips to JSON and back losslessly
-func RunJSONSerializationTestForRequestContract(subject RequestContract) string {
+func RunJSONSerializationTestForRequestContract(t *rapid.T) {
+	subject := RequestContractGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RequestContract
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1406,49 +1139,36 @@ func RunJSONSerializationTestForRequestContract(subject RequestContract) string 
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RequestContract instances for property testing - lazily instantiated by RequestContractGenerator()
-var requestContractGenerator gopter.Gen
+var requestContractGenerator *rapid.Generator[RequestContract]
 
 // RequestContractGenerator returns a generator of RequestContract instances for property testing.
-// We first initialize requestContractGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func RequestContractGenerator() gopter.Gen {
+func RequestContractGenerator() *rapid.Generator[RequestContract] {
 	if requestContractGenerator != nil {
 		return requestContractGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRequestContract(generators)
-	requestContractGenerator = gen.Struct(reflect.TypeOf(RequestContract{}), generators)
+	sliceOfParameterContract := rapid.SliceOf(ParameterContractGenerator())
+	description := rapid.Ptr(rapid.String(), true)
+	representations := rapid.SliceOf(RepresentationContractGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRequestContract(generators)
-	AddRelatedPropertyGeneratorsForRequestContract(generators)
-	requestContractGenerator = gen.Struct(reflect.TypeOf(RequestContract{}), generators)
+	requestContractGenerator = rapid.Custom(func(t *rapid.T) RequestContract {
+		var result RequestContract
+		result.Description = description.Draw(t, "Description")
+		result.Headers = sliceOfParameterContract.Draw(t, "Headers")
+		result.QueryParameters = sliceOfParameterContract.Draw(t, "QueryParameters")
+		result.Representations = representations.Draw(t, "Representations")
+		return result
+	})
 
 	return requestContractGenerator
 }
 
-// AddIndependentPropertyGeneratorsForRequestContract is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRequestContract(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForRequestContract is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForRequestContract(gens map[string]gopter.Gen) {
-	gens["Headers"] = gen.SliceOf(ParameterContractGenerator())
-	gens["QueryParameters"] = gen.SliceOf(ParameterContractGenerator())
-	gens["Representations"] = gen.SliceOf(RepresentationContractGenerator())
-}
-
+// Test_RequestContract_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of RequestContract_STATUS can be assigned to storage and back losslessly
 func Test_RequestContract_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1456,44 +1176,34 @@ func Test_RequestContract_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from RequestContract_STATUS to RequestContract_STATUS via AssignProperties_To_RequestContract_STATUS & AssignProperties_From_RequestContract_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForRequestContract_STATUS, RequestContract_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := RequestContract_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForRequestContract_STATUS tests if a specific instance of RequestContract_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForRequestContract_STATUS(subject RequestContract_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.RequestContract_STATUS
+		err := copied.AssignProperties_To_RequestContract_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.RequestContract_STATUS
-	err := copied.AssignProperties_To_RequestContract_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual RequestContract_STATUS
+		err = actual.AssignProperties_From_RequestContract_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual RequestContract_STATUS
-	err = actual.AssignProperties_From_RequestContract_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_RequestContract_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1503,29 +1213,23 @@ func Test_RequestContract_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *tes
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of RequestContract_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForRequestContract_STATUS, RequestContract_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForRequestContract_STATUS)
 }
 
 // RunJSONSerializationTestForRequestContract_STATUS runs a test to see if a specific instance of RequestContract_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForRequestContract_STATUS(subject RequestContract_STATUS) string {
+func RunJSONSerializationTestForRequestContract_STATUS(t *rapid.T) {
+	subject := RequestContract_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual RequestContract_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1534,50 +1238,37 @@ func RunJSONSerializationTestForRequestContract_STATUS(subject RequestContract_S
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of RequestContract_STATUS instances for property testing - lazily instantiated by
 // RequestContract_STATUSGenerator()
-var requestContract_STATUSGenerator gopter.Gen
+var requestContract_STATUSGenerator *rapid.Generator[RequestContract_STATUS]
 
 // RequestContract_STATUSGenerator returns a generator of RequestContract_STATUS instances for property testing.
-// We first initialize requestContract_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func RequestContract_STATUSGenerator() gopter.Gen {
+func RequestContract_STATUSGenerator() *rapid.Generator[RequestContract_STATUS] {
 	if requestContract_STATUSGenerator != nil {
 		return requestContract_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRequestContract_STATUS(generators)
-	requestContract_STATUSGenerator = gen.Struct(reflect.TypeOf(RequestContract_STATUS{}), generators)
+	sliceOfParameterContractSTATUS := rapid.SliceOf(ParameterContract_STATUSGenerator())
+	description := rapid.Ptr(rapid.String(), true)
+	representations := rapid.SliceOf(RepresentationContract_STATUSGenerator())
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForRequestContract_STATUS(generators)
-	AddRelatedPropertyGeneratorsForRequestContract_STATUS(generators)
-	requestContract_STATUSGenerator = gen.Struct(reflect.TypeOf(RequestContract_STATUS{}), generators)
+	requestContract_STATUSGenerator = rapid.Custom(func(t *rapid.T) RequestContract_STATUS {
+		var result RequestContract_STATUS
+		result.Description = description.Draw(t, "Description")
+		result.Headers = sliceOfParameterContractSTATUS.Draw(t, "Headers")
+		result.QueryParameters = sliceOfParameterContractSTATUS.Draw(t, "QueryParameters")
+		result.Representations = representations.Draw(t, "Representations")
+		return result
+	})
 
 	return requestContract_STATUSGenerator
 }
 
-// AddIndependentPropertyGeneratorsForRequestContract_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForRequestContract_STATUS(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-}
-
-// AddRelatedPropertyGeneratorsForRequestContract_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForRequestContract_STATUS(gens map[string]gopter.Gen) {
-	gens["Headers"] = gen.SliceOf(ParameterContract_STATUSGenerator())
-	gens["QueryParameters"] = gen.SliceOf(ParameterContract_STATUSGenerator())
-	gens["Representations"] = gen.SliceOf(RepresentationContract_STATUSGenerator())
-}
-
+// Test_ResponseContract_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ResponseContract can be assigned to storage and back losslessly
 func Test_ResponseContract_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1585,44 +1276,34 @@ func Test_ResponseContract_WhenPropertiesConverted_RoundTripsWithoutLoss(t *test
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ResponseContract to ResponseContract via AssignProperties_To_ResponseContract & AssignProperties_From_ResponseContract returns original",
-		prop.ForAll(RunPropertyAssignmentTestForResponseContract, ResponseContractGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ResponseContractGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForResponseContract tests if a specific instance of ResponseContract can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForResponseContract(subject ResponseContract) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ResponseContract
+		err := copied.AssignProperties_To_ResponseContract(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ResponseContract
-	err := copied.AssignProperties_To_ResponseContract(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ResponseContract
+		err = actual.AssignProperties_From_ResponseContract(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ResponseContract
-	err = actual.AssignProperties_From_ResponseContract(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ResponseContract_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1632,29 +1313,23 @@ func Test_ResponseContract_WhenSerializedToJson_DeserializesAsEqual(t *testing.T
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 100
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ResponseContract via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForResponseContract, ResponseContractGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForResponseContract)
 }
 
 // RunJSONSerializationTestForResponseContract runs a test to see if a specific instance of ResponseContract round trips to JSON and back losslessly
-func RunJSONSerializationTestForResponseContract(subject ResponseContract) string {
+func RunJSONSerializationTestForResponseContract(t *rapid.T) {
+	subject := ResponseContractGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ResponseContract
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1663,49 +1338,37 @@ func RunJSONSerializationTestForResponseContract(subject ResponseContract) strin
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ResponseContract instances for property testing - lazily instantiated by ResponseContractGenerator()
-var responseContractGenerator gopter.Gen
+var responseContractGenerator *rapid.Generator[ResponseContract]
 
 // ResponseContractGenerator returns a generator of ResponseContract instances for property testing.
-// We first initialize responseContractGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ResponseContractGenerator() gopter.Gen {
+func ResponseContractGenerator() *rapid.Generator[ResponseContract] {
 	if responseContractGenerator != nil {
 		return responseContractGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForResponseContract(generators)
-	responseContractGenerator = gen.Struct(reflect.TypeOf(ResponseContract{}), generators)
+	description := rapid.Ptr(rapid.String(), true)
+	headers := rapid.SliceOf(ParameterContractGenerator())
+	representations := rapid.SliceOf(RepresentationContractGenerator())
+	statusCode := rapid.Ptr(rapid.Int(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForResponseContract(generators)
-	AddRelatedPropertyGeneratorsForResponseContract(generators)
-	responseContractGenerator = gen.Struct(reflect.TypeOf(ResponseContract{}), generators)
+	responseContractGenerator = rapid.Custom(func(t *rapid.T) ResponseContract {
+		var result ResponseContract
+		result.Description = description.Draw(t, "Description")
+		result.Headers = headers.Draw(t, "Headers")
+		result.Representations = representations.Draw(t, "Representations")
+		result.StatusCode = statusCode.Draw(t, "StatusCode")
+		return result
+	})
 
 	return responseContractGenerator
 }
 
-// AddIndependentPropertyGeneratorsForResponseContract is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForResponseContract(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["StatusCode"] = gen.PtrOf(gen.Int())
-}
-
-// AddRelatedPropertyGeneratorsForResponseContract is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForResponseContract(gens map[string]gopter.Gen) {
-	gens["Headers"] = gen.SliceOf(ParameterContractGenerator())
-	gens["Representations"] = gen.SliceOf(RepresentationContractGenerator())
-}
-
+// Test_ResponseContract_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of ResponseContract_STATUS can be assigned to storage and back losslessly
 func Test_ResponseContract_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 	t.Parallel()
 
@@ -1713,44 +1376,34 @@ func Test_ResponseContract_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MaxSize = 10
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip from ResponseContract_STATUS to ResponseContract_STATUS via AssignProperties_To_ResponseContract_STATUS & AssignProperties_From_ResponseContract_STATUS returns original",
-		prop.ForAll(RunPropertyAssignmentTestForResponseContract_STATUS, ResponseContract_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(false, 240, os.Stdout))
-}
+	rapid.Check(t, func(t *rapid.T) {
+		subject := ResponseContract_STATUSGenerator().Draw(t, "subject")
+		// Copy subject to make sure assignment doesn't modify it
+		copied := subject.DeepCopy()
 
-// RunPropertyAssignmentTestForResponseContract_STATUS tests if a specific instance of ResponseContract_STATUS can be assigned to storage and back losslessly
-func RunPropertyAssignmentTestForResponseContract_STATUS(subject ResponseContract_STATUS) string {
-	// Copy subject to make sure assignment doesn't modify it
-	copied := subject.DeepCopy()
+		// Use AssignPropertiesTo() for the first stage of conversion
+		var other storage.ResponseContract_STATUS
+		err := copied.AssignProperties_To_ResponseContract_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesTo: " + err.Error())
+		}
 
-	// Use AssignPropertiesTo() for the first stage of conversion
-	var other storage.ResponseContract_STATUS
-	err := copied.AssignProperties_To_ResponseContract_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
+		// Use AssignPropertiesFrom() to convert back to our original type
+		var actual ResponseContract_STATUS
+		err = actual.AssignProperties_From_ResponseContract_STATUS(&other)
+		if err != nil {
+			t.Fatal("AssignPropertiesFrom: " + err.Error())
+		}
 
-	// Use AssignPropertiesFrom() to convert back to our original type
-	var actual ResponseContract_STATUS
-	err = actual.AssignProperties_From_ResponseContract_STATUS(&other)
-	if err != nil {
-		return err.Error()
-	}
-
-	// Check for a match
-	match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
-	if !match {
-		actualFmt := pretty.Sprint(actual)
-		subjectFmt := pretty.Sprint(subject)
-		result := diff.Diff(subjectFmt, actualFmt)
-		return result
-	}
-
-	return ""
+		// Check for a match
+		match := cmp.Equal(subject, actual, cmpopts.EquateEmpty())
+		if !match {
+			actualFmt := pretty.Sprint(actual)
+			subjectFmt := pretty.Sprint(subject)
+			result := diff.Diff(subjectFmt, actualFmt)
+			t.Error(result)
+		}
+	})
 }
 
 func Test_ResponseContract_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1760,29 +1413,23 @@ func Test_ResponseContract_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *te
 		return
 	}
 
-	parameters := gopter.DefaultTestParameters()
-	parameters.MinSuccessfulTests = 80
-	parameters.MaxSize = 3
-	properties := gopter.NewProperties(parameters)
-	properties.Property(
-		"Round trip of ResponseContract_STATUS via JSON returns original",
-		prop.ForAll(RunJSONSerializationTestForResponseContract_STATUS, ResponseContract_STATUSGenerator()))
-	properties.TestingRun(t, gopter.NewFormatedReporter(true, 240, os.Stdout))
+	rapid.Check(t, RunJSONSerializationTestForResponseContract_STATUS)
 }
 
 // RunJSONSerializationTestForResponseContract_STATUS runs a test to see if a specific instance of ResponseContract_STATUS round trips to JSON and back losslessly
-func RunJSONSerializationTestForResponseContract_STATUS(subject ResponseContract_STATUS) string {
+func RunJSONSerializationTestForResponseContract_STATUS(t *rapid.T) {
+	subject := ResponseContract_STATUSGenerator().Draw(t, "subject")
 	// Serialize to JSON
 	bin, err := json.Marshal(subject)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Deserialize back into memory
 	var actual ResponseContract_STATUS
 	err = json.Unmarshal(bin, &actual)
 	if err != nil {
-		return err.Error()
+		t.Fatal(err)
 	}
 
 	// Check for outcome
@@ -1791,46 +1438,33 @@ func RunJSONSerializationTestForResponseContract_STATUS(subject ResponseContract
 		actualFmt := pretty.Sprint(actual)
 		subjectFmt := pretty.Sprint(subject)
 		result := diff.Diff(subjectFmt, actualFmt)
-		return result
+		t.Error(result)
 	}
-
-	return ""
 }
 
 // Generator of ResponseContract_STATUS instances for property testing - lazily instantiated by
 // ResponseContract_STATUSGenerator()
-var responseContract_STATUSGenerator gopter.Gen
+var responseContract_STATUSGenerator *rapid.Generator[ResponseContract_STATUS]
 
 // ResponseContract_STATUSGenerator returns a generator of ResponseContract_STATUS instances for property testing.
-// We first initialize responseContract_STATUSGenerator with a simplified generator based on the
-// fields with primitive types then replacing it with a more complex one that also handles complex fields
-// to ensure any cycles in the object graph properly terminate.
-func ResponseContract_STATUSGenerator() gopter.Gen {
+func ResponseContract_STATUSGenerator() *rapid.Generator[ResponseContract_STATUS] {
 	if responseContract_STATUSGenerator != nil {
 		return responseContract_STATUSGenerator
 	}
 
-	generators := make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForResponseContract_STATUS(generators)
-	responseContract_STATUSGenerator = gen.Struct(reflect.TypeOf(ResponseContract_STATUS{}), generators)
+	description := rapid.Ptr(rapid.String(), true)
+	headers := rapid.SliceOf(ParameterContract_STATUSGenerator())
+	representations := rapid.SliceOf(RepresentationContract_STATUSGenerator())
+	statusCode := rapid.Ptr(rapid.Int(), true)
 
-	// The above call to gen.Struct() captures the map, so create a new one
-	generators = make(map[string]gopter.Gen)
-	AddIndependentPropertyGeneratorsForResponseContract_STATUS(generators)
-	AddRelatedPropertyGeneratorsForResponseContract_STATUS(generators)
-	responseContract_STATUSGenerator = gen.Struct(reflect.TypeOf(ResponseContract_STATUS{}), generators)
+	responseContract_STATUSGenerator = rapid.Custom(func(t *rapid.T) ResponseContract_STATUS {
+		var result ResponseContract_STATUS
+		result.Description = description.Draw(t, "Description")
+		result.Headers = headers.Draw(t, "Headers")
+		result.Representations = representations.Draw(t, "Representations")
+		result.StatusCode = statusCode.Draw(t, "StatusCode")
+		return result
+	})
 
 	return responseContract_STATUSGenerator
-}
-
-// AddIndependentPropertyGeneratorsForResponseContract_STATUS is a factory method for creating gopter generators
-func AddIndependentPropertyGeneratorsForResponseContract_STATUS(gens map[string]gopter.Gen) {
-	gens["Description"] = gen.PtrOf(gen.AlphaString())
-	gens["StatusCode"] = gen.PtrOf(gen.Int())
-}
-
-// AddRelatedPropertyGeneratorsForResponseContract_STATUS is a factory method for creating gopter generators
-func AddRelatedPropertyGeneratorsForResponseContract_STATUS(gens map[string]gopter.Gen) {
-	gens["Headers"] = gen.SliceOf(ParameterContract_STATUSGenerator())
-	gens["Representations"] = gen.SliceOf(RepresentationContract_STATUSGenerator())
 }
