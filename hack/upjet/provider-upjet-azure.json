@@ -13,7 +13,7 @@
   "ours": 584,
   "matched": 476,
   "references": 1017,
-  "referencesOur": 873,
+  "referencesOur": 911,
   "handExamples": 573,
   "notTested": 95
  },
@@ -21,7 +21,10 @@
   {
    "ours": {
     "service": "Dynatrace.Observability",
-    "resource": "Dynatrace.Observability/monitors"
+    "resource": "Dynatrace.Observability/monitors",
+    "oursKinds": [
+     "dynatrace.azure.hfl.dev/Monitor"
+    ]
    },
    "facts": {
     "terraform": "azurerm_dynatrace_monitor",
@@ -38,7 +41,10 @@
   {
    "ours": {
     "service": "Dynatrace.Observability",
-    "resource": "Dynatrace.Observability/monitors/tagRules"
+    "resource": "Dynatrace.Observability/monitors/tagRules",
+    "oursKinds": [
+     "dynatrace.azure.hfl.dev/MonitorsTagRule"
+    ]
    },
    "facts": {
     "terraform": "azurerm_dynatrace_tag_rules",
@@ -55,7 +61,10 @@
   {
    "ours": {
     "service": "Microsoft.AVS",
-    "resource": "Microsoft.AVS/privateClouds/clusters"
+    "resource": "Microsoft.AVS/privateClouds/clusters",
+    "oursKinds": [
+     "avs.azure.hfl.dev/PrivateCloudsCluster"
+    ]
    },
    "facts": {
     "terraform": "azurerm_vmware_cluster",
@@ -72,7 +81,10 @@
   {
    "ours": {
     "service": "Microsoft.AVS",
-    "resource": "Microsoft.AVS/privateClouds/clusters/datastores"
+    "resource": "Microsoft.AVS/privateClouds/clusters/datastores",
+    "oursKinds": [
+     "avs.azure.hfl.dev/PrivateCloudsClustersDatastore"
+    ]
    },
    "facts": {
     "terraform": "azurerm_vmware_netapp_volume_attachment",
@@ -89,7 +101,10 @@
   {
    "ours": {
     "service": "Microsoft.Advisor",
-    "resource": "Microsoft.Advisor/recommendations/suppressions"
+    "resource": "Microsoft.Advisor/recommendations/suppressions",
+    "oursKinds": [
+     "advisor.azure.hfl.dev/RecommendationsSuppression"
+    ]
    },
    "facts": {
     "terraform": "azurerm_advisor_suppression",
@@ -394,7 +409,10 @@
   {
    "ours": {
     "service": "Microsoft.AnalysisServices",
-    "resource": "Microsoft.AnalysisServices/servers"
+    "resource": "Microsoft.AnalysisServices/servers",
+    "oursKinds": [
+     "analysisservices.azure.hfl.dev/Server"
+    ]
    },
    "facts": {
     "terraform": "azurerm_analysis_services_server",
@@ -3097,7 +3115,10 @@
   {
    "ours": {
     "service": "Microsoft.AppPlatform",
-    "resource": "Microsoft.AppPlatform/Spring"
+    "resource": "Microsoft.AppPlatform/Spring",
+    "oursKinds": [
+     "appplatform.azure.hfl.dev/Spring"
+    ]
    },
    "facts": {
     "terraform": "azurerm_spring_cloud_service",
@@ -3202,7 +3223,10 @@
   {
    "ours": {
     "service": "Microsoft.AppPlatform",
-    "resource": "Microsoft.AppPlatform/Spring/apiPortals/domains"
+    "resource": "Microsoft.AppPlatform/Spring/apiPortals/domains",
+    "oursKinds": [
+     "appplatform.azure.hfl.dev/SpringApiPortalsDomain"
+    ]
    },
    "facts": {
     "terraform": "azurerm_spring_cloud_api_portal_custom_domain",
@@ -3274,7 +3298,10 @@
   {
    "ours": {
     "service": "Microsoft.AppPlatform",
-    "resource": "Microsoft.AppPlatform/Spring/applicationAccelerators/customizedAccelerators"
+    "resource": "Microsoft.AppPlatform/Spring/applicationAccelerators/customizedAccelerators",
+    "oursKinds": [
+     "appplatform.azure.hfl.dev/SpringApplicationAcceleratorsCustomizedAccelerator"
+    ]
    },
    "facts": {
     "terraform": "azurerm_spring_cloud_customized_accelerator",
@@ -3370,7 +3397,10 @@
   {
    "ours": {
     "service": "Microsoft.AppPlatform",
-    "resource": "Microsoft.AppPlatform/Spring/apps"
+    "resource": "Microsoft.AppPlatform/Spring/apps",
+    "oursKinds": [
+     "appplatform.azure.hfl.dev/SpringApp"
+    ]
    },
    "facts": {
     "terraform": "azurerm_spring_cloud_app",
@@ -3438,13 +3468,19 @@
    "targetsOurs": {
     "azurerm_resource_group": [
      "resources.azure.com/ResourceGroup"
+    ],
+    "azurerm_spring_cloud_service": [
+     "appplatform.azure.hfl.dev/Spring"
     ]
    }
   },
   {
    "ours": {
     "service": "Microsoft.AppPlatform",
-    "resource": "Microsoft.AppPlatform/Spring/apps/bindings"
+    "resource": "Microsoft.AppPlatform/Spring/apps/bindings",
+    "oursKinds": [
+     "appplatform.azure.hfl.dev/SpringAppsBinding"
+    ]
    },
    "facts": {
     "terraform": "azurerm_spring_cloud_app_mysql_association",
@@ -3545,13 +3581,19 @@
     ],
     "azurerm_mysql_flexible_server": [
      "dbformysql.azure.com/FlexibleServer"
+    ],
+    "azurerm_spring_cloud_app": [
+     "appplatform.azure.hfl.dev/SpringApp"
     ]
    }
   },
   {
    "ours": {
     "service": "Microsoft.AppPlatform",
-    "resource": "Microsoft.AppPlatform/Spring/configurationServices"
+    "resource": "Microsoft.AppPlatform/Spring/configurationServices",
+    "oursKinds": [
+     "appplatform.azure.hfl.dev/SpringConfigurationService"
+    ]
    },
    "facts": {
     "terraform": "azurerm_spring_cloud_configuration_service",
@@ -3616,12 +3658,20 @@
       ]
      }
     ]
+   },
+   "targetsOurs": {
+    "azurerm_spring_cloud_service": [
+     "appplatform.azure.hfl.dev/Spring"
+    ]
    }
   },
   {
    "ours": {
     "service": "Microsoft.AppPlatform",
-    "resource": "Microsoft.AppPlatform/Spring/gateways/domains"
+    "resource": "Microsoft.AppPlatform/Spring/gateways/domains",
+    "oursKinds": [
+     "appplatform.azure.hfl.dev/SpringGatewaysDomain"
+    ]
    },
    "facts": {
     "terraform": "azurerm_spring_cloud_gateway_custom_domain",
@@ -3691,7 +3741,10 @@
   {
    "ours": {
     "service": "Microsoft.AppPlatform",
-    "resource": "Microsoft.AppPlatform/Spring/gateways/routeConfigs"
+    "resource": "Microsoft.AppPlatform/Spring/gateways/routeConfigs",
+    "oursKinds": [
+     "appplatform.azure.hfl.dev/SpringGatewaysRouteConfig"
+    ]
    },
    "facts": {
     "terraform": "azurerm_spring_cloud_gateway_route_config",
@@ -4136,7 +4189,10 @@
   {
    "ours": {
     "service": "Microsoft.Attestation",
-    "resource": "Microsoft.Attestation/attestationProviders"
+    "resource": "Microsoft.Attestation/attestationProviders",
+    "oursKinds": [
+     "attestation.azure.hfl.dev/AttestationProvider"
+    ]
    },
    "facts": {
     "terraform": "azurerm_attestation_provider",
@@ -6776,7 +6832,10 @@
   {
    "ours": {
     "service": "Microsoft.AzureStackHCI",
-    "resource": "Microsoft.AzureStackHCI/clusters"
+    "resource": "Microsoft.AzureStackHCI/clusters",
+    "oursKinds": [
+     "azurestackhci.azure.hfl.dev/Cluster"
+    ]
    },
    "facts": {
     "terraform": "azurerm_stack_hci_cluster",
@@ -6852,7 +6911,10 @@
   {
    "ours": {
     "service": "Microsoft.AzureStackHCI",
-    "resource": "Microsoft.AzureStackHCI/clusters/arcSettings/extensions"
+    "resource": "Microsoft.AzureStackHCI/clusters/arcSettings/extensions",
+    "oursKinds": [
+     "azurestackhci.azure.hfl.dev/ClustersArcSettingsExtension"
+    ]
    },
    "facts": {
     "terraform": "azurerm_stack_hci_extension",
@@ -6869,7 +6931,10 @@
   {
    "ours": {
     "service": "Microsoft.AzureStackHCI",
-    "resource": "Microsoft.AzureStackHCI/clusters/deploymentSettings"
+    "resource": "Microsoft.AzureStackHCI/clusters/deploymentSettings",
+    "oursKinds": [
+     "azurestackhci.azure.hfl.dev/ClustersDeploymentSetting"
+    ]
    },
    "facts": {
     "terraform": "azurerm_stack_hci_deployment_setting",
@@ -6886,7 +6951,10 @@
   {
    "ours": {
     "service": "Microsoft.AzureStackHCI",
-    "resource": "Microsoft.AzureStackHCI/marketplaceGalleryImages"
+    "resource": "Microsoft.AzureStackHCI/marketplaceGalleryImages",
+    "oursKinds": [
+     "azurestackhcivm.azure.hfl.dev/MarketplaceGalleryImage"
+    ]
    },
    "facts": {
     "terraform": "azurerm_stack_hci_marketplace_gallery_image",
@@ -6903,7 +6971,10 @@
   {
    "ours": {
     "service": "Microsoft.AzureStackHCI",
-    "resource": "Microsoft.AzureStackHCI/networkInterfaces"
+    "resource": "Microsoft.AzureStackHCI/networkInterfaces",
+    "oursKinds": [
+     "azurestackhcivm.azure.hfl.dev/NetworkInterface"
+    ]
    },
    "facts": {
     "terraform": "azurerm_stack_hci_network_interface",
@@ -6920,7 +6991,10 @@
   {
    "ours": {
     "service": "Microsoft.AzureStackHCI",
-    "resource": "Microsoft.AzureStackHCI/storageContainers"
+    "resource": "Microsoft.AzureStackHCI/storageContainers",
+    "oursKinds": [
+     "azurestackhcivm.azure.hfl.dev/StorageContainer"
+    ]
    },
    "facts": {
     "terraform": "azurerm_stack_hci_storage_path",
@@ -6937,7 +7011,10 @@
   {
    "ours": {
     "service": "Microsoft.AzureStackHCI",
-    "resource": "Microsoft.AzureStackHCI/virtualHardDisks"
+    "resource": "Microsoft.AzureStackHCI/virtualHardDisks",
+    "oursKinds": [
+     "azurestackhcivm.azure.hfl.dev/VirtualHardDisk"
+    ]
    },
    "facts": {
     "terraform": "azurerm_stack_hci_virtual_hard_disk",
@@ -7031,7 +7108,10 @@
   {
    "ours": {
     "service": "Microsoft.BotService",
-    "resource": "Microsoft.BotService/botServices"
+    "resource": "Microsoft.BotService/botServices",
+    "oursKinds": [
+     "botservice.azure.hfl.dev/BotService"
+    ]
    },
    "facts": {
     "terraform": "azurerm_bot_channels_registration",
@@ -7153,7 +7233,10 @@
   {
    "ours": {
     "service": "Microsoft.BotService",
-    "resource": "Microsoft.BotService/botServices"
+    "resource": "Microsoft.BotService/botServices",
+    "oursKinds": [
+     "botservice.azure.hfl.dev/BotService"
+    ]
    },
    "facts": {
     "terraform": "azurerm_bot_service_azure_bot",
@@ -7170,7 +7253,10 @@
   {
    "ours": {
     "service": "Microsoft.BotService",
-    "resource": "Microsoft.BotService/botServices/connections"
+    "resource": "Microsoft.BotService/botServices/connections",
+    "oursKinds": [
+     "botservice.azure.hfl.dev/BotServicesConnection"
+    ]
    },
    "facts": {
     "terraform": "azurerm_bot_connection",
@@ -7248,6 +7334,9 @@
     ]
    },
    "targetsOurs": {
+    "azurerm_bot_channels_registration": [
+     "botservice.azure.hfl.dev/BotService"
+    ],
     "azurerm_resource_group": [
      "resources.azure.com/ResourceGroup"
     ]
@@ -8223,7 +8312,10 @@
   {
    "ours": {
     "service": "Microsoft.CertificateRegistration",
-    "resource": "Microsoft.CertificateRegistration/certificateOrders"
+    "resource": "Microsoft.CertificateRegistration/certificateOrders",
+    "oursKinds": [
+     "certificateregistration.azure.hfl.dev/CertificateOrder"
+    ]
    },
    "facts": {
     "terraform": "azurerm_app_service_certificate_order",
@@ -8302,7 +8394,10 @@
   {
    "ours": {
     "service": "Microsoft.CodeSigning",
-    "resource": "Microsoft.CodeSigning/codeSigningAccounts"
+    "resource": "Microsoft.CodeSigning/codeSigningAccounts",
+    "oursKinds": [
+     "codesigning.azure.hfl.dev/CodeSigningAccount"
+    ]
    },
    "facts": {
     "terraform": "azurerm_trusted_signing_account",
@@ -10386,7 +10481,10 @@
   {
    "ours": {
     "service": "Microsoft.ConfidentialLedger",
-    "resource": "Microsoft.ConfidentialLedger/ledgers"
+    "resource": "Microsoft.ConfidentialLedger/ledgers",
+    "oursKinds": [
+     "confidentialledger.azure.hfl.dev/Ledger"
+    ]
    },
    "facts": {
     "terraform": "azurerm_confidential_ledger",
@@ -12366,7 +12464,10 @@
   {
    "ours": {
     "service": "Microsoft.CustomProviders",
-    "resource": "Microsoft.CustomProviders/resourceProviders"
+    "resource": "Microsoft.CustomProviders/resourceProviders",
+    "oursKinds": [
+     "customproviders.azure.hfl.dev/ResourceProvider"
+    ]
    },
    "facts": {
     "terraform": "azurerm_custom_provider",
@@ -13311,7 +13412,10 @@
   {
    "ours": {
     "service": "Microsoft.Dashboard",
-    "resource": "Microsoft.Dashboard/grafana"
+    "resource": "Microsoft.Dashboard/grafana",
+    "oursKinds": [
+     "dashboard.azure.hfl.dev/Grafana"
+    ]
    },
    "facts": {
     "terraform": "azurerm_dashboard_grafana",
@@ -13426,7 +13530,10 @@
   {
    "ours": {
     "service": "Microsoft.Dashboard",
-    "resource": "Microsoft.Dashboard/grafana/managedPrivateEndpoints"
+    "resource": "Microsoft.Dashboard/grafana/managedPrivateEndpoints",
+    "oursKinds": [
+     "dashboard.azure.hfl.dev/GrafanaManagedPrivateEndpoint"
+    ]
    },
    "facts": {
     "terraform": "azurerm_dashboard_grafana_managed_private_endpoint",
@@ -13518,6 +13625,9 @@
     ]
    },
    "targetsOurs": {
+    "azurerm_dashboard_grafana": [
+     "dashboard.azure.hfl.dev/Grafana"
+    ],
     "azurerm_monitor_workspace": [
      "monitor.azure.com/Account"
     ]
@@ -14302,7 +14412,10 @@
   {
    "ours": {
     "service": "Microsoft.DataMigration",
-    "resource": "Microsoft.DataMigration/services"
+    "resource": "Microsoft.DataMigration/services",
+    "oursKinds": [
+     "datamigration.azure.hfl.dev/Service"
+    ]
    },
    "facts": {
     "terraform": "azurerm_database_migration_service",
@@ -14541,7 +14654,10 @@
   {
    "ours": {
     "service": "Microsoft.DataShare",
-    "resource": "Microsoft.DataShare/accounts"
+    "resource": "Microsoft.DataShare/accounts",
+    "oursKinds": [
+     "datashare.azure.hfl.dev/Account"
+    ]
    },
    "facts": {
     "terraform": "azurerm_data_share_account",
@@ -14624,7 +14740,10 @@
   {
    "ours": {
     "service": "Microsoft.DataShare",
-    "resource": "Microsoft.DataShare/accounts/shares"
+    "resource": "Microsoft.DataShare/accounts/shares",
+    "oursKinds": [
+     "datashare.azure.hfl.dev/AccountsShare"
+    ]
    },
    "facts": {
     "terraform": "azurerm_data_share",
@@ -14707,12 +14826,20 @@
      "kind": "DataShare",
      "at": "config/cluster/datashare/config.go:20"
     }
+   },
+   "targetsOurs": {
+    "azurerm_data_share_account": [
+     "datashare.azure.hfl.dev/Account"
+    ]
    }
   },
   {
    "ours": {
     "service": "Microsoft.Databricks",
-    "resource": "Microsoft.Databricks/accessConnectors"
+    "resource": "Microsoft.Databricks/accessConnectors",
+    "oursKinds": [
+     "databricks.azure.hfl.dev/AccessConnector"
+    ]
    },
    "facts": {
     "terraform": "azurerm_databricks_access_connector",
@@ -14791,7 +14918,10 @@
   {
    "ours": {
     "service": "Microsoft.Databricks",
-    "resource": "Microsoft.Databricks/workspaces"
+    "resource": "Microsoft.Databricks/workspaces",
+    "oursKinds": [
+     "databricks.azure.hfl.dev/Workspace"
+    ]
    },
    "facts": {
     "terraform": "azurerm_databricks_workspace",
@@ -14890,7 +15020,10 @@
   {
    "ours": {
     "service": "Microsoft.Datadog",
-    "resource": "Microsoft.Datadog/monitors"
+    "resource": "Microsoft.Datadog/monitors",
+    "oursKinds": [
+     "datadog.azure.hfl.dev/Monitor"
+    ]
    },
    "facts": {
     "terraform": "azurerm_datadog_monitor",
@@ -14907,7 +15040,10 @@
   {
    "ours": {
     "service": "Microsoft.Datadog",
-    "resource": "Microsoft.Datadog/monitors/tagRules"
+    "resource": "Microsoft.Datadog/monitors/tagRules",
+    "oursKinds": [
+     "datadog.azure.hfl.dev/MonitorsTagRule"
+    ]
    },
    "facts": {
     "terraform": "azurerm_datadog_monitor_tag_rule",
@@ -14924,7 +15060,10 @@
   {
    "ours": {
     "service": "Microsoft.DesktopVirtualization",
-    "resource": "Microsoft.DesktopVirtualization/applicationGroups"
+    "resource": "Microsoft.DesktopVirtualization/applicationGroups",
+    "oursKinds": [
+     "desktopvirtualization.azure.hfl.dev/ApplicationGroup"
+    ]
    },
    "facts": {
     "terraform": "azurerm_virtual_desktop_application_group",
@@ -15010,13 +15149,19 @@
    "targetsOurs": {
     "azurerm_resource_group": [
      "resources.azure.com/ResourceGroup"
+    ],
+    "azurerm_virtual_desktop_host_pool": [
+     "desktopvirtualization.azure.hfl.dev/HostPool"
     ]
    }
   },
   {
    "ours": {
     "service": "Microsoft.DesktopVirtualization",
-    "resource": "Microsoft.DesktopVirtualization/hostPools"
+    "resource": "Microsoft.DesktopVirtualization/hostPools",
+    "oursKinds": [
+     "desktopvirtualization.azure.hfl.dev/HostPool"
+    ]
    },
    "facts": {
     "terraform": "azurerm_virtual_desktop_host_pool",
@@ -15130,7 +15275,10 @@
   {
    "ours": {
     "service": "Microsoft.DesktopVirtualization",
-    "resource": "Microsoft.DesktopVirtualization/workspaces"
+    "resource": "Microsoft.DesktopVirtualization/workspaces",
+    "oursKinds": [
+     "desktopvirtualization.azure.hfl.dev/Workspace"
+    ]
    },
    "facts": {
     "terraform": "azurerm_virtual_desktop_workspace",
@@ -15203,7 +15351,10 @@
   {
    "ours": {
     "service": "Microsoft.DevCenter",
-    "resource": "Microsoft.DevCenter/projects"
+    "resource": "Microsoft.DevCenter/projects",
+    "oursKinds": [
+     "devcenter.azure.hfl.dev/Project"
+    ]
    },
    "facts": {
     "terraform": "azurerm_dev_center_project",
@@ -15283,7 +15434,10 @@
   {
    "ours": {
     "service": "Microsoft.DevCenter",
-    "resource": "Microsoft.DevCenter/projects/pools"
+    "resource": "Microsoft.DevCenter/projects/pools",
+    "oursKinds": [
+     "devcenter.azure.hfl.dev/ProjectsPool"
+    ]
    },
    "facts": {
     "terraform": "azurerm_dev_center_project_pool",
@@ -15300,7 +15454,10 @@
   {
    "ours": {
     "service": "Microsoft.DevOpsInfrastructure",
-    "resource": "Microsoft.DevOpsInfrastructure/pools"
+    "resource": "Microsoft.DevOpsInfrastructure/pools",
+    "oursKinds": [
+     "devopsinfrastructure.azure.hfl.dev/Pool"
+    ]
    },
    "facts": {
     "terraform": "azurerm_managed_devops_pool",
@@ -15420,6 +15577,9 @@
     ]
    },
    "targetsOurs": {
+    "azurerm_dev_center_project": [
+     "devcenter.azure.hfl.dev/Project"
+    ],
     "azurerm_resource_group": [
      "resources.azure.com/ResourceGroup"
     ],
@@ -15718,7 +15878,10 @@
   {
    "ours": {
     "service": "Microsoft.DeviceUpdate",
-    "resource": "Microsoft.DeviceUpdate/accounts"
+    "resource": "Microsoft.DeviceUpdate/accounts",
+    "oursKinds": [
+     "deviceupdate.azure.hfl.dev/Account"
+    ]
    },
    "facts": {
     "terraform": "azurerm_iothub_device_update_account",
@@ -15797,7 +15960,10 @@
   {
    "ours": {
     "service": "Microsoft.DeviceUpdate",
-    "resource": "Microsoft.DeviceUpdate/accounts/instances"
+    "resource": "Microsoft.DeviceUpdate/accounts/instances",
+    "oursKinds": [
+     "deviceupdate.azure.hfl.dev/AccountsInstance"
+    ]
    },
    "facts": {
     "terraform": "azurerm_iothub_device_update_instance",
@@ -15891,6 +16057,9 @@
     ]
    },
    "targetsOurs": {
+    "azurerm_iothub_device_update_account": [
+     "deviceupdate.azure.hfl.dev/Account"
+    ],
     "azurerm_storage_account": [
      "storage.azure.com/StorageAccount"
     ]
@@ -15899,7 +16068,10 @@
   {
    "ours": {
     "service": "Microsoft.DigitalTwins",
-    "resource": "Microsoft.DigitalTwins/digitalTwinsInstances"
+    "resource": "Microsoft.DigitalTwins/digitalTwinsInstances",
+    "oursKinds": [
+     "digitaltwins.azure.hfl.dev/DigitalTwinsInstance"
+    ]
    },
    "facts": {
     "terraform": "azurerm_digital_twins_instance",
@@ -18036,7 +18208,10 @@
   {
    "ours": {
     "service": "Microsoft.Fabric",
-    "resource": "Microsoft.Fabric/capacities"
+    "resource": "Microsoft.Fabric/capacities",
+    "oursKinds": [
+     "fabric.azure.hfl.dev/Capacity"
+    ]
    },
    "facts": {
     "terraform": "azurerm_fabric_capacity",
@@ -18119,7 +18294,10 @@
   {
    "ours": {
     "service": "Microsoft.FluidRelay",
-    "resource": "Microsoft.FluidRelay/fluidRelayServers"
+    "resource": "Microsoft.FluidRelay/fluidRelayServers",
+    "oursKinds": [
+     "fluidrelay.azure.hfl.dev/FluidRelayServer"
+    ]
    },
    "facts": {
     "terraform": "azurerm_fluid_relay_server",
@@ -18188,7 +18366,10 @@
   {
    "ours": {
     "service": "Microsoft.GuestConfiguration",
-    "resource": "Microsoft.GuestConfiguration/guestConfigurationAssignments"
+    "resource": "Microsoft.GuestConfiguration/guestConfigurationAssignments",
+    "oursKinds": [
+     "guestconfiguration.azure.hfl.dev/GuestConfigurationAssignment"
+    ]
    },
    "facts": {
     "terraform": "azurerm_policy_virtual_machine_configuration_assignment",
@@ -18298,7 +18479,10 @@
   {
    "ours": {
     "service": "Microsoft.HDInsight",
-    "resource": "Microsoft.HDInsight/clusters"
+    "resource": "Microsoft.HDInsight/clusters",
+    "oursKinds": [
+     "hdinsight.azure.hfl.dev/Cluster"
+    ]
    },
    "facts": {
     "terraform": "azurerm_hdinsight_hadoop_cluster",
@@ -18572,7 +18756,10 @@
   {
    "ours": {
     "service": "Microsoft.HDInsight",
-    "resource": "Microsoft.HDInsight/clusters"
+    "resource": "Microsoft.HDInsight/clusters",
+    "oursKinds": [
+     "hdinsight.azure.hfl.dev/Cluster"
+    ]
    },
    "facts": {
     "terraform": "azurerm_hdinsight_hbase_cluster",
@@ -18846,7 +19033,10 @@
   {
    "ours": {
     "service": "Microsoft.HDInsight",
-    "resource": "Microsoft.HDInsight/clusters"
+    "resource": "Microsoft.HDInsight/clusters",
+    "oursKinds": [
+     "hdinsight.azure.hfl.dev/Cluster"
+    ]
    },
    "facts": {
     "terraform": "azurerm_hdinsight_interactive_query_cluster",
@@ -19120,7 +19310,10 @@
   {
    "ours": {
     "service": "Microsoft.HDInsight",
-    "resource": "Microsoft.HDInsight/clusters"
+    "resource": "Microsoft.HDInsight/clusters",
+    "oursKinds": [
+     "hdinsight.azure.hfl.dev/Cluster"
+    ]
    },
    "facts": {
     "terraform": "azurerm_hdinsight_kafka_cluster",
@@ -19407,7 +19600,10 @@
   {
    "ours": {
     "service": "Microsoft.HDInsight",
-    "resource": "Microsoft.HDInsight/clusters"
+    "resource": "Microsoft.HDInsight/clusters",
+    "oursKinds": [
+     "hdinsight.azure.hfl.dev/Cluster"
+    ]
    },
    "facts": {
     "terraform": "azurerm_hdinsight_spark_cluster",
@@ -19811,7 +20007,10 @@
   {
    "ours": {
     "service": "Microsoft.HealthcareApis",
-    "resource": "Microsoft.HealthcareApis/workspaces"
+    "resource": "Microsoft.HealthcareApis/workspaces",
+    "oursKinds": [
+     "healthcareapis.azure.hfl.dev/Workspace"
+    ]
    },
    "facts": {
     "terraform": "azurerm_healthcare_workspace",
@@ -19875,7 +20074,10 @@
   {
    "ours": {
     "service": "Microsoft.HealthcareApis",
-    "resource": "Microsoft.HealthcareApis/workspaces/dicomservices"
+    "resource": "Microsoft.HealthcareApis/workspaces/dicomservices",
+    "oursKinds": [
+     "healthcareapis.azure.hfl.dev/WorkspacesDicomservice"
+    ]
    },
    "facts": {
     "terraform": "azurerm_healthcare_dicom_service",
@@ -19946,12 +20148,20 @@
       }
      }
     ]
+   },
+   "targetsOurs": {
+    "azurerm_healthcare_workspace": [
+     "healthcareapis.azure.hfl.dev/Workspace"
+    ]
    }
   },
   {
    "ours": {
     "service": "Microsoft.HealthcareApis",
-    "resource": "Microsoft.HealthcareApis/workspaces/fhirservices"
+    "resource": "Microsoft.HealthcareApis/workspaces/fhirservices",
+    "oursKinds": [
+     "healthcareapis.azure.hfl.dev/WorkspacesFhirservice"
+    ]
    },
    "facts": {
     "terraform": "azurerm_healthcare_fhir_service",
@@ -20080,6 +20290,9 @@
     ]
    },
    "targetsOurs": {
+    "azurerm_healthcare_workspace": [
+     "healthcareapis.azure.hfl.dev/Workspace"
+    ],
     "azurerm_resource_group": [
      "resources.azure.com/ResourceGroup"
     ]
@@ -20088,7 +20301,10 @@
   {
    "ours": {
     "service": "Microsoft.HealthcareApis",
-    "resource": "Microsoft.HealthcareApis/workspaces/iotconnectors"
+    "resource": "Microsoft.HealthcareApis/workspaces/iotconnectors",
+    "oursKinds": [
+     "healthcareapis.azure.hfl.dev/WorkspacesIotconnector"
+    ]
    },
    "facts": {
     "terraform": "azurerm_healthcare_medtech_service",
@@ -20198,13 +20414,19 @@
     ],
     "azurerm_eventhub_namespace": [
      "eventhub.azure.com/Namespace"
+    ],
+    "azurerm_healthcare_workspace": [
+     "healthcareapis.azure.hfl.dev/Workspace"
     ]
    }
   },
   {
    "ours": {
     "service": "Microsoft.HealthcareApis",
-    "resource": "Microsoft.HealthcareApis/workspaces/iotconnectors/fhirdestinations"
+    "resource": "Microsoft.HealthcareApis/workspaces/iotconnectors/fhirdestinations",
+    "oursKinds": [
+     "healthcareapis.azure.hfl.dev/WorkspacesIotconnectorsFhirdestination"
+    ]
    },
    "facts": {
     "terraform": "azurerm_healthcare_medtech_service_fhir_destination",
@@ -20294,12 +20516,23 @@
       }
      }
     ]
+   },
+   "targetsOurs": {
+    "azurerm_healthcare_fhir_service": [
+     "healthcareapis.azure.hfl.dev/WorkspacesFhirservice"
+    ],
+    "azurerm_healthcare_medtech_service": [
+     "healthcareapis.azure.hfl.dev/WorkspacesIotconnector"
+    ]
    }
   },
   {
    "ours": {
     "service": "Microsoft.HybridCompute",
-    "resource": "Microsoft.HybridCompute/machines"
+    "resource": "Microsoft.HybridCompute/machines",
+    "oursKinds": [
+     "hybridcompute.azure.hfl.dev/Machine"
+    ]
    },
    "facts": {
     "terraform": "azurerm_arc_machine",
@@ -24550,7 +24783,10 @@
   {
    "ours": {
     "service": "Microsoft.LoadTestService",
-    "resource": "Microsoft.LoadTestService/loadTests"
+    "resource": "Microsoft.LoadTestService/loadTests",
+    "oursKinds": [
+     "loadtestservice.azure.hfl.dev/LoadTest"
+    ]
    },
    "facts": {
     "terraform": "azurerm_load_test",
@@ -27084,7 +27320,10 @@
   {
    "ours": {
     "service": "Microsoft.Maps",
-    "resource": "Microsoft.Maps/accounts"
+    "resource": "Microsoft.Maps/accounts",
+    "oursKinds": [
+     "maps.azure.hfl.dev/Account"
+    ]
    },
    "facts": {
     "terraform": "azurerm_maps_account",
@@ -38978,7 +39217,10 @@
   {
    "ours": {
     "service": "Microsoft.Network",
-    "resource": "Microsoft.Network/vpnServerConfigurations/configurationPolicyGroups"
+    "resource": "Microsoft.Network/vpnServerConfigurations/configurationPolicyGroups",
+    "oursKinds": [
+     "network.azure.hfl.dev/VpnServerConfigurationsConfigurationPolicyGroup"
+    ]
    },
    "facts": {
     "terraform": "azurerm_vpn_server_configuration_policy_group",
@@ -40602,7 +40844,10 @@
   {
    "ours": {
     "service": "Microsoft.Portal",
-    "resource": "Microsoft.Portal/tenantConfigurations"
+    "resource": "Microsoft.Portal/tenantConfigurations",
+    "oursKinds": [
+     "portal.azure.hfl.dev/TenantConfiguration"
+    ]
    },
    "facts": {
     "terraform": "azurerm_portal_tenant_configuration",
@@ -40618,7 +40863,10 @@
   {
    "ours": {
     "service": "Microsoft.PowerBIDedicated",
-    "resource": "Microsoft.PowerBIDedicated/capacities"
+    "resource": "Microsoft.PowerBIDedicated/capacities",
+    "oursKinds": [
+     "powerbidedicated.azure.hfl.dev/Capacity"
+    ]
    },
    "facts": {
     "terraform": "azurerm_powerbi_embedded",
@@ -41755,7 +42003,10 @@
   {
    "ours": {
     "service": "Microsoft.Relay",
-    "resource": "Microsoft.Relay/namespaces"
+    "resource": "Microsoft.Relay/namespaces",
+    "oursKinds": [
+     "relay.azure.hfl.dev/Namespace"
+    ]
    },
    "facts": {
     "terraform": "azurerm_relay_namespace",
@@ -41830,7 +42081,10 @@
   {
    "ours": {
     "service": "Microsoft.Relay",
-    "resource": "Microsoft.Relay/namespaces/authorizationRules"
+    "resource": "Microsoft.Relay/namespaces/authorizationRules",
+    "oursKinds": [
+     "relay.azure.hfl.dev/NamespacesAuthorizationRule"
+    ]
    },
    "facts": {
     "terraform": "azurerm_relay_namespace_authorization_rule",
@@ -41906,6 +42160,9 @@
     ]
    },
    "targetsOurs": {
+    "azurerm_relay_namespace": [
+     "relay.azure.hfl.dev/Namespace"
+    ],
     "azurerm_resource_group": [
      "resources.azure.com/ResourceGroup"
     ]
@@ -41914,7 +42171,10 @@
   {
    "ours": {
     "service": "Microsoft.Relay",
-    "resource": "Microsoft.Relay/namespaces/hybridConnections"
+    "resource": "Microsoft.Relay/namespaces/hybridConnections",
+    "oursKinds": [
+     "relay.azure.hfl.dev/NamespacesHybridConnection"
+    ]
    },
    "facts": {
     "terraform": "azurerm_relay_hybrid_connection",
@@ -41989,6 +42249,9 @@
     ]
    },
    "targetsOurs": {
+    "azurerm_relay_namespace": [
+     "relay.azure.hfl.dev/Namespace"
+    ],
     "azurerm_resource_group": [
      "resources.azure.com/ResourceGroup"
     ]
@@ -41997,7 +42260,10 @@
   {
    "ours": {
     "service": "Microsoft.Relay",
-    "resource": "Microsoft.Relay/namespaces/hybridConnections/authorizationRules"
+    "resource": "Microsoft.Relay/namespaces/hybridConnections/authorizationRules",
+    "oursKinds": [
+     "relay.azure.hfl.dev/NamespacesHybridConnectionsAuthorizationRule"
+    ]
    },
    "facts": {
     "terraform": "azurerm_relay_hybrid_connection_authorization_rule",
@@ -42085,6 +42351,12 @@
     ]
    },
    "targetsOurs": {
+    "azurerm_relay_hybrid_connection": [
+     "relay.azure.hfl.dev/NamespacesHybridConnection"
+    ],
+    "azurerm_relay_namespace": [
+     "relay.azure.hfl.dev/Namespace"
+    ],
     "azurerm_resource_group": [
      "resources.azure.com/ResourceGroup"
     ]
@@ -42714,7 +42986,10 @@
   {
    "ours": {
     "service": "Microsoft.ScVmm",
-    "resource": "Microsoft.ScVmm/virtualMachineInstances"
+    "resource": "Microsoft.ScVmm/virtualMachineInstances",
+    "oursKinds": [
+     "scvmm.azure.hfl.dev/VirtualMachineInstance"
+    ]
    },
    "facts": {
     "terraform": "azurerm_system_center_virtual_machine_manager_virtual_machine_instance",
@@ -42731,7 +43006,10 @@
   {
    "ours": {
     "service": "Microsoft.ScVmm",
-    "resource": "Microsoft.ScVmm/virtualMachineInstances/guestAgents"
+    "resource": "Microsoft.ScVmm/virtualMachineInstances/guestAgents",
+    "oursKinds": [
+     "scvmm.azure.hfl.dev/VirtualMachineInstancesGuestAgent"
+    ]
    },
    "facts": {
     "terraform": "azurerm_system_center_virtual_machine_manager_virtual_machine_instance_guest_agent",
@@ -42821,7 +43099,10 @@
   {
    "ours": {
     "service": "Microsoft.Search",
-    "resource": "Microsoft.Search/searchServices/sharedPrivateLinkResources"
+    "resource": "Microsoft.Search/searchServices/sharedPrivateLinkResources",
+    "oursKinds": [
+     "search.azure.hfl.dev/SearchServicesSharedPrivateLinkResource"
+    ]
    },
    "facts": {
     "terraform": "azurerm_search_shared_private_link_service",
@@ -45000,7 +45281,10 @@
   {
    "ours": {
     "service": "Microsoft.ServiceFabric",
-    "resource": "Microsoft.ServiceFabric/clusters"
+    "resource": "Microsoft.ServiceFabric/clusters",
+    "oursKinds": [
+     "servicefabric.azure.hfl.dev/Cluster"
+    ]
    },
    "facts": {
     "terraform": "azurerm_service_fabric_cluster",
@@ -45103,7 +45387,10 @@
   {
    "ours": {
     "service": "Microsoft.ServiceFabric",
-    "resource": "Microsoft.ServiceFabric/managedClusters"
+    "resource": "Microsoft.ServiceFabric/managedClusters",
+    "oursKinds": [
+     "servicefabricmanagedclusters.azure.hfl.dev/ManagedCluster"
+    ]
    },
    "facts": {
     "terraform": "azurerm_service_fabric_managed_cluster",
@@ -45676,7 +45963,10 @@
   {
    "ours": {
     "service": "Microsoft.Solutions",
-    "resource": "Microsoft.Solutions/applicationDefinitions"
+    "resource": "Microsoft.Solutions/applicationDefinitions",
+    "oursKinds": [
+     "solutions.azure.hfl.dev/ApplicationDefinition"
+    ]
    },
    "facts": {
     "terraform": "azurerm_managed_application_definition",
@@ -45767,7 +46057,10 @@
   {
    "ours": {
     "service": "Microsoft.SqlVirtualMachine",
-    "resource": "Microsoft.SqlVirtualMachine/sqlVirtualMachines"
+    "resource": "Microsoft.SqlVirtualMachine/sqlVirtualMachines",
+    "oursKinds": [
+     "sqlvirtualmachine.azure.hfl.dev/SqlVirtualMachine"
+    ]
    },
    "facts": {
     "terraform": "azurerm_mssql_virtual_machine",
@@ -47371,7 +47664,10 @@
   {
    "ours": {
     "service": "Microsoft.StandbyPool",
-    "resource": "Microsoft.StandbyPool/standbyVirtualMachinePools"
+    "resource": "Microsoft.StandbyPool/standbyVirtualMachinePools",
+    "oursKinds": [
+     "standbypool.azure.hfl.dev/StandbyVirtualMachinePool"
+    ]
    },
    "facts": {
     "terraform": "azurerm_virtual_machine_scale_set_standby_pool",
@@ -47469,7 +47765,10 @@
   {
    "ours": {
     "service": "Microsoft.StorageSync",
-    "resource": "Microsoft.StorageSync/storageSyncServices"
+    "resource": "Microsoft.StorageSync/storageSyncServices",
+    "oursKinds": [
+     "storagesync.azure.hfl.dev/StorageSyncService"
+    ]
    },
    "facts": {
     "terraform": "azurerm_storage_sync",
@@ -48782,7 +49081,10 @@
   {
    "ours": {
     "service": "Microsoft.StreamAnalytics",
-    "resource": "Microsoft.StreamAnalytics/clusters"
+    "resource": "Microsoft.StreamAnalytics/clusters",
+    "oursKinds": [
+     "streamanalytics.azure.hfl.dev/Cluster"
+    ]
    },
    "facts": {
     "terraform": "azurerm_stream_analytics_cluster",
@@ -48852,7 +49154,10 @@
   {
    "ours": {
     "service": "Microsoft.StreamAnalytics",
-    "resource": "Microsoft.StreamAnalytics/clusters/privateEndpoints"
+    "resource": "Microsoft.StreamAnalytics/clusters/privateEndpoints",
+    "oursKinds": [
+     "streamanalytics.azure.hfl.dev/ClustersPrivateEndpoint"
+    ]
    },
    "facts": {
     "terraform": "azurerm_stream_analytics_managed_private_endpoint",
@@ -48939,13 +49244,19 @@
     ],
     "azurerm_storage_account": [
      "storage.azure.com/StorageAccount"
+    ],
+    "azurerm_stream_analytics_cluster": [
+     "streamanalytics.azure.hfl.dev/Cluster"
     ]
    }
   },
   {
    "ours": {
     "service": "Microsoft.StreamAnalytics",
-    "resource": "Microsoft.StreamAnalytics/streamingjobs"
+    "resource": "Microsoft.StreamAnalytics/streamingjobs",
+    "oursKinds": [
+     "streamanalytics.azure.hfl.dev/StreamingJob"
+    ]
    },
    "facts": {
     "terraform": "azurerm_stream_analytics_job",
@@ -49042,7 +49353,10 @@
   {
    "ours": {
     "service": "Microsoft.StreamAnalytics",
-    "resource": "Microsoft.StreamAnalytics/streamingjobs"
+    "resource": "Microsoft.StreamAnalytics/streamingjobs",
+    "oursKinds": [
+     "streamanalytics.azure.hfl.dev/StreamingJob"
+    ]
    },
    "facts": {
     "terraform": "azurerm_stream_analytics_job_schedule",
@@ -49059,7 +49373,10 @@
   {
    "ours": {
     "service": "Microsoft.StreamAnalytics",
-    "resource": "Microsoft.StreamAnalytics/streamingjobs"
+    "resource": "Microsoft.StreamAnalytics/streamingjobs",
+    "oursKinds": [
+     "streamanalytics.azure.hfl.dev/StreamingJob"
+    ]
    },
    "facts": {
     "terraform": "azurerm_stream_analytics_job_storage_account",
@@ -49177,6 +49494,11 @@
        "script": "function main() {\n    this.init = function () {\n        this.state = 0;\n    }\n\n    this.accumulate = function (value, timestamp) {\n        this.state += value;\n    }\n\n    this.computeResult = function () {\n        return this.state;\n    }\n}\n"
       }
      }
+    ]
+   },
+   "targetsOurs": {
+    "azurerm_stream_analytics_job": [
+     "streamanalytics.azure.hfl.dev/StreamingJob"
     ]
    }
   },
@@ -49297,6 +49619,9 @@
     ],
     "azurerm_storage_account": [
      "storage.azure.com/StorageAccount"
+    ],
+    "azurerm_stream_analytics_job": [
+     "streamanalytics.azure.hfl.dev/StreamingJob"
     ]
    }
   },
@@ -49526,6 +49851,9 @@
     ],
     "azurerm_storage_account": [
      "storage.azure.com/StorageAccount"
+    ],
+    "azurerm_stream_analytics_job": [
+     "streamanalytics.azure.hfl.dev/StreamingJob"
     ]
    }
   },
@@ -49654,6 +49982,9 @@
     ],
     "azurerm_resource_group": [
      "resources.azure.com/ResourceGroup"
+    ],
+    "azurerm_stream_analytics_job": [
+     "streamanalytics.azure.hfl.dev/StreamingJob"
     ]
    }
   },
@@ -49680,6 +50011,11 @@
       "source": "config",
       "at": "config/cluster/streamanalytics/config.go:93"
      }
+    ]
+   },
+   "targetsOurs": {
+    "azurerm_stream_analytics_job": [
+     "streamanalytics.azure.hfl.dev/StreamingJob"
     ]
    }
   },
@@ -49795,6 +50131,9 @@
    "targetsOurs": {
     "azurerm_resource_group": [
      "resources.azure.com/ResourceGroup"
+    ],
+    "azurerm_stream_analytics_job": [
+     "streamanalytics.azure.hfl.dev/StreamingJob"
     ]
    }
   },
@@ -49916,6 +50255,9 @@
     ],
     "azurerm_storage_account": [
      "storage.azure.com/StorageAccount"
+    ],
+    "azurerm_stream_analytics_job": [
+     "streamanalytics.azure.hfl.dev/StreamingJob"
     ]
    }
   },
@@ -50113,6 +50455,9 @@
    "targetsOurs": {
     "azurerm_resource_group": [
      "resources.azure.com/ResourceGroup"
+    ],
+    "azurerm_stream_analytics_job": [
+     "streamanalytics.azure.hfl.dev/StreamingJob"
     ]
    }
   },
@@ -50242,6 +50587,9 @@
     ],
     "azurerm_storage_table": [
      "storage.azure.com/StorageAccountsTableServicesTable"
+    ],
+    "azurerm_stream_analytics_job": [
+     "streamanalytics.azure.hfl.dev/StreamingJob"
     ]
    }
   },
@@ -50313,6 +50661,11 @@
        "table": "example-table"
       }
      }
+    ]
+   },
+   "targetsOurs": {
+    "azurerm_stream_analytics_job": [
+     "streamanalytics.azure.hfl.dev/StreamingJob"
     ]
    }
   },
@@ -50433,6 +50786,9 @@
     ],
     "azurerm_servicebus_queue": [
      "servicebus.azure.com/NamespacesQueue"
+    ],
+    "azurerm_stream_analytics_job": [
+     "streamanalytics.azure.hfl.dev/StreamingJob"
     ]
    }
   },
@@ -50559,6 +50915,9 @@
     ],
     "azurerm_servicebus_topic": [
      "servicebus.azure.com/NamespacesTopic"
+    ],
+    "azurerm_stream_analytics_job": [
+     "streamanalytics.azure.hfl.dev/StreamingJob"
     ]
    }
   },
@@ -50659,6 +51018,9 @@
    "targetsOurs": {
     "azurerm_resource_group": [
      "resources.azure.com/ResourceGroup"
+    ],
+    "azurerm_stream_analytics_job": [
+     "streamanalytics.azure.hfl.dev/StreamingJob"
     ],
     "azurerm_synapse_workspace": [
      "synapse.azure.com/Workspace"
@@ -52417,7 +52779,10 @@
   {
    "ours": {
     "service": "Microsoft.VideoIndexer",
-    "resource": "Microsoft.VideoIndexer/accounts"
+    "resource": "Microsoft.VideoIndexer/accounts",
+    "oursKinds": [
+     "videoindexer.azure.hfl.dev/Account"
+    ]
    },
    "facts": {
     "terraform": "azurerm_video_indexer_account",
@@ -52717,7 +53082,10 @@
   {
    "ours": {
     "service": "Microsoft.Web",
-    "resource": "Microsoft.Web/sites/hybridConnectionNamespaces/relays"
+    "resource": "Microsoft.Web/sites/hybridConnectionNamespaces/relays",
+    "oursKinds": [
+     "web.azure.hfl.dev/SitesHybridConnectionNamespacesRelay"
+    ]
    },
    "facts": {
     "terraform": "azurerm_function_app_hybrid_connection",
@@ -52798,12 +53166,20 @@
       }
      }
     ]
+   },
+   "targetsOurs": {
+    "azurerm_relay_hybrid_connection": [
+     "relay.azure.hfl.dev/NamespacesHybridConnection"
+    ]
    }
   },
   {
    "ours": {
     "service": "Microsoft.Web",
-    "resource": "Microsoft.Web/sites/hybridConnectionNamespaces/relays"
+    "resource": "Microsoft.Web/sites/hybridConnectionNamespaces/relays",
+    "oursKinds": [
+     "web.azure.hfl.dev/SitesHybridConnectionNamespacesRelay"
+    ]
    },
    "facts": {
     "terraform": "azurerm_web_app_hybrid_connection",
@@ -52880,6 +53256,11 @@
        "port": 8081
       }
      }
+    ]
+   },
+   "targetsOurs": {
+    "azurerm_relay_hybrid_connection": [
+     "relay.azure.hfl.dev/NamespacesHybridConnection"
     ]
    }
   },
@@ -52975,7 +53356,10 @@
   {
    "ours": {
     "service": "Nginx.NginxPlus",
-    "resource": "Nginx.NginxPlus/nginxDeployments"
+    "resource": "Nginx.NginxPlus/nginxDeployments",
+    "oursKinds": [
+     "nginx.azure.hfl.dev/NginxDeployment"
+    ]
    },
    "facts": {
     "terraform": "azurerm_nginx_deployment",
@@ -52992,7 +53376,10 @@
   {
    "ours": {
     "service": "Nginx.NginxPlus",
-    "resource": "Nginx.NginxPlus/nginxDeployments/apiKeys"
+    "resource": "Nginx.NginxPlus/nginxDeployments/apiKeys",
+    "oursKinds": [
+     "nginx.azure.hfl.dev/NginxDeploymentsApiKey"
+    ]
    },
    "facts": {
     "terraform": "azurerm_nginx_api_key",
@@ -53009,7 +53396,10 @@
   {
    "ours": {
     "service": "Nginx.NginxPlus",
-    "resource": "Nginx.NginxPlus/nginxDeployments/certificates"
+    "resource": "Nginx.NginxPlus/nginxDeployments/certificates",
+    "oursKinds": [
+     "nginx.azure.hfl.dev/NginxDeploymentsCertificate"
+    ]
    },
    "facts": {
     "terraform": "azurerm_nginx_certificate",
@@ -53026,7 +53416,10 @@
   {
    "ours": {
     "service": "Nginx.NginxPlus",
-    "resource": "Nginx.NginxPlus/nginxDeployments/configurations"
+    "resource": "Nginx.NginxPlus/nginxDeployments/configurations",
+    "oursKinds": [
+     "nginx.azure.hfl.dev/NginxDeploymentsConfiguration"
+    ]
    },
    "facts": {
     "terraform": "azurerm_nginx_configuration",
@@ -53043,7 +53436,10 @@
   {
    "ours": {
     "service": "Oracle.Database",
-    "resource": "Oracle.Database/autonomousDatabases"
+    "resource": "Oracle.Database/autonomousDatabases",
+    "oursKinds": [
+     "oracle.azure.hfl.dev/AutonomousDatabase"
+    ]
    },
    "facts": {
     "terraform": "azurerm_oracle_autonomous_database",
@@ -53163,7 +53559,10 @@
   {
    "ours": {
     "service": "Oracle.Database",
-    "resource": "Oracle.Database/autonomousDatabases"
+    "resource": "Oracle.Database/autonomousDatabases",
+    "oursKinds": [
+     "oracle.azure.hfl.dev/AutonomousDatabase"
+    ]
    },
    "facts": {
     "terraform": "azurerm_oracle_autonomous_database_clone_from_backup",
@@ -53292,6 +53691,9 @@
     ]
    },
    "targetsOurs": {
+    "azurerm_oracle_autonomous_database": [
+     "oracle.azure.hfl.dev/AutonomousDatabase"
+    ],
     "azurerm_resource_group": [
      "resources.azure.com/ResourceGroup"
     ],
@@ -53303,7 +53705,10 @@
   {
    "ours": {
     "service": "Oracle.Database",
-    "resource": "Oracle.Database/autonomousDatabases"
+    "resource": "Oracle.Database/autonomousDatabases",
+    "oursKinds": [
+     "oracle.azure.hfl.dev/AutonomousDatabase"
+    ]
    },
    "facts": {
     "terraform": "azurerm_oracle_autonomous_database_clone_from_database",
@@ -53431,6 +53836,9 @@
     ]
    },
    "targetsOurs": {
+    "azurerm_oracle_autonomous_database": [
+     "oracle.azure.hfl.dev/AutonomousDatabase"
+    ],
     "azurerm_resource_group": [
      "resources.azure.com/ResourceGroup"
     ],
@@ -53442,7 +53850,10 @@
   {
    "ours": {
     "service": "Oracle.Database",
-    "resource": "Oracle.Database/autonomousDatabases/autonomousDatabaseBackups"
+    "resource": "Oracle.Database/autonomousDatabases/autonomousDatabaseBackups",
+    "oursKinds": [
+     "oracle.azure.hfl.dev/AutonomousDatabasesAutonomousDatabaseBackup"
+    ]
    },
    "facts": {
     "terraform": "azurerm_oracle_autonomous_database_backup",
@@ -53508,12 +53919,20 @@
       }
      }
     ]
+   },
+   "targetsOurs": {
+    "azurerm_oracle_autonomous_database": [
+     "oracle.azure.hfl.dev/AutonomousDatabase"
+    ]
    }
   },
   {
    "ours": {
     "service": "Oracle.Database",
-    "resource": "Oracle.Database/cloudExadataInfrastructures"
+    "resource": "Oracle.Database/cloudExadataInfrastructures",
+    "oursKinds": [
+     "oracle.azure.hfl.dev/CloudExadataInfrastructure"
+    ]
    },
    "facts": {
     "terraform": "azurerm_oracle_exadata_infrastructure",
@@ -53530,7 +53949,10 @@
   {
    "ours": {
     "service": "Oracle.Database",
-    "resource": "Oracle.Database/cloudVmClusters"
+    "resource": "Oracle.Database/cloudVmClusters",
+    "oursKinds": [
+     "oracle.azure.hfl.dev/CloudVmCluster"
+    ]
    },
    "facts": {
     "terraform": "azurerm_oracle_cloud_vm_cluster",
@@ -53547,7 +53969,10 @@
   {
    "ours": {
     "service": "Qumulo.Storage",
-    "resource": "Qumulo.Storage/fileSystems"
+    "resource": "Qumulo.Storage/fileSystems",
+    "oursKinds": [
+     "qumulo.azure.hfl.dev/FileSystem"
+    ]
    },
    "facts": {
     "terraform": "azurerm_qumulo_file_system",
@@ -53564,7 +53989,10 @@
   {
    "ours": {
     "service": "microsoft.aadiam",
-    "resource": "microsoft.aadiam/diagnosticSettings"
+    "resource": "microsoft.aadiam/diagnosticSettings",
+    "oursKinds": [
+     "aadiam.azure.hfl.dev/DiagnosticSetting"
+    ]
    },
    "facts": {
     "terraform": "azurerm_monitor_aad_diagnostic_setting",
