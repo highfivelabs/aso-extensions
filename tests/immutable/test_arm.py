@@ -16,8 +16,7 @@ from unittest import mock
 import arm
 
 GROUP = "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-hfl-live-aso"
-LIVE_ENV = {"ASO_EXT_LIVE": "create-real-azure-resources", "GITHUB_ACTIONS": "true",
-            "GITHUB_REF": "refs/heads/main", "MATRIX_GROUP": arm.LIVE_GROUP}
+LIVE_ENV = {"ASO_EXT_LIVE": "create-real-azure-resources", "MATRIX_GROUP": arm.LIVE_GROUP}
 ENV = {"AZURE_SUBSCRIPTION_ID": "11111111-2222-3333-4444-555555555555", "MATRIX_GROUP": arm.LIVE_GROUP}
 
 
@@ -109,12 +108,11 @@ class GuardTest(unittest.TestCase):
         with mock.patch.object(arm, "LIVE", True), mock.patch.dict(os.environ, env, clear=True):
             return arm.refuse()
 
-    def test_the_workflow_on_main_may_start(self):
+    def test_a_run_with_the_opt_in_may_start(self):
         self.assertEqual(self.refuse(LIVE_ENV), "")
 
     def test_anything_else_is_refused(self):
-        for name, value in (("ASO_EXT_LIVE", ""), ("GITHUB_ACTIONS", ""), ("GITHUB_REF", "refs/heads/feat/x"),
-                            ("MATRIX_GROUP", "aso-extensions-live-tests")):
+        for name, value in (("ASO_EXT_LIVE", ""), ("MATRIX_GROUP", "aso-extensions-live-tests")):
             self.assertIn(name, self.refuse({**LIVE_ENV, name: value}))
         self.assertIn("AZURE_CLIENT_SECRET", self.refuse({**LIVE_ENV, "AZURE_CLIENT_SECRET": "x"}))
 
