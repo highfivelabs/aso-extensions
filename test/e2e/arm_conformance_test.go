@@ -68,7 +68,13 @@ func TestGeneratedKindsConformance(t *testing.T) {
 			checkUpdateReport(t)
 		}
 	})
+	// A pull request that changes some services runs their kinds alone
+	// (hack/ci/select.sh); the update report is then not checked.
+	services := strings.FieldsFunc(os.Getenv("ASO_EXT_CONFORMANCE_SERVICES"), func(r rune) bool { return r == ',' })
 	for _, crd := range kinds {
+		if service, _, _ := strings.Cut(crd.Spec.Group, "."); len(services) > 0 && !slices.Contains(services, service) {
+			continue
+		}
 		version := crd.Spec.Versions[0]
 		gvk := schema.GroupVersionKind{Group: crd.Spec.Group, Version: version.Name, Kind: crd.Spec.Names.Kind}
 		t.Run(gvk.Kind, func(t *testing.T) {
@@ -315,6 +321,22 @@ func conformance(t *testing.T, gvk schema.GroupVersionKind, meta genruntime.ARMM
 		}
 	}
 
+	// A resync with nothing changed (here a new generation that changes
+	// nothing Azure is sent) writes nothing.
+	resynced := writesTo(id)
+	reconcileAgain(t, obj)
+	checkResent(t, gvk, writesTo(id) != resynced)
+	// A kind with a HEAD and no read: one removed in the portal is made again.
+	if headOnly(meta) && !fix.once {
+		armFake.RemoveResource(id)
+		reconcileAgain(t, obj)
+		eventually(t, timeout, gvk.Kind+" made again", func() error {
+			if !armFake.HasResource(id) {
+				return fmt.Errorf("%s is not there", id)
+			}
+			return nil
+		})
+	}
 	if fix.once {
 		spec, _, err := unstructured.NestedMap(obj.Object, "spec")
 		if err != nil {
@@ -415,9 +437,7 @@ func updateAndResync(t *testing.T, c *conformanceContext, gvk schema.GroupVersio
 				return
 			}
 			reconcileAgain(t, obj)
-			if writesTo(id) != before {
-				sentAgain(gvk.Group, gvk.Kind)
-			}
+			checkResent(t, gvk, writesTo(id) != before)
 			return
 		}
 		if err := change(t, obj, func(obj *unstructured.Unstructured) {
@@ -480,8 +500,9 @@ func updateAndResync(t *testing.T, c *conformanceContext, gvk schema.GroupVersio
 		return
 	}
 	reconcileAgain(t, obj)
-	if writesTo(id) != sent {
-		sentAgain(gvk.Group, gvk.Kind)
+	checkResent(t, gvk, writesTo(id) != sent)
+	if other != nil {
+		driftPutBack(t, gvk, obj, id, other)
 	}
 }
 
@@ -515,6 +536,14 @@ func deletable(meta genruntime.ARMMetaObject) bool {
 		}
 	}
 	return false
+}
+
+// headOnly is whether Azure tells that the kind's resource is there (HEAD) and
+// returns it neither on its own nor in a list.
+func headOnly(meta genruntime.ARMMetaObject) bool {
+	ops := meta.GetSupportedOperations()
+	return slices.Contains(ops, genruntime.ResourceOperationHead) &&
+		!slices.Contains(ops, genruntime.ResourceOperationGet) && !slices.Contains(ops, genruntime.ResourceOperationList)
 }
 
 // conformanceNamespace is a namespace name for a kind: "conf-", the

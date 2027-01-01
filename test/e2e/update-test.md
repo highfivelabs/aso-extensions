@@ -311,23 +311,3 @@ fixture says keeps.
 | synapse.azure.hfl.dev/WorkspacesVulnerabilityAssessment | storageContainerPath: BadRequest |
 | web.azure.hfl.dev/HostingEnvironmentsConfigurationCustomDnsSuffix | certificateUrl: CustomDnsSuffixIncomplete; dnsSuffix: CustomDnsSuffixIncomplete |
 | web.azure.hfl.dev/StaticSitesBasicAuth | applicableEnvironmentsMode: InvalidApplicableEnvironmentsMode |
-
-## Kinds another reconcile sends again
-
-A reconcile that has nothing to change sends another PUT. docs/testing.md
-says why for each.
-
-- apimanagement.azure.hfl.dev/ServiceGroupsUser
-- apimanagement.azure.hfl.dev/ServiceNotificationsRecipientEmail
-- apimanagement.azure.hfl.dev/ServiceNotificationsRecipientUser
-- apimanagement.azure.hfl.dev/ServiceWorkspacesNotificationsRecipientEmail
-- apimanagement.azure.hfl.dev/ServiceWorkspacesNotificationsRecipientUser
-- apimanagement.azure.hfl.dev/WorkspaceGroupUser
-- authorization.azure.hfl.dev/AccessReviewHistoryDefinition
-- authorization.azure.hfl.dev/AccessReviewScheduleDefinition
-- authorization.azure.hfl.dev/AccessReviewScheduleSetting
-- costmanagement.azure.hfl.dev/Export
-- costmanagement.azure.hfl.dev/View
-- operationalinsights.azure.hfl.dev/WorkspacesDataSource
-- operationalinsights.azure.hfl.dev/WorkspacesStorageInsightConfig
-- subscription.azure.hfl.dev/SubscriptionTenantPolicy

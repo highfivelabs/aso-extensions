@@ -29,9 +29,10 @@
 #             with a commit (the pin) changed
 #   group G   apis/arm/G/ and generator/azure-arm/G.yaml (group arm-G:
 #             ./apis/arm/G/... and the test/e2e tests in files that import
-#             it); apis/G/ and pkg/reconcilers/G/ (group G, the same way);
+#             it), and the conformance test of G's kinds; apis/G/ and pkg/reconcilers/G/ (group G, the same way);
 #             test/e2e/F_test.go with tests (group e2e:F: that file's
-#             tests); pkg/fakecloud/ (group fakecloud: its own tests);
+#             tests); pkg/fakecloud/ (group fakecloud: its own tests and the
+#             conformance test, of every kind when no service changed);
 #             hack/coverage/ (group coverage)
 #   adjacent  what a kind's pull request also touches and check:static or
 #             the operator e2e covers: config/crds/, generator/reports/,
@@ -168,6 +169,20 @@ run_groups() {
     units="$units $(pkgs "$g" | tr '\n' ' ')"
     tests="$tests $(e2e_tests "$g" | tr '\n' ' ')"
   done
+  # A service's kinds, and a change to the fake they all run against, also
+  # get the conformance test: of the services named, or else of every kind.
+  local services="" conformance=""
+  for g in "$@"; do
+    case "$g" in
+      arm-*) services="$services${services:+,}${g#arm-}"; conformance=1 ;;
+      fakecloud) conformance=1 ;;
+    esac
+  done
+  if [[ -n "$conformance" ]]; then
+    # Asked for by its own file, it runs whole.
+    if [[ " $* " == *" e2e:arm_conformance "* ]]; then services=""; fi
+    tests="$tests TestGeneratedKindsConformance"
+  fi
   units="$(echo "$units" | xargs)"
   tests="$(echo "$tests" | tr ' ' '\n' | sed '/^$/d' | sort -u | paste -sd'|' -)"
   if first; then
@@ -193,7 +208,7 @@ run_groups() {
   fi
   if [[ -n "$tests" ]]; then
     echo "select.sh: the end-to-end tests of $*: $tests"
-    task test:pkgs PKGS=./test/e2e RUN="^($tests)\$"
+    ASO_EXT_CONFORMANCE_SERVICES="$services" task test:pkgs PKGS=./test/e2e RUN="^($tests)\$"
   fi
 }
 

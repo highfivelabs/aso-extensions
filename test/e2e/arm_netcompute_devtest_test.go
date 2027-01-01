@@ -26,7 +26,7 @@ import (
 // path exactly, so not its children).
 func requests(method, id string) int {
 	n := 0
-	for _, l := range armFake.Log {
+	for _, l := range armFake.Requests() {
 		if strings.HasPrefix(strings.ToLower(l), strings.ToLower(method+" "+id+" ")) {
 			n++
 		}

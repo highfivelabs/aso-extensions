@@ -74,7 +74,7 @@ func TestVaultsReplicationNetworkMapping(t *testing.T) {
 	m := mapping("west-to-east")
 	defer func() {
 		if t.Failed() {
-			for _, l := range armFake.Log {
+			for _, l := range armFake.Requests() {
 				if contains(l, ns) {
 					t.Log("fake resource manager: " + l)
 				}
@@ -123,7 +123,7 @@ func TestVaultsReplicationNetworkMapping(t *testing.T) {
 
 	// Resyncs never PUT again (the fake would refuse it).
 	puts := 0
-	for _, l := range armFake.Log {
+	for _, l := range armFake.Requests() {
 		if strings.HasPrefix(l, "PUT "+mappingID+" ") {
 			puts++
 		}

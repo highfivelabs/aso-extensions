@@ -81,7 +81,7 @@ func TestVaultsProtectedFileShare(t *testing.T) {
 	}
 	defer func() {
 		if t.Failed() {
-			for _, l := range armFake.Log {
+			for _, l := range armFake.Requests() {
 				if contains(l, ns) {
 					t.Log("fake resource manager: " + l)
 				}
@@ -121,7 +121,7 @@ func TestVaultsProtectedFileShare(t *testing.T) {
 		t.Errorf("share status: %+v", share.Status)
 	}
 	var refreshed, inquired bool
-	for _, l := range armFake.Log {
+	for _, l := range armFake.Requests() {
 		refreshed = refreshed || strings.HasPrefix(l, "POST "+vaultID+"/backupFabrics/Azure/refreshContainers ")
 		inquired = inquired || strings.HasPrefix(l, "POST "+containerID+"/inquire ")
 	}

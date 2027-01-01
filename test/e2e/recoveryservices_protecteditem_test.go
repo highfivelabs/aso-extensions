@@ -68,7 +68,7 @@ func TestVaultsProtectedItem(t *testing.T) {
 	}
 	defer func() {
 		if t.Failed() {
-			for _, l := range armFake.Log {
+			for _, l := range armFake.Requests() {
 				if contains(l, ns) {
 					t.Log("fake resource manager: " + l)
 				}
@@ -107,7 +107,7 @@ func TestVaultsProtectedItem(t *testing.T) {
 		t.Error("the machine's protection container was not registered")
 	}
 	refreshed := false
-	for _, l := range armFake.Log {
+	for _, l := range armFake.Requests() {
 		if strings.HasPrefix(l, "POST "+vaultID+"/backupFabrics/Azure/refreshContainers ") {
 			refreshed = true
 		}

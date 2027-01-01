@@ -376,7 +376,7 @@ func putFake(t *testing.T, ns, id, body string) {
 // deploymentGets counts the fake's GETs of the deployment id.
 func deploymentGets(id string) int {
 	n := 0
-	for _, l := range armFake.Log {
+	for _, l := range armFake.Requests() {
 		if strings.HasPrefix(l, "GET ") && strings.EqualFold(strings.Fields(l)[1], id) {
 			n++
 		}

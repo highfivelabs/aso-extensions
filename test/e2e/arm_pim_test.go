@@ -45,7 +45,7 @@ func TestPrivilegedIdentityManagement(t *testing.T) {
 	var eligible *authorization.RoleEligibilityScheduleRequest
 	defer func() {
 		if t.Failed() {
-			for _, l := range armFake.Log {
+			for _, l := range armFake.Requests() {
 				if contains(l, "Microsoft.Authorization") || contains(l, ns) {
 					t.Log("fake resource manager: " + l)
 				}
@@ -258,7 +258,7 @@ func TestPrivilegedIdentityManagement(t *testing.T) {
 	if !armFake.HasResource(activeID) {
 		t.Fatal("the activation request was deleted")
 	}
-	for _, l := range armFake.Log {
+	for _, l := range armFake.Requests() {
 		if contains(l, "DELETE ") && contains(l, "ScheduleRequests/") && contains(l, ns) {
 			t.Errorf("a schedule request was sent a DELETE: %s", l)
 		}

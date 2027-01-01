@@ -11,6 +11,10 @@
 // properties, defaults, systemData, etags) is no difference. A property
 // the body sets that Azure does not return (a password, a write-only
 // field) is one: no read can show it is what the spec says.
+//
+// Some PUTs take the resource's properties as the body itself, and the GET
+// returns them under "properties" (the access reviews, the subscription
+// tenant policy). Such a body is compared with live's properties.
 package drift
 
 import (
@@ -24,9 +28,37 @@ import (
 // body would change nothing Azure shows.
 func Compare(body, live map[string]any) []string {
 	var out []string
-	compareObject("", body, live, &out)
+	if properties, ok := flatProperties(body, live); ok {
+		for key, want := range body {
+			if key != "name" {
+				compareValue(join("properties", key), key, want, properties[key], &out)
+			}
+		}
+	} else {
+		compareObject("", body, live, &out)
+	}
 	sort.Strings(out)
 	return out
+}
+
+// flatProperties is live's properties when body is the properties themselves:
+// it has no "properties" of its own, and live holds none of its keys (the
+// name apart) beside them. A body of which live holds even one key is an
+// ordinary one, so a value it sets that live does not hold there differs.
+func flatProperties(body, live map[string]any) (map[string]any, bool) {
+	properties, ok := live["properties"].(map[string]any)
+	if !ok {
+		return nil, false
+	}
+	if _, ok := body["properties"]; ok {
+		return nil, false
+	}
+	for key := range body {
+		if _, ok := live[key]; ok && key != "name" {
+			return nil, false
+		}
+	}
+	return properties, true
 }
 
 // Summary is paths as a message: the first limit, and how many more.
