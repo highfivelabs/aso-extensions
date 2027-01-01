@@ -10,8 +10,8 @@ federated token, reads and writes, scrubbing and the cleanup sweep.
                                resource group holds anything afterwards
 
 Stdlib and curl only. MATRIX_MODE is fake (default: the fake cloud, through
-matrix.sh's port-forwards) or live (the public Resource Manager, from the
-GitHub Actions job in the `live` environment only; docs/live-runs.md).
+matrix.sh's port-forwards) or live (the public Resource Manager, from an
+offload VM of the live-test identity only; docs/live-runs.md).
 """
 
 import json
@@ -32,6 +32,7 @@ LIVE_GROUP = "rg-hfl-live-aso"
 TAG, TAG_VALUE = "hfl-live", "aso-extensions"
 PREFIXES = ("hfl-live-aso-", "hfllive")
 AUDIENCE = "api://AzureADTokenExchange"
+METADATA = "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default"
 GROUP_API = "2020-06-01"
 # The newest stable version the matrix's specs use, per type. The identity
 # holds nothing at the subscription, so it cannot ask the provider.
@@ -73,8 +74,7 @@ def refuse():
             return f"{v} is set: federated credentials only"
     if not LIVE:
         return ""
-    for name, want in (("ASO_EXT_LIVE", "create-real-azure-resources"), ("GITHUB_ACTIONS", "true"),
-                       ("GITHUB_REF", "refs/heads/main"), ("MATRIX_GROUP", LIVE_GROUP)):
+    for name, want in (("ASO_EXT_LIVE", "create-real-azure-resources"), ("MATRIX_GROUP", LIVE_GROUP)):
         if os.environ.get(name) != want:
             return f"a live run needs {name}={want}"
     return ""
@@ -101,12 +101,11 @@ def fake_args():
 
 
 def assertion():
-    """The federated token: GitHub's OIDC token for this job, or, for the
-    fake, the ASO service account's token."""
+    """The federated token: the Google ID token of the VM's service account,
+    or, for the fake, the ASO service account's token."""
     if LIVE:
-        url = env("ACTIONS_ID_TOKEN_REQUEST_URL")
-        header = f"Authorization: bearer {env('ACTIONS_ID_TOKEN_REQUEST_TOKEN')}\n"
-        return json.loads(curl(["-f", "-H", "@-", f"{url}&audience={urlquote(AUDIENCE)}"], stdin=header))["value"]
+        return curl(["-f", "-H", "Metadata-Flavor: Google",
+                     f"{METADATA}/identity?audience={urlquote(AUDIENCE)}&format=full"]).strip()
     p = subprocess.run(["kubectl", "-n", env("MATRIX_ASO_NAMESPACE"), "create", "token",
                         "azureserviceoperator-default", "--audience", AUDIENCE], capture_output=True, text=True, check=True)
     return p.stdout.strip()

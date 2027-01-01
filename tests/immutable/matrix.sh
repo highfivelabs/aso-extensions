@@ -9,13 +9,14 @@
 # holds, and the same after the change is changed back.
 #
 #   tests/immutable/matrix.sh        against the fake cloud (the dry run of
-#                                    the live workflow; nothing reaches Azure)
-#   MATRIX_MODE=live ... matrix.sh   against real Azure; only the workflow
-#                                    .github/workflows/live-matrix.yml does
-#                                    this (docs/live-runs.md)
+#                                    a live run; nothing reaches Azure)
+#   MATRIX_MODE=live ... matrix.sh   against real Azure; a person starts it,
+#                                    on an offload VM of the live-test
+#                                    identity (docs/live-runs.md). Follow it
+#                                    with `arm.py sweep`, whatever it returned
 #
 # Both modes give ASO its federated token the same way, as a Secret this
-# script refreshes: GitHub's OIDC token live, a ServiceAccount token fake.
+# script refreshes: the VM's Google ID token live, a ServiceAccount token fake.
 #
 # ONLY="VirtualNetwork StorageAccount" runs some kinds, OUT=<dir> writes the
 # results there, KEEP=1 leaves the cluster up (fake only). Needs docker,
@@ -54,9 +55,10 @@ case "${MATRIX_MODE}" in
     [[ "${KEEP}" != 1 ]] || { echo "matrix: KEEP=1 is for the fake only" >&2; exit 2; }
     export MATRIX_GROUP="${MATRIX_GROUP:-rg-hfl-live-aso}"
     for v in AZURE_TENANT_ID AZURE_CLIENT_ID AZURE_SUBSCRIPTION_ID; do
-      [[ -n "${!v:-}" ]] || { echo "matrix: ${v} is not set (a live run needs the azure/login step first)" >&2; exit 2; }
+      [[ -n "${!v:-}" ]] || { echo "matrix: ${v} is not set (a live run needs the identity's three IDs)" >&2; exit 2; }
     done
-    # Refuses anything but the workflow on main, before anything is built.
+    # Refuses a run without the opt-in or on another group, before anything
+    # is built.
     # (arm.py guard prints why and exits 2. Not sys.exit(why): an empty why
     # made that exit 1 with a blank line, BND-512.)
     python3 -I tests/immutable/arm.py guard
@@ -85,6 +87,18 @@ ok() { echo "ok: $*"; }
 echo "== cluster (run ${RUN_ID}, ${MATRIX_MODE})"
 kind get clusters | grep -qx "${CLUSTER}" && kind delete cluster --name "${CLUSTER}"
 kind create cluster --name "${CLUSTER}" --image "${NODE_IMAGE}" --kubeconfig "${KUBECONFIG}" --wait 120s
+
+# A live run's VM has the live identity: nothing in the cluster may ask the
+# metadata server for its tokens.
+if [[ "${MATRIX_MODE}" == live ]]; then
+  for node in $(kind get nodes --name "${CLUSTER}"); do
+    for chain in FORWARD OUTPUT; do
+      docker exec "${node}" iptables -I "${chain}" -d 169.254.169.254 -p tcp -m multiport --dports 80,443 -j DROP
+    done
+    docker exec "${node}" bash -c 'command -v curl >/dev/null && ! curl -s -o /dev/null -m 5 http://169.254.169.254/' \
+      || { echo "matrix: ${node} still reaches the metadata server" >&2; exit 1; }
+  done
+fi
 kubectl create namespace "${ASO_NS}" >/dev/null
 
 if [[ "${MATRIX_MODE}" == fake ]]; then

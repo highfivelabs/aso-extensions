@@ -12,8 +12,8 @@ tests/immutable/matrix.sh                  # dry run: kind and the fake cloud
 ONLY=StorageAccount tests/immutable/matrix.sh
 ```
 
-The live run is `.github/workflows/live-matrix.yml`, started and approved by a
-person ([`live-runs.md`](live-runs.md), "The mutation matrix").
+A person starts the live run, on an offload VM
+([`live-runs.md`](live-runs.md), "The mutation matrix").
 
 ## Cases
 

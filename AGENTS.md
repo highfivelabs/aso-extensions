@@ -90,11 +90,11 @@ itself lives in its own repository and is never changed from here.
     `$AZURE_SUBSCRIPTION_ID` (`.env.example`) only, resource group
     `aso-extensions-live-tests` only, as the app `aso-extensions-live-tests`
     through its federated credential only, from an offload Spot VM only.
-  - **The mutation matrix** (`.github/workflows/live-matrix.yml`, BND-512,
-    decided by Brandon, 2026-12-13): the workflow on `main` in the `live`
-    environment, as the live-test identity `tf-infra` defines, in resource
-    group `rg-hfl-live-aso` only. A person starts and approves each run;
-    agents never start one.
+  - **The mutation matrix** (`tests/immutable/matrix.sh` with
+    `MATRIX_MODE=live`, BND-512, HFL-1961): on an offload VM of the live-test
+    service account, as the identity `tf-infra` defines, in resource group
+    `rg-hfl-live-aso` only. A person starts each run; agents never start one,
+    and no GitHub workflow can.
 
   Never on a laptop, never with a stored secret or certificate, never in any
   other subscription or resource group, and never from `task check`. Every
