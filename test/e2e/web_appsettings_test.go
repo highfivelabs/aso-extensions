@@ -133,6 +133,15 @@ func TestSiteAppSettingsAndConnectionStrings(t *testing.T) {
 		"AzureWebJobsStorage": storage,
 	})
 
+	// Connection strings are the whole set too: one changed, one taken out.
+	if err := change(t, strs, func(strs *webv1.SitesConfigConnectionStrings) {
+		strs.Spec.ConnectionStrings = []webv1.ConnectionString{{Name: "cache", Type: "Custom", Value: ptr("cache2.example.com:6380")}}
+	}); err != nil {
+		t.Fatal(err)
+	}
+	expectProperties(t, strsID, map[string]any{"cache": map[string]any{"value": "cache2.example.com:6380", "type": "Custom"}})
+	eventually(t, timeout, "strings Ready after the change", ready(strs))
+
 	// A value is exactly one of value, valueFromSecret and valueFromConfig.
 	bad := &webv1.SitesConfigAppSettings{
 		ObjectMeta: metav1.ObjectMeta{Namespace: ns, Name: "bad"},

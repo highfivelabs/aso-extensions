@@ -15,6 +15,7 @@ import (
 	"slices"
 	"sort"
 	"strings"
+	"sync/atomic"
 	"testing"
 
 	corev1 "k8s.io/api/core/v1"
@@ -22,6 +23,7 @@ import (
 	"k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+	"k8s.io/apimachinery/pkg/runtime"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/yaml"
@@ -59,22 +61,32 @@ func TestGeneratedKindsConformance(t *testing.T) {
 	if len(kinds) < 90 {
 		t.Fatalf("found %d generated CRDs in config/crds; expected the generated kinds (over 90)", len(kinds))
 	}
+	// After the parallel runs: the list is whole only when every kind ran.
+	var ran atomic.Int32
+	t.Cleanup(func() {
+		if int(ran.Load()) == len(kinds) && !t.Failed() {
+			checkUpdateReport(t)
+		}
+	})
 	for _, crd := range kinds {
 		version := crd.Spec.Versions[0]
 		gvk := schema.GroupVersionKind{Group: crd.Spec.Group, Version: version.Name, Kind: crd.Spec.Names.Kind}
 		t.Run(gvk.Kind, func(t *testing.T) {
 			t.Parallel()
+			ran.Add(1)
 			fix, ok := conformanceFixtures[gvk.Group+"/"+gvk.Kind]
 			if !ok {
 				fix = conformanceFixtures[gvk.Kind]
 			}
 			if fix.skip != "" {
+				leftWithoutUpdate(gvk.Group, gvk.Kind, "not run: "+fix.skip)
 				t.Skip(fix.skip)
 			}
 			if fix.coveredBy != "" {
 				if !testExists(t, fix.coveredBy) {
 					t.Fatalf("%s is covered by %s, which is not a test in test/e2e", gvk.Kind, fix.coveredBy)
 				}
+				leftWithoutUpdate(gvk.Group, gvk.Kind, "run by "+fix.coveredBy+", not here")
 				t.Skipf("run by %s (its smallest valid object needs other kinds)", fix.coveredBy)
 			}
 			typed, err := scheme.New(gvk)
@@ -317,50 +329,12 @@ func conformance(t *testing.T, gvk schema.GroupVersionKind, meta genruntime.ARMM
 		} else if fields := azureFields(specSchema); len(fields) > 0 {
 			t.Fatalf("%s: no change to try in %v", gvk.Kind, fields)
 		}
-		if err := change(t, obj, func(obj *unstructured.Unstructured) {
-			// What is ours may change; what names a part of the ARM ID stays.
-			ours, set, err := unstructured.NestedMap(obj.Object, "spec", "operatorSpec")
-			if err != nil {
-				t.Fatal(err)
-			}
-			if set {
-				ours["secretExpressions"] = []any{}
-			} else {
-				ours = map[string]any{}
-			}
-			if err := unstructured.SetNestedMap(obj.Object, ours, "spec", "operatorSpec"); err != nil {
-				t.Fatal(err)
-			}
-		}); err != nil {
-			t.Fatal(err)
-		}
-		eventually(t, timeout, gvk.Kind+" Ready after another reconcile", readyUnstructured(obj))
+		reconcileAgain(t, obj)
 		if n := requests("PUT", id); n != 1 {
 			t.Fatalf("%s: %d PUTs, want 1", gvk.Kind, n)
 		}
 	}
-	if hasTagMap(specSchema) && !fix.keeps {
-		if err := change(t, obj, func(obj *unstructured.Unstructured) {
-			if err := unstructured.SetNestedField(obj.Object, map[string]any{"conformance": "2"}, "spec", "tags"); err != nil {
-				t.Fatal(err)
-			}
-		}); err != nil {
-			t.Fatal(err)
-		}
-		expectResource(t, id, func(r map[string]any) error {
-			if fix.propertyTags {
-				r = properties(r)
-			}
-			if tags, _ := r["tags"].(map[string]any); tags["conformance"] != "2" {
-				return fmt.Errorf("tags not changed: %v", r["tags"])
-			}
-			return nil
-		})
-		eventually(t, timeout, gvk.Kind+" Ready after the change", readyUnstructured(obj))
-		if n := requests("PUT", id); fix.once && n != 1 {
-			t.Fatalf("%s: %d PUTs after a change of the tags, want 1", gvk.Kind, n)
-		}
-	}
+	updateAndResync(t, c, gvk, specSchema, fix, obj, id)
 
 	if err := k8s.Delete(ctx, obj); err != nil {
 		t.Fatal(err)
@@ -379,6 +353,147 @@ func conformance(t *testing.T, gvk schema.GroupVersionKind, meta genruntime.ARMM
 	} else if armFake.HasResource(id) {
 		t.Fatalf("%s deleted, but %s is still in the fake", gvk.Kind, id)
 	}
+}
+
+// updateAndResync changes the tags and one other value together, and checks that
+// the fake holds both and that the next reconcile sends nothing.
+func updateAndResync(t *testing.T, c *conformanceContext, gvk schema.GroupVersionKind, specSchema apiextensionsv1.JSONSchemaProps, fix conformanceFixture, obj *unstructured.Unstructured, id string) {
+	t.Helper()
+	var tries []valueChange
+	if !fix.once && !fix.keeps {
+		var err error
+		if tries, err = pickChanges(c, specSchema, obj, id); err != nil {
+			t.Fatal(err)
+		}
+	}
+	tags := hasTagMap(specSchema)
+	was, _, err := unstructured.NestedMap(obj.Object, "spec")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var other *valueChange
+	var refusals []string
+	changed := func(r map[string]any) error {
+		if tags {
+			of := r
+			if fix.propertyTags {
+				of = properties(r)
+			}
+			if got, _ := of["tags"].(map[string]any); got["conformance"] != "2" {
+				return fmt.Errorf("tags not changed: %v", of["tags"])
+			}
+		}
+		if other != nil {
+			return holds(r, other)
+		}
+		return nil
+	}
+	before := writesTo(id)
+	for i := 0; ; i++ {
+		spec := was
+		if other = nil; i < len(tries) {
+			other, spec = &tries[i], tries[i].spec
+		} else {
+			why := "the CRD takes no second value of anything but the tags (write-once, names and references)"
+			switch {
+			case fix.once:
+				why = "Azure creates it once: a change is refused (fixture `once`)"
+			case fix.keeps:
+				why = "a PUT on it changes nothing in Azure (fixture `keeps`)"
+			case len(refusals) > 0:
+				why = "every second value tried is refused: " + strings.Join(refusals, "; ")
+			}
+			leftWithoutUpdate(gvk.Group, gvk.Kind, why)
+		}
+		before = writesTo(id)
+		spec = runtime.DeepCopyJSON(spec)
+		if tags {
+			spec["tags"] = map[string]any{"conformance": "2"}
+		} else if other == nil && i == 0 {
+			// Nothing to change: another reconcile still sends nothing.
+			if fix.once || fix.keeps {
+				return
+			}
+			reconcileAgain(t, obj)
+			if writesTo(id) != before {
+				sentAgain(gvk.Group, gvk.Kind)
+			}
+			return
+		}
+		if err := change(t, obj, func(obj *unstructured.Unstructured) {
+			if err := unstructured.SetNestedMap(obj.Object, spec, "spec"); err != nil {
+				t.Fatal(err)
+			}
+		}); err != nil {
+			t.Fatal(err)
+		}
+		if fix.keeps {
+			// The fixture says so: hold the fake to it.
+			eventually(t, timeout, gvk.Kind+" PUT again", func() error {
+				if requests("PUT", id) == before {
+					return fmt.Errorf("no PUT yet")
+				}
+				return nil
+			})
+			if r, _ := armFake.Resource(id); changed(r) == nil {
+				t.Fatalf("%s: the fixture says a PUT changes nothing, but the fake changed", gvk.Kind)
+			}
+			return
+		}
+		if !tags && other == nil {
+			// Every value was refused: back to what the object was.
+			eventually(t, timeout, gvk.Kind+" Ready as before", readyUnstructured(obj))
+			return
+		}
+		refused := ""
+		eventually(t, timeout, gvk.Kind+": the change in Resource Manager at "+id, func() error {
+			got, ok := armFake.Resource(id)
+			if !ok {
+				return fmt.Errorf("%s is not there", id)
+			}
+			err := changed(got)
+			if err == nil {
+				return nil
+			}
+			if refused = refusedReason(obj.DeepCopy()); refused != "" && other != nil {
+				return nil
+			}
+			return fmt.Errorf("%w; the object: %v", err, readyUnstructured(obj.DeepCopy())())
+		})
+		if refused == "" || changed(mustResource(id)) == nil {
+			break
+		}
+		refusals = append(refusals, strings.Join(other.path, ".")+": "+refused)
+	}
+	eventually(t, timeout, gvk.Kind+" Ready after the change", readyUnstructured(obj))
+	sent := writesTo(id)
+	if sent == before {
+		t.Fatalf("%s: the change is there, but nothing was written", gvk.Kind)
+	}
+	if other != nil && len(refusals) > 0 {
+		refusedFirst(gvk.Group, gvk.Kind, refusals)
+	}
+	if fix.once {
+		if n := requests("PUT", id); n != 1 {
+			t.Fatalf("%s: %d PUTs after a change of the tags, want 1", gvk.Kind, n)
+		}
+		return
+	}
+	reconcileAgain(t, obj)
+	if writesTo(id) != sent {
+		sentAgain(gvk.Group, gvk.Kind)
+	}
+}
+
+// writesTo is how many requests wrote the resource: a PUT or PATCH of it, or a
+// PATCH of its tags through the tags API.
+func writesTo(id string) int {
+	return requests("PUT", id) + requests("PATCH", id) + requests("PATCH", id+"/providers/Microsoft.Resources/tags/default")
+}
+
+func mustResource(id string) map[string]any {
+	r, _ := armFake.Resource(id)
+	return r
 }
 
 // required is whether name is in the schema's required list.
