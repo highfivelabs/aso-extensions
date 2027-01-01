@@ -8,7 +8,7 @@ time also in parallel."
 
 | Layer | What it shows | Runs | Covers |
 | --- | --- | --- | --- |
-| 1. Conformance (`test/e2e/arm_conformance_test.go`) | a generated kind's smallest object, owned through a parent chain, becomes Ready; the fake holds a resource of the kind's ARM type at the ID ASO wrote; a change of the tags and of one other value reaches the fake, and a next reconcile that writes again is listed; a delete deletes (or, for a kind Azure cannot delete, leaves) | `task check` (a full run; not a pull request that tests one service alone) | **every generated kind, automatically**: a new kind needs no test written for it to merge |
+| 1. Conformance (`test/e2e/arm_conformance_test.go`) | a generated kind's smallest object, owned through a parent chain, becomes Ready; the fake holds a resource of the kind's ARM type at the ID ASO wrote; a change of the tags and of one other value reaches the fake, a reconcile with nothing changed writes nothing, and a change made in the fake is put back; a delete deletes (or, for a kind Azure cannot delete, leaves) | `task check`; a pull request that changes a service runs that service's kinds | **every generated kind, automatically**: a new kind needs no test written for it to merge |
 | 2. Kind tests (`test/e2e/arm_*_test.go`, `tests/operator/run.sh`) with fake rules (`pkg/fakecloud/arm/<area>.go`) | a kind's own behaviour as Azure documents it: references the service checks, keys Azure makes, children a parent's PUT keeps, refusals, what cannot be deleted | `task check`; `task operator-e2e` on kind | kinds with such behaviour, written when the kind has it (most of rows 1 to 14 have one); never needed only to merge a kind |
 | 3. Live runs (`test/live`, `docs/live-runs.md`) | the kind against real Azure | by hand or on a schedule, never in `task check` | sampled over time, one ledger row per kind |
 
@@ -36,27 +36,23 @@ enum), and the API server's dry run must accept it, so a write-once value is
 passed over. A value the fake already holds is passed over. When the object is then refused,
 the next candidate is tried, up to six, and the refusals are listed. The fake must hold the value; where ASO lifts `properties` into the
 spec, or makes a variant a field of its own, the test looks there too. A
-further reconcile of the object (`operatorSpec` changed) should write nothing;
-kinds with nothing to change get one too. `test/e2e/update-test.md` lists the kinds that got no
-such change, with the reason, and the kinds that wrote again; the test
-fails when the file is stale, and `ASO_EXT_WRITE_UPDATE_REPORT=1` writes it (a
-run of every kind, without `-run` on one). It changes one value, not all of
-them: a field it does not pick is not proven to be sent.
+reconcile with nothing changed (`operatorSpec` set, a new generation) must write
+nothing, both right after the create and after the update, and a value then
+changed in the fake, as somebody would in the portal, must be put back.
+`test/e2e/update-test.md` lists the kinds that got no such change, with the
+reason; the test fails when the file is stale, and
+`ASO_EXT_WRITE_UPDATE_REPORT=1` writes it (a run of every kind, without `-run`
+on one). It changes one value, not all of them: a field it does not pick is not
+proven to be sent.
 
-Why the listed kinds write again (HFL-1955; each repeats at every
-resync, and none is a change the user made):
+The exceptions, named in `arm_conformance_update_test.go`:
 
-- `Export` and `View`: the hook that adds the latest eTag to the PUT changes
-  the body's hash on every write, so the hash of the last one never matches.
-- The three access review kinds and `SubscriptionTenantPolicy`: their PUT body
-  is flat while Azure returns the same fields under `properties`, so the
-  comparison before a PUT always finds them missing.
-- API Management's notification recipients and group users (six kinds): Azure
-  has only `HEAD` for them, so there is nothing to compare with.
-- `WorkspacesStorageInsightConfig`: Azure never returns the storage key.
-- `WorkspacesDataSource`: the fixture sends a string for the free-form
-  `properties`, which the fake does not keep. Real Azure is not known to do
-  this.
+- `WorkspacesStorageInsightConfig` is written at every resync: Azure never
+  returns the storage account's key, so no read shows it is still the spec's,
+  and only the write puts back a key somebody changed.
+- The kinds whose PUT starts work (a run command, a build, a job, a template
+  deployment) are sent once for each change of their object, so a change made in
+  the portal stays.
 
 When the fake's rules for a kind ask for more than the smallest object (a
 managed HSM's tenant, a gallery solution's name), the kind gets an entry in

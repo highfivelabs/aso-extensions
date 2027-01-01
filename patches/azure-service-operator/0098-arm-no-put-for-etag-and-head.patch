@@ -1,0 +1,126 @@
+diff --git a/v2/internal/genericarmclient/generic_client.go b/v2/internal/genericarmclient/generic_client.go
+index b1ef9c0..dd4c99e 100644
+--- a/v2/internal/genericarmclient/generic_client.go
++++ b/v2/internal/genericarmclient/generic_client.go
+@@ -473,6 +473,29 @@ func (client *GenericClient) CheckExistenceByID(
+ 	}
+ }
+ 
++// HeadByID is whether a HEAD of the resource finds it: 204 it does, 404 it
++// does not. CheckExistenceByID takes the 404 for the resource being there.
++// Modified by High Five Labs: new.
++func (client *GenericClient) HeadByID(ctx context.Context, resourceID string, apiVersion string) (bool, error) {
++	req, err := client.checkExistenceByIDCreateRequest(ctx, resourceID, apiVersion)
++	if err != nil {
++		return false, err
++	}
++	//nolint:bodyclose // the pipeline closes it
++	resp, err := client.pl.Do(req)
++	if err != nil {
++		return false, err
++	}
++	switch resp.StatusCode {
++	case http.StatusNoContent:
++		return true, nil
++	case http.StatusNotFound:
++		return false, nil
++	default:
++		return false, client.handleError(resp)
++	}
++}
++
+ func (client *GenericClient) checkExistenceByIDImpl(
+ 	ctx context.Context,
+ 	resourceID string,
+diff --git a/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go b/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
+index 0d4127f..dd2b77a 100644
+--- a/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
++++ b/v2/internal/reconcilers/arm/azure_generic_arm_reconciler_instance.go
+@@ -473,7 +473,7 @@ func (r *azureDeploymentReconcilerInstance) BeginCreateOrUpdateResource(
+ 	// the read alone decides.
+ 	// Not for a kind created once: it gets here only when Azure has none, or
+ 	// has one that ended without success, which matches and is not made.
+-	if r.Differ != nil && !createdOnce && canRead(r.Obj) {
++	if r.Differ != nil && !createdOnce && (canRead(r.Obj) || headOnly(r.Obj)) {
+ 		hash, hashErr := bodyHash(armResource)
+ 		if hashErr != nil {
+ 			return ctrl.Result{}, hashErr
+@@ -570,17 +570,49 @@ const (
+ 	NotApplied            = "not-applied"
+ )
+ 
+-// bodyHash is the SHA-256 of armResource's body as JSON.
++// bodyHash is the SHA-256 of armResource's body as JSON, without the eTag at
++// its top: a kind whose update needs the latest one puts it in the body, and
++// Azure makes a new one at every write, so the hash would never be the same
++// twice. The eTag is still compared with what Azure holds (liveDiff), so one
++// the user gave that is no longer current is sent, and refused.
+ // Modified by High Five Labs: new.
+ func bodyHash(armResource genruntime.ARMResource) (string, error) {
+ 	raw, err := json.Marshal(armResource.Spec())
+ 	if err != nil {
+ 		return "", eris.Wrapf(err, "serializing the body of %q", armResource.GetID())
+ 	}
++	if raw, err = withoutETag(raw); err != nil {
++		return "", eris.Wrapf(err, "reading the body of %q", armResource.GetID())
++	}
+ 	sum := sha256.Sum256(raw)
+ 	return hex.EncodeToString(sum[:]), nil
+ }
+ 
++// withoutETag is the JSON object raw without its eTag or etag. A body with
++// neither is returned byte for byte, so its recorded hash stays the same.
++// Modified by High Five Labs: new.
++func withoutETag(raw []byte) ([]byte, error) {
++	body := map[string]json.RawMessage{}
++	if err := json.Unmarshal(raw, &body); err != nil {
++		return nil, err
++	}
++	_, upper := body["eTag"]
++	_, lower := body["etag"]
++	if !upper && !lower {
++		return raw, nil
++	}
++	delete(body, "eTag")
++	delete(body, "etag")
++	return json.Marshal(body)
++}
++
++// headOnly is whether Azure tells that the resource is there (HEAD) and
++// returns it neither on its own nor in a list.
++// Modified by High Five Labs: new.
++func headOnly(obj genruntime.SupportedResourceOperations) bool {
++	return genruntime.ResourceOperationHead.IsSupportedBy(obj) && !canRead(obj)
++}
++
+ // CreatedOnceAnnotation is on an object of a kind that is created once from
+ // when Azure has accepted its PUT, or was found to have the resource.
+ // Modified by High Five Labs: new.
+@@ -652,7 +684,9 @@ func (r *azureDeploymentReconcilerInstance) provisioningState(
+ }
+ 
+ // liveDiff reads the resource and compares it with armResource's body
+-// through the Differ. found is false when Azure has no such resource.
++// through the Differ. found is false when Azure has no such resource. A HEAD
++// shows that the resource is there and none of its values, so every value the
++// body sets differs.
+ // Modified by High Five Labs: new.
+ func (r *azureDeploymentReconcilerInstance) liveDiff(
+ 	ctx context.Context,
+@@ -668,6 +702,16 @@ func (r *azureDeploymentReconcilerInstance) liveDiff(
+ 		return false, nil, eris.Wrapf(err, "reading the body of %q", armResource.GetID())
+ 	}
+ 	live := map[string]any{}
++	if headOnly(r.Obj) {
++		found, headErr := r.ARMConnection.Client().HeadByID(ctx, armResource.GetID(), spec.GetAPIVersion())
++		if headErr != nil {
++			return false, nil, eris.Wrapf(headErr, "checking %q", armResource.GetID())
++		}
++		if !found {
++			return false, nil, nil
++		}
++		return true, r.Differ(body, live), nil
++	}
+ 	if _, err = r.read(ctx, r.Obj, armResource.GetID(), spec.GetAPIVersion(), &live); err != nil {
+ 		if genericarmclient.IsNotFoundError(err) {
+ 			return false, nil, nil

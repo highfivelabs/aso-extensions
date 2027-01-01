@@ -51,6 +51,13 @@ func TestCompare(t *testing.T) {
 			`{"properties":{"subnet":{"id":"/subscriptions/s/resourceGroups/rg/providers/Microsoft.Network/virtualNetworks/v/subnets/b"}}}`, []string{"properties.subnet.id"}},
 		{"other strings keep their case", `{"properties":{"mode":"Enabled"}}`, `{"properties":{"mode":"enabled"}}`, []string{"properties.mode"}},
 		{"the name is the URL's", `{"name":"a"}`, `{"name":"parent/a"}`, nil},
+		{"a flat body is the properties", `{"name":"default","blocked":true}`, `{"name":"default","properties":{"blocked":true}}`, nil},
+		{"a flat body differs", `{"blocked":true}`, `{"properties":{"blocked":false}}`, []string{"properties.blocked"}},
+		{"a flat body sets what live lost", `{"blocked":true,"mode":"a"}`, `{"properties":{"blocked":true}}`, []string{"properties.mode"}},
+		{"a flat body's nested value", `{"scope":{"id":"a"}}`, `{"properties":{"scope":{"id":"b"}}}`, []string{"properties.scope.id"}},
+		{"a body live holds a key of is not flat", `{"location":"x","sku":"s"}`, `{"location":"x","properties":{"sku":"s"}}`, []string{"sku"}},
+		{"a body with tags is not flat", `{"tags":{"a":"1"}}`, `{"properties":{"tags":{"a":"1"}}}`, []string{"tags.a"}},
+		{"a body with properties is not flat", `{"mode":"a","properties":{}}`, `{"properties":{"mode":"a"}}`, []string{"mode"}},
 		{"paths sorted", `{"tags":{"b":"1","a":"1"},"location":"x"}`, `{"tags":{"b":"2","a":"2"},"location":"y"}`, []string{"location", "tags.a", "tags.b"}},
 	} {
 		t.Run(c.name, func(t *testing.T) {

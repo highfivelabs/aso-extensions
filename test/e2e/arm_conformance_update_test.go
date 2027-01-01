@@ -21,6 +21,7 @@ import (
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime"
+	"k8s.io/apimachinery/pkg/runtime/schema"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 )
 
@@ -28,26 +29,108 @@ import (
 // picked from the CRD alone, gets a second value. The API server judges each
 // candidate (a server-side dry run, so a write-once rule leaves it out), the
 // fake may refuse it (the next is tried), must otherwise hold it, and the next
-// reconcile must send nothing. Kinds left without an update, and kinds the
-// next reconcile sends again, are listed in updateReport, which the test holds
-// current (ASO_EXT_WRITE_UPDATE_REPORT=1 writes it).
+// reconcile must write nothing (but for the kinds in sentAtEveryResync), and a
+// change made in the fake to that value is put back. Kinds left without an
+// update are listed in updateReport, which the test holds current
+// (ASO_EXT_WRITE_UPDATE_REPORT=1 writes it).
 
 const updateReport = "update-test.md"
 
-// noUpdate is why each kind ran without a change of a value, which values
-// were refused before one was taken, and the kinds another reconcile sent
-// again, by group/Kind.
+// noUpdate is why each kind ran without a change of a value, and which values
+// were refused before one was taken, by group/Kind.
 var noUpdate = struct {
 	sync.Mutex
-	why      map[string]string
-	refused  map[string]string
-	putAgain map[string]bool
-}{why: map[string]string{}, refused: map[string]string{}, putAgain: map[string]bool{}}
+	why     map[string]string
+	refused map[string]string
+}{why: map[string]string{}, refused: map[string]string{}}
 
-func sentAgain(group, kind string) {
-	noUpdate.Lock()
-	defer noUpdate.Unlock()
-	noUpdate.putAgain[group+"/"+kind] = true
+// sentAtEveryResync are the kinds a reconcile with nothing changed writes
+// again, by group/Kind, and why it must.
+var sentAtEveryResync = map[string]string{
+	"operationalinsights.azure.hfl.dev/WorkspacesStorageInsightConfig": "Azure never returns the storage account's key, " +
+		"so no read shows that it is still the spec's",
+}
+
+// notPutBack are the kinds whose PUT starts work, sent once for each change of
+// their object, by group/Kind: a change made in the portal stays there.
+var notPutBack = map[string]bool{
+	"anyscale.azure.hfl.dev/CloudsProjectsJob":                                         true,
+	"appplatform.azure.hfl.dev/SpringBuildServicesBuild":                               true,
+	"compute.azure.hfl.dev/VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand": true,
+	"compute.azure.hfl.dev/VirtualMachineScaleSetsVirtualMachinesRunCommand":           true,
+	"compute.azure.hfl.dev/VirtualMachinesDiagnosticRunCommand":                        true,
+	"compute.azure.hfl.dev/VirtualMachinesRunCommand":                                  true,
+	"hybridcompute.azure.hfl.dev/MachinesRunCommand":                                   true,
+	"resources.azure.hfl.dev/TemplateDeployment":                                       true,
+}
+
+// checkResent fails when a reconcile with nothing changed wrote a kind that is
+// not in sentAtEveryResync, or did not write one that is.
+func checkResent(t *testing.T, gvk schema.GroupVersionKind, wrote bool) {
+	t.Helper()
+	why, listed := sentAtEveryResync[gvk.Group+"/"+gvk.Kind]
+	switch {
+	case wrote && !listed:
+		t.Errorf("%s: a reconcile with nothing changed wrote the resource again", gvk.Kind)
+	case !wrote && listed:
+		t.Errorf("%s is listed in sentAtEveryResync (%s), but nothing was written: take it off", gvk.Kind, why)
+	}
+}
+
+// driftPutBack changes, in the fake, the value the update set (as somebody
+// would in the portal), and checks that the next reconcile puts it back, or,
+// for a kind in notPutBack, that it writes nothing.
+func driftPutBack(t *testing.T, gvk schema.GroupVersionKind, obj *unstructured.Unstructured, id string, ch *valueChange) {
+	t.Helper()
+	edited := false
+	armFake.Edit(id, func(r map[string]any) { edited = drift(r, ch) })
+	if !edited {
+		return
+	}
+	before := writesTo(id)
+	reconcileAgain(t, obj)
+	if notPutBack[gvk.Group+"/"+gvk.Kind] {
+		if writesTo(id) != before {
+			t.Errorf("%s is listed in notPutBack, but was written: take it off", gvk.Kind)
+		}
+		return
+	}
+	eventually(t, timeout, gvk.Kind+": "+strings.Join(ch.path, ".")+" put back", func() error {
+		got, ok := armFake.Resource(id)
+		if !ok {
+			return fmt.Errorf("%s is not there", id)
+		}
+		if writesTo(id) == before {
+			return fmt.Errorf("nothing was written")
+		}
+		return holds(got, ch)
+	})
+}
+
+// drift replaces ch's value in r, where r holds it as a string, a number or a
+// boolean.
+func drift(r map[string]any, ch *valueChange) bool {
+	want := jsonRound(ch.value)
+	var other any
+	switch v := want.(type) {
+	case string:
+		other = v + "-portal"
+	case float64:
+		other = v + 1
+	case bool:
+		other = !v
+	default:
+		return false
+	}
+	last := ch.path[len(ch.path)-1]
+	for _, of := range []map[string]any{r, properties(r)} {
+		parent, ok := valueAt(of, ch.path[:len(ch.path)-1]).(map[string]any)
+		if ok && reflect.DeepEqual(jsonRound(parent[last]), want) {
+			parent[last] = other
+			return true
+		}
+	}
+	return false
 }
 
 // refusedFirst keeps the refusals of a kind a later value worked for, so a
@@ -71,15 +154,11 @@ func checkUpdateReport(t *testing.T) {
 		lines = append(lines, "| "+kind+" | "+why+" |")
 	}
 	sort.Strings(lines)
-	var refused, again []string
+	var refused []string
 	for kind, values := range noUpdate.refused {
 		refused = append(refused, "| "+kind+" | "+values+" |")
 	}
 	sort.Strings(refused)
-	for kind := range noUpdate.putAgain {
-		again = append(again, "- "+kind)
-	}
-	sort.Strings(again)
 	want := "# Kinds the conformance test does not update\n\n" +
 		"Generated by TestGeneratedKindsConformance (arm_conformance_update_test.go);\n" +
 		"write it again with ASO_EXT_WRITE_UPDATE_REPORT=1. A change of tags is still\n" +
@@ -87,10 +166,7 @@ func checkUpdateReport(t *testing.T) {
 		"fixture says keeps.\n\n" +
 		"| Kind | Why no other value is changed |\n| --- | --- |\n" + strings.Join(lines, "\n") + "\n" +
 		"\n## Values refused before one was taken\n\n" +
-		"| Kind | Refused |\n| --- | --- |\n" + strings.Join(refused, "\n") + "\n" +
-		"\n## Kinds another reconcile sends again\n\n" +
-		"A reconcile that has nothing to change sends another PUT. docs/testing.md\n" +
-		"says why for each.\n\n" + strings.Join(again, "\n") + "\n"
+		"| Kind | Refused |\n| --- | --- |\n" + strings.Join(refused, "\n") + "\n"
 	if os.Getenv("ASO_EXT_WRITE_UPDATE_REPORT") == "1" {
 		if err := os.WriteFile(updateReport, []byte(want), 0o644); err != nil {
 			t.Fatal(err)

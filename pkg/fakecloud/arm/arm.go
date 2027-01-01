@@ -283,6 +283,25 @@ func (a *ARM) SetProvisioningState(id, state string) {
 	properties["provisioningState"] = state
 }
 
+// Requests is Log as it is now, safe to read while requests are served.
+func (a *ARM) Requests() []string {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	return a.Log[:len(a.Log):len(a.Log)]
+}
+
+// Edit changes a stored resource in place, for tests (a change somebody made
+// in the portal). It is false when there is no such resource.
+func (a *ARM) Edit(id string, change func(map[string]any)) bool {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	r, ok := a.resources[strings.ToLower(id)]
+	if ok {
+		change(*r)
+	}
+	return ok
+}
+
 // Resource returns the stored resource with the given ARM ID, as JSON, for
 // tests. A lock, kept apart from the other resources, is returned as Azure
 // shows it (id, name, type, properties).

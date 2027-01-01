@@ -37,7 +37,7 @@ func TestAccessReviewsAndSubscriptionPolicy(t *testing.T) {
 	authz := sub + "/providers/Microsoft.Authorization/"
 	defer func() {
 		if t.Failed() {
-			for _, l := range armFake.Log {
+			for _, l := range armFake.Requests() {
 				if contains(l, "accessReview") || contains(l, "Microsoft.Subscription") {
 					t.Log("fake resource manager: " + l)
 				}

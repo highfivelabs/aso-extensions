@@ -1294,6 +1294,11 @@ func init() {
 			return map[string]any{"operatorSpec": map[string]any{"buildName": "default"}, field: armRef(c.ref)}
 		}}
 	}
+	// A data source's properties are an object that depends on its kind (the
+	// CRD takes any JSON).
+	f["operationalinsights.azure.hfl.dev/WorkspacesDataSource"] = conformanceFixture{spec: func(*conformanceContext) map[string]any {
+		return map[string]any{"properties": map[string]any{"linkedResourceId": "conformance"}}
+	}}
 	f["apimanagement.azure.hfl.dev/ServiceGroupsUser"] = conformanceFixture{owner: func(c *conformanceContext) string {
 		return c.add(c.in("Microsoft.ApiManagement/service/api/groups/partners"))
 	}}

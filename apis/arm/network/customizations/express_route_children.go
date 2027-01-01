@@ -79,6 +79,12 @@ func keepChildCollections(
 
 	props, _ := raw["properties"].(map[string]any)
 	for _, c := range collections {
+		// None to keep: an empty list is not added to the body, which would
+		// otherwise change once Azure starts showing it (after the create)
+		// and send a second PUT with nothing changed.
+		if list, ok := props[c.jsonName].([]any); ok && len(list) == 0 {
+			continue
+		}
 		if _, ok := props[c.jsonName]; !ok {
 			continue
 		}

@@ -158,7 +158,7 @@ func TestRelocationWritesNothing(t *testing.T) {
 	readAgain(t, "the unchanged spec read back", id, gets)
 	eventually(t, timeout, "source Ready after the unchanged reconcile", ready(src))
 	if n := writes(id); n != 1 {
-		t.Fatalf("%d writes after a reconcile with nothing to change, want 1 (the first PUT): %v", n, armFake.Log)
+		t.Fatalf("%d writes after a reconcile with nothing to change, want 1 (the first PUT): %v", n, armFake.Requests())
 	}
 
 	// manage, set explicitly, reconciles (the annotation is watched) and
@@ -224,7 +224,7 @@ func TestRelocationWritesNothing(t *testing.T) {
 	eventually(t, timeout, "the paused change seen", readyReason(src, metav1.ConditionFalse, policy.ReasonPaused, ""))
 	time.Sleep(2 * time.Second)
 	if n := allRequests(id); n != before {
-		t.Fatalf("a paused object sent %d requests: %v", n-before, armFake.Log)
+		t.Fatalf("a paused object sent %d requests: %v", n-before, armFake.Requests())
 	}
 
 	// Release: abandoned, deleting the object sends no DELETE.
@@ -234,7 +234,7 @@ func TestRelocationWritesNothing(t *testing.T) {
 	}
 	eventually(t, timeout, "source released", gone(src))
 	if n := allRequests(id); n != before {
-		t.Fatalf("releasing the object sent %d requests: %v", n-before, armFake.Log)
+		t.Fatalf("releasing the object sent %d requests: %v", n-before, armFake.Requests())
 	}
 	if got := livePrefixes(); got != "[203.0.113.0/24 2001:db8::/32]" {
 		t.Fatalf("after the release the prefix set holds %s", got)
@@ -249,7 +249,7 @@ func TestRelocationWritesNothing(t *testing.T) {
 	}
 	eventually(t, timeout, "drift reported", readyReason(dst, metav1.ConditionFalse, policy.ReasonDrifted, "properties.addressPrefixes"))
 	if n := writes(id); n != 3 {
-		t.Fatalf("%d writes after an observed adoption, want 3 (the source's): %v", n, armFake.Log)
+		t.Fatalf("%d writes after an observed adoption, want 3 (the source's): %v", n, armFake.Requests())
 	}
 
 	// The spec as Azure holds it: Ready, still nothing written.
@@ -272,7 +272,7 @@ func TestRelocationWritesNothing(t *testing.T) {
 	readAgain(t, "the managed adoption read back", id, gets)
 	eventually(t, timeout, "destination Ready, managed", ready(dst))
 	if n := writes(id); n != 3 {
-		t.Fatalf("%d writes once managed at zero difference, want 3: %v", n, armFake.Log)
+		t.Fatalf("%d writes once managed at zero difference, want 3: %v", n, armFake.Requests())
 	}
 
 	// An unknown value sends nothing and holds the deletion until fixed.
@@ -287,13 +287,13 @@ func TestRelocationWritesNothing(t *testing.T) {
 		t.Fatal("an object with an unknown reconcile-policy was deleted; its deletion must wait")
 	}
 	if n := allRequests(id); n != before {
-		t.Fatalf("an object with an unknown value sent %d requests: %v", n-before, armFake.Log)
+		t.Fatalf("an object with an unknown value sent %d requests: %v", n-before, armFake.Requests())
 	}
 	// Paused (or observed), deleting releases it: nothing is sent.
 	annotate(t, dst, policy.ReconcilePolicyAnnotation, "pause")
 	eventually(t, timeout, "destination released", gone(dst))
 	if n := allRequests(id); n != before {
-		t.Fatalf("releasing a paused object sent %d requests: %v", n-before, armFake.Log)
+		t.Fatalf("releasing a paused object sent %d requests: %v", n-before, armFake.Requests())
 	}
 	if !armFake.HasResource(id) {
 		t.Fatal("the prefix set was deleted")
