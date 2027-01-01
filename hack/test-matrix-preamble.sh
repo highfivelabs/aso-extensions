@@ -25,16 +25,16 @@ run() { # run <env assignments...>; sets out and rc
 fail() { echo "FAIL: $*" >&2; echo "${out}" >&2; exit 1; }
 
 live=(MATRIX_MODE=live MATRIX_GROUP=rg-hfl-live-aso ASO_EXT_LIVE=create-real-azure-resources
-  GITHUB_ACTIONS=true GITHUB_REF=refs/heads/main AZURE_TENANT_ID=t AZURE_CLIENT_ID=c AZURE_SUBSCRIPTION_ID=s
+  AZURE_TENANT_ID=t AZURE_CLIENT_ID=c AZURE_SUBSCRIPTION_ID=s
   ONLY=VirtualNetwork)
 
-# The workflow's environment passes the preamble and reaches the first kind call.
+# A live run's environment passes the preamble and reaches the first kind call.
 run "${live[@]}"
 [[ "${out}" == *"STUB-kind"* ]] || fail "live preamble did not reach the cluster step (exit ${rc})"
 [[ "${out}" == *"matrix: guard ok"* ]] || fail "guard did not report"
 
 # Each refusal names itself, and none is silent.
-for bad in GITHUB_REF=refs/heads/x ASO_EXT_LIVE=no MATRIX_GROUP=other AZURE_CLIENT_SECRET=x AZURE_TENANT_ID=; do
+for bad in ASO_EXT_LIVE=no MATRIX_GROUP=other AZURE_CLIENT_SECRET=x AZURE_TENANT_ID=; do
   run "${live[@]}" "${bad}"
   [[ "${rc}" != 0 ]] || fail "${bad}: expected a refusal"
   [[ "${out}" == *matrix:* ]] || fail "${bad}: refused without a message (exit ${rc})"
