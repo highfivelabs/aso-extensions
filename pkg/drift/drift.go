@@ -42,16 +42,19 @@ func Compare(body, live map[string]any) []string {
 }
 
 // flatProperties is live's properties when body is the properties themselves:
-// it has no "properties" of its own, and live holds none of its keys (the
-// name apart) beside them. A body of which live holds even one key is an
-// ordinary one, so a value it sets that live does not hold there differs.
+// it has no "properties" of its own, none of the keys Azure keeps beside them
+// (location, sku, tags), and live holds none of its keys (the name apart)
+// beside them. Any other body is an ordinary one, so a value it sets that live
+// does not hold there differs.
 func flatProperties(body, live map[string]any) (map[string]any, bool) {
 	properties, ok := live["properties"].(map[string]any)
 	if !ok {
 		return nil, false
 	}
-	if _, ok := body["properties"]; ok {
-		return nil, false
+	for _, envelope := range []string{"properties", "location", "sku", "tags"} {
+		if _, ok := body[envelope]; ok {
+			return nil, false
+		}
 	}
 	for key := range body {
 		if _, ok := live[key]; ok && key != "name" {
