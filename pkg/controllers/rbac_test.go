@@ -55,7 +55,7 @@ func asoTargets(t *testing.T) map[schema.GroupKind]string {
 	return targets
 }
 
-// shippedRoles is every ClusterRole under config, by name.
+// shippedRoles is every ClusterRole and Role under config, by name.
 func shippedRoles(t *testing.T) map[string]rbacv1.ClusterRole {
 	t.Helper()
 	roles := map[string]rbacv1.ClusterRole{}
@@ -81,8 +81,12 @@ func shippedRoles(t *testing.T) map[string]rbacv1.ClusterRole {
 			} else if err != nil {
 				t.Fatalf("%s: %v", path, err)
 			}
-			if r.Kind == "ClusterRole" && len(r.Rules) > 0 {
+			// A Role is kept under its own name, so its writes are checked too.
+			switch {
+			case r.Kind == "ClusterRole" && len(r.Rules) > 0:
 				roles[r.Name] = r
+			case r.Kind == "Role" && len(r.Rules) > 0:
+				roles["Role "+r.Name] = r
 			}
 		}
 	})
@@ -119,7 +123,7 @@ func TestManagerRoleReadsEveryASOKind(t *testing.T) {
 		resource := asoResource(gk.Kind)
 		for _, verb := range []string{"get", "list", "watch"} {
 			if !slices.ContainsFunc(role.Rules, func(rule rbacv1.PolicyRule) bool {
-				return slices.Contains(rule.APIGroups, gk.Group) && slices.Contains(rule.Resources, resource) && slices.Contains(rule.Verbs, verb)
+				return len(rule.ResourceNames) == 0 && slices.Contains(rule.APIGroups, gk.Group) && slices.Contains(rule.Resources, resource) && slices.Contains(rule.Verbs, verb)
 			}) {
 				t.Errorf("ClusterRole manager cannot %s %s.%s (%s)", verb, resource, gk.Group, where)
 			}
@@ -127,12 +131,18 @@ func TestManagerRoleReadsEveryASOKind(t *testing.T) {
 	}
 }
 
-// No role writes anything of ASO's.
+// No role writes anything of ASO's, names every group, or reads every kind
+// of one, but aso-owner-reader, which got get on every ASO kind before this
+// test was written.
 func TestRolesNeverWriteASOKinds(t *testing.T) {
 	for name, role := range shippedRoles(t) {
 		for _, rule := range role.Rules {
 			if !slices.ContainsFunc(rule.APIGroups, func(g string) bool { return g == "*" || strings.HasSuffix(g, asoSuffix) }) {
 				continue
+			}
+			ownerReader := name == "aso-owner-reader" && slices.Equal(rule.Verbs, []string{"get"}) && !slices.Contains(rule.APIGroups, "*")
+			if !ownerReader && (slices.Contains(rule.APIGroups, "*") || slices.Contains(rule.Resources, "*")) {
+				t.Errorf("ClusterRole %s names every group or resource: %v %v %v", name, rule.APIGroups, rule.Resources, rule.Verbs)
 			}
 			for _, verb := range rule.Verbs {
 				if verb != "get" && verb != "list" && verb != "watch" {

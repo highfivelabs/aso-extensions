@@ -815,8 +815,8 @@ ko apply -k config/default    # CRDs, the manager (azureserviceoperator-system)
 There is no webhook: validation is CEL rules in the CRDs.
 
 The manager reads ASO's objects that ours name as owners or refer to, and only
-reads them (`get`, `list` and `watch`, and `get` on every ASO kind with an ARM ID, for a
-`ManagementLock`'s owner). It writes none of them.
+reads them (`get`, `list` and `watch`). The install also grants it `get` on
+every ASO kind with an ARM ID. It writes none of them.
 
 ### Slots
 
