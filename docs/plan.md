@@ -2358,6 +2358,16 @@ until they are moved, as in ASO), and the default privileges a user holds
 as `forRole` (PostgreSQL's `REASSIGN OWNED` leaves them; they block the
 drop until the users they grant to are deleted).
 
+**Updates against the fake (HFL-1955).** The conformance test changes a value
+besides `tags` for the generated kinds where one can be built and is accepted;
+`test/e2e/update-test.md` lists the rest. Known from it and not
+fixed: `Export`, `View`, the three access review kinds,
+`SubscriptionTenantPolicy`, `WorkspacesStorageInsightConfig` and
+`WorkspacesDataSource` and API Management's notification recipients and group
+users (six kinds) are PUT again on every resync (`docs/testing.md`, layer 1,
+says why). A pull request that touches only one service's kinds does not run
+this test (`hack/ci/select.sh`), so a stale list shows on a full run. Not proven: any update against real Azure.
+
 ## 8. Open questions
 
 **Live mutation matrix (decided by Brandon, 2026-12-13, BND-512).** The
