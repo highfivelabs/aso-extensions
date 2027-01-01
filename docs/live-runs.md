@@ -56,10 +56,9 @@ No GitHub workflow can make one (HFL-1961).
 On the VM the run is:
 
 ```sh
-export MATRIX_MODE=live ASO_EXT_LIVE=create-real-azure-resources
-python3 -I tests/immutable/arm.py preflight
-python3 -I -u tests/immutable/arm.py sweep
-tests/immutable/matrix.sh; python3 -I -u tests/immutable/arm.py sweep
+export MATRIX_MODE=live ASO_EXT_LIVE=create-real-azure-resources MATRIX_GROUP=rg-hfl-live-aso
+python3 -I tests/immutable/arm.py preflight && python3 -I -u tests/immutable/arm.py sweep &&
+  { tests/immutable/matrix.sh; python3 -I -u tests/immutable/arm.py sweep; }
 ```
 
 The run checks the target, sweeps what an earlier run left, runs stock ASO on
