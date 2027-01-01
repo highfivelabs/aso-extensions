@@ -56,7 +56,7 @@ func TestCompare(t *testing.T) {
 		{"a flat body sets what live lost", `{"blocked":true,"mode":"a"}`, `{"properties":{"blocked":true}}`, []string{"properties.mode"}},
 		{"a flat body's nested value", `{"scope":{"id":"a"}}`, `{"properties":{"scope":{"id":"b"}}}`, []string{"properties.scope.id"}},
 		{"a body live holds a key of is not flat", `{"location":"x","sku":"s"}`, `{"location":"x","properties":{"sku":"s"}}`, []string{"sku"}},
-		{"a body with tags is not flat", `{"tags":{"a":"1"}}`, `{"properties":{"tags":{"a":"1"}}}`, []string{"tags"}},
+		{"a body with tags is not flat", `{"tags":{"a":"1"}}`, `{"properties":{"tags":{"a":"1"}}}`, []string{"tags.a"}},
 		{"a body with properties is not flat", `{"mode":"a","properties":{}}`, `{"properties":{"mode":"a"}}`, []string{"mode"}},
 		{"paths sorted", `{"tags":{"b":"1","a":"1"},"location":"x"}`, `{"tags":{"b":"2","a":"2"},"location":"y"}`, []string{"location", "tags.a", "tags.b"}},
 	} {
