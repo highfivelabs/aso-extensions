@@ -79,8 +79,7 @@ func shippedRoles(t *testing.T) map[string]rbacv1.ClusterRole {
 			if err := dec.Decode(&r); err == io.EOF {
 				return nil
 			} else if err != nil {
-				// A kustomize patch or a template is not a role.
-				return nil
+				t.Fatalf("%s: %v", path, err)
 			}
 			if r.Kind == "ClusterRole" && len(r.Rules) > 0 {
 				roles[r.Name] = r
