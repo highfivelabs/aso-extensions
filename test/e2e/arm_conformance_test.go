@@ -388,7 +388,7 @@ func updateAndResync(t *testing.T, c *conformanceContext, gvk schema.GroupVersio
 		}
 		return nil
 	}
-	before := writesTo(id)
+	var before int
 	for i := 0; ; i++ {
 		spec := was
 		if other = nil; i < len(tries) {
@@ -458,7 +458,7 @@ func updateAndResync(t *testing.T, c *conformanceContext, gvk schema.GroupVersio
 			if refused = refusedReason(obj.DeepCopy()); refused != "" && other != nil {
 				return nil
 			}
-			return fmt.Errorf("%w; the object: %v", err, readyUnstructured(obj.DeepCopy())())
+			return fmt.Errorf("%w; the object: %w", err, readyUnstructured(obj.DeepCopy())())
 		})
 		if refused == "" || changed(mustResource(id)) == nil {
 			break
