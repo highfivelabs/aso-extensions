@@ -48,7 +48,7 @@ No GitHub workflow can make one (HFL-1961).
 | --- | --- |
 | Started by | a person, with the maintainers' `live-run` command, which says what it will create and asks once; agents never start it |
 | Identity | the managed identity `tf-infra` defines (`terraform/azure/live-test-identity`), trusted for the live-test Google service account only, which offload VMs run as with `--identity live`; no secret or certificate |
-| Its IDs | `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, from the person's environment |
+| Its IDs | `AZURE_LIVE_CLIENT_ID` (on the VM, `AZURE_CLIENT_ID`), `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, from the person's environment |
 | Target | resource group `rg-hfl-live-aso`, the identity's only role assignment: a custom role for the kinds under test |
 | Marks | names `hfl-live-aso-*` and `hfllive*` (storage accounts), tag `hfl-live=aso-extensions` |
 | Limits | one run at a time |
