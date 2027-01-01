@@ -87,6 +87,18 @@ ok() { echo "ok: $*"; }
 echo "== cluster (run ${RUN_ID}, ${MATRIX_MODE})"
 kind get clusters | grep -qx "${CLUSTER}" && kind delete cluster --name "${CLUSTER}"
 kind create cluster --name "${CLUSTER}" --image "${NODE_IMAGE}" --kubeconfig "${KUBECONFIG}" --wait 120s
+
+# A live run's VM has the live identity: nothing in the cluster may ask the
+# metadata server for its tokens.
+if [[ "${MATRIX_MODE}" == live ]]; then
+  for node in $(kind get nodes --name "${CLUSTER}"); do
+    for chain in FORWARD OUTPUT; do
+      docker exec "${node}" iptables -I "${chain}" -d 169.254.169.254 -p tcp -m multiport --dports 80,443 -j DROP
+    done
+    docker exec "${node}" bash -c 'command -v curl >/dev/null && ! curl -s -o /dev/null -m 5 http://169.254.169.254/' \
+      || { echo "matrix: ${node} still reaches the metadata server" >&2; exit 1; }
+  done
+fi
 kubectl create namespace "${ASO_NS}" >/dev/null
 
 if [[ "${MATRIX_MODE}" == fake ]]; then
